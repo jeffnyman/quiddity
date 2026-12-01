@@ -2,7 +2,13 @@
 
 CLAUDE.md
 AGENTS.md
+.vscode/
+.vs/
+*.user
 
 # Build output
 upstream/build/
 oracle/build/
+bin/
+obj/
+TestResults/

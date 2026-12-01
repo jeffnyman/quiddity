@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Foundation</RootNamespace>
+    <Description>Port of the foundation module of inweb: text streams, formatted output, strings, pattern matching, collections, and semantic versions.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Foundation.Tests" />
+  </ItemGroup>
+
+</Project>
