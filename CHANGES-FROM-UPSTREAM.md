@@ -4,7 +4,8 @@ This file documents how Quiddity differs from the standard versions of Inform 7,
 
 ## Build and Tooling
 
-_None yet._
+- **Upstream snapshot without literate tooling.** `upstream/` holds the C source generated from the upstream literate sources, the files generated alongside it, and the compiler's run-time resources. The reference toolchain builds from these with a plain shell script (`upstream/build.sh`) instead of inweb-generated makefiles. The generated C itself is unchanged, except that `#line` paths that were absolute on the build machine are recorded relative to the inweb repository. Compiled kits and generated story output are byte-identical to an upstream build.
+- **Flat tool layout.** The snapshot build places all five tools in one `bin/` directory rather than upstream's per-tool `Tangled/` directories, using `inbuild`'s existing `-tools` option.
 
 ## Behavior
 

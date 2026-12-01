@@ -5,5 +5,9 @@
 *.pdf binary
 *.interb binary
 
-# Extracted upstream sources: keep them out of repository language statistics.
-upstream/** linguist-vendored
+# Extracted upstream sources: stored byte for byte (no line-ending conversion,
+# since some upstream files use CRLF and parity depends on exact bytes), and
+# kept out of repository language statistics. Diffs still work.
+upstream/src/** -text diff linguist-vendored
+upstream/Internal/** -text diff linguist-vendored
+upstream/PROVENANCE -text
