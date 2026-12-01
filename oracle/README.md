@@ -12,6 +12,7 @@ oracle/
   build.sh               CMake build plus staging (resources and kits)
   regenerate.sh          re-split every tool from upstream/src
   split.cs               the splitter (a .NET 10 file-based program)
+  modgraph.cs            derives the module dependency graph from a tool's split
   inform7/               inform7.h plus one .c per module: foundation.c, literate.c,
                          words.c, syntax.c, ..., if.c, multimedia.c, index.c,
                          main.c (the tool's own chapters), tangled.c (see below)
@@ -51,6 +52,10 @@ upstream/check.sh <output-dir> <reference-tree> [count|all]   # parity against t
 `build.sh` produces the same layout as `upstream/build.sh`, and both share `upstream/stage.sh` for installing resources and building kits.
 
 Compiler flags match upstream's makefiles. The modular build reports two `-Wreturn-type` warnings per tool that the single-file build does not: when a function ends with a call to `internal_error`, clang can see that the error handler never returns only when the handler's body is in the same translation unit. The compiled code is otherwise unaffected, as the parity check confirms.
+
+## Module Graph
+
+`modgraph.cs` reads one tool's split and reports which modules depend on which, separating hard dependencies from grammar references, opaque structure pointers, and hooks. Its output, and the porting order taken from it, are in [`docs/architecture/module-graph.md`](../docs/architecture/module-graph.md).
 
 ## Editing
 
