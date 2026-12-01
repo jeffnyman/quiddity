@@ -1,0 +1,31 @@
+Quiddity
+========
+
+Quiddity is a derivative work of the Inform 7 toolchain, distributed under the
+Artistic License 2.0 (see LICENSE). It is not the standard version of Inform 7
+and is not endorsed by the Inform project. Differences from the standard
+version are documented in CHANGES-FROM-UPSTREAM.md.
+
+Inform 7
+--------
+Inform 7 (the inform7, inter, inbuild, and inblorb tools, their modules, and
+the built-in extensions, kits, and resources) is copyright (c) Graham Nelson
+and is published under the Artistic License 2.0.
+  https://github.com/ganelson/inform
+  Reference commit: 5c7ba42b74db69b93b1290453c65189fa60cfc67 (version 10.2.0)
+
+Inweb
+-----
+The foundation and literate modules are from Inweb, copyright (c) Graham
+Nelson, published under the Artistic License 2.0.
+  https://github.com/ganelson/inweb
+  Reference commit: 43c9a871a1613fad6b97ddb47b3644931000b59c
+
+Inform 6
+--------
+The Inform 6 compiler is copyright (c) Graham Nelson 1993-2025, maintained by
+David Kinder and Andrew Plotkin. It is offered under either the original
+Inform license or the Artistic License 2.0, at the user's choice; Quiddity
+uses it under the Artistic License 2.0.
+  https://github.com/DavidKinder/Inform6
+  Reference commit: b310a50 (Inform 6.45 in development, release 1645)

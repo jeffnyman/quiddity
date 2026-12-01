@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.jpg binary
+*.png binary
+*.pdf binary
+*.interb binary
+
+# Extracted upstream sources: keep them out of repository language statistics.
+upstream/** linguist-vendored
