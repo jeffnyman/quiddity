@@ -14,6 +14,19 @@ Early. The work proceeds in three phases:
 
 The scope covers the full command-line path from source text to a released story file: compiling (`inform7`, `inter`, `inbuild`), assembling (Inform 6), and packaging (`inblorb`).
 
+Phases 1 and 2 are complete (`upstream/` and `oracle/`). Phase 3 has begun with the `foundation` module; the porting order is set out in [docs/architecture/module-graph.md](docs/architecture/module-graph.md).
+
+## Building
+
+With the .NET 10 SDK:
+
+```sh
+dotnet build
+dotnet test
+```
+
+The reference toolchain in `upstream/` and `oracle/` builds on Linux (or WSL); see the README in each.
+
 ## Why the Name?
 
 See [Why "Quiddity"?](docs/whence.md) and [Received According to the Receiver](docs/meditation.md).

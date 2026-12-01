@@ -16,3 +16,7 @@ upstream/PROVENANCE -text
 # and collapsed by default in pull request diffs.
 oracle/*/*.c -text diff linguist-generated
 oracle/*/*.h -text diff linguist-generated
+
+# Upstream test cases and their blessed outputs: stored byte for byte, since the
+# tests compare output exactly.
+tests/GoldenMaster/** -text diff
