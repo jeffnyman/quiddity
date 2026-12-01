@@ -8,6 +8,7 @@
 # Produces:
 #   <output-dir>/bin/{inform7,inter,inbuild,inblorb,inform6}
 #   <output-dir>/Internal/   resources with generated files installed and kits built
+#                            (by upstream/stage.sh)
 #
 # Compiler flags follow the upstream makefiles for the linux platform.
 # Currently Linux only (including WSL).
@@ -61,44 +62,4 @@ if [ $failed -ne 0 ]; then
   exit 1
 fi
 
-# Resources, with the generated files installed where upstream's makefile puts them.
-rm -rf "$OUT/Internal"
-cp -R "$HERE/Internal" "$OUT/Internal"
-EXT="$OUT/Internal/Extensions/Graham Nelson"
-cp "$SRC/inform7/Syntax.preform" "$EXT/English Language.i7xd/Materials/Languages/English/Syntax.preform"
-cp "$SRC/inform7/inform7_clib.c" "$SRC/inform7/inform7_clib.h" "$OUT/Internal/Miscellany/"
-
-# inter looks for its pipelines in Pipelines/ beside its own executable.
-rm -rf "$OUT/bin/Pipelines"
-cp -R "$SRC/inter/Pipelines" "$OUT/bin/Pipelines"
-
-# Kits: compiled from their Inform 6 sources into Inter by inbuild, which runs
-# inter. inbuild does not pass -internal to inter, and inter then looks for
-# resources at the relative path inform7/Internal, so the kit build runs from a
-# directory where that path resolves to our Internal. The compiled kits also
-# record the paths of their source files, so those paths are given in the same
-# relative form upstream's makefile uses; absolute paths would make the kits
-# differ from the reference.
-echo "building kits"
-KITROOT="$OUT/kitroot"
-rm -rf "$KITROOT"
-mkdir -p "$KITROOT/inform7"
-ln -s "$OUT/Internal" "$KITROOT/inform7/Internal"
-: > "$OUT/log/kits.log"
-for ext in "Standard Rules" "Basic Inform" "English Language"; do
-  (cd "$KITROOT" && "$OUT/bin/inbuild" -tools "$OUT/bin" -internal inform7/Internal \
-    -build -contents-of "inform7/Internal/Extensions/Graham Nelson/$ext.i7xd/Materials/Inter") \
-    >> "$OUT/log/kits.log" 2>&1 \
-    || { echo "kit build failed for $ext; see $OUT/log/kits.log" >&2; exit 1; }
-done
-# inbuild exits 0 even when a kit fails, so check the products directly:
-# 24 kit files (Architecture16Kit and Architecture32Kit build for their own
-# architecture only, in normal and debugging forms; the other five kits build
-# both architectures in both forms).
-KITS=$(find "$OUT/Internal" -name '*.interb' | wc -l)
-if [ "$KITS" -ne 24 ] || grep -q 'fatal error\|Build failed' "$OUT/log/kits.log"; then
-  echo "kit build failed ($KITS of 24 kit files built); see $OUT/log/kits.log" >&2
-  exit 1
-fi
-
-echo "built: $(ls "$OUT/bin" | tr '\n' ' ')"
+bash "$HERE/stage.sh" "$OUT"

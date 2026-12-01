@@ -11,3 +11,8 @@
 upstream/src/** -text diff linguist-vendored
 upstream/Internal/** -text diff linguist-vendored
 upstream/PROVENANCE -text
+
+# Modular C split from the snapshot by oracle/split.cs: stored byte for byte,
+# and collapsed by default in pull request diffs.
+oracle/*/*.c -text diff linguist-generated
+oracle/*/*.h -text diff linguist-generated
