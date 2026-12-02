@@ -5,31 +5,97 @@
 namespace Quiddity.Foundation;
 
 /// <summary>
-/// The foundation module's state for one compilation: what upstream keeps in
-/// global variables (the standard streams, the debugging log, the table of format
-/// escapes, and the object registry). A <c>CompilationContext</c> owns one of these.
+/// What a tool says about itself: upstream's <c>PROGRAM_NAME</c>, used in error
+/// messages and help, and the bibliographic data which inweb writes into each
+/// tool's <c>-version</c> text.
+/// </summary>
+public sealed record ToolIdentity(string ProgramName, string Title, string SemanticVersion, string VersionName, string BuildDate)
+{
+    /// <summary>An identity for code which is not a tool, such as tests.</summary>
+    public static ToolIdentity Unnamed { get; } = new("quiddity", "quiddity", "", "", "");
+}
+
+/// <summary>
+/// The foundation module's state for one run: what upstream keeps in global
+/// variables. A <c>CompilationContext</c> owns one of these.
 /// </summary>
 public sealed class FoundationModule
 {
     /// <summary>Starts the foundation, writing standard output and errors to the given streams.</summary>
-    public FoundationModule(TextStream stdOut, TextStream stdErr)
+    public FoundationModule(TextStream stdOut, TextStream stdErr, ToolIdentity? tool = null)
     {
         StdOut = stdOut;
         StdErr = stdErr;
+        Tool = tool ?? ToolIdentity.Unnamed;
+        Errors = new Errors(this);
+        DebuggingLog = new DebuggingLog(this);
+
+        Writers.RegisterWriter('f', Filenames.Writer);
+        Writers.RegisterWriter('p', Pathnames.Writer);
         Writers.RegisterWriter('v', VersionNumbers.Writer);
         Writers.RegisterWriter('S', Streams.Writer);
+
+        var home = Platform.GetEnv("HOME");
+        if (home is not null)
+        {
+            HomePath = Pathnames.FromText(Str.NewFromWideString(home));
+            if (HomePath is not null) HomePath.KnownToExist = true;
+        }
+
+        DebuggingLog.DeclareAspect(DebuggingLog.DebuggingLogInclusionsDA, "debugging log inclusions", false, false);
+        DebuggingLog.DeclareAspect(DebuggingLog.ShellUsageDA, "shell usage", false, false);
+        DebuggingLog.DeclareAspect(DebuggingLog.MemoryUsageDA, "memory usage", false, false);
+        DebuggingLog.DeclareAspect(DebuggingLog.TextFilesDA, "text files", false, false);
+
+        CommandLine = new CommandLine(this);
     }
 
-    /// <summary>Starts the foundation with the process's console as standard output and errors, in UTF-8.</summary>
-    public static FoundationModule ForConsole() => new(
-        Streams.OverStream(Console.OpenStandardOutput(), TextEncoding.Utf8, ownsStream: false),
-        Streams.OverStream(Console.OpenStandardError(), TextEncoding.Utf8, ownsStream: false));
+    /// <summary>
+    /// Starts the foundation for a tool run from the console. Any <c>-locale</c>
+    /// switch in <paramref name="args"/> is applied first, since it decides the
+    /// encoding of the console streams.
+    /// </summary>
+    public static FoundationModule ForConsole(ToolIdentity tool, IReadOnlyList<string> args)
+    {
+        var locales = new Locales();
+        for (var i = 0; i < args.Count - 1; i++)
+            if (args[i] == "-locale") locales.SetLocales(args[i + 1]);
+        var encoding = locales.Get(Locales.ConsoleLocale);
+        var f = new FoundationModule(
+            Streams.OverStream(Console.OpenStandardOutput(), encoding, ownsStream: false),
+            Streams.OverStream(Console.OpenStandardError(), encoding, ownsStream: false),
+            tool);
+        CommandLine.SetLocale(f, args);
+        return f;
+    }
+
+    public ToolIdentity Tool { get; }
+
+    /// <summary>The program's name, as used in error messages (upstream's <c>PROGRAM_NAME</c>).</summary>
+    public string ProgramName => Tool.ProgramName;
+
+    /// <summary>
+    /// The platform name used to choose platform-specific resources (upstream's
+    /// <c>PLATFORM_STRING</c>). This is the host by default; parity tests set it to
+    /// <c>linux</c>, the platform of the reference build.
+    /// </summary>
+    public string PlatformName { get; set; } = Platform.HostName;
 
     /// <summary>The table of format escapes, used by all formatted output.</summary>
     public Writers Writers { get; } = new();
 
     /// <summary>The registry of objects in creation order.</summary>
     public Memory Memory { get; } = new();
+
+    public Errors Errors { get; }
+
+    public DebuggingLog DebuggingLog { get; }
+
+    public Locales Locales { get; } = new();
+
+    public CommandLine CommandLine { get; }
+
+    public Time Time { get; } = new();
 
     /// <summary>Standard output (upstream's <c>STDOUT</c>).</summary>
     public TextStream StdOut { get; }
@@ -39,6 +105,49 @@ public sealed class FoundationModule
 
     /// <summary>The debugging log (upstream's <c>DL</c>), or null while no log is open.</summary>
     public TextStream? DebugLog { get; set; }
+
+    // ------------------------------------------------------------------------
+    // Locations
+
+    /// <summary>The user's home directory, from the <c>HOME</c> environment variable.</summary>
+    public Pathname? HomePath { get; }
+
+    /// <summary>Set by the <c>-at</c> switch, or by the tool, to say where it is installed.</summary>
+    public Pathname? InstallationPathOverride { get; set; }
+
+    /// <summary>
+    /// Where the tool is installed: as set by <c>-at</c>; else the directory holding the
+    /// executable (or its parent, if that directory is called <c>Tangled</c>); else the
+    /// directory in the environment variable <paramref name="variable"/>; else
+    /// <paramref name="defaultPath"/>. The answer is remembered.
+    /// </summary>
+    public Pathname? InstallationPath(string? variable, TextStream? defaultPath)
+    {
+        if (InstallationPathOverride is not null) return InstallationPathOverride;
+        var where = Platform.WhereAmI();
+        if (!string.IsNullOrEmpty(where))
+        {
+            var p = Filenames.Up(Filenames.FromText(Str.NewFromWideString(where)));
+            if (p is not null && Str.EqWideString(p.Intermediate, "Tangled")) p = p.PathnameOfParent;
+            InstallationPathOverride = p;
+            return p;
+        }
+        InstallationPathOverride = InstallationPathOf(variable, defaultPath);
+        return InstallationPathOverride;
+    }
+
+    public static Pathname? InstallationPathOf(string? variable, TextStream? defaultPath)
+    {
+        if (variable is not null)
+        {
+            var value = Platform.GetEnv(variable);
+            if (!string.IsNullOrEmpty(value)) return Pathnames.FromText(Str.NewFromWideString(value));
+        }
+        return defaultPath is null ? null : Pathnames.FromText(defaultPath);
+    }
+
+    // ------------------------------------------------------------------------
+    // Formatted output
 
     /// <summary>Formatted output to a stream (upstream's <c>WRITE_TO</c>).</summary>
     public void WriteTo(TextStream? stream, string format, params ReadOnlySpan<object?> args) =>
@@ -50,10 +159,42 @@ public sealed class FoundationModule
     /// <summary>Formatted output to the debugging log, if one is open (upstream's <c>LOG</c>).</summary>
     public void Log(string format, params ReadOnlySpan<object?> args) => Writers.Printf(DebugLog, format, args);
 
-    /// <summary>Flushes standard output and errors, as the C library does on exit.</summary>
+    /// <summary>Formatted output to the debugging log if the aspect is switched on (upstream's <c>LOGIF</c>).</summary>
+    public void LogIf(int aspect, string format, params ReadOnlySpan<object?> args)
+    {
+        if (DebuggingLog.AspectSwitchedOn(aspect)) Writers.Printf(DebugLog, format, args);
+    }
+
+    /// <summary>Ends the run normally: closes the debugging log and flushes the console streams.</summary>
     public void End()
     {
+        DebuggingLog.Close();
         Streams.Flush(StdOut);
         Streams.Flush(StdErr);
+    }
+
+    /// <summary>
+    /// The exit code for an exception which ended a run: a fatal error's own code, or
+    /// for an internal error, the code after reporting it as upstream does.
+    /// </summary>
+    public int ExitCodeFor(Exception e)
+    {
+        switch (e)
+        {
+            case FatalErrorException fatal:
+                return fatal.ExitCode;
+            case InternalErrorException internalError:
+                try
+                {
+                    Errors.InternalError(internalError.Message);
+                }
+                catch (FatalErrorException fatal)
+                {
+                    return fatal.ExitCode;
+                }
+                return 1;
+            default:
+                throw e;
+        }
     }
 }

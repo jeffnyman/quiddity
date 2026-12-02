@@ -65,7 +65,17 @@ Numbers are formatted by `CLibrary`, which emulates glibc's `printf` (flags, wid
 
 ## Errors
 
-`internal_error` throws `InternalErrorException`, which the tool's entry point reports before stopping. Upstream's behavior for undefined cases (out-of-range indexes, use after close) is not reproduced beyond what the port's own checks catch.
+- `internal_error` throws `InternalErrorException`. It can be raised anywhere, including code that has no module state at hand.
+- Fatal errors (`Errors::fatal` and friends) print their message through `FoundationModule.Errors` as upstream does, then throw `FatalErrorException` carrying the exit code. Nothing calls `exit` mid-run.
+- A tool's entry point catches both and calls `FoundationModule.ExitCodeFor`, which reports an internal error as upstream does and returns the code to exit with.
+- Upstream's behavior for undefined cases (out-of-range indexes, use after close) is not reproduced beyond what the port's own checks catch.
+
+## Tools and Platforms
+
+- **Tool identity.** `PROGRAM_NAME` and the `-version` text, which inweb writes into each tool, are a `ToolIdentity` passed to `FoundationModule`. The program name is what appears in messages: a Quiddity tool standing in for `inform7` uses the name `inform7` wherever that name reaches output, whatever its binary is called.
+- **Host facts** that cannot change during a run (folder-separator rules, the environment, file operations) are in the static `Platform` class.
+- **The platform name**, which selects platform-specific resources, is `FoundationModule.PlatformName`. It defaults to the host and parity tests set it to `linux`.
+- **Paths are written with `/` on every platform.** See CHANGES-FROM-UPSTREAM.md.
 
 ## Verifying Against Upstream
 

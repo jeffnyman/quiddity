@@ -10,8 +10,15 @@ This file documents how Quiddity differs from the standard versions of Inform 7,
 
 ## C# Port
 
-- **Foundation, in progress.** `src/Quiddity.Foundation` ports inweb's foundation module so far as text streams, formatted output, string manipulation, pattern matching, dictionaries, trees, text file reading, semantic version numbers, and the object registry. Linked lists and LIFO stacks are replaced by .NET's `List<T>` and `Stack<T>`; memory is managed by the .NET garbage collector, which keeps upstream's creation order and allocation IDs only for objects whose order can be observed; and module state lives in per-compilation objects instead of C globals. See [docs/architecture/porting-conventions.md](docs/architecture/porting-conventions.md). Observable behavior is unchanged.
+- **Foundation, in progress.** `src/Quiddity.Foundation` ports inweb's foundation module so far as text streams, formatted output, string manipulation, pattern matching, dictionaries, trees, text file reading, semantic version numbers, the object registry, pathnames and filenames, directory scanning, error messages, the debugging log, locales, command-line parsing, and the clock. Linked lists and LIFO stacks are replaced by .NET's `List<T>` and `Stack<T>`; memory is managed by the .NET garbage collector, which keeps upstream's creation order and allocation IDs only for objects whose order can be observed; and module state lives in per-compilation objects instead of C globals. See [docs/architecture/porting-conventions.md](docs/architecture/porting-conventions.md).
+- **File operations.** Copying, deleting, and synchronizing files and directories use .NET's file APIs on every platform, where upstream runs `cp`, `rm` and `rsync` through the shell on POSIX systems.
+- **Fatal errors** end the run by throwing an exception that the tool's entry point turns into the same exit code (2, or 1 after a custom internal-error handler), instead of calling `exit` mid-run.
 
 ## Behavior
 
-_None yet._ Until parity with the reference compiler is reached, Quiddity's output is intended to be identical to upstream's.
+Until parity with the reference compiler is reached, Quiddity's output is intended to be identical to upstream's on Linux, the platform of the reference build. The following differences concern other platforms, or cases where upstream's behavior is unspecified.
+
+- **Paths are written with `/` on every platform.** Upstream's Windows build writes `\`. Quiddity writes paths as the reference build does, so its output does not depend on the host; on Windows it still accepts `\` as a folder separator when reading paths.
+- **The platform locale is UTF-8 everywhere.** Upstream's Windows build defaults the shell and console encodings to ISO Latin-1. Either can still be chosen with `-locale`.
+- **Case-insensitive file opening** (used when looking for extensions) applies its matching on every platform; upstream skips it on Windows, whose file systems are case-insensitive anyway.
+- **Ties in sorted listings.** Where upstream sorts with `qsort` and names can compare equal ignoring case (directory listings, `-help` output), Quiddity breaks the tie by code point, so the order is always deterministic.
