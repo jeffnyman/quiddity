@@ -1,0 +1,99 @@
+  Code     Primitive           Signature
+     1     !plus               val val -> val
+     2     !minus              val val -> val
+     3     !unaryminus         val -> val
+     4     !times              val val -> val
+     5     !divide             val val -> val
+     6     !modulo             val val -> val
+     7     !bitwiseand         val val -> val
+     8     !bitwiseor          val val -> val
+     9     !bitwisenot         val -> val
+     a     !sequential         val val -> val
+     b     !ternarysequential  val val val -> val
+     c     !random             val -> val
+     d     !store              ref val -> val
+     e     !preincrement       ref -> val
+     f     !postincrement      ref -> val
+    10     !predecrement       ref -> val
+    11     !postdecrement      ref -> val
+    12     !setbit             ref val -> void
+    13     !clearbit           ref val -> void
+    14     !push               val -> void
+    15     !pull               ref -> void
+    16     !lookup             val val -> val
+    17     !lookupbyte         val val -> val
+    18     !propertyarray      val val val -> val
+    19     !propertylength     val val val -> val
+    1a     !propertyexists     val val val -> val
+    1b     !propertyvalue      val val val -> val
+    1c     !move               val val -> void
+    1d     !remove             val -> void
+    1e     !child              val -> val
+    1f     !children           val -> val
+    20     !sibling            val -> val
+    21     !parent             val -> val
+    22     !metaclass          val -> val
+    23     !not                val -> val
+    24     !and                val val -> val
+    25     !or                 val val -> val
+    26     !eq                 val val -> val
+    27     !ne                 val val -> val
+    28     !gt                 val val -> val
+    29     !ge                 val val -> val
+    2a     !lt                 val val -> val
+    2b     !le                 val val -> val
+    2c     !ofclass            val val -> val
+    2d     !in                 val val -> val
+    2e     !notin              val val -> val
+    2f     !alternative        val val -> val
+    30     !enableprinting     void -> void
+    31     !font               val -> void
+    32     !style              val -> void
+    33     !print              val -> void
+    34     !printnl            void -> void
+    35     !printchar          val -> void
+    36     !printobj           val -> void
+    37     !printnumber        val -> void
+    38     !printdword         val -> void
+    39     !printstring        val -> void
+    3a     !box                val -> void
+    3b     !spaces             val -> void
+    3c     !if                 val code -> void
+    3d     !ifdebug            code -> void
+    3e     !ifstrict           code -> void
+    3f     !ifelse             val code code -> void
+    40     !while              val code -> void
+    41     !do                 val code -> void
+    42     !for                val val val code -> void
+    43     !objectloop         ref val val code -> void
+    44     !objectloopx        ref val code -> void
+    45     !break              void -> void
+    46     !continue           void -> void
+    47     !switch             val code -> void
+    48     !case               val code -> void
+    49     !alternativecase    val val -> val
+    4a     !default            code -> void
+    4b     !return             val -> void
+    4c     !jump               lab -> void
+    4d     !quit               void -> void
+    4e     !restore            lab -> void
+    4f     !indirect0v         val -> void
+    50     !indirect1v         val val -> void
+    51     !indirect2v         val val val -> void
+    52     !indirect3v         val val val val -> void
+    53     !indirect4v         val val val val val -> void
+    54     !indirect5v         val val val val val val -> void
+    55     !indirect6v         val val val val val val val -> void
+    56     !indirect0          val -> val
+    57     !indirect1          val val -> val
+    58     !indirect2          val val val -> val
+    59     !indirect3          val val val val -> val
+    5a     !indirect4          val val val val val -> val
+    5b     !indirect5          val val val val val val -> val
+    5c     !indirect6          val val val val val val val -> val
+    5d     !message0           val val -> val
+    5e     !message1           val val val -> val
+    5f     !message2           val val val val -> val
+    60     !message3           val val val val val -> val
+    61     !externalcall       val val -> val
+exit 0

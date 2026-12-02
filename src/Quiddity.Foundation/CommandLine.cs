@@ -514,17 +514,16 @@ public sealed class CommandLine
             }
         }
 
-        var table = new List<CommandLineSwitch>(helpOn.ClsList);
+        var list = new List<CommandLineSwitch>(helpOn.ClsList);
         if (helpOn != EmptySubcommand)
-            table.AddRange(EmptySubcommand.ClsList.Where(c => c.SwitchGroup == FoundationClsg));
-        if (table.Count == 0) return;
-        var max = table.Max(c => Str.Len(c.SwitchName));
-        // Upstream sorts with qsort; ties (sort names equal but for case) are broken by code point here.
-        table.Sort(static (a, b) =>
-        {
-            var c = Str.CmpInsensitive(a.SwitchSortName, b.SwitchSortName);
-            return c != 0 ? c : Str.Cmp(a.SwitchSortName, b.SwitchSortName);
-        });
+            list.AddRange(EmptySubcommand.ClsList.Where(c => c.SwitchGroup == FoundationClsg));
+        if (list.Count == 0) return;
+        var max = list.Max(c => Str.Len(c.SwitchName));
+        // Upstream sorts with qsort, so ties (sort names equal but for case) keep the
+        // order the reference platform's qsort gives them.
+        var sorted = list.ToArray();
+        QSort.Sort(sorted, static (a, b) => Str.CmpInsensitive(a.SwitchSortName, b.SwitchSortName));
+        var table = new List<CommandLineSwitch>(sorted);
 
         var newParaNeeded = false;
         ShowOptions(output, table, NoClsg, max, ref newParaNeeded);

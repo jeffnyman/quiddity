@@ -1,0 +1,38 @@
+BEGIN generation for VM 0
+variables:
+constant VERB_DIRECTIVE_DIVIDER form=1 = 1
+constant VERB_DIRECTIVE_RESULT form=1 = 2
+Constant DEBUG;
+Constant Badger = 12;
+[ Falsity; return false; ];
+[ Demo x y; return x+y; ];
+Array XA --> 2 4 56;
+Array XB--> (71 + 3);
+Array XC -> 17 91;
+Array XD-> 8 6;
+Array XE table 2 3 4 5;
+Array XF buffer 6 7 8 9;
+Constant Bodger $$10011101;
+Constant Budger $7fe2  ;
+Global nitwit = 2;
+Default Bodger = 77;
+Default Bydger = 777;
+#Stub Banana 2;
+#Stub Peach 0;
+Attribute marmorial;
+Property density;
+Fake_action PluralFound;
+Object thedark "(darkness object)";
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1

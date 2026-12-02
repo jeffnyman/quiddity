@@ -1,0 +1,12 @@
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 8: conditional compilation wrongly structured: #ifnot at top level
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 9: conditional compilation wrongly structured: too many #endif
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 10: conditional compilation wrongly structured: too many #endif
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 11: conditional compilation is too difficult: #iftrue on 'WORDSIZE~=4' (can only test SYMBOL == DECIMALVALUE, or >, <, >=, <=, where the DECIMALVALUE is non-negative, and even then only for a few symbols, of which 'WORDSIZE' is the most useful)
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 14: conditional compilation is too difficult: #iftrue on 'NOSUCH==4' (can only test SYMBOL == DECIMALVALUE, or >, <, >=, <=, where the DECIMALVALUE is non-negative, and even then only for a few symbols, of which 'WORDSIZE' is the most useful)
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 17: #iftrue, #iffalse, #ifdef and #ifndef should not be used with kit configuration values such as 'Kit`SOMETHING_CFGF', since those values are not known when the kit is being compiled: use regular 'if (S)' or 'if (S == V)'
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 19: #iftrue, #iffalse, #ifdef and #ifndef should not be used with kit configuration values such as 'Kit`VALUE_CFGV', since those values are not known when the kit is being compiled: use regular 'if (S)' or 'if (S == V)'
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 19: conditional compilation is too difficult: #iftrue on 'Kit`VALUE_CFGV==2' (can only test SYMBOL == DECIMALVALUE, or >, <, >=, <=, where the DECIMALVALUE is non-negative, and even then only for a few symbols, of which 'WORDSIZE' is the most useful)
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 25: conditional compilation wrongly structured: too many nested #ifdef or #iftrue
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 26: conditional compilation wrongly structured: too many nested #ifdef or #iftrue
+inter: kits/RccErrorKit/Sections/Bad Conditionals.i6t, line 26: conditional compilation wrongly structured: not enough #endif
+exit 1

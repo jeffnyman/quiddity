@@ -66,3 +66,14 @@ tests/Quiddity.Bytecode.Tests/Data/constructs/kits/*.interb binary
 # lengths) and its transcripts, compared byte for byte.
 tests/Quiddity.Bytecode.Tests/Data/schemas-corpus.txt -text diff
 tests/Quiddity.Bytecode.Tests/Data/schemas-*oracle.txt -text diff
+
+# The qsort probe's transcript, compared line by line.
+tests/Quiddity.Foundation.Tests/Data/qsort-oracle.txt -text diff
+
+# The pipeline tests' data (command-line transcripts and the pipelines they run, the
+# Vanilla probe's inputs and transcripts, a story's Inter and its inventories), read
+# and compared byte for byte; compressed files and binary Inter are binary.
+tests/Quiddity.Pipeline.Tests/Data/** -text diff
+tests/Quiddity.Pipeline.Tests/Data/**/*.gz binary
+tests/Quiddity.Pipeline.Tests/Data/**/*.interb binary
+tests/Quiddity.Pipeline.Tests/Data/**/*.br binary

@@ -1,0 +1,494 @@
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _module
+packagetype _submodule
+packagetype _response
+packagetype _rulebook
+packagetype _rule
+packagetype _activity
+packagetype _action
+packagetype _property
+packagetype _relation
+packagetype _table
+packagetype _table_column
+packagetype _table_column_usage
+packagetype _action_history_condition
+packagetype _past_condition
+packagetype _use_option
+packagetype _verb
+packagetype _modal_verb
+packagetype _verb_form
+packagetype _preposition
+packagetype _adjective
+packagetype _derived_kind
+packagetype _kind
+packagetype _instance
+packagetype _test
+packagetype _named_action_pattern
+packagetype _variable
+packagetype _equation
+packagetype _heading
+packagetype _multiplication_rule
+packagetype _function
+#Origins:
+#Pragmas:
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+package main _plain
+	package architectural _linkage
+		constant CHARSIZE = 4
+		constant WORDSIZE = 4
+		constant NULL = 0xffffffff
+		constant WORD_HIGHBIT = 0x80000000
+		constant WORD_NEXTTOHIGHBIT = 0x40000000
+		constant IMPROBABLE_VALUE = 0xdeadce11
+		constant MAX_POSITIVE_NUMBER = 2147483647
+		constant MIN_NEGATIVE_NUMBER = -2147483648
+		constant TARGET_GLULX = 1
+	package generic _module
+		package texts _submodule
+			constant lit = /main/synoptic/text/alphabetised_text_3
+			constant lit_1 = /main/synoptic/text/alphabetised_text_4
+		typename text_literal = struct int32 unchecked
+	package story _module
+		package texts _submodule
+			constant lit = /main/synoptic/text/alphabetised_text_2
+			constant lit_1 = /main/synoptic/text/alphabetised_text_3
+			constant lit_2 = /main/synoptic/text/alphabetised_text_3
+		package more _submodule
+			constant lit = /main/synoptic/text/alphabetised_text_2
+			constant lit_1 = /main/synoptic/text/alphabetised_text_2
+	package extra _module
+		package texts _submodule
+			constant lit = /main/synoptic/text/alphabetised_text_0
+			constant lit_1 = /main/synoptic/text/alphabetised_text_1
+	package synoptic _module
+		package actions _submodule
+			package DB_Action_Details_fn _function
+				package call _code __translation="DB_Action_Details"
+					local act
+					local n
+					local s
+					local for_say
+					code
+						inv !switch
+							val act
+							code
+			constant CCOUNT_ACTION_NAME = 0
+			constant AD_RECORDS = 0
+		package activities _submodule
+			constant (list of unchecked) Activity_after_rulebooks = { }
+			constant (list of unchecked) Activity_before_rulebooks = { }
+			constant (list of unchecked) Activity_for_rulebooks = { }
+			constant (list of unchecked) activity_var_creators = { }
+			constant (list of unchecked) Activity_flags = bytes{ }
+		package chronology _submodule
+			package test_fn _function
+				package call _code __translation="TestSinglePastState"
+					local past_flag
+					local pt
+					local turn_end
+					local wanted
+					local old
+					local new
+					local trips
+					local consecutives
+					code
+						inv !return
+							val 0
+			constant NO_PAST_TENSE_CONDS = 0
+			constant NO_PAST_TENSE_ACTIONS = 0
+			constant (list of unchecked) TimedEventsTable = bounded { 0, 0 }
+			constant (list of unchecked) TimedEventTimesTable = bounded { 0, 0 }
+			constant (list of unchecked) PastActionsI6Routines = { 0, 0 }
+		package conjugations _submodule
+			constant (list of unchecked) TableOfVerbs = { 0 }
+		package dialogue _submodule
+			constant (list of unchecked) TableOfDialogueBeats = { 0, 0 }
+			constant NO_DIALOGUE_BEATS = 0
+			constant (list of unchecked) TableOfDialogueLines = { 0, 0 }
+			constant NO_DIALOGUE_LINES = 0
+			constant (list of unchecked) TableOfDialogueChoices = { 0, 0 }
+			constant NO_DIALOGUE_CHOICES = 0
+		package extensions _submodule
+			package showextensionversions_fn _function
+				package call _code __translation="ShowExtensionVersions"
+					code
+			package showfullextensionversions_fn _function
+				package call _code __translation="ShowFullExtensionVersions"
+					code
+			package showoneextension_fn _function
+				package call _code __translation="ShowOneExtension"
+					local id
+					code
+		package instances _submodule
+			package showmeinstancedetails_fn _function
+				package call _code __translation="ShowMeInstanceDetails"
+					local which
+					local na
+					local t_0
+					code
+						inv !return
+							val na
+		package kinds _submodule
+			package defaultvaluefinder_fn _function
+				package call _code __translation="DefaultValueFinder"
+					local k
+					code
+						inv !return
+							val 0
+			package printkindname_fn _function
+				package call _code __translation="I7_Kind_Name"
+					local k
+					code
+			package showmekinddetails_fn _function
+				package call _code __translation="ShowMeKindDetails"
+					local which
+					local na
+					local t_0
+					code
+						inv !return
+							val na
+			constant BASE_KIND_HWM = 2
+			constant (list of unchecked) KindMetadata = { 0, 0 }
+			constant RUCKSACK_CLASS = 0
+			constant (list of unchecked) KindHierarchy = { 0, 0 }
+		package multimedia _submodule
+			constant (list of unchecked) ResourceIDsOfFigures = { 0, 0 }
+			constant (list of unchecked) ResourceIDsOfSounds = { 0, 0 }
+			constant NO_EXTERNAL_FILES = 0
+			constant (list of unchecked) TableOfExternalFiles = { 0, 0 }
+			constant NO_INTERNAL_FILES = 0
+			constant (list of unchecked) TableOfInternalFiles = { 0, 0 }
+		package properties _submodule
+			constant CCOUNT_PROPERTY = 0
+		package relations _submodule
+			package creator_fn _function
+				package call _code __translation="CreateDynamicRelations"
+					code
+			package iterator_fn _function
+				package call _code __translation="IterateRelations"
+					local callback
+					code
+			package property_fn _function
+				package call _code __translation="RProperty"
+					local obj
+					local cl
+					local pr
+					code
+						inv !if
+							inv !ofclass
+								val obj
+								val cl
+							code
+								inv !return
+									inv !propertyvalue
+										val /main/connectors/_plug_OBJECT_TY
+										val obj
+										val pr
+						inv !return
+							val 0
+			constant CCOUNT_BINARY_PREDICATE = 0
+		package rulebooks _submodule
+			package slow_lookup_fn _function
+				package call _code __translation="MStack_GetRBVarCreator"
+					local rb
+					code
+						inv !return
+							inv !lookup
+								val /main/synoptic/rulebooks/rulebook_var_creators
+								val rb
+			constant NUMBER_RULEBOOKS_CREATED = 0
+			constant (list of unchecked) RulebookNames = { }
+			constant (list of unchecked) rulebook_var_creators = { }
+			constant (list of unchecked) rulebooks_array = { 0 }
+		package rules _submodule
+			package print_fn _function
+				package call _code __translation="RulePrintingRule"
+					local R
+					code
+						inv !ifelse
+							inv !and
+								inv !ge
+									val R
+									val 0
+								inv !lt
+									val R
+									val 0
+							code
+								inv !printstring
+									inv !lookup
+										val /main/synoptic/rulebooks/RulebookNames
+										val R
+							code
+								inv !print
+									val "(nameless rule at address "
+								inv !printnumber
+									val R
+								inv !print
+									val ")"
+		package responses _submodule
+			package print_fn _function
+				package call _code __translation="PrintResponse"
+					local R
+					code
+			constant NO_RESPONSES = 0
+			constant (list of unchecked) ResponseTexts = { 0, 0 }
+			constant (list of unchecked) ResponseDivisions = { 0, 0, 0 }
+		package scenes _submodule
+			package show_scene_status_fn _function
+				package call _code __translation="ShowSceneStatus"
+					code
+			package detect_scene_change_fn _function
+				package call _code __translation="DetectSceneChange"
+					local chs
+					code
+						.Again
+						inv !return
+							val 0
+						.CScene
+						inv !if
+							inv !gt
+								val chs
+								val 20
+							code
+								inv !print
+									val ">--> The scene change machinery is stuck.\n"
+								inv !return
+									val 1
+						inv !preincrement
+							ref chs
+						inv !jump
+							lab .Again
+		package tables _submodule
+			package print_fn _function
+				package call _code __translation="PrintTableName"
+					local T
+					code
+						inv !switch
+							val T
+							code
+								inv !case
+									val /main/connectors/_plug_TheEmptyTable
+									code
+										inv !print
+											val "(the empty table)"
+										inv !return
+											val 1
+								inv !default
+									code
+										inv !print
+											val "** No such table **"
+										inv !return
+											val 1
+			constant (list of unchecked) TableOfTables = { /main/connectors/_plug_TheEmptyTable, 0, 0 }
+			constant (list of unchecked) TB_Blanks = bytes{ 0, 0 }
+			constant RANKING_TABLE = 0
+		package table_columns _submodule
+			package weak_kind_ID_of_column_entry_fn _function
+				package call _code __translation="TC_KOV"
+					local tc
+					local unk
+					code
+						inv !switch
+							val tc
+							code
+						inv !return
+							val unk
+		package tests _submodule
+			package TestScriptSub_fn _function
+				package call _code __translation="TestScriptSub"
+					code
+						inv !print
+							val ">--> No test scripts exist for this game.\n"
+		package use_options _submodule
+			package test_fn _function
+				package call _code __translation="TestUseOption"
+					local UO
+					code
+						inv !return
+							val 0
+			package print_fn _function
+				package call _code __translation="PrintUseOption"
+					local UO
+					code
+						inv !switch
+							val UO
+							code
+			constant NO_USE_OPTIONS = 0
+			constant (list of unchecked) USE_OPTION_VALUES = { 0, 0 }
+		package text _submodule
+			constant (/main/generic/text_literal) alphabetised_text_0 = ""
+			constant (/main/generic/text_literal) alphabetised_text_1 = "Beta"
+			constant (/main/generic/text_literal) alphabetised_text_2 = "alpha"
+			constant (/main/generic/text_literal) alphabetised_text_3 = "beta"
+			constant (/main/generic/text_literal) alphabetised_text_4 = "gamma"
+	package connectors _linkage
+		plug _plug_OBJECT_TY ~~> "OBJECT_TY"
+		plug _plug_TheEmptyTable ~~> "TheEmptyTable"
+		socket ActionCoding ~~> /main/synoptic/actions/ActionCoding
+		socket ActionData ~~> /main/synoptic/actions/ActionData
+		socket ActionHappened ~~> /main/synoptic/actions/ActionHappened
+		socket AD_RECORDS ~~> /main/synoptic/actions/AD_RECORDS
+		socket CCOUNT_ACTION_NAME ~~> /main/synoptic/actions/CCOUNT_ACTION_NAME
+		socket DB_Action_Details ~~> /main/synoptic/actions/DB_Action_Details_fn/call
+		socket Activity_after_rulebooks ~~> /main/synoptic/activities/Activity_after_rulebooks
+		socket Activity_before_rulebooks ~~> /main/synoptic/activities/Activity_before_rulebooks
+		socket Activity_for_rulebooks ~~> /main/synoptic/activities/Activity_for_rulebooks
+		socket activity_var_creators ~~> /main/synoptic/activities/activity_var_creators
+		socket Activity_flags ~~> /main/synoptic/activities/Activity_flags
+		socket TimedEventsTable ~~> /main/synoptic/chronology/TimedEventsTable
+		socket TimedEventTimesTable ~~> /main/synoptic/chronology/TimedEventTimesTable
+		socket PastActionsI6Routines ~~> /main/synoptic/chronology/PastActionsI6Routines
+		socket NO_PAST_TENSE_CONDS ~~> /main/synoptic/chronology/NO_PAST_TENSE_CONDS
+		socket NO_PAST_TENSE_ACTIONS ~~> /main/synoptic/chronology/NO_PAST_TENSE_ACTIONS
+		socket TestSinglePastState ~~> /main/synoptic/chronology/test_fn/call
+		socket TableOfVerbs ~~> /main/synoptic/conjugations/TableOfVerbs
+		socket TableOfDialogueBeats ~~> /main/synoptic/dialogue/TableOfDialogueBeats
+		socket TableOfDialogueLines ~~> /main/synoptic/dialogue/TableOfDialogueLines
+		socket TableOfDialogueChoices ~~> /main/synoptic/dialogue/TableOfDialogueChoices
+		socket NO_DIALOGUE_BEATS ~~> /main/synoptic/dialogue/NO_DIALOGUE_BEATS
+		socket NO_DIALOGUE_LINES ~~> /main/synoptic/dialogue/NO_DIALOGUE_LINES
+		socket NO_DIALOGUE_CHOICES ~~> /main/synoptic/dialogue/NO_DIALOGUE_CHOICES
+		socket ShowExtensionVersions ~~> /main/synoptic/extensions/showextensionversions_fn/call
+		socket ShowFullExtensionVersions ~~> /main/synoptic/extensions/showfullextensionversions_fn/call
+		socket ShowOneExtension ~~> /main/synoptic/extensions/showoneextension_fn/call
+		socket ShowMeInstanceDetails ~~> /main/synoptic/instances/showmeinstancedetails_fn/call
+		socket BASE_KIND_HWM ~~> /main/synoptic/kinds/BASE_KIND_HWM
+		socket DefaultValueFinder ~~> /main/synoptic/kinds/defaultvaluefinder_fn/call
+		socket I7_Kind_Name ~~> /main/synoptic/kinds/printkindname_fn/call
+		socket ShowMeKindDetails ~~> /main/synoptic/kinds/showmekinddetails_fn/call
+		socket RUCKSACK_CLASS ~~> /main/synoptic/kinds/RUCKSACK_CLASS
+		socket KindHierarchy ~~> /main/synoptic/kinds/KindHierarchy
+		socket KindMetadata ~~> /main/synoptic/kinds/KindMetadata
+		socket ResourceIDsOfFigures ~~> /main/synoptic/multimedia/ResourceIDsOfFigures
+		socket ResourceIDsOfSounds ~~> /main/synoptic/multimedia/ResourceIDsOfSounds
+		socket NO_EXTERNAL_FILES ~~> /main/synoptic/multimedia/NO_EXTERNAL_FILES
+		socket NO_INTERNAL_FILES ~~> /main/synoptic/multimedia/NO_INTERNAL_FILES
+		socket TableOfExternalFiles ~~> /main/synoptic/multimedia/TableOfExternalFiles
+		socket TableOfInternalFiles ~~> /main/synoptic/multimedia/TableOfInternalFiles
+		socket CCOUNT_PROPERTY ~~> /main/synoptic/properties/CCOUNT_PROPERTY
+		socket CreateDynamicRelations ~~> /main/synoptic/relations/creator_fn/call
+		socket CCOUNT_BINARY_PREDICATE ~~> /main/synoptic/relations/CCOUNT_BINARY_PREDICATE
+		socket IterateRelations ~~> /main/synoptic/relations/iterator_fn/call
+		socket RProperty ~~> /main/synoptic/relations/property_fn/call
+		socket NUMBER_RULEBOOKS_CREATED ~~> /main/synoptic/rulebooks/NUMBER_RULEBOOKS_CREATED
+		socket rulebook_var_creators ~~> /main/synoptic/rulebooks/rulebook_var_creators
+		socket MStack_GetRBVarCreator ~~> /main/synoptic/rulebooks/slow_lookup_fn/call
+		socket rulebooks_array ~~> /main/synoptic/rulebooks/rulebooks_array
+		socket RulebookNames ~~> /main/synoptic/rulebooks/RulebookNames
+		socket RulePrintingRule ~~> /main/synoptic/rules/print_fn/call
+		socket ResponseDivisions ~~> /main/synoptic/responses/ResponseDivisions
+		socket ResponseTexts ~~> /main/synoptic/responses/ResponseTexts
+		socket NO_RESPONSES ~~> /main/synoptic/responses/NO_RESPONSES
+		socket PrintResponse ~~> /main/synoptic/responses/print_fn/call
+		socket ShowSceneStatus ~~> /main/synoptic/scenes/show_scene_status_fn/call
+		socket DetectSceneChange ~~> /main/synoptic/scenes/detect_scene_change_fn/call
+		socket PrintTableName ~~> /main/synoptic/tables/print_fn/call
+		socket TableOfTables ~~> /main/synoptic/tables/TableOfTables
+		socket TB_Blanks ~~> /main/synoptic/tables/TB_Blanks
+		socket RANKING_TABLE ~~> /main/synoptic/tables/RANKING_TABLE
+		socket TC_KOV ~~> /main/synoptic/table_columns/weak_kind_ID_of_column_entry_fn/call
+		socket TestScriptSub ~~> /main/synoptic/tests/TestScriptSub_fn/call
+		socket NO_USE_OPTIONS ~~> /main/synoptic/use_options/NO_USE_OPTIONS
+		socket TestUseOption ~~> /main/synoptic/use_options/test_fn/call
+		socket PrintUseOption ~~> /main/synoptic/use_options/print_fn/call
+		socket USE_OPTION_VALUES ~~> /main/synoptic/use_options/USE_OPTION_VALUES

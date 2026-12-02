@@ -1,0 +1,15 @@
+  Code     Annotation              Type of value
+     1     __assimilated           none (boolean)
+     2     __fake_action           none (boolean)
+     3     __object                none (boolean)
+     4     __private               none (boolean)
+     5     __keeping               none (boolean)
+     6     __array_address         integer
+     7     __global_offset         integer
+     8     __object_kind_counter   integer
+     9     __append                text
+     a     __inner_property_name   text
+     b     __translation           text
+     c     __replacing             text
+     d     __my                    text
+exit 0

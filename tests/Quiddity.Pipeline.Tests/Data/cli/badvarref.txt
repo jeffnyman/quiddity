@@ -1,0 +1,3 @@
+inter: no such pipeline variable as '*nope'
+inter: *nope: can't open inter file
+exit 1

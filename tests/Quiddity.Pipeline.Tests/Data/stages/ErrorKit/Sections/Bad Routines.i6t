@@ -1,0 +1,13 @@
+Bad Routines.
+
+Routines which are not allowed.
+
+@h Routines.
+
+=
+[ 9Lives; rtrue; ];
+[ Locals 1x y-z; rtrue; ];
+#Stub;
+[ Okay; return 1 + ; ];
+Constant QUOTE_MARK = '\'';
+Constant AFTER_QUOTE = 1;

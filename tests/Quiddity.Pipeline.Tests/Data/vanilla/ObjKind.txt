@@ -1,0 +1,27 @@
+BEGIN generation for VM 0
+variables:
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+kind K_object weak=0 of-object=0 with-properties=0
+end kind K_object
+kind K_fruit weak=0 of-object=1 with-properties=0
+end kind K_fruit
+kind K_citrus_fruit weak=0 of-object=1 with-properties=0
+end kind K_citrus_fruit
+kind K_stone weak=0 of-object=1 with-properties=0
+end kind K_stone
+kind K_feldspar weak=0 of-object=1 with-properties=0
+end kind K_feldspar
+kind K_mica weak=0 of-object=1 with-properties=0
+end kind K_mica

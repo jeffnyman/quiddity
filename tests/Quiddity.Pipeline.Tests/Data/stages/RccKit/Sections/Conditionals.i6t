@@ -1,0 +1,72 @@
+Conditionals.
+
+Conditional compilation.
+
+@h Ifdef.
+
+=
+Constant ALPHA = 1;
+#Ifdef ALPHA;
+Constant BETA = 2;
+#Ifnot;
+Constant GAMMA = 3;
+#Endif;
+#Ifndef ALPHA;
+Constant DELTA = 4;
+#Endif;
+#Ifndef BETA;
+Constant EPSILON = 5;
+#Ifnot;
+Constant ZETA = 6;
+#Endif;
+#Ifdef GAMMA;
+Constant ETA = 7;
+#Endif;
+#Ifdef DEBUG;
+Constant DEBUGGING = 1;
+#Ifnot;
+Constant DEBUGGING = 0;
+#Endif;
+#Ifdef TARGET_ZCODE;
+Constant ZC = 1;
+#Endif;
+#Ifdef TARGET_GLULX;
+Constant GL = 1;
+#Endif;
+#Iftrue WORDSIZE == 4;
+Constant W4 = 1;
+#Endif;
+#Iftrue WORDSIZE == 2;
+Constant W2 = 1;
+#Endif;
+#Iftrue WORDSIZE >= 3;
+Constant WGE3 = 1;
+#Endif;
+#Iftrue WORDSIZE > 2;
+Constant WGT2 = 1;
+#Endif;
+#Iftrue WORDSIZE <= 2;
+Constant WLE2 = 1;
+#Endif;
+#Iftrue WORDSIZE < 4;
+Constant WLT4 = 1;
+#Endif;
+#Ifdef ALPHA;
+#Ifndef ALPHA;
+Constant NESTED1 = 1;
+#Ifnot;
+Constant NESTED2 = 2;
+#Ifdef BETA;
+[ NestedRoutine; return BETA; ];
+#Endif;
+#Endif;
+#Endif;
+#Ifndef ALPHA;
+[ Hidden; rtrue; ];
+Global hidden_g = 1;
+Array hidden_a --> 1 2;
+#Endif;
+Default ALPHA 3;
+#Ifdef ALPHA;
+Constant AFTER_DEFAULT = 1;
+#Endif;

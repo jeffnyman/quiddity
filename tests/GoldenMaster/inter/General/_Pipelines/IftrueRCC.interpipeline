@@ -1,0 +1,4 @@
+read <- *in
+parse-insertions
+resolve-conditional-compilation
+generate text -> *out

@@ -1,0 +1,6 @@
+new
+load-kit-source <- *kit
+parse-insertions
+resolve-conditional-compilation
+compile-splats
+generate text -> *out

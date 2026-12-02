@@ -1,0 +1,55 @@
+inter: Prepare.intert, line 6: bad inter line
+>--> splat CONSTANT &"Constant DEBUG;\n"
+inter: Prepare.intert, line 7: bad inter line
+>--> splat CONSTANT &"Constant Badger = 12;\n"
+inter: Prepare.intert, line 8: bad inter line
+>--> splat ROUTINE &"[ Falsity; return false; ];\n"
+inter: Prepare.intert, line 9: bad inter line
+>--> splat ROUTINE &"[ Demo x y; return x+y; ];\n"
+inter: Prepare.intert, line 10: bad inter line
+>--> splat ARRAY &"Array XA --> 2 4 56;\n"
+inter: Prepare.intert, line 11: bad inter line
+>--> splat ARRAY &"Array XB--> (71 + 3);\n"
+inter: Prepare.intert, line 12: bad inter line
+>--> splat ARRAY &"Array XC -> 17 91;\n"
+inter: Prepare.intert, line 13: bad inter line
+>--> splat ARRAY &"Array XD-> 8 6;\n"
+inter: Prepare.intert, line 14: bad inter line
+>--> splat ARRAY &"Array XE table 2 3 4 5;\n"
+inter: Prepare.intert, line 15: bad inter line
+>--> splat ARRAY &"Array XF buffer 6 7 8 9;\n"
+inter: Prepare.intert, line 16: bad inter line
+>--> splat CONSTANT &"Constant Bodger $$10011101;\n"
+inter: Prepare.intert, line 17: bad inter line
+>--> splat CONSTANT &"Constant Budger $7fe2  ;\n"
+inter: Prepare.intert, line 18: bad inter line
+>--> splat GLOBAL &"Global nitwit = 2;\n"
+inter: Prepare.intert, line 19: bad inter line
+>--> splat DEFAULT &"Default Bodger = 77;\n"
+inter: Prepare.intert, line 20: bad inter line
+>--> splat DEFAULT &"Default Bydger = 777;\n"
+inter: Prepare.intert, line 21: bad inter line
+>--> splat STUB &"#Stub Banana 2;\n"
+inter: Prepare.intert, line 22: bad inter line
+>--> splat STUB &"#Stub Peach 0;\n"
+inter: Prepare.intert, line 23: bad inter line
+>--> splat ATTRIBUTE &"Attribute marmorial;\n"
+inter: Prepare.intert, line 24: bad inter line
+>--> splat PROPERTY &"Property density;\n"
+BEGIN generation for VM 0
+variables:
+constant VERB_DIRECTIVE_DIVIDER form=1 = 1
+constant VERB_DIRECTIVE_RESULT form=1 = 2
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1

@@ -1,0 +1,22 @@
+Grammar.
+
+Command grammar.
+
+@h Verbs.
+
+=
+Verb 'take' 'get' * noun -> Take
+	* 'off' noun -> Disrobe
+	* multi -> Take;
+Verb meta 'score' * -> Score;
+Verb 'put' * multiexcept 'in' noun -> Insert
+	* held 'on' noun -> PutOn reverse
+	* noun=NounRoutine -> Examine
+	* scope=ScopeRoutine -> Examine
+	* creature topic -> Ask
+	* special -> Special
+	* number -> Number
+	* multiheld -> Drop
+	* multiinside 'from' noun -> Remove
+	* 'a'/'b' noun -> Take;
+Verb 'take' * 'inventory' -> Inv;

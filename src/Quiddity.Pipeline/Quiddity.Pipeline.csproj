@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Pipeline</RootNamespace>
+    <Description>Port of the pipeline, final and index modules of Inform 7: pipelines of stages working on Inter trees, the generation of final code from Inter, and the index.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Pipeline.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Arch\Quiddity.Arch.csproj" />
+    <ProjectReference Include="..\Quiddity.Words\Quiddity.Words.csproj" />
+    <ProjectReference Include="..\Quiddity.Html\Quiddity.Html.csproj" />
+    <ProjectReference Include="..\Quiddity.Literate\Quiddity.Literate.csproj" />
+    <ProjectReference Include="..\Quiddity.Bytecode\Quiddity.Bytecode.csproj" />
+  </ItemGroup>
+
+</Project>

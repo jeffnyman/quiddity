@@ -1,0 +1,33 @@
+  Code     Construct           Syntax
+     1     comment             #ANY
+     2     constant            constant MINTOKENS = TOKENS
+     3     insert              insert TEXT TEXT TEXT NUMBER
+     4     instance            instance TOKEN TOKENS
+     5     nop                 
+     6     origin              origin @IDENTIFIER TEXT
+     7     package             package TOKENS _IDENTIFIER
+     8     packagetype         packagetype _IDENTIFIER
+     9     permission          permission for IDENTIFIER to have IDENTIFIER OPTIONALIDENTIFIER
+     a     pragma              pragma IDENTIFIER TEXT
+     b     primitive           primitive !IDENTIFIER TOKENS -> TOKEN
+     c     property            property TOKENS
+     d     propertyvalue       propertyvalue IDENTIFIER of IDENTIFIER = TOKENS
+     e     provenance          provenance ANY
+     f     typename            typename IDENTIFIER TOKEN TOKENS
+    10     variable            variable TOKENS = TOKENS
+    11     assembly            assembly TOKEN
+    12     cast                cast IDENTIFIER <- IDENTIFIER
+    13     code                code
+    14     evaluation          evaluation
+    15     inv                 inv TOKEN
+    16     lab                 lab .IDENTIFIER
+    17     label               .IDENTIFIER
+    18     local               local TOKENS
+    19     ref                 ref TOKENS
+    1a     reference           reference
+    1b     splat               splat OPTIONALIDENTIFIER TEXT TEXT TEXT
+    1c     val                 val TOKENS
+    1d     plug                plug IDENTIFIER TOKENS
+    1e     socket              socket IDENTIFIER TOKENS
+    1f     version             version TOKEN
+exit 0

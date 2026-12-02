@@ -1,0 +1,10 @@
+Loose Ends.
+
+Names used but never defined.
+
+@h Loose.
+
+=
+Constant SUM = MYSTERY_VALUE + 1;
+Constant OTHER = string + 2;
+[ Caller; return NoSuchFunction(1); ];

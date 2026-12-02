@@ -1,0 +1,6 @@
+read <- *in
+parse-insertions
+resolve-conditional-compilation
+compile-splats
+detect-indirect-calls
+generate c -> *out

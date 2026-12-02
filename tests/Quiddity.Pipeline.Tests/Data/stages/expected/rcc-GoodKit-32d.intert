@@ -1,0 +1,198 @@
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _module
+#Origins:
+#Pragmas:
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+package main _plain
+	package architectural _linkage
+		constant CHARSIZE = 4
+		constant WORDSIZE = 4
+		constant NULL = 0xffffffff
+		constant WORD_HIGHBIT = 0x80000000
+		constant WORD_NEXTTOHIGHBIT = 0x40000000
+		constant IMPROBABLE_VALUE = 0xdeadce11
+		constant MAX_POSITIVE_NUMBER = 2147483647
+		constant MIN_NEGATIVE_NUMBER = -2147483648
+		constant TARGET_GLULX = 1
+		constant DEBUG = 1
+	package GoodKit _module
+		splat CONSTANT "" "" "Constant BADGER = 12;\n"
+		splat CONSTANT "" "" "Constant BODGER $$10011101;\n"
+		splat CONSTANT "" "" "Constant BUDGER $7fe2  ;\n"
+		splat CONSTANT "" "" "Constant NEGATIVE = -45;\n"
+		splat CONSTANT "" "" "Constant BRACKETED = (17);\n"
+		splat CONSTANT "" "" "Constant CHAR_A = 'a';\n"
+		splat CONSTANT "" "" "Constant TEXTUAL = \"Hello; world\";\n"
+		splat CONSTANT "" "" "Constant REAL_ONE = $+1.5;\n"
+		splat CONSTANT "" "" "Constant REAL_TWO = $-0.25e3;\n"
+		splat CONSTANT "" "" "Constant TRUTH = true;\n"
+		splat CONSTANT "" "" "Constant FALSITY = false;\n"
+		splat CONSTANT "" "" "Constant COMPUTED = (BADGER + 2) * BODGER - 4 / 2;\n"
+		splat CONSTANT "" "" "Constant UNARY = -(BADGER);\n"
+		splat CONSTANT "" "" "Constant FORWARD_SUM = LATER_VALUE + WORDSIZE;\n"
+		splat CONSTANT "" "" "Constant LATER_VALUE = 9;\n"
+		splat CONSTANT "" "" "Constant LONGHEX = $FFFFFFFF;\n"
+		splat CONSTANT "" "" "Constant JUSTNAMED;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_DIVIDER = 1;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_NOUN = 2;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_RESULT = 3;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_MULTI = 4;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_META = 5;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_MULTIEXCEPT = 6;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_HELD = 7;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_REVERSE = 8;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_NOUN_FILTER = 9;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_SCOPE_FILTER = 10;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_CREATURE = 11;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_TOPIC = 12;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_SPECIAL = 13;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_NUMBER = 14;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_MULTIHELD = 15;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_MULTIINSIDE = 16;\n"
+		splat CONSTANT "" "" "Constant VERB_DIRECTIVE_SLASH = 17;\n"
+		splat GLOBAL "" "" "Global nitwit = 2;\n"
+		splat GLOBAL "" "" "Global halfwit;\n"
+		splat GLOBAL "" "" "Global wordy = BADGER * 3;\n"
+		splat DEFAULT "" "" "Default BADGER = 77;\n"
+		splat DEFAULT "" "" "Default BYDGER = 777;\n"
+		splat ATTRIBUTE "" "" "Attribute marmorial;\n"
+		splat PROPERTY "" "" "Property density;\n"
+		splat PROPERTY "" "" "Property additive tallness;\n"
+		splat FAKEACTION "" "" "Fake_action PluralFound;\n"
+		splat OBJECT "" "" "Object thedark \"(darkness object)\";\n"
+		splat "" "" "#OrigSource \"elsewhere.i7\" 17;\n"
+		splat "" "" "#OrigSource \"elsewhere.i7\";\n"
+		splat "" "" "#OrigSource;\n"
+		splat ARRAY "" "" "Array XA --> 2 4 56;\n"
+		splat ARRAY "" "" "Array XB--> (71 + 3);\n"
+		splat ARRAY "" "" "Array XC -> 17 91;\n"
+		splat ARRAY "" "" "Array XD-> 8 6;\n"
+		splat ARRAY "" "" "Array XE table 2 3 4 5;\n"
+		splat ARRAY "" "" "Array XF buffer 6 7 8 9;\n"
+		splat ARRAY "" "" "Array XG --> 1;\n"
+		splat ARRAY "" "" "Array XH -> 10;\n"
+		splat ARRAY "" "" "Array XI table 3;\n"
+		splat ARRAY "" "" "Array XJ buffer 20;\n"
+		splat ARRAY "" "" "Array XK --> [ 1; 2; 'x'; \"semi;colon\"; BADGER ];\n"
+		splat ARRAY "" "" "Array XL --> \"text\" 'dict' 'plural//p' 'q';\n"
+		splat ARRAY "" "" "Array XM --> 'a' (24) $ff;\n"
+		splat ROUTINE "" "" "[ Falsity; return false; ];\n"
+		splat ROUTINE "" "" "[ Demo x y; return x+y; ];\n"
+		splat ROUTINE "" "" "[ Longer a b c\n\td;\n\t\n\tprint \"Hello; there.^\";\n\ta = b + c * d;\n\tif (a > 2) rtrue;\n\treturn a;\n];\n"
+		splat STUB "" "" "#Stub Banana 2;\n"
+		splat STUB "" "" "#Stub Peach 0;\n"
+		splat STUB "" "" "#Stub Plum 20;\n"
+		splat ROUTINE "" "" "[ NounRoutine; rfalse; ];\n"
+		splat ROUTINE "" "" "[ ScopeRoutine; rtrue; ];\n"
+		splat ROUTINE "" "" "[ UsesVariable x; x = nitwit + Demo(1, 2); return x; ];\n"
+		splat ROUTINE "" "" "[ CallsVariable; return nitwit(1, 2); ];\n"
+		splat CONSTANT "+private" "" "Constant SECRET = 3;\n"
+		splat CONSTANT "+public" "" "Constant OPEN = 4;\n"
+		splat CONSTANT "+replacing" "" "Constant REPLACER = 5;\n"
+		splat CONSTANT "+replacing(from BasicInformKit)" "" "Constant REPLACER2 = 6;\n"
+		splat ROUTINE "+replacing(keeping)" "" "[ KeptOne; rtrue; ];\n"
+		splat ROUTINE "+private" "" "[ PrivateRoutine; rfalse; ];\n"
+		splat VERB "" "" "Verb 'take' 'get' * noun -> Take\n\t* 'off' noun -> Disrobe\n\t* multi -> Take;\n"
+		splat VERB "" "" "Verb meta 'score' * -> Score;\n"
+		splat VERB "" "" "Verb 'put' * multiexcept 'in' noun -> Insert\n\t* held 'on' noun -> PutOn reverse\n\t* noun=NounRoutine -> Examine\n\t* scope=ScopeRoutine -> Examine\n\t* creature topic -> Ask\n\t* special -> Special\n\t* number -> Number\n\t* multiheld -> Drop\n\t* multiinside 'from' noun -> Remove\n\t* 'a'/'b' noun -> Take;\n"
+		splat VERB "" "" "Verb 'take' * 'inventory' -> Inv;\n"

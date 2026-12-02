@@ -1,3 +1,4 @@
+#:property PublishAot=false
 // Split one tangled C file into a shared header plus one .c file per module.
 //
 // Usage: dotnet run oracle/split.cs -- <tangled.c> <tool> <output-dir>

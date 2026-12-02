@@ -1,0 +1,62 @@
+BEGIN generation for VM 0
+variables:
+constant R0 form=1 = real(0=$00000000)
+constant R1 form=1 = real(+0=$00000000)
+constant R2 form=1 = real(-0=$80000000)
+constant R3 form=1 = real(1=$3f800000)
+constant R4 form=1 = real(-1=$bf800000)
+constant R5 form=1 = real(0.1=$3dcccccd)
+constant R6 form=1 = real(0.5=$3f000000)
+constant R7 form=1 = real(1.5=$3fc00000)
+constant R8 form=1 = real(+1.027E+5=$47c89600)
+constant R9 form=1 = real(3.4028234e38=$7f7fffff)
+constant R10 form=1 = real(3.4028236e38=$7f800000)
+constant R11 form=1 = real(3.5e38=$7f800000)
+constant R12 form=1 = real(1e300=$7f800000)
+constant R13 form=1 = real(1e-45=$00000001)
+constant R14 form=1 = real(1.4e-45=$00000001)
+constant R15 form=1 = real(7e-46=$00000000)
+constant R16 form=1 = real(1e-46=$00000000)
+constant R17 form=1 = real(1.17549435e-38=$00800000)
+constant R18 form=1 = real(1.1754942e-38=$007fffff)
+constant R19 form=1 = real(5.877e-39=$003ffeaf)
+constant R20 form=1 = real(123456789=$4ceb79a3)
+constant R21 form=1 = real(16777215.5=$4b800000)
+constant R22 form=1 = real(16777216=$4b800000)
+constant R23 form=1 = real(0.3333333333=$3eaaaaab)
+constant R24 form=1 = real(2.718281828459045=$402df854)
+constant R25 form=1 = real(3.14159265358979=$40490fdb)
+constant R26 form=1 = real(-273.15=$c3889333)
+constant R27 form=1 = real(9.99999999e9=$501502f9)
+constant R28 form=1 = real(1e10=$501502f9)
+constant R29 form=1 = real(1e-10=$2edbe6ff)
+constant R30 form=1 = real(+.5=$3f000000)
+constant R31 form=1 = real(-.25=$be800000)
+constant R32 form=1 = real(1E+5=$47c35000)
+constant R33 form=1 = real(1E-5=$3727c5ac)
+constant R34 form=1 = real(100000000000000000000=$60ad78ec)
+constant R35 form=1 = real(0.000000000000000000001=$1c971da0)
+constant R36 form=1 = real(6.02214076e23=$66ff0c2e)
+constant R37 form=1 = real(1e38=$7e967699)
+constant R38 form=1 = real(1e39=$7f800000)
+constant R39 form=1 = real(1e-37=$02081cea)
+constant R40 form=1 = real(1e-38=$006ce3ee)
+constant R41 form=1 = real(1e-39=$000ae398)
+constant R42 form=1 = real(1e-40=$000116c2)
+constant R43 form=1 = real(1e-44=$00000007)
+constant R44 form=1 = real(1.5e-45=$00000001)
+constant R45 form=1 = real(2.8e-45=$00000002)
+constant R46 form=1 = real(4.2e-45=$00000003)
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1

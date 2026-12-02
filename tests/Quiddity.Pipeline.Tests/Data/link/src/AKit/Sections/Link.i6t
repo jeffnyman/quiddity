@@ -1,0 +1,20 @@
+Link.
+
+Material for linking.
+
+@h Material.
+
+=
+Constant SHARED = 5;
+Constant SAMEVAL = 3;
+[ Replaced; rfalse; ];
+[ KeepMe; return 2; ];
+Constant KEPT_CONST = 20;
+Global kept_var = 21;
+[ OtherFunc x; return x + Start(); ];
+Global fnvar = OtherFunc;
++private [ Start; return 2; ];
+Verb 'take' * multi -> Take;
+Verb 'quit' * -> Quit;
++replacing(from MainKit) Constant DIFFVAL = 4;
+[ UsesKept; return KeepMe() + replaced`KeepMe(); ];

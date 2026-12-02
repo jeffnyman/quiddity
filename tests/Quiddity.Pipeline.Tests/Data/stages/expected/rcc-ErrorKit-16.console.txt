@@ -1,0 +1,10 @@
+inter: the template command '{-plugin}' has been withdrawn in this version of Inform
+inter: no such {-command} as 'wombat'
+inter: use of (+ ... +) in kit source has been withdrawn: ' something '
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 8: this Inform 6 directive is not supported in kits or '(-' inclusions: 'Abbreviate "the";' (only #Ifdef, #Ifndef, #Iftrue, #Ifnot, #Endif, #OrigSource, #Stub, Constant, Global, Array, Attribute, Property, Verb, Fake_action, Object, Default are supported)
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 9: this is not an Inform 6 directive
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 28: this +annotation is malformed: '+(malformed Constant MAL = 1;'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 28: this is not an Inform 6 directive
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 29: this +annotation is malformed: '+private;'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 29: this is not an Inform 6 directive
+exit 1

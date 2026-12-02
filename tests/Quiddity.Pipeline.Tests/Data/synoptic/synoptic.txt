@@ -1,0 +1,61 @@
+"Synoptic" by A Tester
+
+The Hall is a room. The Garden is north of the Hall. The lamp is in the Hall. The box is a container in the Hall.
+
+A colour is a kind of value. The colours are red, green and blue.
+A person has a colour called the favourite colour.
+A thing has a list of numbers called the tally.
+A gadget is a kind of thing. A widget is a kind of gadget. The sprocket is a widget in the Hall.
+
+Loving relates one person to another (called the beloved). The verb to love means the loving relation.
+Admiring relates various people to various people. The verb to admire means the admiring relation.
+
+The Barman is a man in the Hall. The Barman loves the player.
+
+Table of Fruits
+name	price	sweet
+"apple"	3	true
+"pear"	--	false
+with 2 blank rows
+
+Table of Rankings
+score (number)	rank (text)
+0	"Beginner"
+10	"Expert"
+
+Use scoring.
+
+Party is a scene. Party begins when the player is in the Garden. Party ends when the time since Party began is 3 minutes.
+
+At 9:05 AM: say "The clock chimes."
+
+Every turn: if the player has been in the Garden, say "You remember the garden."
+
+After taking the lamp: if we have taken the lamp, say "Again!"
+
+When play begins: the lamp glows in two turns from now.
+
+At the time when the lamp glows: say "Glow."
+
+Counting something is an activity on numbers. The counting activity has a number called the total.
+Rule for counting 3: say "count".
+
+Tidying is a rulebook. The tidying rulebook has a number called the mess.
+A tidying rule: say "tidy".
+
+The File of Notes is called "notes".
+
+Section 1 - Conversation (dialogue)
+
+(This is the starting beat.)
+
+Barman: "Hello."
+
+-- "Ask about the lamp"
+
+	Barman: "It glows."
+
+Section 2 - Tests
+
+Test me with "n / s / take lamp".
+Test lamp with "take lamp".

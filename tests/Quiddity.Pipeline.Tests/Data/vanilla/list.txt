@@ -1,0 +1,25 @@
+BEGIN generation for VM 0
+variables:
+array C_primes symbol=C_primes format=1 zero_count=-1 saved=1
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+  entry 2 (1)
+  entry 3 (1)
+  entry 5 (1)
+  entry 7 (1)
+  entry 11 (1)
+  entry 13 (1)
+  entry 17 (1)
+  entry 19 (1)
+end array 1 -1

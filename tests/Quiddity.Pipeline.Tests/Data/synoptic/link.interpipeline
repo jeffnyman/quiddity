@@ -1,0 +1,18 @@
+! The modules of a story (read from inform7's tree before linking) are moved into a
+! new tree as linking moves kits into it; then the synoptic module is made and the
+! tree optimised. (Pipelines divide at commas: there are none in these comments.)
+new
+read 1 <- *in
+move 0 <- 1:/main/generic
+move 0 <- 1:/main/basic_inform_by_graham_nelson
+move 0 <- 1:/main/english_language_by_graham_nelson
+move 0 <- 1:/main/standard_rules_by_graham_nelson
+move 0 <- 1:/main/source_text
+move 0 <- 1:/main/completion
+make-synoptic-module
+generate text -> *out1
+eliminate-redundant-labels
+eliminate-redundant-operations
+generate text -> *out2
+eliminate-redundant-matter
+generate text -> *out3

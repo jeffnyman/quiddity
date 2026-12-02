@@ -1,3 +1,4 @@
+#:property PublishAot=false
 // Derive the module dependency graph of one tool from its modular C split.
 //
 // Usage: dotnet run oracle/modgraph.cs -- <oracle-tool-dir> <tool> [markdown-out]

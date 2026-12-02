@@ -1,0 +1,7 @@
+packagetype _plain
+packagetype _code
+packagetype _linkage
+
+package main _plain
+	constant Peach = Banana
+	constant Banana = 2

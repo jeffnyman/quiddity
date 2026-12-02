@@ -1,0 +1,4 @@
+package main _plain
+	typename K_colour = enum
+	instance (K_colour) I_green = 1
+	instance (K_colour) I_red = 17

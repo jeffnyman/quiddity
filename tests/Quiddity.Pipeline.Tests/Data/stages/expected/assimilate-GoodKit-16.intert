@@ -1,0 +1,551 @@
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _module
+packagetype _property
+packagetype _submodule
+packagetype _function
+packagetype _command
+packagetype _action
+#Origins:
+origin @origin_1 "elsewhere.i7"
+origin @origin_2 "kits/GoodKit/Sections/Directives.i6t"
+#Pragmas:
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+package main _plain
+	package architectural _linkage
+		constant CHARSIZE = 1
+		constant WORDSIZE = 2
+		constant NULL = 0xffff
+		constant WORD_HIGHBIT = 0x8000
+		constant WORD_NEXTTOHIGHBIT = 0x4000
+		constant IMPROBABLE_VALUE = 0x7fe3
+		constant MAX_POSITIVE_NUMBER = 32767
+		constant MIN_NEGATIVE_NUMBER = -32768
+		constant TARGET_ZCODE = 1
+	package connectors _linkage
+		plug _plug_LATER_VALUE ~~> "LATER_VALUE"
+		plug _plug_nitwit ~~> "nitwit"
+		socket marmorial ~~> /main/GoodKit/properties/marmorial_prop/marmorial
+		socket property_id ~~> /main/GoodKit/properties/marmorial_prop/property_id
+		socket density ~~> /main/GoodKit/properties/density_prop/density
+		socket additive ~~> /main/GoodKit/properties/additive_prop/additive
+		socket Falsity ~~> /main/GoodKit/functions/Falsity_fn/Falsity
+		socket Demo ~~> /main/GoodKit/functions/Demo_fn/Demo
+		socket Longer ~~> /main/GoodKit/functions/Longer_fn/Longer
+		socket Banana ~~> /main/GoodKit/functions/Banana_fn/Banana
+		socket Peach ~~> /main/GoodKit/functions/Peach_fn/Peach
+		socket Plum ~~> /main/GoodKit/functions/Plum_fn/Plum
+		socket NounRoutine ~~> /main/GoodKit/functions/NounRoutine_fn/NounRoutine
+		socket ScopeRoutine ~~> /main/GoodKit/functions/ScopeRoutine_fn/ScopeRoutine
+		socket UsesVariable ~~> /main/GoodKit/functions/UsesVariable_fn/UsesVariable
+		socket CallsVariable ~~> /main/GoodKit/functions/CallsVariable_fn/CallsVariable
+		socket KeptOne ~~> /main/GoodKit/functions/KeptOne_fn/KeptOne
+		socket PrivateRoutine ~~> /main/GoodKit/functions/PrivateRoutine_fn/PrivateRoutine
+		socket BADGER ~~> /main/GoodKit/constants/BADGER_con/BADGER
+		socket BODGER ~~> /main/GoodKit/constants/BODGER_con/BODGER
+		socket BUDGER ~~> /main/GoodKit/constants/BUDGER_con/BUDGER
+		socket NEGATIVE ~~> /main/GoodKit/constants/NEGATIVE_con/NEGATIVE
+		socket BRACKETED ~~> /main/GoodKit/constants/BRACKETED_con/BRACKETED
+		socket CHAR_A ~~> /main/GoodKit/constants/CHAR_A_con/CHAR_A
+		socket TEXTUAL ~~> /main/GoodKit/constants/TEXTUAL_con/TEXTUAL
+		socket REAL_ONE ~~> /main/GoodKit/constants/REAL_ONE_con/REAL_ONE
+		socket REAL_TWO ~~> /main/GoodKit/constants/REAL_TWO_con/REAL_TWO
+		socket TRUTH ~~> /main/GoodKit/constants/TRUTH_con/TRUTH
+		socket FALSITY ~~> /main/GoodKit/constants/FALSITY_con/FALSITY
+		socket COMPUTED ~~> /main/GoodKit/constants/COMPUTED_con/COMPUTED
+		socket UNARY ~~> /main/GoodKit/constants/UNARY_con/UNARY
+		socket FORWARD_SUM ~~> /main/GoodKit/constants/FORWARD_SUM_con/FORWARD_SUM
+		socket LATER_VALUE ~~> /main/GoodKit/constants/LATER_VALUE_con/LATER_VALUE
+		socket LONGHEX ~~> /main/GoodKit/constants/LONGHEX_con/LONGHEX
+		socket JUSTNAMED ~~> /main/GoodKit/constants/JUSTNAMED_con/JUSTNAMED
+		socket VERB_DIRECTIVE_DIVIDER ~~> /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER
+		socket VERB_DIRECTIVE_NOUN ~~> /main/GoodKit/constants/VERB_DIRECTIVE_NOUN_con/VERB_DIRECTIVE_NOUN
+		socket VERB_DIRECTIVE_RESULT ~~> /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT
+		socket VERB_DIRECTIVE_MULTI ~~> /main/GoodKit/constants/VERB_DIRECTIVE_MULTI_con/VERB_DIRECTIVE_MULTI
+		socket VERB_DIRECTIVE_META ~~> /main/GoodKit/constants/VERB_DIRECTIVE_META_con/VERB_DIRECTIVE_META
+		socket VERB_DIRECTIVE_MULTIEXCEPT ~~> /main/GoodKit/constants/VERB_DIRECTIVE_MULTIEXCEPT_con/VERB_DIRECTIVE_MULTIEXCEPT
+		socket VERB_DIRECTIVE_HELD ~~> /main/GoodKit/constants/VERB_DIRECTIVE_HELD_con/VERB_DIRECTIVE_HELD
+		socket VERB_DIRECTIVE_REVERSE ~~> /main/GoodKit/constants/VERB_DIRECTIVE_REVERSE_con/VERB_DIRECTIVE_REVERSE
+		socket VERB_DIRECTIVE_NOUN_FILTER ~~> /main/GoodKit/constants/VERB_DIRECTIVE_NOUN_FILTER_con/VERB_DIRECTIVE_NOUN_FILTER
+		socket VERB_DIRECTIVE_SCOPE_FILTER ~~> /main/GoodKit/constants/VERB_DIRECTIVE_SCOPE_FILTER_con/VERB_DIRECTIVE_SCOPE_FILTER
+		socket VERB_DIRECTIVE_CREATURE ~~> /main/GoodKit/constants/VERB_DIRECTIVE_CREATURE_con/VERB_DIRECTIVE_CREATURE
+		socket VERB_DIRECTIVE_TOPIC ~~> /main/GoodKit/constants/VERB_DIRECTIVE_TOPIC_con/VERB_DIRECTIVE_TOPIC
+		socket VERB_DIRECTIVE_SPECIAL ~~> /main/GoodKit/constants/VERB_DIRECTIVE_SPECIAL_con/VERB_DIRECTIVE_SPECIAL
+		socket VERB_DIRECTIVE_NUMBER ~~> /main/GoodKit/constants/VERB_DIRECTIVE_NUMBER_con/VERB_DIRECTIVE_NUMBER
+		socket VERB_DIRECTIVE_MULTIHELD ~~> /main/GoodKit/constants/VERB_DIRECTIVE_MULTIHELD_con/VERB_DIRECTIVE_MULTIHELD
+		socket VERB_DIRECTIVE_MULTIINSIDE ~~> /main/GoodKit/constants/VERB_DIRECTIVE_MULTIINSIDE_con/VERB_DIRECTIVE_MULTIINSIDE
+		socket VERB_DIRECTIVE_SLASH ~~> /main/GoodKit/constants/VERB_DIRECTIVE_SLASH_con/VERB_DIRECTIVE_SLASH
+		socket BYDGER ~~> /main/GoodKit/constants/BYDGER_con/BYDGER
+		socket ##PluralFound ~~> /main/GoodKit/constants/##PluralFound_con/##PluralFound
+		socket thedark ~~> /main/GoodKit/constants/thedark_con/thedark
+		socket XA ~~> /main/GoodKit/arrays/XA_arr/XA
+		socket XB ~~> /main/GoodKit/arrays/XB_arr/XB
+		socket XC ~~> /main/GoodKit/arrays/XC_arr/XC
+		socket XD ~~> /main/GoodKit/arrays/XD_arr/XD
+		socket XE ~~> /main/GoodKit/arrays/XE_arr/XE
+		socket XF ~~> /main/GoodKit/arrays/XF_arr/XF
+		socket XG ~~> /main/GoodKit/arrays/XG_arr/XG
+		socket XH ~~> /main/GoodKit/arrays/XH_arr/XH
+		socket XI ~~> /main/GoodKit/arrays/XI_arr/XI
+		socket XJ ~~> /main/GoodKit/arrays/XJ_arr/XJ
+		socket XK ~~> /main/GoodKit/arrays/XK_arr/XK
+		socket XL ~~> /main/GoodKit/arrays/XL_arr/XL
+		socket XM ~~> /main/GoodKit/arrays/XM_arr/XM
+		socket SECRET ~~> /main/GoodKit/constants/SECRET_con/SECRET
+		socket OPEN ~~> /main/GoodKit/constants/OPEN_con/OPEN
+		socket REPLACER ~~> /main/GoodKit/constants/REPLACER_con/REPLACER
+		socket REPLACER2 ~~> /main/GoodKit/constants/REPLACER2_con/REPLACER2
+		socket assim_gv ~~> /main/GoodKit/commands/assimilated_directive_1/assim_gv
+		socket ##Take ~~> /main/GoodKit/actions/assim_action_1/##Take
+		socket ##Disrobe ~~> /main/GoodKit/actions/assim_action_2/##Disrobe
+		socket ##Score ~~> /main/GoodKit/actions/assim_action_3/##Score
+		socket ##Insert ~~> /main/GoodKit/actions/assim_action_4/##Insert
+		socket ##PutOn ~~> /main/GoodKit/actions/assim_action_5/##PutOn
+		socket ##Examine ~~> /main/GoodKit/actions/assim_action_6/##Examine
+		socket ##Ask ~~> /main/GoodKit/actions/assim_action_7/##Ask
+		socket ##Special ~~> /main/GoodKit/actions/assim_action_8/##Special
+		socket ##Number ~~> /main/GoodKit/actions/assim_action_9/##Number
+		socket ##Drop ~~> /main/GoodKit/actions/assim_action_10/##Drop
+		socket ##Remove ~~> /main/GoodKit/actions/assim_action_11/##Remove
+		socket ##Inv ~~> /main/GoodKit/actions/assim_action_12/##Inv
+		socket nitwit ~~> /main/GoodKit/variables/nitwit_var/nitwit
+		socket halfwit ~~> /main/GoodKit/variables/halfwit_var/halfwit
+		socket wordy ~~> /main/GoodKit/variables/wordy_var/wordy
+	package GoodKit _module
+		package constants _submodule
+			package BADGER_con _plain
+				constant BADGER = 12 __assimilated
+			package BODGER_con _plain
+				constant BODGER = 157 __assimilated
+			package BUDGER_con _plain
+				constant BUDGER = 32738 __assimilated
+			package NEGATIVE_con _plain
+				constant NEGATIVE = -45 __assimilated
+			package BRACKETED_con _plain
+				constant BRACKETED = 17 __assimilated
+			package CHAR_A_con _plain
+				constant CHAR_A = 97 __assimilated
+			package TEXTUAL_con _plain
+				constant TEXTUAL = "Hello; world" __assimilated
+			package REAL_ONE_con _plain
+				constant REAL_ONE = r"1.5" __assimilated
+			package REAL_TWO_con _plain
+				constant REAL_TWO = r"0.25e3" __assimilated
+			package TRUTH_con _plain
+				constant TRUTH = 1 __assimilated
+			package FALSITY_con _plain
+				constant FALSITY = 0 __assimilated
+			package COMPUTED_con _plain
+				constant Computed_Constant_Value_0 = 2
+				constant Computed_Constant_Value_1 = sum{ /main/GoodKit/constants/BADGER_con/BADGER, Computed_Constant_Value_0 }
+				constant Computed_Constant_Value_2 = product{ Computed_Constant_Value_1, /main/GoodKit/constants/BODGER_con/BODGER }
+				constant Computed_Constant_Value_3 = 4
+				constant Computed_Constant_Value_4 = 2
+				constant Computed_Constant_Value_5 = quotient{ Computed_Constant_Value_3, Computed_Constant_Value_4 }
+				constant Computed_Constant_Value_6 = difference{ Computed_Constant_Value_2, Computed_Constant_Value_5 }
+				constant COMPUTED = Computed_Constant_Value_6 __assimilated
+			package UNARY_con _plain
+				constant Computed_Constant_Value_7 = difference{ 0, /main/GoodKit/constants/BADGER_con/BADGER }
+				constant UNARY = Computed_Constant_Value_7 __assimilated
+			package FORWARD_SUM_con _plain
+				constant Computed_Constant_Value_8 = sum{ /main/connectors/_plug_LATER_VALUE, /main/architectural/WORDSIZE }
+				constant FORWARD_SUM = Computed_Constant_Value_8 __assimilated
+			package LATER_VALUE_con _plain
+				constant LATER_VALUE = 9 __assimilated
+			package LONGHEX_con _plain
+				constant LONGHEX = -1 __assimilated
+			package JUSTNAMED_con _plain
+				constant JUSTNAMED = 0 __assimilated
+			package VERB_DIRECTIVE_DIVIDER_con _plain
+				constant VERB_DIRECTIVE_DIVIDER = 1 __assimilated
+			package VERB_DIRECTIVE_NOUN_con _plain
+				constant VERB_DIRECTIVE_NOUN = 2 __assimilated
+			package VERB_DIRECTIVE_RESULT_con _plain
+				constant VERB_DIRECTIVE_RESULT = 3 __assimilated
+			package VERB_DIRECTIVE_MULTI_con _plain
+				constant VERB_DIRECTIVE_MULTI = 4 __assimilated
+			package VERB_DIRECTIVE_META_con _plain
+				constant VERB_DIRECTIVE_META = 5 __assimilated
+			package VERB_DIRECTIVE_MULTIEXCEPT_con _plain
+				constant VERB_DIRECTIVE_MULTIEXCEPT = 6 __assimilated
+			package VERB_DIRECTIVE_HELD_con _plain
+				constant VERB_DIRECTIVE_HELD = 7 __assimilated
+			package VERB_DIRECTIVE_REVERSE_con _plain
+				constant VERB_DIRECTIVE_REVERSE = 8 __assimilated
+			package VERB_DIRECTIVE_NOUN_FILTER_con _plain
+				constant VERB_DIRECTIVE_NOUN_FILTER = 9 __assimilated
+			package VERB_DIRECTIVE_SCOPE_FILTER_con _plain
+				constant VERB_DIRECTIVE_SCOPE_FILTER = 10 __assimilated
+			package VERB_DIRECTIVE_CREATURE_con _plain
+				constant VERB_DIRECTIVE_CREATURE = 11 __assimilated
+			package VERB_DIRECTIVE_TOPIC_con _plain
+				constant VERB_DIRECTIVE_TOPIC = 12 __assimilated
+			package VERB_DIRECTIVE_SPECIAL_con _plain
+				constant VERB_DIRECTIVE_SPECIAL = 13 __assimilated
+			package VERB_DIRECTIVE_NUMBER_con _plain
+				constant VERB_DIRECTIVE_NUMBER = 14 __assimilated
+			package VERB_DIRECTIVE_MULTIHELD_con _plain
+				constant VERB_DIRECTIVE_MULTIHELD = 15 __assimilated
+			package VERB_DIRECTIVE_MULTIINSIDE_con _plain
+				constant VERB_DIRECTIVE_MULTIINSIDE = 16 __assimilated
+			package VERB_DIRECTIVE_SLASH_con _plain
+				constant VERB_DIRECTIVE_SLASH = 17 __assimilated
+			package BYDGER_con _plain
+				constant BYDGER = 777 __assimilated
+			package ##PluralFound_con _plain
+				constant ##PluralFound = 0 __assimilated __fake_action
+			package thedark_con _plain
+				constant thedark = 0 __assimilated __object
+			package SECRET_con _plain
+				constant SECRET = 3 __assimilated __private
+			package OPEN_con _plain
+				constant OPEN = 4 __assimilated
+			package REPLACER_con _plain
+				constant REPLACER = 5 __assimilated __replacing="_"
+			package REPLACER2_con _plain
+				constant REPLACER2 = 6 __assimilated __replacing="BasicInformKit"
+		package variables _submodule
+			package nitwit_var _plain
+				variable nitwit = 2 __assimilated
+			package halfwit_var _plain
+				variable halfwit = 0 __assimilated
+			package wordy_var _plain
+				constant Computed_Constant_Value_12 = 3
+				constant Computed_Constant_Value_13 = product{ /main/GoodKit/constants/BADGER_con/BADGER, Computed_Constant_Value_12 }
+				variable wordy = Computed_Constant_Value_13 __assimilated
+		package properties _submodule
+			package marmorial_prop _property
+				constant property_id = 0
+				property (int2) marmorial __assimilated
+			package density_prop _property
+				constant property_id = 0
+				property density __assimilated
+			package additive_prop _property
+				constant property_id = 0
+				property additive __assimilated
+		provenance @origin_1 17
+		provenance @origin_1 0
+		provenance -
+		package arrays _submodule
+			package XA_arr _plain
+				constant (list of unchecked) XA = { 2, 4, 56 } __assimilated
+			package XB_arr _plain
+				constant Computed_Constant_Value_9 = 71
+				constant Computed_Constant_Value_10 = 3
+				constant Computed_Constant_Value_11 = sum{ Computed_Constant_Value_9, Computed_Constant_Value_10 }
+				constant (list of unchecked) XB = list of Computed_Constant_Value_11 words __assimilated
+			package XC_arr _plain
+				constant (list of unchecked) XC = bytes{ 17, 91 } __assimilated
+			package XD_arr _plain
+				constant (list of unchecked) XD = bytes{ 8, 6 } __assimilated
+			package XE_arr _plain
+				constant (list of unchecked) XE = bounded { 2, 3, 4, 5 } __assimilated
+			package XF_arr _plain
+				constant (list of unchecked) XF = bounded bytes{ 6, 7, 8, 9 } __assimilated
+			package XG_arr _plain
+				constant (list of unchecked) XG = list of 1 words __assimilated
+			package XH_arr _plain
+				constant (list of unchecked) XH = list of 10 bytes __assimilated
+			package XI_arr _plain
+				constant (list of unchecked) XI = bounded list of 3 words __assimilated
+			package XJ_arr _plain
+				constant (list of unchecked) XJ = bounded list of 20 bytes __assimilated
+			package XK_arr _plain
+				constant (list of unchecked) XK = { 1, 2, 120, "semi;colon", /main/GoodKit/constants/BADGER_con/BADGER } __assimilated
+			package XL_arr _plain
+				constant (list of unchecked) XL = { "text", dw"dict", dwp"plural", 113 } __assimilated
+			package XM_arr _plain
+				constant (list of unchecked) XM = { 97, 24, 255 } __assimilated
+		package functions _submodule
+			package Falsity_fn _function
+				package Falsity _code
+					code
+						provenance @origin_2 76
+						inv !return
+							val 0
+						provenance -
+			package Demo_fn _function
+				package Demo _code
+					local x
+					local y
+					code
+						provenance @origin_2 77
+						inv !return
+							inv !plus
+								val x
+								val y
+						provenance -
+			package Longer_fn _function
+				package Longer _code
+					local a
+					local b
+					local c
+					local d
+					code
+						provenance @origin_2 81
+						inv !print
+							val "Hello; there.\n"
+						inv !store
+							reference
+								val a
+							inv !plus
+								val b
+								inv !times
+									val c
+									val d
+						inv !if
+							inv !gt
+								val a
+								val 2
+							code
+								inv !return
+									val 1
+						inv !return
+							val a
+						provenance -
+			package Banana_fn _function
+				package Banana _code
+					local x1
+					local x2
+					code
+						provenance @origin_2 86
+						inv !return
+							val 0
+						provenance -
+			package Peach_fn _function
+				package Peach _code
+					code
+						provenance @origin_2 87
+						inv !return
+							val 0
+						provenance -
+			package Plum_fn _function
+				package Plum _code
+					local x1
+					code
+						provenance @origin_2 88
+						inv !return
+							val 0
+						provenance -
+			package NounRoutine_fn _function
+				package NounRoutine _code
+					code
+						provenance @origin_2 89
+						inv !return
+							val 0
+						provenance -
+			package ScopeRoutine_fn _function
+				package ScopeRoutine _code
+					code
+						provenance @origin_2 90
+						inv !return
+							val 1
+						provenance -
+			package UsesVariable_fn _function
+				package UsesVariable _code
+					local x
+					code
+						provenance @origin_2 91
+						inv !store
+							reference
+								val x
+							inv !plus
+								val /main/connectors/_plug_nitwit
+								inv /main/GoodKit/functions/Demo_fn/Demo
+									val 1
+									val 2
+						inv !return
+							val x
+						provenance -
+			package CallsVariable_fn _function
+				package CallsVariable _code
+					code
+						provenance @origin_2 92
+						inv !return
+							inv /main/connectors/_plug_nitwit
+								val 1
+								val 2
+						provenance -
+			package KeptOne_fn _function
+				package KeptOne _code __keeping __replacing="_"
+					code
+						provenance @origin_2 98
+						inv !return
+							val 1
+						provenance -
+			package PrivateRoutine_fn _function
+				package PrivateRoutine _code __private
+					code
+						provenance @origin_2 99
+						inv !return
+							val 0
+						provenance -
+		package actions _submodule
+			package assim_action_1 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Take = 10000
+				constant ^double_sharp = ##Take
+			package assim_action_2 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Disrobe = 10000
+				constant ^double_sharp = ##Disrobe
+			package assim_action_3 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Score = 10000
+				constant ^double_sharp = ##Score
+			package assim_action_4 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Insert = 10000
+				constant ^double_sharp = ##Insert
+			package assim_action_5 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##PutOn = 10000
+				constant ^double_sharp = ##PutOn
+			package assim_action_6 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Examine = 10000
+				constant ^double_sharp = ##Examine
+			package assim_action_7 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Ask = 10000
+				constant ^double_sharp = ##Ask
+			package assim_action_8 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Special = 10000
+				constant ^double_sharp = ##Special
+			package assim_action_9 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Number = 10000
+				constant ^double_sharp = ##Number
+			package assim_action_10 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Drop = 10000
+				constant ^double_sharp = ##Drop
+			package assim_action_11 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Remove = 10000
+				constant ^double_sharp = ##Remove
+			package assim_action_12 _action
+				constant action_id = 0
+				constant ^action_assimilated = 1
+				constant ##Inv = 10000
+				constant ^double_sharp = ##Inv
+		package commands _submodule
+			package assimilated_directive_1 _command
+				constant (list of unchecked) assim_gv = grammar{ dw"take", dw"get", /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_NOUN_con/VERB_DIRECTIVE_NOUN, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_1/##Take, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, dw"off", /main/GoodKit/constants/VERB_DIRECTIVE_NOUN_con/VERB_DIRECTIVE_NOUN, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_2/##Disrobe, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_MULTI_con/VERB_DIRECTIVE_MULTI, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_1/##Take } __assimilated
+			package assimilated_directive_2 _command
+				constant (list of unchecked) assim_gv = grammar{ /main/GoodKit/constants/VERB_DIRECTIVE_META_con/VERB_DIRECTIVE_META, dw"score", /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_3/##Score } __assimilated
+			package assimilated_directive_3 _command
+				constant (list of unchecked) assim_gv = grammar{ dw"put", /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_MULTIEXCEPT_con/VERB_DIRECTIVE_MULTIEXCEPT, dw"in", /main/GoodKit/constants/VERB_DIRECTIVE_NOUN_con/VERB_DIRECTIVE_NOUN, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_4/##Insert, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_HELD_con/VERB_DIRECTIVE_HELD, dw"on", /main/GoodKit/constants/VERB_DIRECTIVE_NOUN_con/VERB_DIRECTIVE_NOUN, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_5/##PutOn, /main/GoodKit/constants/VERB_DIRECTIVE_REVERSE_con/VERB_DIRECTIVE_REVERSE, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_NOUN_FILTER_con/VERB_DIRECTIVE_NOUN_FILTER, /main/GoodKit/functions/NounRoutine_fn/NounRoutine, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_6/##Examine, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_SCOPE_FILTER_con/VERB_DIRECTIVE_SCOPE_FILTER, /main/GoodKit/functions/ScopeRoutine_fn/ScopeRoutine, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_6/##Examine, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_CREATURE_con/VERB_DIRECTIVE_CREATURE, /main/GoodKit/constants/VERB_DIRECTIVE_TOPIC_con/VERB_DIRECTIVE_TOPIC, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_7/##Ask, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_SPECIAL_con/VERB_DIRECTIVE_SPECIAL, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_8/##Special, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_NUMBER_con/VERB_DIRECTIVE_NUMBER, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_9/##Number, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_MULTIHELD_con/VERB_DIRECTIVE_MULTIHELD, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_10/##Drop, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/GoodKit/constants/VERB_DIRECTIVE_MULTIINSIDE_con/VERB_DIRECTIVE_MULTIINSIDE, dw"from", /main/GoodKit/constants/VERB_DIRECTIVE_NOUN_con/VERB_DIRECTIVE_NOUN, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_11/##Remove, /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, dw"a'/'b", /main/GoodKit/constants/VERB_DIRECTIVE_NOUN_con/VERB_DIRECTIVE_NOUN, /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_1/##Take } __assimilated
+			package assimilated_directive_4 _command
+				constant (list of unchecked) assim_gv = grammar{ dw"take", /main/GoodKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, dw"inventory", /main/GoodKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/GoodKit/actions/assim_action_12/##Inv } __assimilated

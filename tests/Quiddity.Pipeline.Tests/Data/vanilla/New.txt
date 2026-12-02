@@ -1,0 +1,33 @@
+inter: New.intert, line 5: bad inter line
+>--> splat "#ifdef DEBUG;\n"
+inter: New.intert, line 6: bad inter line
+>--> splat "Constant DEBUG;\n"
+inter: New.intert, line 7: bad inter line
+>--> splat "#ifnot;\n"
+inter: New.intert, line 8: bad inter line
+>--> splat "[ Demo x y; return x+y; ];\n"
+inter: New.intert, line 9: bad inter line
+>--> splat "#ENDIF;\n"
+inter: New.intert, line 10: bad inter line
+>--> splat "Array XA --> 2 4 56;\n"
+inter: New.intert, line 11: bad inter line
+>--> splat "#ifdef wallpaper_shade;\n"
+inter: New.intert, line 12: bad inter line
+>--> splat "al nitwit = 2;\n"
+inter: New.intert, line 13: bad inter line
+>--> splat "  #ENDif ; \n"
+BEGIN generation for VM 0
+variables:
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1

@@ -1,0 +1,9 @@
+new
+load-kit-source <- *kit
+run pipeline assimilate
+load-binary-kits
+shorten-wiring
+detect-indirect-calls
+make-identifiers-unique
+reconcile-verbs
+generate text -> *out

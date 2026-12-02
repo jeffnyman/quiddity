@@ -1,0 +1,33 @@
+Bad Directives.
+
+Directives which are not allowed.
+
+@h Directives.
+
+=
+Abbreviate "the";
+Frobnicate 12;
+Constant OKAY = 1;
+Array NoString string "abc";
+Array Weird wibble 1 2;
+Array Sized --> 10 + 2;
+Array Minus --> 10 - 2;
+Array Times --> 2 * 5;
+Array Divided --> 8 / 2;
+Array Empty --> [ 1; ; 2 ];
+Array Multiple --> [ 1 2; 3 ];
+Verb 'zap' * noun=NoSuchRoutine -> Zap;
+Verb 'zop' * scope=NoSuchScope -> Zop;
++banana Constant FRUIT = 1;
++private(x) Constant PRIV = 1;
++public(y) Constant PUB = 1;
++replacing(wombat) Constant REP = 1;
++replacing(gnu x) Constant REP2 = 1;
++namespace(Foo) Constant NAMED = 1;
++private +private Constant TWICE = 1;
++(malformed Constant MAL = 1;
++private;
+{-plugin:something}
+{-wombat}
+(+ something +)
+#OrigSource 12 "x";

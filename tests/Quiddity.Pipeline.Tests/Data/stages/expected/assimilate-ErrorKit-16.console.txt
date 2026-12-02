@@ -1,0 +1,35 @@
+inter: the template command '{-plugin}' has been withdrawn in this version of Inform
+inter: no such {-command} as 'wombat'
+inter: use of (+ ... +) in kit source has been withdrawn: ' something '
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 8: this Inform 6 directive is not supported in kits or '(-' inclusions: 'Abbreviate "the";' (only #Ifdef, #Ifndef, #Iftrue, #Ifnot, #Endif, #OrigSource, #Stub, Constant, Global, Array, Attribute, Property, Verb, Fake_action, Object, Default are supported)
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 9: this is not an Inform 6 directive
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 28: this +annotation is malformed: '+(malformed Constant MAL = 1;'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 28: this is not an Inform 6 directive
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 29: this +annotation is malformed: '+private;'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 29: this is not an Inform 6 directive
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 33: Unable to parse ORIGSOURCE_PLM: '#OrigSource 12 "x";
+'
+inter: kits/ErrorKit/Sections/Bad Routines.i6t, line 9: invalid Inform 6 local variable name: '1x' in function 'Locals'
+inter: kits/ErrorKit/Sections/Bad Routines.i6t, line 9: invalid Inform 6 local variable name: 'y-z' in function 'Locals'
+inter: kits/ErrorKit/Sections/Bad Routines.i6t, line 10: invalid #Stub declaration: '#Stub;
+'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 11: cannot make array 'NoString': the 'string' initialiser is unsupported
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 12: cannot make array 'Weird': the initial value syntax is unrecognised
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 13: array 'Sized' gives its size using operator '+' (use brackets '(' ... ')' around the size for a calculated array size)
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 14: array 'Minus' gives its size using operator '-' (use brackets '(' ... ')' around the size for a calculated array size)
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 15: array 'Times' gives its size using operator '*' (use brackets '(' ... ')' around the size for a calculated array size)
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 16: array 'Divided' gives its size using operator '/' (use brackets '(' ... ')' around the size for a calculated array size)
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 17: array 'Empty' contains empty entry
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 18: multiple entries between ';' markers in array 'Multiple'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 19: can't find any noun routine called 'NoSuchRoutine'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 20: can't find any scope routine called 'NoSuchScope'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 21: the annotation '+banana' is not one of those allowed
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 22: the +private annotation does not take any terms
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 23: the +public annotation does not take any terms
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 24: expected 'from K' or 'keeping' in '+replacing(...)', not 'wombat'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 25: the +replacing annotation does not take the term 'gnu'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 26: the annotation '+namespace(Foo)' must be followed by a ';'
+inter: kits/ErrorKit/Sections/Bad Directives.i6t, line 27: the +private annotation is redundant in namespace ''
+inter: kits/ErrorKit/Sections/Bad Routines.i6t, line 12: Inform 6 constant too complex
+inter: kits/ErrorKit/Sections/Bad Routines.i6t, line 11: Inform 6 syntax error in function 'Okay': operator '+' used with 1 not 2 operand(s)
+exit 1

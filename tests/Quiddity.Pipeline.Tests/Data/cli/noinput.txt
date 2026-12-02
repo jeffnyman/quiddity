@@ -1,0 +1,5 @@
+inter: no such pipeline variable as '*in'
+inter: *in: can't open inter file
+packagetype _plain
+package main _plain
+exit 1

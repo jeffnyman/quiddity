@@ -1,0 +1,99 @@
+Directives.
+
+Every directive which a kit may use.
+
+@h Constants and variables.
+
+=
+Constant BADGER = 12;
+Constant BODGER $$10011101;
+Constant BUDGER $7fe2  ;
+Constant NEGATIVE = -45;
+Constant BRACKETED = (17);
+Constant CHAR_A = 'a';
+Constant TEXTUAL = "Hello; world";
+Constant REAL_ONE = $+1.5;
+Constant REAL_TWO = $-0.25e3;
+Constant TRUTH = true;
+Constant FALSITY = false;
+Constant COMPUTED = (BADGER + 2) * BODGER - 4 / 2;
+Constant UNARY = -(BADGER);
+Constant FORWARD_SUM = LATER_VALUE + WORDSIZE;
+Constant LATER_VALUE = 9;
+Constant LONGHEX = $FFFFFFFF;
+Constant JUSTNAMED;
+Constant VERB_DIRECTIVE_DIVIDER = 1;
+Constant VERB_DIRECTIVE_NOUN = 2;
+Constant VERB_DIRECTIVE_RESULT = 3;
+Constant VERB_DIRECTIVE_MULTI = 4;
+Constant VERB_DIRECTIVE_META = 5;
+Constant VERB_DIRECTIVE_MULTIEXCEPT = 6;
+Constant VERB_DIRECTIVE_HELD = 7;
+Constant VERB_DIRECTIVE_REVERSE = 8;
+Constant VERB_DIRECTIVE_NOUN_FILTER = 9;
+Constant VERB_DIRECTIVE_SCOPE_FILTER = 10;
+Constant VERB_DIRECTIVE_CREATURE = 11;
+Constant VERB_DIRECTIVE_TOPIC = 12;
+Constant VERB_DIRECTIVE_SPECIAL = 13;
+Constant VERB_DIRECTIVE_NUMBER = 14;
+Constant VERB_DIRECTIVE_MULTIHELD = 15;
+Constant VERB_DIRECTIVE_MULTIINSIDE = 16;
+Constant VERB_DIRECTIVE_SLASH = 17;
+Global nitwit = 2;
+Global halfwit;
+Global wordy = BADGER * 3;
+Default BADGER = 77;
+Default BYDGER = 777;
+Attribute marmorial;
+Property density;
+Property additive tallness;
+Fake_action PluralFound;
+Object thedark "(darkness object)";
+#OrigSource "elsewhere.i7" 17;
+#OrigSource "elsewhere.i7";
+#OrigSource;
+
+@h Arrays.
+
+=
+Array XA --> 2 4 56;
+Array XB--> (71 + 3);
+Array XC -> 17 91;
+Array XD-> 8 6;
+Array XE table 2 3 4 5;
+Array XF buffer 6 7 8 9;
+Array XG --> 1;
+Array XH -> 10;
+Array XI table 3;
+Array XJ buffer 20;
+Array XK --> [ 1; 2; 'x'; "semi;colon"; BADGER ];
+Array XL --> "text" 'dict' 'plural//p' 'q';
+Array XM --> 'a' (24) $ff;
+
+@h Routines.
+
+=
+[ Falsity; return false; ];
+[ Demo x y; return x+y; ];
+[ Longer a b c
+	d;
+	! a comment; with a semicolon
+	print "Hello; there.^";
+	a = b + c * d;
+	if (a > 2) rtrue;
+	return a;
+];
+#Stub Banana 2;
+#Stub Peach 0;
+#Stub Plum 20;
+[ NounRoutine; rfalse; ];
+[ ScopeRoutine; rtrue; ];
+[ UsesVariable x; x = nitwit + Demo(1, 2); return x; ];
+[ CallsVariable; return nitwit(1, 2); ];
+
++private Constant SECRET = 3;
++public Constant OPEN = 4;
++replacing Constant REPLACER = 5;
++replacing(from BasicInformKit) Constant REPLACER2 = 6;
++replacing(keeping) [ KeptOne; rtrue; ];
++private [ PrivateRoutine; rfalse; ];

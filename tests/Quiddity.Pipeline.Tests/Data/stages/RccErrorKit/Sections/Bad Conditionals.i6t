@@ -1,0 +1,26 @@
+Bad Conditionals.
+
+Conditional compilation which is wrongly structured.
+
+@h Mistakes.
+
+=
+#Ifnot;
+#Endif;
+#Endif;
+#Iftrue WORDSIZE ~= 4;
+Constant X = 1;
+#Endif;
+#Iftrue NOSUCH == 4;
+Constant Y = 1;
+#Endif;
+#Ifdef Kit`SOMETHING_CFGF;
+#Endif;
+#Iftrue Kit`VALUE_CFGV == 2;
+#Endif;
+#Ifdef A1; #Ifdef A2; #Ifdef A3; #Ifdef A4; #Ifdef A5; #Ifdef A6; #Ifdef A7; #Ifdef A8;
+#Ifdef A9; #Ifdef A10; #Ifdef A11; #Ifdef A12; #Ifdef A13; #Ifdef A14; #Ifdef A15; #Ifdef A16;
+#Ifdef A17; #Ifdef A18; #Ifdef A19; #Ifdef A20; #Ifdef A21; #Ifdef A22; #Ifdef A23; #Ifdef A24;
+#Ifdef A25; #Ifdef A26; #Ifdef A27; #Ifdef A28; #Ifdef A29; #Ifdef A30; #Ifdef A31; #Ifdef A32;
+#Ifdef A33;
+#Ifdef UNCLOSED;

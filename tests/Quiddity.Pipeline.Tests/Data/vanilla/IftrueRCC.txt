@@ -1,0 +1,21 @@
+BEGIN generation for VM 0
+variables:
+constant MAGIC form=1 = 16339
+#iftrue MAGIC == 16339;
+constant WIZARD form=1 = 5
+#ifnot;
+constant MUGGLE form=1 = 0
+#endif;
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
