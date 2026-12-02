@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Arch</RootNamespace>
+    <Description>Port of the arch module of Inform 7: Inter architectures, target virtual machines, compatibility specifications, and compiler features.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Arch.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,34 @@
+Pattern "Brokenly" {
+	based on: HTML
+	plugin: two words
+	plugin: none
+	plugin: Base
+	plugin: base
+	mathematics plugin: none
+	footnotes plugin: Foot
+	block template: template-index.html
+	block template: other.html
+	frobnicate: yes
+	just some words
+	assets
+		copy .png files
+		privately copy .jpg files
+		collate .html files
+		suffix = done .txt files
+		teleport .gif files
+		for each .js file explode {
+			line one
+			line two
+		}
+		for each .css file suffix {
+		}
+		this is not an asset line
+		copy .png files
+	end
+	commands
+		echo WOVENPATH WOVEN.html
+	end
+	default range: chapters
+	initial extension: .xhtml
+	format: HTML
+}

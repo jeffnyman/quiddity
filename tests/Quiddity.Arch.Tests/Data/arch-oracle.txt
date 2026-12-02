@@ -1,0 +1,428 @@
+== architectures
+16	16=1	debug=0	Kits/BasicInformKit/arch-16.interb	arch-16.intert
+16d	16=1	debug=1	Kits/BasicInformKit/arch-16d.interb	arch-16d.intert
+32	16=0	debug=0	Kits/BasicInformKit/arch-32.interb	arch-32.intert
+32d	16=0	debug=1	Kits/BasicInformKit/arch-32d.interb	arch-32d.intert
+'16' hint no: 16
+'16' hint yes: 16d
+'16' hint n/a: 16
+'16': 16
+'16D' hint no: 16d
+'16D' hint yes: 16d
+'16D' hint n/a: 16d
+'16D': 16d
+'32d' hint no: 32d
+'32d' hint yes: 32d
+'32d' hint n/a: 32d
+'32d': 32d
+'32' hint no: 32
+'32' hint yes: 32d
+'32' hint n/a: 32
+'32': 32
+'64' hint no: (none)
+'64' hint yes: (none)
+'64' hint n/a: (none)
+'64': (none)
+'' hint no: (none)
+'' hint yes: (none)
+'' hint n/a: (none)
+'': (none)
+'16 ' hint no: (none)
+'16 ' hint yes: (none)
+'16 ' hint n/a: (none)
+'16 ': (none)
+'d' hint no: (none)
+'d' hint yes: (none)
+'d' hint n/a: (none)
+'d': (none)
+== vms
+Inform6/16/v5	arch=16	v=5	trans=i6	unblorbed=z5	blorbed=zblorb	image=vm_z8.png	interp=Parchment	ifiction=zcode	family=Inform6	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inform6/16d/v5	arch=16d	v=5	trans=i6	unblorbed=z5	blorbed=zblorb	image=vm_z8.png	interp=Parchment	ifiction=zcode	family=Inform6	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inform6/16/v8	arch=16	v=8	trans=i6	unblorbed=z8	blorbed=zblorb	image=vm_z8.png	interp=Parchment	ifiction=zcode	family=Inform6	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inform6/16d/v8	arch=16d	v=8	trans=i6	unblorbed=z8	blorbed=zblorb	image=vm_z8.png	interp=Parchment	ifiction=zcode	family=Inform6	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inform6/32/v3.1.2	arch=32	v=3.1.2	trans=i6	unblorbed=ulx	blorbed=gblorb	image=vm_glulx.png	interp=Quixe	ifiction=glulx	family=Inform6	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Inform6/32d/v3.1.2	arch=32d	v=3.1.2	trans=i6	unblorbed=ulx	blorbed=gblorb	image=vm_glulx.png	interp=Quixe	ifiction=glulx	family=Inform6	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Binary/16/v1	arch=16	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Binary	family=Binary	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Binary/16d/v1	arch=16d	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Binary	family=Binary	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Binary/32/v1	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Binary	family=Binary	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Binary/32d/v1	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Binary	family=Binary	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Text/16/v1	arch=16	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Text	family=Text	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Text/16d/v1	arch=16d	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Text	family=Text	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Text/32/v1	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Text	family=Text	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Text/32d/v1	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Text	family=Text	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32/v1	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32d/v1	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Inventory/16/v1	arch=16	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Inventory	family=Inventory	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inventory/16d/v1	arch=16d	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Inventory	family=Inventory	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inventory/32/v1	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Inventory	family=Inventory	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Inventory/32d/v1	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Inventory	family=Inventory	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+== compatibility
+'': for all
+	parsed=<> universal=1 16=1 16d=1 32=1 32d=1
+	11111111111111111111
+'for all': for all
+	parsed=<for all> universal=1 16=1 16d=1 32=1 32d=1
+	11111111111111111111
+'all': for all
+	parsed=<all> universal=1 16=1 16d=1 32=1 32d=1
+	11111111111111111111
+'not for all': for none universal=0
+'for none': for none
+	parsed=<for none> universal=0 16=0 16d=0 32=0 32d=0
+	00000000000000000000
+'  ( For Glulx Only )  ': for Inform6/32/v3.1.2, Inform6/32d/v3.1.2, Binary/32/v1, Binary/32d/v1, Text/32/v1, Text/32d/v1, C/32/v1, C/32d/v1, Inventory/32/v1 or Inventory/32d/v1
+	parsed=<  ( For Glulx Only )  > universal=0 16=0 16d=0 32=1 32d=1
+	00001100110011110011
+'(for glulx only)': for Inform6/32/v3.1.2, Inform6/32d/v3.1.2, Binary/32/v1, Binary/32d/v1, Text/32/v1, Text/32d/v1, C/32/v1, C/32d/v1, Inventory/32/v1 or Inventory/32d/v1
+	parsed=<(for glulx only)> universal=0 16=0 16d=0 32=1 32d=1
+	00001100110011110011
+'for glulx only': for Inform6/32/v3.1.2, Inform6/32d/v3.1.2, Binary/32/v1, Binary/32d/v1, Text/32/v1, Text/32d/v1, C/32/v1, C/32d/v1, Inventory/32/v1 or Inventory/32d/v1
+	parsed=<for glulx only> universal=0 16=0 16d=0 32=1 32d=1
+	00001100110011110011
+'not for glulx': not for Inform6/32/v3.1.2, Inform6/32d/v3.1.2, Binary/32/v1, Binary/32d/v1, Text/32/v1, Text/32d/v1, C/32/v1, C/32d/v1, Inventory/32/v1 or Inventory/32d/v1
+	parsed=<not for glulx> universal=0 16=1 16d=1 32=0 32d=0
+	11110011001100001100
+'not for glulx only': for none universal=0
+'for z-machine': for Inform6/16/v5, Inform6/16d/v5, Inform6/16/v8, Inform6/16d/v8, Binary/16/v1, Binary/16d/v1, Text/16/v1, Text/16d/v1, Inventory/16/v1 or Inventory/16d/v1
+	parsed=<for z-machine> universal=0 16=1 16d=1 32=0 32d=0
+	11110011001100001100
+'for z-machine version 5': for none universal=0
+'for z-machine versions 5 or 8': for none universal=0
+'for z-machine version': for Inform6/16/v5, Inform6/16d/v5, Inform6/16/v8, Inform6/16d/v8, Binary/16/v1, Binary/16d/v1, Text/16/v1, Text/16d/v1, Inventory/16/v1 or Inventory/16d/v1
+	parsed=<for z-machine version> universal=0 16=1 16d=1 32=0 32d=0
+	11110011001100001100
+'for z-machine version 9': for none universal=0
+'for z-machine version 5, 8': for none universal=0
+'for z-machine versions 5, 8 or 3': for none universal=0
+'for glulx version 3.1.2': for none universal=0
+'for glulx version 3': for none universal=0
+'for glulx version 3.1': for none universal=0
+'version 5': for none universal=0
+'for 5': for none universal=0
+'for inform6 version 3.1.2 with debugging': for Inform6/32d/v3.1.2
+	parsed=<for inform6 version 3.1.2 with debugging> universal=0 16=0 16d=0 32=0 32d=1
+	00000100000000000000
+'for inform6 with debugging': for Inform6/16d/v5, Inform6/16d/v8 or Inform6/32d/v3.1.2
+	parsed=<for inform6 with debugging> universal=0 16=0 16d=1 32=0 32d=1
+	01010100000000000000
+'for c with debugging': for C/32d/v1
+	parsed=<for c with debugging> universal=0 16=0 16d=0 32=0 32d=1
+	00000000000000010000
+'for c without debugging': for C/32/v1
+	parsed=<for c without debugging> universal=0 16=0 16d=0 32=1 32d=0
+	00000000000000100000
+'for c, binary': for Binary/16/v1, Binary/16d/v1, Binary/32/v1 or Binary/32d/v1
+	parsed=<for c, binary> universal=0 16=1 16d=1 32=1 32d=1
+	00000011110000000000
+'for c or binary without debugging': for Binary/16/v1 or Binary/32/v1
+	parsed=<for c or binary without debugging> universal=0 16=1 16d=0 32=1 32d=0
+	00000010100000000000
+'for with debugging': for none universal=0
+'for 16-bit with debugging or': for Inform6/16d/v5, Inform6/16d/v8, Binary/16d/v1, Text/16d/v1 or Inventory/16d/v1
+	parsed=<for 16-bit with debugging or> universal=0 16=0 16d=1 32=0 32d=0
+	01010001000100000100
+'for 32-bit or or 16-bit': for Inform6/32/v3.1.2, Inform6/32d/v3.1.2, Binary/32/v1, Binary/32d/v1, Text/32/v1, Text/32d/v1, C/32/v1, C/32d/v1, Inventory/32/v1, Inventory/32d/v1, Inform6/16/v5, Inform6/16d/v5, Inform6/16/v8, Inform6/16d/v8, Binary/16/v1, Binary/16d/v1, Text/16/v1, Text/16d/v1, Inventory/16/v1 or Inventory/16d/v1
+	parsed=<for 32-bit or or 16-bit> universal=0 16=1 16d=1 32=1 32d=1
+	11111111111111111111
+'for marzipan': for none universal=0
+'for c or marzipan': for none universal=0
+'for z-machine or': for Inform6/16/v5, Inform6/16d/v5, Inform6/16/v8, Inform6/16d/v8, Binary/16/v1, Binary/16d/v1, Text/16/v1, Text/16d/v1, Inventory/16/v1 or Inventory/16d/v1
+	parsed=<for z-machine or> universal=0 16=1 16d=1 32=0 32d=0
+	11110011001100001100
+'for z-machine glulx': for Inform6/16/v5, Inform6/16d/v5, Inform6/16/v8, Inform6/16d/v8, Binary/16/v1, Binary/16d/v1, Text/16/v1, Text/16d/v1, Inventory/16/v1, Inventory/16d/v1, Inform6/32/v3.1.2, Inform6/32d/v3.1.2, Binary/32/v1, Binary/32d/v1, Text/32/v1, Text/32d/v1, C/32/v1, C/32d/v1, Inventory/32/v1 or Inventory/32d/v1
+	parsed=<for z-machine glulx> universal=0 16=1 16d=1 32=1 32d=1
+	11111111111111111111
+'for glulx z-machine': for Inform6/32/v3.1.2, Inform6/32d/v3.1.2, Binary/32/v1, Binary/32d/v1, Text/32/v1, Text/32d/v1, C/32/v1, C/32d/v1, Inventory/32/v1, Inventory/32d/v1, Inform6/16/v5, Inform6/16d/v5, Inform6/16/v8, Inform6/16d/v8, Binary/16/v1, Binary/16d/v1, Text/16/v1, Text/16d/v1, Inventory/16/v1 or Inventory/16d/v1
+	parsed=<for glulx z-machine> universal=0 16=1 16d=1 32=1 32d=1
+	11111111111111111111
+'for z-machine version 8 glulx': for none universal=0
+'for inventory version 1': for Inventory/16/v1, Inventory/16d/v1, Inventory/32/v1 or Inventory/32d/v1
+	parsed=<for inventory version 1> universal=0 16=1 16d=1 32=1 32d=1
+	00000000000000001111
+'for text versions 1': for Text/16/v1, Text/16d/v1, Text/32/v1 or Text/32d/v1
+	parsed=<for text versions 1> universal=0 16=1 16d=1 32=1 32d=1
+	00000000001111000000
+'for text version 1 with debugging': for Text/16d/v1 or Text/32d/v1
+	parsed=<for text version 1 with debugging> universal=0 16=0 16d=1 32=0 32d=1
+	00000000000101000000
+'for glulx with debugging, or z-machine': for Inform6/32d/v3.1.2, Binary/32d/v1, Text/32d/v1, C/32d/v1, Inventory/32d/v1, Inform6/16/v5, Inform6/16d/v5, Inform6/16/v8, Inform6/16d/v8, Binary/16/v1, Binary/16d/v1, Text/16/v1, Text/16d/v1, Inventory/16/v1 or Inventory/16d/v1
+	parsed=<for glulx with debugging, or z-machine> universal=0 16=1 16d=1 32=0 32d=1
+	11110111011101011101
+'for 16-bit,': for none universal=0
+'for 16-bit, 32-bit': for Inform6/16/v5, Inform6/16d/v5, Inform6/16/v8, Inform6/16d/v8, Binary/16/v1, Binary/16d/v1, Text/16/v1, Text/16d/v1, Inventory/16/v1, Inventory/16d/v1, Inform6/32/v3.1.2, Inform6/32d/v3.1.2, Binary/32/v1, Binary/32d/v1, Text/32/v1, Text/32d/v1, C/32/v1, C/32d/v1, Inventory/32/v1 or Inventory/32d/v1
+	parsed=<for 16-bit, 32-bit> universal=0 16=1 16d=1 32=1 32d=1
+	11111111111111111111
+'for z-machine with debugging version 5': for none universal=0
+'for z-machine versions 5 or 8 with debugging': for none universal=0
+'for 32-bit without debugging,z-machine': for Inform6/32/v3.1.2, Binary/32/v1, Text/32/v1, C/32/v1, Inventory/32/v1, Inform6/16/v5, Inform6/16d/v5, Inform6/16/v8, Inform6/16d/v8, Binary/16/v1, Binary/16d/v1, Text/16/v1, Text/16d/v1, Inventory/16/v1 or Inventory/16d/v1
+	parsed=<for 32-bit without debugging,z-machine> universal=0 16=1 16d=1 32=1 32d=0
+	11111011101110101110
+'not': for none universal=0
+'for': for none universal=0
+'only': for none universal=0
+'not none': for none universal=0
+'for all only': for all
+	parsed=<for all only> universal=1 16=1 16d=1 32=1 32d=1
+	11111111111111111111
+'for c version 1 or 2': for C/32/v1 or C/32d/v1
+	parsed=<for c version 1 or 2> universal=0 16=0 16d=0 32=1 32d=1
+	00000000000000110000
+'for inform6 version 5 or 3.1.2': for Inform6/16/v5, Inform6/16d/v5, Inform6/32/v3.1.2 or Inform6/32d/v3.1.2
+	parsed=<for inform6 version 5 or 3.1.2> universal=0 16=1 16d=1 32=1 32d=1
+	11001100000000000000
+add 0 add 0 add 1: not for Inform6/16/v5 or Inventory/32d/v1; reversed: for Inform6/16/v5 or Inventory/32d/v1
+null: for none
+== features
+start: active {} inactive {core, experimental features, dialogue, concepts, interactive fiction, spatial, map, multimedia} inactive-not-experimental {core, interactive fiction, spatial, map, multimedia}
+core #0:10000000 null=1
+experimental features #1:01000000 null=1
+dialogue #2:01100000 null=1
+concepts #3:01110000 null=1
+interactive fiction #4:00001000 null=1
+spatial #5:00001100 null=1
+map #6:00001110 null=1
+multimedia #7:00000001 null=1
+'core': core
+'CORE': core
+'Dialogue': dialogue
+'spatial': spatial
+'nothing': (none)
+'': (none)
+
+activated if: active {interactive fiction, spatial, map} inactive {core, experimental features, dialogue, concepts, multimedia} inactive-not-experimental {core, multimedia}
+deactivate if: 0
+after: active {spatial, map} inactive {core, experimental features, dialogue, concepts, interactive fiction, multimedia} inactive-not-experimental {core, interactive fiction, multimedia}
+deactivate map: 1
+after: active {spatial} inactive {core, experimental features, dialogue, concepts, interactive fiction, map, multimedia} inactive-not-experimental {core, interactive fiction, map, multimedia}
+
+bare minimum: active {core, spatial} inactive {experimental features, dialogue, concepts, interactive fiction, map, multimedia} inactive-not-experimental {interactive fiction, map, multimedia}
+
+experimental: active {core, experimental features, dialogue, concepts, spatial} inactive {interactive fiction, map, multimedia} inactive-not-experimental {interactive fiction, map, multimedia}
+[start b 1]
+[start a 2]
+
+deactivate core: 0
+deactivate experimental: 1
+deactivate null: 1
+end: active {core, spatial, multimedia} inactive {experimental features, dialogue, concepts, interactive fiction, map} inactive-not-experimental {interactive fiction, map}
+[start a 3]
+reactivated: active {core, interactive fiction, spatial, multimedia} inactive {experimental features, dialogue, concepts, map} inactive-not-experimental {map}
+core: active=1 permanent=1 run=1
+experimental features: active=0 permanent=0 run=1
+dialogue: active=0 permanent=0 run=1
+concepts: active=0 permanent=0 run=1
+interactive fiction: active=1 permanent=0 run=1
+spatial: active=1 permanent=1 run=1
+map: active=0 permanent=0 run=0
+multimedia: active=1 permanent=0 run=1
+== finding
+'' hint no: Inform6/32/v3.1.2 (#4)
+'' hint yes: Inform6/32d/v3.1.2 (#5)
+'' hint n/a: Inform6/32d/v3.1.2 (#5)
+'': Inform6/32d/v3.1.2
+'Inform6' hint no: Inform6/32/v3.1.2 (#4)
+'Inform6' hint yes: Inform6/32d/v3.1.2 (#5)
+'Inform6' hint n/a: Inform6/32d/v3.1.2 (#5)
+'Inform6': Inform6/32d/v3.1.2
+'inform6' hint no: Inform6/32/v3.1.2 (#4)
+'inform6' hint yes: Inform6/32d/v3.1.2 (#5)
+'inform6' hint n/a: Inform6/32d/v3.1.2 (#5)
+'inform6': Inform6/32d/v3.1.2
+'Inform6/16' hint no: Inform6/16/v8 (#2)
+'Inform6/16' hint yes: Inform6/16d/v8 (#3)
+'Inform6/16' hint n/a: Inform6/16/v8 (#2)
+'Inform6/16': Inform6/16/v8
+'Inform6/16d' hint no: Inform6/16d/v8 (#3)
+'Inform6/16d' hint yes: Inform6/16d/v8 (#3)
+'Inform6/16d' hint n/a: Inform6/16d/v8 (#3)
+'Inform6/16d': Inform6/16d/v8
+'Inform6/32d' hint no: Inform6/32d/v3.1.2 (#5)
+'Inform6/32d' hint yes: Inform6/32d/v3.1.2 (#5)
+'Inform6/32d' hint n/a: Inform6/32d/v3.1.2 (#5)
+'Inform6/32d': Inform6/32d/v3.1.2
+'Inform6/32' hint no: Inform6/32/v3.1.2 (#4)
+'Inform6/32' hint yes: Inform6/32d/v3.1.2 (#5)
+'Inform6/32' hint n/a: Inform6/32/v3.1.2 (#4)
+'Inform6/32': Inform6/32/v3.1.2
+'Inform6/v8' hint no: Inform6/16/v8 (#2)
+'Inform6/v8' hint yes: Inform6/16d/v8 (#3)
+'Inform6/v8' hint n/a: Inform6/16d/v8 (#3)
+'Inform6/v8': Inform6/16d/v8
+'Inform6/16/v5' hint no: Inform6/16/v5 (#0)
+'Inform6/16/v5' hint yes: Inform6/16d/v5 (#1)
+'Inform6/16/v5' hint n/a: Inform6/16/v5 (#0)
+'Inform6/16/v5': Inform6/16/v5
+'Inform6/V5' hint no: Inform6/16/v5 (#0)
+'Inform6/V5' hint yes: Inform6/16d/v5 (#1)
+'Inform6/V5' hint n/a: Inform6/16d/v5 (#1)
+'Inform6/V5': Inform6/16d/v5
+'Inform6/v3' hint no: Inform6/32/v3.1.2 (#4)
+'Inform6/v3' hint yes: Inform6/32d/v3.1.2 (#5)
+'Inform6/v3' hint n/a: Inform6/32d/v3.1.2 (#5)
+'Inform6/v3': Inform6/32d/v3.1.2
+'Inform6/v3.1' hint no: Inform6/32/v3.1.2 (#4)
+'Inform6/v3.1' hint yes: Inform6/32d/v3.1.2 (#5)
+'Inform6/v3.1' hint n/a: Inform6/32d/v3.1.2 (#5)
+'Inform6/v3.1': Inform6/32d/v3.1.2
+'Inform6/v3.1.0' hint no: Inform6/32/v3.1.2 (#4)
+'Inform6/v3.1.0' hint yes: Inform6/32d/v3.1.2 (#5)
+'Inform6/v3.1.0' hint n/a: Inform6/32d/v3.1.2 (#5)
+'Inform6/v3.1.0': Inform6/32d/v3.1.2
+'Inform6/v3.2' hint no: (none)
+'Inform6/v3.2' hint yes: (none)
+'Inform6/v3.2' hint n/a: (none)
+'Inform6/v3.2': none
+'Inform6/v2.9.3' hint no: (none)
+'Inform6/v2.9.3' hint yes: (none)
+'Inform6/v2.9.3' hint n/a: (none)
+'Inform6/v2.9.3': none
+'Inform6/16/v3.1.2' hint no: (none)
+'Inform6/16/v3.1.2' hint yes: (none)
+'Inform6/16/v3.1.2' hint n/a: (none)
+'Inform6/16/v3.1.2': none
+'C' hint no: C/32/v1 (#14)
+'C' hint yes: C/32d/v1 (#15)
+'C' hint n/a: C/32d/v1 (#15)
+'C': C/32d/v1
+'C/32d' hint no: C/32d/v1 (#15)
+'C/32d' hint yes: C/32d/v1 (#15)
+'C/32d' hint n/a: C/32d/v1 (#15)
+'C/32d': C/32d/v1
+'C/16' hint no: (none)
+'C/16' hint yes: (none)
+'C/16' hint n/a: (none)
+'C/16': none
+'C/32d/no-halt/stack=240' hint no: C/32d/v1/no-halt/stack=240 (#20)
+'C/32d/no-halt/stack=240' hint yes: C/32d/v1/no-halt/stack=240 (#20)
+'C/32d/no-halt/stack=240' hint n/a: C/32d/v1/no-halt/stack=240 (#20)
+'C/32d/no-halt/stack=240': C/32d/v1/no-halt/stack=240
+'C/32d/stack=240/no-halt' hint no: C/32d/v1/no-halt/stack=240 (#20)
+'C/32d/stack=240/no-halt' hint yes: C/32d/v1/no-halt/stack=240 (#20)
+'C/32d/stack=240/no-halt' hint n/a: C/32d/v1/no-halt/stack=240 (#20)
+'C/32d/stack=240/no-halt': C/32d/v1/no-halt/stack=240
+'C/32d/no-halt/stack=240' hint no: C/32d/v1/no-halt/stack=240 (#20)
+'C/32d/no-halt/stack=240' hint yes: C/32d/v1/no-halt/stack=240 (#20)
+'C/32d/no-halt/stack=240' hint n/a: C/32d/v1/no-halt/stack=240 (#20)
+'C/32d/no-halt/stack=240': C/32d/v1/no-halt/stack=240
+'C//32//' hint no: C/32/v1 (#14)
+'C//32//' hint yes: C/32d/v1 (#15)
+'C//32//' hint n/a: C/32/v1 (#14)
+'C//32//': C/32/v1
+'/C/32' hint no: C/32/v1 (#14)
+'/C/32' hint yes: C/32d/v1 (#15)
+'/C/32' hint n/a: C/32/v1 (#14)
+'/C/32': C/32/v1
+'C/32d/v1/x' hint no: C/32d/v1/x (#21)
+'C/32d/v1/x' hint yes: C/32d/v1/x (#21)
+'C/32d/v1/x' hint n/a: C/32d/v1/x (#21)
+'C/32d/v1/x': C/32d/v1/x
+'C/32d/v2' hint no: (none)
+'C/32d/v2' hint yes: (none)
+'C/32d/v2' hint n/a: (none)
+'C/32d/v2': none
+'Binary' hint no: Binary/32/v1 (#8)
+'Binary' hint yes: Binary/32d/v1 (#9)
+'Binary' hint n/a: Binary/32d/v1 (#9)
+'Binary': Binary/32d/v1
+'Text/16d' hint no: Text/16d/v1 (#11)
+'Text/16d' hint yes: Text/16d/v1 (#11)
+'Text/16d' hint n/a: Text/16d/v1 (#11)
+'Text/16d': Text/16d/v1
+'Inventory/32' hint no: Inventory/32/v1 (#18)
+'Inventory/32' hint yes: Inventory/32d/v1 (#19)
+'Inventory/32' hint n/a: Inventory/32/v1 (#18)
+'Inventory/32': Inventory/32/v1
+'ulx' hint no: (-format=ulx is deprecated: try -format=Inform6/32 instead)
+Inform6/32/v3.1.2 (#4)
+'ulx' hint yes: (-format=ulx is deprecated: try -format=Inform6/32d instead)
+Inform6/32d/v3.1.2 (#5)
+'ulx' hint n/a: (none)
+'ulx': none
+'.ULX' hint no: (-format=.ULX is deprecated: try -format=Inform6/32 instead)
+Inform6/32/v3.1.2 (#4)
+'.ULX' hint yes: (-format=.ULX is deprecated: try -format=Inform6/32d instead)
+Inform6/32d/v3.1.2 (#5)
+'.ULX' hint n/a: (none)
+'.ULX': none
+'z8' hint no: (-format=z8 is deprecated: try -format=Inform6/16 instead)
+Inform6/16/v8 (#2)
+'z8' hint yes: (-format=z8 is deprecated: try -format=Inform6/16d instead)
+Inform6/16d/v8 (#3)
+'z8' hint n/a: (none)
+'z8': none
+'z5' hint no: (-format=z5 is deprecated: try -format=Inform6/16 instead)
+Inform6/16/v5 (#0)
+'z5' hint yes: (-format=z5 is deprecated: try -format=Inform6/16d instead)
+Inform6/16d/v5 (#1)
+'z5' hint n/a: (none)
+'z5': none
+'zblorb' hint no: (none)
+'zblorb' hint yes: (none)
+'zblorb' hint n/a: (none)
+'zblorb': none
+'i6' hint no: (none)
+'i6' hint yes: (none)
+'i6' hint n/a: (none)
+'i6': none
+'Glulx' hint no: (none)
+'Glulx' hint yes: (none)
+'Glulx' hint n/a: (none)
+'Glulx': none
+'C/vx' hint no: C/32/v1/vx (#22)
+'C/vx' hint yes: C/32d/v1/vx (#23)
+'C/vx' hint n/a: C/32d/v1/vx (#23)
+'C/vx': C/32d/v1/vx
+'C/v' hint no: C/32/v1/v (#24)
+'C/v' hint yes: C/32d/v1/v (#25)
+'C/v' hint n/a: C/32d/v1/v (#25)
+'C/v': C/32d/v1/v
+'C/x/v1' hint no: C/32/v1/x (#26)
+'C/x/v1' hint yes: C/32d/v1/x (#21)
+'C/x/v1' hint n/a: C/32/v1/x (#26)
+'C/x/v1': C/32/v1/x
+'Inform6/32/32d' hint no: Inform6/32d/v3.1.2 (#5)
+'Inform6/32/32d' hint yes: Inform6/32d/v3.1.2 (#5)
+'Inform6/32/32d' hint n/a: Inform6/32d/v3.1.2 (#5)
+'Inform6/32/32d': Inform6/32d/v3.1.2
+'Inform6/32d/32' hint no: Inform6/32/v3.1.2 (#4)
+'Inform6/32d/32' hint yes: Inform6/32d/v3.1.2 (#5)
+'Inform6/32d/32' hint n/a: Inform6/32/v3.1.2 (#4)
+'Inform6/32d/32': Inform6/32/v3.1.2
+'Inform6/16d/opt' hint no: Inform6/16d/v8/opt (#27)
+'Inform6/16d/opt' hint yes: Inform6/16d/v8/opt (#27)
+'Inform6/16d/opt' hint n/a: Inform6/16d/v8/opt (#27)
+'Inform6/16d/opt': Inform6/16d/v8/opt
+'Inform6/16d/opt' hint no: Inform6/16d/v8/opt (#27)
+'Inform6/16d/opt' hint yes: Inform6/16d/v8/opt (#27)
+'Inform6/16d/opt' hint n/a: Inform6/16d/v8/opt (#27)
+'Inform6/16d/opt': Inform6/16d/v8/opt
+null: none
+== vms
+Inform6/16/v5	arch=16	v=5	trans=i6	unblorbed=z5	blorbed=zblorb	image=vm_z8.png	interp=Parchment	ifiction=zcode	family=Inform6	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inform6/16d/v5	arch=16d	v=5	trans=i6	unblorbed=z5	blorbed=zblorb	image=vm_z8.png	interp=Parchment	ifiction=zcode	family=Inform6	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inform6/16/v8	arch=16	v=8	trans=i6	unblorbed=z8	blorbed=zblorb	image=vm_z8.png	interp=Parchment	ifiction=zcode	family=Inform6	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inform6/16d/v8	arch=16d	v=8	trans=i6	unblorbed=z8	blorbed=zblorb	image=vm_z8.png	interp=Parchment	ifiction=zcode	family=Inform6	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inform6/32/v3.1.2	arch=32	v=3.1.2	trans=i6	unblorbed=ulx	blorbed=gblorb	image=vm_glulx.png	interp=Quixe	ifiction=glulx	family=Inform6	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Inform6/32d/v3.1.2	arch=32d	v=3.1.2	trans=i6	unblorbed=ulx	blorbed=gblorb	image=vm_glulx.png	interp=Quixe	ifiction=glulx	family=Inform6	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Binary/16/v1	arch=16	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Binary	family=Binary	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Binary/16d/v1	arch=16d	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Binary	family=Binary	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Binary/32/v1	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Binary	family=Binary	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Binary/32d/v1	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Binary	family=Binary	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Text/16/v1	arch=16	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Text	family=Text	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Text/16d/v1	arch=16d	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Text	family=Text	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Text/32/v1	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Text	family=Text	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Text/32d/v1	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Text	family=Text	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32/v1	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32d/v1	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Inventory/16/v1	arch=16	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Inventory	family=Inventory	float=0	locals=15	opts=0	16=1	debug=0	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inventory/16d/v1	arch=16d	v=1	trans=c	unblorbed=	blorbed=	image=vm_z8.png	interp=	ifiction=Inform+Inventory	family=Inventory	float=0	locals=15	opts=0	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1
+Inventory/32/v1	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Inventory	family=Inventory	float=1	locals=256	opts=0	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Inventory/32d/v1	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+Inventory	family=Inventory	float=1	locals=256	opts=0	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32d/v1/no-halt/stack=240	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=2 [no-halt] [stack=240]	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32d/v1/x	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=1 [x]	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32/v1/vx	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=1 [vx]	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32d/v1/vx	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=1 [vx]	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32/v1/v	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=1 [v]	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32d/v1/v	arch=32d	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=1 [v]	16=0	debug=1	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+C/32/v1/x	arch=32	v=1	trans=c	unblorbed=	blorbed=	image=vm_glulx.png	interp=	ifiction=Inform+C	family=C	float=1	locals=256	opts=1 [x]	16=0	debug=0	fp=1	locals15=1	locals16=1	locals256=1	locals257=0	MAX_LOCAL_VARIABLES=1	max_local_variables=1	DICT_CHAR_SIZE=1	DICT_WORD_SIZE=1	MAX_STATIC_DATA=1
+Inform6/16d/v8/opt	arch=16d	v=8	trans=i6	unblorbed=z8	blorbed=zblorb	image=vm_z8.png	interp=Parchment	ifiction=zcode	family=Inform6	float=0	locals=15	opts=1 [opt]	16=1	debug=1	fp=0	locals15=1	locals16=0	locals256=0	locals257=0	MAX_LOCAL_VARIABLES=0	max_local_variables=0	DICT_CHAR_SIZE=0	DICT_WORD_SIZE=0	MAX_STATIC_DATA=1

@@ -39,7 +39,7 @@ public sealed class TextFilePosition
     internal UnicodeFileBuffer ufb = UnicodeFileBuffer.Create();
 
     /// <summary>The file being read, if known.</summary>
-    public Filename? TextFileFilename { get; internal set; }
+    public Filename? TextFileFilename { get; set; }
 
     /// <summary>The line being read, counting from 1.</summary>
     public int LineCount { get; set; }

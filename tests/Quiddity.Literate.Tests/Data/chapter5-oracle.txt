@@ -1,0 +1,382 @@
+
+== tex
+tex <> -> <>
+tex <x^2 + y^2> -> <x^2 + y^2>
+tex <$x^2 + \alpha \leq \beta$> -> <x^2 + α <= β>
+tex <$$a~b$$ c~d> -> <a b c~d>
+[Passing through unknown TeX macro \over:
+  {a \over b}
+tex <{a \over b}> -> <{a \over b}>
+[Passing through unknown TeX macro \over:
+  1 + {a+{b} \over {c}+d} - 2
+tex <1 + {a+{b} \over {c}+d} - 2> -> <1 + {a+{b} \over {c}+d} - 2>
+tex <\sqrt{2} and {}^3\sqrt{27} and \sqrt{\sqrt{x}}> -> < sqrt(2) and  curt(27) and  sqrt( sqrt(x))>
+[Passing through unknown TeX macro \bf:
+  {\rm max} {\it var} {\bf no}
+tex <{\rm max} {\it var} {\bf no}> -> <max var {\bf no}>
+Don't know how to apply '\not' to '\in'
+Don't know how to apply '\not' here
+tex <\not\exists x \not\forall y \not\in z \not 3> -> <∄ x ¬∀ y  z  3>
+tex <\Alpha\Beta\Gamma\Delta\Epsilon\Zeta\Eta\Theta\Iota\Kappa\Lambda\Mu\Nu\Xi\Omicron\Pi\Rho\Varsigma\Sigma\Tau\Upsilon\Phi\Chi\Psi\Omega> -> <ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡ΢ΣΤΥΦΧΨΩ>
+tex <\alpha\beta\gamma\delta\epsilon\zeta\eta\theta\iota\kappa\lambda\mu\nu\xi\omicron\pi\rho\varsigma\sigma\tau\upsilon\phi\chi\psi\omega> -> <αβγδεζηθικλμνξοπρςστυφχψω>
+tex <\exists \in \forall \cap \emptyset \subseteq \land \lor \lnot \sum \prod> -> <∃ ∈ ∀ ∩ ∅ ⊆ ∧ ∨ ¬ Σ Π>
+tex <\leq \geq \sim \hbox \left( \right) \Rightarrow \Leftrightarrow \to \rightarrow \longrightarrow \leftarrow \longleftarrow> -> <<= >= ~  ( ) => <=> --> --> --> <-- <-->
+tex <\lbrace \mid \rbrace \cdot \cdots \dots \times \quad \qquad \TeX \neq \noteq \ell \log \exp \sin \cos \tan \top> -> <{ | } . ... ... *         TeX != != l log exp sin cos tan T>
+[Passing through unknown TeX macro \frac:
+  \frac{1}{2} \n \t \ \123 \x1 trailing \
+[Passing through unknown TeX macro \x:
+  \frac{1}{2} \n \t \ \123 \x1 trailing \
+tex <\frac{1}{2} \n \t \ \123 \x1 trailing \> -> <\frac{1}{2} \n \t \ \123 \x1 trailing \>
+[Passing through unknown TeX macro \over:
+  a \over
+tex <a \over> -> <a \over>
+tex <\over{x}> -> <(() / (x))>
+
+== markdown hooks
+
+== chapter5/ifm.md
+<h2><span>Chapter: Testing the code blocks</span></h2>
+<p>Some text with <code class="inlinesourcetext">inline code</code> and <code class="inlinetranscript">some transcript</code> and <code class="inlinetranscriptcommand">look</code>.</p>
+<!-- START CODE "code1" -->
+<blockquote class="extract-inform7"><a id="code1"></a><a class="actionlink" href="javascript:pasteCode('[=0x0022=]Sample[=0x0022=] by Me[=0x000A=][=0x000A=]The Lab is a room. [=0x0022=]A [bold type]lab[roman type] with [if the player is happy]joy[end if].[=0x0022=][=0x000A=]The bench is in the Lab.[=0x000A=]    Indented by four spaces.[=0x000A=]  Two spaces only.[=0x000A=][=0x0009=]Two tabs.[=0x000A=][=0x000A=]{**}Table of Things[=0x000A=]name[=0x0009=]value[=0x0009=]note[=0x000A=][=0x0022=]apple[=0x0022=][=0x0009=]1[=0x0009=][=0x0022=]red [fruit][=0x0022=][=0x000A=][=0x0022=]pear[=0x0022=][=0x0009=][=0x0009=]2[=0x000A=][=0x000A=]Instead of jumping: say [=0x0022=]Boing![=0x0022=][=0x000A=][=0x000A=]{**}Every turn: say [=0x0022=]Tick.[=0x0022=][=0x000A=]')"><span class="actionbutton">paste</span></a>&nbsp;<span class="indexdullblue"><span class="string-syntax">&quot;Sample&quot;</span><span class="plain-syntax"> </span><span class="identifier-syntax">by</span><span class="plain-syntax"> </span><span class="identifier-syntax">Me</span>
+<br>
+
+<br>
+<span class="identifier-syntax">The</span><span class="plain-syntax"> </span><span class="identifier-syntax">Lab</span><span class="plain-syntax"> </span><span class="identifier-syntax">is</span><span class="plain-syntax"> </span><span class="identifier-syntax">a</span><span class="plain-syntax"> </span><span class="identifier-syntax">room</span><span class="plain-syntax">. </span><span class="string-syntax">&quot;A [bold type]lab[roman type] with [if the player is happy]joy[end if].&quot;</span>
+<br>
+<span class="identifier-syntax">The</span><span class="plain-syntax"> </span><span class="identifier-syntax">bench</span><span class="plain-syntax"> </span><span class="identifier-syntax">is</span><span class="plain-syntax"> </span><span class="identifier-syntax">in</span><span class="plain-syntax"> </span><span class="identifier-syntax">the</span><span class="plain-syntax"> </span><span class="identifier-syntax">Lab</span><span class="plain-syntax">.</span>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="identifier-syntax">Indented</span><span class="plain-syntax"> </span><span class="identifier-syntax">by</span><span class="plain-syntax"> </span><span class="identifier-syntax">four</span><span class="plain-syntax"> </span><span class="identifier-syntax">spaces</span><span class="plain-syntax">.</span>
+<br>
+<span class="identifier-syntax">Two</span><span class="plain-syntax"> </span><span class="identifier-syntax">spaces</span><span class="plain-syntax"> </span><span class="identifier-syntax">only</span><span class="plain-syntax">.</span>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="identifier-syntax">Two</span><span class="plain-syntax"> </span><span class="identifier-syntax">tabs</span><span class="plain-syntax">.</span>
+<br>
+
+<br>
+<span class="plain-syntax">{**}</span><span class="identifier-syntax">Table</span><span class="plain-syntax"> </span><span class="identifier-syntax">of</span><span class="plain-syntax"> </span><span class="identifier-syntax">Things</span>
+<br>
+<span class="identifier-syntax">name</span><span class="plain-syntax">	</span><span class="identifier-syntax">value</span><span class="plain-syntax">	</span><span class="identifier-syntax">note</span>
+<br>
+<span class="string-syntax">&quot;apple&quot;</span><span class="plain-syntax">	</span><span class="constant-syntax">1</span><span class="plain-syntax">	</span><span class="string-syntax">&quot;red [fruit]&quot;</span>
+<br>
+<span class="string-syntax">&quot;pear&quot;</span><span class="plain-syntax">		</span><span class="constant-syntax">2</span>
+<br>
+
+<br>
+<span class="identifier-syntax">Instead</span><span class="plain-syntax"> </span><span class="identifier-syntax">of</span><span class="plain-syntax"> </span><span class="identifier-syntax">jumping</span><span class="plain-syntax">: </span><span class="identifier-syntax">say</span><span class="plain-syntax"> </span><span class="string-syntax">&quot;Boing!&quot;</span>
+<br>
+
+<br>
+<span class="plain-syntax">{**}</span><span class="identifier-syntax">Every</span><span class="plain-syntax"> </span><span class="identifier-syntax">turn</span><span class="plain-syntax">: </span><span class="identifier-syntax">say</span><span class="plain-syntax"> </span><span class="string-syntax">&quot;Tick.&quot;</span>
+</span></blockquote>
+<!-- END CODE -->
+<p>A paragraph between samples.</p>
+<!-- START CODE "code2" -->
+<blockquote class="extract-inform7"><a id="code2"></a><a class="actionlink" href="javascript:pasteCode('Test me with [=0x0022=]x me / look[=0x0022=].[=0x000A=]')"><span class="actionbutton">paste</span></a>&nbsp;<span class="indexdullblue"><span class="identifier-syntax">Test</span><span class="plain-syntax"> </span><span class="identifier-syntax">me</span><span class="plain-syntax"> </span><span class="identifier-syntax">with</span><span class="plain-syntax"> </span><span class="string-syntax">&quot;x me / look&quot;</span><span class="plain-syntax">.</span>
+</span></blockquote>
+<!-- END CODE -->
+<!-- START CODE "code3" -->
+<blockquote class="extract-inform7"><a id="code3"></a><span class="indexdullblue"><span class="identifier-syntax">Table</span><span class="plain-syntax"> </span><span class="identifier-syntax">of</span><span class="plain-syntax"> </span><span class="identifier-syntax">Contents</span></span><br>
+<table border="0" cellspacing="0" cellpadding="0">
+
+    <tr>
+        <td align="left" valign="top">
+            <span class="indexdullblue"><span class="identifier-syntax">chapter</span></span>&nbsp;&nbsp;&nbsp;&nbsp;
+        </td>
+        <td align="left" valign="top">
+            <span class="indexdullblue"><span class="identifier-syntax">page</span></span>
+        </td>
+    </tr>
+
+    <tr>
+        <td align="left" valign="top">
+            <span class="indexdullblue"><span class="string-syntax">&quot;One&quot;</span></span>&nbsp;&nbsp;&nbsp;&nbsp;
+        </td>
+        <td align="left" valign="top">
+            <span class="indexdullblue"><span class="constant-syntax">1</span></span>
+        </td>
+    </tr>
+
+    <br>
+</table>
+<span class="indexdullblue">
+<br>
+<span class="identifier-syntax">Rule</span><span class="plain-syntax"> </span><span class="identifier-syntax">for</span><span class="plain-syntax"> </span><span class="identifier-syntax">printing</span><span class="plain-syntax"> </span><span class="identifier-syntax">the</span><span class="plain-syntax"> </span><span class="identifier-syntax">name</span><span class="plain-syntax"> </span><span class="identifier-syntax">of</span><span class="plain-syntax"> </span><span class="identifier-syntax">the</span><span class="plain-syntax"> </span><span class="identifier-syntax">bench</span><span class="plain-syntax">: </span><span class="identifier-syntax">say</span><span class="plain-syntax"> </span><span class="string-syntax">&quot;[italic type]bench[roman type]&quot;</span><span class="plain-syntax">.</span>
+</span></blockquote>
+<!-- END CODE -->
+<!-- START CODE "code4" -->
+<blockquote class="extract-inform7"><a id="code4"></a><span class="indexdullblue"><span class="identifier-syntax">Include</span><span class="plain-syntax"> </span><span class="identifier-syntax">Basic</span><span class="plain-syntax"> </span><span class="identifier-syntax">Screen</span><span class="plain-syntax"> </span><span class="identifier-syntax">Effects</span><span class="plain-syntax"> </span><span class="identifier-syntax">by</span><span class="plain-syntax"> </span><span class="identifier-syntax">Emily</span><span class="plain-syntax"> </span><span class="identifier-syntax">Short</span><span class="plain-syntax">.</span>
+</span></blockquote>
+<!-- END CODE -->
+<div class="extract-problems">
+    <blockquote>Problem. You wrote 'x' &lt;but&gt; &amp; such, which isn't right.
+    </blockquote>
+</div>
+<div class="extract-transcript">
+    <pre><code class="language-transcript">&gt; look<br>Lab<br>A lab with joy.<br></code></pre></div>
+<div class="extract-inform6">
+    <pre><code class="language-inform6"><span class="plain-syntax">[ </span><span class="identifier-syntax">Main</span><span class="plain-syntax">; </span><span class="identifier-syntax">print</span><span class="plain-syntax"> </span><span class="string-syntax">&quot;hi^&quot;</span><span class="plain-syntax">; ];</span><br></code></pre></div>
+<div class="extract-C">
+    <pre><code class="language-C"><span class="identifier-syntax">int</span><span class="plain-syntax"> </span><span class="identifier-syntax">main</span><span class="plain-syntax">(</span><span class="identifier-syntax">void</span><span class="plain-syntax">) { </span><span class="identifier-syntax">return</span><span class="plain-syntax"> </span><span class="constant-syntax">0</span><span class="plain-syntax">; } </span><span class="comment-syntax">/* comment */</span><br></code></pre></div>
+<div class="extract-python">
+    <pre><code class="language-python"><span class="identifier-syntax">def</span><span class="plain-syntax"> </span><span class="identifier-syntax">f</span><span class="plain-syntax">(</span><span class="identifier-syntax">x</span><span class="plain-syntax">):</span><br><span class="plain-syntax">    </span><span class="identifier-syntax">return</span><span class="plain-syntax"> </span><span class="identifier-syntax">x</span><span class="plain-syntax"> + </span><span class="constant-syntax">1</span><span class="plain-syntax">  </span><span class="comment-syntax"># comment</span><br></code></pre></div>
+<div class="extract-unknownlang">
+    <pre><code class="language-unknownlang">some &lt;text&gt; &amp; stuff<br></code></pre></div>
+<div class="extract-transcript">
+    <pre><code class="language-transcript">&gt; x me<br>As good-looking as ever.<br></code></pre></div>
+<!-- START CODE "code5" -->
+<blockquote class="extract-inform7"><a id="code5"></a><span class="indexdullblue"><span class="identifier-syntax">The</span><span class="plain-syntax"> </span><span class="identifier-syntax">Hall</span><span class="plain-syntax"> </span><span class="identifier-syntax">is</span><span class="plain-syntax"> </span><span class="identifier-syntax">a</span><span class="plain-syntax"> </span><span class="identifier-syntax">room</span><span class="plain-syntax">.</span>
+</span></blockquote>
+<!-- END CODE -->
+<h3><span>Section: Tables at the start</span></h3>
+<!-- START CODE "code6" -->
+<blockquote class="extract-inform7"><a id="code6"></a><span class="indexdullblue"><span class="identifier-syntax">Table</span><span class="plain-syntax"> </span><span class="constant-syntax">2</span><span class="plain-syntax"> - </span><span class="identifier-syntax">Animals</span></span><br>
+<table border="0" cellspacing="0" cellpadding="0">
+
+    <tr>
+        <td align="left" valign="top">
+            <span class="indexdullblue"><span class="identifier-syntax">name</span></span>&nbsp;&nbsp;&nbsp;&nbsp;
+        </td>
+        <td align="left" valign="top">
+            <span class="indexdullblue"><span class="identifier-syntax">legs</span></span>
+        </td>
+    </tr>
+
+    <tr>
+        <td align="left" valign="top">
+            <span class="indexdullblue"><span class="string-syntax">&quot;cat&quot;</span></span>&nbsp;&nbsp;&nbsp;&nbsp;
+        </td>
+        <td align="left" valign="top">
+            <span class="indexdullblue"><span class="constant-syntax">4</span></span>
+        </td>
+    </tr>
+
+    <br>
+</table>
+<span class="indexdullblue">
+<br>
+<span class="string-syntax">&quot;dog&quot;</span><span class="plain-syntax">	</span><span class="constant-syntax">4</span>
+<br>
+<span class="identifier-syntax">After</span><span class="plain-syntax"> </span><span class="identifier-syntax">the</span><span class="plain-syntax"> </span><span class="identifier-syntax">table</span><span class="plain-syntax">.</span>
+</span></blockquote>
+<!-- END CODE -->
+
+== chapter5/inweb.md
+Don't know how to apply '\not' to '\in'
+[Passing through unknown TeX macro \over:
+   {a \over b} + \sqrt{2} + {}^3\sqrt{27} = {\rm max} \cdot \Gamma 
+[Passing through unknown TeX macro \frac:
+  \frac{1}{2}
+inter: Can't find the cross-reference 'somewhere'
+inter: Can't find the cross-reference 'Elsewhere: Here'
+<p>Maths inline: x^2 + α &lt;= β, and ∄ y and ¬∀ z and .</p>
+<p>Displayed maths:</p>
+<p> {a \over b} +  sqrt(2) +  curt(27) = max . Γ </p>
+<p>More: \frac{1}{2} and TeX and | x | and x --&gt; y and p =&gt; q.</p>
+<p>Escapes in maths: a &lt; b \&amp; c &gt; d and |x| and \n \t and ~ tildes ~.</p>
+<p>A link to <b>[Unresolved link: somewhere]</b> and <b>[Unresolved link: Elsewhere: Here]</b>.</p>
+<p>An image: <img src="cat.png" alt="a cat" title="Cat" /> and <img src="dog.png" alt="a dog@10x20" />.</p>
+<ul>
+<li>
+<p>Just a list</p>
+</li>
+<li>
+<p>Not a carousel</p>
+</li>
+<li>
+<p>(carousel) First</p>
+</li>
+<li>
+<p>Second item</p>
+</li>
+</ul>
+
+== ../../../upstream/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Documentation/Documentation.md
+<p>Unlike other extensions, <code class="inlinesourcetext">Basic Inform</code> is compulsorily included with every
+project. It defines the phrases, kinds and relations which are basic to
+Inform, and which are described throughout the documentation.</p>
+
+== ../../../upstream/Internal/Extensions/Graham Nelson/English Language.i7xd/Documentation/Documentation.md
+<p><code class="inlinesourcetext">English Language</code> is an extension built in to Inform which provides definitions
+needed for adaptive text written in English, and also support for the standard
+English version of the internal Preform grammar used inside the compiler.</p>
+
+== ../../../upstream/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Documentation/Documentation.md
+<p>Unlike other extensions, the <code class="inlinesourcetext">Standard Rules</code> are compulsorily included
+with every work of interactive fiction made with Inform. They are described
+throughout the documentation supplied with Inform, so no details will be
+given here.</p>
+
+== chapter5/docs/The Recipe Book.md
+  block 0: 8e274ba0
+  block 1: 554b251c
+  block 2: 916b2ba0
+  block 3: a641cdc5
+  block 4: 6ecf37c6
+  2226 lines, 421354 characters
+
+== chapter5/docs/HelloShanwick-G.md
+<div class="examplebox">
+    <div class="exampleleft">
+        <span id=ege1><span class="extensionexampleletter">e1</span></span></div>
+    <div class="examplemiddle">
+        <a style="text-decoration: none" href="eg_1.html"><span class="examplestars">★★</span>&nbsp; <b><span class="exampleword">&nbsp;Example&nbsp;</span><span class="examplename"><span class="markdowncontent">Hello Shanwick
+        Location: Parts corresponding to kinds
+        RecipeLocation: The Passage Of Time
+        Index: International aviation alphabet
+        Description: Aircraft tail numbers using the international aviation alphabet.
+        For: Glulx</span></span></b><br>
+        <span class="exampledescription"><span class="markdowncontent"></span></span></a></div>
+</div>
+
+== chapter5/docs/examples.md
+  block 0: 71785cb6
+  block 1: 4a7efd60
+  719 lines, 50028 characters
+
+== patterns
+inter: chapter5/patterns/Broken/Broken.inweb, line 3: plugin names must be single alphanumeric words
+inter: chapter5/patterns/Broken/Broken.inweb, line 11: unrecognised pattern command
+inter: chapter5/patterns/Broken/Broken.inweb, line 12: unrecognised pattern command
+inter: chapter5/patterns/Broken/Broken.inweb, line 18: no such asset command
+command: teleport
+inter: chapter5/patterns/Broken/Broken.inweb, line 19: action must be 'prefix', 'suffix' or 'embed'
+inter: chapter5/patterns/Broken/Broken.inweb, line 22: no such asset command
+command: line one
+line two
+inter: chapter5/patterns/Broken/Broken.inweb, line 25: line in assets block not recognised
+inter: chapter5/patterns/Broken/Broken.inweb, line 1: pattern has two different names, 'Broken' and 'Brokenly'
+inter: chapter5/patterns/Commandless/Commandless.inweb, line 1: pattern definition ended with 'commands' open: missing 'end'?
+Warning: pattern at chapter5/patterns/Old out of date: still has a pattern.txt file
+inter: chapter5/patterns/Unclosed/Unclosed.inweb, line 1: pattern definition ended with 'assets' open: missing 'end'?
+miscellany at chapter5/patterns
+declaration <Ebook> type Pattern file chapter5/patterns/Ebook/Ebook.inweb
+  pattern Ebook at chapter5/patterns/Ebook based on <HTML> format=none html=1
+   maths <> footnotes <> range <> ext <> modes 0 0 pending none
+   effective maths <MathJax3>
+   rule <> method 2 pre <> post <> transform 0
+   rule <.js> method 1 pre <<script>> post <</script>> transform 0
+   rule <.js> method 1 pre <<script>> post <</script>> transform 0
+   rule <.js> method 1 pre <<script>> post <</script>> transform 0
+   rule <.css> method 1 pre <<style type="text/css">> post <</style>> transform 1
+   rule <.css> method 1 pre <<style type="text/css">> post <</style>> transform 1
+   rule <.css> method 1 pre <<style type="text/css">> post <</style>> transform 1
+   rule <.css> method 1 pre <<style type="text/css">> post <</style>> transform 1
+   x.js: <.js> method 1
+   y.css: <.css> method 1
+   z.png: <> method 2
+   w.JPG: <> method 2
+   v.html: <.html> method 4
+   u.unknown: <> method 2
+   noextension: <> method 2
+   colouring: chapter5/patterns/HTML/Colouring/Inform7-Colours.css
+   tex colouring: none
+declaration <GitHubPages> type Pattern file chapter5/patterns/GitHubPages/GitHubPages.inweb
+  pattern GitHubPages at chapter5/patterns/GitHubPages based on <HTML> format=none html=1
+   maths <> footnotes <> range <> ext <> modes 0 0 pending none
+   effective maths <MathJax3>
+   plugin <GitHub> #1
+   plugin <Breadcrumbs> #2
+   rule <> method 2 pre <> post <> transform 0
+   x.js: <.js> method 2
+   y.css: <.css> method 2
+   z.png: <> method 2
+   w.JPG: <> method 2
+   v.html: <.html> method 4
+   u.unknown: <> method 2
+   noextension: <> method 2
+   colouring: chapter5/patterns/HTML/Colouring/Inform7-Colours.css
+   tex colouring: none
+declaration <HTML> type Pattern file chapter5/patterns/HTML/HTML.inweb
+  pattern HTML at chapter5/patterns/HTML format=none html=1
+   maths <MathJax3> footnotes <Bigfoot> range <sections> ext <> modes 0 0 pending none
+   effective maths <MathJax3>
+   plugin <Base> #0
+   rule <> method 2 pre <> post <> transform 0
+   rule <.html> method 4 pre <> post <> transform 0
+   rule <.js> method 2 pre <<script src="URL"></script>> post <> transform 0
+   rule <.js> method 2 pre <<script src="URL"></script>> post <> transform 0
+   rule <.css> method 2 pre <<link href="URL" rel="stylesheet" rev="stylesheet" type="text/css">> post <> transform 1
+   rule <.css> method 2 pre <<link href="URL" rel="stylesheet" rev="stylesheet" type="text/css">> post <> transform 1
+   rule <.css> method 2 pre <<link href="URL" rel="stylesheet" rev="stylesheet" type="text/css">> post <> transform 1
+   x.js: <.js> method 2
+   y.css: <.css> method 2
+   z.png: <> method 2
+   w.JPG: <> method 2
+   v.html: <.html> method 4
+   u.unknown: <> method 2
+   noextension: <> method 2
+   colouring: chapter5/patterns/HTML/Colouring/Inform7-Colours.css
+   tex colouring: none
+declaration <PDFTeX> type Pattern file chapter5/patterns/PDFTeX/PDFTeX.inweb
+  pattern PDFTeX at chapter5/patterns/PDFTeX based on <TeX> format=none html=0
+   maths <> footnotes <> range <> ext <.tex> modes 0 0 pending none
+   effective maths <>
+   command <pdftex -output-directory=WOVENPATH -interaction=scrollmode WOVEN.tex >WOVEN.console>
+   command <PROCESS WOVEN.log>
+   command <rm WOVEN.log>
+   command <rm WOVEN.console>
+   rule <> method 2 pre <> post <> transform 0
+   x.js: <> method 2
+   y.css: <> method 2
+   z.png: <> method 2
+   w.JPG: <> method 2
+   v.html: <> method 2
+   u.unknown: <> method 2
+   noextension: <> method 2
+   colouring: none
+   tex colouring: chapter5/patterns/TeX/Colouring/Only-TeX.css
+declaration <Plain> type Pattern file chapter5/patterns/Plain/Plain.inweb
+  pattern Plain at chapter5/patterns/Plain format=none html=0
+   maths <> footnotes <> range <> ext <> modes 0 0 pending none
+   effective maths <>
+   rule <> method 2 pre <> post <> transform 0
+   x.js: <> method 2
+   y.css: <> method 2
+   z.png: <> method 2
+   w.JPG: <> method 2
+   v.html: <> method 2
+   u.unknown: <> method 2
+   noextension: <> method 2
+   colouring: none
+   tex colouring: none
+declaration <TeX> type Pattern file chapter5/patterns/TeX/TeX.inweb
+  pattern TeX at chapter5/patterns/TeX format=none html=0
+   maths <> footnotes <> range <> ext <> modes 0 0 pending none
+   effective maths <>
+   plugin <Base> #0
+   rule <> method 2 pre <> post <> transform 0
+   rule <.tex> method 1 pre <> post <> transform 0
+   x.js: <> method 2
+   y.css: <> method 2
+   z.png: <> method 2
+   w.JPG: <> method 2
+   v.html: <> method 2
+   u.unknown: <> method 2
+   noextension: <> method 2
+   colouring: none
+   tex colouring: chapter5/patterns/TeX/Colouring/Only-TeX.css
+
+== missing patterns directory
+declarations 0
+
+== plugin names
+<MathJax3> -> <MathJax3>
+<none> -> null
+<None> -> null
+inter: plugin names must be single alphanumeric words
+<two words> -> <>
+inter: plugin names must be single alphanumeric words
+<> -> <>
+inter: plugin names must be single alphanumeric words
+<x-y> -> <>
+<a_b> -> <a_b>
+
+== formats
+HTML format none
+
+== plugins
+plugin #0 <Base>
+plugin #1 <GitHub>
+plugin #2 <Breadcrumbs>

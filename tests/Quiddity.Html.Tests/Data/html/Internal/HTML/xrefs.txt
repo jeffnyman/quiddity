@@ -1,0 +1,9 @@
+PH_First ph_say ph_print _ page1 "1" "1.1. Saying"
+ph_again _ page1
+lonely
+PM_Other OTHERS _ page2 "2"
+REF3 _ page3 "Chapter 3" "3.4. Unicode été"
+ph_late MIXED_Case _ page4 nonquoted "late"
+_ alone
+DUP _ page5 "5" "5.1. One"
+DUP _ page6 "6" "6.1. Two"

@@ -1,0 +1,22 @@
+# A comment
+   # indented comment
+%Simple = Hello world
+%Multi =
+	First line
+	second line   
+
+%Stars = A *1 and *2 and *3, ** star, *x and *
+%Bars = Top|middle|bottom
+%Refs = See<PH_First>; tag <b>bold</b>; <REF3>; <DUP> and <lower> and <unterminated
+% Spaced . Key = spaced value
+%Empty =
+%Empty2 =     
+%Override = english
+%Hash = value # not a comment
+  # but this is
+more text after comment
+%Numbers = *1 of *2 then *3
+%CR = carriagereturn
+%Uni = café ☃
+%NoEquals
+%Last = final

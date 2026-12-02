@@ -1,0 +1,84 @@
+Language "Faulty Language" {
+	properties
+		Name: "Different Name"
+		Details: Some details
+		Line Comment: //
+		String Literal: "\""
+		String Literal Escape: \
+		C-Like: maybe
+		Supports Namespaces: true
+		Indent Named Holon Expansion: false
+		Function Declaration: /function (%i+)/
+		Type Declaration: no slashes
+		Unknown Property: x
+		just words
+	end
+	recognise .faulty
+	recognise "two words"
+	colour !special like !reserved
+	colour !special like !string
+	colour plain like !string
+	colour !other like !nosuch
+	keywords
+		alpha beta gamma
+		alpha
+		"quoted word" bare/slash
+		!bang
+	end
+	keywords of !special
+		delta
+	end
+	keyword epsilon of !function
+	keyword zeta
+	colouring
+		characters {
+			"x" => !string
+		}
+		characters in "abc" {
+			=> !constant
+		}
+		runs of !identifier {
+			keyword of !reserved => !reserved
+			keyword => !plain
+			prefix "0x" => !constant on prefix
+			spaced prefix "is" => !reserved on suffix
+			optionally spaced prefix "=" => !plain on both
+			suffix "!" => !string
+			spaced suffix "s" => !string
+			optionally spaced suffix "z" => !string
+			matching /[0-9]+/ => !constant
+			number 2 => !function
+			number 1 of 3 => !function
+			not not coloured !string => !plain
+			colored !string => debug
+			"a=>b" => !plain
+			x => something odd
+			no arrow here
+		}
+		runs of unquoted {
+			instances of "xy" {
+				=> !element
+			}
+		}
+		matches of /a\.b\sc\Sd\"e\%f\g\qh/ {
+			=> !type
+		}
+		brackets in /\(a\)/ {
+			=> !type
+		}
+		matches of /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/ {
+		}
+	end
+	colouring
+	end
+	this is not legal
+	properties
+}
+Language {
+	properties
+		Name: Unnamed
+	end
+}
+Language {
+	keywords
+}

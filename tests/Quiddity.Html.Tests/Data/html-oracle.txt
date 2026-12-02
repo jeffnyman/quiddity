@@ -1,0 +1,278 @@
+
+== installed
+1: html/Internal/HTML/CblorbModel.html
+2: html/Internal/Miscellany/definitions.html
+3: html/Internal/Miscellany/IntroductionToIF.pdf
+4: html/Internal/Miscellany/Postcard.pdf
+5: html/Internal/Miscellany/DefaultCover.jpg
+6: html/Internal/Miscellany/Small Cover.jpg
+7: html/Internal/HTML/xrefs.txt
+8: html/Internal/HTML/main.js
+9: html/Internal/HTML/extensions.js
+10: html/Internal/HTML/extensionfile.js
+11: html/Internal/HTML/platform.css
+12: html/Internal/HTML/linux-main.css
+13: html/Internal/Miscellany/resource.jsonr
+14: html/Internal/Miscellany/registry.jsonr
+15: html/Internal/Miscellany/inbuild.jsonr
+16: html/Internal/Miscellany/UnicodeData.txt
+17: html/Internal/Miscellany/MIT.html
+18: html/Internal/Miscellany/MIT-0.html
+macos 1: html/Internal/HTML/CblorbModel.html
+macos 2: html/Internal/Miscellany/definitions.html
+macos 3: html/Internal/Miscellany/IntroductionToIF.pdf
+macos 4: html/Internal/Miscellany/Postcard.pdf
+macos 5: html/Internal/Miscellany/DefaultCover.jpg
+macos 6: html/Internal/Miscellany/Small Cover.jpg
+macos 7: html/Internal/HTML/macos-xrefs.txt
+macos 8: html/Internal/HTML/main.js
+macos 9: html/Internal/HTML/extensions.js
+macos 10: html/Internal/HTML/extensionfile.js
+macos 11: html/Internal/HTML/platform.css
+macos 12: html/Internal/HTML/main.css
+macos 13: html/Internal/Miscellany/resource.jsonr
+macos 14: html/Internal/Miscellany/registry.jsonr
+macos 15: html/Internal/Miscellany/inbuild.jsonr
+macos 16: html/Internal/Miscellany/UnicodeData.txt
+macos 17: html/Internal/Miscellany/MIT.html
+macos 18: html/Internal/Miscellany/MIT-0.html
+windows 1: html/Internal/HTML/CblorbModel.html
+windows 2: html/Internal/Miscellany/definitions.html
+windows 3: html/Internal/Miscellany/IntroductionToIF.pdf
+windows 4: html/Internal/Miscellany/Postcard.pdf
+windows 5: html/Internal/Miscellany/DefaultCover.jpg
+windows 6: html/Internal/Miscellany/Small Cover.jpg
+windows 7: html/Internal/HTML/xrefs.txt
+windows 8: html/Internal/HTML/main.js
+windows 9: html/Internal/HTML/extensions.js
+windows 10: html/Internal/HTML/extensionfile.js
+windows 11: html/Internal/HTML/windows-platform.css
+windows 12: html/Internal/HTML/main.css
+windows 13: html/Internal/Miscellany/resource.jsonr
+windows 14: html/Internal/Miscellany/registry.jsonr
+windows 15: html/Internal/Miscellany/inbuild.jsonr
+windows 16: html/Internal/Miscellany/UnicodeData.txt
+windows 17: html/Internal/Miscellany/MIT.html
+windows 18: html/Internal/Miscellany/MIT-0.html
+index: html/Internal/Miscellany/Standard.indext
+
+== xrefs
+valid: 1 0 1 0
+ref PH_First -> page1 (4) chap=1 sect=1.1. Saying
+ref ph_say -> page1 (4) chap=1 sect=1.1. Saying
+ref ph_print -> page1 (4) chap=1 sect=1.1. Saying
+ref _ -> page1 (4) chap=1 sect=1.1. Saying
+ref ph_again -> page1 (9) chap=(none) sect=(none)
+ref _ -> page1 (9) chap=(none) sect=(none)
+ref PM_Other -> page2 (14) chap=2 sect=(none)
+ref OTHERS -> page2 (14) chap=2 sect=(none)
+ref _ -> page2 (14) chap=2 sect=(none)
+ref REF3 -> page3 (18) chap=Chapter 3 sect=3.4. Unicode été
+ref _ -> page3 (18) chap=Chapter 3 sect=3.4. Unicode été
+ref ph_late -> page4 (24) chap=(none) sect=late
+ref MIXED_Case -> page4 (24) chap=(none) sect=late
+ref _ -> page4 (24) chap=(none) sect=late
+ref _ -> alone (28) chap=(none) sect=(none)
+ref DUP -> page5 (31) chap=5 sect=5.1. One
+ref _ -> page5 (31) chap=5 sect=5.1. One
+ref DUP -> page6 (36) chap=6 sect=6.1. Two
+ref _ -> page6 (36) chap=6 sect=6.1. Two
+PH_First: valid=1
+link [&nbsp;<a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>]
+fully [&nbsp;<a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;1. 1.1. Saying]
+to -1 [ <a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 0 [&nbsp;<a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 1 [&nbsp;<a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;1. 1.1. Saying]
+REF3: valid=1
+link [&nbsp;<a href=inform:/page3.html><img border=0 src=inform:/doc_images/help.png></a>]
+fully [&nbsp;<a href=inform:/page3.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;Chapter 3. 3.4. Unicode été]
+to -1 [ <a href=inform:/page3.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 0 [&nbsp;<a href=inform:/page3.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 1 [&nbsp;<a href=inform:/page3.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;Chapter 3. 3.4. Unicode été]
+MIXED_Case: valid=1
+link [&nbsp;<a href=inform:/page4.html><img border=0 src=inform:/doc_images/help.png></a>]
+fully [&nbsp;<a href=inform:/page4.html><img border=0 src=inform:/doc_images/help.png></a>]
+to -1 [ <a href=inform:/page4.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 0 [&nbsp;<a href=inform:/page4.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 1 [&nbsp;<a href=inform:/page4.html><img border=0 src=inform:/doc_images/help.png></a>]
+DUP: valid=1
+link [&nbsp;<a href=inform:/page5.html><img border=0 src=inform:/doc_images/help.png></a>]
+fully [&nbsp;<a href=inform:/page5.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;5. 5.1. One]
+to -1 [ <a href=inform:/page5.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 0 [&nbsp;<a href=inform:/page5.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 1 [&nbsp;<a href=inform:/page5.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;5. 5.1. One]
+_: valid=1
+link [&nbsp;<a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>]
+fully [&nbsp;<a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;1. 1.1. Saying]
+to -1 [ <a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 0 [&nbsp;<a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>]
+to 1 [&nbsp;<a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;1. 1.1. Saying]
+problem PH_First [<p class="tightin2"><a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;<i>See the manual: 1 &gt; 1.1. Saying</i></p>
+]
+problem ph_say []
+problem REF3 [<p class="tightin2"><a href=inform:/page3.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;<i>See the manual: Chapter 3 &gt; 3.4. Unicode été</i></p>
+]
+problem DUP [<p class="tightin2"><a href=inform:/page5.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;<i>See the manual: 5 &gt; 5.1. One</i></p>
+]
+problem DUP [<p class="tightin2"><a href=inform:/page6.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;<i>See the manual: 6 &gt; 6.1. Two</i></p>
+]
+problem DUP []
+problem ph_late [<p class="tightin2"><a href=inform:/page4.html><img border=0 src=inform:/doc_images/help.png></a>&nbsp;<i>See the manual.</i></p>
+]
+fragment ph_say [<p>Say things.</p>
+]
+fragment ph_print [<p>Print ? and  stuff</p>
+]
+fragment REF3 []
+fragment PH_First [<b>first</b>
+junk outside
+]
+fragment DUP [<i>dup</i>
+end ]
+fragment ph_again []
+fragment ph_late []
+The following shows how often each built-in phrase was used:
+USAGE: ph_say 0 0 0
+USAGE: ph_print 0 0 0
+USAGE: ph_again 0 0 0
+USAGE: ph_late 0 0 0
+
+== symbols
+loaded: 12
+<say hello ( documented at ph_say )> -> <ph_say> (99, 99) remaining <say hello>
+<say -- documented at ph_print --> -> <ph_print> (112, 112) remaining <say>
+<( documented at x )> -> <> (-1, -1) remaining <( documented at x )>
+<say hello ( documented at two words )> -> <> (-1, -1) remaining <say hello ( documented at two words )>
+<say hello> -> <> (-1, -1) remaining <say hello>
+<say ( hello ) -- documented at y --> -> <y> (157, 157) remaining <say ( hello )>
+
+== localisation
+Localisation file error: html/loc0.txt, line 1:2: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 1:3: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 1:4: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 1:5: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 1:6: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 1:8: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 1:9: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 1:10: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 1:11: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 2:3: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 2:4: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 2:5: extraneous matter appears before first %key
+Localisation file error: html/loc0.txt, line 2:6: extraneous matter appears before first %key
+stock loc0.txt: 1
+stock loc1.txt: 1
+stock loc2.txt: 1
+Failed to load localisation file at: html/missing.txt
+stock missing.txt: 0
+stock loc-eof.txt: 1
+Simple = [Hello world]
+Multi = [First line
+	second line]
+Stars = [A *1 and *2 and *3, ** star, *x and *]
+Bars = [Top|middle|bottom]
+Refs = [See<PH_First>; tag <b>bold</b>; <REF3>; <DUP> and <lower> and <unterminated]
+Spaced.Key = [spaced value]
+Empty = [%Empty2 =]
+Empty2 = []
+Override = [french]
+New = [nouveau]
+Hash = [value # not a comment
+  
+more text after comment]
+Numbers = [*1 of *2 then *3]
+CR = [carriagereturn]
+Uni = [café ☃]
+NoEquals = []
+Last = []
+First = [ok]
+Key = [value]
+Missing = []
+[Hello world]
+[<b>Hello world</b>]
+[<i>First line
+	second line</i>]
+[A  and  and , * star, x and  ]
+[A A and  and , * star, x and  ]
+[<b>A A and  and , * star, x and  </b>]
+[<i>A A and  and , * star, x and  </i>]
+[A 42 and  and , * star, x and  ]
+[A A and B and , * star, x and  ]
+[<b>A A and B and , * star, x and  </b>]
+[<i>A A and B and , * star, x and  </i>]
+[1 of 2 then ]
+[x of 3 then ]
+[4 of y then ]
+[A a and b and c, * star, x and  ]
+[5 of z then -6]
+[Top<br>
+<i>middle</i><br>
+<i>bottom</i>]
+[See&nbsp;&nbsp;<a href=inform:/page1.html><img border=0 src=inform:/doc_images/help.png></a>; tag <b>bold</b>; &nbsp;&nbsp;<a href=inform:/page3.html><img border=0 src=inform:/doc_images/help.png></a>; &nbsp;&nbsp;<a href=inform:/page5.html><img border=0 src=inform:/doc_images/help.png></a> and <lower> and <unterminated>]
+[]
+[café ☃]
+[carriagereturn]
+[First line
+	second line]
+
+== paste
+words: the kitchen is a room . |__ indented ( with brackets ) and "quoted" text . next line : { braces } it's <tag> & back\slash , x . double indent ; then (-  Constant X = 1;  after . |__ |__ last .
+[<a class="actionlink" href="javascript:pasteCode('The Kitchen is a room.[=0x000A=][=0x000A=][=0x000A=]Indented (with brackets) and [=0x0022=]quoted[=0x0022=] text. Next line: { braces } it[=0x0027=]s [=0x003C=]tag[=0x003E=] [=0x0026=] back[=0x005C=]slash, x.[=0x000A=][=0x0009=]Double indent; then (-  Constant X = 1; -)  after.[=0x000A=][=0x000A=]Last.[=0x000A=][=0x000A=]')"><img border=0 src=inform:/doc_images/paste.png></a>]
+[<a class="actionlink" href="javascript:pasteCode('is a room.[=0x000A=][=0x000A=][=0x000A=]Indented (with[=0x000A=][=0x000A=]')"><img border=0 src=inform:/doc_images/paste.png></a>]
+[<a class="actionlink" href="javascript:pasteCode('tab[=0x0009=]here [=0x0022=]q[=0x0022=] [=0x0027=]a[=0x0027=] [=0x003C=]b[=0x003E=] [=0x0026=] c[=0x005C=]d[=0x000A=]line[=0x000A=]é')"><img border=0 src=inform:/doc_images/paste.png></a>]
+[<a class="actionlink" href="javascript:pasteCode('x')"><icon></a>]
+[<a class="actionlink" href="javascript:pasteCode('x')"><img border=0 src=inform:/doc_images/paste.png></a>]
+[<a class="actionlink" href="javascript:pasteCode('new style')"><span class="actionbutton">paste</span></a>&nbsp;]
+[<span class="actionbutton">paste</span>]
+['']
+['alt The Kitchen is a[=0x000A=][=0x000A=]']
+[<a href='javascript:project().openFile("a/b/c.txt")'><img border=0 src=x.png></a>]
+[<a href='javascript:project().openFile("a/b")'><img src=y.png></a>]
+
+== source links
+[&nbsp;<a href="source:html/Source/story.ni#line1"><img border=0 src=inform:/doc_images/Reveal.png></a>]
+[ <a href="source:html/Source/story.ni#line5"><img border=0 src=inform:/doc_images/Reveal.png></a>]
+[&nbsp;<a href="source:story.ni#line1"><img border=0 src=inform:/doc_images/Reveal.png></a>]
+[ <a href="source:other.ni#line1"><img border=0 src=inform:/doc_images/Reveal.png></a>]
+[&nbsp;<a href="source:story.ni?case=B#line5"><img border=0 src=inform:/doc_images/Reveal.png></a>]
+[]
+[x&nbsp;<a href="source:story.ni#line10"><img border=0 src=inform:/doc_images/Reveal.png></a>y]
+[x&nbsp;<a href="source:story.ni#line11"><img border=0 src=inform:/doc_images/Reveal.png></a>y]
+[x&nbsp;<a href="source:other.ni#line12"><img border=0 src=inform:/doc_images/Reveal.png></a>y]
+[xy]
+
+== pages
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Probe Title</title>
+    <style type="text/css">
+        <!--
+        /* platform */
+
+        -->
+    </style>
+    <style type="text/css">
+        <!--
+        /* linux */
+
+        -->
+    </style>
+    <script type="text/javascript">
+        function project() {
+            return window.Project;
+        }
+        // js
+
+    </script>
+</head>
+<body>
+
+</body>
+</html>
+
+== bad reference
+probe problem
+[]
+[]
