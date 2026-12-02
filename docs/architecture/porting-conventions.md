@@ -63,6 +63,10 @@ Numbers are formatted by `CLibrary`, which emulates glibc's `printf` (flags, wid
 
 `Allocated` is used only where creation order or allocation IDs can reach output. Foundation's own structures (streams, dictionaries, lists, filenames) never do: nothing in inform7, inter or inbuild loops over them or reads their IDs.
 
+## Hooks for Higher Modules
+
+Where upstream compiles code only when a higher module is present (`#ifdef LITERATE_MODULE`, `#ifdef SUPERVISOR_MODULE`, and so on), the lower module's C# port behaves as if that module were absent and offers a nullable delegate property in its place, for example `MdRenderer.RenderCodeBlock` or `MdInlineParser.NotifyImageUse`. When the higher module is ported, it installs the hook on the lower module's state at startup. The upstream test cases for a lower module reflect builds without the higher modules, so they test exactly the hook-less behavior.
+
 ## Errors
 
 - `internal_error` throws `InternalErrorException`. It can be raised anywhere, including code that has no module state at hand.

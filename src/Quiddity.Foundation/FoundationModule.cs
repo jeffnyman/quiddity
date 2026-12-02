@@ -97,6 +97,16 @@ public sealed class FoundationModule
 
     public Time Time { get; } = new();
 
+    private Markdown? markdown;
+
+    /// <summary>The Markdown parser and renderer, with its variations; created when first used.</summary>
+    public Markdown Markdown => markdown ??= new Markdown(this);
+
+    private Html? html;
+
+    /// <summary>Utilities for writing HTML; created when first used.</summary>
+    public Html Html => html ??= new Html(this);
+
     /// <summary>Standard output (upstream's <c>STDOUT</c>).</summary>
     public TextStream StdOut { get; }
 
