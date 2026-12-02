@@ -1,0 +1,24 @@
+# A comment line, which vanishes
+   # So does an indented one
+{set name: SEA value: Caspian}
+{set name: GREETING value: Welcome to the {SEA}}
+{GREETING} Sea.
+
+
+
+Two blanks above collapsed to one.
+Braces: \{not a macro\} and a backslash \ and tab\there and newline\nhere.
+{repeat with SEA in Black, Caspian , Sargasso}
+Welcome to the {SEA} Sea.
+{end-repeat}
+Seas available:{repeat with SEA in Sargasso, Libyan} {SEA} Sea;{end-repeat}
+After: {SEA}.
+{repeat with X in 1, 2}
+{repeat with Y in a, b}
+Pair {X}{Y}.
+{end-repeat}
+{end-repeat}
+Unicode: café {SEA}
+Lead {greet who: Ada} trail.
+Spaced {spaced who: Bob} trail.
+{greet who: {SEA}}

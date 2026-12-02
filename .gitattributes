@@ -20,3 +20,6 @@ oracle/*/*.h -text diff linguist-generated
 # Upstream test cases and their blessed outputs: stored byte for byte, since the
 # tests compare output exactly.
 tests/GoldenMaster/** -text diff
+
+# Binary test files for foundation media readers, built by media-gen.py.
+tests/Quiddity.Foundation.Tests/Data/media/** binary

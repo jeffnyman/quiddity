@@ -1,0 +1,26 @@
+Bad backslash \q here.
+Unknown {nosuchmacro x: 1} gone.
+Unknown variable {NOSUCH}.
+Too many {braces here.
+Too many } closes.
+{define: a}
+{define: b}
+{end-define}
+{end-define}
+{wrap2 in: x}
+{set name: lower value: 3}
+{set value: 3}
+{set name: OK value: 1 extra: 2}
+{set name: OK2 malformed}
+{end-repeat}
+{define: set}
+{end-define}
+{define: odd x}
+{end-define}
+{define: many a: A b: B c: C d: D e: E f: F g: G h: H i: I}
+{end-define}
+{greet}
+{greet who: X who: Y}
+{repeat with Q in only}
+{Q}
+{end-repeat}

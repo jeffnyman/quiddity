@@ -1,0 +1,4 @@
+debugger mode suppressing shell command: cd 'book1/ePub' ; zip -0Xq '../The Test Book.epub'  mimetype
+debugger mode suppressing shell command: cd 'book1/ePub' ; zip -Xr9Dq '../The Test Book.epub'  *
+debugger mode suppressing shell command: cd 'book2/ePub' ; zip -0Xq '../Flat édition.epub'  mimetype
+debugger mode suppressing shell command: cd 'book2/ePub' ; zip -Xr9Dq '../Flat édition.epub'  *

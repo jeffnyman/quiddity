@@ -566,7 +566,7 @@ public static class Str
 }
 
 /// <summary>Helpers for wide strings: .NET strings standing in for upstream's null-terminated code point arrays.</summary>
-public static class Wide
+public static partial class Wide
 {
     /// <summary>The code points of a string (empty for null).</summary>
     public static uint[] CodePoints(string? text)

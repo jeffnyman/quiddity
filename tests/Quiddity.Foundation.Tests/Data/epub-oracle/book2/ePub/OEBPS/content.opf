@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package xmlns="http://www.idpf.org/2007/opf"
+xmlns:dc="http://purl.org/dc/elements/1.1/"
+unique-identifier="bookid" version="2.0">
+    <metadata>
+        <dc:title>Flat édition</dc:title>
+        <dc:date>1999-12-31</dc:date>
+        <dc:identifier id="bookid">urn:www.inform7.com:flat-id</dc:identifier>
+        <dc:language>fr</dc:language>
+        <meta name="cover" content="cover-image" />
+    </metadata>
+    <manifest>
+        <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
+        <item id="one" href="one.html" media-type="application/xhtml+xml"/>
+        <item id="index" href="index.html" media-type="application/xhtml+xml"/>
+        <item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>
+        <item id="two_words" href="two words.html" media-type="application/xhtml+xml"/>
+    </manifest>
+    <spine toc="ncx">
+        <itemref idref="one"/>
+        <itemref idref="index"/>
+        <itemref idref="cover" linear="no"/>
+        <itemref idref="two_words"/>
+    </spine>
+    <guide>
+        <reference href="cover.xhtml" type="cover" title="Cover"/>
+    </guide>
+</package>
