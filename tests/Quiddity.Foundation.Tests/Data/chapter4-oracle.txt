@@ -1,0 +1,464 @@
+== tries
+search 'church' -> '0es'
+search 'box' -> '0s'
+search 'boy' -> '0s'
+search 'lady' -> '1ies'
+search 'ox' -> '0en'
+search 'OX' -> '0en'
+search 'fox' -> '0s'
+search 'dish' -> '0es'
+search 'pass' -> '0es'
+search 'cat' -> '0s'
+search 'potato' -> '0es'
+search 'zoo' -> '0s'
+search 'knife' -> '2ves'
+search '' -> '0s'
+search 'big dog' -> '0s'
+search 'dog house' -> '0es'
+search 'y' -> '1ies'
+search 'cafÃ©' -> 'éx'
+search 'CAFÃ' -> '0s'
+search 'apple' -> 'an'
+search 'hour' -> 'an'
+search 'hours' -> 'an'
+search 'Unicorn' -> 'a'
+search 'unhappy' -> 'an'
+search 'euro' -> 'a'
+search 'banana' -> none
+search 'x' -> 'an'
+search 'xylophone' -> none
+search 'egg nog' -> none
+search 'u' -> none
+search '' -> none
+search 'running' -> 'gerund'
+search 'apple' -> 'an'
+search 'track9' -> 'digit'
+search 'sing' -> 'gerund'
+search 'pqr' -> 'notabc'
+search 'ab' -> 'an'
+search 'b' -> none
+Avinue:
+    Trie 1:
+        End
+            e
+                f
+                    Anything
+                        Stop --> 2
+            h
+                c
+                    Anything
+                        Stop --> 0
+                    Anything
+                        Stop --> d
+                s
+                    Anything
+                        Stop --> 0
+            o
+                Negated group <uoiea>
+                    Anything
+                        Stop --> 0
+            s
+                s
+                    Anything
+                        Stop --> 0
+            x
+                o
+                    00
+                        Stop --> 0
+            y
+                Group <uoiea>
+                    Anything
+                        Stop --> 0
+                Anything
+                    Stop --> 1
+            ©
+                Ã
+                    f
+                        a
+                            c
+                                00
+                                    Stop --> é
+            Anything
+                Stop --> 0
+Avinue:
+    Trie 1:
+        Start
+            e
+                u
+                    Anything
+                        Stop --> a
+            h
+                o
+                    u
+                        r
+                            Anything
+                                Stop --> a
+            u
+                n
+                    i
+                        Anything
+                            Stop --> a
+                    Negated group <i>
+                        Anything
+                            Stop --> a
+            x
+                00
+                    Stop --> a
+            Group <aeiou>
+                Anything
+                    Stop --> a
+    Trie 2:
+        End
+            g
+                n
+                    i
+                        Anything
+                            Stop --> g
+            Group <9876543210>
+                Anything
+                    Stop --> d
+            Negated group <cba>
+                Anything
+                    Stop --> n
+== fsm
+[code]
+    on entry:
+        on newline -> [S7]
+        else stay
+    on '"' -> [string]
+    on '/' -> [code-x1]
+    first time only: on '#' stay and event 14
+    on '#' stay and event 16
+    on '<' -> [code-x2]
+    else stay
+[string]
+    on '"' -> [code]
+    on '\' -> [string-x1]
+    else stay
+[string-x1]
+    always -> [string]
+[code-x1]
+    first time only: on '*' -> [comment] and event 10
+    first time only: on '/' -> [linecomment] and event 12
+    else -> [code] and event 20
+[comment]
+    on '*' -> [comment-x1]
+    else stay
+[comment-x1]
+    first time only: on '/' -> [code] and event 11
+    else -> [comment]
+[linecomment]
+    on entry:
+        always stay and event 15
+    on newline -> [code] and event 13
+    else stay
+[S7]
+    on space stay
+    on tab stay
+    else -> [code] and cycle
+[code-x2]
+    first time only: on '<' -> [code-x3]
+    else -> [code] and event 21
+[code-x3]
+    first time only: on '<' -> [<<>>] and event 17
+    first time only: else -> [code] and event 21
+    else stay
+[<<>>]
+    always -> [code]
+35: 14 1 1 [code] [code]
+120: 0 -1 2 [code] [code]
+32: 0 -1 3 [code] [code]
+61: 0 -1 4 [code] [code]
+32: 0 -1 5 [code] [code]
+34: 0 1 0 [string] [string]
+97: 0 -1 1 [string] [string]
+92: 0 1 0 [string-x1] [string]
+34: 0 0 0 [string] [string]
+98: 0 -1 1 [string] [string]
+34: 0 1 0 [code] [code]
+32: 0 -1 1 [code] [code]
+47: 0 0 0 [code-x1] [code]
+42: 10 2 0 [comment] [comment]
+32: 0 -1 1 [comment] [comment]
+99: 0 -1 2 [comment] [comment]
+32: 0 -1 3 [comment] [comment]
+42: 0 0 0 [comment-x1] [comment]
+47: 11 2 0 [code] [code]
+32: 0 -1 1 [code] [code]
+121: 0 -1 2 [code] [code]
+32: 0 -1 3 [code] [code]
+47: 0 0 0 [code-x1] [code]
+47: 15 2 0 [linecomment] [linecomment]
+32: 0 -1 1 [linecomment] [linecomment]
+100: 0 -1 2 [linecomment] [linecomment]
+10: 13 0 0 [S7] [S7]
+32: 0 0 1 [S7] [S7]
+32: 0 0 2 [S7] [S7]
+122: 0 -1 1 [code] [code]
+35: 16 0 2 [code] [code]
+10: 0 -1 3 [code] [code]
+35: 16 0 4 [code] [code]
+113: 0 -1 5 [code] [code]
+47: 0 0 0 [code-x1] [code]
+120: 20 0 0 [code] [code]
+60: 0 0 0 [code-x2] [code]
+60: 0 0 0 [code-x3] [code]
+121: 21 0 0 [code] [code]
+60: 0 0 0 [code-x2] [code]
+60: 0 0 0 [code-x3] [code]
+60: 17 3 0 [<<>>] [<<>>]
+122: 0 0 0 [code] [code]
+10: 0 -1 1 [code] [code]
+35: 14 -1 1 [code] [code]
+120: 0 -1 2 [code] [code]
+32: 0 -1 3 [code] [code]
+61: 0 -1 4 [code] [code]
+32: 0 -1 5 [code] [code]
+34: 0 -1 0 [string] [string]
+97: 0 -1 1 [string] [string]
+92: 0 -1 0 [string-x1] [string]
+34: 0 -1 0 [string] [string]
+98: 0 -1 1 [string] [string]
+34: 0 -1 0 [code] [code]
+32: 0 -1 1 [code] [code]
+47: 0 -1 0 [code-x1] [code]
+42: 10 -1 0 [comment] [comment]
+32: 0 -1 1 [comment] [comment]
+99: 0 -1 2 [comment] [comment]
+32: 0 -1 3 [comment] [comment]
+42: 0 -1 0 [comment-x1] [comment]
+47: 11 -1 0 [code] [code]
+32: 0 -1 1 [code] [code]
+121: 0 -1 2 [code] [code]
+32: 0 -1 3 [code] [code]
+47: 0 -1 0 [code-x1] [code]
+47: 15 -1 0 [linecomment] [linecomment]
+32: 0 -1 1 [linecomment] [linecomment]
+100: 0 -1 2 [linecomment] [linecomment]
+10: 13 -1 0 [S7] [S7]
+32: 0 -1 1 [S7] [S7]
+32: 0 -1 2 [S7] [S7]
+122: 0 -1 1 [code] [code]
+35: 16 -1 2 [code] [code]
+10: 0 -1 3 [code] [code]
+35: 16 -1 4 [code] [code]
+113: 0 -1 5 [code] [code]
+47: 0 -1 0 [code-x1] [code]
+120: 20 -1 0 [code] [code]
+60: 0 -1 0 [code-x2] [code]
+60: 0 -1 0 [code-x3] [code]
+121: 21 -1 0 [code] [code]
+60: 0 -1 0 [code-x2] [code]
+60: 0 -1 0 [code-x3] [code]
+60: 17 -1 0 [<<>>] [<<>>]
+122: 0 -1 0 [code] [code]
+10: 0 -1 1 [code] [code]
+== tables
+-- sorted on -1
+name  | kind | size | 
+----- | ---- | ---- | -----
+beta  | Dir  | 10   | 
+Alpha | file | 2    | 
+gamma | file | 
+delta |      | 3    | extra
+alpha | dir  | 1    | 
+----- | ---- | ---- | -----
+total | --   | 16   | 
+-- sorted on 0
+name  | kind | size | 
+----- | ---- | ---- | -----
+Alpha | file | 2    | 
+alpha | dir  | 1    | 
+beta  | Dir  | 10   | 
+delta |      | 3    | extra
+gamma | file | 
+----- | ---- | ---- | -----
+total | --   | 16   | 
+-- sorted on 1
+name  | kind | size | 
+----- | ---- | ---- | -----
+delta |      | 3    | extra
+beta  | Dir  | 10   | 
+alpha | dir  | 1    | 
+Alpha | file | 2    | 
+gamma | file | 
+----- | ---- | ---- | -----
+total | --   | 16   | 
+-- sorted on 2
+name  | kind | size | 
+----- | ---- | ---- | -----
+gamma | file | 
+alpha | dir  | 1    | 
+beta  | Dir  | 10   | 
+Alpha | file | 2    | 
+delta |      | 3    | extra
+----- | ---- | ---- | -----
+total | --   | 16   | 
+-- sorted on 3
+name  | kind | size | 
+----- | ---- | ---- | -----
+beta  | Dir  | 10   | 
+Alpha | file | 2    | 
+gamma | file | 
+alpha | dir  | 1    | 
+delta |      | 3    | extra
+----- | ---- | ---- | -----
+total | --   | 16   | 
+-- sorted on 4
+name  | kind | size | 
+----- | ---- | ---- | -----
+beta  | Dir  | 10   | 
+Alpha | file | 2    | 
+gamma | file | 
+delta |      | 3    | extra
+alpha | dir  | 1    | 
+----- | ---- | ---- | -----
+total | --   | 16   | 
+-- sorted on 5
+name  | kind | size | 
+----- | ---- | ---- | -----
+beta  | Dir  | 10   | 
+Alpha | file | 2    | 
+gamma | file | 
+delta |      | 3    | extra
+alpha | dir  | 1    | 
+----- | ---- | ---- | -----
+total | --   | 16   | 
+a   | bb
+--- | --
+ccc | d 
+BB  | e 
+bb  | f 
+a   | bb
+--- | --
+BB  | e 
+bb  | f 
+ccc | d 
+
+
+only        
+------------
+foot        
+------------
+after footer
+only        
+------------
+after footer
+------------
+foot        
+== preprocess basics.txt
+[header]
+Welcome to the Caspian Sea.
+
+Two blanks above collapsed to one.
+Braces: {not a macro} and a backslash \ and tab	here and newline
+here.
+Welcome to the Caspian Sea.
+Seas available: Caspian Sea;
+After: Caspian.
+Pair .
+Unicode: café Caspian
+LeadHello, Ada!trail.Spaced Hello, Bob! trail.
+Hello, Caspian!
+error: line 11: parameter list is malformed
+error: line 11: compulsory parameter 'with:' of 'repeat-block' not given
+error: line 11: compulsory parameter 'in:' of 'repeat-block' not given
+error: line 14: parameter list is malformed
+error: line 14: compulsory parameter 'with:' of 'repeat-span' not given
+error: line 14: compulsory parameter 'in:' of 'repeat-span' not given
+error: line 16: parameter list is malformed
+error: line 16: compulsory parameter 'with:' of 'repeat-block' not given
+error: line 16: compulsory parameter 'in:' of 'repeat-block' not given
+error: line 20: parameter list is malformed
+error: line 20: compulsory parameter 'with:' of 'repeat-block' not given
+error: line 20: compulsory parameter 'in:' of 'repeat-block' not given
+error: line 20: unknown variable 'X'
+error: line 20: unknown variable 'Y'
+== preprocess define.txt
+[header]
+=== banner ===
+[*alpha*]
+[beta]
+Text[-gamma-]
+more.Inside: one and out
+After show: out
+Inside:  and out
+- 
+
+error: line 18: parameter list is malformed
+error: line 18: compulsory parameter 'with:' of 'repeat-block' not given
+error: line 18: compulsory parameter 'in:' of 'repeat-block' not given
+error: line 20: unknown variable 'N'
+error: line 26: parameter list is malformed
+error: line 26: compulsory parameter 'with:' of 'repeat-block' not given
+error: line 26: compulsory parameter 'in:' of 'repeat-block' not given
+error: line 26: unknown variable 'W'
+== preprocess loops.txt
+[header]
+Welcome to the Black Sea.
+Welcome to the Caspian Sea.
+Welcome to the Sargasso Sea.
+Seas available: Sargasso Sea; Libyan Sea;
+After: Caspian.
+Pair 1a.
+Pair 1b.
+Pair 2a.
+Pair 2b.
+Row p: p1 p2
+Hello, p!Row q: q1 q2
+Hello, q!- p
+- q
+- r
+- x1
+- x2
+- y1
+- y2
+onlyLast: 
+[]
+Spanned <a><b><c> done
+
+error: line 28: unknown variable 'LAST'
+== preprocess errors.txt
+[header]
+Bad backslash \q here.
+
+Unknown variable .
+Too many {braces here.
+Too many } closes.
+
+
+Hello, !Hello, Y!
+
+error: line 1: backslash '\' must be followed by 'n', 't', '{', '}' or '\'
+error: line 2: unknown macro 'nosuchmacro'
+error: line 3: unknown variable 'NOSUCH'
+error: line 4: too many '{'s
+error: line 5: too many '}'s
+error: line 5: too many '}'s
+error: line 5: too many '}'s
+error: line 5: too many '}'s
+error: line 5: too many '}'s
+error: line 5: too many '}'s
+error: line 5: too many '}'s
+error: line 5: too many '}'s
+error: line 7: nested definitions are not allowed
+error: line 9: {end-define} without {define: ...}
+error: line 10: unknown macro 'wrap2'
+error: line 11: improper variable name
+error: line 12: compulsory parameter 'name:' of 'set' not given
+error: line 13: unknown parameter 'extra:' of 'set'
+error: line 14: compulsory parameter 'value:' of 'set' not given
+error: line 14: improper variable name
+error: line 15: {end-repeat} without {repeat}
+error: line 16: a macro with this name already exists
+error: line 18: parameter list for this definition is malformed
+error: line 20: too many parameters in this definition
+error: line 22: compulsory parameter 'who:' of 'greet' not given
+error: line 24: parameter list is malformed
+error: line 24: compulsory parameter 'with:' of 'repeat-block' not given
+error: line 24: compulsory parameter 'in:' of 'repeat-block' not given
+error: line 26: unknown variable 'Q'
+== preprocess hash.txt
+[header]
+# But this one is not either, since the comment character is /
+12

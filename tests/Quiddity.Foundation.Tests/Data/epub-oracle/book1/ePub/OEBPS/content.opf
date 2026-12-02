@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package xmlns="http://www.idpf.org/2007/opf"
+xmlns:dc="http://purl.org/dc/elements/1.1/"
+unique-identifier="bookid" version="2.0">
+    <metadata>
+        <dc:title>The Test Book</dc:title>
+        <dc:creator>Anon & Co.</dc:creator>
+        <dc:date>2016-04-28</dc:date>
+        <dc:identifier id="bookid">urn:www.inform7.com:The Test Book</dc:identifier>
+        <dc:language>en-UK</dc:language>
+        <meta name="cover" content="cover-image" />
+    </metadata>
+    <manifest>
+        <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
+        <item id="css1" href="main.css" media-type="text/css"/>
+        <item id="css2" href="vol1.css" media-type="text/css"/>
+        <item id="pre_cover" href="cover.html" media-type="application/xhtml+xml"/>
+        <item id="pre_front_matter" href="front-matter.html" media-type="application/xhtml+xml"/>
+        <item id="pre_vol_1" href="vol 1.html" media-type="application/xhtml+xml"/>
+        <item id="pre_ch1" href="ch1.html" media-type="application/xhtml+xml"/>
+        <item id="pre_ch1_s1" href="ch1-s1.html" media-type="application/xhtml+xml"/>
+        <item id="pre_ch2" href="ch2.html" media-type="application/xhtml+xml"/>
+        <item id="pre_vol2" href="vol2.html" media-type="application/xhtml+xml"/>
+        <item id="pre_ch3" href="ch3.html" media-type="application/xhtml+xml"/>
+        <item id="pre_index" href="index.html" media-type="application/xhtml+xml"/>
+        <item id="pre_afterword" href="afterword.html" media-type="application/xhtml+xml"/>
+        <item id="cover" href="images/cover.png" media-type="image/png"/>
+        <item id="art" href="art.JPG" media-type="image/jpeg"/>
+        <item id="diagram" href="diagram.svg" media-type="image/svg"/>
+        <item id="anim" href="anim.gif" media-type="image/gif"/>
+    </manifest>
+    <spine toc="ncx">
+        <itemref idref="pre_cover" linear="no"/>
+        <itemref idref="pre_front_matter" linear="no"/>
+        <itemref idref="pre_vol_1"/>
+        <itemref idref="pre_ch1"/>
+        <itemref idref="pre_ch1_s1"/>
+        <itemref idref="pre_ch2"/>
+        <itemref idref="pre_vol2"/>
+        <itemref idref="pre_ch3"/>
+        <itemref idref="pre_index" linear="no"/>
+        <itemref idref="pre_afterword"/>
+    </spine>
+    <guide>
+        <reference href="cover.html" type="cover" title="Cover"/>
+        <reference href="front-matter.html" type="text" title="Front Matter"/>
+        <reference href="index.html" type="index" title="Index"/>
+    </guide>
+</package>

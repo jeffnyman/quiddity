@@ -1,0 +1,26 @@
+{define: banner}
+=== banner ===
+{end-define}
+{define: wrap in: TEXT ?with: SIDE}
+[{SIDE}{TEXT}{SIDE}]
+{end-define}
+{banner}
+{wrap in: alpha with: *}
+{wrap in: beta}
+Text {wrap in: gamma with: -} more.
+{set name: OUTER value: out}
+{define: show v: V}
+Inside: {V} and {OUTER}
+{set name: OUTER value: changed}
+{end-define}
+{show v: one}
+After show: {OUTER}
+{repeat with N in x,y}
+{show v: {N}}
+{end-repeat}
+{define: listing what: WHAT}
+{repeat with W in {WHAT}}
+- {W}
+{end-repeat}
+{end-define}
+{listing what: p, q, r}

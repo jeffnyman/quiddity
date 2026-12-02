@@ -73,4 +73,131 @@ public sealed class Time
         if (thisMonth == 12 && thisDay >= 25) return Feast.Christmas;
         return Feast.None;
     }
+
+    // ------------------------------------------------------------------------
+    // Stopwatch timings
+
+    /// <summary>
+    /// The processor time used so far, in microseconds: upstream's <c>clock()</c>, whose
+    /// <c>CLOCKS_PER_SEC</c> is a million on POSIX systems. Tests can replace it.
+    /// </summary>
+    public Func<long> Clock { get; set; } = () => (long)Environment.CpuUsage.TotalTime.TotalMicroseconds;
+
+    private const int ClocksPerSecond = 1000000;
+
+    /// <summary>
+    /// Starts a stopwatch for an event, optionally as a stage within another event,
+    /// which must be under way.
+    /// </summary>
+    public StopwatchTimer StartStopwatch(StopwatchTimer? within, TextStream? name)
+    {
+        var st = new StopwatchTimer(Str.Duplicate(name));
+        st.StartTime = Clock();
+        st.EndTime = st.StartTime;
+        st.Running = true;
+        if (within is not null)
+        {
+            if (!within.Running) InternalErrorException.Raise("stopwatch started in event not under way");
+            within.StagesChronological.Add(st);
+        }
+        return st;
+    }
+
+    /// <summary>
+    /// Stops a stopwatch, returning the total time it has run, in centiseconds, and
+    /// sorting its stages into decreasing order of time taken.
+    /// </summary>
+    public int StopStopwatch(StopwatchTimer st)
+    {
+        if (!st.Running) InternalErrorException.Raise("already stopped");
+        st.Running = false;
+        st.EndTime = Clock();
+        // As C: each clock reading is cast to a (32-bit) int before subtracting.
+        st.TimeTaken += unchecked((int)st.EndTime - (int)st.StartTime) / (ClocksPerSecond / 100);
+        if (st.StagesChronological.Count > 0)
+        {
+            var sorted = new List<StopwatchTimer>(st.StagesChronological);
+            // Upstream sorts with qsort, which is not stable; but its comparison can tie
+            // only between stages with the same name and time, which print identically
+            // apart from their own stages. Those are kept in chronological order here.
+            var order = new Dictionary<StopwatchTimer, int>(ReferenceEqualityComparer.Instance);
+            for (int i = 0; i < sorted.Count; i++) order[sorted[i]] = i;
+            sorted.Sort((a, b) =>
+            {
+                int c = CompareWatches(a, b);
+                return c != 0 ? c : order[a].CompareTo(order[b]);
+            });
+            st.StagesSorted = sorted;
+        }
+        return st.TimeTaken;
+    }
+
+    /// <summary>Sorts by decreasing time taken, then by event name.</summary>
+    private static int CompareWatches(StopwatchTimer st1, StopwatchTimer st2)
+    {
+        int t1 = st1.TimeTaken, t2 = st2.TimeTaken;
+        if (t1 > t2) return -1;
+        if (t1 < t2) return 1;
+        return Str.Cmp(st1.Event, st2.Event);
+    }
+
+    /// <summary>Restarts a stopped stopwatch, so that further time is added to it.</summary>
+    public void ResumeStopwatch(StopwatchTimer st)
+    {
+        if (st.Running) InternalErrorException.Raise("already running");
+        st.Running = true;
+        st.StartTime = Clock();
+        st.EndTime = st.StartTime;
+    }
+
+    /// <summary>
+    /// Writes to the debugging log the share of <paramref name="total"/> taken by the
+    /// event and, indented beneath it, by each of its stages, largest first.
+    /// </summary>
+    public static void LogTiming(FoundationModule f, StopwatchTimer? st, int total)
+    {
+        if (st is null) return;
+        int n = 1000 * st.TimeTaken / total;
+        if (n <= 0) return;
+        f.Log("%3d.%d%% in %S\n", n / 10, n % 10, st.Event);
+        Streams.Indent(f.DebugLog);
+        int t = 0, noDetails = 0;
+        if (st.StagesSorted is not null)
+        {
+            foreach (var sst in st.StagesSorted)
+            {
+                noDetails++;
+                t += sst.TimeTaken;
+                LogTiming(f, sst, total);
+            }
+        }
+        if (noDetails > 0)
+        {
+            int m = n - 1000 * t / total;
+            if (m > 0) f.Log("%3d.%d%% not specifically accounted for\n", m / 10, m % 10);
+        }
+        Streams.Outdent(f.DebugLog);
+    }
+}
+
+/// <summary>A stopwatch timing an event, and perhaps its stages (upstream's <c>stopwatch_timer</c>).</summary>
+public sealed class StopwatchTimer(TextStream? eventName)
+{
+    public bool Running { get; internal set; }
+
+    public TextStream? Event { get; } = eventName;
+
+    /// <summary>The processor clock readings, in <see cref="Time.Clock"/> units.</summary>
+    public long StartTime { get; internal set; }
+
+    public long EndTime { get; internal set; }
+
+    /// <summary>The total time run so far, in centiseconds.</summary>
+    public int TimeTaken { get; internal set; }
+
+    /// <summary>The stages, in the order they were started.</summary>
+    public List<StopwatchTimer> StagesChronological { get; } = [];
+
+    /// <summary>The stages in decreasing order of time taken, once the stopwatch has stopped; else null.</summary>
+    public List<StopwatchTimer>? StagesSorted { get; internal set; }
 }

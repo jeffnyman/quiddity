@@ -1,0 +1,34 @@
+{set name: SEA value: Caspian}
+{repeat with: SEA in: Black, Caspian , Sargasso}
+Welcome to the {SEA} Sea.
+{end-repeat}
+Seas available:{repeat with: SEA in: Sargasso, Libyan} {SEA} Sea;{end-repeat}
+After: {SEA}.
+{repeat with: X in: 1, 2}
+{repeat with: Y in: a, b}
+Pair {X}{Y}.
+{end-repeat}
+{end-repeat}
+{repeat with: X in: p,q}
+Row {X}:{repeat with: Y in: 1,2} {X}{Y}{end-repeat}
+{greet who: {X}}
+{end-repeat}
+{define: listing what: WHAT}
+{repeat with: W in: {WHAT}}
+- {W}
+{end-repeat}
+{end-define}
+{listing what: p, q, r}
+{repeat with: N in: x,y}
+{listing what: {N}1, {N}2}
+{end-repeat}
+{repeat with: Z in: only}
+{Z} {set name: LAST value: {Z}}
+{end-repeat}
+Last: {LAST}
+{repeat in: a,b with: K}
+{K}{end-repeat}
+{repeat with: E in: }
+[{E}]
+{end-repeat}
+Spanned {repeat with: S in: a, b, c}<{S}>{end-repeat} done

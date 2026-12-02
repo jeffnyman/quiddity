@@ -34,6 +34,7 @@ public sealed class FoundationModule
         Writers.RegisterWriter('p', Pathnames.Writer);
         Writers.RegisterWriter('v', VersionNumbers.Writer);
         Writers.RegisterWriter('S', Streams.Writer);
+        Writers.RegisterLogger('a', (stream, data) => Tries.LogAvinue(this, stream, (MatchAvinue?)data));
 
         var home = Platform.GetEnv("HOME");
         if (home is not null)
@@ -107,6 +108,21 @@ public sealed class FoundationModule
     /// <summary>Utilities for writing HTML; created when first used.</summary>
     public Html Html => html ??= new Html(this);
 
+    private Shell? shell;
+
+    /// <summary>Building and running shell commands; created when first used.</summary>
+    public Shell Shell => shell ??= new Shell(this);
+
+    private Epub? epub;
+
+    /// <summary>Construction of ePub ebooks; created when first used.</summary>
+    public Epub Epub => epub ??= new Epub(this);
+
+    private LicenceData? licenceData;
+
+    /// <summary>The standard SPDX licences, by identifier; created when first used.</summary>
+    public LicenceData LicenceData => licenceData ??= new LicenceData();
+
     /// <summary>Standard output (upstream's <c>STDOUT</c>).</summary>
     public TextStream StdOut { get; }
 
@@ -145,6 +161,49 @@ public sealed class FoundationModule
         InstallationPathOverride = InstallationPathOf(variable, defaultPath);
         return InstallationPathOverride;
     }
+
+    /// <summary>Set by the tool to say where the literate programming resources are (upstream's <c>path_to_LP_resources</c>).</summary>
+    public Pathname? PathToLPResourcesOverride { get; private set; }
+
+    private bool pathToLPResourcesSet;
+
+    public void SetPathToLPResources(Pathname? p)
+    {
+        PathToLPResourcesOverride = p;
+        pathToLPResourcesSet = true;
+    }
+
+    /// <summary>
+    /// Where the literate programming resources are: the directory in the environment
+    /// variable <c>LITERATE_PROGRAMMING_RESOURCES_PATH</c>; else as set by the tool; else
+    /// the installation path. Not knowing is an internal error.
+    /// </summary>
+    public Pathname? PathToLPResources()
+    {
+        var value = Platform.GetEnv("LITERATE_PROGRAMMING_RESOURCES_PATH");
+        if (!string.IsNullOrEmpty(value)) return Pathnames.FromText(Str.NewFromWideString(value));
+        if (pathToLPResourcesSet) return PathToLPResourcesOverride;
+        if (InstallationPathOverride is not null) return InstallationPathOverride;
+        return InternalErrorException.Raise<Pathname?>("unable to locate literate programming resources");
+    }
+
+    /// <summary>
+    /// Where inweb is installed: the directory in the environment variable
+    /// <c>INWEB_PATH</c>, or else <c>../../inweb</c> from the installation path. (Upstream's
+    /// inweb itself knows its own location instead; Quiddity is never inweb.)
+    /// </summary>
+    public Pathname PathToInweb()
+    {
+        var p = InstallationPathOf("INWEB_PATH", null);
+        if (p is not null) return p;
+        p = Pathnames.Down(InstallationPathOverride, Str.Literal(".."));
+        p = Pathnames.Down(p, Str.Literal(".."));
+        return Pathnames.Down(p, Str.Literal("inweb"));
+    }
+
+    public Pathname PathToInwebPatterns() => Pathnames.Down(PathToInweb(), Str.Literal("Patterns"));
+
+    public Pathname PathToInwebMaterials() => Pathnames.Down(PathToInweb(), Str.Literal("Materials"));
 
     public static Pathname? InstallationPathOf(string? variable, TextStream? defaultPath)
     {

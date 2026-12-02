@@ -1,0 +1,4 @@
+// A line comment with a hash # inside is not a comment here
+# But this one is not either, since the comment character is /
+/ This one is
+{set name: A value: 1}{set name: B value: 2}{A}{B}
