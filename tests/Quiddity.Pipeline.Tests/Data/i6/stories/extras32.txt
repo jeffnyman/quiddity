@@ -1,0 +1,12 @@
+"Extras" by Tester.
+
+The Lab is a room. The café table is in the Lab. Understand "café" and "naïve" as the café table.
+
+When play begins:
+	display the boxed quotation "Line one with ~tilde~ and @at and ^caret
+	line two \backslash";
+	say "Caret ^ then tilde ~ then at @ then digits ^12 and @3 and ~4.";
+	let x be 3.25;
+	let y be x times -0.5 x 10^3;
+	say "[x] and [y] and [pi].";
+	say "Unicode [unicode 8364] and [unicode 960]."

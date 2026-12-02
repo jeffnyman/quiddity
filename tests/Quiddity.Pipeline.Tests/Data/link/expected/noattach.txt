@@ -1,0 +1,102 @@
+
+
+==== Phase .1 ... step 1/7: read <- kits/MainKit/arch-32d.interb ====
+
+
+
+==== Phase .2 ... step 2/7: load-binary-kits ====
+
+Rival definitions of 'Replaced':
+tree: /main/MainKit/functions/Replaced_fn/Replaced{0}
+kit: /main/AKit/functions/Replaced_fn/Replaced{0}
+/main/MainKit/functions/Replaced_fn/Replaced{0} replaces /main/AKit/functions/Replaced_fn/Replaced{0}
+Plug /main/connectors/_plug_Replaced{18} ~~> "Replaced"
+Destroying original definition of /main/AKit/functions/Replaced_fn/Replaced{0}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741824{0} ~~> /main/connectors/_plug_Replaced{18}
+A new plug /main/connectors/_plug_Replaced{18}
+Kit defn symbol /main/AKit/functions/Replaced_fn/Replaced{0} ~~> /main/connectors/_plug_Replaced{18}
+Rival definitions of 'KeepMe':
+tree: /main/MainKit/functions/KeepMe_fn/KeepMe{0}
+kit: /main/AKit/functions/KeepMe_fn/KeepMe{0}
+/main/MainKit/functions/KeepMe_fn/KeepMe{0} replaces /main/AKit/functions/KeepMe_fn/KeepMe{0}
+Plug /main/connectors/_plug_KeepMe{19} ~~> "KeepMe"
+Keeping original definition of /main/AKit/functions/KeepMe_fn/KeepMe{0}
+Socket /main/connectors/replaced`KeepMe{20} ~~> /main/AKit/functions/KeepMe_fn/replaced`KeepMe{1}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741825{1} ~~> /main/connectors/_plug_KeepMe{19}
+A new plug /main/connectors/_plug_KeepMe{19}
+Kit defn symbol /main/AKit/functions/KeepMe_fn/KeepMe{0} ~~> /main/connectors/_plug_KeepMe{19}
+Rival definitions of 'SHARED':
+tree: /main/MainKit/constants/SHARED_con/SHARED{0}
+kit: /main/AKit/constants/SHARED_con/SHARED{0}
+Plug /main/connectors/_plug_SHARED{21} ~~> "SHARED"
+Destroying original definition of /main/AKit/constants/SHARED_con/SHARED{0}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741829{5} ~~> /main/connectors/_plug_SHARED{21}
+A new plug /main/connectors/_plug_SHARED{21}
+Kit defn symbol /main/AKit/constants/SHARED_con/SHARED{0} ~~> /main/connectors/_plug_SHARED{21}
+Rival definitions of 'SAMEVAL':
+tree: /main/MainKit/constants/SAMEVAL_con/SAMEVAL{0}
+kit: /main/AKit/constants/SAMEVAL_con/SAMEVAL{0}
+Plug /main/connectors/_plug_SAMEVAL{22} ~~> "SAMEVAL"
+Destroying original definition of /main/AKit/constants/SAMEVAL_con/SAMEVAL{0}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741830{6} ~~> /main/connectors/_plug_SAMEVAL{22}
+A new plug /main/connectors/_plug_SAMEVAL{22}
+Kit defn symbol /main/AKit/constants/SAMEVAL_con/SAMEVAL{0} ~~> /main/connectors/_plug_SAMEVAL{22}
+Rival definitions of 'KEPT_CONST':
+tree: /main/MainKit/constants/KEPT_CONST_con/KEPT_CONST{0}
+kit: /main/AKit/constants/KEPT_CONST_con/KEPT_CONST{0}
+/main/MainKit/constants/KEPT_CONST_con/KEPT_CONST{0} replaces /main/AKit/constants/KEPT_CONST_con/KEPT_CONST{0}
+Plug /main/connectors/_plug_KEPT_CONST{23} ~~> "KEPT_CONST"
+Keeping original definition of /main/AKit/constants/KEPT_CONST_con/KEPT_CONST{0}
+Socket /main/connectors/replaced`KEPT_CONST{24} ~~> /main/AKit/constants/KEPT_CONST_con/replaced`KEPT_CONST{1}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741831{7} ~~> /main/connectors/_plug_KEPT_CONST{23}
+A new plug /main/connectors/_plug_KEPT_CONST{23}
+Kit defn symbol /main/AKit/constants/KEPT_CONST_con/KEPT_CONST{0} ~~> /main/connectors/_plug_KEPT_CONST{23}
+Rival definitions of 'assim_gv':
+tree: /main/MainKit/commands/assimilated_directive_1/assim_gv{0}
+kit: /main/AKit/commands/assimilated_directive_1/assim_gv{0}
+Rival definitions of '##Take':
+tree: /main/MainKit/actions/assim_action_1/##Take{2}
+kit: /main/AKit/actions/assim_action_1/##Take{2}
+Plug /main/connectors/_plug_##Take{25} ~~> "##Take"
+Destroying original definition of /main/AKit/actions/assim_action_1/##Take{2}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741836{12} ~~> /main/connectors/_plug_##Take{25}
+A new plug /main/connectors/_plug_##Take{25}
+Kit defn symbol /main/AKit/actions/assim_action_1/##Take{2} ~~> /main/connectors/_plug_##Take{25}
+Rival definitions of '##Quit':
+tree: /main/MainKit/actions/assim_action_2/##Quit{2}
+kit: /main/AKit/actions/assim_action_2/##Quit{2}
+Plug /main/connectors/_plug_##Quit{26} ~~> "##Quit"
+Destroying original definition of /main/AKit/actions/assim_action_2/##Quit{2}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741837{13} ~~> /main/connectors/_plug_##Quit{26}
+A new plug /main/connectors/_plug_##Quit{26}
+Kit defn symbol /main/AKit/actions/assim_action_2/##Quit{2} ~~> /main/connectors/_plug_##Quit{26}
+Rival definitions of 'DIFFVAL':
+tree: /main/MainKit/constants/DIFFVAL_con/DIFFVAL{0}
+kit: /main/AKit/constants/DIFFVAL_con/DIFFVAL{0}
+/main/AKit/constants/DIFFVAL_con/DIFFVAL{0} replaces /main/MainKit/constants/DIFFVAL_con/DIFFVAL{0}
+Plug /main/connectors/_plug_DIFFVAL{22} ~~> "DIFFVAL"
+Destroying original definition of /main/MainKit/constants/DIFFVAL_con/DIFFVAL{0}
+After overriding the tree definition, we have:
+A new plug /main/connectors/_plug_DIFFVAL{22}
+Tree defn symbol /main/MainKit/constants/DIFFVAL_con/DIFFVAL{0} ~~> /main/AKit/constants/DIFFVAL_con/DIFFVAL{0}
+Rival definitions of 'kept_var':
+tree: /main/MainKit/variables/kept_var_var/kept_var{0}
+kit: /main/AKit/variables/kept_var_var/kept_var{0}
+/main/MainKit/variables/kept_var_var/kept_var{0} replaces /main/AKit/variables/kept_var_var/kept_var{0}
+Plug /main/connectors/_plug_kept_var{27} ~~> "kept_var"
+Keeping original definition of /main/AKit/variables/kept_var_var/kept_var{0}
+Socket /main/connectors/replaced`kept_var{28} ~~> /main/AKit/variables/kept_var_var/replaced`kept_var{1}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741840{16} ~~> /main/connectors/_plug_kept_var{27}
+A new plug /main/connectors/_plug_kept_var{27}
+Kit defn symbol /main/AKit/variables/kept_var_var/kept_var{0} ~~> /main/connectors/_plug_kept_var{27}
+sought attachment material at: /main/NoSuch
+inter: fatal error: internal error (unable to find attachment point package)
+exit 2

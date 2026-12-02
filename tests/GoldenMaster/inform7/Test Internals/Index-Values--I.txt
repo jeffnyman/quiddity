@@ -1,0 +1,95 @@
+1. Vl
+<p><a name=NAMES></a></p>
+<p><b>Miscellaneous Definitions</b><br>
+language of play - <i>natural language</i><br>
+parameter-object - <i>object</i><br>
+</p>
+<p><b>Keyboard Input</b><br>
+delete key - <i>unicode character</i><br>
+down key - <i>unicode character</i><br>
+end key - <i>unicode character</i><br>
+escape key - <i>unicode character</i><br>
+f1 key - <i>unicode character</i><br>
+f2 key - <i>unicode character</i><br>
+f3 key - <i>unicode character</i><br>
+f4 key - <i>unicode character</i><br>
+f5 key - <i>unicode character</i><br>
+f6 key - <i>unicode character</i><br>
+f7 key - <i>unicode character</i><br>
+f8 key - <i>unicode character</i><br>
+f9 key - <i>unicode character</i><br>
+f10 key - <i>unicode character</i><br>
+f11 key - <i>unicode character</i><br>
+f12 key - <i>unicode character</i><br>
+home key - <i>unicode character</i><br>
+left key - <i>unicode character</i><br>
+page down key - <i>unicode character</i><br>
+page up key - <i>unicode character</i><br>
+return key - <i>unicode character</i><br>
+right key - <i>unicode character</i><br>
+tab key - <i>unicode character</i><br>
+unknown key - <i>unicode character</i><br>
+up key - <i>unicode character</i><br>
+</p>
+<p><b>Glk events</b><br>
+current glk event initialiser - <i>glk event</i><br>
+</p>
+<p><b>Hyperlinks</b><br>
+current hyperlink token - <i>hyperlink token</i><br>
+</p>
+<p><b>Glk object recovery</b><br>
+current glk object rock number - <i>number</i><br>
+current glk object reference number - <i>number</i><br>
+</p>
+<p><b>Situation</b><br>
+player - <i>person</i><br>
+location&nbsp;<a href=inform:/wi_4_13.html><img border=0 src=inform:/doc_images/help.png></a> - <i>object</i><br>
+score&nbsp;<a href=inform:/wi_9_2.html><img border=0 src=inform:/doc_images/help.png></a> - <i>number</i><br>
+last notified score - <i>number</i><br>
+maximum score - <i>number</i><br>
+turn count - <i>number</i><br>
+time of day&nbsp;<a href=inform:/wi_9_6.html><img border=0 src=inform:/doc_images/help.png></a> - <i>time</i><br>
+darkness witnessed - <i>truth state</i><br>
+</p>
+<p><b>Current action</b><br>
+noun&nbsp;<a href=inform:/wi_7_11.html><img border=0 src=inform:/doc_images/help.png></a> - <i>object</i><br>
+second noun - <i>object</i><br>
+person asked&nbsp;<a href=inform:/wi_13_3.html><img border=0 src=inform:/doc_images/help.png></a> - <i>object</i><br>
+reason the action failed&nbsp;<a href=inform:/wi_13_5.html><img border=0 src=inform:/doc_images/help.png></a> - <i>rule</i><br>
+item described - <i>object</i><br>
+</p>
+<p><b>Used when ruling on accessibility</b><br>
+person reaching&nbsp;<a href=inform:/wi_13_18.html><img border=0 src=inform:/doc_images/help.png></a> - <i>object</i><br>
+container in question - <i>object</i><br>
+supporter in question - <i>object</i><br>
+particular possession&nbsp;<a href=inform:/wi_20_9.html><img border=0 src=inform:/doc_images/help.png></a> - <i>thing</i><br>
+</p>
+<p><b>Used when understanding typed commands</b><br>
+player's command&nbsp;<a href=inform:/wi_20_35.html><img border=0 src=inform:/doc_images/help.png></a> - <i>snippet</i><br>
+matched text - <i>snippet</i><br>
+<i>kind</i> understood - <i>value</i><br>
+current item from the multiple object list - <i>object</i><br>
+</p>
+<p><b>Presentation on screen</b><br>
+command prompt&nbsp;<a href=inform:/wi_8_2.html><img border=0 src=inform:/doc_images/help.png></a> - <i>text</i><br>
+left hand status line&nbsp;<a href=inform:/wi_8_3.html><img border=0 src=inform:/doc_images/help.png></a> - <i>text</i><br>
+right hand status line - <i>text</i><br>
+listing group size - <i>number</i><br>
+</p>
+<p><b>Language generation</b><br>
+prior named object - <i>object</i><br>
+</p>
+<p><b>Command parser errors</b><br>
+latest parser error - <i>command parser error</i><br>
+</p>
+<p><b>Grammatical definitions</b><br>
+story tense&nbsp;<a href='inform://Extensions/Documentation/Graham%20Nelson/English%20Language.html' title="English Language by Graham Nelson" style="text-decoration: none"><img border=0 src=inform:/doc_images/Revealext.png></a> - <i>grammatical tense</i><br>
+story viewpoint&nbsp;<a href='inform://Extensions/Documentation/Graham%20Nelson/English%20Language.html' title="English Language by Graham Nelson" style="text-decoration: none"><img border=0 src=inform:/doc_images/Revealext.png></a> - <i>narrative viewpoint</i><br>
+</p>
+<p><b></b><br>
+royal family&nbsp;<a href="source:story.ni#line4"><img border=0 src=inform:/doc_images/Reveal.png></a> - <i>dynasty</i><br>
+</p>
+<p><b>List of Named or Numbered Equations</b> (<i>About equations&nbsp;&nbsp;<a href=inform:/wi_16_16.html><img border=0 src=inform:/doc_images/help.png></a></i>)</p>
+<p>Equation - Newton's Second Law&nbsp;<a href="source:story.ni#line8"><img border=0 src=inform:/doc_images/Reveal.png></a> (F=ma)<br>
+</p>
+

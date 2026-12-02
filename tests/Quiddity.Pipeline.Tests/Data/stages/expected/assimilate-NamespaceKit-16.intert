@@ -1,0 +1,179 @@
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _module
+packagetype _submodule
+packagetype _function
+#Origins:
+origin @origin_1 "kits/NamespaceKit/Sections/Spaces.i6t"
+#Pragmas:
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+package main _plain
+	package architectural _linkage
+		constant CHARSIZE = 1
+		constant WORDSIZE = 2
+		constant NULL = 0xffff
+		constant WORD_HIGHBIT = 0x8000
+		constant WORD_NEXTTOHIGHBIT = 0x4000
+		constant IMPROBABLE_VALUE = 0x7fe3
+		constant MAX_POSITIVE_NUMBER = 32767
+		constant MIN_NEGATIVE_NUMBER = -32768
+		constant TARGET_ZCODE = 1
+	package connectors _linkage
+		plug _plug_implied`Alpha`x ~~> "implied`Alpha`x"
+		socket Alpha`AlphaRoutine ~~> /main/NamespaceKit/functions/Alpha`AlphaRoutine_fn/Alpha`AlphaRoutine
+		socket Beta-`BetaRoutine ~~> /main/NamespaceKit/functions/Beta-`BetaRoutine_fn/Beta-`BetaRoutine
+		socket MainRoutine ~~> /main/NamespaceKit/functions/MainRoutine_fn/MainRoutine
+		socket Alpha`INSIDE ~~> /main/NamespaceKit/constants/Alpha`INSIDE_con/Alpha`INSIDE
+		socket Beta-`INSIDE ~~> /main/NamespaceKit/constants/Beta-`INSIDE_con/Beta-`INSIDE
+		socket Beta-`SHOWN ~~> /main/NamespaceKit/constants/Beta-`SHOWN_con/Beta-`SHOWN
+		socket Beta-`HIDDEN ~~> /main/NamespaceKit/constants/Beta-`HIDDEN_con/Beta-`HIDDEN
+		socket Gamma+`INSIDE ~~> /main/NamespaceKit/constants/Gamma+`INSIDE_con/Gamma+`INSIDE
+		socket Gamma+`AGAIN ~~> /main/NamespaceKit/constants/Gamma+`AGAIN_con/Gamma+`AGAIN
+		socket OUTSIDE ~~> /main/NamespaceKit/constants/OUTSIDE_con/OUTSIDE
+		socket DONE ~~> /main/NamespaceKit/constants/DONE_con/DONE
+		socket Alpha`alpha_g ~~> /main/NamespaceKit/variables/Alpha`alpha_g_var/Alpha`alpha_g
+	package NamespaceKit _module
+		package constants _submodule
+			package Alpha`INSIDE_con _plain
+				constant Alpha`INSIDE = 1 __assimilated __my="Alpha"
+			package Beta-`INSIDE_con _plain
+				constant Beta-`INSIDE = 2 __assimilated __private __my="Beta"
+			package Beta-`SHOWN_con _plain
+				constant Beta-`SHOWN = 3 __assimilated __my="Beta"
+			package Beta-`HIDDEN_con _plain
+				constant Beta-`HIDDEN = 4 __assimilated __my="Beta"
+			package Gamma+`INSIDE_con _plain
+				constant Gamma+`INSIDE = 3 __assimilated __my="Gamma"
+			package Gamma+`AGAIN_con _plain
+				constant Gamma+`AGAIN = 5 __assimilated __private __my="Gamma"
+			package OUTSIDE_con _plain
+				constant OUTSIDE = 4 __assimilated
+			package DONE_con _plain
+				constant DONE = 1 __assimilated
+		package functions _submodule
+			package Alpha`AlphaRoutine_fn _function
+				package Alpha`AlphaRoutine _code __my="Alpha"
+					local x
+					code
+						provenance @origin_1 10
+						inv !return
+							inv !plus
+								val /main/connectors/_plug_implied`Alpha`x
+								val /main/NamespaceKit/constants/Alpha`INSIDE_con/Alpha`INSIDE
+						provenance -
+			package Beta-`BetaRoutine_fn _function
+				package Beta-`BetaRoutine _code __private __my="Beta"
+					code
+						provenance @origin_1 14
+						inv !return
+							val /main/NamespaceKit/constants/Beta-`INSIDE_con/Beta-`INSIDE
+						provenance -
+			package MainRoutine_fn _function
+				package MainRoutine _code
+					code
+						provenance @origin_1 22
+						inv !return
+							val /main/NamespaceKit/constants/OUTSIDE_con/OUTSIDE
+						provenance -
+		package variables _submodule
+			package Alpha`alpha_g_var _plain
+				variable Alpha`alpha_g = 2 __assimilated __my="Alpha"

@@ -45,15 +45,19 @@ public sealed class InterNodeList
     }
 
     /// <summary>
-    /// Sorts the array. Upstream uses C's <c>qsort</c>, which is not stable, so
-    /// callers must supply a comparison which never returns 0 for distinct entries
-    /// (the <see cref="InaEntry.SortKey"/>, the order of addition, is the usual
-    /// tie-breaker).
+    /// Sorts the array as upstream does, with C's <c>qsort</c> (see <see cref="QSort"/>):
+    /// several comparisons upstream sorts with can return 0 for distinct entries.
     /// </summary>
     public static void ArraySort(InterNodeArray? NL, Comparison<InaEntry> cmp)
     {
         if (NL is null) InternalErrorException.Raise("null inter_node_array");
-        if (NL!.List.Count > 0) NL.List.Sort(cmp);
+        if (NL!.List.Count > 0)
+        {
+            var a = NL.List.ToArray();
+            QSort.Sort(a, cmp);
+            NL.List.Clear();
+            NL.List.AddRange(a);
+        }
     }
 }
 

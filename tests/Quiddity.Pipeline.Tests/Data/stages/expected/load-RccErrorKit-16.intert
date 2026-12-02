@@ -1,0 +1,164 @@
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _module
+#Origins:
+#Pragmas:
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+package main _plain
+	package architectural _linkage
+		constant CHARSIZE = 1
+		constant WORDSIZE = 2
+		constant NULL = 0xffff
+		constant WORD_HIGHBIT = 0x8000
+		constant WORD_NEXTTOHIGHBIT = 0x4000
+		constant IMPROBABLE_VALUE = 0x7fe3
+		constant MAX_POSITIVE_NUMBER = 32767
+		constant MIN_NEGATIVE_NUMBER = -32768
+		constant TARGET_ZCODE = 1
+	package RccErrorKit _module
+		splat IFNOT "" "" "#Ifnot;\n"
+		splat ENDIF "" "" "#Endif;\n"
+		splat ENDIF "" "" "#Endif;\n"
+		splat IFTRUE "" "" "#Iftrue WORDSIZE ~= 4;\n"
+		splat CONSTANT "" "" "Constant X = 1;\n"
+		splat ENDIF "" "" "#Endif;\n"
+		splat IFTRUE "" "" "#Iftrue NOSUCH == 4;\n"
+		splat CONSTANT "" "" "Constant Y = 1;\n"
+		splat ENDIF "" "" "#Endif;\n"
+		splat IFDEF "" "" "#Ifdef Kit`SOMETHING_CFGF;\n"
+		splat ENDIF "" "" "#Endif;\n"
+		splat IFTRUE "" "" "#Iftrue Kit`VALUE_CFGV == 2;\n"
+		splat ENDIF "" "" "#Endif;\n"
+		splat IFDEF "" "" "#Ifdef A1;\n"
+		splat IFDEF "" "" "#Ifdef A2;\n"
+		splat IFDEF "" "" "#Ifdef A3;\n"
+		splat IFDEF "" "" "#Ifdef A4;\n"
+		splat IFDEF "" "" "#Ifdef A5;\n"
+		splat IFDEF "" "" "#Ifdef A6;\n"
+		splat IFDEF "" "" "#Ifdef A7;\n"
+		splat IFDEF "" "" "#Ifdef A8;\n"
+		splat IFDEF "" "" "#Ifdef A9;\n"
+		splat IFDEF "" "" "#Ifdef A10;\n"
+		splat IFDEF "" "" "#Ifdef A11;\n"
+		splat IFDEF "" "" "#Ifdef A12;\n"
+		splat IFDEF "" "" "#Ifdef A13;\n"
+		splat IFDEF "" "" "#Ifdef A14;\n"
+		splat IFDEF "" "" "#Ifdef A15;\n"
+		splat IFDEF "" "" "#Ifdef A16;\n"
+		splat IFDEF "" "" "#Ifdef A17;\n"
+		splat IFDEF "" "" "#Ifdef A18;\n"
+		splat IFDEF "" "" "#Ifdef A19;\n"
+		splat IFDEF "" "" "#Ifdef A20;\n"
+		splat IFDEF "" "" "#Ifdef A21;\n"
+		splat IFDEF "" "" "#Ifdef A22;\n"
+		splat IFDEF "" "" "#Ifdef A23;\n"
+		splat IFDEF "" "" "#Ifdef A24;\n"
+		splat IFDEF "" "" "#Ifdef A25;\n"
+		splat IFDEF "" "" "#Ifdef A26;\n"
+		splat IFDEF "" "" "#Ifdef A27;\n"
+		splat IFDEF "" "" "#Ifdef A28;\n"
+		splat IFDEF "" "" "#Ifdef A29;\n"
+		splat IFDEF "" "" "#Ifdef A30;\n"
+		splat IFDEF "" "" "#Ifdef A31;\n"
+		splat IFDEF "" "" "#Ifdef A32;\n"
+		splat IFDEF "" "" "#Ifdef A33;\n"
+		splat IFDEF "" "" "#Ifdef UNCLOSED;\n"

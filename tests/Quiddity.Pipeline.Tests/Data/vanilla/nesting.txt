@@ -1,0 +1,20 @@
+BEGIN generation for VM 0
+variables:
+constant C_alpha form=1 = 1
+constant C_beta form=1 = C_alpha
+constant C_gamma form=1 = C_alpha
+constant C_delta form=1 = C_beta
+constant C_epsilon form=1 = C_gamma
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1

@@ -1,0 +1,23 @@
+Spaces.
+
+Namespaces.
+
+@h Namespaces.
+
+=
++namespace(Alpha);
+Constant INSIDE = 1;
+[ AlphaRoutine x; return x + INSIDE; ];
+Global alpha_g = 2;
++namespace(Beta, access private);
+Constant INSIDE = 2;
+[ BetaRoutine; return INSIDE; ];
++public Constant SHOWN = 3;
++public Constant HIDDEN = 4;
++namespace(Gamma, access public);
+Constant INSIDE = 3;
++private Constant AGAIN = 5;
++namespace(main);
+Constant OUTSIDE = 4;
+[ MainRoutine; return OUTSIDE; ];
+Constant DONE = 1;

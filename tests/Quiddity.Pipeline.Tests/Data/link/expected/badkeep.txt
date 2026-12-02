@@ -1,0 +1,20 @@
+
+
+==== Phase .1 ... step 1/7: read <- kits/BadKeepMainKit/arch-32d.interb ====
+
+
+
+==== Phase .2 ... step 2/7: load-binary-kits ====
+
+Rival definitions of 'clever':
+tree: /main/BadKeepMainKit/properties/clever_prop/clever{0}
+kit: /main/BadKeepKit/properties/clever_prop/clever{0}
+/main/BadKeepMainKit/properties/clever_prop/clever{0} replaces /main/BadKeepKit/properties/clever_prop/clever{0}
+Plug /main/connectors/_plug_clever{2} ~~> "clever"
+Keeping original definition of /main/BadKeepKit/properties/clever_prop/clever{0}
+
+***** Unable to keep this:
+				property clever __assimilated
+*****
+inter: fatal error: 'keeping' is only for routines, global variables and constants, which 'clever' is not
+exit 2

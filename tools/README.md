@@ -17,3 +17,5 @@ python3 tools/gen-characters-unicode.py "../inweb/foundation-module/Chapter 4/Ch
 `literate-scope.py` is an analysis, not a generator: it lists the functions of the literate module that the Inform tools can reach, as `docs/architecture/literate-scope.md` (`python3 tools/literate-scope.py > docs/architecture/literate-scope.md`).
 
 The analysis tool for the module graph is `oracle/modgraph.cs`; see `docs/architecture/module-graph.md`.
+
+`pack-index-probe.cs` packs the records of the index probe into the archives its tests read (`tests/Quiddity.Pipeline.Tests/Data/index/*.br`), as described in `index-probe.c` there: `dotnet run tools/pack-index-probe.cs -- STAGE OUTFILE`.

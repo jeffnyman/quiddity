@@ -1,0 +1,31 @@
+BEGIN generation for VM 0
+variables:
+#ifdef DEBUG;
+#ifnot;
+#ENDIF;
+constant wallpaper_shade form=1 = I_green
+#ifdef wallpaper_shade;
+  #ENDif ; 
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+instance I_green of K_colour enumeration=1 depth=0
+end instance I_green
+instance I_red of K_colour enumeration=17 depth=0
+end instance I_red
+instance I_turquoise of K_colour enumeration=17 depth=0
+end instance I_turquoise
+instance I_maroon of K_colour enumeration=4002 depth=0
+end instance I_maroon
+instance I_cerise of K_colour enumeration=28 depth=0
+end instance I_cerise

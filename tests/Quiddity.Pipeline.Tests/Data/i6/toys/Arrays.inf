@@ -1,0 +1,311 @@
+!% -Cus
+!% $ZCODE_LESS_DICT_DATA=1
+!% $LONG_DICT_FLAG_BUG=0
+!% $DICT_IMPLICIT_SINGULAR=1
+!% $DICT_TRUNCATE_FLAG=1
+!% $OMIT_UNUSED_ROUTINES=1
+!% $DICT_CHAR_SIZE=4
+!% $NUM_ATTR_BYTES=7
+#ifndef VN_1642;
+#message fatalerror "Inform 7 generates code requiring Inform 6.42 or later";
+#endif;
+Constant Grammar__Version 2;
+Global debug_flag;
+Global or_tmp_var;
+Constant thirteen = 13;
+Array primes --> [ 2; 3; 5; "seven"; 11; thirteen; ];
+Array twins -> [ 3; 5; 5; 7; 11; 13; 17; 19; ];
+Array carmichaels table [ 561; 1105; 1729; 2465; 2821; 6601; 8911; 10585; 15841; 29341; 41041; 46657; ];
+Array mutable --> [ 10; 20; 30; ];
+#Ifdef TARGET_ZCODE;
+#OrigSource "inter/final-module/Chapter 4/Final Inform 6.w" 171;
+Global max_z_object;
+#Ifdef Z__Region;
+[ OC__Cl obj cla j a n objflag;
+    @jl obj 1 ?NotObj;
+    @jg obj max_z_object ?NotObj;
+    @inc objflag;
+    #Ifdef K1_room;
+    @je cla K1_room ?~NotRoom;
+    @test_attr obj mark_as_room ?rtrue;
+    @rfalse;
+    .NotRoom;
+    #Endif;
+    #Ifdef K2_thing;
+    @je cla K2_thing ?~NotObj;
+    @test_attr obj mark_as_thing ?rtrue;
+    @rfalse;
+    #Endif;
+    .NotObj;
+
+    @je cla Object Class ?ObjOrClass;
+    @je cla Routine String ?RoutOrStr;
+
+    @jin cla 1 ?~Mistake;
+
+    @jz objflag ?rfalse;
+    @get_prop_addr obj 2 -> a;
+    @jz a ?rfalse;
+    @get_prop_len a -> n;
+
+    @div n 2 -> n;
+    .Loop;
+    @loadw a j -> sp;
+    @je sp cla ?rtrue;
+    @inc j;
+    @jl j n ?Loop;
+    @rfalse;
+
+    .ObjOrClass;
+    @jz objflag ?rfalse;
+    @je cla Object ?JustObj;
+
+    ! So now cla is Class
+    @jg obj String ?~rtrue;
+    @jin obj Class ?rtrue;
+    @rfalse;
+
+    .JustObj;
+    ! So now cla is Object
+    @jg obj String ?~rfalse;
+    @jin obj Class ?rfalse;
+    @rtrue;
+
+    .RoutOrStr;
+    @jz objflag ?~rfalse;
+    @call_2s Z__Region obj -> sp;
+    @inc sp;
+    @je sp cla ?rtrue;
+    @rfalse;
+
+    .Mistake;
+    RT__Err("apply 'ofclass' for", cla, -1);
+    rfalse;
+];
+#Endif;
+#OrigSource;
+#Endif;
+[ Main;
+    #ifdef TARGET_ZCODE; max_z_object = #largest_object - 255; #endif;
+    #ifdef TARGET_GLULX;
+    @setiosys 2 0; ! Set to use Glk
+    @push 201;     ! = GG_MAINWIN_ROCK;
+    @push 3;       ! = wintype_TextBuffer
+    @push 0;
+    @push 0;
+    @push 0;
+    @glk 35 5 sp;  ! glk_window_open, pushing a window ID
+    @glk 47 1 0;   ! glk_set_window to that window ID
+    #endif;
+    ;
+    print "The third prime is: ";
+    print (primes-->(2));
+    print ".^";
+    print "The fourth prime is: ";
+    print (string) (primes-->(3));
+    print ".^";
+    print "The sixth prime is: ";
+    print (primes-->(5));
+    print ".^";
+    print "The second pair of twins is: ";
+    print (twins->(2));
+    print ", ";
+    print (twins->(3));
+    print ".^";
+    print "I knaw of ";
+    print (carmichaels-->(0));
+    print " Carmichael numbers.^";
+    ((mutable-->(1)) = 666);
+    print "As mutated, middle entry is: ";
+    print (mutable-->(1));
+    print ".^";
+    ((mutable-->(1)) = 777);
+    print "As mutated, middle entry is: ";
+    print (mutable-->(1));
+    print ".^";
+    quit;
+];
+[ DebugAttribute a anames str;
+    print "<attribute ", a, ">";
+];
+#ifdef BASICINFORMKIT;
+[ _final_propertyvalue K o p t;
+    if (K == OBJECT_TY) {
+        if (metaclass(o) == Object) {
+            t = p-->0; p = p-->1;
+            if (t == 2) { if (o has p) rtrue; rfalse; }
+            if (o provides p) return o.p;
+        }
+        rfalse;
+    } else {
+        t = value_property_holders-->K;
+        return (t.(p-->1))-->(o+COL_HSIZE);
+    }
+];
+#endif;
+#ifdef BASICINFORMKIT;
+[ _final_propertyexists K o p holder;
+if (K == OBJECT_TY) {
+    if ((o) && (metaclass(o) == Object)) {
+        if ((p-->0 == 2) || (o provides p-->1)) {
+            rtrue;
+        } else {
+            rfalse;
+        }
+    } else {
+        rfalse;
+    }
+} else {
+    if ((o >= 1) && (o <= value_ranges-->K)) {
+        holder = value_property_holders-->K;
+        if ((holder) && (holder provides p-->1)) {
+            rtrue;
+        } else {
+            rfalse;
+        }
+    } else {
+        rfalse;
+    }
+}
+rfalse; ];
+#endif;
+#ifdef BASICINFORMKIT;
+[ _final_propertyarray K o p v t;
+    if (K ~= OBJECT_TY) return 0;
+    t = p-->0; p = p-->1;
+    if (t == 2) return 0;
+    return o.&p;
+];
+#endif;
+#ifdef BASICINFORMKIT;
+[ _final_propertylength K o p v t;
+    if (K ~= OBJECT_TY) return 0;
+    t = p-->0; p = p-->1;
+    if (t == 2) return 0;
+    return o.#p;
+];
+#endif;
+#ifdef BASICINFORMKIT;
+[ _final_store_property K o p v t;
+    if (K == OBJECT_TY) {
+        if (metaclass(o) == Object) {
+            t = p-->0; p = p-->1;
+            if (t == 2) {
+                if (v) give o p; else give o ~p;
+            } else if (o provides p) {
+                o.p = v;
+            }
+        }
+    } else {
+        ((value_property_holders-->K).(p-->1))-->(o+COL_HSIZE) = v;
+    }
+];
+[ _final_preinc_property K o p t;
+    if (K == OBJECT_TY) {
+        if (metaclass(o) == Object) {
+            t = p-->0; p = p-->1;
+            if (t == 2) {
+                if (o has p) { give o ~p; rfalse; } give o p; rtrue;
+            } else if (o provides p) {
+                return ++(o.p);
+            }
+        }
+    } else {
+       return ++(((value_property_holders-->K).(p-->1))-->(o+COL_HSIZE));
+    }
+    return 0;
+];
+[ _final_predec_property K o p t;
+    if (K == OBJECT_TY) {
+        if (metaclass(o) == Object) {
+            t = p-->0; p = p-->1;
+            if (t == 2) {
+                if (o has p) { give o ~p; rfalse; } give o p; rtrue;
+            } else if (o provides p) {
+                return --(o.p);
+            }
+        }
+    } else {
+       return --(((value_property_holders-->K).(p-->1))-->(o+COL_HSIZE));
+    }
+    return 0;
+];
+[ _final_postinc_property K o p t;
+    if (K == OBJECT_TY) {
+        if (metaclass(o) == Object) {
+            t = p-->0; p = p-->1;
+            if (t == 2) {
+                if (o has p) { give o ~p; rtrue; } give o p; rfalse;
+            } else if (o provides p) {
+                return (o.p)++;
+            }
+        }
+    } else {
+       return (((value_property_holders-->K).(p-->1))-->(o+COL_HSIZE))++;
+    }
+    return 0;
+];
+[ _final_postdec_property K o p t;
+    if (K == OBJECT_TY) {
+        if (metaclass(o) == Object) {
+            t = p-->0; p = p-->1;
+            if (t == 2) {
+                if (o has p) { give o ~p; rtrue; } give o p; rfalse;
+            } else if (o provides p) {
+                return (o.p)--;
+            }
+        }
+    } else {
+       return (((value_property_holders-->K).(p-->1))-->(o+COL_HSIZE))--;
+    }
+    return 0;
+];
+[ _final_setbit_property K o p v t;
+    if (K == OBJECT_TY) {
+        if (metaclass(o) == Object) {
+            t = p-->0; p = p-->1;
+            if (t == 2) {
+                if (v & 1) give o p;
+            } else if (o provides p) {
+                o.p = o.p | v;
+            }
+        }
+    } else {
+        ((value_property_holders-->K).(p-->1))-->(o+COL_HSIZE) =
+            ((value_property_holders-->K).(p-->1))-->(o+COL_HSIZE) | v;
+    }
+];
+[ _final_clearbit_property K o p v t;
+    if (K == OBJECT_TY) {
+        if (metaclass(o) == Object) {
+            t = p-->0; p = p-->1;
+            if (t == 2) {
+                if (v & 1) give o ~p;
+            } else if (o provides p) {
+                o.p = o.p & ~v;
+            }
+        }
+    } else {
+        ((value_property_holders-->K).(p-->1))-->(o+COL_HSIZE) =
+            ((value_property_holders-->K).(p-->1))-->(o+COL_HSIZE) & ~v;
+    }
+];
+#endif;
+#ifdef BASICINFORMKIT;
+[ _final_message0 o p q x a rv;
+    if (p-->0 == 2) return 0;
+    q = p-->1; return o.q();
+];
+[ _final_message1 o p v1 q x a rv;
+    if (p-->0 == 2) return 0;
+    q = p-->1; return o.q(v1);
+];
+[ _final_message2 o p v1 v2 q x a rv;
+    if (p-->0 == 2) return 0;
+    q = p-->1; return o.q(v1, v2);
+];
+[ _final_message3 o p v1 v2 v3 q x a rv;
+    if (p-->0 == 2) return 0;
+    q = p-->1; return o.q(v1, v2, v3);
+];
+#endif;

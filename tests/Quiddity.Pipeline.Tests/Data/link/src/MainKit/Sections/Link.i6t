@@ -1,0 +1,26 @@
+Link.
+
+Material for linking.
+
+@h Material.
+
+=
+Constant VERB_DIRECTIVE_DIVIDER = 1;
+Constant VERB_DIRECTIVE_RESULT = 2;
+Constant VERB_DIRECTIVE_NOUN = 3;
+Constant VERB_DIRECTIVE_META = 4;
+Constant VERB_DIRECTIVE_MULTI = 5;
+Constant VERB_DIRECTIVE_HELD = 6;
+Constant SHARED = 5;
+Constant SAMEVAL = 3;
+Constant DIFFVAL = 3;
++replacing [ Replaced; rtrue; ];
++replacing(keeping) [ KeepMe; return 1; ];
++replacing(keeping) Constant KEPT_CONST = 10;
++replacing(keeping) Global kept_var = 11;
+[ InMain x; x = OtherFunc(1) + fnvar(2, 3); return x + SHARED; ];
++private [ Start; return 1; ];
+Verb 'take' * noun -> Take;
+Verb meta 'quit' * -> Quit;
+[ TakeSub; rtrue; ];
+[ QuitSub; rtrue; ];

@@ -1,0 +1,42 @@
+# Cases for the command-line tests: a name, then the arguments, separated by tabs.
+# An argument beginning with @ is a path relative to this directory. Each case's
+# expected output (standard output and error together, then the exit code) is in
+# cli/NAME.txt, recorded from the reference build's inter run in this directory.
+version	-version
+help	-help
+noargs
+constructs	-constructs
+annotations	-annotations
+primitives	-primitives
+badswitch	-frobnicate
+badarch	-architecture	99
+badvar1	-variable	foo=bar
+badvar2	-variable	foo
+twofiles	a.intert	b.intert
+badformat	-format=Frob	-o	x.txt
+both	-pipeline-text	stop	-pipeline-file	x
+kitnoarch	-build-kit	x
+badstage	-pipeline-text	frob
+badvarref	-pipeline-text	read <- *nope
+noarrow	-pipeline-text	read
+arrowstop	-pipeline-text	stop <- x
+badgen	-pipeline-text	generate frob -> x
+emptyarrow	-pipeline-text	read <-
+trace	-trace	-pipeline-text	new, generate text -> -, stop, generate -> -
+inv	-pipeline-text	new, generate inventory -> -
+movebad	-pipeline-text	move 0:/main
+readmissing	-pipeline-text	read <- nonexistent.intert
+writebad	-pipeline-text	new, generate text -> /nonexistent/dir/x.txt
+nopack	-pipeline-text	new, eliminate-redundant-labels /main/nope
+nopipe	-pipeline-text	run pipeline nosuch
+tree3	-pipeline-text	new, generate 3 binary -> -
+noinput	-architecture	16d	-o	-
+outer	-trace	-pipeline-file	@pipelines/outer.interpipeline
+circ	-pipeline-file	@pipelines/circ.interpipeline
+movebadpack	-pipeline-file	@pipelines/movebad.interpipeline
+moveform	-pipeline-file	@pipelines/moveform.interpipeline
+moveslot	-pipeline-file	@pipelines/moveslot.interpipeline
+memory	-pipeline-file	@pipelines/memory.interpipeline
+optional	-trace	-pipeline-file	@pipelines/optional.interpipeline
+trees	-trace	-architecture	32	-pipeline-file	@pipelines/trees.interpipeline
+textout	-architecture	16	-format=text	-o	-	@../../GoldenMaster/inter/Valid/packages.intert

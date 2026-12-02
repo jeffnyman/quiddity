@@ -1,0 +1,19 @@
+Bad Spaces.
+
+Namespaces which are not allowed.
+
+@h Namespaces.
+
+=
++namespace(Beta, access private);
++private Constant HIDDEN = 4;
++namespace(Gamma, access public);
++public Constant AGAIN = 5;
++namespace(Delta, access wombat);
++namespace(Delta, colour blue);
++namespace(9bad);
++namespace();
++namespace(Main);
++namespace(replaced);
++namespace(main);
+Constant DONE = 1;

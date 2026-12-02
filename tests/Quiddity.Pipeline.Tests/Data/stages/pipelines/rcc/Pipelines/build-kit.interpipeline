@@ -1,0 +1,4 @@
+new
+load-kit-source <- *kit
+resolve-conditional-compilation
+generate text -> *out

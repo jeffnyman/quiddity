@@ -1,0 +1,5 @@
+read <- *in
+parse-insertions
+resolve-conditional-compilation
+compile-splats
+generate text -> *out

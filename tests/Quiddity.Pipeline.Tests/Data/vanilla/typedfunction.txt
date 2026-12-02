@@ -1,0 +1,31 @@
+BEGIN generation for VM 0
+variables:
+predeclare Main
+predeclare OtherFunction
+function Main ( ) varargs=0 max=0 formal=0 syntax='' synopsis=''
+{
+!enableprinting();
+call OtherFunction[1](17);
+
+}
+function OtherFunction ( argument ) varargs=0 max=1 formal=0 syntax='' synopsis=''
+{
+!print("My argument was: "/1/0);
+!printnumber(argument);
+!print(".
+"/1/0);
+
+}
+END random=0 resolution=-1 actions=0/0 dwords=0 verbs=0
+array #dictionary_table symbol= format=2 zero_count=-1 saved=0
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+  entry 0 (2)
+end array 2 -1
+array #grammar_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1
+array #grammar_table_cont symbol= format=2 zero_count=-1 saved=0
+end array 2 -1
+array #actions_table symbol= format=3 zero_count=-1 saved=0
+end array 3 -1

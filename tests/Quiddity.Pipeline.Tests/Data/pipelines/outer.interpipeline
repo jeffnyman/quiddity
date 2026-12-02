@@ -1,0 +1,4 @@
+! A pipeline which runs another.
+run pipeline inner
+stop
+generate text -> -

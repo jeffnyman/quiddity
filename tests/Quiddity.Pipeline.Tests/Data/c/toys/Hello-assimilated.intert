@@ -1,0 +1,10 @@
+packagetype _plain
+packagetype _code
+primitive !enableprinting void -> void
+primitive !print val -> void
+package main _plain
+	package Main _code
+		code
+			inv !enableprinting
+			inv !print
+				val "Hello, world.\n"

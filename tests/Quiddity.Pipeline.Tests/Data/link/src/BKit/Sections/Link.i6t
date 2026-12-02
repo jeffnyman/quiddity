@@ -1,0 +1,10 @@
+Link.
+
+Material for linking.
+
+@h Material.
+
+=
++private [ Start; return 3; ];
+[ BFunc; return Start() + OtherFunc(4); ];
+Verb 'take' * held -> Take;

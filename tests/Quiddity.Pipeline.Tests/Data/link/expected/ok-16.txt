@@ -1,0 +1,493 @@
+
+
+==== Phase .1 ... step 1/7: read <- kits/MainKit/arch-16.interb ====
+
+
+
+==== Phase .2 ... step 2/7: load-binary-kits ====
+
+Rival definitions of 'Replaced':
+tree: /main/MainKit/functions/Replaced_fn/Replaced{0}
+kit: /main/AKit/functions/Replaced_fn/Replaced{0}
+/main/MainKit/functions/Replaced_fn/Replaced{0} replaces /main/AKit/functions/Replaced_fn/Replaced{0}
+Plug /main/connectors/_plug_Replaced{18} ~~> "Replaced"
+Destroying original definition of /main/AKit/functions/Replaced_fn/Replaced{0}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741824{0} ~~> /main/connectors/_plug_Replaced{18}
+A new plug /main/connectors/_plug_Replaced{18}
+Kit defn symbol /main/AKit/functions/Replaced_fn/Replaced{0} ~~> /main/connectors/_plug_Replaced{18}
+Rival definitions of 'KeepMe':
+tree: /main/MainKit/functions/KeepMe_fn/KeepMe{0}
+kit: /main/AKit/functions/KeepMe_fn/KeepMe{0}
+/main/MainKit/functions/KeepMe_fn/KeepMe{0} replaces /main/AKit/functions/KeepMe_fn/KeepMe{0}
+Plug /main/connectors/_plug_KeepMe{19} ~~> "KeepMe"
+Keeping original definition of /main/AKit/functions/KeepMe_fn/KeepMe{0}
+Socket /main/connectors/replaced`KeepMe{20} ~~> /main/AKit/functions/KeepMe_fn/replaced`KeepMe{1}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741825{1} ~~> /main/connectors/_plug_KeepMe{19}
+A new plug /main/connectors/_plug_KeepMe{19}
+Kit defn symbol /main/AKit/functions/KeepMe_fn/KeepMe{0} ~~> /main/connectors/_plug_KeepMe{19}
+Rival definitions of 'SHARED':
+tree: /main/MainKit/constants/SHARED_con/SHARED{0}
+kit: /main/AKit/constants/SHARED_con/SHARED{0}
+Plug /main/connectors/_plug_SHARED{21} ~~> "SHARED"
+Destroying original definition of /main/AKit/constants/SHARED_con/SHARED{0}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741829{5} ~~> /main/connectors/_plug_SHARED{21}
+A new plug /main/connectors/_plug_SHARED{21}
+Kit defn symbol /main/AKit/constants/SHARED_con/SHARED{0} ~~> /main/connectors/_plug_SHARED{21}
+Rival definitions of 'SAMEVAL':
+tree: /main/MainKit/constants/SAMEVAL_con/SAMEVAL{0}
+kit: /main/AKit/constants/SAMEVAL_con/SAMEVAL{0}
+Plug /main/connectors/_plug_SAMEVAL{22} ~~> "SAMEVAL"
+Destroying original definition of /main/AKit/constants/SAMEVAL_con/SAMEVAL{0}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741830{6} ~~> /main/connectors/_plug_SAMEVAL{22}
+A new plug /main/connectors/_plug_SAMEVAL{22}
+Kit defn symbol /main/AKit/constants/SAMEVAL_con/SAMEVAL{0} ~~> /main/connectors/_plug_SAMEVAL{22}
+Rival definitions of 'KEPT_CONST':
+tree: /main/MainKit/constants/KEPT_CONST_con/KEPT_CONST{0}
+kit: /main/AKit/constants/KEPT_CONST_con/KEPT_CONST{0}
+/main/MainKit/constants/KEPT_CONST_con/KEPT_CONST{0} replaces /main/AKit/constants/KEPT_CONST_con/KEPT_CONST{0}
+Plug /main/connectors/_plug_KEPT_CONST{23} ~~> "KEPT_CONST"
+Keeping original definition of /main/AKit/constants/KEPT_CONST_con/KEPT_CONST{0}
+Socket /main/connectors/replaced`KEPT_CONST{24} ~~> /main/AKit/constants/KEPT_CONST_con/replaced`KEPT_CONST{1}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741831{7} ~~> /main/connectors/_plug_KEPT_CONST{23}
+A new plug /main/connectors/_plug_KEPT_CONST{23}
+Kit defn symbol /main/AKit/constants/KEPT_CONST_con/KEPT_CONST{0} ~~> /main/connectors/_plug_KEPT_CONST{23}
+Rival definitions of 'assim_gv':
+tree: /main/MainKit/commands/assimilated_directive_1/assim_gv{0}
+kit: /main/AKit/commands/assimilated_directive_1/assim_gv{0}
+Rival definitions of '##Take':
+tree: /main/MainKit/actions/assim_action_1/##Take{2}
+kit: /main/AKit/actions/assim_action_1/##Take{2}
+Plug /main/connectors/_plug_##Take{25} ~~> "##Take"
+Destroying original definition of /main/AKit/actions/assim_action_1/##Take{2}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741836{12} ~~> /main/connectors/_plug_##Take{25}
+A new plug /main/connectors/_plug_##Take{25}
+Kit defn symbol /main/AKit/actions/assim_action_1/##Take{2} ~~> /main/connectors/_plug_##Take{25}
+Rival definitions of '##Quit':
+tree: /main/MainKit/actions/assim_action_2/##Quit{2}
+kit: /main/AKit/actions/assim_action_2/##Quit{2}
+Plug /main/connectors/_plug_##Quit{26} ~~> "##Quit"
+Destroying original definition of /main/AKit/actions/assim_action_2/##Quit{2}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741837{13} ~~> /main/connectors/_plug_##Quit{26}
+A new plug /main/connectors/_plug_##Quit{26}
+Kit defn symbol /main/AKit/actions/assim_action_2/##Quit{2} ~~> /main/connectors/_plug_##Quit{26}
+Rival definitions of 'DIFFVAL':
+tree: /main/MainKit/constants/DIFFVAL_con/DIFFVAL{0}
+kit: /main/AKit/constants/DIFFVAL_con/DIFFVAL{0}
+/main/AKit/constants/DIFFVAL_con/DIFFVAL{0} replaces /main/MainKit/constants/DIFFVAL_con/DIFFVAL{0}
+Plug /main/connectors/_plug_DIFFVAL{22} ~~> "DIFFVAL"
+Destroying original definition of /main/MainKit/constants/DIFFVAL_con/DIFFVAL{0}
+After overriding the tree definition, we have:
+A new plug /main/connectors/_plug_DIFFVAL{22}
+Tree defn symbol /main/MainKit/constants/DIFFVAL_con/DIFFVAL{0} ~~> /main/AKit/constants/DIFFVAL_con/DIFFVAL{0}
+Rival definitions of 'kept_var':
+tree: /main/MainKit/variables/kept_var_var/kept_var{0}
+kit: /main/AKit/variables/kept_var_var/kept_var{0}
+/main/MainKit/variables/kept_var_var/kept_var{0} replaces /main/AKit/variables/kept_var_var/kept_var{0}
+Plug /main/connectors/_plug_kept_var{27} ~~> "kept_var"
+Keeping original definition of /main/AKit/variables/kept_var_var/kept_var{0}
+Socket /main/connectors/replaced`kept_var{28} ~~> /main/AKit/variables/kept_var_var/replaced`kept_var{1}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741840{16} ~~> /main/connectors/_plug_kept_var{27}
+A new plug /main/connectors/_plug_kept_var{27}
+Kit defn symbol /main/AKit/variables/kept_var_var/kept_var{0} ~~> /main/connectors/_plug_kept_var{27}
+Plug /main/connectors/_plug_SHARED{23} ~~> "SHARED"
+Plug /main/connectors/_plug_SAMEVAL{24} ~~> "SAMEVAL"
+Plug /main/connectors/_plug_KEPT_CONST{25} ~~> "KEPT_CONST"
+Plug /main/connectors/_plug_Replaced{26} ~~> "Replaced"
+Plug /main/connectors/_plug_KeepMe{27} ~~> "KeepMe"
+Plug /main/connectors/_plug_replaced`KeepMe{28} ~~> "replaced`KeepMe"
+Plug /main/connectors/_plug_kept_var{29} ~~> "kept_var"
+Plug /main/connectors/_plug_##Take{30} ~~> "##Take"
+Plug /main/connectors/_plug_##Quit{31} ~~> "##Quit"
+Plug /main/connectors/_plug_VERB_DIRECTIVE_DIVIDER{32} ~~> "VERB_DIRECTIVE_DIVIDER"
+Plug /main/connectors/_plug_VERB_DIRECTIVE_MULTI{33} ~~> "VERB_DIRECTIVE_MULTI"
+Plug /main/connectors/_plug_VERB_DIRECTIVE_RESULT{34} ~~> "VERB_DIRECTIVE_RESULT"
+Origin offers socket /main/connectors/OtherFunc{2} ~~> /main/AKit/functions/OtherFunc_fn/OtherFunc{0} in migrant
+Socket /main/connectors/OtherFunc{35} ~~> /main/connectors/OtherFunc{2}
+Origin offers socket /main/connectors/UsesKept{4} ~~> /main/AKit/functions/UsesKept_fn/UsesKept{0} in migrant
+Socket /main/connectors/UsesKept{36} ~~> /main/connectors/UsesKept{4}
+Origin offers socket /main/connectors/assim_gv{8} ~~> /main/AKit/commands/assimilated_directive_1/assim_gv{0} in migrant
+There is already a socket assim_gv ~~> /main/MainKit/commands/assimilated_directive_1/assim_gv{0}
+We use this rather than continue with assim_gv ~~> /main/AKit/commands/assimilated_directive_1/assim_gv{0}
+Origin offers socket /main/connectors/DIFFVAL{14} ~~> /main/AKit/constants/DIFFVAL_con/DIFFVAL{0} in migrant
+Socket /main/connectors/DIFFVAL{37} ~~> /main/connectors/DIFFVAL{14}
+Origin offers socket /main/connectors/fnvar{17} ~~> /main/AKit/variables/fnvar_var/fnvar{0} in migrant
+Socket /main/connectors/fnvar{38} ~~> /main/connectors/fnvar{17}
+Origin offers socket /main/connectors/replaced`KeepMe{20} ~~> /main/AKit/functions/KeepMe_fn/replaced`KeepMe{1} in migrant
+Socket /main/connectors/replaced`KeepMe{39} ~~> /main/connectors/replaced`KeepMe{20}
+Origin offers socket /main/connectors/replaced`KEPT_CONST{24} ~~> /main/AKit/constants/KEPT_CONST_con/replaced`KEPT_CONST{1} in migrant
+Socket /main/connectors/replaced`KEPT_CONST{40} ~~> /main/connectors/replaced`KEPT_CONST{24}
+Origin offers socket /main/connectors/replaced`kept_var{28} ~~> /main/AKit/variables/kept_var_var/replaced`kept_var{1} in migrant
+Socket /main/connectors/replaced`kept_var{41} ~~> /main/connectors/replaced`kept_var{28}
+Rival definitions of 'assim_gv':
+tree: /main/MainKit/commands/assimilated_directive_1/assim_gv{0}
+kit: /main/BKit/commands/assimilated_directive_1/assim_gv{0}
+Rival definitions of '##Take':
+tree: /main/MainKit/actions/assim_action_1/##Take{2}
+kit: /main/BKit/actions/assim_action_1/##Take{2}
+Plug /main/connectors/_plug_##Take{8} ~~> "##Take"
+Destroying original definition of /main/BKit/actions/assim_action_1/##Take{2}
+After overriding the kit definition, we have:
+Socket renamed as /main/connectors/nameless__1073741830{6} ~~> /main/connectors/_plug_##Take{8}
+A new plug /main/connectors/_plug_##Take{8}
+Kit defn symbol /main/BKit/actions/assim_action_1/##Take{2} ~~> /main/connectors/_plug_##Take{8}
+Plug /main/connectors/_plug_VERB_DIRECTIVE_HELD{42} ~~> "VERB_DIRECTIVE_HELD"
+Origin offers socket /main/connectors/BFunc{1} ~~> /main/BKit/functions/BFunc_fn/BFunc{0} in migrant
+Socket /main/connectors/BFunc{43} ~~> /main/connectors/BFunc{1}
+Origin offers socket /main/connectors/assim_gv{2} ~~> /main/BKit/commands/assimilated_directive_1/assim_gv{0} in migrant
+There is already a socket assim_gv ~~> /main/MainKit/commands/assimilated_directive_1/assim_gv{0}
+We use this rather than continue with assim_gv ~~> /main/BKit/commands/assimilated_directive_1/assim_gv{0}
+Plug /main/connectors/_plug_OtherFunc{19} ~~> socket /main/connectors/OtherFunc{35}
+Plug /main/connectors/_plug_fnvar{20} ~~> socket /main/connectors/fnvar{38}
+Plug /main/connectors/_plug_SHARED{23} ~~> socket /main/connectors/SHARED{12}
+Plug /main/connectors/_plug_SAMEVAL{24} ~~> socket /main/connectors/SAMEVAL{13}
+Plug /main/connectors/_plug_KEPT_CONST{25} ~~> socket /main/connectors/KEPT_CONST{15}
+Plug /main/connectors/_plug_Replaced{26} ~~> socket /main/connectors/Replaced{0}
+Plug /main/connectors/_plug_KeepMe{27} ~~> socket /main/connectors/KeepMe{1}
+Plug /main/connectors/_plug_replaced`KeepMe{28} ~~> socket /main/connectors/replaced`KeepMe{39}
+Plug /main/connectors/_plug_kept_var{29} ~~> socket /main/connectors/kept_var{21}
+Plug /main/connectors/_plug_##Take{30} ~~> socket /main/connectors/##Take{17}
+Plug /main/connectors/_plug_##Quit{31} ~~> socket /main/connectors/##Quit{18}
+Plug /main/connectors/_plug_VERB_DIRECTIVE_DIVIDER{32} ~~> socket /main/connectors/VERB_DIRECTIVE_DIVIDER{6}
+Plug /main/connectors/_plug_VERB_DIRECTIVE_MULTI{33} ~~> socket /main/connectors/VERB_DIRECTIVE_MULTI{10}
+Plug /main/connectors/_plug_VERB_DIRECTIVE_RESULT{34} ~~> socket /main/connectors/VERB_DIRECTIVE_RESULT{7}
+Plug /main/connectors/_plug_VERB_DIRECTIVE_HELD{42} ~~> socket /main/connectors/VERB_DIRECTIVE_HELD{11}
+
+
+==== Phase .3 ... step 3/7: shorten-wiring ====
+
+
+
+==== Phase .4 ... step 4/7: detect-indirect-calls ====
+
+
+
+==== Phase .5 ... step 5/7: make-identifiers-unique ====
+
+
+
+==== Phase .6 ... step 6/7: reconcile-verbs ====
+
+
+
+==== Phase .7 ... step 7/7: generate text -> - ====
+
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _module
+packagetype _submodule
+packagetype _function
+packagetype _command
+packagetype _action
+#Origins:
+origin @origin_1 "kits/MainKit/Sections/Link.i6t"
+#Pragmas:
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+origin @origin_1_1 "kits/AKit/Sections/Link.i6t"
+origin @origin_2 "kits/BKit/Sections/Link.i6t"
+package main _plain
+	package architectural _linkage
+		constant CHARSIZE = 1
+		constant WORDSIZE = 2
+		constant NULL = 0xffff
+		constant WORD_HIGHBIT = 0x8000
+		constant WORD_NEXTTOHIGHBIT = 0x4000
+		constant IMPROBABLE_VALUE = 0x7fe3
+		constant MAX_POSITIVE_NUMBER = 32767
+		constant MIN_NEGATIVE_NUMBER = -32768
+		constant TARGET_ZCODE = 1
+	package connectors _linkage
+	package MainKit _module
+		package constants _submodule
+			package VERB_DIRECTIVE_DIVIDER_con _plain
+				constant VERB_DIRECTIVE_DIVIDER = 1 __assimilated
+			package VERB_DIRECTIVE_RESULT_con _plain
+				constant VERB_DIRECTIVE_RESULT = 2 __assimilated
+			package VERB_DIRECTIVE_NOUN_con _plain
+				constant VERB_DIRECTIVE_NOUN = 3 __assimilated
+			package VERB_DIRECTIVE_META_con _plain
+				constant VERB_DIRECTIVE_META = 4 __assimilated
+			package VERB_DIRECTIVE_MULTI_con _plain
+				constant VERB_DIRECTIVE_MULTI = 5 __assimilated
+			package VERB_DIRECTIVE_HELD_con _plain
+				constant VERB_DIRECTIVE_HELD = 6 __assimilated
+			package SHARED_con _plain
+				constant SHARED = 5 __assimilated
+			package SAMEVAL_con _plain
+				constant SAMEVAL = 3 __assimilated
+			package DIFFVAL_con _plain
+			package KEPT_CONST_con _plain
+				constant KEPT_CONST = 10 __assimilated __keeping __replacing="_"
+		package functions _submodule
+			package Replaced_fn _function
+				package Replaced _code __replacing="_"
+					code
+						provenance @origin_1 17
+						inv !return
+							val 1
+						provenance -
+			package KeepMe_fn _function
+				package KeepMe _code __keeping __replacing="_"
+					code
+						provenance @origin_1 18
+						inv !return
+							val 1
+						provenance -
+			package InMain_fn _function
+				package InMain _code
+					local x
+					code
+						provenance @origin_1 21
+						inv !store
+							reference
+								val x
+							inv !plus
+								inv /main/AKit/functions/OtherFunc_fn/OtherFunc
+									val 1
+								inv !indirect2
+									val /main/AKit/variables/fnvar_var/fnvar
+									val 2
+									val 3
+						inv !return
+							inv !plus
+								val x
+								val /main/MainKit/constants/SHARED_con/SHARED
+						provenance -
+			package Start_fn _function
+				package Start _code __private __translation="Start_U1"
+					code
+						provenance @origin_1 22
+						inv !return
+							val 1
+						provenance -
+			package TakeSub_fn _function
+				package TakeSub _code
+					code
+						provenance @origin_1 25
+						inv !return
+							val 1
+						provenance -
+			package QuitSub_fn _function
+				package QuitSub _code
+					code
+						provenance @origin_1 26
+						inv !return
+							val 1
+						provenance -
+		package variables _submodule
+			package kept_var_var _plain
+				variable kept_var = 11 __assimilated __keeping __replacing="_"
+		package actions _submodule
+			package assim_action_1 _action
+				constant action_id = 0 __translation="action_id_U1"
+				constant ^action_assimilated = 1
+				constant ##Take = 10000
+				constant ^double_sharp = ##Take
+			package assim_action_2 _action
+				constant action_id = 0 __translation="action_id_U2"
+				constant ^action_assimilated = 1
+				constant ##Quit = 10000
+				constant ^double_sharp = ##Quit
+		package commands _submodule
+			package assimilated_directive_1 _command
+				constant (list of unchecked) assim_gv = grammar{ dw"take", /main/MainKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/MainKit/constants/VERB_DIRECTIVE_NOUN_con/VERB_DIRECTIVE_NOUN, /main/MainKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/MainKit/actions/assim_action_1/##Take } __assimilated __translation="assim_gv_U1"
+			package assimilated_directive_2 _command
+				constant (list of unchecked) assim_gv = grammar{ /main/MainKit/constants/VERB_DIRECTIVE_META_con/VERB_DIRECTIVE_META, dw"!quit", /main/MainKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/MainKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/MainKit/actions/assim_action_2/##Quit } __assimilated __translation="assim_gv_U2"
+	#Transmigration inserted AKit here
+	package AKit _module
+		package constants _submodule
+			package SHARED_con _plain
+			package SAMEVAL_con _plain
+			package KEPT_CONST_con _plain
+				constant replaced`KEPT_CONST = 20 __translation="NS_KEPT_CONST_U1"
+			package DIFFVAL_con _plain
+				constant DIFFVAL = 4 __assimilated __replacing="MainKit"
+		package functions _submodule
+			package Replaced_fn _function
+			package KeepMe_fn _function
+				package replaced`KeepMe _code __translation="NS_KeepMe_U1"
+					code
+						provenance @origin_1_1 11
+						inv !return
+							val 2
+						provenance -
+			package OtherFunc_fn _function
+				package OtherFunc _code
+					local x
+					code
+						provenance @origin_1_1 14
+						inv !return
+							inv !plus
+								val x
+								inv /main/AKit/functions/Start_fn/Start
+						provenance -
+			package Start_fn _function
+				package Start _code __private __translation="Start_U2"
+					code
+						provenance @origin_1_1 16
+						inv !return
+							val 2
+						provenance -
+			package UsesKept_fn _function
+				package UsesKept _code
+					code
+						provenance @origin_1_1 20
+						inv !return
+							inv !plus
+								inv /main/MainKit/functions/KeepMe_fn/KeepMe
+								inv /main/AKit/functions/KeepMe_fn/replaced`KeepMe
+						provenance -
+		package variables _submodule
+			package kept_var_var _plain
+				variable replaced`kept_var = 21 __translation="NS_kept_var_U1"
+			package fnvar_var _plain
+				variable fnvar = /main/AKit/functions/OtherFunc_fn/OtherFunc __assimilated
+		package actions _submodule
+			package assim_action_1 _action
+				constant action_id = 0 __translation="action_id_U3"
+				constant ^action_assimilated = 1
+				constant ^double_sharp = /main/MainKit/actions/assim_action_1/##Take
+			package assim_action_2 _action
+				constant action_id = 0 __translation="action_id_U4"
+				constant ^action_assimilated = 1
+				constant ^double_sharp = /main/MainKit/actions/assim_action_2/##Quit
+		package commands _submodule
+			package assimilated_directive_1 _command
+				constant (list of unchecked) assim_gv = grammar{ dw"!take", /main/MainKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/MainKit/constants/VERB_DIRECTIVE_MULTI_con/VERB_DIRECTIVE_MULTI, /main/MainKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/MainKit/actions/assim_action_1/##Take } __assimilated __translation="assim_gv_U3"
+			package assimilated_directive_2 _command
+				constant (list of unchecked) assim_gv = grammar{ dw"quit", /main/MainKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/MainKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/MainKit/actions/assim_action_2/##Quit } __assimilated __translation="assim_gv_U4"
+	#Transmigration inserted BKit here
+	package BKit _module
+		package functions _submodule
+			package Start_fn _function
+				package Start _code __private __translation="Start_U3"
+					code
+						provenance @origin_2 8
+						inv !return
+							val 3
+						provenance -
+			package BFunc_fn _function
+				package BFunc _code
+					code
+						provenance @origin_2 9
+						inv !return
+							inv !plus
+								inv /main/BKit/functions/Start_fn/Start
+								inv /main/AKit/functions/OtherFunc_fn/OtherFunc
+									val 4
+						provenance -
+		package actions _submodule
+			package assim_action_1 _action
+				constant action_id = 0 __translation="action_id_U5"
+				constant ^action_assimilated = 1
+				constant ^double_sharp = /main/MainKit/actions/assim_action_1/##Take
+		package commands _submodule
+			package assimilated_directive_1 _command
+				constant (list of unchecked) assim_gv = grammar{ dw"!take", /main/MainKit/constants/VERB_DIRECTIVE_DIVIDER_con/VERB_DIRECTIVE_DIVIDER, /main/MainKit/constants/VERB_DIRECTIVE_HELD_con/VERB_DIRECTIVE_HELD, /main/MainKit/constants/VERB_DIRECTIVE_RESULT_con/VERB_DIRECTIVE_RESULT, /main/MainKit/actions/assim_action_1/##Take } __assimilated __translation="assim_gv_U5"
+exit 0

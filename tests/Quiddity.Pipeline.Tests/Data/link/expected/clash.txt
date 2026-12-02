@@ -1,0 +1,16 @@
+
+
+==== Phase .1 ... step 1/7: read <- kits/MainKit/arch-32d.interb ====
+
+
+
+==== Phase .2 ... step 2/7: load-binary-kits ====
+
+Rival definitions of 'InMain':
+tree: /main/MainKit/functions/InMain_fn/InMain{0}
+kit: /main/ClashKit/functions/InMain_fn/InMain{0}
+Rival definitions of 'InMain':
+tree: /main/MainKit/functions/InMain_fn/InMain{0}
+kit: /main/ClashKit/functions/InMain_fn/InMain{0}
+inter: fatal error: found a second definition of the name 'InMain' when loading '/main/ClashKit'
+exit 2

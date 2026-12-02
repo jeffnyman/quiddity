@@ -1,0 +1,9 @@
+inter: kits/NamespaceErrorKit/Sections/Bad Spaces.i6t, line 12: in a +namespace annotation, the 'access' must be 'private' or 'public', not 'wombat'
+inter: kits/NamespaceErrorKit/Sections/Bad Spaces.i6t, line 13: the +namespace annotation does not take the term 'colour'
+inter: kits/NamespaceErrorKit/Sections/Bad Spaces.i6t, line 14: the namespace '9bad' is not allowed: namespace names should begin with a letter and contain only alphanumeric characters or '_'
+inter: kits/NamespaceErrorKit/Sections/Bad Spaces.i6t, line 15: '+namespace()' is not allowed: use '+namespace(main);' to return to the global namespace
+inter: kits/NamespaceErrorKit/Sections/Bad Spaces.i6t, line 16: '+namespace(...)' names are case-sensitive: use 'main', not 'Main', to return to the global namespace
+inter: kits/NamespaceErrorKit/Sections/Bad Spaces.i6t, line 17: the namespace 'replaced' is reserved, and cannot be used directly
+inter: kits/NamespaceErrorKit/Sections/Bad Spaces.i6t, line 9: the +private annotation is redundant in namespace 'Beta'
+inter: kits/NamespaceErrorKit/Sections/Bad Spaces.i6t, line 11: the +public annotation is redundant in namespace 'Gamma'
+exit 1

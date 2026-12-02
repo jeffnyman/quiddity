@@ -253,12 +253,15 @@ public static class Filenames
         };
     }
 
-    /// <summary>Opens a file for reading, or returns null if it cannot be opened.</summary>
+    /// <summary>
+    /// Opens a file for reading, or returns null if it cannot be opened. As with C's
+    /// <c>fopen</c>, other handles on the file, for reading or writing, are allowed.
+    /// </summary>
     public static FileStream? OpenForReading(Filename f)
     {
         try
         {
-            return new FileStream(f.ToString(), FileMode.Open, FileAccess.Read, FileShare.Read);
+            return new FileStream(f.ToString(), FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
@@ -269,12 +272,17 @@ public static class Filenames
     /// <summary>Opens a file for reading, matching the leafname and its directory case-insensitively if need be.</summary>
     public static FileStream? OpenForReadingCaseless(Filename f) => CIFilingSystem.Open(f.ToString());
 
-    /// <summary>Opens a file for writing (truncating it), or for appending; null if it cannot be opened.</summary>
+    /// <summary>
+    /// Opens a file for writing (truncating it), or for appending; null if it cannot be
+    /// opened. As with C's <c>fopen</c>, other handles on the file are allowed: upstream
+    /// relies on this, for instance when generating binary Inter to a file which the
+    /// pipeline has also opened as a text stream.
+    /// </summary>
     public static FileStream? OpenForWriting(Filename f, bool append = false)
     {
         try
         {
-            return new FileStream(f.ToString(), append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.Read);
+            return new FileStream(f.ToString(), append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {

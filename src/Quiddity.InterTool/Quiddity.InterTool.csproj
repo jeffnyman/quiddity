@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>quiddity-inter</AssemblyName>
+    <RootNamespace>Quiddity.InterTool</RootNamespace>
+    <Description>Port of the inter tool of Inform 7: building kits, running pipelines of code-generation stages, and verifying and transcoding Inter.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Arch\Quiddity.Arch.csproj" />
+    <ProjectReference Include="..\Quiddity.Literate\Quiddity.Literate.csproj" />
+    <ProjectReference Include="..\Quiddity.Bytecode\Quiddity.Bytecode.csproj" />
+    <ProjectReference Include="..\Quiddity.Pipeline\Quiddity.Pipeline.csproj" />
+  </ItemGroup>
+
+</Project>
