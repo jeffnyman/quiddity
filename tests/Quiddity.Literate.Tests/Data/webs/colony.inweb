@@ -1,0 +1,15 @@
+Colony "Demo" {
+	# A comment line.
+	default: pattern "HTML" navigation "nav" breadcrumbs "Home: index.html > Overview"
+	member: "classic" at "classic.w" to "classic/index.html"
+	member: "multi" at "multi" pattern "Ebook" breadcrumbs "Top"
+	external: "foundation" at "multi" to "https://example.com/foundation"
+	member: "inner"
+	member: "pages" at "plain.md" to "pages"
+	Web "inner" {
+		Title: Inner
+		Author: Someone
+	}
+	Navigation "nav" {
+	}
+}

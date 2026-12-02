@@ -1,0 +1,5 @@
+Pattern "GitHubPages" {
+	based on: HTML
+	plugin: GitHub
+	plugin: Breadcrumbs
+}

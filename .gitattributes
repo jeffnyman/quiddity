@@ -30,3 +30,24 @@ tests/Quiddity.Words.Tests/Data/files/** binary
 tests/Quiddity.Words.Tests/Data/words-oracle.txt -text diff
 tests/Quiddity.Words.Tests/Data/preform-oracle.txt -text diff
 tests/Quiddity.Words.Tests/Data/preform-inform7-oracle.txt -text diff
+
+# The arch-module probe transcript, compared byte for byte.
+tests/Quiddity.Arch.Tests/Data/arch-oracle.txt -text diff
+
+# The html-module probe's crafted installation and localisation files (with CR line
+# endings, a byte-order mark and non-ASCII text), and its transcripts, which contain
+# CR and NUL bytes; all compared byte for byte.
+tests/Quiddity.Html.Tests/Data/html/** -text diff
+tests/Quiddity.Html.Tests/Data/html-oracle.txt -text diff
+tests/Quiddity.Html.Tests/Data/html-real-oracle.txt -text diff
+
+# The literate-module probe's crafted webs and WCL files, and its transcript, compared
+# byte for byte.
+tests/Quiddity.Literate.Tests/Data/webs/** -text diff
+tests/Quiddity.Literate.Tests/Data/literate-oracle.txt -text diff
+tests/Quiddity.Literate.Tests/Data/chapter5/** -text diff
+tests/Quiddity.Literate.Tests/Data/chapter5-oracle.txt -text diff
+
+# The tangler probe's crafted webs and transcript, compared byte for byte.
+tests/Quiddity.Literate.Tests/Data/tangle/** -text diff
+tests/Quiddity.Literate.Tests/Data/tangle-oracle.txt -text diff

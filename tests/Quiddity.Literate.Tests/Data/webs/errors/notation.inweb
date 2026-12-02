@@ -1,0 +1,37 @@
+// A notation with mistakes in it.
+Notation "Faulty" {
+	recognise .faulty
+	name "Renamed"
+	classify
+		MATERIAL SECOND ==> commentary
+		x<INDENT>y ==> commentary
+		(WHITESPACE)MATERIAL ==> commentary
+		MATERIAL(DIGITS) ==> commentary
+		MATERIAL ==> nonsense
+		MATERIAL ==> commentary with nosuchoption
+		MATERIAL ==> commentary with beginparagraph
+		MATERIAL ==> commentary if in some strange context
+		MATERIAL ==> commentary if not following title
+		MATERIAL and MATERIAL ==> commentary
+		<INDENT><INDENT>MATERIAL ==> code
+		@ RESIDUE ==> beginparagraph in new paragraph
+		==> commentary
+		not a rule at all
+	end
+	residue of nothing
+	options of beginparagraph
+		hyperlinked ==> hyperlinkedoption
+	end
+	preprocess
+		<SPACE>x ==> y<TAB>z<NOTHING><LEFTANGLE><RIGHTANGLE>
+		no arrow
+	end
+	end
+	frobnicate
+	postprocess commentary
+		-- ==> <SPACE>-<SPACE>
+}
+Notation {
+}
+Notation {
+}

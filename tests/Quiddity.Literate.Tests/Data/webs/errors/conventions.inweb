@@ -1,0 +1,12 @@
+Conventions {
+	paragraph numbers are invisible
+	sections are numbered sequentially
+	holon names are written between <LEFTANGLE>< and ><RIGHTANGLE>
+	web comments are written between [[ and <SPACE>]]
+	literal \ is written <TAB>x<NOTHING>
+	named holons are tangled between <NEWLINE> and <NEWLINE>
+	holon names can be abbreviated even at declarations
+	commentary uses TeX markup
+	this is not a convention
+	an italicized summary under the title is read as the purpose
+}

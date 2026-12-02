@@ -1,0 +1,7 @@
+Pattern "TeX" {
+	format: TeX
+	plugin: Base
+	assets
+		embed .tex files
+	end
+}

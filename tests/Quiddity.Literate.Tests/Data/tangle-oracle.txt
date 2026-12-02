@@ -1,0 +1,2029 @@
+== web tangle/perl.w
+length=179 lines=17 hash=a213aa20
+#!/usr/bin/perl
+
+#line 5 "tangle/perl.w"
+    LIMIT =5
+;
+
+    
+#line 6 "tangle/perl.w"
+    LONGER =1\
+    	+ 2
+;
+
+    
+#line 11 "tangle/perl.w"
+print "limit is " . LIMIT . "\n";
+
+
+<<end>>
+== web webs/demo.py.md
+inter: webs/demo.py.md, line 22: unknown holon option(s)
+0000022  {{bad options}} (sideways) =
+inter: webs/demo.py.md, line 13: no code fragment follows name declaration
+0000013  {{helper}} (webwide, tangled early) =
+inter: webs/demo.py.md, line 14: no code fragment follows name declaration
+0000014      x = 1
+inter: webs/demo.py.md, line 17: no code fragment follows name declaration
+0000017      y = 2
+inter: webs/demo.py.md, line 20: no code fragment follows name declaration
+0000020      z = 3
+length=135 lines=11 hash=f12fe18a
+#!/usr/bin/python3
+
+#line 10 "webs/demo.py.md"
+def f():
+    return 1
+
+#line 38 "webs/demo.py.md"
+{{helper}}
+{{other}}
+{{bad options}}
+
+<<end>>
+== web webs/plain.md
+length=0 lines=0 hash=811c9dc5
+<<end>>
+== web webs/conv
+length=24 lines=2 hash=618cc74f
+[ Main; print "hi"; ];
+
+<<end>>
+== web tangle/cweb
+length=590 lines=35 hash=cdda4bd9
+#line 27 "tangle/cweb/Sections/Main.w"
+
+
+
+
+#line 6 "tangle/cweb/Sections/Main.w"
+    #define MAX_THINGS 100
+
+    
+#line 7 "tangle/cweb/Sections/Main.w"
+    #define ALPHA_BETA (1 + 2)\
+    	+ (3 * 4)\
+    	+ 5
+
+    
+#line 11 "tangle/cweb/Sections/Main.w"
+    #define TWICE(x) ((x)*2)
+
+    
+#ifndef DEFAULTED
+#line 10 "tangle/cweb/Sections/Main.w"
+    #define DEFAULTED 7
+
+    
+#endif /* DEFAULTED */
+#line 15 "tangle/cweb/Sections/Main.w"
+#include <stdio.h>
+int main(void) {
+	printf("hello [[Title]] world\n");
+	return 0;
+}
+
+#line 23 "tangle/cweb/Sections/Main.w"
+static int unix_only = 1;
+
+<<end>>
+== web with docket tangle/i6web
+bplus ' material '
+bplus ' unfinished'
+length=971 lines=44 hash=0caa2554
+<<at 6 tangle/i6web/Sections/Alpha.w>>    Constant ALPHA_MAX = 10;
+
+    
+<<at 7 tangle/i6web/Sections/Alpha.w>>    Constant MULTI = 1\
+    	+ 2;
+
+    
+<<at 10 tangle/i6web/Sections/Alpha.w>>    Constant FIRST_ST = 1;
+
+    
+<<at 11 tangle/i6web/Sections/Alpha.w>>    Constant SECOND_ST = ;
+
+    
+<<at 31 tangle/i6web/Sections/Alpha.w>>    Constant LATE_DEF = "text";
+
+    
+#ifndef DEFAULTED;
+<<at 9 tangle/i6web/Sections/Alpha.w>>    Constant DEFAULTED = 7;
+
+    
+#endif; ! DEFAULTED
+<<at 23 tangle/i6web/Sections/Alpha.w>>Global early_g;
+
+
+
+<<at 15 tangle/i6web/Sections/Alpha.w>>[ Main x;
+	x = ALPHA_MAX; print "hello [[Title]] and [[Nonexistent]]^";
+	<<command 'command' 'arg'>>  {not a command} (not bplus) <<command '' ''>>
+	<<command 'bare' ''>> 
+];
+
+<<at 29 tangle/i6web/Sections/Alpha.w>>Global zg;
+
+<<at 11 tangle/i6web/Sections/Beta.w>>[ Beta_R;
+	rtrue;
+];
+	
+
+<<at 18 tangle/i6web/Sections/Beta.w>>[ Gamma_R; rfalse; ];
+
+<<at 5 tangle/i6web/Sections/Beta.w>>
+
+
+
+<<end>>
+== web with docket webs/conv
+length=50 lines=2 hash=6df0d83c
+<<at 8 webs/conv/Alpha.w>>[ Main; print "hi"; ];
+
+<<end>>
+== fragment at 12 in Inform 6
+length=93 lines=4 hash=8d18a3d3
+<<at 12>>Global x = 1;
+<<command 'call' 'Foo'>><<command '' ''>>
+[ R; print "[[Title]]"; ];
+
+<<end>>
+== fragment at 40 in Inform 6
+tangle callback at line 41: tangle error: 'code excerpt ends with string literal open'
+length=43 lines=3 hash=a3b87435
+<<at 40>>@d NOT_A_DEF 1
+z = "open string;
+
+<<end>>
+== fragment at 1 in Inform 6
+length=73 lines=2 hash=f10f367f
+<<at 1>><<command 'a' 'b:c'>><<command '' ''>><<command 'no close' ''>>
+
+<<end>>
+== fragment at 2 in Inform 6
+bplus ' unfinished'
+length=10 lines=2 hash=a5f5668e
+<<at 2>>
+
+<<end>>
+== fragment at 3 in Inform 6
+length=45 lines=2 hash=409ae6b7
+<<at 3>>(not plus) {literal} ( + spaced + )
+
+<<end>>
+== plain fragment at 5 in Inform 6
+length=31 lines=3 hash=727be122
+Global y;
+{-call:Foo} (+ x +)
+
+<<end>>
+== plain fragment at 6 in C
+tangle callback at line 7: tangle error: 'code excerpt ends with comment open'
+length=21 lines=3 hash=d1ff248a
+#line 6 "%f"
+x = 1;
+
+<<end>>
+== InC
+<Foo::bar(x) + Text::Parsing::get_next(y)> -> <Foo__bar(x) + Text__Parsing__get_next(y)>
+<x = <k-kind>(W); <<r>> + <<rp>> + <<unknown>>> -> <x = <k-kind>(W); most_recent_result + most_recent_result_p + <<unknown>>>
+<==> { R[1], - }> -> <*X = R[1];>
+<==> { pass 2 }> -> <*X = R[2];*XP = RP[2];>
+<==> { fail }> -> <return FAIL_NONTERMINAL;>
+<==> { fail production }> -> <return FALSE;>
+<==> { advance 3 }> -> <*X = 0;*XP = NULL;return FAIL_NONTERMINAL + 3;>
+<==> { lookahead }> -> <*X = 0;*XP = NULL;return preform_lookahead_mode;>
+<==> { - , RP[1], <<rp>> = 3 }> -> <*XP = RP[1];most_recent_result_p = 3;>
+inter: malformed '{ , }' formula
+==> { only }
+<==> { only }> -> <>
+<==> { a(b, c), d }> -> <*X = a(b, c);*XP = d;>
+inter: malformed '{ , }' formula
+==> { a, b, <<nope>> = 1 }
+<==> { a, b, <<nope>> = 1 }> -> <*X = a;*XP = b;>
+inter: malformed '{ , }' formula
+==> { (unbalanced, x }
+<==> { (unbalanced, x }> -> <=> { (unbalanced, x }>
+<printf("A::b"); a::B 1::x> -> <printf("A__b"); a__B 1__x>
+<text_stream *T = I"quartz";> -> <text_stream *T = TL_IS_0;>
+<x(I"a", I"b"); "I\"no\"" I"open> -> <x(TL_IS_1, TL_IS_2); "I\"no\"" I"open>
+<c = '"'; I"after"> -> <c = '"'; TL_IS_3>
+inter: 'WR[...]' notation unavailable
+WR[1] + x
+formula -> < + x>
+== extension Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Source/Contents.w
+length=86985 lines=2152 hash=3b5c74c5
+0000|10.2.0 of Basic Inform by Graham Nelson begins here.
+0001|
+0002|"Basic Inform, included in every project, defines the basic framework of Inform as a programming language."
+0003|
+0004|Part One - Preamble
+0005|
+0006|The verb to mean means the meaning relation.
+0007|
+0008|The verb to be means the built-in new-verb meaning.
+0009|The verb to be means the built-in new-plural meaning.
+0010|The verb to be means the built-in new-activity meaning.
+0011|The verb to be means the built-in new-action meaning.
+0012|The verb to be means the built-in new-adjective meaning.
+0013|The verb to be means the built-in new-either-or meaning.
+0014|The verb to be means the built-in accessible-to-inter meaning.
+0015|The verb to be means the built-in defined-by-inter meaning.
+0016|The verb to be means the built-in defined-by-table meaning.
+0017|The verb to be means the built-in rule-listed-in meaning.
+0018|The verb to be means the built-in new-figure meaning.
+0019|The verb to be means the built-in new-sound meaning.
+0020|The verb to be means the built-in new-file meaning.
+0021|The verb to be means the built-in episode meaning.
+0022|The verb to be means the built-in declares-licence meaning.
+0023|The verb to be means the equality relation.
+0024|
+0025|The verb to imply means the built-in verb-means meaning.
+0026|The verb to imply means the meaning relation.
+0027|
+0028|The verb to be able to be means the built-in can-be meaning.
+0029|
+2142|Definition: a real number is negative if it is less than zero.
+2143|Definition: a real number is infinite rather than finite if it is plus infinity
+2144|	or it is minus infinity.
+2145|Definition: a real number is nonexistent rather than existent if I6 routine
+2146|	"REAL_NUMBER_TY_Nan" says so (it results from an impossible calculation,
+2147|	like the square root of minus one).
+2148|
+2149|
+2150|Basic Inform ends here.
+2151|
+== extension Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Source/Contents.w
+length=227787 lines=5310 hash=7130c5e6
+0000|10.2.0 of Standard Rules by Graham Nelson begins here.
+0001|
+0002|"The Standard Rules, included in every interactive fiction project, creates a model world populated by actors who perform actions."
+0003|
+0004|Use authorial modesty.
+0005|
+0006|Part One - Preamble
+0007|
+0008|The verb to begin when means the built-in scene-begins-when meaning.
+0009|The verb to end when means the built-in scene-ends-when meaning.
+0010|The verb to end + when means the built-in scene-ends-when meaning.
+0011|
+0012|The verb to understand + as in the imperative means the built-in understand-as meaning.
+0013|The verb to release along with in the imperative means the built-in release-along-with meaning.
+0014|The verb to index map with in the imperative means the built-in index-map-with meaning.
+0015|
+0016|Use full-length room descriptions translates as the configuration value
+0017|	ROOM_DESC_DETAIL = 2 in WorldModelKit.
+0018|Use abbreviated room descriptions translates as the configuration value
+0019|	ROOM_DESC_DETAIL = 3 in WorldModelKit.
+0020|Use VERBOSE room descriptions translates as the configuration value
+0021|	ROOM_DESC_DETAIL = 2 in WorldModelKit.
+0022|Use BRIEF room descriptions translates as the configuration value
+0023|	ROOM_DESC_DETAIL = 1 in WorldModelKit.
+0024|Use SUPERBRIEF room descriptions translates as the configuration value
+0025|	ROOM_DESC_DETAIL = 3 in WorldModelKit.
+0026|
+0027|Use no scoring translates as the configuration value
+0028|	SCORING = 0 in WorldModelKit.
+0029|Use scoring translates as the configuration value
+5300|	(- {-primitive-definition:verbose-checking} -).
+5301|
+5302|Section 8 - Interpreter scrying - Unindexed
+5303|
+5304|To say VM report on interpreter:
+5305|	(- VM_ReportOnInterpreter(); -).
+5306|
+5307|
+5308|Standard Rules ends here.
+5309|
+== kit Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture16Kit
+length=16480 lines=557 hash=f55599ce
+0000|<<at 17 Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture16Kit/Sections/Capabilities.i6t>>Constant HDR_ZCODEVERSION     = $00;     
+0001|Constant HDR_TERPFLAGS        = $01;     
+0002|Constant HDR_GAMERELEASE      = $02;     
+0003|Constant HDR_HIGHMEMORY       = $04;     
+0004|Constant HDR_INITIALPC        = $06;     
+0005|Constant HDR_DICTIONARY       = $08;     
+0006|Constant HDR_OBJECTS          = $0A;     
+0007|Constant HDR_GLOBALS          = $0C;     
+0008|Constant HDR_STATICMEMORY     = $0E;     
+0009|Constant HDR_GAMEFLAGS        = $10;     
+0010|Constant HDR_GAMESERIAL       = $12;     
+0011|Constant HDR_ABBREVIATIONS    = $18;     
+0012|Constant HDR_FILELENGTH       = $1A;     
+0013|Constant HDR_CHECKSUM         = $1C;     
+0014|Constant HDR_TERPNUMBER       = $1E;     
+0015|Constant HDR_TERPVERSION      = $1F;     
+0016|Constant HDR_SCREENHLINES     = $20;     
+0017|Constant HDR_SCREENWCHARS     = $21;     
+0018|Constant HDR_SCREENWUNITS     = $22;     
+0019|Constant HDR_SCREENHUNITS     = $24;     
+0020|Constant HDR_FONTWUNITS       = $26;     
+0021|Constant HDR_FONTHUNITS       = $27;     
+0022|Constant HDR_ROUTINEOFFSET    = $28;     
+0023|Constant HDR_STRINGOFFSET     = $2A;     
+0024|Constant HDR_BGCOLOUR         = $2C;     
+0025|Constant HDR_FGCOLOUR         = $2D;     
+0026|Constant HDR_TERMCHARS        = $2E;     
+0027|Constant HDR_PIXELSTO3        = $30;     
+0028|Constant HDR_TERPSTANDARD     = $32;     
+0029|Constant HDR_ALPHABET         = $34;     
+0547|	
+0548|	@jg x y ?rtrue;
+0549|	@ret -1;
+0550|];
+0551|
+0552|[ RT__ChLDW base offset;
+0553|    @loadw base offset -> sp;
+0554|    @ret sp;
+0555|];
+0556|
+== kit Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture32Kit
+length=100974 lines=3799 hash=ce36ad24
+0000|<<at 15 Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture32Kit/Sections/Capabilities.i6t>>Constant GLULX_GESTALT_GlulxVersion = 0;
+0001|Constant GLULX_GESTALT_TerpVersion  = 1;
+0002|Constant GLULX_GESTALT_IOSystem     = 4;
+0003|Constant GLULX_GESTALT_MAllocHeap   = 8;
+0004|Constant GLULX_GESTALT_AccelFunc    = 10;
+0005|
+0006|[ Glulx_Gestalt sel arg res;
+0007|	@gestalt sel arg res;
+0008|	return res;
+0009|];
+0010|
+0011|<<at 31 Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture32Kit/Sections/Capabilities.i6t>>Constant HDR_MAGICNUMBER      = $00;     
+0012|Constant HDR_GLULXVERSION     = $04;     
+0013|Constant HDR_RAMSTART         = $08;     
+0014|Constant HDR_EXTSTART         = $0C;     
+0015|Constant HDR_ENDMEM           = $10;     
+0016|Constant HDR_STACKSIZE        = $14;     
+0017|Constant HDR_STARTFUNC        = $18;     
+0018|Constant HDR_DECODINGTBL      = $1C;     
+0019|Constant HDR_CHECKSUM         = $20;     
+0020|Constant ROM_INFO             = $24;     
+0021|Constant ROM_MEMORYLAYOUT     = $28;     
+0022|Constant ROM_INFORMVERSION    = $2C;     
+0023|Constant ROM_COMPVERSION      = $30;     
+0024|Constant ROM_GAMERELEASE      = $34;     
+0025|Constant ROM_GAMESERIAL       = $36;     
+0026|
+0027|<<at 56 Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture32Kit/Sections/Capabilities.i6t>>[ VM_ReleaseNumber r;
+0028|	@aloads ROM_GAMERELEASE 0 r;
+0029|	return r;
+3789|
+3790|[ VERSION_NUMBER_TY_Extract vn segment;
+3791|	if ((segment < 0) || (segment > 2)) return 0;
+3792|	return PVField(vn, segment);
+3793|];
+3794|
+3795|[ VERSION_NUMBER_TY_Copy vnto vnfrom kind recycling;
+3796|	CopyPVRawData(vnto, vnfrom, kind, recycling);
+3797|];
+3798|
+== kit Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit
+length=308285 lines=9324 hash=848ca42a
+0000|<<at 10 Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit/Sections/Definitions.i6t>>Constant BASICINFORMKIT = 1;
+0001|Constant SERIAL_COMMA = BasicInformKit`SERIAL_COMMA_CFGF;
+0002|
+0003|<<at 18 Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit/Sections/Definitions.i6t>>Constant nothing = 0;
+0004|
+0005|<<at 26 Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit/Sections/Definitions.i6t>>Array PowersOfTwo_TB
+0006|  --> $$100000000000
+0007|      $$010000000000
+0008|      $$001000000000
+0009|      $$000100000000
+0010|      $$000010000000
+0011|      $$000001000000
+0012|      $$000000100000
+0013|      $$000000010000
+0014|      $$000000001000
+0015|      $$000000000100
+0016|      $$000000000010
+0017|      $$000000000001;
+0018|
+0019|Array IncreasingPowersOfTwo_TB
+0020|  --> $$0000000000000001
+0021|      $$0000000000000010
+0022|      $$0000000000000100
+0023|      $$0000000000001000
+0024|      $$0000000000010000
+0025|      $$0000000000100000
+0026|      $$0000000001000000
+0027|      $$0000000010000000
+0028|      $$0000000100000000
+0029|      $$0000001000000000
+9314|	if (V == nothing)
+9315|		IssueRTP("DecidedOnNothing",
+9316|    		"Attempt to 'decide on nothing'.", BasicInformKitRTPs);
+9317|	else
+9318|		IssueRTP("DecidedOnWrongKindOfObject",
+9319|    		"Attempt to 'decide on V' where V is the wrong kind of object.",
+9320|    		BasicInformKitRTPs);
+9321|	return V;
+9322|];
+9323|
+== kit Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit
+length=6551 lines=190 hash=6988a5be
+0000|<<at 12 Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit/Sections/Language.i6t>>[ LanguageInitialise; ];
+0001|
+0002|<<at 17 Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit/Sections/Language.i6t>>Constant ENGLISHLANGUAGEKIT = 1;
+0003|
+0004|<<at 22 Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit/Sections/Language.i6t>>Constant AGAIN1__WD     = 'again';
+0005|Constant AGAIN2__WD     = 'g//';
+0006|Constant AGAIN3__WD     = 'again';
+0007|Constant OOPS1__WD      = 'oops';
+0008|Constant OOPS2__WD      = 'o//';
+0009|Constant OOPS3__WD      = 'oops';
+0010|Constant UNDO1__WD      = 'undo';
+0011|Constant UNDO2__WD      = 'undo';
+0012|Constant UNDO3__WD      = 'undo';
+0013|
+0014|Constant ALL1__WD       = 'all';
+0015|Constant ALL2__WD       = 'each';
+0016|Constant ALL3__WD       = 'every';
+0017|Constant ALL4__WD       = 'everything';
+0018|Constant ALL5__WD       = 'both';
+0019|Constant AND1__WD       = 'and';
+0020|Constant AND2__WD       = 'and';
+0021|Constant AND3__WD       = 'and';
+0022|Constant BUT1__WD       = 'but';
+0023|Constant BUT2__WD       = 'except';
+0024|Constant BUT3__WD       = 'but';
+0025|Constant BY__WD         = 'by';
+0026|Constant ME1__WD        = 'me';
+0027|Constant ME2__WD        = 'myself';
+0028|Constant ME3__WD        = 'self';
+0029|Constant OF1__WD        = 'of';
+0180|[ LanguageVerbMayBeName w;
+0181|    if (w == 'long' or 'short' or 'normal' or 'brief' or 'full' or 'verbose')
+0182|        rtrue;
+0183|    rfalse;
+0184|];
+0185|
+0186|<<at 250 Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit/Sections/Language.i6t>>[ LanguageIsVerb buffer parse verb_wordnum;
+0187|	rfalse;
+0188|];
+0189|
+== kit Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/CommandParserKit
+length=110339 lines=3731 hash=a545dd55
+0000|<<at 28 Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/CommandParserKit/Sections/Parser.i6t>>Constant COMMANDPARSERKIT = 1;
+0001|
+0002|<<at 51 Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/CommandParserKit/Sections/Parser.i6t>>Global etype;                       
+0003|Global best_etype;                  
+0004|Global nextbest_etype;              
+0005|
+0006|Global parser_inflection;           
+0007|Global indirect_parser_inflection;  
+0008|
+0009|Array pattern --> 32;               
+0010|Global pcount;                      
+0011|Array pattern2 --> 32;              
+0012|Global pcount2;                     
+0013|
+0014|Array  line_ttype-->32;             
+0015|Array  line_tdata-->32;
+0016|Array  line_token-->32;
+0017|
+0018|Global nsns;                        
+0019|
+0020|Global params_wanted;               
+0021|
+0022|Global inferfrom;                   
+0023|Global inferword;                   
+0024|Global dont_infer_pronoun;          
+0025|Global dont_infer;                  
+0026|
+0027|Global cobj_flag = 0;
+0028|
+0029|Global oops_from;                   
+3721|		return GPR_FAIL;
+3722|	}
+3723|
+3724|	parsed_number = FloatParse(buf, (bufend-buf)/WORDSIZE, true);
+3725|	if (parsed_number == FLOAT_NAN)
+3726|		return GPR_FAIL;
+3727|	return GPR_NUMBER;
+3728|];
+3729|#Endif; 
+3730|
+== kit Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/DialogueKit
+length=36153 lines=1058 hash=0495762a
+0000|<<at 10 Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/DialogueKit/Sections/Director.i6t>>Global director_is_active = false;
+0001|Global director_is_paused_for_command = false;
+0002|Global line_performance_count = 0;
+0003|
+0004|[ DirectorActivate;
+0005|	director_is_active = true;
+0006|	line_performance_count = 0;
+0007|];
+0008|[ DirectorDeactivate;
+0009|	director_is_active = false;
+0010|];
+0011|
+0012|<<at 27 Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/DialogueKit/Sections/Director.i6t>>Constant DIALOGUE_MAX_LIVE_SUBJECTS = 19;
+0013|Array DialogueTopicPool --> (DIALOGUE_MAX_LIVE_SUBJECTS+1);
+0014|
+0015|[ DirectorEmptyLiveSubjectList;
+0016|	DialogueTopicPool-->0 = 0;
+0017|];
+0018|
+0019|[ DirectorAddLiveSubjectList obj i o2;
+0020|	for (i=0:i<DIALOGUE_MAX_LIVE_SUBJECTS:i++) {
+0021|		o2 = DialogueTopicPool-->i;
+0022|		if (o2 == obj) return;
+0023|		if (o2 == 0) break;
+0024|	}
+0025|	for (i=DIALOGUE_MAX_LIVE_SUBJECTS-1:i>0:i--) DialogueTopicPool-->i = DialogueTopicPool-->(i-1);
+0026|	DialogueTopicPool-->0 = obj;
+0027|	DialogueTopicPool-->DIALOGUE_MAX_LIVE_SUBJECTS = 0;
+0028|];
+0029|
+1048|	WriteGProperty(DIALOGUE_CHOICE_TY, dc, performed, 1);
+1049|	program = DirectorBeatGetProgram(DirectorStackBeat-->(director_sp-1));
+1050|	pc = DirectorStackLastPC-->(director_sp-1);
+1051|	spc = pc + 2;
+1052|	while (((program-->spc)/100 ~= CHOICE_DCODEI) || (program-->(spc+1) ~= dc)) spc = spc + 2;
+1053|	spc = spc + 2;
+1054|	DirectorPush(DirectorStackBeat-->(director_sp-1), (program-->pc) % 100 + 2, spc);
+1055|	DirectorRun();
+1056|];
+1057|
+== kit Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/WorldModelKit
+length=141650 lines=4188 hash=ea663d95
+0000|<<at 6 Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/WorldModelKit/Sections/Miscellany.i6t>>Constant WORLDMODELKIT = 1;
+0001|Constant USE_SCORING = WorldModelKit`SCORING_CFGV;
+0002|
+0003|<<at 98 Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/WorldModelKit/Sections/Miscellany.i6t>>
+0004|Global location = 0; 
+0005|Global sline1; Global sline2;
+0006|
+0007|
+0008|Global undo_flag;
+0009|
+0010|
+0011|Global story_complete = 0;
+0012|Global resurrect_please = false;
+0013|
+0014|
+0015|Global not_yet_in_play = true; 
+0016|Global turns = 1; 
+0017|Global the_time = NULL; 
+0018|Global time_rate = 1;
+0019|
+0020|Constant NUMBER_SCENES_CREATED = ICOUNT_SCENE;
+0021|Constant SCENE_ARRAY_SIZE = (NUMBER_SCENES_CREATED+2);
+0022|Array scene_started --> SCENE_ARRAY_SIZE;
+0023|Array scene_ended --> SCENE_ARRAY_SIZE;
+0024|Array scene_status --> SCENE_ARRAY_SIZE;
+0025|Array scene_endings --> SCENE_ARRAY_SIZE;
+0026|Array scene_latest_ending --> SCENE_ARRAY_SIZE;
+0027|
+0028|
+0029|Global score; 
+4178|		PVField(stora, STORA_ACTION_F),
+4179|		PVField(stora, STORA_NOUN_F),
+4180|		PVField(stora, STORA_SECOND_F));
+4181|	if (text_of_command) {
+4182|		SetPlayersCommand(saved_command);
+4183|		DestroyPV(saved_command);
+4184|	}
+4185|	if (ks) { @pull keep_silent; }
+4186|];
+4187|
+== enumerations
+HARRY_ST from <0> -> <0>
+NEVILLE_ST from <> -> <1>
+ANGELINA_ST from <> -> <2>
+RED_COL from <-5> -> <-5>
+GREEN_COL from <> -> <-4>
+FIRST_K from <BASE_VALUE> -> <(BASE_VALUE+0)>
+SECOND_K from <> -> <(BASE_VALUE+1)>
+LONG_NUM from <12345678> -> <(12345678+0)>
+NEXT_NUM from <> -> <(12345678+1)>
+inter: tangle/i6web/Sections/Alpha.w, line 6: this enumeration _FAMILY is unknown
+0000006  @d ALPHA_MAX 10
+UNKNOWN_FAM from <> -> <>
+inter: tangle/i6web/Sections/Alpha.w, line 6: this enumeration _FAMILY already exists
+0000006  @d ALPHA_MAX 10
+HARRY_ST from <3> -> <0>
+inter: tangle/i6web/Sections/Alpha.w, line 6: enumeration constants must belong to a _FAMILY
+0000006  @d ALPHA_MAX 10
+NOUNDERSCORE from <1> -> <1>
+inter: tangle/i6web/Sections/Alpha.w, line 6: enumeration constants must belong to a _FAMILY
+0000006  @d ALPHA_MAX 10
+BOGUS2 from <> -> <2>
+set ST stub=<> first=0 next=3
+set COL stub=<> first=-5 next=-3
+set K stub=<BASE_VALUE> first=0 next=2
+set NUM stub=<12345678> first=0 next=2
+set BOGUS stub=<> first=1 next=3
+== web with docket tangle/i6web
+bplus ' material '
+bplus ' unfinished'
+length=1390 lines=59 hash=91dfae8f
+<<at 6 tangle/i6web/Sections/Alpha.w>>    Constant ALPHA_MAX = 10;
+
+    
+<<at 7 tangle/i6web/Sections/Alpha.w>>    Constant MULTI = 1\
+    	+ 2;
+
+    
+<<at 10 tangle/i6web/Sections/Alpha.w>>    Constant FIRST_ST = 1;
+
+    
+<<at 11 tangle/i6web/Sections/Alpha.w>>    Constant SECOND_ST = ;
+
+    
+<<at 31 tangle/i6web/Sections/Alpha.w>>    Constant LATE_DEF = "text";
+
+    
+#ifndef DEFAULTED;
+<<at 9 tangle/i6web/Sections/Alpha.w>>    Constant DEFAULTED = 7;
+
+    
+#endif; ! DEFAULTED
+<<at 6 tangle/i6web/Sections/Alpha.w>>    Constant NO_DEFINED_ST_VALUES = 3;
+
+    
+<<at 6 tangle/i6web/Sections/Alpha.w>>    Constant NO_DEFINED_COL_VALUES = 2;
+
+    
+<<at 6 tangle/i6web/Sections/Alpha.w>>    Constant NO_DEFINED_K_VALUES = 2;
+
+    
+<<at 6 tangle/i6web/Sections/Alpha.w>>    Constant NO_DEFINED_NUM_VALUES = 2;
+
+    
+<<at 6 tangle/i6web/Sections/Alpha.w>>    Constant NO_DEFINED_BOGUS_VALUES = 2;
+
+    
+<<at 23 tangle/i6web/Sections/Alpha.w>>Global early_g;
+
+
+
+<<at 15 tangle/i6web/Sections/Alpha.w>>[ Main x;
+	x = ALPHA_MAX; print "hello [[Title]] and [[Nonexistent]]^";
+	<<command 'command' 'arg'>>  {not a command} (not bplus) <<command '' ''>>
+	<<command 'bare' ''>> 
+];
+
+<<at 29 tangle/i6web/Sections/Alpha.w>>Global zg;
+
+<<at 11 tangle/i6web/Sections/Beta.w>>[ Beta_R;
+	rtrue;
+];
+	
+
+<<at 18 tangle/i6web/Sections/Beta.w>>[ Gamma_R; rfalse; ];
+
+<<at 5 tangle/i6web/Sections/Beta.w>>
+
+
+
+<<end>>
+== classnames
+100 <definition-syntax>
+102 <function-syntax>
+114 <reserved-syntax>
+101 <element-syntax>
+105 <identifier-syntax>
+99 <character-syntax>
+110 <constant-syntax>
+115 <string-syntax>
+112 <plain-syntax>
+120 <extract-syntax>
+116 <type-syntax>
+33 <comment-syntax>
+10 <>
+95 <>
+32 <>
+90 <>
+== paint ACME
+custom !label value=l like=i class=<identifier-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <rrrprpppnrrrpipnrrrrpipinpprip!!!!!!!!!!!!>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <rrrrrrpssssssssssssssppcccp!!!!!!!!!!>
+a <still */ return Foo::bar(x->y, z.w);>
+  <rrrrrpppprrrrrrprrrpprrrpriprppriip!>
+a <[ Main; print "hi"; ! I6 comment>
+  <pprrrr!!!!!!!!!!!!!!!!!!!!!!!!!!>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <rrrpssssssssssssssspprppiiprrpprrrrrrrp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <prirrrrpppppppiprrrprrrpppiprpip>
+a <def f(a): return a  # py>
+  <rrrprprppprrrrrrprpppprr>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <nnnnnpnnnpinnpnppppnrrpnnnnpnnnpnr>
+a <	if (a) { b; } else { c; }>
+  <prrpprppppr!!!!!!!!!!!!!!!>
+a <>
+  <>
+a <   // whole comment>
+  <pppppprrrrrprrrrrrr>
+a <Constant X = 3; Array A --> 10;>
+  <rrrrrrrrprpppn!!!!!!!!!!ii!!!!!>
+a <!! double>
+  <ppprrrrrr>
+a <"unterminated string>
+  <ssssssssssssssssssss>
+a <x' 'y>
+  <sssss>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <rrrprpppnrrrplpnrrrrplplnpprlp!!!!!!!!!!!!>
+  comment <int x = 0x1F + 0b101 - -3.5e-2> <// comment>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <rrrrrrpssssssssssssssppcccp!!!!!!!!!!>
+  comment <printf("str \"q\" %d", 'c')> </* multi>
+b <still */ return Foo::bar(x->y, z.w);>
+  <rrrrrpppprrrrrrprrrpprrrprlprpprllp!>
+  comment <still */ return Foo::bar(x->y, z.w)> <>
+b <[ Main; print "hi"; ! I6 comment>
+  <pprrrr!!!!!!!!!!!!!!!!!!!!!!!!!!>
+  comment <[ Main> <print "hi"; ! I6 comment>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <rrrpssssssssssssssspprppllprrpprrrrrrrp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <prlrrrrppppppplprrrprrrppplprplp>
+b <def f(a): return a  # py>
+  <rrrprprppprrrrrrprpppprr>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <nnnnnpnnnplnnpnppppnrrpnnnnpnnnpnr>
+b <	if (a) { b; } else { c; }>
+  <prrpprppppr!!!!!!!!!!!!!!!>
+  comment <	if (a) { b> <} else { c; }>
+b <>
+  <>
+b <   // whole comment>
+  <pppppprrrrrprrrrrrr>
+b <Constant X = 3; Array A --> 10;>
+  <rrrrrrrrprpppn!!!!!!!!!!!!!!!!!>
+  comment <Constant X = 3> <Array A --> 10;>
+b <!! double>
+  <ppprrrrrr>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <rcccr>
+== paint Blurb
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+a <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+a <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+a <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+a <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppppppppppppppp>
+a <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+a <!! double>
+  <ppppppppp>
+a <"unterminated string>
+  <pppppppppppppppppppp>
+a <x' 'y>
+  <ppppp>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+b <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+b <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+b <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+b <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppppppppppppppp>
+b <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+b <!! double>
+  <ppppppppp>
+b <"unterminated string>
+  <pppppppppppppppppppp>
+b <x' 'y>
+  <ppppp>
+== paint BoxArt
+custom !line value=l like=p class=<plain-syntax>
+custom !label value=a like=e class=<element-syntax>
+custom !biglabel value=b like=f class=<function-syntax>
+custom !modulelabel value=m like=r class=<reserved-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <eeepepppneeepppneeeepppppppepppppppeeeeeee>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <eeeeeeppeeepppeppppeppppepppppppeeeee>
+a <still */ return Foo::bar(x->y, z.w);>
+  <eeeeeppppeeeeeepeeeppeeepeppeppepepp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppeeeeppeeeeeppeepppppffpeeeeeee>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <eeeppeeeeeppeeeepppppepppppffppeeeeeeep>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pepeeeepppppppppeeepeeepppppeppp>
+a <def f(a): return a  # py>
+  <eeepepepppeeeeeepeppppee>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppffpppppnppppneepnnnnpnnnpne>
+a <	if (a) { b; } else { c; }>
+  <peeppeppppeppppeeeepppeppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppeeeeepeeeeeee>
+a <Constant X = 3; Array A --> 10;>
+  <eeeeeeeepepppnppeeeeepepppppnnp>
+a <!! double>
+  <pppeeeeee>
+a <"unterminated string>
+  <peeeeeeeeeeeepeeeeee>
+a <x' 'y>
+  <epppe>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <aaapapppnaaaplpnaaaaplplpppalpppllpaaaaaaa>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <aaaaaappaaaplpalpppappppapppplppaaaaa>
+b <still */ return Foo::bar(x->y, z.w);>
+  <aaaaapplpaaaaaapaaappaaapalpappapapp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppaaaappaaaaappaapppppbbpaaaaaaa>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <aaappaaaaappaaaapppppappllpbbppaaaaaaap>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <palaaaappppppplpaaapaaappplpaplp>
+b <def f(a): return a  # py>
+  <aaapapapppaaaaaapappppaa>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppbbplpppnppppnaapnnnnpnnnpna>
+b <	if (a) { b; } else { c; }>
+  <paappappppappppaaaapppappp>
+b <>
+  <>
+b <   // whole comment>
+  <pppllpaaaaapaaaaaaa>
+b <Constant X = 3; Array A --> 10;>
+  <aaaaaaaapapppnppaaaaapapllppnnp>
+b <!! double>
+  <pppaaaaaa>
+b <"unterminated string>
+  <paaaaaaaaaaaapaaaaaa>
+b <x' 'y>
+  <apppa>
+== paint C
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppnnnnpppnnnnnpnpnnppipppp!!!!!!!!!!>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppp!!!!!!!!>
+a <still */ return Foo::bar(x->y, z.w);>
+  <!!!!!!!!piiiiiipiiippiiipippippipipp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppippnppiippiiiiiiip>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+a <def f(a): return a  # py>
+  <iiipipipppiiiiiipippppii>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipnnnpnppppniipnnnnpnnnpni>
+a <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+a <>
+  <>
+a <   // whole comment>
+  <ppp!!!!!!!!!!!!!!!!>
+a <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipnpppnnp>
+a <!! double>
+  <pppiiiiii>
+a <"unterminated string>
+  <ssssssssssssssssssss>
+a <x' 'y>
+  <sssss>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppnnnnpppnnnnnpnpnnppipppp!!!!!!!!!!>
+  comment <int x = 0x1F + 0b101 - -3.5e-2; > < comment>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppp!!!!!!!!>
+  comment <printf("str \"q\" %d", 'c'); > < multi>
+b <still */ return Foo::bar(x->y, z.w);>
+  <iiiiipppprrrrrrpiiippiiipippippipipp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppippnppiippiiiiiiip>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+b <def f(a): return a  # py>
+  <iiipipippprrrrrrpippppii>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipnnnpnppppniipnnnnpnnnpni>
+b <	if (a) { b; } else { c; }>
+  <prrppippppipppprrrrpppippp>
+b <>
+  <>
+b <   // whole comment>
+  <ppp!!!!!!!!!!!!!!!!>
+  comment <   > < whole comment>
+b <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipnpppnnp>
+b <!! double>
+  <pppiiiiii>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <iccci>
+== paint C++
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppnnnnpppnnnnnpnpnnppipppp!!!!!!!!!!>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppp!!!!!!!!>
+a <still */ return Foo::bar(x->y, z.w);>
+  <!!!!!!!!piiiiiipiiippiiipippippipipp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppippnppiippiiiiiiip>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+a <def f(a): return a  # py>
+  <iiipipipppiiiiiipippppii>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipnnnpnppppniipnnnnpnnnpni>
+a <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+a <>
+  <>
+a <   // whole comment>
+  <ppp!!!!!!!!!!!!!!!!>
+a <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipnpppnnp>
+a <!! double>
+  <pppiiiiii>
+a <"unterminated string>
+  <ssssssssssssssssssss>
+a <x' 'y>
+  <sssss>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <rrrpipppnnnnpppnnnnnpnpnnppipppp!!!!!!!!!!>
+  comment <int x = 0x1F + 0b101 - -3.5e-2; > < comment>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppp!!!!!!!!>
+  comment <printf("str \"q\" %d", 'c'); > < multi>
+b <still */ return Foo::bar(x->y, z.w);>
+  <iiiiipppprrrrrrpiiippiiipippippipipp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppippnppiippiiiiiiip>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+b <def f(a): return a  # py>
+  <iiipipippprrrrrrpippppii>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipnnnpnppppniipnnnnpnnnpni>
+b <	if (a) { b; } else { c; }>
+  <prrppippppipppprrrrpppippp>
+b <>
+  <>
+b <   // whole comment>
+  <ppp!!!!!!!!!!!!!!!!>
+  comment <   > < whole comment>
+b <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipnpppnnp>
+b <!! double>
+  <ppprrrrrr>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <iccci>
+== paint ConsoleText
+custom !prompt value=o like=e class=<element-syntax>
+custom !program value=g like=f class=<function-syntax>
+custom !switch value=w like=i class=<identifier-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+a <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+a <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+a <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+a <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppppppppppppppp>
+a <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+a <!! double>
+  <ppppppppp>
+a <"unterminated string>
+  <pppppppppppppppppppp>
+a <x' 'y>
+  <ppppp>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+b <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+b <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+b <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+b <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppppppppppppppp>
+b <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+b <!! double>
+  <ppppppppp>
+b <"unterminated string>
+  <pppppppppppppppppppp>
+b <x' 'y>
+  <ppppp>
+== paint Delia
+custom !command value=o like=i class=<identifier-syntax>
+custom !step value=t like=r class=<type-syntax>
+custom !variable value=v like=f class=<function-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+a <still */ return Foo::bar(x->y, z.w);>
+  <tttttttttttttttttttppppppppppppppppp>
+a <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <tttttttttppppppppppppppppppppppp>
+a <def f(a): return a  # py>
+  <ttttttttpppppppppppppppp>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <ppppppfffppppppppppppppppppppppppp>
+a <	if (a) { b; } else { c; }>
+  <ppppppppppppppttttttpppppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppppppppppppppp>
+a <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+a <!! double>
+  <ppppppppp>
+a <"unterminated string>
+  <pppppppppppppppppppp>
+a <x' 'y>
+  <ppppp>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+b <still */ return Foo::bar(x->y, z.w);>
+  <tttttttttttttttttttppppppppppppppppp>
+b <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <tttttttttppppppppppppppppppppppp>
+b <def f(a): return a  # py>
+  <ttttttttpppppppppppppppp>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <ppppppvvvppppppppppppppppppppppppp>
+b <	if (a) { b; } else { c; }>
+  <ppppppppppppppttttttpppppp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppppppppppppppp>
+b <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+b <!! double>
+  <ppppppppp>
+b <"unterminated string>
+  <pppppppppppppppppppp>
+b <x' 'y>
+  <ppppp>
+== paint Extracts
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiippiiipppippppippppipppppppiiiii>
+a <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiippiipppppiipiiiiiii>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiippiiiiippiiiipppppipppppiippiiiiiiip>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+a <def f(a): return a  # py>
+  <iiipipipppiiiiiipippppii>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppniipnnnnpnnnpni>
+a <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+a <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipppppnnp>
+a <!! double>
+  <pppiiiiii>
+a <"unterminated string>
+  <piiiiiiiiiiiipiiiiii>
+a <x' 'y>
+  <ipppi>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiippiiipppippppippppipppppppiiiii>
+b <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiippiipppppiipiiiiiii>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiippiiiiippiiiipppppipppppiippiiiiiiip>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+b <def f(a): return a  # py>
+  <iiipipipppiiiiiipippppii>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppniipnnnnpnnnpni>
+b <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+b <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipppppnnp>
+b <!! double>
+  <pppiiiiii>
+b <"unterminated string>
+  <piiiiiiiiiiiipiiiiii>
+b <x' 'y>
+  <ipppi>
+== paint InC
+custom !preformproduction value=o like=f class=<function-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppnnnnpppnnnnnpnpnnppipppp!!!!!!!!!!>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppp!!!!!!!!>
+a <still */ return Foo::bar(x->y, z.w);>
+  <!!!!!!!!piiiiiipiiiiiiiipippippipipp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppippnppiippiiiiiiip>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <ffffffffppppppppiiiiiiipppppippp>
+a <def f(a): return a  # py>
+  <iiipipipppiiiiiipippppii>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipnnnpnppppniipnnnnpnnnpni>
+a <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+a <>
+  <>
+a <   // whole comment>
+  <ppp!!!!!!!!!!!!!!!!>
+a <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipnpppnnp>
+a <!! double>
+  <pppiiiiii>
+a <"unterminated string>
+  <ssssssssssssssssssss>
+a <x' 'y>
+  <sssss>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppnnnnpppnnnnnpnpnnppipppp!!!!!!!!!!>
+  comment <int x = 0x1F + 0b101 - -3.5e-2; > < comment>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppp!!!!!!!!>
+  comment <printf("str \"q\" %d", 'c'); > < multi>
+b <still */ return Foo::bar(x->y, z.w);>
+  <iiiiipppprrrrrrpiiiiiiiipippippipipp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppippnppiippiiiiiiip>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <ooooooooppppppppiiiiiiipppppippp>
+b <def f(a): return a  # py>
+  <iiipipippprrrrrrpippppii>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipnnnpnppppniipnnnnpnnnpni>
+b <	if (a) { b; } else { c; }>
+  <prrppippppipppprrrrpppippp>
+b <>
+  <>
+b <   // whole comment>
+  <ppp!!!!!!!!!!!!!!!!>
+  comment <   > < whole comment>
+b <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipnpppnnp>
+b <!! double>
+  <pppiiiiii>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <iccci>
+== paint Inform 6
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipnpnnppipppppppiiiiiii>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipsssssssipsssssppcccppppppiiiii>
+a <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipsssspp!!!!!!!!!!!!>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppippnppiippiiiiiiip>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+a <def f(a): return a  # py>
+  <iiipipipppiiiiiipippppii>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <nnnnnpnnnpnnnpnppppniipnnnnpnnnpni>
+a <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+a <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipnpppnnp>
+a <!! double>
+  <!!!!!!!!!>
+a <"unterminated string>
+  <ssssssssssssssssssss>
+a <x' 'y>
+  <sssss>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipnpnnppipppppppiiiiiii>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipsssssssipsssssppcccppppppiiiii>
+b <still */ return Foo::bar(x->y, z.w);>
+  <iiiiipppprrrrrrpiiippiiipippippipipp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppiiiipprrrrrpsssspp!!!!!!!!!!!!>
+  comment <[ Main; print "hi"; > <I6 comment>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppippnppiippiiiiiiip>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+b <def f(a): return a  # py>
+  <iiipipippprrrrrrpippppii>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <nnnnnpnnnpnnnpnppppniipnnnnpnnnpni>
+b <	if (a) { b; } else { c; }>
+  <prrppippppipppprrrrpppippp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+b <Constant X = 3; Array A --> 10;>
+  <rrrrrrrrpipppnpprrrrrpipnpppnnp>
+b <!! double>
+  <!!!!!!!!!>
+  comment <> < double>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <iccci>
+== paint Inform 7
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipsssssssipssssspppipppppppiiiii>
+a <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+a <[ Main; print "hi"; ! I6 comment>
+  <!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <!!!!!!!!!!!!!!!!!psssssssssssssssssssss>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <ssssssssssssssssssssssssssssssss>
+a <def f(a): return a  # py>
+  <ssssssssssssssssssssssss>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <ssssssssssssssssssssssssssssssssss>
+a <	if (a) { b; } else { c; }>
+  <ssssssssssssssssssssssssss>
+a <>
+  <>
+a <   // whole comment>
+  <sssssssssssssssssss>
+a <Constant X = 3; Array A --> 10;>
+  <sssssssssssssssssssssssssssssss>
+a <!! double>
+  <sssssssss>
+a <"unterminated string>
+  <siiiiiiiiiiiipiiiiii>
+a <x' 'y>
+  <ipppi>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipsssssssipssssspppipppppppiiiii>
+b <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+b <[ Main; print "hi"; ! I6 comment>
+  <!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!>
+  comment <> <Main; print "hi"; ! I6 comment>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppipppppiip!!!!!!!!!>
+  comment <Say "Hello [name]." (A) -- I7 > <omment>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+b <def f(a): return a  # py>
+  <iiipipipppiiiiiipippppii>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppniipnnnnpnnnpni>
+b <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+b <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipppppnnp>
+b <!! double>
+  <pppiiiiii>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <ipppi>
+== paint Inter Pipeline
+custom !direction value=t like=r class=<type-syntax>
+custom !variable value=v like=i class=<identifier-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <ppppppppnppppppnpppppppppppppppppppppppppp>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+a <still */ return Foo::bar(x->y, z.w);>
+  <ppppppppppppppppppppppppppttpppppppp>
+a <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppp!!!!!!!!!!!!>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+a <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <ppppppppppppppnppppnpppnnnnpnnnpnp>
+a <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppppppppppppppp>
+a <Constant X = 3; Array A --> 10;>
+  <pppppppppppppnpppppppppppttpnnp>
+a <!! double>
+  <!!!!!!!!!>
+a <"unterminated string>
+  <pppppppppppppppppppp>
+a <x' 'y>
+  <ppppp>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <ppppppppnppppppnpppppppppppppppppppppppppp>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+b <still */ return Foo::bar(x->y, z.w);>
+  <ppppppppppppppppppppppppppttpppppppp>
+b <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppp!!!!!!!!!!!!>
+  comment <[ Main; print "hi"; > <I6 comment>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+b <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <ppppppppppppppnppppnpppnnnnpnnnpnp>
+b <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppppppppppppppp>
+b <Constant X = 3; Array A --> 10;>
+  <pppppppppppppnpppppppppppttpnnp>
+b <!! double>
+  <!!!!!!!!!>
+  comment <> < double>
+b <"unterminated string>
+  <pppppppppppppppppppp>
+b <x' 'y>
+  <ppppp>
+== paint Inter
+custom !instruction value=t like=r class=<type-syntax>
+custom !primitive value=m like=f class=<function-syntax>
+custom !annotation value=a like=e class=<element-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <ppppppppnppppppnpppppppppppppppppppppppppp>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <pppppppsssssssssssssspppppppppppppppp>
+a <still */ return Foo::bar(x->y, z.w);>
+  <ppppppppppppppppppppppppppttpppppppp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppppppppppppppsssspppppppppppppp>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppssssssssssssssspppppppppppppppppppp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+a <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <ppppppppppppppnppppnpppnnnnpnnnpnp>
+a <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppppppppppppppp>
+a <Constant X = 3; Array A --> 10;>
+  <pppppppppppppnpppppppppppttpnnp>
+a <!! double>
+  <ppppppppp>
+a <"unterminated string>
+  <ssssssssssssssssssss>
+a <x' 'y>
+  <sssss>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <ppppppppnppppppnpppppppppppppppppppppppppp>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <pppppppsssssssssssssspppppppppppppppp>
+b <still */ return Foo::bar(x->y, z.w);>
+  <ppppppppppppppppppppppppppttpppppppp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppppppppppppppsssspppppppppppppp>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppssssssssssssssspppppppppppppppppppp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppttttppppppppppppppppppppppppp>
+b <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <ppppppppppppppnppppnpppnnnnpnnnpnp>
+b <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppppppppppppppp>
+b <Constant X = 3; Array A --> 10;>
+  <pppppppppppppnpppppppppppttpnnp>
+b <!! double>
+  <ppppppppp>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <ppppp>
+== paint Inweb
+custom !resource value=o like=f class=<function-syntax>
+custom !name value=a like=s class=<string-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+a <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+a <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+a <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+a <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppppppppppppppp>
+a <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+a <!! double>
+  <ppppppppp>
+a <"unterminated string>
+  <pppppppppppppppppppp>
+a <x' 'y>
+  <ppppp>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+b <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+b <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+b <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+b <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppppppppppppppp>
+b <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+b <!! double>
+  <ppppppppp>
+b <"unterminated string>
+  <pppppppppppppppppppp>
+b <x' 'y>
+  <ppppp>
+== paint None
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+a <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+a <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+a <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+a <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppppppppppppppp>
+a <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+a <!! double>
+  <ppppppppp>
+a <"unterminated string>
+  <pppppppppppppppppppp>
+a <x' 'y>
+  <ppppp>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+b <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+b <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+b <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+b <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppppppppppppppp>
+b <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+b <!! double>
+  <ppppppppp>
+b <"unterminated string>
+  <pppppppppppppppppppp>
+b <x' 'y>
+  <ppppp>
+== paint PainterOutput
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <prinifppsirpppippppdppppcpppppppiiiii>
+a <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppiiinppprinippiippp!piipciiieni>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiindpppppppppfiipiirpppppxppp>
+a <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppneipnnnnpnnnpnx>
+a <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppppppppppppppp>
+a <Constant X = 3; Array A --> 10;>
+  <iinsiinipipppnppirriipipppppnnp>
+a <!! double>
+  <ppppppppp>
+a <"unterminated string>
+  <pinieriiniiedpsirini>
+a <x' 'y>
+  <ppppp>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+b <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+b <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+b <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+b <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppppppppppppppp>
+b <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+b <!! double>
+  <ppppppppp>
+b <"unterminated string>
+  <pppppppppppppppppppp>
+b <x' 'y>
+  <ppppp>
+== paint Perl
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppppppiiiii>
+a <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppipppppiippiiiiiiip>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+a <def f(a): return a  # py>
+  <iiipipipppiiiiiipipp!!!!>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppniipnnnnpnnnpni>
+a <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+a <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipppppnnp>
+a <!! double>
+  <pppiiiiii>
+a <"unterminated string>
+  <ssssssssssssssssssss>
+a <x' 'y>
+  <sssss>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppppppiiiii>
+b <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppipppppiippiiiiiiip>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+b <def f(a): return a  # py>
+  <iiipipipppiiiiiipipp!!!!>
+  comment <def f(a): return a  > <py>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppniipnnnnpnnnpni>
+b <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+b <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipppppnnp>
+b <!! double>
+  <pppiiiiii>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <iccci>
+== paint Python
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppppppiiiii>
+a <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppipppppiippiiiiiiip>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+a <def f(a): return a  # py>
+  <iiipipipppiiiiiipipp!!!!>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppniipnnnnpnnnpni>
+a <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+a <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipppppnnp>
+a <!! double>
+  <pppiiiiii>
+a <"unterminated string>
+  <ssssssssssssssssssss>
+a <x' 'y>
+  <sssss>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipssssssssssssssppcccppppppiiiii>
+b <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppipppppiippiiiiiiip>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppppppiiipiiipppppippp>
+b <def f(a): return a  # py>
+  <iiipipipppiiiiiipipp!!!!>
+  comment <def f(a): return a  > <py>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppniipnnnnpnnnpni>
+b <	if (a) { b; } else { c; }>
+  <piippippppippppiiiipppippp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+b <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipppppnnp>
+b <!! double>
+  <pppiiiiii>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <iccci>
+== paint Pascal
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipsssssssipsssssppcccppppppiiiii>
+a <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+a <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppipppppiippiiiiiiip>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppp!!!!!!!!!!!ppppippp>
+a <def f(a): return a  # py>
+  <iiipipipppiiiiiipippppii>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppniipnnnnpnnnpni>
+a <	if (a) { b; } else { c; }>
+  <piippipp!!!!!!piiiip!!!!!!>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+a <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipppppnnp>
+a <!! double>
+  <pppiiiiii>
+a <"unterminated string>
+  <ssssssssssssssssssss>
+a <x' 'y>
+  <sssss>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <iiipipppniiipppniiiipppppppipppppppiiiiiii>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <iiiiiipsssssssipsssssppcccppppppiiiii>
+b <still */ return Foo::bar(x->y, z.w);>
+  <iiiiippppiiiiiipiiippiiipippippipipp>
+b <[ Main; print "hi"; ! I6 comment>
+  <ppiiiippiiiiipssssppppiipiiiiiii>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <iiipsssssssssssssssppipppppiippiiiiiiip>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pipiiiipppppp!!!!!!!!!!!ppppippp>
+b <def f(a): return a  # py>
+  <iiipipipppiiiiiipippppii>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppiipppppnppppniipnnnnpnnnpni>
+b <	if (a) { b; } else { c; }>
+  <prrppipp!!!!!!prrrrp!!!!!!>
+  comment <	if (a) { b; } else > <c;>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppiiiiipiiiiiii>
+b <Constant X = 3; Array A --> 10;>
+  <iiiiiiiipipppnppiiiiipipppppnnp>
+b <!! double>
+  <pppiiiiii>
+b <"unterminated string>
+  <ssssssssssssssssssss>
+b <x' 'y>
+  <iccci>
+== paint Preform
+custom !production value=o like=f class=<function-syntax>
+custom !grammar value=g like=n class=<constant-syntax>
+custom !operator value=a like=r class=<reserved-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <nnnpnpnpnnnnpnpnnnnnpnpnnnnnnnnpnnpnnnnnnn>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <nnnnnnnnnnnpnnnnnpnnnnpnnnnnpnnpnnnnn>
+a <still */ return Foo::bar(x->y, z.w);>
+  <nnnnnpnnpnnnnnnpnnnnnnnnnnnnnnpnnnnn>
+a <[ Main; print "hi"; ! I6 comment>
+  <npnnnnnpnnnnnpnnnnnpnpnnpnnnnnnn>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <nnnpnnnnnnpnnnnnnnnpnnnpnnpnnpnnnnnnnnn>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <ffffffffprrrpnnpnnnnnnnnpnnpnpnn>
+a <def f(a): return a  # py>
+  <nnnpnnnnnpnnnnnnpnppnpnn>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <nnnnnpnnnpnnnpnnnnpnnnpnnnnpnnnpnn>
+a <	if (a) { b; } else { c; }>
+  <pnnpnnnpnpnnpnpnnnnpnpnnpn>
+a <>
+  <>
+a <   // whole comment>
+  <pppnnpnnnnnpnnnnnnn>
+a <Constant X = 3; Array A --> 10;>
+  <nnnnnnnnpnpnpnnpnnnnnpnpnnnpnnn>
+a <!! double>
+  <nnpnnnnnn>
+a <"unterminated string>
+  <nnnnnnnnnnnnnpnnnnnn>
+a <x' 'y>
+  <nnpnn>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <gggpgpgpggggpgpgggggpgpggggggggpggpggggggg>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <gggggggggggpgggggpggggpgggggpggpggggg>
+b <still */ return Foo::bar(x->y, z.w);>
+  <gggggpggpggggggpggggggggggggggpggggg>
+b <[ Main; print "hi"; ! I6 comment>
+  <gpgggggpgggggpgggggpgpggpggggggg>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <gggpggggggpggggggggpgggpggpggpggggggggg>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <oooooooopaaapggpggggggggpggpgpgg>
+b <def f(a): return a  # py>
+  <gggpgggggpggggggpgppgpgg>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <gggggpgggpgggpggggpgggpggggpgggpgg>
+b <	if (a) { b; } else { c; }>
+  <pggpgggpgpggpgpggggpgpggpg>
+b <>
+  <>
+b <   // whole comment>
+  <pppggpgggggpggggggg>
+b <Constant X = 3; Array A --> 10;>
+  <ggggggggpgpgpggpgggggpgpgggpggg>
+b <!! double>
+  <ggpgggggg>
+b <"unterminated string>
+  <gggggggggggggpgggggg>
+b <x' 'y>
+  <ggpgg>
+== paint REPL
+custom !key value=k like=e class=<element-syntax>
+custom !value value=v like=s class=<string-syntax>
+a <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+a <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+a <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+a <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+a <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+a <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+a <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+a <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+a <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+a <>
+  <>
+a <   // whole comment>
+  <ppppppppppppppppppp>
+a <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+a <!! double>
+  <ppppppppp>
+a <"unterminated string>
+  <pppppppppppppppppppp>
+a <x' 'y>
+  <ppppp>
+b <int x = 0x1F + 0b101 - -3.5e-2; // comment>
+  <pppppppppppppppppppppppppppppppppppppppppp>
+b <printf("str \"q\" %d", 'c'); /* multi>
+  <ppppppppppppppppppppppppppppppppppppp>
+b <still */ return Foo::bar(x->y, z.w);>
+  <pppppppppppppppppppppppppppppppppppp>
+b <[ Main; print "hi"; ! I6 comment>
+  <pppppppppppppppppppppppppppppppp>
+b <Say "Hello [name]." (A) -- I7 [comment]>
+  <ppppppppppppppppppppppppppppppppppppppp>
+b <<k-kind> ::= {- foo:bar} (+ x +)>
+  <pppppppppppppppppppppppppppppppp>
+b <def f(a): return a  # py>
+  <pppppppppppppppppppppppp>
+b <$$101 $FF -12 3.14 1e5 0777 007 9x>
+  <pppppppppppppppppppppppppppppppppp>
+b <	if (a) { b; } else { c; }>
+  <pppppppppppppppppppppppppp>
+b <>
+  <>
+b <   // whole comment>
+  <ppppppppppppppppppp>
+b <Constant X = 3; Array A --> 10;>
+  <ppppppppppppppppppppppppppppppp>
+b <!! double>
+  <ppppppppp>
+b <"unterminated string>
+  <pppppppppppppppppppp>
+b <x' 'y>
+  <ppppp>

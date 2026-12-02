@@ -51,6 +51,13 @@ public sealed class InformFlavouredMarkdown(Markdown md)
     /// </summary>
     public Action<TextStream?, MarkdownItem, TextStream, int>? CodeBlockRenderer { get; set; }
 
+    /// <summary>
+    /// Writes a paste button for the given code (upstream's <c>PasteButtons::paste_text_new_style</c>,
+    /// which the code-block renderer calls when the html module is present; that module
+    /// installs this hook). When it is null, no paste button is written.
+    /// </summary>
+    public Action<TextStream?, TextStream>? PasteTextNewStyle { get; set; }
+
     /// <summary>The Inform variation, created (with its features) on first use.</summary>
     public MarkdownVariation Variation()
     {
