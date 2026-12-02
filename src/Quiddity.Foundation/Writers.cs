@@ -89,6 +89,25 @@ public sealed class Writers
         }
     }
 
+    /// <summary>
+    /// Writes text exactly as <see cref="Printf"/> would write it as a format containing
+    /// no escapes (so <c>"</c> becomes <c>~</c> on a stream with Inform 6 escapes).
+    /// Ported code uses this for upstream's <c>WRITE("...")</c> calls on literal text
+    /// where no <see cref="Writers"/> is at hand. The text must contain no <c>%</c>, and
+    /// no <c>$</c> if the stream might be a debugging stream.
+    /// </summary>
+    public static void WriteLiteral(TextStream? stream, string text)
+    {
+        if (stream is null) return;
+        for (var p = 0; p < text.Length; p++)
+        {
+            var ch = text[p];
+            if (ch == '"' && (stream.flags & TextStream.UsesI6Escapes) != 0) Streams.PutC('~', stream);
+            else if (ch < 0x80) Streams.PutCI(ch, stream);
+            else p = PutNonAscii(stream, text, p);
+        }
+    }
+
     /// <summary>Writes the UTF-8 bytes of the character at <paramref name="p"/>, returning the index of its last UTF-16 unit.</summary>
     private static int PutNonAscii(TextStream stream, string format, int p)
     {

@@ -45,6 +45,43 @@ internal static class CLibrary
         return unchecked((int)value);
     }
 
+    /// <summary>
+    /// C's <c>atof</c> (that is, <c>strtod</c>) for decimal text: the longest prefix
+    /// which is a decimal floating-point number is converted, correctly rounded, and
+    /// anything after it ignored; 0 if there is no such prefix.
+    /// </summary>
+    public static double Atof(ReadOnlySpan<byte> s)
+    {
+        var i = 0;
+        while (i < s.Length && s[i] is (byte)' ' or (byte)'\t' or (byte)'\n' or 0x0B or 0x0C or (byte)'\r') i++;
+        var start = i;
+        if (i < s.Length && s[i] is (byte)'+' or (byte)'-') i++;
+        var digits = 0;
+        while (i < s.Length && s[i] is >= (byte)'0' and <= (byte)'9') { i++; digits++; }
+        if (i < s.Length && s[i] == '.')
+        {
+            i++;
+            while (i < s.Length && s[i] is >= (byte)'0' and <= (byte)'9') { i++; digits++; }
+        }
+        if (digits == 0) return 0;
+        var end = i;
+        if (i < s.Length && s[i] is (byte)'e' or (byte)'E')
+        {
+            var j = i + 1;
+            if (j < s.Length && s[j] is (byte)'+' or (byte)'-') j++;
+            if (j < s.Length && s[j] is >= (byte)'0' and <= (byte)'9')
+            {
+                while (j < s.Length && s[j] is >= (byte)'0' and <= (byte)'9') j++;
+                end = j;
+            }
+        }
+        var text = Encoding.ASCII.GetString(s[start..end]);
+        if (text.EndsWith('.')) text += "0";
+        if (text.StartsWith('.') || text.StartsWith("-.", StringComparison.Ordinal) || text.StartsWith("+.", StringComparison.Ordinal))
+            text = text.Replace(".", "0.", StringComparison.Ordinal);
+        return double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
+    }
+
     /// <summary>A parsed <c>printf</c> conversion specification such as <c>%-04d</c>.</summary>
     private readonly record struct Spec(bool Left, bool Plus, bool Space, bool Alternate, bool Zero,
         int Width, int Precision, string Length, char Conversion);

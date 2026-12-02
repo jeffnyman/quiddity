@@ -32,6 +32,7 @@ internal sealed class FoundationUnitTests(FoundationModule f)
             case "stacks": TestStacks(); break;
             case "semver": TestSemver(); break;
             case "trees": TestTrees(); break;
+            case "json": TestJson(caseFile); break;
             default: throw new ArgumentException($"no such foundation test: {name}", nameof(name));
         }
     }
@@ -320,6 +321,81 @@ internal sealed class FoundationUnitTests(FoundationModule f)
         TestIntersect(StdOut, I("6.4.2"), 1, I("3.5.5"), -1);
         TestIntersect(StdOut, I("6.4.2"), -1, I("3.5.5"), 1);
         TestIntersect(StdOut, I("6.4.2"), -1, I("3.5.5"), -1);
+    }
+
+    // ------------------------------------------------------------------------
+    // JSON
+
+    private Dict? knownJsonReqs;
+
+    private void TestJson(byte[] caseFile)
+    {
+        knownJsonReqs = Dictionaries.New(32, false);
+        var json = Streams.NewInMemory();
+        TextFiles.Read(caseFile, false, JsonHelper, null, json);
+    }
+
+    private void JsonHelper(TextStream text, TextFilePosition tfp, TextStream json)
+    {
+        if (!Str.Eq(text, Str.Literal("----")))
+        {
+            f.WriteTo(json, "%S\n", text);
+            return;
+        }
+        var mr = new MatchResults();
+        if (Regexp.Match(mr, json, " *<(%C+)> *= *(%c+)"))
+        {
+            var rname = mr.Exp[0];
+            var rtext = mr.Exp[1];
+            f.WriteTo(StdOut, "JSON requirement <%S> set to:\n%S----\n", rname, rtext);
+            var req = Json.DecodePrintingErrors(f, rtext, knownJsonReqs, tfp);
+            if (req is not null)
+            {
+                Dictionaries.Create(knownJsonReqs, rname).Value = req;
+                Json.EncodeReq(StdOut, req);
+            }
+        }
+        else if (Regexp.Match(mr, json, " *(%c+?) against *(%c+)"))
+        {
+            var rtext = mr.Exp[0];
+            var material = mr.Exp[1];
+            f.WriteTo(StdOut, "JSON verification test on:\n%S-- to match --\n%S\n----\n", material, rtext);
+            var req = Json.DecodePrintingErrors(f, rtext, knownJsonReqs, tfp);
+            if (req is not null)
+            {
+                var value = Json.Decode(material, tfp);
+                if (value.JsonType == JsonType.Error)
+                {
+                    f.WriteTo(StdOut, "JSON error: %S", value.IfError);
+                }
+                else
+                {
+                    var errs = new List<TextStream>();
+                    if (Json.Validate(value, req, errs))
+                    {
+                        f.WriteTo(StdOut, "Verifies");
+                    }
+                    else
+                    {
+                        var c = 0;
+                        foreach (var err in errs)
+                        {
+                            if (c++ > 0) f.WriteTo(StdOut, "\n");
+                            f.WriteTo(StdOut, "%S", err);
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+            f.WriteTo(StdOut, "JSON test on:\n%S----\n", json);
+            var value = Json.Decode(json, tfp);
+            if (value.JsonType == JsonType.Error) f.WriteTo(StdOut, "JSON error: %S", value.IfError);
+            else Json.Encode(StdOut, value);
+        }
+        f.WriteTo(StdOut, "\n--------\n");
+        Str.Clear(json);
     }
 
     // ------------------------------------------------------------------------
