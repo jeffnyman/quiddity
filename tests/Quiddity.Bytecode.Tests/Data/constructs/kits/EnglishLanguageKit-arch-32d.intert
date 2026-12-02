@@ -1,0 +1,551 @@
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _module
+packagetype _submodule
+packagetype _function
+#Origins:
+origin @origin_1 "inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit/Sections/Language.i6t"
+#Pragmas:
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+package main _plain
+	package architectural _linkage
+		constant CHARSIZE = 4
+		constant WORDSIZE = 4
+		constant NULL = 0xffffffff
+		constant WORD_HIGHBIT = 0x80000000
+		constant WORD_NEXTTOHIGHBIT = 0x40000000
+		constant IMPROBABLE_VALUE = 0xdeadce11
+		constant MAX_POSITIVE_NUMBER = 2147483647
+		constant MIN_NEGATIVE_NUMBER = -2147483648
+		constant TARGET_GLULX = 1
+		constant DEBUG = 1
+	package connectors _linkage
+		plug _plug_POSSESS_PK ~~> "POSSESS_PK"
+		plug _plug_DEFART_PK ~~> "DEFART_PK"
+		plug _plug_INDEFART_PK ~~> "INDEFART_PK"
+		plug _plug_LIGHTED_PK ~~> "LIGHTED_PK"
+		plug _plug_UNLIGHTED_PK ~~> "UNLIGHTED_PK"
+		plug _plug_male ~~> "male"
+		plug _plug_neuter ~~> "neuter"
+		plug _plug_PrintShortName ~~> "PrintShortName"
+		socket LanguageInitialise ~~> /main/EnglishLanguageKit/functions/LanguageInitialise_fn/LanguageInitialise
+		socket LanguageTimeOfDay ~~> /main/EnglishLanguageKit/functions/LanguageTimeOfDay_fn/LanguageTimeOfDay
+		socket LanguageDirection ~~> /main/EnglishLanguageKit/functions/LanguageDirection_fn/LanguageDirection
+		socket LanguageToInformese ~~> /main/EnglishLanguageKit/functions/LanguageToInformese_fn/LanguageToInformese
+		socket LanguageRefers ~~> /main/EnglishLanguageKit/functions/LanguageRefers_fn/LanguageRefers
+		socket LanguagePrintShortName ~~> /main/EnglishLanguageKit/functions/LanguagePrintShortName_fn/LanguagePrintShortName
+		socket LanguageContraction ~~> /main/EnglishLanguageKit/functions/LanguageContraction_fn/LanguageContraction
+		socket LanguageVerb ~~> /main/EnglishLanguageKit/functions/LanguageVerb_fn/LanguageVerb
+		socket LanguageVerbLikesAdverb ~~> /main/EnglishLanguageKit/functions/LanguageVerbLikesAdverb_fn/LanguageVerbLikesAdverb
+		socket LanguageVerbMayBeName ~~> /main/EnglishLanguageKit/functions/LanguageVerbMayBeName_fn/LanguageVerbMayBeName
+		socket LanguageIsVerb ~~> /main/EnglishLanguageKit/functions/LanguageIsVerb_fn/LanguageIsVerb
+		socket ENGLISHLANGUAGEKIT ~~> /main/EnglishLanguageKit/constants/ENGLISHLANGUAGEKIT_con/ENGLISHLANGUAGEKIT
+		socket AGAIN1__WD ~~> /main/EnglishLanguageKit/constants/AGAIN1__WD_con/AGAIN1__WD
+		socket AGAIN2__WD ~~> /main/EnglishLanguageKit/constants/AGAIN2__WD_con/AGAIN2__WD
+		socket AGAIN3__WD ~~> /main/EnglishLanguageKit/constants/AGAIN3__WD_con/AGAIN3__WD
+		socket OOPS1__WD ~~> /main/EnglishLanguageKit/constants/OOPS1__WD_con/OOPS1__WD
+		socket OOPS2__WD ~~> /main/EnglishLanguageKit/constants/OOPS2__WD_con/OOPS2__WD
+		socket OOPS3__WD ~~> /main/EnglishLanguageKit/constants/OOPS3__WD_con/OOPS3__WD
+		socket UNDO1__WD ~~> /main/EnglishLanguageKit/constants/UNDO1__WD_con/UNDO1__WD
+		socket UNDO2__WD ~~> /main/EnglishLanguageKit/constants/UNDO2__WD_con/UNDO2__WD
+		socket UNDO3__WD ~~> /main/EnglishLanguageKit/constants/UNDO3__WD_con/UNDO3__WD
+		socket ALL1__WD ~~> /main/EnglishLanguageKit/constants/ALL1__WD_con/ALL1__WD
+		socket ALL2__WD ~~> /main/EnglishLanguageKit/constants/ALL2__WD_con/ALL2__WD
+		socket ALL3__WD ~~> /main/EnglishLanguageKit/constants/ALL3__WD_con/ALL3__WD
+		socket ALL4__WD ~~> /main/EnglishLanguageKit/constants/ALL4__WD_con/ALL4__WD
+		socket ALL5__WD ~~> /main/EnglishLanguageKit/constants/ALL5__WD_con/ALL5__WD
+		socket AND1__WD ~~> /main/EnglishLanguageKit/constants/AND1__WD_con/AND1__WD
+		socket AND2__WD ~~> /main/EnglishLanguageKit/constants/AND2__WD_con/AND2__WD
+		socket AND3__WD ~~> /main/EnglishLanguageKit/constants/AND3__WD_con/AND3__WD
+		socket BUT1__WD ~~> /main/EnglishLanguageKit/constants/BUT1__WD_con/BUT1__WD
+		socket BUT2__WD ~~> /main/EnglishLanguageKit/constants/BUT2__WD_con/BUT2__WD
+		socket BUT3__WD ~~> /main/EnglishLanguageKit/constants/BUT3__WD_con/BUT3__WD
+		socket BY__WD ~~> /main/EnglishLanguageKit/constants/BY__WD_con/BY__WD
+		socket ME1__WD ~~> /main/EnglishLanguageKit/constants/ME1__WD_con/ME1__WD
+		socket ME2__WD ~~> /main/EnglishLanguageKit/constants/ME2__WD_con/ME2__WD
+		socket ME3__WD ~~> /main/EnglishLanguageKit/constants/ME3__WD_con/ME3__WD
+		socket OF1__WD ~~> /main/EnglishLanguageKit/constants/OF1__WD_con/OF1__WD
+		socket OF2__WD ~~> /main/EnglishLanguageKit/constants/OF2__WD_con/OF2__WD
+		socket OF3__WD ~~> /main/EnglishLanguageKit/constants/OF3__WD_con/OF3__WD
+		socket OF4__WD ~~> /main/EnglishLanguageKit/constants/OF4__WD_con/OF4__WD
+		socket OTHER1__WD ~~> /main/EnglishLanguageKit/constants/OTHER1__WD_con/OTHER1__WD
+		socket OTHER2__WD ~~> /main/EnglishLanguageKit/constants/OTHER2__WD_con/OTHER2__WD
+		socket OTHER3__WD ~~> /main/EnglishLanguageKit/constants/OTHER3__WD_con/OTHER3__WD
+		socket THEN1__WD ~~> /main/EnglishLanguageKit/constants/THEN1__WD_con/THEN1__WD
+		socket THEN2__WD ~~> /main/EnglishLanguageKit/constants/THEN2__WD_con/THEN2__WD
+		socket THEN3__WD ~~> /main/EnglishLanguageKit/constants/THEN3__WD_con/THEN3__WD
+		socket NO1__WD ~~> /main/EnglishLanguageKit/constants/NO1__WD_con/NO1__WD
+		socket NO2__WD ~~> /main/EnglishLanguageKit/constants/NO2__WD_con/NO2__WD
+		socket NO3__WD ~~> /main/EnglishLanguageKit/constants/NO3__WD_con/NO3__WD
+		socket YES1__WD ~~> /main/EnglishLanguageKit/constants/YES1__WD_con/YES1__WD
+		socket YES2__WD ~~> /main/EnglishLanguageKit/constants/YES2__WD_con/YES2__WD
+		socket YES3__WD ~~> /main/EnglishLanguageKit/constants/YES3__WD_con/YES3__WD
+		socket AMUSING__WD ~~> /main/EnglishLanguageKit/constants/AMUSING__WD_con/AMUSING__WD
+		socket FULLSCORE1__WD ~~> /main/EnglishLanguageKit/constants/FULLSCORE1__WD_con/FULLSCORE1__WD
+		socket FULLSCORE2__WD ~~> /main/EnglishLanguageKit/constants/FULLSCORE2__WD_con/FULLSCORE2__WD
+		socket QUIT1__WD ~~> /main/EnglishLanguageKit/constants/QUIT1__WD_con/QUIT1__WD
+		socket QUIT2__WD ~~> /main/EnglishLanguageKit/constants/QUIT2__WD_con/QUIT2__WD
+		socket RESTART__WD ~~> /main/EnglishLanguageKit/constants/RESTART__WD_con/RESTART__WD
+		socket RESTORE__WD ~~> /main/EnglishLanguageKit/constants/RESTORE__WD_con/RESTORE__WD
+		socket LanguagePronouns ~~> /main/EnglishLanguageKit/arrays/LanguagePronouns_arr/LanguagePronouns
+		socket LanguageDescriptors ~~> /main/EnglishLanguageKit/arrays/LanguageDescriptors_arr/LanguageDescriptors
+		socket LanguageNumbers ~~> /main/EnglishLanguageKit/arrays/LanguageNumbers_arr/LanguageNumbers
+		socket LanguageAnimateGender ~~> /main/EnglishLanguageKit/constants/LanguageAnimateGender_con/LanguageAnimateGender
+		socket LanguageInanimateGender ~~> /main/EnglishLanguageKit/constants/LanguageInanimateGender_con/LanguageInanimateGender
+		socket LanguageContractionForms ~~> /main/EnglishLanguageKit/constants/LanguageContractionForms_con/LanguageContractionForms
+		socket LanguageCases ~~> /main/EnglishLanguageKit/constants/LanguageCases_con/LanguageCases
+		socket LanguageArticles ~~> /main/EnglishLanguageKit/arrays/LanguageArticles_arr/LanguageArticles
+		socket LanguageGNAsToArticles ~~> /main/EnglishLanguageKit/arrays/LanguageGNAsToArticles_arr/LanguageGNAsToArticles
+		socket CDEFART_INDEX ~~> /main/EnglishLanguageKit/constants/CDEFART_INDEX_con/CDEFART_INDEX
+		socket DEFART_INDEX ~~> /main/EnglishLanguageKit/constants/DEFART_INDEX_con/DEFART_INDEX
+		socket CINDEFART_INDEX ~~> /main/EnglishLanguageKit/constants/CINDEFART_INDEX_con/CINDEFART_INDEX
+		socket INDEFART_INDEX ~~> /main/EnglishLanguageKit/constants/INDEFART_INDEX_con/INDEFART_INDEX
+		socket ARTBLOCK_LEN ~~> /main/EnglishLanguageKit/constants/ARTBLOCK_LEN_con/ARTBLOCK_LEN
+	package EnglishLanguageKit _module
+		package functions _submodule
+			package LanguageInitialise_fn _function
+				package LanguageInitialise _code
+					code
+			package LanguageTimeOfDay_fn _function
+				package LanguageTimeOfDay _code
+					local hours
+					local mins
+					local i
+					code
+						provenance @origin_1 134
+						inv !store
+							reference
+								val i
+							inv !modulo
+								val hours
+								val 12
+						inv !if
+							inv !eq
+								val i
+								val 0
+							code
+								inv !store
+									reference
+										val i
+									val 12
+						inv !if
+							inv !lt
+								val i
+								val 10
+							code
+								inv !print
+									val " "
+						inv !printnumber
+							val i
+						inv !print
+							val ":"
+						inv !printnumber
+							inv !divide
+								val mins
+								val 10
+						inv !printnumber
+							inv !modulo
+								val mins
+								val 10
+						inv !ifelse
+							inv !gt
+								inv !divide
+									val hours
+									val 12
+								val 0
+							code
+								inv !print
+									val " pm"
+							code
+								inv !print
+									val " am"
+						provenance -
+			package LanguageDirection_fn _function
+				package LanguageDirection _code
+					local d
+					code
+						provenance @origin_1 145
+						inv /main/connectors/_plug_PrintShortName
+							val d
+						provenance -
+			package LanguageToInformese_fn _function
+				package LanguageToInformese _code
+					code
+			package LanguageRefers_fn _function
+				package LanguageRefers _code
+					local x
+					local y
+					code
+						provenance @origin_1 158
+						inv !return
+							inv !unaryminus
+								val 1
+						provenance -
+			package LanguagePrintShortName_fn _function
+				package LanguagePrintShortName _code
+					local obj
+					code
+						provenance @origin_1 160
+						inv !return
+							val 0
+						provenance -
+			package LanguageContraction_fn _function
+				package LanguageContraction _code
+					local text
+					local ch
+					code
+						provenance @origin_1 174
+						inv !store
+							reference
+								val ch
+							inv !lookup
+								val text
+								val 0
+						inv !if
+							inv !eq
+								val ch
+								inv !alternative
+									inv !alternative
+										inv !alternative
+											inv !alternative
+												inv !alternative
+													inv !alternative
+														inv !alternative
+															inv !alternative
+																inv !alternative
+																	val 97
+																	val 101
+																val 105
+															val 111
+														val 117
+													val 65
+												val 69
+											val 73
+										val 79
+									val 85
+							code
+								inv !return
+									val 1
+						inv !return
+							val 0
+						provenance -
+			package LanguageVerb_fn _function
+				package LanguageVerb _code
+					local i
+					code
+						provenance @origin_1 222
+						inv !switch
+							val i
+							code
+								inv !case
+									inv !alternativecase
+										inv !alternativecase
+											val dw"i//"
+											val dw"inv"
+										val dw"inventory"
+									code
+										inv !print
+											val "take inventory"
+								inv !case
+									val dw"l//"
+									code
+										inv !print
+											val "look"
+								inv !case
+									val dw"x//"
+									code
+										inv !print
+											val "examine"
+								inv !case
+									val dw"z//"
+									code
+										inv !print
+											val "wait"
+								inv !default
+									code
+										inv !return
+											val 0
+						inv !return
+							val 1
+						provenance -
+			package LanguageVerbLikesAdverb_fn _function
+				package LanguageVerbLikesAdverb _code
+					local w
+					code
+						provenance @origin_1 234
+						inv !if
+							inv !eq
+								val w
+								inv !alternative
+									inv !alternative
+										inv !alternative
+											val dw"look"
+											val dw"go"
+										val dw"push"
+									val dw"walk"
+							code
+								inv !return
+									val 1
+						inv !return
+							val 0
+						provenance -
+			package LanguageVerbMayBeName_fn _function
+				package LanguageVerbMayBeName _code
+					local w
+					code
+						provenance @origin_1 240
+						inv !if
+							inv !eq
+								val w
+								inv !alternative
+									inv !alternative
+										inv !alternative
+											inv !alternative
+												inv !alternative
+													val dw"long"
+													val dw"short"
+												val dw"normal"
+											val dw"brief"
+										val dw"full"
+									val dw"verbose"
+							code
+								inv !return
+									val 1
+						inv !return
+							val 0
+						provenance -
+			package LanguageIsVerb_fn _function
+				package LanguageIsVerb _code
+					local buffer
+					local parse
+					local verb_wordnum
+					code
+						provenance @origin_1 251
+						inv !return
+							val 0
+						provenance -
+		package constants _submodule
+			package ENGLISHLANGUAGEKIT_con _plain
+				constant ENGLISHLANGUAGEKIT = 1 __assimilated
+			package AGAIN1__WD_con _plain
+				constant AGAIN1__WD = dw"again" __assimilated
+			package AGAIN2__WD_con _plain
+				constant AGAIN2__WD = dw"g" __assimilated
+			package AGAIN3__WD_con _plain
+				constant AGAIN3__WD = dw"again" __assimilated
+			package OOPS1__WD_con _plain
+				constant OOPS1__WD = dw"oops" __assimilated
+			package OOPS2__WD_con _plain
+				constant OOPS2__WD = dw"o" __assimilated
+			package OOPS3__WD_con _plain
+				constant OOPS3__WD = dw"oops" __assimilated
+			package UNDO1__WD_con _plain
+				constant UNDO1__WD = dw"undo" __assimilated
+			package UNDO2__WD_con _plain
+				constant UNDO2__WD = dw"undo" __assimilated
+			package UNDO3__WD_con _plain
+				constant UNDO3__WD = dw"undo" __assimilated
+			package ALL1__WD_con _plain
+				constant ALL1__WD = dw"all" __assimilated
+			package ALL2__WD_con _plain
+				constant ALL2__WD = dw"each" __assimilated
+			package ALL3__WD_con _plain
+				constant ALL3__WD = dw"every" __assimilated
+			package ALL4__WD_con _plain
+				constant ALL4__WD = dw"everything" __assimilated
+			package ALL5__WD_con _plain
+				constant ALL5__WD = dw"both" __assimilated
+			package AND1__WD_con _plain
+				constant AND1__WD = dw"and" __assimilated
+			package AND2__WD_con _plain
+				constant AND2__WD = dw"and" __assimilated
+			package AND3__WD_con _plain
+				constant AND3__WD = dw"and" __assimilated
+			package BUT1__WD_con _plain
+				constant BUT1__WD = dw"but" __assimilated
+			package BUT2__WD_con _plain
+				constant BUT2__WD = dw"except" __assimilated
+			package BUT3__WD_con _plain
+				constant BUT3__WD = dw"but" __assimilated
+			package BY__WD_con _plain
+				constant BY__WD = dw"by" __assimilated
+			package ME1__WD_con _plain
+				constant ME1__WD = dw"me" __assimilated
+			package ME2__WD_con _plain
+				constant ME2__WD = dw"myself" __assimilated
+			package ME3__WD_con _plain
+				constant ME3__WD = dw"self" __assimilated
+			package OF1__WD_con _plain
+				constant OF1__WD = dw"of" __assimilated
+			package OF2__WD_con _plain
+				constant OF2__WD = dw"of" __assimilated
+			package OF3__WD_con _plain
+				constant OF3__WD = dw"of" __assimilated
+			package OF4__WD_con _plain
+				constant OF4__WD = dw"of" __assimilated
+			package OTHER1__WD_con _plain
+				constant OTHER1__WD = dw"another" __assimilated
+			package OTHER2__WD_con _plain
+				constant OTHER2__WD = dw"other" __assimilated
+			package OTHER3__WD_con _plain
+				constant OTHER3__WD = dw"other" __assimilated
+			package THEN1__WD_con _plain
+				constant THEN1__WD = dw"then" __assimilated
+			package THEN2__WD_con _plain
+				constant THEN2__WD = dw"then" __assimilated
+			package THEN3__WD_con _plain
+				constant THEN3__WD = dw"then" __assimilated
+			package NO1__WD_con _plain
+				constant NO1__WD = dw"n" __assimilated
+			package NO2__WD_con _plain
+				constant NO2__WD = dw"no" __assimilated
+			package NO3__WD_con _plain
+				constant NO3__WD = dw"no" __assimilated
+			package YES1__WD_con _plain
+				constant YES1__WD = dw"y" __assimilated
+			package YES2__WD_con _plain
+				constant YES2__WD = dw"yes" __assimilated
+			package YES3__WD_con _plain
+				constant YES3__WD = dw"yes" __assimilated
+			package AMUSING__WD_con _plain
+				constant AMUSING__WD = dw"amusing" __assimilated
+			package FULLSCORE1__WD_con _plain
+				constant FULLSCORE1__WD = dw"fullscore" __assimilated
+			package FULLSCORE2__WD_con _plain
+				constant FULLSCORE2__WD = dw"full" __assimilated
+			package QUIT1__WD_con _plain
+				constant QUIT1__WD = dw"q" __assimilated
+			package QUIT2__WD_con _plain
+				constant QUIT2__WD = dw"quit" __assimilated
+			package RESTART__WD_con _plain
+				constant RESTART__WD = dw"restart" __assimilated
+			package RESTORE__WD_con _plain
+				constant RESTORE__WD = dw"restore" __assimilated
+			package LanguageAnimateGender_con _plain
+				constant LanguageAnimateGender = /main/connectors/_plug_male __assimilated
+			package LanguageInanimateGender_con _plain
+				constant LanguageInanimateGender = /main/connectors/_plug_neuter __assimilated
+			package LanguageContractionForms_con _plain
+				constant LanguageContractionForms = 2 __assimilated
+			package LanguageCases_con _plain
+				constant LanguageCases = 1 __assimilated
+			package CDEFART_INDEX_con _plain
+				constant CDEFART_INDEX = 0 __assimilated
+			package DEFART_INDEX_con _plain
+				constant DEFART_INDEX = 1 __assimilated
+			package CINDEFART_INDEX_con _plain
+				constant CINDEFART_INDEX = 2 __assimilated
+			package INDEFART_INDEX_con _plain
+				constant INDEFART_INDEX = 3 __assimilated
+			package ARTBLOCK_LEN_con _plain
+				constant ARTBLOCK_LEN = 4 __assimilated
+		package arrays _submodule
+			package LanguagePronouns_arr _plain
+				constant (list of unchecked) LanguagePronouns = bounded { dw"it", 568, /main/architectural/NULL, dw"him", 2048, /main/architectural/NULL, dw"her", 1024, /main/architectural/NULL, dw"them", 455, /main/architectural/NULL } __assimilated
+			package LanguageDescriptors_arr _plain
+				constant (list of unchecked) LanguageDescriptors = bounded { dw"my", 4095, /main/connectors/_plug_POSSESS_PK, 0, dw"this", 4095, /main/connectors/_plug_POSSESS_PK, 0, dw"these", 455, /main/connectors/_plug_POSSESS_PK, 0, dw"that", 4095, /main/connectors/_plug_POSSESS_PK, 1, dw"those", 455, /main/connectors/_plug_POSSESS_PK, 1, dw"his", 4095, /main/connectors/_plug_POSSESS_PK, dw"him", dw"her", 4095, /main/connectors/_plug_POSSESS_PK, dw"her", dw"their", 4095, /main/connectors/_plug_POSSESS_PK, dw"them", dw"its", 4095, /main/connectors/_plug_POSSESS_PK, dw"it", dw"the", 4095, /main/connectors/_plug_DEFART_PK, /main/architectural/NULL, dw"a", 3640, /main/connectors/_plug_INDEFART_PK, /main/architectural/NULL, dw"an", 3640, /main/connectors/_plug_INDEFART_PK, /main/architectural/NULL, dw"some", 455, /main/connectors/_plug_INDEFART_PK, /main/architectural/NULL, dw"lit", 4095, /main/connectors/_plug_LIGHTED_PK, /main/architectural/NULL, dw"lighted", 4095, /main/connectors/_plug_LIGHTED_PK, /main/architectural/NULL, dw"unlit", 4095, /main/connectors/_plug_UNLIGHTED_PK, /main/architectural/NULL } __assimilated
+			package LanguageNumbers_arr _plain
+				constant (list of unchecked) LanguageNumbers = bounded { dw"one", 1, dw"two", 2, dw"three", 3, dw"four", 4, dw"five", 5, dw"six", 6, dw"seven", 7, dw"eight", 8, dw"nine", 9, dw"ten", 10, dw"eleven", 11, dw"twelve", 12, dw"thirteen", 13, dw"fourteen", 14, dw"fifteen", 15, dw"sixteen", 16, dw"seventeen", 17, dw"eighteen", 18, dw"nineteen", 19, dw"twenty", 20, dw"twenty-one", 21, dw"twenty-two", 22, dw"twenty-three", 23, dw"twenty-four", 24, dw"twenty-five", 25, dw"twenty-six", 26, dw"twenty-seven", 27, dw"twenty-eight", 28, dw"twenty-nine", 29, dw"thirty", 30 } __assimilated
+			package LanguageArticles_arr _plain
+				constant (list of unchecked) LanguageArticles = { "The ", "the ", "A ", "a ", "The ", "the ", "An ", "an ", "The ", "the ", "Some ", "some ", "The ", "the ", "Some ", "some " } __assimilated
+			package LanguageGNAsToArticles_arr _plain
+				constant (list of unchecked) LanguageGNAsToArticles = { 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1 } __assimilated

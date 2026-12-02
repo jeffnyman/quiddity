@@ -225,7 +225,9 @@ public sealed class WebContents(LiterateModule lit)
             else if (Regexp.Match(mr2, languageName, " *(%c*?) *"))
             {
                 // Upstream keeps a pointer to this capture and then disposes of the match
-                // results, closing the stream; the closed stream reads as empty text, so a
+                // results, closing the stream, so what follows reads freed memory and is
+                // undefined: a gcc build of the oracle reads it as empty text, a clang build
+                // halts with "stream_copy from file stream". Quiddity treats it as empty, so a
                 // language named for an independent chapter is in effect ignored.
                 languageName = mr2.Exp[0];
                 Str.Clear(languageName);

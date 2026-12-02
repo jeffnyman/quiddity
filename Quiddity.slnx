@@ -5,6 +5,7 @@
     <Project Path="src/Quiddity.Words/Quiddity.Words.csproj" />
     <Project Path="src/Quiddity.Literate/Quiddity.Literate.csproj" />
     <Project Path="src/Quiddity.Html/Quiddity.Html.csproj" />
+    <Project Path="src/Quiddity.Bytecode/Quiddity.Bytecode.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />
@@ -12,5 +13,6 @@
     <Project Path="tests/Quiddity.Words.Tests/Quiddity.Words.Tests.csproj" />
     <Project Path="tests/Quiddity.Literate.Tests/Quiddity.Literate.Tests.csproj" />
     <Project Path="tests/Quiddity.Html.Tests/Quiddity.Html.Tests.csproj" />
+    <Project Path="tests/Quiddity.Bytecode.Tests/Quiddity.Bytecode.Tests.csproj" />
   </Folder>
 </Solution>

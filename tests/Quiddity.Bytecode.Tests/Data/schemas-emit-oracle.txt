@@ -1,0 +1,5128 @@
+emitting 0
+emitting 20
+emitting 40
+emitting 60
+emitting 80
+emitting 100
+emitting 120
+emitting 140
+emitting 160
+emitting 180
+emitting 200
+emitting 220
+emitting 240
+emitting 260
+emitting 280
+emitting 300
+emitting 320
+emitting 340
+emitting 360
+emitting 380
+emitting 400
+emitting 420
+emitting 440
+emitting 460
+emitting 480
+emitting 500
+emitting 520
+emitting 540
+emitting 560
+emitting 580
+emitting 600
+emitting 620
+emitting 640
+emitting 660
+emitting 680
+emitting 700
+emitting 720
+emitting 740
+emitting 760
+emitting 780
+emitting 800
+emitting 820
+emitting 840
+emitting 860
+emitting 880
+emitting 900
+emitting 920
+emitting 940
+emitting 960
+emitting 980
+emitting 1000
+emitting 1020
+emitting 1040
+emitting 1060
+emitting 1080
+emitting 1100
+emitting 1120
+emitting 1140
+emitting 1160
+emitting 1180
+emitting 1200
+emitting 1220
+emitting 1240
+emitting 1260
+emitting 1280
+emitting 4901
+emitting 4906
+emitting 4907
+emitting 4915
+emitting 4916
+error: statement in unexpected place
+emitting 4917
+emitting 4918
+emitting 4920
+error: '@' was unexpected in expression context
+error: '@' was unexpected in expression context
+emitting 4922
+emitting 4923
+emitting 4924
+emitting 4925
+emitting 4926
+emitting 4927
+emitting 4928
+emitting 4931
+emitting 4932
+emitting 4933
+emitting 4935
+emitting 4939
+emitting 4940
+emitting 4941
+emitting 4942
+emitting 4943
+emitting 4944
+emitting 4945
+emitting 4946
+emitting 4947
+emitting 4950
+emitting 4951
+emitting 4952
+emitting 4953
+emitting 4954
+emitting 4955
+emitting 4956
+emitting 4957
+emitting 4958
+emitting 4959
+emitting 4960
+emitting 4961
+emitting 4962
+emitting 4963
+emitting 4964
+emitting 4965
+emitting 4966
+emitting 4967
+emitting 4968
+emitting 4969
+emitting 4970
+emitting 4971
+emitting 4972
+emitting 4973
+emitting 4974
+emitting 4975
+emitting 4976
+emitting 4977
+emitting 4978
+emitting 4980
+emitting 4981
+emitting 4982
+emitting 4983
+emitting 4984
+emitting 4985
+emitting 4986
+emitting 4987
+emitting 4988
+emitting 4989
+emitting 4990
+emitting 4991
+emitting 4992
+emitting 4993
+emitting 4994
+emitting 4995
+emitting 4996
+emitting 4998
+emitting 4999
+emitting 5000
+emitting 5001
+emitting 5002
+emitting 5003
+emitting 5004
+emitting 5005
+emitting 5006
+emitting 5007
+emitting 5008
+emitting 5009
+emitting 5010
+emitting 5011
+emitting 5013
+emitting 5014
+emitting 5015
+error: no matching '#endif'
+error: misplaced directive
+emitting 5016
+error: misplaced directive
+emitting 5017
+error: bare '#ifdef' or '#ifndef'
+error: misplaced directive
+error: misplaced directive
+emitting 5018
+error: malformed '#if...'
+error: misplaced directive
+error: misplaced directive
+emitting 5019
+error: malformed '#if...'
+error: misplaced directive
+error: misplaced directive
+emitting 5020
+emitting 5021
+emitting 5022
+emitting 5023
+error: the glk() function is now unsupported
+emitting 5024
+error: literal number '$FFFFFFFFFF' too large
+emitting 5025
+error: literal number '99999999999' too large
+emitting 5026
+emitting 5027
+emitting 5028
+emitting 5029
+emitting 5030
+error: too many arguments for call-message
+emitting 5031
+emitting 5032
+emitting 5033
+emitting 5034
+emitting 5035
+emitting 5036
+emitting 5038
+emitting 5039
+emitting 5041
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _module
+packagetype _submodule
+packagetype _function
+#Origins:
+origin @origin_1 "file.i7"
+#Pragmas:
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+package main _plain
+	package architectural _linkage
+		constant CHARSIZE = 4
+		constant WORDSIZE = 4
+		constant NULL = 0xffffffff
+		constant WORD_HIGHBIT = 0x80000000
+		constant WORD_NEXTTOHIGHBIT = 0x40000000
+		constant IMPROBABLE_VALUE = 0xdeadce11
+		constant MAX_POSITIVE_NUMBER = 2147483647
+		constant MIN_NEGATIVE_NUMBER = -2147483648
+		constant TARGET_GLULX = 1
+		constant DEBUG = 1
+		constant Object = 0
+		constant Class = 0
+		constant Routine = 0
+		constant String = 0
+		constant self = 0
+	package connectors _linkage
+		plug _plug_HDR_GAMERELEASE ~~> "HDR_GAMERELEASE"
+		plug _plug_c ~~> "c"
+		plug _plug_HDR_DICTIONARY ~~> "HDR_DICTIONARY"
+		plug _plug_DICT_ENTRY_BYTES ~~> "DICT_ENTRY_BYTES"
+		plug _plug_n ~~> "n"
+		plug _plug_BLK_BVBITMAP_SBONLY ~~> "BLK_BVBITMAP_SBONLY"
+		plug _plug__vararg_count ~~> "_vararg_count"
+		plug _plug_ret ~~> "ret"
+		plug _plug_FollowRulebook ~~> "FollowRulebook"
+		plug _plug_RESET_GLK_REFERENCES_RB ~~> "RESET_GLK_REFERENCES_RB"
+		plug _plug_ref ~~> "ref"
+		plug _plug_glk_window_iterate ~~> "glk_window_iterate"
+		plug _plug_gg_arguments ~~> "gg_arguments"
+		plug _plug_current_glk_object_rock ~~> "current_glk_object_rock"
+		plug _plug_current_glk_object_reference ~~> "current_glk_object_reference"
+		plug _plug_IDENTIFY_WINDOWS_RB ~~> "IDENTIFY_WINDOWS_RB"
+		plug _plug_glk_stream_iterate ~~> "glk_stream_iterate"
+		plug _plug_IDENTIFY_STREAMS_RB ~~> "IDENTIFY_STREAMS_RB"
+		plug _plug_glk_fileref_iterate ~~> "glk_fileref_iterate"
+		plug _plug_IDENTIFY_FILEREFS_RB ~~> "IDENTIFY_FILEREFS_RB"
+		plug _plug_glk_gestalt ~~> "glk_gestalt"
+		plug _plug_gestalt_Sound ~~> "gestalt_Sound"
+		plug _plug_glk_schannel_iterate ~~> "glk_schannel_iterate"
+		plug _plug_IDENTIFY_SCHANNELS_RB ~~> "IDENTIFY_SCHANNELS_RB"
+		plug _plug_GLK_OBJECT_UPDATING_RB ~~> "GLK_OBJECT_UPDATING_RB"
+		plug _plug_ev ~~> "ev"
+		plug _plug_GLK_EVENT_TYPE_SF ~~> "GLK_EVENT_TYPE_SF"
+		plug _plug_evtype_LineInput ~~> "evtype_LineInput"
+		plug _plug_GLK_EVENT_TEXT_SF ~~> "GLK_EVENT_TEXT_SF"
+		plug _plug_CopyPV ~~> "CopyPV"
+		plug _plug_text ~~> "text"
+		plug _plug_WindowBufferCopyToText ~~> "WindowBufferCopyToText"
+		plug _plug_GLK_EVENT_WINDOW_SF ~~> "GLK_EVENT_WINDOW_SF"
+		plug _plug_IssueRTP ~~> "IssueRTP"
+		plug _plug_Architecture32KitRTPs ~~> "Architecture32KitRTPs"
+		plug _plug_kind ~~> "kind"
+		plug _plug_REAL_NUMBER_TY ~~> "REAL_NUMBER_TY"
+		plug _plug_val ~~> "val"
+		plug _plug_blockv_stack ~~> "blockv_stack"
+		plug _plug_BLOCKV_STACK_SIZE ~~> "BLOCKV_STACK_SIZE"
+		plug _plug_KindConformsTo_POINTER_VALUE_TY ~~> "KindConformsTo_POINTER_VALUE_TY"
+		plug _plug_hyperlink_tag_width ~~> "hyperlink_tag_width"
+		plug _plug_tag ~~> "tag"
+		plug _plug_make_link ~~> "make_link"
+		plug _plug_Cached_Glk_Gestalts ~~> "Cached_Glk_Gestalts"
+		plug _plug_gestalt_Hyperlinks ~~> "gestalt_Hyperlinks"
+		plug _plug_glk_set_hyperlink ~~> "glk_set_hyperlink"
+		plug _plug_fref ~~> "fref"
+		plug _plug_glk_fileref_create_by_prompt ~~> "glk_fileref_create_by_prompt"
+		plug _plug_gg_savestr ~~> "gg_savestr"
+		plug _plug_glk_stream_open_file ~~> "glk_stream_open_file"
+		plug _plug_GG_SAVESTR_ROCK ~~> "GG_SAVESTR_ROCK"
+		plug _plug_glk_fileref_destroy ~~> "glk_fileref_destroy"
+		plug _plug_res ~~> "res"
+		plug _plug_glk_stream_close ~~> "glk_stream_close"
+		plug _plug_s ~~> "s"
+		plug _plug_REAL_NUMBER_TY_Sinh ~~> "REAL_NUMBER_TY_Sinh"
+		plug _plug_in ~~> "in"
+		plug _plug_REAL_NUMBER_TY_Cosh ~~> "REAL_NUMBER_TY_Cosh"
+		plug _plug_t ~~> "t"
+		plug _plug_pval ~~> "pval"
+		plug _plug_FloatDec ~~> "FloatDec"
+		plug _plug_prec ~~> "prec"
+		plug _plug_FloatExp ~~> "FloatExp"
+		plug _plug_len ~~> "len"
+		plug _plug_buf ~~> "buf"
+		plug _plug_i ~~> "i"
+		plug _plug_win ~~> "win"
+		plug _plug_OBJECT_TY ~~> "OBJECT_TY"
+		plug _plug_glk_ref ~~> "glk_ref"
+		plug _plug_glk_window_get_size ~~> "glk_window_get_size"
+		plug _plug_file_id ~~> "file_id"
+		plug _plug_NO_INTERNAL_FILES ~~> "NO_INTERNAL_FILES"
+		plug _plug_InternalFileIO_Error ~~> "InternalFileIO_Error"
+		plug _plug_struc ~~> "struc"
+		plug _plug_TableOfInternalFiles ~~> "TableOfInternalFiles"
+		plug _plug_AUXF_STATUS ~~> "AUXF_STATUS"
+		plug _plug_AUXF_STATUS_IS_CLOSED ~~> "AUXF_STATUS_IS_CLOSED"
+		plug _plug_resource_id ~~> "resource_id"
+		plug _plug_AUXF_RESOURCE_ID ~~> "AUXF_RESOURCE_ID"
+		plug _plug_stream_id ~~> "stream_id"
+		plug _plug_glk_stream_open_resource_uni ~~> "glk_stream_open_resource_uni"
+		plug _plug_AUXF_STREAM ~~> "AUXF_STREAM"
+		plug _plug_AUXF_STATUS_IS_OPEN_FOR_READ ~~> "AUXF_STATUS_IS_OPEN_FOR_READ"
+		plug _plug_AUXF_STATUS_IS_ERRONEOUS ~~> "AUXF_STATUS_IS_ERRONEOUS"
+		plug _plug_at ~~> "at"
+		plug _plug_glk_stream_set_position ~~> "glk_stream_set_position"
+		plug _plug_seekmode_Start ~~> "seekmode_Start"
+		plug _plug_glk_get_char_stream_uni ~~> "glk_get_char_stream_uni"
+		plug _plug_GPR_NOUN ~~> "GPR_NOUN"
+		plug _plug_BLK_BVBITMAP_TEXT ~~> "BLK_BVBITMAP_TEXT"
+		plug _plug_BLK_BVBITMAP_LONGBLOCK ~~> "BLK_BVBITMAP_LONGBLOCK"
+		plug _plug_ICOUNT_OBJECT ~~> "ICOUNT_OBJECT"
+		plug _plug_addr ~~> "addr"
+		plug _plug_SayKindValuePair ~~> "SayKindValuePair"
+		plug _plug_status_window_table_kov ~~> "status_window_table_kov"
+		plug _plug_status_window_table_value ~~> "status_window_table_value"
+		plug _plug_B ~~> "B"
+		plug _plug_BasicInformKitRTPs ~~> "BasicInformKitRTPs"
+		plug _plug_A ~~> "A"
+		plug _plug_col ~~> "col"
+		plug _plug_TableFindCol ~~> "TableFindCol"
+		plug _plug_tab ~~> "tab"
+		plug _plug_TB_COLUMN_NOBLANKBITS ~~> "TB_COLUMN_NOBLANKBITS"
+		plug _plug_row1 ~~> "row1"
+		plug _plug_at1 ~~> "at1"
+		plug _plug_row2 ~~> "row2"
+		plug _plug_at2 ~~> "at2"
+		plug _plug_bit1 ~~> "bit1"
+		plug _plug_TB_Blanks ~~> "TB_Blanks"
+		plug _plug_CheckTableEntryIsBlank_LU ~~> "CheckTableEntryIsBlank_LU"
+		plug _plug_bit2 ~~> "bit2"
+		plug _plug_CheckTableEntryIsNonBlank_LU ~~> "CheckTableEntryIsNonBlank_LU"
+		plug _plug_Table_Sort_cf ~~> "Table_Sort_cf"
+		plug _plug_cr ~~> "cr"
+		plug _plug_activity_var_creators ~~> "activity_var_creators"
+		plug _plug_av ~~> "av"
+		plug _plug_Mstack_Create_Frame ~~> "Mstack_Create_Frame"
+		plug _plug_obj ~~> "obj"
+		plug _plug_LW_Response ~~> "LW_Response"
+		plug _plug_indef_mode ~~> "indef_mode"
+		plug _plug_proper ~~> "proper"
+		plug _plug_caps_mode ~~> "caps_mode"
+		plug _plug_PSN__ ~~> "PSN__"
+		plug _plug_article ~~> "article"
+		plug _plug_TEXT_TY_Compare ~~> "TEXT_TY_Compare"
+		plug _plug_EMPTY_TEXT_VALUE ~~> "EMPTY_TEXT_VALUE"
+		plug _plug_TEXT_TY_Say_Capitalised ~~> "TEXT_TY_Say_Capitalised"
+		plug _plug_PrefaceByArticle ~~> "PrefaceByArticle"
+		plug _plug_CINDEFART_INDEX ~~> "CINDEFART_INDEX"
+		plug _plug_best ~~> "best"
+		plug _plug_txb ~~> "txb"
+		plug _plug_Flex_Heap ~~> "Flex_Heap"
+		plug _plug_BLK_NEXT ~~> "BLK_NEXT"
+		plug _plug_asize ~~> "asize"
+		plug _plug_FlexSize ~~> "FlexSize"
+		plug _plug_multiple ~~> "multiple"
+		plug _plug_BLK_DATA_MULTI_OFFSET ~~> "BLK_DATA_MULTI_OFFSET"
+		plug _plug_BLK_DATA_OFFSET ~~> "BLK_DATA_OFFSET"
+		plug _plug_do_not_indirect ~~> "do_not_indirect"
+		plug _plug_BlkValueReadLB ~~> "BlkValueReadLB"
+		plug _plug_from ~~> "from"
+		plug _plug_pos ~~> "pos"
+		plug _plug_BlkValueReadSB ~~> "BlkValueReadSB"
+		plug _plug_sbc_function ~~> "sbc_function"
+		plug _plug_ReadKindMetadata ~~> "ReadKindMetadata"
+		plug _plug_to_kind ~~> "to_kind"
+		plug _plug_COPY_SHORT_BLOCK_FN_KMF ~~> "COPY_SHORT_BLOCK_FN_KMF"
+		plug _plug_to_bv ~~> "to_bv"
+		plug _plug_from_bv ~~> "from_bv"
+		plug _plug_sb_size ~~> "sb_size"
+		plug _plug_SHORT_BLOCK_SIZE_KMF ~~> "SHORT_BLOCK_SIZE_KMF"
+		plug _plug_BlkValueCopySB ~~> "BlkValueCopySB"
+		plug _plug_kind_id ~~> "kind_id"
+		plug _plug_ENUMERATION_ARRAY_KMF ~~> "ENUMERATION_ARRAY_KMF"
+		plug _plug_BlkValueMassCopyFromArray ~~> "BlkValueMassCopyFromArray"
+		plug _plug_from_array ~~> "from_array"
+		plug _plug_no_entries_to_copy ~~> "no_entries_to_copy"
+		plug _plug_txt ~~> "txt"
+		plug _plug_BLK_BVBITMAP_LONGBLOCKMASK ~~> "BLK_BVBITMAP_LONGBLOCKMASK"
+		plug _plug_PrintInBase ~~> "PrintInBase"
+		plug _plug_ilen ~~> "ilen"
+		plug _plug_TEXT_TY_CharacterLength ~~> "TEXT_TY_CharacterLength"
+		plug _plug_ipos ~~> "ipos"
+		plug _plug_root ~~> "root"
+		plug _plug_RE_PACKET_space ~~> "RE_PACKET_space"
+		plug _plug_initial_mode ~~> "initial_mode"
+		plug _plug_insens ~~> "insens"
+		plug _plug_CIS_MFLAG ~~> "CIS_MFLAG"
+		plug _plug_TEXT_TY_RE_Clear_Markers ~~> "TEXT_TY_RE_Clear_Markers"
+		plug _plug_RE_DOWN ~~> "RE_DOWN"
+		plug _plug_RE_CCLASS ~~> "RE_CCLASS"
+		plug _plug_START_RE_CC ~~> "START_RE_CC"
+		plug _plug_rv ~~> "rv"
+		plug _plug_TEXT_TY_RE_EraseConstraints ~~> "TEXT_TY_RE_EraseConstraints"
+		plug _plug_TEXT_TY_RE_RewindCount ~~> "TEXT_TY_RE_RewindCount"
+		plug _plug_TEXT_TY_RE_ParseAtPosition ~~> "TEXT_TY_RE_ParseAtPosition"
+		plug _plug_ftxt ~~> "ftxt"
+		plug _plug_RE_DATA1 ~~> "RE_DATA1"
+		plug _plug_RE_DATA2 ~~> "RE_DATA2"
+		plug _plug_WeakKindOfPV ~~> "WeakKindOfPV"
+		plug _plug_list ~~> "list"
+		plug _plug_LIST_OF_TY ~~> "LIST_OF_TY"
+		plug _plug_no_items ~~> "no_items"
+		plug _plug_PVField ~~> "PVField"
+		plug _plug_LIST_LENGTH_F ~~> "LIST_LENGTH_F"
+		plug _plug_bk ~~> "bk"
+		plug _plug_KindWeakID ~~> "KindWeakID"
+		plug _plug_LIST_ITEM_KOV_F ~~> "LIST_ITEM_KOV_F"
+		plug _plug_format ~~> "format"
+		plug _plug_v ~~> "v"
+		plug _plug_LIST_ITEM_BASE ~~> "LIST_ITEM_BASE"
+		plug _plug_DefArt ~~> "DefArt"
+		plug _plug_IndefArt ~~> "IndefArt"
+		plug _plug_LIST_OF_TY_Say ~~> "LIST_OF_TY_Say"
+		plug _plug_TEXT_TY ~~> "TEXT_TY"
+		plug _plug_BasicInformKit`SERIAL_COMMA_CFGF ~~> "BasicInformKit`SERIAL_COMMA_CFGF"
+		plug _plug_prior_named_list ~~> "prior_named_list"
+		plug _plug_prior_named_list_gender ~~> "prior_named_list_gender"
+		plug _plug_comb ~~> "comb"
+		plug _plug_COMBINATION_KIND_F ~~> "COMBINATION_KIND_F"
+		plug _plug_KindConstructorArity ~~> "KindConstructorArity"
+		plug _plug_KindConstructorTerm ~~> "KindConstructorTerm"
+		plug _plug_DestroyPV ~~> "DestroyPV"
+		plug _plug_COMBINATION_ITEM_BASE ~~> "COMBINATION_ITEM_BASE"
+		plug _plug_filled ~~> "filled"
+		plug _plug_rel ~~> "rel"
+		plug _plug_RRV_FILLED ~~> "RRV_FILLED"
+		plug _plug_RRV_KIND ~~> "RRV_KIND"
+		plug _plug_RRVAL_EQUIV ~~> "RRVAL_EQUIV"
+		plug _plug_RRVAL_SYM_V_TO_V ~~> "RRVAL_SYM_V_TO_V"
+		plug _plug_RRVAL_SYM_O_TO_O ~~> "RRVAL_SYM_O_TO_O"
+		plug _plug_cur ~~> "cur"
+		plug _plug_RRV_HANDLER ~~> "RRV_HANDLER"
+		plug _plug_RRVAL_V_TO_V ~~> "RRVAL_V_TO_V"
+		plug _plug_handler ~~> "handler"
+		plug _plug_ChooseRelationHandler ~~> "ChooseRelationHandler"
+		plug _plug_RRVAL_V_TO_O ~~> "RRVAL_V_TO_O"
+		plug _plug_HashTableRelationHandler ~~> "HashTableRelationHandler"
+		plug _plug_RRVAL_O_TO_V ~~> "RRVAL_O_TO_V"
+		plug _plug_ReversedHashTableRelationHandler ~~> "ReversedHashTableRelationHandler"
+		plug _plug_RRVAL_O_TO_O ~~> "RRVAL_O_TO_O"
+		plug _plug_TwoInOneHashTableRelationHandler ~~> "TwoInOneHashTableRelationHandler"
+		plug _plug_EquivHashTableRelationHandler ~~> "EquivHashTableRelationHandler"
+		plug _plug_Sym2in1HashTableRelationHandler ~~> "Sym2in1HashTableRelationHandler"
+		plug _plug_ext ~~> "ext"
+		plug _plug_RRV_STORAGE ~~> "RRV_STORAGE"
+		plug _plug_SetPVFieldCapacity ~~> "SetPVFieldCapacity"
+		plug _plug_RRV_DATA_BASE ~~> "RRV_DATA_BASE"
+		plug _plug_WritePVField ~~> "WritePVField"
+		plug _plug_RRP_CROWDED_IS ~~> "RRP_CROWDED_IS"
+		plug _plug_temp ~~> "temp"
+		plug _plug_FlexAllocate ~~> "FlexAllocate"
+		plug _plug_BLK_FLAG_WORD ~~> "BLK_FLAG_WORD"
+		plug _plug_BLK_FLAG_MULTIPLE ~~> "BLK_FLAG_MULTIPLE"
+		plug _plug_InitialisePVLongBlockField ~~> "InitialisePVLongBlockField"
+		plug _plug_RRP_LARGE_IS ~~> "RRP_LARGE_IS"
+		plug _plug_newext ~~> "newext"
+		plug _plug_RRP_RESIZE_LARGE ~~> "RRP_RESIZE_LARGE"
+		plug _plug_RRP_RESIZE_SMALL ~~> "RRP_RESIZE_SMALL"
+		plug _plug_RRV_USED ~~> "RRV_USED"
+		plug _plug_kx ~~> "kx"
+		plug _plug_ky ~~> "ky"
+		plug _plug_F ~~> "F"
+		plug _plug_PVLongBlockField ~~> "PVLongBlockField"
+		plug _plug_RRF_DELETED ~~> "RRF_DELETED"
+		plug _plug_E ~~> "E"
+		plug _plug_X ~~> "X"
+		plug _plug_Y ~~> "Y"
+		plug _plug_RRF_ENTKEYX ~~> "RRF_ENTKEYX"
+		plug _plug_TwoInOneLookUp ~~> "TwoInOneLookUp"
+		plug _plug_RRF_ENTKEYY ~~> "RRF_ENTKEYY"
+		plug _plug_FlexFree ~~> "FlexFree"
+		plug _plug_obj1 ~~> "obj1"
+		plug _plug_RlnGetF ~~> "RlnGetF"
+		plug _plug_relation ~~> "relation"
+		plug _plug_RR_DESCRIPTION ~~> "RR_DESCRIPTION"
+		plug _plug_K ~~> "K"
+		plug _plug_issue_rtp ~~> "issue_rtp"
+		plug _plug_PrintPropertyName ~~> "PrintPropertyName"
+		plug _plug_q ~~> "q"
+		plug _plug_ScanPropertyMetadata ~~> "ScanPropertyMetadata"
+		plug _plug_KD_Count ~~> "KD_Count"
+		plug _plug_l ~~> "l"
+		plug _plug_a ~~> "a"
+		plug _plug_KindHierarchy ~~> "KindHierarchy"
+		plug _plug_K0_kind ~~> "K0_kind"
+		plug _plug_DEFART_PK ~~> "DEFART_PK"
+		plug _plug_parse ~~> "parse"
+		plug _plug_wordnum ~~> "wordnum"
+		plug _plug_indef_type ~~> "indef_type"
+		plug _plug_indef_wanted ~~> "indef_wanted"
+		plug _plug_indef_guess_p ~~> "indef_guess_p"
+		plug _plug_indef_possambig ~~> "indef_possambig"
+		plug _plug_indef_owner ~~> "indef_owner"
+		plug _plug_indef_cases ~~> "indef_cases"
+		plug _plug_indef_nspec_at ~~> "indef_nspec_at"
+		plug _plug_multiple_object ~~> "multiple_object"
+		plug _plug_j ~~> "j"
+		plug _plug_o ~~> "o"
+		plug _plug_attr ~~> "attr"
+		plug _plug_MultiSub ~~> "MultiSub"
+		plug _plug_PronounNotice ~~> "PronounNotice"
+		plug _plug_wn ~~> "wn"
+		plug _plug_num_words ~~> "num_words"
+		plug _plug_GPR_FAIL ~~> "GPR_FAIL"
+		plug _plug_firstwd ~~> "firstwd"
+		plug _plug_WordAddress ~~> "WordAddress"
+		plug _plug_bufend ~~> "bufend"
+		plug _plug_lastchar ~~> "lastchar"
+		plug _plug_newstart ~~> "newstart"
+		plug _plug_newlen ~~> "newlen"
+		plug _plug_WordLength ~~> "WordLength"
+		plug _plug_ix ~~> "ix"
+		plug _plug_ch ~~> "ch"
+		plug _plug_lastwasdot ~~> "lastwasdot"
+		plug _plug_parsed_number ~~> "parsed_number"
+		plug _plug_FloatParse ~~> "FloatParse"
+		plug _plug_FLOAT_NAN ~~> "FLOAT_NAN"
+		plug _plug_GPR_NUMBER ~~> "GPR_NUMBER"
+		plug _plug_DirectorMiniPool ~~> "DirectorMiniPool"
+		plug _plug_subject ~~> "subject"
+		plug _plug_DirectorBeatRelevantTo ~~> "DirectorBeatRelevantTo"
+		plug _plug_db ~~> "db"
+		plug _plug_dc ~~> "dc"
+		plug _plug_NO_DIALOGUE_CHOICES ~~> "NO_DIALOGUE_CHOICES"
+		plug _plug_chdata ~~> "chdata"
+		plug _plug_TableOfDialogueChoices ~~> "TableOfDialogueChoices"
+		plug _plug_STATE_DCMETADATA ~~> "STATE_DCMETADATA"
+		plug _plug_director_is_paused_for_command ~~> "director_is_paused_for_command"
+		plug _plug_DirectorDetectActionChoice ~~> "DirectorDetectActionChoice"
+		plug _plug_BEFORE_DSEL ~~> "BEFORE_DSEL"
+		plug _plug_NO_PAST_TENSE_ACTIONS ~~> "NO_PAST_TENSE_ACTIONS"
+		plug _plug_lightflag ~~> "lightflag"
+		plug _plug_OffersLight ~~> "OffersLight"
+		plug _plug_player ~~> "player"
+		plug _plug_location ~~> "location"
+		plug _plug_real_location ~~> "real_location"
+		plug _plug_thedark ~~> "thedark"
+		plug _plug_K5_container ~~> "K5_container"
+		plug _plug_K6_supporter ~~> "K6_supporter"
+		plug _plug_container ~~> "container"
+		plug _plug_open ~~> "open"
+		plug _plug_transparent ~~> "transparent"
+		plug _plug_x ~~> "x"
+		plug _plug_concealed ~~> "concealed"
+		plug _plug_TestConcealment ~~> "TestConcealment"
+		plug _plug_selfobj ~~> "selfobj"
+		plug _plug_player_to_be ~~> "player_to_be"
+		plug _plug_InitialSituation ~~> "InitialSituation"
+		plug _plug_PLAYER_OBJECT_INIS ~~> "PLAYER_OBJECT_INIS"
+		plug _plug_LocationOf ~~> "LocationOf"
+		plug _plug_START_ROOM_INIS ~~> "START_ROOM_INIS"
+		plug _plug_START_OBJECT_INIS ~~> "START_OBJECT_INIS"
+		plug _plug_ChangePlayer ~~> "ChangePlayer"
+		plug _plug_SilentlyConsiderLight ~~> "SilentlyConsiderLight"
+		plug _plug_NOTE_OBJECT_ACQUISITIONS_R ~~> "NOTE_OBJECT_ACQUISITIONS_R"
+		plug _plug_MoveFloatingObjects ~~> "MoveFloatingObjects"
+		plug _plug_actor ~~> "actor"
+		plug _plug_act_requester ~~> "act_requester"
+		plug _plug_actors_location ~~> "actors_location"
+		plug _plug_action ~~> "action"
+		plug _plug_##Wait ~~> "##Wait"
+		plug _plug_DONE_INIS ~~> "DONE_INIS"
+		plug _plug_fa ~~> "fa"
+		plug _plug_ActionData ~~> "ActionData"
+		plug _plug_AD_RECORD_SIZE ~~> "AD_RECORD_SIZE"
+		plug _plug_FindAction ~~> "FindAction"
+		plug _plug_mask ~~> "mask"
+		plug _plug_AD_REQUIREMENTS ~~> "AD_REQUIREMENTS"
+		plug _plug_TOUCH_NOUN_ABIT ~~> "TOUCH_NOUN_ABIT"
+		plug _plug_noun ~~> "noun"
+		plug _plug_inp1 ~~> "inp1"
+		plug _plug_K3_direction ~~> "K3_direction"
+		plug _plug_RulebookFails ~~> "RulebookFails"
+		plug _plug_reason_the_action_failed ~~> "reason_the_action_failed"
+		plug _plug_BASIC_ACCESSIBILITY_R ~~> "BASIC_ACCESSIBILITY_R"
+		plug _plug_BASIC_ACCESSIBILITY_RM ~~> "BASIC_ACCESSIBILITY_RM"
+		plug _plug_ObjectIsUntouchable ~~> "ObjectIsUntouchable"
+		plug _plug_TOUCH_SECOND_ABIT ~~> "TOUCH_SECOND_ABIT"
+		plug _plug_second ~~> "second"
+		plug _plug_inp2 ~~> "inp2"
+		plug _plug_WorldModelKit`SCORING_CFGV ~~> "WorldModelKit`SCORING_CFGV"
+		plug _plug_REP_SWITCH_NOTIFY_OFF_RM ~~> "REP_SWITCH_NOTIFY_OFF_RM"
+		plug _plug_component_parent ~~> "component_parent"
+		plug _plug_p ~~> "p"
+		plug _plug_K8_person ~~> "K8_person"
+		plug _plug_K2_thing ~~> "K2_thing"
+		plug _plug_worn ~~> "worn"
+		plug _plug_RoomOrDoorFrom ~~> "RoomOrDoorFrom"
+		plug _plug_dir ~~> "dir"
+		plug _plug_K4_door ~~> "K4_door"
+		plug _plug_to ~~> "to"
+		plug _plug_filter ~~> "filter"
+		plug _plug_last_filter ~~> "last_filter"
+		plug _plug_last_use_doors ~~> "last_use_doors"
+		plug _plug_use_doors ~~> "use_doors"
+		plug _plug_map_has_changed ~~> "map_has_changed"
+		plug _plug_oyi ~~> "oyi"
+		plug _plug_oy ~~> "oy"
+		plug _plug_mark_as_room ~~> "mark_as_room"
+		plug _plug_room_index ~~> "room_index"
+		plug _plug_ds ~~> "ds"
+		plug _plug_openable ~~> "openable"
+		plug _plug_locked ~~> "locked"
+		plug _plug_DoorRoutingViable ~~> "DoorRoutingViable"
+		plug _plug_UseFastRouteFinding ~~> "UseFastRouteFinding"
+		plug _plug_ComputeFWMatrix ~~> "ComputeFWMatrix"
+		plug _plug_count ~~> "count"
+		plug _plug_FastCountRouteTo ~~> "FastCountRouteTo"
+		plug _plug_FastRouteTo ~~> "FastRouteTo"
+		plug _plug_SlowCountRouteTo ~~> "SlowCountRouteTo"
+		plug _plug_SlowRouteTo ~~> "SlowRouteTo"
+		plug _plug_stora ~~> "stora"
+		plug _plug_CreatePV ~~> "CreatePV"
+		plug _plug_STORED_ACTION_TY ~~> "STORED_ACTION_TY"
+		plug _plug_STORA_ACTION_F ~~> "STORA_ACTION_F"
+		plug _plug_STORA_NOUN_F ~~> "STORA_NOUN_F"
+		plug _plug_STORA_SECOND_F ~~> "STORA_SECOND_F"
+		plug _plug_STORA_ACTOR_F ~~> "STORA_ACTOR_F"
+		plug _plug_ac ~~> "ac"
+		plug _plug_STORA_REQUEST_F ~~> "STORA_REQUEST_F"
+		plug _plug_req ~~> "req"
+		plug _plug_STORA_COMMAND_TEXT_F ~~> "STORA_COMMAND_TEXT_F"
+		plug _plug_b ~~> "b"
+		plug _plug_LanguageNumber ~~> "LanguageNumber"
+		plug _plug_f ~~> "f"
+		plug _plug_array ~~> "array"
+		plug _plug_y ~~> "y"
+		plug _plug_z ~~> "z"
+		plug _plug_d ~~> "d"
+		plug _plug_K1_thing ~~> "K1_thing"
+		plug _plug_O ~~> "O"
+		plug _plug_P ~~> "P"
+		plug _plug_fancy ~~> "fancy"
+		plug _plug_e ~~> "e"
+		plug _plug_g ~~> "g"
+		plug _plug_PrintShortName ~~> "PrintShortName"
+		plug _plug_h ~~> "h"
+		plug _plug_DebugProperty ~~> "DebugProperty"
+		plug _plug_CIndefArt ~~> "CIndefArt"
+		plug _plug_##Take ~~> "##Take"
+		plug _plug_#a$Name ~~> "#a$Name"
+		plug _plug_#g$x ~~> "#g$x"
+		plug _plug_#r$f ~~> "#r$f"
+		plug _plug__x ~~> "_x"
+		plug _plug_#dict_par1 ~~> "#dict_par1"
+		plug _plug_I7_String ~~> "I7_String"
+		plug _plug_comma_word ~~> "comma_word"
+		plug _plug_QUOTED_INAME_0_x ~~> "QUOTED_INAME_0_x"
+		plug _plug_QUOTED_INAME_1_y ~~> "QUOTED_INAME_1_y"
+		plug _plug_a`b ~~> "a`b"
+		plug _plug_c`d ~~> "c`d"
+		plug _plug_w ~~> "w"
+		plug _plug_prop ~~> "prop"
+		plug _plug_m ~~> "m"
+	package generic _module
+		package functions _submodule
+			package fn0 _function
+				package call _code
+					code
+						inv !return
+							inv !bitwiseand
+								inv !lookup
+									val /main/connectors/_plug_HDR_GAMERELEASE
+									val 0
+								val 1023
+			package fn20 _function
+				package call _code
+					code
+						inv !if
+							inv !lt
+								val /main/connectors/_plug_c
+								val 65
+							code
+								inv !return
+									val /main/connectors/_plug_c
+						inv !if
+							inv !le
+								val /main/connectors/_plug_c
+								val 90
+							code
+								inv !return
+									inv !plus
+										val /main/connectors/_plug_c
+										val 32
+						inv !if
+							inv !lt
+								val /main/connectors/_plug_c
+								val 158
+							code
+								inv !return
+									val /main/connectors/_plug_c
+						inv !if
+							inv !le
+								val /main/connectors/_plug_c
+								val 160
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 3
+						inv !if
+							inv !lt
+								val /main/connectors/_plug_c
+								val 167
+							code
+								inv !return
+									val /main/connectors/_plug_c
+						inv !if
+							inv !le
+								val /main/connectors/_plug_c
+								val 168
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 3
+						inv !if
+							inv !lt
+								val /main/connectors/_plug_c
+								val 175
+							code
+								inv !return
+									val /main/connectors/_plug_c
+						inv !if
+							inv !le
+								val /main/connectors/_plug_c
+								val 180
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 6
+						inv !if
+							inv !lt
+								val /main/connectors/_plug_c
+								val 186
+							code
+								inv !return
+									val /main/connectors/_plug_c
+						inv !if
+							inv !le
+								val /main/connectors/_plug_c
+								val 190
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 5
+						inv !if
+							inv !lt
+								val /main/connectors/_plug_c
+								val 196
+							code
+								inv !return
+									val /main/connectors/_plug_c
+						inv !if
+							inv !le
+								val /main/connectors/_plug_c
+								val 200
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 5
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_c
+								val 202
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 1
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_c
+								val 204
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 1
+						inv !if
+							inv !lt
+								val /main/connectors/_plug_c
+								val 208
+							code
+								inv !return
+									val /main/connectors/_plug_c
+						inv !if
+							inv !le
+								val /main/connectors/_plug_c
+								val 210
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 3
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_c
+								val 212
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 1
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_c
+								val 214
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 1
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_c
+								val 217
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 2
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_c
+								val 218
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 2
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_c
+								val 221
+							code
+								inv !return
+									inv !minus
+										val /main/connectors/_plug_c
+										val 1
+						inv !return
+							val /main/connectors/_plug_c
+			package fn40 _function
+				package call _code
+					code
+						inv !return
+							inv !plus
+								inv !plus
+									inv !lookup
+										val /main/connectors/_plug_HDR_DICTIONARY
+										val 0
+									val 7
+								inv !times
+									val /main/connectors/_plug_DICT_ENTRY_BYTES
+									val /main/connectors/_plug_n
+			package fn60 _function
+				package call _code
+					code
+						val /main/connectors/_plug_BLK_BVBITMAP_SBONLY
+			package fn80 _function
+				package call _code
+					code
+						inv @glk
+							val 1
+							val /main/connectors/_plug__vararg_count
+							val 0
+						inv !return
+							val 0
+			package fn100 _function
+				package call _code
+					code
+						inv @glk
+							val 48
+							val /main/connectors/_plug__vararg_count
+							val /main/connectors/_plug_ret
+						inv !return
+							val /main/connectors/_plug_ret
+			package fn120 _function
+				package call _code
+					code
+						inv @glk
+							val 128
+							val /main/connectors/_plug__vararg_count
+							val 0
+						inv !return
+							val 0
+			package fn140 _function
+				package call _code
+					code
+						inv @glk
+							val 225
+							val /main/connectors/_plug__vararg_count
+							val /main/connectors/_plug_ret
+						inv !return
+							val /main/connectors/_plug_ret
+			package fn160 _function
+				package call _code
+					code
+						inv @glk
+							val 255
+							val /main/connectors/_plug__vararg_count
+							val 0
+						inv !return
+							val 0
+			package fn180 _function
+				package call _code
+					code
+						inv @glk
+							val 313
+							val /main/connectors/_plug__vararg_count
+							val /main/connectors/_plug_ret
+						inv !return
+							val /main/connectors/_plug_ret
+			package fn200 _function
+				package call _code
+					code
+						inv /main/connectors/_plug_FollowRulebook
+							val /main/connectors/_plug_RESET_GLK_REFERENCES_RB
+						inv !while
+							inv !store
+								reference
+									val /main/connectors/_plug_ref
+								inv /main/connectors/_plug_glk_window_iterate
+									val /main/connectors/_plug_ref
+									val /main/connectors/_plug_gg_arguments
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_current_glk_object_rock
+									inv !lookup
+										val /main/connectors/_plug_gg_arguments
+										val 0
+								inv !store
+									reference
+										val /main/connectors/_plug_current_glk_object_reference
+									val /main/connectors/_plug_ref
+								inv /main/connectors/_plug_FollowRulebook
+									val /main/connectors/_plug_IDENTIFY_WINDOWS_RB
+						inv !while
+							inv !store
+								reference
+									val /main/connectors/_plug_ref
+								inv /main/connectors/_plug_glk_stream_iterate
+									val /main/connectors/_plug_ref
+									val /main/connectors/_plug_gg_arguments
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_current_glk_object_rock
+									inv !lookup
+										val /main/connectors/_plug_gg_arguments
+										val 0
+								inv !store
+									reference
+										val /main/connectors/_plug_current_glk_object_reference
+									val /main/connectors/_plug_ref
+								inv /main/connectors/_plug_FollowRulebook
+									val /main/connectors/_plug_IDENTIFY_STREAMS_RB
+						inv !while
+							inv !store
+								reference
+									val /main/connectors/_plug_ref
+								inv /main/connectors/_plug_glk_fileref_iterate
+									val /main/connectors/_plug_ref
+									val /main/connectors/_plug_gg_arguments
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_current_glk_object_rock
+									inv !lookup
+										val /main/connectors/_plug_gg_arguments
+										val 0
+								inv !store
+									reference
+										val /main/connectors/_plug_current_glk_object_reference
+									val /main/connectors/_plug_ref
+								inv /main/connectors/_plug_FollowRulebook
+									val /main/connectors/_plug_IDENTIFY_FILEREFS_RB
+						inv !if
+							inv /main/connectors/_plug_glk_gestalt
+								val /main/connectors/_plug_gestalt_Sound
+								val 0
+							code
+								inv !while
+									inv !store
+										reference
+											val /main/connectors/_plug_ref
+										inv /main/connectors/_plug_glk_schannel_iterate
+											val /main/connectors/_plug_ref
+											val /main/connectors/_plug_gg_arguments
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_current_glk_object_rock
+											inv !lookup
+												val /main/connectors/_plug_gg_arguments
+												val 0
+										inv !store
+											reference
+												val /main/connectors/_plug_current_glk_object_reference
+											val /main/connectors/_plug_ref
+										inv /main/connectors/_plug_FollowRulebook
+											val /main/connectors/_plug_IDENTIFY_SCHANNELS_RB
+						inv /main/connectors/_plug_FollowRulebook
+							val /main/connectors/_plug_GLK_OBJECT_UPDATING_RB
+						inv !return
+							val 0
+			package fn220 _function
+				package call _code
+					code
+						inv !if
+							inv !eq
+								inv !lookup
+									val /main/connectors/_plug_ev
+									val /main/connectors/_plug_GLK_EVENT_TYPE_SF
+								val /main/connectors/_plug_evtype_LineInput
+							code
+								inv !if
+									inv !lookup
+										val /main/connectors/_plug_ev
+										val /main/connectors/_plug_GLK_EVENT_TEXT_SF
+									code
+										inv /main/connectors/_plug_CopyPV
+											val /main/connectors/_plug_text
+											inv !lookup
+												val /main/connectors/_plug_ev
+												val /main/connectors/_plug_GLK_EVENT_TEXT_SF
+										inv !return
+											val /main/connectors/_plug_text
+								inv !return
+									inv /main/connectors/_plug_WindowBufferCopyToText
+										inv !lookup
+											val /main/connectors/_plug_ev
+											val /main/connectors/_plug_GLK_EVENT_WINDOW_SF
+										val /main/connectors/_plug_text
+						inv /main/connectors/_plug_IssueRTP
+							val "EventWrongType"
+							val "GLK_EVENT_TY_Text: Glk event phrase called for wrong event type."
+							val /main/connectors/_plug_Architecture32KitRTPs
+						inv !return
+							val /main/connectors/_plug_text
+			package fn240 _function
+				package call _code
+					code
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_kind
+								val /main/connectors/_plug_REAL_NUMBER_TY
+							code
+								inv /main/connectors/_plug_IssueRTP
+									val "HyperlinkRealNumber"
+									val "HYPERLINK_TOKEN_TY_New: Hyperlink tokens cannot contain real numbers."
+									val /main/connectors/_plug_Architecture32KitRTPs
+								inv !return
+									val 0
+						inv !if
+							inv !and
+								inv !ge
+									val /main/connectors/_plug_val
+									val /main/connectors/_plug_blockv_stack
+								inv !lt
+									val /main/connectors/_plug_val
+									inv !plus
+										val /main/connectors/_plug_blockv_stack
+										inv !times
+											val /main/connectors/_plug_BLOCKV_STACK_SIZE
+											val /main/architectural/WORDSIZE
+							code
+								inv !ifelse
+									val /main/connectors/_plug_kind
+									code
+										inv !if
+											inv /main/connectors/_plug_KindConformsTo_POINTER_VALUE_TY
+												val /main/connectors/_plug_kind
+											code
+												inv /main/connectors/_plug_IssueRTP
+													val "HyperlinkEphemeral"
+													val "HYPERLINK_TOKEN_TY_New: Hyperlink tokens cannot contain ephemeral values."
+													val /main/connectors/_plug_Architecture32KitRTPs
+												inv !return
+													val 0
+									code
+										inv !print
+											val "Warning: hyperlink value might be ephemeral; try creating with explicit kind\n"
+						inv @shiftl
+							val /main/connectors/_plug_val
+							val /main/connectors/_plug_hyperlink_tag_width
+							val /main/connectors/_plug_val
+						inv !store
+							reference
+								val /main/connectors/_plug_val
+							inv !bitwiseor
+								val /main/connectors/_plug_tag
+								val /main/connectors/_plug_val
+						inv !if
+							inv !and
+								val /main/connectors/_plug_make_link
+								inv !lookup
+									val /main/connectors/_plug_Cached_Glk_Gestalts
+									val /main/connectors/_plug_gestalt_Hyperlinks
+							code
+								inv /main/connectors/_plug_glk_set_hyperlink
+									val /main/connectors/_plug_val
+						inv !return
+							val /main/connectors/_plug_val
+			package fn260 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_fref
+							inv /main/connectors/_plug_glk_fileref_create_by_prompt
+								val 1
+								val 2
+								val 0
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_fref
+								val 0
+							code
+								inv !jump
+									lab .RFailed
+						inv !store
+							reference
+								val /main/connectors/_plug_gg_savestr
+							inv /main/connectors/_plug_glk_stream_open_file
+								val /main/connectors/_plug_fref
+								val 2
+								val /main/connectors/_plug_GG_SAVESTR_ROCK
+						inv /main/connectors/_plug_glk_fileref_destroy
+							val /main/connectors/_plug_fref
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_gg_savestr
+								val 0
+							code
+								inv !jump
+									lab .RFailed
+						inv @restore
+							val /main/connectors/_plug_gg_savestr
+							val /main/connectors/_plug_res
+						inv /main/connectors/_plug_glk_stream_close
+							val /main/connectors/_plug_gg_savestr
+							val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_gg_savestr
+							val 0
+						.RFailed
+						inv !return
+							val 0
+			package fn280 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_s
+							inv /main/connectors/_plug_REAL_NUMBER_TY_Sinh
+								val /main/connectors/_plug_in
+						inv !store
+							reference
+								val /main/connectors/_plug_c
+							inv /main/connectors/_plug_REAL_NUMBER_TY_Cosh
+								val /main/connectors/_plug_in
+						inv @fdiv
+							val /main/connectors/_plug_s
+							val /main/connectors/_plug_c
+							val /main/connectors/_plug_t
+						inv !return
+							val /main/connectors/_plug_t
+			package fn300 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_pval
+							inv !bitwiseand
+								val /main/connectors/_plug_val
+								val 2147483647
+						inv @jz
+							val /main/connectors/_plug_pval
+							lab .UseFloatDec
+						inv @jfge
+							val /main/connectors/_plug_pval
+							val 1232348160
+							lab .UseFloatExp
+						inv @jflt
+							val /main/connectors/_plug_pval
+							val 953267991
+							lab .UseFloatExp
+						.UseFloatDec
+						inv !return
+							inv /main/connectors/_plug_FloatDec
+								val /main/connectors/_plug_val
+								val /main/connectors/_plug_prec
+						.UseFloatExp
+						inv !return
+							inv /main/connectors/_plug_FloatExp
+								val /main/connectors/_plug_val
+								val /main/connectors/_plug_prec
+			package fn320 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_len
+							inv !plus
+								inv !lookup
+									val /main/connectors/_plug_buf
+									val 0
+								val 1
+						inv !for
+							inv !store
+								reference
+									val /main/connectors/_plug_i
+								val 1
+							inv !lt
+								val /main/connectors/_plug_i
+								val /main/connectors/_plug_len
+							inv !postincrement
+								reference
+									val /main/connectors/_plug_i
+							code
+								inv !printchar
+									inv !lookup
+										val /main/connectors/_plug_buf
+										val /main/connectors/_plug_i
+			package fn340 _function
+				package call _code
+					code
+						inv !if
+							inv !and
+								val /main/connectors/_plug_win
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_win
+									val /main/connectors/_plug_glk_ref
+							code
+								inv /main/connectors/_plug_glk_window_get_size
+									inv !propertyvalue
+										val /main/connectors/_plug_OBJECT_TY
+										val /main/connectors/_plug_win
+										val /main/connectors/_plug_glk_ref
+									val 0
+									val /main/connectors/_plug_gg_arguments
+								inv !return
+									inv !lookup
+										val /main/connectors/_plug_gg_arguments
+										val 0
+						inv !return
+							val 0
+			package fn360 _function
+				package call _code
+					code
+						inv !if
+							inv !or
+								inv !lt
+									val /main/connectors/_plug_file_id
+									val 1
+								inv !gt
+									val /main/connectors/_plug_file_id
+									val /main/connectors/_plug_NO_INTERNAL_FILES
+							code
+								inv /main/connectors/_plug_InternalFileIO_Error
+									val /main/connectors/_plug_file_id
+									val "file ID out of range"
+								inv !return
+									inv !unaryminus
+										val 1
+						inv !store
+							reference
+								val /main/connectors/_plug_struc
+							inv !lookup
+								val /main/connectors/_plug_TableOfInternalFiles
+								val /main/connectors/_plug_file_id
+						inv !if
+							inv !eq
+								inv !lookup
+									val /main/connectors/_plug_struc
+									val /main/connectors/_plug_AUXF_STATUS
+								val /main/connectors/_plug_AUXF_STATUS_IS_CLOSED
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_resource_id
+									inv !lookup
+										val /main/connectors/_plug_struc
+										val /main/connectors/_plug_AUXF_RESOURCE_ID
+								inv !store
+									reference
+										val /main/connectors/_plug_stream_id
+									inv /main/connectors/_plug_glk_stream_open_resource_uni
+										val /main/connectors/_plug_resource_id
+										val 0
+								inv !ifelse
+									val /main/connectors/_plug_stream_id
+									code
+										inv !store
+											reference
+												inv !lookup
+													val /main/connectors/_plug_struc
+													val /main/connectors/_plug_AUXF_STREAM
+											val /main/connectors/_plug_stream_id
+										inv !store
+											reference
+												inv !lookup
+													val /main/connectors/_plug_struc
+													val /main/connectors/_plug_AUXF_STATUS
+											val /main/connectors/_plug_AUXF_STATUS_IS_OPEN_FOR_READ
+									code
+										inv /main/connectors/_plug_InternalFileIO_Error
+											val /main/connectors/_plug_file_id
+											val "unable to open for reading"
+										inv !return
+											inv !unaryminus
+												val 1
+						inv !if
+							inv !eq
+								inv !lookup
+									val /main/connectors/_plug_struc
+									val /main/connectors/_plug_AUXF_STATUS
+								val /main/connectors/_plug_AUXF_STATUS_IS_ERRONEOUS
+							code
+								inv !return
+									inv !unaryminus
+										val 1
+						inv !store
+							reference
+								val /main/connectors/_plug_stream_id
+							inv !lookup
+								val /main/connectors/_plug_struc
+								val /main/connectors/_plug_AUXF_STREAM
+						inv !if
+							inv !ge
+								val /main/connectors/_plug_at
+								val 0
+							code
+								inv /main/connectors/_plug_glk_stream_set_position
+									val /main/connectors/_plug_stream_id
+									val /main/connectors/_plug_at
+									val /main/connectors/_plug_seekmode_Start
+						inv !return
+							inv /main/connectors/_plug_glk_get_char_stream_uni
+								val /main/connectors/_plug_stream_id
+			package fn380 _function
+				package call _code
+					code
+						inv !plus
+							val /main/connectors/_plug_GPR_NOUN
+							val 2
+			package fn400 _function
+				package call _code
+					code
+						inv !plus
+							inv !plus
+								val /main/connectors/_plug_BLK_BVBITMAP_TEXT
+								val /main/connectors/_plug_BLK_BVBITMAP_LONGBLOCK
+							val 4
+			package fn420 _function
+				package call _code
+					code
+						inv !plus
+							val /main/connectors/_plug_ICOUNT_OBJECT
+							val 32
+			package fn440 _function
+				package call _code
+					code
+						inv !switch
+							inv !metaclass
+								val /main/connectors/_plug_addr
+							code
+								inv !case
+									val 0
+									code
+										inv !return
+											val 0
+								inv !case
+									inv !alternativecase
+										val /main/architectural/Object
+										val /main/architectural/Class
+									code
+										inv !return
+											val 1
+								inv !case
+									val /main/architectural/Routine
+									code
+										inv !return
+											val 2
+								inv !case
+									val /main/architectural/String
+									code
+										inv !return
+											val 3
+			package fn460 _function
+				package call _code
+					code
+						inv /main/connectors/_plug_SayKindValuePair
+							val /main/connectors/_plug_status_window_table_kov
+							val /main/connectors/_plug_status_window_table_value
+			package fn480 _function
+				package call _code
+					code
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_B
+								val 0
+							code
+								inv /main/connectors/_plug_IssueRTP
+									val "DividedByZero"
+									val "You can't divide by zero."
+									val /main/connectors/_plug_BasicInformKitRTPs
+								inv !return
+									val 0
+						inv !return
+							inv !modulo
+								val /main/connectors/_plug_A
+								val /main/connectors/_plug_B
+			package fn500 _function
+				package call _code
+					code
+						inv !if
+							inv !ge
+								val /main/connectors/_plug_col
+								val 100
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_col
+									inv /main/connectors/_plug_TableFindCol
+										val /main/connectors/_plug_tab
+										val /main/connectors/_plug_col
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_col
+								val 0
+							code
+								inv !return
+									val 1
+						inv !if
+							inv !bitwiseand
+								inv !lookup
+									inv !lookup
+										val /main/connectors/_plug_tab
+										val /main/connectors/_plug_col
+									val 1
+								val /main/connectors/_plug_TB_COLUMN_NOBLANKBITS
+							code
+								inv !return
+									val 1
+						inv !postdecrement
+							reference
+								val /main/connectors/_plug_row1
+						inv !store
+							reference
+								val /main/connectors/_plug_at1
+							inv !plus
+								inv !lookup
+									inv !lookup
+										val /main/connectors/_plug_tab
+										val /main/connectors/_plug_col
+									val 2
+								inv !divide
+									val /main/connectors/_plug_row1
+									val 8
+						inv !postdecrement
+							reference
+								val /main/connectors/_plug_row2
+						inv !store
+							reference
+								val /main/connectors/_plug_at2
+							inv !plus
+								inv !lookup
+									inv !lookup
+										val /main/connectors/_plug_tab
+										val /main/connectors/_plug_col
+									val 2
+								inv !divide
+									val /main/connectors/_plug_row2
+									val 8
+						inv !store
+							reference
+								val /main/connectors/_plug_bit1
+							inv !bitwiseand
+								inv !lookupbyte
+									val /main/connectors/_plug_TB_Blanks
+									val /main/connectors/_plug_at1
+								inv !lookupbyte
+									val /main/connectors/_plug_CheckTableEntryIsBlank_LU
+									inv !modulo
+										val /main/connectors/_plug_row1
+										val 8
+						inv !store
+							reference
+								val /main/connectors/_plug_bit2
+							inv !bitwiseand
+								inv !lookupbyte
+									val /main/connectors/_plug_TB_Blanks
+									val /main/connectors/_plug_at2
+								inv !lookupbyte
+									val /main/connectors/_plug_CheckTableEntryIsBlank_LU
+									inv !modulo
+										val /main/connectors/_plug_row2
+										val 8
+						inv !if
+							val /main/connectors/_plug_bit1
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_bit1
+									val 1
+						inv !if
+							val /main/connectors/_plug_bit2
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_bit2
+									val 1
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_bit1
+								val /main/connectors/_plug_bit2
+							code
+								inv !return
+									val 1
+						inv !ifelse
+							val /main/connectors/_plug_bit1
+							code
+								inv !store
+									reference
+										inv !lookupbyte
+											val /main/connectors/_plug_TB_Blanks
+											val /main/connectors/_plug_at1
+									inv !bitwiseand
+										inv !lookupbyte
+											val /main/connectors/_plug_TB_Blanks
+											val /main/connectors/_plug_at1
+										inv !lookupbyte
+											val /main/connectors/_plug_CheckTableEntryIsNonBlank_LU
+											inv !modulo
+												val /main/connectors/_plug_row1
+												val 8
+								inv !store
+									reference
+										inv !lookupbyte
+											val /main/connectors/_plug_TB_Blanks
+											val /main/connectors/_plug_at2
+									inv !bitwiseor
+										inv !lookupbyte
+											val /main/connectors/_plug_TB_Blanks
+											val /main/connectors/_plug_at2
+										inv !lookupbyte
+											val /main/connectors/_plug_CheckTableEntryIsBlank_LU
+											inv !modulo
+												val /main/connectors/_plug_row2
+												val 8
+							code
+								inv !store
+									reference
+										inv !lookupbyte
+											val /main/connectors/_plug_TB_Blanks
+											val /main/connectors/_plug_at1
+									inv !bitwiseor
+										inv !lookupbyte
+											val /main/connectors/_plug_TB_Blanks
+											val /main/connectors/_plug_at1
+										inv !lookupbyte
+											val /main/connectors/_plug_CheckTableEntryIsBlank_LU
+											inv !modulo
+												val /main/connectors/_plug_row1
+												val 8
+								inv !store
+									reference
+										inv !lookupbyte
+											val /main/connectors/_plug_TB_Blanks
+											val /main/connectors/_plug_at2
+									inv !bitwiseand
+										inv !lookupbyte
+											val /main/connectors/_plug_TB_Blanks
+											val /main/connectors/_plug_at2
+										inv !lookupbyte
+											val /main/connectors/_plug_CheckTableEntryIsNonBlank_LU
+											inv !modulo
+												val /main/connectors/_plug_row2
+												val 8
+			package fn520 _function
+				package call _code
+					code
+						inv !return
+							inv /main/connectors/_plug_Table_Sort_cf
+								val /main/connectors/_plug_tab
+								val /main/connectors/_plug_row1
+								val /main/connectors/_plug_row2
+			package fn540 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_cr
+							inv !lookup
+								val /main/connectors/_plug_activity_var_creators
+								val /main/connectors/_plug_av
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_cr
+								val 0
+							code
+								inv !return
+									val 1
+						inv /main/connectors/_plug_Mstack_Create_Frame
+							val /main/connectors/_plug_cr
+							inv !plus
+								val /main/connectors/_plug_av
+								val 10000
+			package fn560 _function
+				package call _code
+					code
+						inv !return
+							val 0
+			package fn580 _function
+				package call _code
+					code
+						inv !if
+							inv !not
+								val /main/connectors/_plug_obj
+							code
+								inv /main/connectors/_plug_LW_Response
+									val 88
+								inv !return
+									val 1
+						inv !push
+							val /main/connectors/_plug_indef_mode
+						inv !push
+							val /main/architectural/self
+						inv !store
+							reference
+								val /main/connectors/_plug_indef_mode
+							val 1
+						inv !store
+							reference
+								val /main/architectural/self
+							val /main/connectors/_plug_obj
+						inv !ifelse
+							inv !propertyvalue
+								val /main/connectors/_plug_OBJECT_TY
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_proper
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_indef_mode
+									val /main/architectural/NULL
+								inv !store
+									reference
+										val /main/connectors/_plug_caps_mode
+									val 1
+								inv /main/connectors/_plug_PSN__
+									val /main/connectors/_plug_obj
+								inv !store
+									reference
+										val /main/connectors/_plug_caps_mode
+									val 0
+							code
+								inv !ifelse
+									inv !and
+										inv !propertyexists
+											val /main/connectors/_plug_OBJECT_TY
+											val /main/connectors/_plug_obj
+											val /main/connectors/_plug_article
+										inv /main/connectors/_plug_TEXT_TY_Compare
+											inv !propertyvalue
+												val /main/connectors/_plug_OBJECT_TY
+												val /main/connectors/_plug_obj
+												val /main/connectors/_plug_article
+											val /main/connectors/_plug_EMPTY_TEXT_VALUE
+									code
+										inv /main/connectors/_plug_TEXT_TY_Say_Capitalised
+											inv !propertyvalue
+												val /main/connectors/_plug_OBJECT_TY
+												val /main/connectors/_plug_obj
+												val /main/connectors/_plug_article
+										inv !print
+											val " "
+										inv /main/connectors/_plug_PSN__
+											val /main/connectors/_plug_obj
+									code
+										inv /main/connectors/_plug_PrefaceByArticle
+											val /main/connectors/_plug_obj
+											val /main/connectors/_plug_CINDEFART_INDEX
+											val 0
+											val 1
+						inv !pull
+							reference
+								val /main/architectural/self
+						inv !pull
+							reference
+								val /main/connectors/_plug_indef_mode
+			package fn600 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_best
+							val 0
+						inv !for
+							inv !store
+								reference
+									val /main/connectors/_plug_txb
+								inv !lookup
+									val /main/connectors/_plug_Flex_Heap
+									val /main/connectors/_plug_BLK_NEXT
+							inv !ne
+								val /main/connectors/_plug_txb
+								val /main/architectural/NULL
+							inv !store
+								reference
+									val /main/connectors/_plug_txb
+								inv !lookup
+									val /main/connectors/_plug_txb
+									val /main/connectors/_plug_BLK_NEXT
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_asize
+									inv /main/connectors/_plug_FlexSize
+										val /main/connectors/_plug_txb
+								inv !ifelse
+									val /main/connectors/_plug_multiple
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_asize
+											inv !minus
+												val /main/connectors/_plug_asize
+												val /main/connectors/_plug_BLK_DATA_MULTI_OFFSET
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_asize
+											inv !minus
+												val /main/connectors/_plug_asize
+												val /main/connectors/_plug_BLK_DATA_OFFSET
+								inv !if
+									inv !gt
+										val /main/connectors/_plug_asize
+										val /main/connectors/_plug_best
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_best
+											val /main/connectors/_plug_asize
+						inv !return
+							val /main/connectors/_plug_best
+			package fn620 _function
+				package call _code
+					code
+						inv !if
+							val /main/connectors/_plug_do_not_indirect
+							code
+								inv !return
+									inv /main/connectors/_plug_BlkValueReadLB
+										val /main/connectors/_plug_from
+										val /main/connectors/_plug_pos
+						inv !return
+							inv /main/connectors/_plug_BlkValueReadSB
+								val /main/connectors/_plug_from
+								val /main/connectors/_plug_pos
+			package fn640 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_sbc_function
+							inv /main/connectors/_plug_ReadKindMetadata
+								val /main/connectors/_plug_to_kind
+								val /main/connectors/_plug_COPY_SHORT_BLOCK_FN_KMF
+						inv !ifelse
+							val /main/connectors/_plug_sbc_function
+							code
+								inv /main/connectors/_plug_sbc_function
+									val /main/connectors/_plug_to_bv
+									val /main/connectors/_plug_from_bv
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_sb_size
+									inv /main/connectors/_plug_ReadKindMetadata
+										val /main/connectors/_plug_to_kind
+										val /main/connectors/_plug_SHORT_BLOCK_SIZE_KMF
+								inv /main/connectors/_plug_BlkValueCopySB
+									val /main/connectors/_plug_to_bv
+									val /main/connectors/_plug_from_bv
+									val /main/connectors/_plug_sb_size
+			package fn660 _function
+				package call _code
+					code
+						inv !return
+							inv /main/connectors/_plug_ReadKindMetadata
+								val /main/connectors/_plug_kind_id
+								val /main/connectors/_plug_ENUMERATION_ARRAY_KMF
+			package fn680 _function
+				package call _code
+					code
+						inv /main/connectors/_plug_BlkValueMassCopyFromArray
+							val /main/connectors/_plug_to_bv
+							val /main/connectors/_plug_from_array
+							val 4
+							val /main/connectors/_plug_no_entries_to_copy
+			package fn700 _function
+				package call _code
+					code
+						inv !if
+							inv !and
+								inv !and
+									val /main/connectors/_plug_txt
+									inv !eq
+										inv !bitwiseand
+											inv !lookup
+												val /main/connectors/_plug_txt
+												val 0
+											val /main/connectors/_plug_BLK_BVBITMAP_LONGBLOCKMASK
+										val 0
+								inv !ofclass
+									inv !lookup
+										val /main/connectors/_plug_txt
+										val 1
+									val /main/architectural/Routine
+							code
+								inv !return
+									val 0
+						inv !return
+							val 1
+			package fn720 _function
+				package call _code
+					code
+						inv !print
+							val "unicode U+"
+						inv /main/connectors/_plug_PrintInBase
+							val /main/connectors/_plug_c
+							val 16
+							val 4
+			package fn740 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_ilen
+							inv /main/connectors/_plug_TEXT_TY_CharacterLength
+								val /main/connectors/_plug_txt
+						inv !if
+							inv !or
+								inv !lt
+									val /main/connectors/_plug_ipos
+									val 0
+								inv !gt
+									val /main/connectors/_plug_ipos
+									val /main/connectors/_plug_ilen
+							code
+								inv !return
+									inv !unaryminus
+										val 1
+						inv !store
+							reference
+								val /main/connectors/_plug_root
+							val /main/connectors/_plug_RE_PACKET_space
+						inv !store
+							reference
+								val /main/connectors/_plug_initial_mode
+							val 0
+						inv !if
+							val /main/connectors/_plug_insens
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_initial_mode
+									val /main/connectors/_plug_CIS_MFLAG
+						inv /main/connectors/_plug_TEXT_TY_RE_Clear_Markers
+							val /main/connectors/_plug_RE_PACKET_space
+						inv !for
+							val 1
+							inv !le
+								val /main/connectors/_plug_ipos
+								val /main/connectors/_plug_ilen
+							inv !postincrement
+								reference
+									val /main/connectors/_plug_ipos
+							code
+								inv !if
+									inv !and
+										inv !and
+											inv !ne
+												inv !lookup
+													val /main/connectors/_plug_RE_PACKET_space
+													val /main/connectors/_plug_RE_DOWN
+												val /main/architectural/NULL
+											inv !eq
+												inv !lookup
+													inv !lookup
+														val /main/connectors/_plug_RE_PACKET_space
+														val /main/connectors/_plug_RE_DOWN
+													val /main/connectors/_plug_RE_CCLASS
+												val /main/connectors/_plug_START_RE_CC
+										inv !gt
+											val /main/connectors/_plug_ipos
+											val 0
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_rv
+											val -1
+										inv !break
+								inv !if
+									inv !gt
+										val /main/connectors/_plug_ipos
+										val 0
+									code
+										inv /main/connectors/_plug_TEXT_TY_RE_EraseConstraints
+											val /main/connectors/_plug_RE_PACKET_space
+								inv !store
+									reference
+										val /main/connectors/_plug_TEXT_TY_RE_RewindCount
+									val 0
+								inv !store
+									reference
+										val /main/connectors/_plug_rv
+									inv /main/connectors/_plug_TEXT_TY_RE_ParseAtPosition
+										val /main/connectors/_plug_ftxt
+										val /main/connectors/_plug_txt
+										val /main/connectors/_plug_ipos
+										val /main/connectors/_plug_ilen
+										val /main/connectors/_plug_RE_PACKET_space
+										val /main/connectors/_plug_initial_mode
+								inv !if
+									inv !ge
+										val /main/connectors/_plug_rv
+										val 0
+									code
+										inv !break
+						inv !ifelse
+							inv !eq
+								val /main/connectors/_plug_rv
+								val -1
+							code
+								inv !store
+									reference
+										inv !lookup
+											val /main/connectors/_plug_root
+											val /main/connectors/_plug_RE_DATA1
+									val -1
+								inv !store
+									reference
+										inv !lookup
+											val /main/connectors/_plug_root
+											val /main/connectors/_plug_RE_DATA2
+									val -1
+							code
+								inv !store
+									reference
+										inv !lookup
+											val /main/connectors/_plug_root
+											val /main/connectors/_plug_RE_DATA1
+									val /main/connectors/_plug_ipos
+								inv !store
+									reference
+										inv !lookup
+											val /main/connectors/_plug_root
+											val /main/connectors/_plug_RE_DATA2
+									inv !plus
+										val /main/connectors/_plug_ipos
+										val /main/connectors/_plug_rv
+						inv !return
+							val /main/connectors/_plug_rv
+			package fn760 _function
+				package call _code
+					code
+						inv !if
+							inv !ne
+								inv /main/connectors/_plug_WeakKindOfPV
+									val /main/connectors/_plug_list
+								val /main/connectors/_plug_LIST_OF_TY
+							code
+								inv !return
+									val 1
+						inv !store
+							reference
+								val /main/connectors/_plug_no_items
+							inv /main/connectors/_plug_PVField
+								val /main/connectors/_plug_list
+								val /main/connectors/_plug_LIST_LENGTH_F
+						inv !store
+							reference
+								val /main/connectors/_plug_bk
+							inv /main/connectors/_plug_KindWeakID
+								inv /main/connectors/_plug_PVField
+									val /main/connectors/_plug_list
+									val /main/connectors/_plug_LIST_ITEM_KOV_F
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_format
+								val 1
+							code
+								inv !print
+									val "{"
+						inv !for
+							inv !store
+								reference
+									val /main/connectors/_plug_i
+								val 0
+							inv !lt
+								val /main/connectors/_plug_i
+								val /main/connectors/_plug_no_items
+							inv !postincrement
+								reference
+									val /main/connectors/_plug_i
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_v
+									inv /main/connectors/_plug_PVField
+										val /main/connectors/_plug_list
+										inv !plus
+											val /main/connectors/_plug_i
+											val /main/connectors/_plug_LIST_ITEM_BASE
+								inv !switch
+									val /main/connectors/_plug_format
+									code
+										inv !case
+											val 2
+											code
+												inv /main/connectors/_plug_DefArt
+													val /main/connectors/_plug_v
+										inv !case
+											val 3
+											code
+												inv /main/connectors/_plug_IndefArt
+													val /main/connectors/_plug_v
+										inv !default
+											code
+												inv !ifelse
+													inv !eq
+														val /main/connectors/_plug_bk
+														val /main/connectors/_plug_LIST_OF_TY
+													code
+														inv /main/connectors/_plug_LIST_OF_TY_Say
+															val /main/connectors/_plug_v
+															val 1
+													code
+														inv !ifelse
+															inv !and
+																inv !eq
+																	val /main/connectors/_plug_bk
+																	val /main/connectors/_plug_TEXT_TY
+																inv !eq
+																	val /main/connectors/_plug_format
+																	val 1
+															code
+																inv !print
+																	val "\""
+																inv /main/connectors/_plug_SayKindValuePair
+																	val /main/connectors/_plug_bk
+																	val /main/connectors/_plug_v
+																inv !print
+																	val "\""
+															code
+																inv /main/connectors/_plug_SayKindValuePair
+																	val /main/connectors/_plug_bk
+																	val /main/connectors/_plug_v
+								inv !if
+									inv !lt
+										val /main/connectors/_plug_i
+										inv !minus
+											val /main/connectors/_plug_no_items
+											val 2
+									code
+										inv !print
+											val ", "
+								inv !if
+									inv !eq
+										val /main/connectors/_plug_i
+										inv !minus
+											val /main/connectors/_plug_no_items
+											val 2
+									code
+										inv !ifelse
+											inv !eq
+												val /main/connectors/_plug_format
+												val 1
+											code
+												inv !print
+													val ", "
+											code
+												inv !if
+													val /main/connectors/_plug_BasicInformKit`SERIAL_COMMA_CFGF
+													code
+														inv !if
+															inv !ne
+																val /main/connectors/_plug_no_items
+																val 2
+															code
+																inv !print
+																	val ","
+												inv /main/connectors/_plug_LW_Response
+													val 67
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_format
+								val 1
+							code
+								inv !print
+									val "}"
+						inv !store
+							reference
+								val /main/connectors/_plug_prior_named_list
+							val /main/connectors/_plug_no_items
+						inv !store
+							reference
+								val /main/connectors/_plug_prior_named_list_gender
+							val -1
+			package fn780 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_kind
+							inv /main/connectors/_plug_PVField
+								val /main/connectors/_plug_comb
+								val /main/connectors/_plug_COMBINATION_KIND_F
+						inv !store
+							reference
+								val /main/connectors/_plug_no_items
+							inv /main/connectors/_plug_KindConstructorArity
+								val /main/connectors/_plug_kind
+						inv !for
+							inv !store
+								reference
+									val /main/connectors/_plug_i
+								val 0
+							inv !lt
+								val /main/connectors/_plug_i
+								val /main/connectors/_plug_no_items
+							inv !postincrement
+								reference
+									val /main/connectors/_plug_i
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_bk
+									inv /main/connectors/_plug_KindConstructorTerm
+										val /main/connectors/_plug_kind
+										val /main/connectors/_plug_i
+								inv !if
+									inv /main/connectors/_plug_KindConformsTo_POINTER_VALUE_TY
+										val /main/connectors/_plug_bk
+									code
+										inv /main/connectors/_plug_DestroyPV
+											inv /main/connectors/_plug_PVField
+												val /main/connectors/_plug_comb
+												inv !plus
+													val /main/connectors/_plug_i
+													val /main/connectors/_plug_COMBINATION_ITEM_BASE
+			package fn800 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_filled
+							inv /main/connectors/_plug_PVField
+								val /main/connectors/_plug_rel
+								val /main/connectors/_plug_RRV_FILLED
+						inv !if
+							val /main/connectors/_plug_filled
+							code
+								inv /main/connectors/_plug_IssueRTP
+									val "ChangedImmutableRelation"
+									val "This change of the relation's nature is impossible in play."
+									val /main/connectors/_plug_BasicInformKitRTPs
+								inv !return
+									val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_kind_id
+							inv /main/connectors/_plug_PVField
+								val /main/connectors/_plug_rel
+								val /main/connectors/_plug_RRV_KIND
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_val
+								inv !alternative
+									inv !alternative
+										val /main/connectors/_plug_RRVAL_EQUIV
+										val /main/connectors/_plug_RRVAL_SYM_V_TO_V
+									val /main/connectors/_plug_RRVAL_SYM_O_TO_O
+							code
+								inv !if
+									inv !ne
+										inv /main/connectors/_plug_KindConstructorTerm
+											val /main/connectors/_plug_kind_id
+											val 0
+										inv /main/connectors/_plug_KindConstructorTerm
+											val /main/connectors/_plug_kind_id
+											val 1
+									code
+										inv /main/connectors/_plug_IssueRTP
+											val "ChangedImmutableRelation"
+											val "This change of the relation's nature is impossible in play."
+											val /main/connectors/_plug_BasicInformKitRTPs
+										inv !return
+											val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_cur
+							inv /main/connectors/_plug_PVField
+								val /main/connectors/_plug_rel
+								val /main/connectors/_plug_RRV_HANDLER
+						inv !switch
+							val /main/connectors/_plug_val
+							code
+								inv !case
+									val /main/connectors/_plug_RRVAL_V_TO_V
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_handler
+											inv /main/connectors/_plug_ChooseRelationHandler
+												val /main/connectors/_plug_kind_id
+												val 0
+								inv !case
+									val /main/connectors/_plug_RRVAL_V_TO_O
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_handler
+											val /main/connectors/_plug_HashTableRelationHandler
+								inv !case
+									val /main/connectors/_plug_RRVAL_O_TO_V
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_handler
+											val /main/connectors/_plug_ReversedHashTableRelationHandler
+								inv !case
+									val /main/connectors/_plug_RRVAL_O_TO_O
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_handler
+											val /main/connectors/_plug_TwoInOneHashTableRelationHandler
+								inv !case
+									val /main/connectors/_plug_RRVAL_EQUIV
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_handler
+											val /main/connectors/_plug_EquivHashTableRelationHandler
+								inv !case
+									val /main/connectors/_plug_RRVAL_SYM_V_TO_V
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_handler
+											inv /main/connectors/_plug_ChooseRelationHandler
+												val /main/connectors/_plug_kind_id
+												val 1
+								inv !case
+									val /main/connectors/_plug_RRVAL_SYM_O_TO_O
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_handler
+											val /main/connectors/_plug_Sym2in1HashTableRelationHandler
+								inv !default
+									code
+										inv /main/connectors/_plug_IssueRTP
+											val "ChangedImmutableRelation"
+											val "This change of the relation's nature is impossible in play."
+											val /main/connectors/_plug_BasicInformKitRTPs
+										inv !return
+											val 0
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_cur
+								val /main/connectors/_plug_handler
+							code
+								inv !return
+									val 1
+						inv !ifelse
+							inv !eq
+								val /main/connectors/_plug_cur
+								val /main/connectors/_plug_TwoInOneHashTableRelationHandler
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_ext
+									inv !plus
+										inv /main/connectors/_plug_PVField
+											val /main/connectors/_plug_rel
+											val /main/connectors/_plug_RRV_STORAGE
+										val 1
+								inv /main/connectors/_plug_SetPVFieldCapacity
+									val /main/connectors/_plug_rel
+									inv !plus
+										val /main/connectors/_plug_RRV_DATA_BASE
+										inv !times
+											val 3
+											val /main/connectors/_plug_ext
+							code
+								inv !if
+									inv !eq
+										val /main/connectors/_plug_handler
+										val /main/connectors/_plug_TwoInOneHashTableRelationHandler
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_ext
+											inv !plus
+												inv /main/connectors/_plug_PVField
+													val /main/connectors/_plug_rel
+													val /main/connectors/_plug_RRV_STORAGE
+												val 1
+										inv /main/connectors/_plug_SetPVFieldCapacity
+											val /main/connectors/_plug_rel
+											inv !plus
+												val /main/connectors/_plug_RRV_DATA_BASE
+												inv !times
+													val 4
+													val /main/connectors/_plug_ext
+						inv /main/connectors/_plug_WritePVField
+							val /main/connectors/_plug_rel
+							val /main/connectors/_plug_RRV_HANDLER
+							val /main/connectors/_plug_handler
+			package fn820 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_filled
+							inv /main/connectors/_plug_PVField
+								val /main/connectors/_plug_rel
+								val /main/connectors/_plug_RRV_FILLED
+						inv !store
+							reference
+								val /main/connectors/_plug_ext
+							inv !plus
+								inv /main/connectors/_plug_PVField
+									val /main/connectors/_plug_rel
+									val /main/connectors/_plug_RRV_STORAGE
+								val 1
+						inv !if
+							inv !ge
+								val /main/connectors/_plug_filled
+								inv !times
+									inv !minus
+										val /main/connectors/_plug_ext
+										val /main/connectors/_plug_filled
+									val /main/connectors/_plug_RRP_CROWDED_IS
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_temp
+									inv /main/connectors/_plug_FlexAllocate
+										inv !times
+											val /main/connectors/_plug_ext
+											inv !times
+												val 4
+												val /main/architectural/WORDSIZE
+										val /main/connectors/_plug_TEXT_TY
+										inv !plus
+											val /main/connectors/_plug_BLK_FLAG_WORD
+											val /main/connectors/_plug_BLK_FLAG_MULTIPLE
+								inv !for
+									inv !store
+										reference
+											val /main/connectors/_plug_i
+										val 0
+									inv !lt
+										val /main/connectors/_plug_i
+										inv !times
+											val /main/connectors/_plug_ext
+											val 4
+									inv !postincrement
+										reference
+											val /main/connectors/_plug_i
+									code
+										inv /main/connectors/_plug_InitialisePVLongBlockField
+											val /main/connectors/_plug_temp
+											val /main/connectors/_plug_i
+											inv /main/connectors/_plug_PVField
+												val /main/connectors/_plug_rel
+												inv !plus
+													val /main/connectors/_plug_RRV_DATA_BASE
+													val /main/connectors/_plug_i
+								inv !ifelse
+									inv !ge
+										val /main/connectors/_plug_ext
+										val /main/connectors/_plug_RRP_LARGE_IS
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_newext
+											inv !times
+												val /main/connectors/_plug_ext
+												val /main/connectors/_plug_RRP_RESIZE_LARGE
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_newext
+											inv !times
+												val /main/connectors/_plug_ext
+												val /main/connectors/_plug_RRP_RESIZE_SMALL
+								inv /main/connectors/_plug_SetPVFieldCapacity
+									val /main/connectors/_plug_rel
+									inv !plus
+										val /main/connectors/_plug_RRV_DATA_BASE
+										inv !times
+											val /main/connectors/_plug_newext
+											val 4
+								inv /main/connectors/_plug_WritePVField
+									val /main/connectors/_plug_rel
+									val /main/connectors/_plug_RRV_STORAGE
+									inv !minus
+										val /main/connectors/_plug_newext
+										val 1
+								inv /main/connectors/_plug_WritePVField
+									val /main/connectors/_plug_rel
+									val /main/connectors/_plug_RRV_FILLED
+									inv /main/connectors/_plug_PVField
+										val /main/connectors/_plug_rel
+										val /main/connectors/_plug_RRV_USED
+								inv !for
+									inv !store
+										reference
+											val /main/connectors/_plug_i
+										val 0
+									inv !lt
+										val /main/connectors/_plug_i
+										inv !times
+											val /main/connectors/_plug_newext
+											val 4
+									inv !postincrement
+										reference
+											val /main/connectors/_plug_i
+									code
+										inv /main/connectors/_plug_WritePVField
+											val /main/connectors/_plug_rel
+											inv !plus
+												val /main/connectors/_plug_RRV_DATA_BASE
+												val /main/connectors/_plug_i
+											val 0
+								inv !store
+									reference
+										val /main/connectors/_plug_kind_id
+									inv /main/connectors/_plug_PVField
+										val /main/connectors/_plug_rel
+										val /main/connectors/_plug_RRV_KIND
+								inv !store
+									reference
+										val /main/connectors/_plug_kx
+									inv /main/connectors/_plug_KindConstructorTerm
+										val /main/connectors/_plug_kind_id
+										val 0
+								inv !store
+									reference
+										val /main/connectors/_plug_ky
+									inv /main/connectors/_plug_KindConstructorTerm
+										val /main/connectors/_plug_kind_id
+										val 1
+								inv !for
+									inv !store
+										reference
+											val /main/connectors/_plug_i
+										val 0
+									inv !lt
+										val /main/connectors/_plug_i
+										val /main/connectors/_plug_ext
+									inv !postincrement
+										reference
+											val /main/connectors/_plug_i
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_F
+											inv /main/connectors/_plug_PVLongBlockField
+												val /main/connectors/_plug_temp
+												inv !times
+													val 4
+													val /main/connectors/_plug_i
+										inv !if
+											inv !or
+												inv !eq
+													val /main/connectors/_plug_F
+													val 0
+												inv !bitwiseand
+													val /main/connectors/_plug_F
+													val /main/connectors/_plug_RRF_DELETED
+											code
+												inv !continue
+										inv !store
+											reference
+												val /main/connectors/_plug_E
+											inv /main/connectors/_plug_PVLongBlockField
+												val /main/connectors/_plug_temp
+												inv !plus
+													inv !times
+														val 4
+														val /main/connectors/_plug_i
+													val 1
+										inv !store
+											reference
+												val /main/connectors/_plug_X
+											inv /main/connectors/_plug_PVLongBlockField
+												val /main/connectors/_plug_temp
+												inv !plus
+													inv !times
+														val 4
+														val /main/connectors/_plug_i
+													val 2
+										inv !store
+											reference
+												val /main/connectors/_plug_Y
+											inv /main/connectors/_plug_PVLongBlockField
+												val /main/connectors/_plug_temp
+												inv !plus
+													inv !times
+														val 4
+														val /main/connectors/_plug_i
+													val 3
+										inv !ifelse
+											inv !bitwiseand
+												val /main/connectors/_plug_F
+												val /main/connectors/_plug_RRF_ENTKEYX
+											code
+												inv !store
+													reference
+														val /main/connectors/_plug_at
+													inv /main/connectors/_plug_TwoInOneLookUp
+														val /main/connectors/_plug_rel
+														val /main/connectors/_plug_kx
+														val /main/connectors/_plug_E
+														val /main/connectors/_plug_RRF_ENTKEYX
+											code
+												inv !store
+													reference
+														val /main/connectors/_plug_at
+													inv /main/connectors/_plug_TwoInOneLookUp
+														val /main/connectors/_plug_rel
+														val /main/connectors/_plug_ky
+														val /main/connectors/_plug_E
+														val /main/connectors/_plug_RRF_ENTKEYY
+										inv !if
+											inv !ge
+												val /main/connectors/_plug_at
+												val 0
+											code
+												inv !print
+													val "*** Duplicate entry while resizing ***\n"
+												inv !return
+													val 0
+										inv !store
+											reference
+												val /main/connectors/_plug_at
+											inv !bitwisenot
+												val /main/connectors/_plug_at
+										inv /main/connectors/_plug_WritePVField
+											val /main/connectors/_plug_rel
+											inv !plus
+												val /main/connectors/_plug_RRV_DATA_BASE
+												inv !times
+													val 4
+													val /main/connectors/_plug_at
+											val /main/connectors/_plug_F
+										inv /main/connectors/_plug_WritePVField
+											val /main/connectors/_plug_rel
+											inv !plus
+												inv !plus
+													val /main/connectors/_plug_RRV_DATA_BASE
+													inv !times
+														val 4
+														val /main/connectors/_plug_at
+												val 1
+											val /main/connectors/_plug_E
+										inv /main/connectors/_plug_WritePVField
+											val /main/connectors/_plug_rel
+											inv !plus
+												inv !plus
+													val /main/connectors/_plug_RRV_DATA_BASE
+													inv !times
+														val 4
+														val /main/connectors/_plug_at
+												val 2
+											val /main/connectors/_plug_X
+										inv /main/connectors/_plug_WritePVField
+											val /main/connectors/_plug_rel
+											inv !plus
+												inv !plus
+													val /main/connectors/_plug_RRV_DATA_BASE
+													inv !times
+														val 4
+														val /main/connectors/_plug_at
+												val 3
+											val /main/connectors/_plug_Y
+								inv /main/connectors/_plug_FlexFree
+									val /main/connectors/_plug_temp
+			package fn840 _function
+				package call _code
+					code
+						inv /main/connectors/_plug_IssueRTP
+							val "RelationUsedOutsideDomain"
+							val "Used a relation with something outside its domain"
+							val /main/connectors/_plug_BasicInformKitRTPs
+						inv !print
+							val "*** Use of "
+						inv /main/connectors/_plug_DefArt
+							val /main/connectors/_plug_obj1
+						inv !print
+							val " violates '"
+						inv !printstring
+							inv /main/connectors/_plug_RlnGetF
+								val /main/connectors/_plug_relation
+								val /main/connectors/_plug_RR_DESCRIPTION
+						inv !print
+							val "'.\n"
+						inv !return
+							val 1
+			package fn860 _function
+				package call _code
+					code
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_K
+								val /main/connectors/_plug_OBJECT_TY
+							code
+								inv !if
+									inv !eq
+										val /main/connectors/_plug_obj
+										val 0
+									code
+										inv !if
+											val /main/connectors/_plug_issue_rtp
+											code
+												inv /main/connectors/_plug_IssueRTP
+													val "PropertyOfNothing"
+													val "Attempt to use a property of nothing."
+													val /main/connectors/_plug_BasicInformKitRTPs
+												inv !print
+													val "*** Since the nothing object has no properties, its \""
+												inv /main/connectors/_plug_PrintPropertyName
+													val /main/connectors/_plug_q
+												inv !print
+													val "\" can't be used.\n"
+										inv !return
+											val 0
+								inv !if
+									inv /main/connectors/_plug_ScanPropertyMetadata
+										val /main/connectors/_plug_obj
+										val /main/connectors/_plug_q
+										val 4
+									code
+										inv !jump
+											lab .PermissionFound
+								inv !if
+									inv !propertyexists
+										val /main/connectors/_plug_OBJECT_TY
+										val /main/connectors/_plug_obj
+										val /main/connectors/_plug_KD_Count
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_l
+											inv !propertyvalue
+												val /main/connectors/_plug_OBJECT_TY
+												val /main/connectors/_plug_obj
+												val /main/connectors/_plug_KD_Count
+										inv !while
+											inv !gt
+												val /main/connectors/_plug_l
+												val 0
+											code
+												inv !store
+													reference
+														val /main/connectors/_plug_a
+													inv !times
+														val /main/connectors/_plug_l
+														val 2
+												inv !if
+													inv /main/connectors/_plug_ScanPropertyMetadata
+														inv !lookup
+															val /main/connectors/_plug_KindHierarchy
+															val /main/connectors/_plug_a
+														val /main/connectors/_plug_q
+														val 4
+													code
+														inv !jump
+															lab .PermissionFound
+												inv !store
+													reference
+														val /main/connectors/_plug_l
+													inv !lookup
+														val /main/connectors/_plug_KindHierarchy
+														inv !plus
+															val /main/connectors/_plug_a
+															val 1
+								inv !if
+									inv /main/connectors/_plug_ScanPropertyMetadata
+										val /main/connectors/_plug_K0_kind
+										val /main/connectors/_plug_q
+										val 4
+									code
+										inv !jump
+											lab .PermissionFound
+								.Unprovided
+								inv !if
+									val /main/connectors/_plug_issue_rtp
+									code
+										inv /main/connectors/_plug_IssueRTP
+											val "UnprovidedProperty"
+											val "Attempt to use a property without permission."
+											val /main/connectors/_plug_BasicInformKitRTPs
+										inv !print
+											val "*** Since "
+										inv /main/connectors/_plug_DefArt
+											val /main/connectors/_plug_obj
+										inv !print
+											val " is not allowed the property \""
+										inv /main/connectors/_plug_PrintPropertyName
+											val /main/connectors/_plug_q
+										inv !print
+											val "\", it can't be used.\n"
+								inv !return
+									val 0
+						.PermissionFound
+						inv !if
+							inv !propertyexists
+								val /main/connectors/_plug_K
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_q
+							code
+								inv !return
+									val 1
+						inv !if
+							val /main/connectors/_plug_issue_rtp
+							code
+								inv /main/connectors/_plug_IssueRTP
+									val "UnsetProperty"
+									val "Attempt to use a property with no value."
+									val /main/connectors/_plug_BasicInformKitRTPs
+								inv !print
+									val "*** Although "
+								inv /main/connectors/_plug_DefArt
+									val /main/connectors/_plug_obj
+								inv !print
+									val " is allowed to have the property \""
+								inv /main/connectors/_plug_PrintPropertyName
+									val /main/connectors/_plug_q
+								inv !print
+									val "\", no value was ever given.\n"
+						inv !return
+							val 0
+			package fn880 _function
+				package call _code
+					code
+						val /main/connectors/_plug_DEFART_PK
+			package fn900 _function
+				package call _code
+					code
+						inv !return
+							inv !lookup
+								val /main/connectors/_plug_parse
+								inv !minus
+									inv !times
+										val /main/connectors/_plug_wordnum
+										val 3
+									val 1
+			package fn920 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_indef_mode
+							val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_indef_type
+							val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_indef_wanted
+							val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_indef_guess_p
+							val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_indef_possambig
+							val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_indef_owner
+							val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_indef_cases
+							val 4095
+						inv !store
+							reference
+								val /main/connectors/_plug_indef_nspec_at
+							val 0
+			package fn940 _function
+				package call _code
+					code
+						.MFiltl
+						inv !store
+							reference
+								val /main/connectors/_plug_i
+							inv !lookup
+								val /main/connectors/_plug_multiple_object
+								val 0
+						inv !for
+							inv !store
+								reference
+									val /main/connectors/_plug_j
+								val 1
+							inv !le
+								val /main/connectors/_plug_j
+								val /main/connectors/_plug_i
+							inv !postincrement
+								reference
+									val /main/connectors/_plug_j
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_o
+									inv !lookup
+										val /main/connectors/_plug_multiple_object
+										val /main/connectors/_plug_j
+								inv !if
+									inv !not
+										inv !propertyvalue
+											val /main/connectors/_plug_OBJECT_TY
+											val /main/connectors/_plug_o
+											val /main/connectors/_plug_attr
+									code
+										inv /main/connectors/_plug_MultiSub
+											val /main/connectors/_plug_o
+										inv !jump
+											lab .MFiltl
+			package fn960 _function
+				package call _code
+					code
+						inv /main/connectors/_plug_PronounNotice
+							val /main/connectors/_plug_obj
+			package fn980 _function
+				package call _code
+					code
+						inv !if
+							inv !gt
+								val /main/connectors/_plug_wn
+								val /main/connectors/_plug_num_words
+							code
+								inv !return
+									val /main/connectors/_plug_GPR_FAIL
+						inv !store
+							reference
+								val /main/connectors/_plug_firstwd
+							val /main/connectors/_plug_wn
+						inv !store
+							reference
+								val /main/connectors/_plug_buf
+							inv /main/connectors/_plug_WordAddress
+								val /main/connectors/_plug_wn
+						inv !store
+							reference
+								val /main/connectors/_plug_bufend
+							val /main/connectors/_plug_buf
+						inv !store
+							reference
+								val /main/connectors/_plug_lastchar
+							val 0
+						inv !while
+							inv !le
+								val /main/connectors/_plug_wn
+								val /main/connectors/_plug_num_words
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_newstart
+									inv /main/connectors/_plug_WordAddress
+										val /main/connectors/_plug_wn
+								inv !if
+									inv !ne
+										val /main/connectors/_plug_newstart
+										val /main/connectors/_plug_bufend
+									code
+										inv !if
+											inv !and
+												inv !ne
+													val /main/connectors/_plug_lastchar
+													inv !alternative
+														inv !alternative
+															inv !alternative
+																val 42
+																val 120
+															val 88
+														val 215
+												inv !ne
+													inv !lookup
+														val /main/connectors/_plug_newstart
+														val 0
+													inv !alternative
+														inv !alternative
+															inv !alternative
+																val 42
+																val 120
+															val 88
+														val 215
+											code
+												inv !break
+								inv !store
+									reference
+										val /main/connectors/_plug_newlen
+									inv /main/connectors/_plug_WordLength
+										val /main/connectors/_plug_wn
+								inv !for
+									inv !store
+										reference
+											val /main/connectors/_plug_ix
+										val 0
+									inv !lt
+										val /main/connectors/_plug_ix
+										val /main/connectors/_plug_newlen
+									inv !postincrement
+										reference
+											val /main/connectors/_plug_ix
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_ch
+											inv !lookup
+												val /main/connectors/_plug_newstart
+												val /main/connectors/_plug_ix
+										inv !if
+											inv !not
+												inv !or
+													inv !and
+														inv !ge
+															val /main/connectors/_plug_ch
+															val 48
+														inv !le
+															val /main/connectors/_plug_ch
+															val 57
+													inv !eq
+														val /main/connectors/_plug_ch
+														inv !alternative
+															inv !alternative
+																inv !alternative
+																	inv !alternative
+																		inv !alternative
+																			inv !alternative
+																				inv !alternative
+																					inv !alternative
+																						inv !alternative
+																							val 45
+																							val 43
+																						val 69
+																					val 101
+																				val 46
+																			val 120
+																		val 88
+																	val 42
+																val 215
+															val 94
+											code
+												inv !break
+								inv !if
+									inv !lt
+										val /main/connectors/_plug_ix
+										val /main/connectors/_plug_newlen
+									code
+										inv !break
+								inv !store
+									reference
+										val /main/connectors/_plug_bufend
+									inv !plus
+										val /main/connectors/_plug_newstart
+										inv !times
+											val /main/connectors/_plug_newlen
+											val /main/architectural/WORDSIZE
+								inv !postincrement
+									reference
+										val /main/connectors/_plug_wn
+								inv !store
+									reference
+										val /main/connectors/_plug_lastchar
+									inv !lookup
+										inv !minus
+											val /main/connectors/_plug_bufend
+											val /main/architectural/WORDSIZE
+										val 0
+								inv !store
+									reference
+										val /main/connectors/_plug_lastwasdot
+									inv !and
+										inv !eq
+											val /main/connectors/_plug_newlen
+											val 1
+										inv !eq
+											val /main/connectors/_plug_lastchar
+											val 46
+						inv !if
+							inv !and
+								inv !gt
+									val /main/connectors/_plug_wn
+									val /main/connectors/_plug_firstwd
+								val /main/connectors/_plug_lastwasdot
+							code
+								inv !postdecrement
+									reference
+										val /main/connectors/_plug_wn
+								inv !store
+									reference
+										val /main/connectors/_plug_bufend
+									inv !minus
+										val /main/connectors/_plug_bufend
+										val /main/architectural/WORDSIZE
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_wn
+								val /main/connectors/_plug_firstwd
+							code
+								inv !return
+									val /main/connectors/_plug_GPR_FAIL
+						inv !store
+							reference
+								val /main/connectors/_plug_parsed_number
+							inv /main/connectors/_plug_FloatParse
+								val /main/connectors/_plug_buf
+								inv !divide
+									inv !minus
+										val /main/connectors/_plug_bufend
+										val /main/connectors/_plug_buf
+									val /main/architectural/WORDSIZE
+								val 1
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_parsed_number
+								val /main/connectors/_plug_FLOAT_NAN
+							code
+								inv !return
+									val /main/connectors/_plug_GPR_FAIL
+						inv !return
+							val /main/connectors/_plug_GPR_NUMBER
+			package fn1000 _function
+				package call _code
+					code
+						inv !store
+							reference
+								inv !lookup
+									val /main/connectors/_plug_DirectorMiniPool
+									val 0
+							val /main/connectors/_plug_subject
+						inv !return
+							inv /main/connectors/_plug_DirectorBeatRelevantTo
+								val /main/connectors/_plug_db
+								val /main/connectors/_plug_DirectorMiniPool
+			package fn1020 _function
+				package call _code
+					code
+						inv !if
+							inv !or
+								inv !le
+									val /main/connectors/_plug_dc
+									val 0
+								inv !gt
+									val /main/connectors/_plug_dc
+									val /main/connectors/_plug_NO_DIALOGUE_CHOICES
+							code
+								inv !return
+									val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_chdata
+							inv !lookup
+								val /main/connectors/_plug_TableOfDialogueChoices
+								val /main/connectors/_plug_dc
+						inv !return
+							inv !lookup
+								val /main/connectors/_plug_chdata
+								val /main/connectors/_plug_STATE_DCMETADATA
+			package fn1040 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_director_is_paused_for_command
+							val 0
+						inv !return
+							inv /main/connectors/_plug_DirectorDetectActionChoice
+								val /main/connectors/_plug_BEFORE_DSEL
+			package fn1060 _function
+				package call _code
+					code
+						inv !plus
+							val /main/connectors/_plug_NO_PAST_TENSE_ACTIONS
+							val 1
+			package fn1080 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_lightflag
+							inv /main/connectors/_plug_OffersLight
+								inv !parent
+									val /main/connectors/_plug_player
+						inv !ifelse
+							val /main/connectors/_plug_lightflag
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_location
+									val /main/connectors/_plug_real_location
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_location
+									val /main/connectors/_plug_thedark
+						inv !return
+							val 0
+			package fn1100 _function
+				package call _code
+					code
+						inv !if
+							inv !not
+								inv !or
+									inv !ofclass
+										val /main/connectors/_plug_o
+										val /main/connectors/_plug_K5_container
+									inv !ofclass
+										val /main/connectors/_plug_o
+										val /main/connectors/_plug_K6_supporter
+							code
+								inv !return
+									val 0
+						inv !if
+							inv !and
+								inv !and
+									inv !propertyvalue
+										val /main/connectors/_plug_OBJECT_TY
+										val /main/connectors/_plug_o
+										val /main/connectors/_plug_container
+									inv !not
+										inv !propertyvalue
+											val /main/connectors/_plug_OBJECT_TY
+											val /main/connectors/_plug_o
+											val /main/connectors/_plug_open
+								inv !not
+									inv !propertyvalue
+										val /main/connectors/_plug_OBJECT_TY
+										val /main/connectors/_plug_o
+										val /main/connectors/_plug_transparent
+							code
+								inv !return
+									val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !child
+								val /main/connectors/_plug_o
+						inv !while
+							val /main/connectors/_plug_x
+							code
+								inv !if
+									inv !and
+										inv !not
+											inv !propertyvalue
+												val /main/connectors/_plug_OBJECT_TY
+												val /main/connectors/_plug_x
+												val /main/connectors/_plug_concealed
+										inv !not
+											inv /main/connectors/_plug_TestConcealment
+												val /main/connectors/_plug_o
+												val /main/connectors/_plug_x
+									code
+										inv !return
+											val 1
+								inv !store
+									reference
+										val /main/connectors/_plug_x
+									inv !sibling
+										val /main/connectors/_plug_x
+						inv !return
+							val 0
+			package fn1120 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_player
+							val /main/connectors/_plug_selfobj
+						inv !store
+							reference
+								val /main/connectors/_plug_player_to_be
+							inv !lookup
+								val /main/connectors/_plug_InitialSituation
+								val /main/connectors/_plug_PLAYER_OBJECT_INIS
+						inv !store
+							reference
+								val /main/connectors/_plug_location
+							inv /main/connectors/_plug_LocationOf
+								val /main/connectors/_plug_player_to_be
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_location
+								val 0
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_location
+									inv !lookup
+										val /main/connectors/_plug_InitialSituation
+										val /main/connectors/_plug_START_ROOM_INIS
+								inv !ifelse
+									inv !lookup
+										val /main/connectors/_plug_InitialSituation
+										val /main/connectors/_plug_START_OBJECT_INIS
+									code
+										inv !move
+											val /main/connectors/_plug_player_to_be
+											inv !lookup
+												val /main/connectors/_plug_InitialSituation
+												val /main/connectors/_plug_START_OBJECT_INIS
+									code
+										inv !move
+											val /main/connectors/_plug_player_to_be
+											val /main/connectors/_plug_location
+						inv !ifelse
+							inv !ne
+								val /main/connectors/_plug_player_to_be
+								val /main/connectors/_plug_player
+							code
+								inv !remove
+									val /main/connectors/_plug_selfobj
+								inv /main/connectors/_plug_ChangePlayer
+									val /main/connectors/_plug_player_to_be
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_real_location
+									val /main/connectors/_plug_location
+								inv /main/connectors/_plug_SilentlyConsiderLight
+						inv /main/connectors/_plug_NOTE_OBJECT_ACQUISITIONS_R
+						inv /main/connectors/_plug_MoveFloatingObjects
+						inv !store
+							reference
+								val /main/connectors/_plug_actor
+							val /main/connectors/_plug_player
+						inv !store
+							reference
+								val /main/connectors/_plug_act_requester
+							val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_actors_location
+							val /main/connectors/_plug_real_location
+						inv !store
+							reference
+								val /main/connectors/_plug_action
+							val /main/connectors/_plug_##Wait
+						inv !store
+							reference
+								inv !lookup
+									val /main/connectors/_plug_InitialSituation
+									val /main/connectors/_plug_DONE_INIS
+							val 1
+						inv !return
+							val 0
+			package fn1140 _function
+				package call _code
+					code
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_fa
+								val -1
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_fa
+									val /main/connectors/_plug_action
+						inv !store
+							reference
+								val /main/connectors/_plug_t
+							val 1
+						inv !while
+							inv !le
+								val /main/connectors/_plug_t
+								inv !lookup
+									val /main/connectors/_plug_ActionData
+									val 0
+							code
+								inv !if
+									inv !eq
+										val /main/connectors/_plug_fa
+										inv !lookup
+											val /main/connectors/_plug_ActionData
+											val /main/connectors/_plug_t
+									code
+										inv !return
+											val /main/connectors/_plug_t
+								inv !store
+									reference
+										val /main/connectors/_plug_t
+									inv !plus
+										val /main/connectors/_plug_t
+										val /main/connectors/_plug_AD_RECORD_SIZE
+						inv !return
+							val 0
+			package fn1160 _function
+				package call _code
+					code
+						inv !if
+							val /main/connectors/_plug_act_requester
+							code
+								inv !return
+									val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_at
+							inv /main/connectors/_plug_FindAction
+								val -1
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_at
+								val 0
+							code
+								inv !return
+									val 0
+						inv !store
+							reference
+								val /main/connectors/_plug_mask
+							inv !lookup
+								val /main/connectors/_plug_ActionData
+								inv !plus
+									val /main/connectors/_plug_at
+									val /main/connectors/_plug_AD_REQUIREMENTS
+						inv !if
+							inv !and
+								inv !and
+									inv !bitwiseand
+										val /main/connectors/_plug_mask
+										val /main/connectors/_plug_TOUCH_NOUN_ABIT
+									val /main/connectors/_plug_noun
+								inv !ne
+									val /main/connectors/_plug_inp1
+									val 1
+							code
+								inv !if
+									inv !ofclass
+										val /main/connectors/_plug_noun
+										val /main/connectors/_plug_K3_direction
+									code
+										inv /main/connectors/_plug_RulebookFails
+										inv !store
+											reference
+												val /main/connectors/_plug_reason_the_action_failed
+											val /main/connectors/_plug_BASIC_ACCESSIBILITY_R
+										inv !if
+											inv !ne
+												val /main/connectors/_plug_actor
+												val /main/connectors/_plug_player
+											code
+												inv !return
+													val 1
+										inv /main/connectors/_plug_BASIC_ACCESSIBILITY_RM
+											val 65
+										inv !print
+											val "\n"
+										inv /main/connectors/_plug_RulebookFails
+										inv !store
+											reference
+												val /main/connectors/_plug_reason_the_action_failed
+											val /main/connectors/_plug_BASIC_ACCESSIBILITY_R
+										inv !return
+											val 1
+								inv !if
+									inv /main/connectors/_plug_ObjectIsUntouchable
+										val /main/connectors/_plug_noun
+										inv !ne
+											val /main/connectors/_plug_actor
+											val /main/connectors/_plug_player
+										val /main/connectors/_plug_actor
+									code
+										inv /main/connectors/_plug_RulebookFails
+										inv !store
+											reference
+												val /main/connectors/_plug_reason_the_action_failed
+											val /main/connectors/_plug_BASIC_ACCESSIBILITY_R
+										inv !return
+											val 1
+						inv !if
+							inv !and
+								inv !and
+									inv !bitwiseand
+										val /main/connectors/_plug_mask
+										val /main/connectors/_plug_TOUCH_SECOND_ABIT
+									val /main/connectors/_plug_second
+								inv !ne
+									val /main/connectors/_plug_inp2
+									val 1
+							code
+								inv !if
+									inv !ofclass
+										val /main/connectors/_plug_second
+										val /main/connectors/_plug_K3_direction
+									code
+										inv /main/connectors/_plug_RulebookFails
+										inv !store
+											reference
+												val /main/connectors/_plug_reason_the_action_failed
+											val /main/connectors/_plug_BASIC_ACCESSIBILITY_R
+										inv !if
+											inv !ne
+												val /main/connectors/_plug_actor
+												val /main/connectors/_plug_player
+											code
+												inv !return
+													val 1
+										inv /main/connectors/_plug_BASIC_ACCESSIBILITY_RM
+											val 65
+										inv !print
+											val "\n"
+										inv /main/connectors/_plug_RulebookFails
+										inv !store
+											reference
+												val /main/connectors/_plug_reason_the_action_failed
+											val /main/connectors/_plug_BASIC_ACCESSIBILITY_R
+										inv !return
+											val 1
+								inv !if
+									inv /main/connectors/_plug_ObjectIsUntouchable
+										val /main/connectors/_plug_second
+										inv !ne
+											val /main/connectors/_plug_actor
+											val /main/connectors/_plug_player
+										val /main/connectors/_plug_actor
+									code
+										inv /main/connectors/_plug_RulebookFails
+										inv !store
+											reference
+												val /main/connectors/_plug_reason_the_action_failed
+											val /main/connectors/_plug_BASIC_ACCESSIBILITY_R
+										inv !return
+											val 1
+						inv !return
+							val 0
+			package fn1180 _function
+				package call _code
+					code
+						inv !if
+							inv !ne
+								val /main/connectors/_plug_actor
+								val /main/connectors/_plug_player
+							code
+								inv !return
+									val 0
+						inv !if
+							val /main/connectors/_plug_WorldModelKit`SCORING_CFGV
+							code
+								inv /main/connectors/_plug_REP_SWITCH_NOTIFY_OFF_RM
+									val 65
+								inv !print
+									val "\n"
+			package fn1200 _function
+				package call _code
+					code
+						inv !while
+							inv !and
+								inv !and
+									val /main/connectors/_plug_o
+									inv !propertyexists
+										val /main/connectors/_plug_OBJECT_TY
+										val /main/connectors/_plug_o
+										val /main/connectors/_plug_component_parent
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_o
+									val /main/connectors/_plug_component_parent
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_o
+									inv !propertyvalue
+										val /main/connectors/_plug_OBJECT_TY
+										val /main/connectors/_plug_o
+										val /main/connectors/_plug_component_parent
+						inv !return
+							val /main/connectors/_plug_o
+			package fn1220 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_p
+							inv !parent
+								val /main/connectors/_plug_obj
+						inv !if
+							inv !and
+								inv !and
+									inv !and
+										val /main/connectors/_plug_p
+										inv !ofclass
+											val /main/connectors/_plug_p
+											val /main/connectors/_plug_K8_person
+									inv !ofclass
+										val /main/connectors/_plug_obj
+										val /main/connectors/_plug_K2_thing
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_obj
+									val /main/connectors/_plug_worn
+							code
+								inv !return
+									val /main/connectors/_plug_p
+						inv !return
+							val 0
+			package fn1240 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_rv
+							inv /main/connectors/_plug_RoomOrDoorFrom
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_dir
+						inv !if
+							inv !ofclass
+								val /main/connectors/_plug_rv
+								val /main/connectors/_plug_K4_door
+							code
+								inv !return
+									val /main/connectors/_plug_rv
+						inv !return
+							val 0
+			package fn1260 _function
+				package call _code
+					code
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_from
+								val 0
+							code
+								inv !return
+									val 0
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_to
+								val 0
+							code
+								inv !return
+									val 0
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_from
+								val /main/connectors/_plug_to
+							code
+								inv !return
+									val 0
+						inv !if
+							inv !and
+								val /main/connectors/_plug_filter
+								inv !eq
+									inv /main/connectors/_plug_filter
+										val /main/connectors/_plug_from
+									val 0
+							code
+								inv !return
+									val 0
+						inv !if
+							inv !and
+								val /main/connectors/_plug_filter
+								inv !eq
+									inv /main/connectors/_plug_filter
+										val /main/connectors/_plug_to
+									val 0
+							code
+								inv !return
+									val 0
+						inv !if
+							inv !or
+								inv !ne
+									val /main/connectors/_plug_last_filter
+									val /main/connectors/_plug_filter
+								inv !ne
+									val /main/connectors/_plug_last_use_doors
+									val /main/connectors/_plug_use_doors
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_map_has_changed
+									val 1
+						inv !store
+							reference
+								val /main/connectors/_plug_oyi
+							val 0
+						inv !objectloop
+							reference
+								val /main/connectors/_plug_oy
+							val /main/architectural/Object
+							inv !propertyvalue
+								val /main/connectors/_plug_OBJECT_TY
+								val /main/connectors/_plug_oy
+								val /main/connectors/_plug_mark_as_room
+							code
+								inv !ifelse
+									inv !or
+										inv !eq
+											val /main/connectors/_plug_filter
+											val 0
+										inv /main/connectors/_plug_filter
+											val /main/connectors/_plug_oy
+									code
+										inv !if
+											inv !eq
+												inv !propertyvalue
+													val /main/connectors/_plug_OBJECT_TY
+													val /main/connectors/_plug_oy
+													val /main/connectors/_plug_room_index
+												val -1
+											code
+												inv !store
+													reference
+														val /main/connectors/_plug_map_has_changed
+													val 1
+										inv !store
+											reference
+												inv !propertyvalue
+													val /main/connectors/_plug_OBJECT_TY
+													val /main/connectors/_plug_oy
+													val /main/connectors/_plug_room_index
+											inv !postincrement
+												reference
+													val /main/connectors/_plug_oyi
+									code
+										inv !if
+											inv !ge
+												inv !propertyvalue
+													val /main/connectors/_plug_OBJECT_TY
+													val /main/connectors/_plug_oy
+													val /main/connectors/_plug_room_index
+												val 0
+											code
+												inv !store
+													reference
+														val /main/connectors/_plug_map_has_changed
+													val 1
+										inv !store
+											reference
+												inv !propertyvalue
+													val /main/connectors/_plug_OBJECT_TY
+													val /main/connectors/_plug_oy
+													val /main/connectors/_plug_room_index
+											val -1
+						inv !store
+							reference
+								val /main/connectors/_plug_oyi
+							val 0
+						inv !objectloop
+							reference
+								val /main/connectors/_plug_oy
+							val /main/connectors/_plug_K4_door
+							inv !ofclass
+								val /main/connectors/_plug_oy
+								val /main/connectors/_plug_K4_door
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_ds
+									val 0
+								inv !if
+									inv !or
+										inv !or
+											inv !bitwiseand
+												val /main/connectors/_plug_use_doors
+												val 2
+											inv !propertyvalue
+												val /main/connectors/_plug_OBJECT_TY
+												val /main/connectors/_plug_oy
+												val /main/connectors/_plug_open
+										inv !and
+											inv !propertyvalue
+												val /main/connectors/_plug_OBJECT_TY
+												val /main/connectors/_plug_oy
+												val /main/connectors/_plug_openable
+											inv !not
+												inv !propertyvalue
+													val /main/connectors/_plug_OBJECT_TY
+													val /main/connectors/_plug_oy
+													val /main/connectors/_plug_locked
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_ds
+											val 1
+								inv !if
+									inv !ne
+										inv !lookupbyte
+											val /main/connectors/_plug_DoorRoutingViable
+											val /main/connectors/_plug_oyi
+										val /main/connectors/_plug_ds
+									code
+										inv !store
+											reference
+												val /main/connectors/_plug_map_has_changed
+											val 1
+								inv !store
+									reference
+										inv !lookupbyte
+											val /main/connectors/_plug_DoorRoutingViable
+											val /main/connectors/_plug_oyi
+									val /main/connectors/_plug_ds
+								inv !postincrement
+									reference
+										val /main/connectors/_plug_oyi
+						inv !if
+							val /main/connectors/_plug_map_has_changed
+							code
+								inv !if
+									inv /main/connectors/_plug_UseFastRouteFinding
+									code
+										inv /main/connectors/_plug_ComputeFWMatrix
+											val /main/connectors/_plug_filter
+											val /main/connectors/_plug_use_doors
+								inv !store
+									reference
+										val /main/connectors/_plug_map_has_changed
+									val 0
+								inv !store
+									reference
+										val /main/connectors/_plug_last_filter
+									val /main/connectors/_plug_filter
+								inv !store
+									reference
+										val /main/connectors/_plug_last_use_doors
+									val /main/connectors/_plug_use_doors
+						inv !ifelse
+							inv /main/connectors/_plug_UseFastRouteFinding
+							code
+								inv !if
+									val /main/connectors/_plug_count
+									code
+										inv !return
+											inv /main/connectors/_plug_FastCountRouteTo
+												val /main/connectors/_plug_from
+												val /main/connectors/_plug_to
+												val /main/connectors/_plug_filter
+												val /main/connectors/_plug_use_doors
+								inv !return
+									inv /main/connectors/_plug_FastRouteTo
+										val /main/connectors/_plug_from
+										val /main/connectors/_plug_to
+										val /main/connectors/_plug_filter
+										val /main/connectors/_plug_use_doors
+							code
+								inv !if
+									val /main/connectors/_plug_count
+									code
+										inv !return
+											inv /main/connectors/_plug_SlowCountRouteTo
+												val /main/connectors/_plug_from
+												val /main/connectors/_plug_to
+												val /main/connectors/_plug_filter
+												val /main/connectors/_plug_use_doors
+								inv !return
+									inv /main/connectors/_plug_SlowRouteTo
+										val /main/connectors/_plug_from
+										val /main/connectors/_plug_to
+										val /main/connectors/_plug_filter
+										val /main/connectors/_plug_use_doors
+			package fn1280 _function
+				package call _code
+					code
+						inv !if
+							inv !eq
+								val /main/connectors/_plug_stora
+								val 0
+							code
+								inv !store
+									reference
+										val /main/connectors/_plug_stora
+									inv /main/connectors/_plug_CreatePV
+										val /main/connectors/_plug_STORED_ACTION_TY
+						inv /main/connectors/_plug_WritePVField
+							val /main/connectors/_plug_stora
+							val /main/connectors/_plug_STORA_ACTION_F
+							val /main/connectors/_plug_a
+						inv /main/connectors/_plug_WritePVField
+							val /main/connectors/_plug_stora
+							val /main/connectors/_plug_STORA_NOUN_F
+							val /main/connectors/_plug_n
+						inv /main/connectors/_plug_WritePVField
+							val /main/connectors/_plug_stora
+							val /main/connectors/_plug_STORA_SECOND_F
+							val /main/connectors/_plug_s
+						inv /main/connectors/_plug_WritePVField
+							val /main/connectors/_plug_stora
+							val /main/connectors/_plug_STORA_ACTOR_F
+							val /main/connectors/_plug_ac
+						inv /main/connectors/_plug_WritePVField
+							val /main/connectors/_plug_stora
+							val /main/connectors/_plug_STORA_REQUEST_F
+							val /main/connectors/_plug_req
+						inv /main/connectors/_plug_WritePVField
+							val /main/connectors/_plug_stora
+							val /main/connectors/_plug_STORA_COMMAND_TEXT_F
+							val 0
+						inv !return
+							val /main/connectors/_plug_stora
+			package fn4901 _function
+				package call _code
+					code
+						inv !for
+							val 1
+							val 1
+							val 1
+							code
+			package fn4906 _function
+				package call _code
+					code
+						val /main/connectors/_plug_a
+						val /main/connectors/_plug_b
+			package fn4907 _function
+				package call _code
+					code
+						inv /main/connectors/_plug_LanguageNumber
+			package fn4915 _function
+				package call _code
+					code
+						inv !printnumber
+						inv !print
+							val "\n"
+						inv !return
+							val 1
+			package fn4916 _function
+				package call _code
+					code
+						inv !return
+			package fn4917 _function
+				package call _code
+					code
+						.Label
+			package fn4918 _function
+				package call _code
+					code
+						inv !jump
+			package fn4920 _function
+				package call _code
+					code
+						inv @
+							val 1
+			package fn4922 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !message2
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_a
+									val /main/connectors/_plug_b
+								val /main/connectors/_plug_c
+								val 1
+								val 2
+			package fn4923 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !indirect2
+								val /main/connectors/_plug_f
+								val 1
+								val 2
+			package fn4924 _function
+				package call _code
+					code
+						inv !indirect2
+							inv !lookup
+								val /main/connectors/_plug_array
+								val 2
+							val 7
+							val 8
+			package fn4925 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							val /main/connectors/_plug_in
+			package fn4926 _function
+				package call _code
+					code
+						inv !in
+							val /main/connectors/_plug_x
+							val /main/connectors/_plug_y
+			package fn4927 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !store
+								reference
+									val /main/connectors/_plug_y
+								val /main/connectors/_plug_z
+			package fn4928 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !minus
+								inv !plus
+									inv !minus
+										val /main/connectors/_plug_a
+										val /main/connectors/_plug_b
+									val /main/connectors/_plug_c
+								val /main/connectors/_plug_d
+			package fn4931 _function
+				package call _code
+					code
+						inv !postincrement
+							reference
+								val /main/connectors/_plug_x
+						inv !preincrement
+							reference
+								val /main/connectors/_plug_x
+						inv !postdecrement
+							reference
+								val /main/connectors/_plug_x
+						inv !predecrement
+							reference
+								val /main/connectors/_plug_x
+			package fn4932 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+			package fn4933 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+			package fn4935 _function
+				package call _code
+					code
+			package fn4939 _function
+				package call _code
+					code
+						inv !printnumber
+							val 1
+						inv !printnumber
+							val 2
+			package fn4940 _function
+				package call _code
+					code
+			package fn4941 _function
+				package call _code
+					code
+						inv !if
+							val /main/connectors/_plug_x
+							code
+			package fn4942 _function
+				package call _code
+					code
+						inv !while
+							val /main/connectors/_plug_x
+							code
+			package fn4943 _function
+				package call _code
+					code
+						inv !objectloop
+							reference
+								val /main/connectors/_plug_x
+							val /main/connectors/_plug_K1_thing
+							inv !ofclass
+								val /main/connectors/_plug_x
+								val /main/connectors/_plug_K1_thing
+							code
+								inv !printnumber
+									val /main/connectors/_plug_x
+			package fn4944 _function
+				package call _code
+					code
+						inv !objectloop
+							reference
+								val /main/connectors/_plug_x
+							val /main/connectors/_plug_K1_thing
+							inv !and
+								inv !ofclass
+									val /main/connectors/_plug_x
+									val /main/connectors/_plug_K1_thing
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_x
+									val /main/connectors/_plug_container
+							code
+								inv !printnumber
+									val /main/connectors/_plug_x
+			package fn4945 _function
+				package call _code
+					code
+						inv !objectloop
+							reference
+								val /main/connectors/_plug_x
+							val /main/architectural/Object
+							val /main/connectors/_plug_x
+							code
+								inv !printnumber
+									val /main/connectors/_plug_x
+			package fn4946 _function
+				package call _code
+					code
+						inv !objectloop
+							reference
+								val /main/connectors/_plug_x
+							val /main/architectural/Object
+							inv !in
+								val /main/connectors/_plug_x
+								val /main/connectors/_plug_y
+							code
+								inv !printnumber
+									val /main/connectors/_plug_x
+			package fn4947 _function
+				package call _code
+					code
+						inv !switch
+							val /main/connectors/_plug_x
+							code
+								inv !case
+									inv !alternativecase
+										inv !alternativecase
+											val 1
+											val 2
+										val 3
+									code
+										inv !printnumber
+											val 1
+								inv !case
+									val 4
+									code
+										inv !printnumber
+											val 2
+								inv !default
+									code
+										inv !printnumber
+											val 3
+			package fn4950 _function
+				package call _code
+					code
+						inv !store
+							reference
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_O
+									val /main/connectors/_plug_P
+							val 1
+						inv !store
+							reference
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_O
+									val /main/connectors/_plug_P
+							val 0
+			package fn4951 _function
+				package call _code
+					code
+						inv !style
+							val 0
+						inv !style
+							val 1
+						inv !style
+							val 2
+						inv !style
+							val 3
+						inv !style
+							val /main/connectors/_plug_fancy
+			package fn4952 _function
+				package call _code
+					code
+						inv !font
+							val 1
+						inv !font
+							val 0
+			package fn4953 _function
+				package call _code
+					code
+						inv !print
+							val "\n"
+						inv !print
+							val "v6"
+						inv !quit
+						inv !restore
+							lab .Lab
+						inv !spaces
+							val 3
+						inv !remove
+							val /main/connectors/_plug_x
+						inv !break
+						inv !continue
+			package fn4954 _function
+				package call _code
+					code
+						inv !return
+							val 1
+						inv !return
+							val 0
+						inv !return
+							val 1
+						inv !return
+							val 7
+			package fn4955 _function
+				package call _code
+					code
+						inv !print
+							val "a"
+						inv !printnumber
+							val /main/connectors/_plug_b
+						inv /main/connectors/_plug_DefArt
+							val /main/connectors/_plug_c
+						inv !printdword
+							val /main/connectors/_plug_d
+						inv !printchar
+							val /main/connectors/_plug_e
+						inv !printstring
+							val /main/connectors/_plug_f
+						inv !printobj
+							val /main/connectors/_plug_g
+						inv /main/connectors/_plug_PrintShortName
+							val /main/connectors/_plug_h
+						inv /main/connectors/_plug_DebugProperty
+							val /main/connectors/_plug_i
+			package fn4956 _function
+				package call _code
+					code
+						inv !print
+							val "a"
+						inv !printnumber
+							val /main/connectors/_plug_b
+						inv !print
+							val "\n"
+						inv !return
+							val 1
+			package fn4957 _function
+				package call _code
+					code
+						inv /main/connectors/_plug_CIndefArt
+							val /main/connectors/_plug_x
+			package fn4958 _function
+				package call _code
+					code
+						inv !print
+							val "Hello."
+						inv !printnl
+						inv !return
+							val 1
+			package fn4959 _function
+				package call _code
+					code
+						inv !push
+							val /main/connectors/_plug_x
+						inv !pull
+							reference
+								val /main/connectors/_plug_y
+			package fn4960 _function
+				package call _code
+					code
+						inv @aread
+							val /main/connectors/_plug_a
+							val /main/connectors/_plug_b
+							assembly store_to
+							val /main/connectors/_plug_c
+							assembly return_true_if_false
+			package fn4961 _function
+				package call _code
+					code
+						inv @jz
+							val /main/connectors/_plug_x
+							lab .Lab
+						inv @jz
+							val /main/connectors/_plug_x
+							assembly branch_if_false
+							lab .Lab
+						inv @jz
+							val /main/connectors/_plug_x
+							assembly return_false_if_true
+						inv @jz
+							val /main/connectors/_plug_x
+							assembly return_true_if_true
+			package fn4962 _function
+				package call _code
+					code
+						inv @add
+							assembly stack
+							val 1
+							assembly store_to
+							assembly stack
+			package fn4963 _function
+				package call _code
+					code
+						inv @hypothetical
+							val -1
+							val 2
+							assembly store_to
+							val /main/connectors/_plug_x
+			package fn4964 _function
+				package call _code
+					code
+						inv @glk
+							val 4
+							val /main/connectors/_plug_x
+							assembly store_to
+							val /main/connectors/_plug_y
+			package fn4965 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !plus
+								inv !plus
+									inv !minus
+										inv !plus
+											inv !plus
+												inv !plus
+													val 255
+													val 11
+												val r"+1.5E3"
+											val r"-2.5e"
+										val 2
+									val 12
+								val -12
+			package fn4966 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !minus
+								val 2
+								val 1
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !minus
+								val 2
+								val 1
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !minus
+								val 2
+								val -1
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !times
+								val /main/connectors/_plug_y
+								val -1
+			package fn4967 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !plus
+								inv !plus
+									inv !plus
+										inv !plus
+											inv !plus
+												val /main/connectors/_plug_##Take
+												val /main/connectors/_plug_#a$Name
+											val /main/connectors/_plug_#g$x
+										val /main/connectors/_plug_#r$f
+									val /main/connectors/_plug__x
+								val /main/connectors/_plug_#dict_par1
+			package fn4968 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !plus
+								inv !plus
+									inv !plus
+										inv !plus
+											inv !plus
+												inv !plus
+													inv !plus
+														inv !plus
+															val 97
+															val dw"ab"
+														val dw"a//"
+													val dw"a//p"
+												val 94
+											val dw"b'c"
+										val 223
+									val 65
+								val 65
+			package fn4969 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							evaluation
+								val 39
+								val 59
+			package fn4970 _function
+				package call _code
+					code
+						inv !print
+							val "áèîöñçÇøØæÆðÐþÎ£¡¿«»ßåÅœŒŸ"
+			package fn4971 _function
+				package call _code
+					code
+						inv !print
+							val "@'q@`q@^q@:q@~q@cq@/q@aq@Aq@eq@Eq@tq@Tq@Lq@!q@?q@<q@>q@sq@oq@OqTOKEN<zz>"
+			package fn4972 _function
+				package call _code
+					code
+						inv !print
+							val "äÛ¿@224A@0@"
+			package fn4973 _function
+				package call _code
+					code
+						inv !print
+							val "ɣ?ERROR<zz> "
+			package fn4974 _function
+				package call _code
+					code
+						inv !print
+							val "a\nb\"cФd]e[unicode x]"
+			package fn4975 _function
+				package call _code
+					code
+						inv !print
+							val "a b c  "
+			package fn4976 _function
+				package call _code
+					code
+						inv !print
+							val "tab\there"
+			package fn4977 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !plus
+								inv !plus
+									inv !plus
+										val /main/connectors/_plug_I7_String
+										val /main/connectors/_plug_comma_word
+									val /main/connectors/_plug_QUOTED_INAME_0_x
+								val /main/connectors/_plug_QUOTED_INAME_1_y
+			package fn4978 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !plus
+								inv !plus
+									val 1
+									val 0
+								val 0
+			package fn4980 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !plus
+								val /main/connectors/_plug_a`b
+								val /main/connectors/_plug_c`d
+			package fn4981 _function
+				package call _code
+					code
+						inv !printnumber
+							val 1
+			package fn4982 _function
+				package call _code
+					code
+						inv !printnumber
+							val 1
+			package fn4983 _function
+				package call _code
+					code
+			package fn4984 _function
+				package call _code
+					code
+						provenance @origin_1 10
+			package fn4985 _function
+				package call _code
+					code
+						provenance -
+			package fn4986 _function
+				package call _code
+					code
+			package fn4987 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							val 1
+						inv !store
+							reference
+								val /main/connectors/_plug_y
+							val 2
+			package fn4988 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							val 1
+						inv !store
+							reference
+								val /main/connectors/_plug_y
+							val 2
+						inv !store
+							reference
+								val /main/connectors/_plug_z
+							val 3
+						inv !store
+							reference
+								val /main/connectors/_plug_w
+							val 4
+			package fn4989 _function
+				package call _code
+					code
+						inv !ifelse
+							val /main/connectors/_plug_x
+							code
+								inv !printnumber
+									val 1
+							code
+								inv !printnumber
+									val 2
+			package fn4990 _function
+				package call _code
+					code
+						inv !if
+							val /main/connectors/_plug_x
+							code
+								inv !ifelse
+									val /main/connectors/_plug_y
+									code
+										inv !printnumber
+											val 1
+									code
+										inv !printnumber
+											val 2
+			package fn4991 _function
+				package call _code
+					code
+						inv !ifelse
+							val /main/connectors/_plug_x
+							code
+								inv !if
+									val /main/connectors/_plug_y
+									code
+										inv !printnumber
+											val 1
+							code
+								inv !printnumber
+									val 2
+			package fn4992 _function
+				package call _code
+					code
+						inv !while
+							val /main/connectors/_plug_x
+							code
+								inv !ifelse
+									val /main/connectors/_plug_y
+									code
+										inv !printnumber
+											val 1
+									code
+										inv !printnumber
+											val 2
+			package fn4993 _function
+				package call _code
+					code
+						inv !for
+							inv !store
+								reference
+									val /main/connectors/_plug_i
+								val 0
+							inv !lt
+								val /main/connectors/_plug_i
+								val 3
+							inv !postincrement
+								reference
+									val /main/connectors/_plug_i
+							code
+								inv !for
+									inv !store
+										reference
+											val /main/connectors/_plug_j
+										val 0
+									inv !lt
+										val /main/connectors/_plug_j
+										val 3
+									inv !postincrement
+										reference
+											val /main/connectors/_plug_j
+									code
+										inv !printnumber
+											val /main/connectors/_plug_i
+										inv !printnumber
+											val /main/connectors/_plug_j
+			package fn4994 _function
+				package call _code
+					code
+						inv !for
+							val 1
+							inv !lt
+								val /main/connectors/_plug_i
+								val 3
+							val 1
+							code
+								inv !printnumber
+									val /main/connectors/_plug_i
+			package fn4995 _function
+				package call _code
+					code
+						inv !for
+							inv !sequential
+								inv !store
+									reference
+										val /main/connectors/_plug_i
+									val 0
+								inv !store
+									reference
+										val /main/connectors/_plug_j
+									val 1
+							inv !lt
+								val /main/connectors/_plug_i
+								val 3
+							inv !sequential
+								inv !postincrement
+									reference
+										val /main/connectors/_plug_i
+								inv !postincrement
+									reference
+										val /main/connectors/_plug_j
+							code
+								inv !printnumber
+									val /main/connectors/_plug_i
+			package fn4996 _function
+				package call _code
+					code
+						inv !do
+							inv !gt
+								val /main/connectors/_plug_x
+								val 3
+							code
+								inv !postincrement
+									reference
+										val /main/connectors/_plug_x
+			package fn4998 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !message1
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_prop
+								val 1
+			package fn4999 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !propertyvalue
+								val /main/connectors/_plug_K
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_prop
+			package fn5000 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !propertyvalue
+								val /main/connectors/_plug_OBJECT_TY
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_attr
+						inv !store
+							reference
+								val /main/connectors/_plug_y
+							inv !not
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_obj
+									val /main/connectors/_plug_attr
+			package fn5001 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !propertyexists
+								val /main/connectors/_plug_OBJECT_TY
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+						inv !store
+							reference
+								val /main/connectors/_plug_y
+							inv !ofclass
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+						inv !store
+							reference
+								val /main/connectors/_plug_z
+							inv !notin
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+			package fn5002 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !propertyarray
+								val /main/connectors/_plug_OBJECT_TY
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+						inv !store
+							reference
+								val /main/connectors/_plug_y
+							inv !propertylength
+								val /main/connectors/_plug_OBJECT_TY
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+						inv !store
+							reference
+								val /main/connectors/_plug_z
+							inv !lookupbyte
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+						inv !store
+							reference
+								val /main/connectors/_plug_w
+							inv !lookup
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+			package fn5003 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !or
+								inv !and
+									val /main/connectors/_plug_a
+									val /main/connectors/_plug_b
+								inv !not
+									val /main/connectors/_plug_c
+						inv !store
+							reference
+								val /main/connectors/_plug_y
+							inv !bitwiseor
+								inv !bitwiseand
+									val /main/connectors/_plug_a
+									val /main/connectors/_plug_b
+								inv !bitwisenot
+									val /main/connectors/_plug_c
+			package fn5004 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !eq
+								val /main/connectors/_plug_a
+								inv !alternative
+									inv !alternative
+										val /main/connectors/_plug_b
+										val /main/connectors/_plug_c
+									val /main/connectors/_plug_d
+			package fn5005 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !ge
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+						inv !store
+							reference
+								val /main/connectors/_plug_y
+							inv !le
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+						inv !store
+							reference
+								val /main/connectors/_plug_z
+							inv !ne
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+						inv !store
+							reference
+								val /main/connectors/_plug_w
+							inv !gt
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+						inv !store
+							reference
+								val /main/connectors/_plug_v
+							inv !lt
+								val /main/connectors/_plug_a
+								val /main/connectors/_plug_b
+			package fn5006 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !times
+								inv !divide
+									inv !modulo
+										val /main/connectors/_plug_a
+										val /main/connectors/_plug_b
+									val /main/connectors/_plug_c
+								val /main/connectors/_plug_d
+			package fn5007 _function
+				package call _code
+					code
+			package fn5008 _function
+				package call _code
+					code
+						.
+			package fn5009 _function
+				package call _code
+					code
+			package fn5010 _function
+				package call _code
+					code
+			package fn5011 _function
+				package call _code
+					code
+			package fn5013 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !plus
+								val 1
+			package fn5014 _function
+				package call _code
+					code
+						inv !if
+							code
+								inv !printnumber
+									val 1
+			package fn5015 _function
+				package call _code
+					code
+						inv !printnumber
+							val 1
+			package fn5016 _function
+				package call _code
+					code
+			package fn5017 _function
+				package call _code
+					code
+						inv !printnumber
+							val 1
+			package fn5018 _function
+				package call _code
+					code
+						inv !printnumber
+							val 1
+			package fn5019 _function
+				package call _code
+					code
+						inv !printnumber
+							val 1
+			package fn5020 _function
+				package call _code
+					code
+						inv !printnumber
+							val 2
+			package fn5021 _function
+				package call _code
+					code
+						inv !printnumber
+							val 1
+			package fn5022 _function
+				package call _code
+					code
+						inv !printnumber
+							val 1
+						inv !printnumber
+							val 2
+			package fn5023 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+			package fn5024 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+			package fn5025 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+			package fn5026 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							evaluation
+								val 2
+								val 2
+			package fn5027 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !plus
+								inv !plus
+									inv !plus
+										inv !plus
+											inv !plus
+												inv !plus
+													inv !random
+														val 3
+													inv !child
+														val /main/connectors/_plug_o
+												inv !children
+													val /main/connectors/_plug_o
+											inv !parent
+												val /main/connectors/_plug_o
+										inv !sibling
+											val /main/connectors/_plug_o
+									inv !metaclass
+										val /main/connectors/_plug_o
+								inv !indirect2
+									val /main/connectors/_plug_f
+									val 1
+			package fn5028 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !externalcall
+								val "external__fn"
+								val 1
+								val 2
+			package fn5029 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !message3
+								val /main/connectors/_plug_o
+								val /main/connectors/_plug_m
+								val 1
+								val 2
+								val 3
+			package fn5030 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+			package fn5031 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !indirect3
+								val /main/connectors/_plug_o
+								val 1
+								val 2
+								val 3
+			package fn5032 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !indirect1
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_o
+									val /main/connectors/_plug_p
+								val 1
+			package fn5033 _function
+				package call _code
+					code
+						inv /main/connectors/_plug_f
+							val 1
+							val 2
+							val 3
+			package fn5034 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !plus
+								inv !plus
+									val 97
+									val dw"bc"
+								val "text"
+			package fn5035 _function
+				package call _code
+					code
+						inv !print
+							val "Print and return."
+						inv !printnl
+						inv !return
+							val 1
+			package fn5036 _function
+				package call _code
+					code
+						inv !store
+							reference
+								val /main/connectors/_plug_x
+							inv !propertyvalue
+								val /main/connectors/_plug_OBJECT_TY
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_a
+						inv !store
+							reference
+								val /main/connectors/_plug_y
+							inv !not
+								inv !propertyvalue
+									val /main/connectors/_plug_OBJECT_TY
+									val /main/connectors/_plug_obj
+									val /main/connectors/_plug_a
+						inv !store
+							reference
+								val /main/connectors/_plug_z
+							inv !propertyvalue
+								val /main/connectors/_plug_K
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_p
+						inv !store
+							reference
+								val /main/connectors/_plug_w
+							inv !propertyvalue
+								val /main/connectors/_plug_OBJECT_TY
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_p
+						inv !store
+							reference
+								val /main/connectors/_plug_v
+							inv !propertyexists
+								val /main/connectors/_plug_OBJECT_TY
+								val /main/connectors/_plug_obj
+								val /main/connectors/_plug_p
+			package fn5038 _function
+				package call _code
+					code
+						inv !jump
+							lab .Away
+						.Away
+						inv !printnumber
+							val 1
+			package fn5039 _function
+				package call _code
+					code
+						inv @jz
+							val /main/connectors/_plug_x
+							lab .Away
+						.Away
+			package fn5041 _function
+				package call _code
+					code
+						inv !objectloop
+							reference
+								val /main/connectors/_plug_o
+							val /main/connectors/_plug_K
+							inv !ofclass
+								val /main/connectors/_plug_o
+								val /main/connectors/_plug_K
+							code
+								inv !printnumber
+									val /main/connectors/_plug_o
+						inv !objectloop
+							reference
+								val /main/connectors/_plug_o
+							val /main/architectural/Object
+							val /main/connectors/_plug_o
+							code
+								inv !printnumber
+									val /main/connectors/_plug_o

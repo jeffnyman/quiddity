@@ -1404,8 +1404,8 @@ chapter 1 <Chapter 1: Getting Started> <Chapter 1> <Getting Started> rubric<Firs
   heading [1/2 b=0 w=2 f=1 1<Tagged Section> 2<> 3=null 4=null]
   purpose [0/0 b=0 w=2 f=0 1=null 2=null 3=null 4=null]
   namespace main=0 holons=0
-chapter 2 <Chapter 2: More> <Chapter 2> <More> rubric<> imported=0 module=(main) lang=none langname<>
- section <Pythonic> range=2/pyt tag=null claimed=null file=Pythonic.w part=0 skip=0-0 extent=10 indep=0 lang=none langname<> titling<Chapter 2: More.>
+chapter 2 <Chapter 2: More> <Chapter 2> <More> rubric<> imported=0 module=(main) lang=C langname<C>
+ section <Pythonic> range=2/pyt tag=null claimed=null file=Pythonic.w part=0 skip=0-0 extent=10 indep=0 lang=C langname<C> titling<Chapter 2: More.>
   unit read=10 notation=InwebClassic lang=C
   heading [1/2 b=0 w=2 f=1 1<Pythonic> 2<> 3=null 4=null]
   purpose [2/3 b=0 w=2 f=0 1<Python code.> 2=null 3=null 4=null]

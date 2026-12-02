@@ -2,7 +2,7 @@
  * the oracle's inform7 split. Output is tab-separated: a tag, the inputs, then
  * upstream's results. Backslashes, tabs and newlines in fields are escaped.
  * Used by FoundationSystemTests. Regenerate on Linux by compiling this file with
- * oracle/inform7/*.c (flags as in oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN)
+ * oracle/inform7/*.c (clang, with the flags in oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN)
  * and running the result > foundation-system-oracle.tsv. */
 #include "inform7.h"
 

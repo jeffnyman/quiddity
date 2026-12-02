@@ -1,0 +1,55 @@
+packagetype _plain
+packagetype _code
+primitive !alpha val bogus -> val
+primitive !beta val -> wrong
+primitive gamma val -> val
+primitive !delta void val -> val
+primitive !return val -> void
+version 99.0.0
+splat NONSENSE "" "" "x"
+provenance @nowhere 3
+provenance something
+origin @o1 "a"
+origin @o1 "b"
+package main _plain
+	typename K_number = int32
+	typename K_e = enum
+	typename K_sub <= K_number
+	typename K_bad ~ int32
+	typename K_x = blorb
+	constant (K_number) C_a = 1
+	constant (K_number) C_list = { 1, 2
+	constant C_ref = C_missing
+	instance (K_number) I_wrong
+	instance (K_e) I_ok
+	property (K_number) P_p
+	permission for K_number to have P_p
+	permission for I_nobody to have P_p
+	permission for I_ok to have P_missing
+	permission for I_ok to have P_p
+	permission for I_ok to have P_p
+	propertyvalue P_p of I_ok = 1
+	propertyvalue P_p of I_ok = 2
+	propertyvalue P_p of K_e = 3
+	propertyvalue P_q of I_ok = 3
+	propertyvalue P_p of C_a = 3
+	plug p1 nowhere
+	socket s1 ~~> "named"
+	socket s2 nowhere
+	pragma target_I6 "unterminated
+	insert "a" "b" "c"
+	package (K_number) R_1 _code
+		local (K_missing) z
+		code
+			inv @foo
+				assembly bogus
+			inv !undeclared_one
+			inv /main/nonesuch
+			lab .nolabel
+			.lbl
+			.lbl
+			inv !return
+				val 1
+				val 2
+			cast K_number <- K_number
+			ref 5

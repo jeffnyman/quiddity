@@ -3,7 +3,7 @@
  * tab-separated: a tag, the input, then upstream's result, with backslashes,
  * tabs and newlines in fields escaped.
  * Used by JsonTests. Regenerate on Linux by compiling this file with
- * oracle/inform7/*.c (flags as in oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN)
+ * oracle/inform7/*.c (clang, with the flags in oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN)
  * and running the result > json-oracle.tsv. */
 #include "inform7.h"
 

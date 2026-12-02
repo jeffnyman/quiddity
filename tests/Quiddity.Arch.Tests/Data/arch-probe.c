@@ -3,7 +3,7 @@
  * activation function). Its output is a transcript which ArchProbeTests reproduces
  * call by call.
  *
- * Regenerate on Linux by compiling this file with oracle/inter/*.c (flags as in
+ * Regenerate on Linux by compiling this file with oracle/inter/*.c (clang, with the flags in
  * oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN; inter's main renamed with objcopy,
  * as for the words probes) and running it, with standard error sent to standard
  * output, > arch-oracle.txt. */

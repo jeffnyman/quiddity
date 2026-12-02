@@ -1,7 +1,7 @@
 /* Probe of foundation's tries and avinues, finite state machines, textual tables
  * and preprocessor, compiled against the oracle's inform7 split. Its output is a
  * transcript which Chapter4Tests reproduces call by call. Regenerate on Linux by
- * compiling this file with oracle/inform7/*.c (flags as in oracle/CMakeLists.txt,
+ * compiling this file with oracle/inform7/*.c (clang, with the flags in oracle/CMakeLists.txt,
  * plus -DSUPPRESS_MAIN) and running the result, with the path of Data/preprocessor
  * as its argument, > chapter4-oracle.txt. */
 #include "inform7.h"

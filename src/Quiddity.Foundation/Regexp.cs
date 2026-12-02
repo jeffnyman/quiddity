@@ -123,10 +123,16 @@ public static class Regexp
     }
 
     /// <summary>Matches the whole of <paramref name="text"/> against <paramref name="pattern"/>.</summary>
-    public static bool Match(MatchResults? mr, TextStream? text, string pattern)
+    public static bool Match(MatchResults? mr, TextStream? text, string pattern) => Match(mr, text, Wide.CodePoints(pattern));
+
+    /// <summary>
+    /// Matches the whole of <paramref name="text"/> against a pattern already held as
+    /// code points, ending with a 0 (upstream's <c>inchar32_t *</c> patterns).
+    /// </summary>
+    public static bool Match(MatchResults? mr, TextStream? text, uint[] pattern)
     {
         mr?.Prepare();
-        var rv = MatchR(mr, text, Wide.CodePoints(pattern), null, false) >= 0;
+        var rv = MatchR(mr, text, pattern, null, false) >= 0;
         if (mr is not null && !rv) mr.DisposeOf();
         return rv;
     }

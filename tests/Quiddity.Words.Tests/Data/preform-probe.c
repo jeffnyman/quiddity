@@ -3,7 +3,7 @@
  * modules which install callbacks into it). Its output is a transcript which
  * PreformProbeTests reproduces call by call.
  *
- * Regenerate on Linux by compiling this file with oracle/inter/*.c (flags as in
+ * Regenerate on Linux by compiling this file with oracle/inter/*.c (clang, with the flags in
  * oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN; inter's main renamed with objcopy),
  * linking with -Wl,--wrap=time so that the times in Preform traces are always 0, and
  * running, with standard error sent to standard output:

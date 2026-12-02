@@ -7,7 +7,7 @@
  * Regenerate on Linux, from the repository root, after building Data/media with
  * media-gen.py:
  *   cd tests/Quiddity.Foundation.Tests/Data
- *   gcc -DSUPPRESS_MAIN -D_POSIX_C_SOURCE=200112L -D_DEFAULT_SOURCE -DPLATFORM_LINUX \
+ *   clang -DSUPPRESS_MAIN -D_POSIX_C_SOURCE=200112L -D_DEFAULT_SOURCE -DPLATFORM_LINUX \
  *       -std=c11 -Dclock=probe_clock -I../../../oracle/inform7 binary-files-probe.c \
  *       ../../../oracle/inform7/*.c -lm -lpthread -o /tmp/probe
  *   (cd media && /tmp/probe) > binary-files-oracle.tsv

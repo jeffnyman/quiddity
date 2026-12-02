@@ -1,0 +1,438 @@
+
+== begin new tree
+main if exists: 1
+main: /main
+connectors if exists: 0
+architecture if exists: 0
+packaging at: <after:972(0)>
+enclosure: main
+
+== architecture
+architectural WORDSIZE: WORDSIZE
+architectural NULL: NULL
+architectural self: -
+architectural Object: -
+architectural #classes_table: -
+architectural nosuch: -
+architectural DEBUG: -
+architectural TARGET_ZCODE: -
+architectural TARGET_GLULX: TARGET_GLULX
+architectural Routine: -
+veneer WORDSIZE before: 0
+find WORDSIZE: WORDSIZE veneer=0
+find NULL: NULL veneer=0
+find self: self veneer=1
+find Object: Object veneer=1
+find #classes_table: #classes_table veneer=1
+find nosuch: - veneer=0
+find DEBUG: - veneer=0
+find TARGET_ZCODE: - veneer=0
+find TARGET_GLULX: TARGET_GLULX veneer=0
+find Routine: Routine veneer=1
+self again: self
+veneer WORDSIZE after: 0
+find in tree WORDSIZE: WORDSIZE
+
+== connectors
+/main/connectors
+connectors scope: 1
+main scope: 1
+
+== package types
+_plain: _plain enclosing=1
+_code: _code enclosing=0
+_linkage: _linkage enclosing=1
+_function: _function enclosing=1
+_new: _new enclosing=1
+_plain: _plain enclosing=1
+enclosing NULL: 0
+
+== pragmas and origins
+origin of 'a.i6t': origin_1
+origin of 'b.i6t': origin_2
+origin of 'a.i6t': origin_1
+origin of 'a.i6t': origin_1
+origin of '-': -
+origin of '': -
+origin of 'c/d.i6t': origin_3
+origin of 'b.i6t': origin_2
+
+== modules
+same identity: 1 0
+same request: 1
+generic properties: 'properties'\'generic'\main type _submodule incarnate=0
+synoptic kinds: 'kinds'\'synoptic'\main type _submodule incarnate=0
+completion properties: 'properties'\'completion'\main type _submodule incarnate=0
+same module: 1
+extra kinds: 'kinds'\'extra'\main type _submodule incarnate=0
+generic properties incarnate: properties\generic\main type _submodule incarnate=1
+text literal type: /main/generic/text_literal
+again: /main/generic/text_literal
+
+== inames
+explicit: alpha -> alpha [translation ] in names\generic\main
+explicit again: alpha -> alpha_1 [translation ] in names\generic\main
+multiple 1: thing1 -> thing1 [translation ] in names\generic\main
+multiple 2: thing2 -> thing2 [translation ] in names\generic\main
+multiple fixed: thing17 -> thing17 [translation ] in names\generic\main
+derived prefix: PX_thing1 -> PX_thing1 [translation ] in names\generic\main
+derived suffix: alpha_SX -> alpha_SX [translation ] in names\generic\main
+derived long: PX_a_very_long_name_indeed_whi -> PX_a_very_long_name_indeed_whi [translation ] in names\generic\main
+
+== memos
+memo 1: I_the_blue_lagoon_of_doom -> I_the_blue_lagoon_of_doom [translation ] in names\generic\main
+memo 2: K_etc_word_another_thing_her -> K_etc_word_another_thing_her [translation ] in names\generic\main
+memo 3: long_stem_here_the -> long_stem_here_the [translation ] in names\generic\main
+memo 4: thing4_x_ray___17__quoted___ -> thing4_x_ray___17__quoted___ [translation ] in names\generic\main
+memo 5: Q_x_ray___ -> Q_x_ray___ [translation ] in names\generic\main
+
+== iname operations
+defined: 0
+translated: thing1 -> thing1 [translation TRANSLATED] in names\generic\main
+annotations: 42 1
+scope of a: <6:/main/generic/names>
+housed in function: 0
+function: call -> call [translation MyFn] in my_fn\names\generic\main
+housed in function: 1
+function 2: call -> call [translation ] in other_fn\names\generic\main
+datum: DATUM -> DATUM [translation ] in my_data\names\generic\main
+within 1: stem1 -> stem1 [translation ] in names\generic\main
+within 2: stem2 -> stem2 [translation ] in names\generic\main
+within 3: other1 -> other1 [translation ] in names\generic\main
+plug: ExternalThing -> _plug_ExternalThing [translation ] in connectors\main
+
+== hierarchy
+HL 1: : HL_CONSTANT -> HL_CONSTANT [translation ] in hl\generic\main
+  same again: 1
+HL 2: : HL_TRANSLATED -> HL_TRANSLATED [translation HL_TR] in hl\generic\main
+  same again: 1
+HL 3: : call -> call [translation HlFn] in hl_fn\hl\generic\main
+  same again: 1
+HL 4: : HlDatum -> HlDatum [translation HlDatum] in hl_datum\hl\generic\main
+  same again: 1
+HL 5: : HL_PLUG -> _plug_HL_PLUG [translation ] in connectors\main
+  same again: 1
+HL 6: : HL_ARCH -> HL_ARCH [translation ] in architectural\main
+  same again: 1
+HL 7: : HL_GENERIC -> HL_GENERIC [translation ] in hl\generic\main
+  same again: 1
+HL 8: : HL_SYNOPTIC -> HL_SYNOPTIC [translation ] in hl\synoptic\main
+  same again: 1
+HL 9: : HL_COMPLETION -> HL_COMPLETION [translation ] in hl\completion\main
+  same again: 1
+HL 10: : HL_UNIQUE -> HL_UNIQUE [translation ] in hl\generic\main
+  same again: 1
+HL 11: : HL_TO_UNIQUE -> HL_TO_UNIQUE [translation HLU] in hl\generic\main
+  same again: 1
+by name: 1
+unknown name: 0
+find existing: HL_TRANSLATED -> HL_TRANSLATED [translation HL_TR] in hl\generic\main
+find new: NewExtern -> _plug_NewExtern [translation ] in connectors\main
+find again same: 1
+implied: implied`MyKit`Implied -> _plug_implied`MyKit`Implied [translation ] in connectors\main
+implied existing: HL_CONSTANT -> HL_CONSTANT [translation ] in hl\generic\main
+
+== hierarchy in packages
+make in: thing_id -> thing_id [translation ] in thing1\hl\generic\main
+with memo: thing_tr_golden_key -> thing_tr_golden_key [translation ThingTR] in thing1\hl\generic\main
+function: call -> call [translation ThingFn] in thing_fn\thing1\hl\generic\main
+generated value: thing_gen -> thing_gen [translation TG5_golden_key] in thing1\hl\generic\main
+generated: thing_gen -> thing_gen [translation TG2_golden_key] in thing2\hl\generic\main
+generated shorter: thing_gen -> thing_gen_1 [translation TG3_golden_key] in thing2\hl\generic\main
+generated shorter value: thing_gen -> thing_gen_2 [translation TG9_golden_key] in thing2\hl\generic\main
+derived prefix: thing_pre -> thing_pre [translation Pre_thing_id] in thing1\hl\generic\main
+derived suffix translating: thing_suf -> thing_suf [translation ThingTR_Suf] in thing1\hl\generic\main
+derived suffix translating untranslated: thing_suf -> thing_suf [translation _Suf] in thing2\hl\generic\main
+imposed: Imposed_Name -> Imposed_Name [translation ] in thing1\hl\generic\main
+empty access: EmptyAccess -> EmptyAccess [translation EmptyAccess] in thing2\hl\generic\main
+generated with memo: thing_gen_u -> thing_gen_u [translation TGU1_golden_key] in thing2\hl\generic\main
+subpackage: 'thing_sub'\thing1\hl\generic\main type _subthing incarnate=0
+enclosure subpackage: 'encl_sub'\thing1\hl\generic\main type _esub incarnate=0
+enclosure name: encl_name -> encl_name [translation ] in hl\generic\main
+HL 20 by id: thing_id
+HL thing_id by name: 0
+
+== attachment points
+attached 1: 'att1'\hl\generic\main type _attached incarnate=0
+attached 2: 'att2'\hl\generic\main type _attached incarnate=0
+attached 3: 'att1'\'hl'\'extra'\main type _attached incarnate=0
+attached 4: 'exact1'\thing1\hl\generic\main type _attached incarnate=0
+attached 5: 'typed1'\thing2\hl\generic\main type _attached incarnate=0
+attached 6: 'typed2'\thing2\hl\generic\main type _attached incarnate=0
+attached 6 incarnate: typed2\thing2\hl\generic\main type _attached incarnate=1
+
+== constants
+ONE defined: 1
+
+== function
+Request to make incarnate 'demo_fn'\code\generic\main
+Made incarnate demo_fn\code\generic\main bookmark <after:1769(3)>
+Entering demo_fn\code\generic\main
+[4] Current enclosure is demo_fn\code\generic\main
+body: /main/generic/code/demo_fn/call
+open: 1 level 6
+locals: x y x_1
+local exists x: 1 nosuch: 0
+labels: .loop .exit same=1
+level now 6
+level inside 8
+level reset 7
+level end 5
+start bookmark: <immediately-after:1794(4)>
+open after: 0
+
+== function without save
+
+== bubbles and subpackages
+bubble: <after:2222(2)>
+/main/generic/code/subby
+baseline of at: 1
+baseline of NULL: 0
+
+== holsters
+allowed: 1
+unholstered default: 00010000 00000000 provided 1
+allowed void: 0
+unholstered: 00010000 00000063 provided 1
+allowed val: 1
+provided after code val: 2
+provided after default code val: 2
+
+== textual inter
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _function
+packagetype _new
+packagetype _module
+packagetype _submodule
+packagetype _data
+packagetype _thing
+packagetype _subthing
+packagetype _esub
+packagetype _attached
+#Origins:
+origin @origin_1 "a.i6t"
+origin @origin_2 "b.i6t"
+origin @origin_3 "c/d.i6t"
+origin @origin_4 "demo.i6t"
+#Pragmas:
+pragma Inform6 "$MAX_STATIC_DATA=180000"
+pragma target "other"
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+package main _plain
+	package architectural _linkage
+		constant CHARSIZE = 4
+		constant WORDSIZE = 4
+		constant NULL = 0xffffffff
+		constant WORD_HIGHBIT = 0x80000000
+		constant WORD_NEXTTOHIGHBIT = 0x40000000
+		constant IMPROBABLE_VALUE = 0xdeadce11
+		constant MAX_POSITIVE_NUMBER = 2147483647
+		constant MIN_NEGATIVE_NUMBER = -2147483648
+		constant TARGET_GLULX = 1
+		constant self = 0
+		constant Object = 0
+		constant #classes_table = 0
+		constant Routine = 0
+	package connectors _linkage
+		plug _plug_ExternalThing ~~> "ExternalThing"
+		plug _plug_HL_PLUG ~~> "HL_PLUG"
+		plug _plug_NewExtern ~~> "NewExtern"
+		plug _plug_implied`MyKit`Implied ~~> "implied`MyKit`Implied"
+	package generic _module
+		package properties _submodule
+		package names _submodule
+			package my_fn _function
+			package other_fn _function
+			package my_data _data
+		package hl _submodule
+			package hl_fn _function
+			package hl_datum _data
+			package thing1 _thing
+				package thing_fn _function
+			package thing2 _thing
+				package typed2 _attached
+		package code _submodule
+			constant ONE = 1
+			constant BIG = 2147483647
+			constant ALIAS = ONE
+			package demo_fn _function
+				package call _code __translation="Demo"
+					#the x
+					local x
+					local y
+					local x_1
+					code
+						.loop
+						inv !store
+							ref x
+							val 10
+						inv !if
+							inv !gt
+								val x
+								val /main/generic/code/ONE
+							code
+								inv !print
+									val "Hello \"world\"\n"
+								inv !printchar
+									val 65
+								inv !printnumber
+									val r"+3.25"
+								inv !printnumber
+									val r"+1.5e3"
+								inv !printdword
+									val dw"xyzzy"
+								inv !jump
+									lab .exit
+						inv !while
+							val 0
+							code
+								inv !push
+									val /main/generic/code/ONE
+								inv !pull
+									ref /main/generic/code/BIG
+								inv !return
+									val 1
+					inv /main/generic/code/demo_fn/call
+						val 1
+					inv !indirect2
+						val /main/generic/code/demo_fn/call
+						val 2
+						val 3
+					inv @nop
+					inv @add
+						val 1
+						val 2
+						assembly store_to
+						ref y
+						assembly return_true_if_true
+					inv !sequential
+						evaluation
+							val 5
+						reference
+							ref y
+					cast  <- 
+					provenance @origin_4 12
+					.exit
+					inv !return
+						val 0
+			package bare_fn _function
+				package call _code
+					code
+						inv !return
+							val 7
+			package subby _plain
+			#A comment here.
+			package holster_fn _function
+				package call _code
+					code
+						val 12
+						val 0
+		typename text_literal = struct int32 unchecked
+	package synoptic _module
+		package hl _submodule
+	package completion _module
+		package hl _submodule
+
+== primitives indexed
+plus: !plus bip 1
+declare nosuch: 0
