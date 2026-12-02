@@ -185,6 +185,7 @@ public sealed class Writers
                 {
                     case string text: Streams.WriteWideString(stream, text); break;
                     case uint[] codes: foreach (var c in codes) { if (c == 0) break; Streams.PutC(c, stream); } break;
+                    case WideText p: for (var i = 0; p[i] != 0; i++) Streams.PutC(p[i], stream); break;
                     default: InternalErrorException.Raise("%w needs a string"); break;
                 }
                 break;

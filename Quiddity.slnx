@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Quiddity.Foundation/Quiddity.Foundation.csproj" />
+    <Project Path="src/Quiddity.Words/Quiddity.Words.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />
+    <Project Path="tests/Quiddity.Words.Tests/Quiddity.Words.Tests.csproj" />
   </Folder>
 </Solution>
