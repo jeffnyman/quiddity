@@ -2,7 +2,7 @@
  * Chapter 3), compiled against the oracle's inter split, which includes the literate
  * module. Its output is a transcript which LiterateProbeTests reproduces call by call.
  *
- * Regenerate on Linux: compile this file with oracle/inter/*.c (flags as in
+ * Regenerate on Linux: compile this file with oracle/inter/*.c (clang, with the flags in
  * oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN, renaming inter's main with objcopy),
  * then, in a directory holding a copy of upstream/Internal as "Internal" and of
  * Data/webs as "webs", run it with 2>&1 > literate-oracle.txt.

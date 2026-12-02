@@ -1,0 +1,210 @@
+
+== show primitives
+  Code     Primitive           Signature
+     1     !plus               val val -> val
+     2     !minus              val val -> val
+     3     !unaryminus         val -> val
+     4     !times              val val -> val
+     5     !divide             val val -> val
+     6     !modulo             val val -> val
+     7     !bitwiseand         val val -> val
+     8     !bitwiseor          val val -> val
+     9     !bitwisenot         val -> val
+     a     !sequential         val val -> val
+     b     !ternarysequential  val val val -> val
+     c     !random             val -> val
+     d     !store              ref val -> val
+     e     !preincrement       ref -> val
+     f     !postincrement      ref -> val
+    10     !predecrement       ref -> val
+    11     !postdecrement      ref -> val
+    12     !setbit             ref val -> void
+    13     !clearbit           ref val -> void
+    14     !push               val -> void
+    15     !pull               ref -> void
+    16     !lookup             val val -> val
+    17     !lookupbyte         val val -> val
+    18     !propertyarray      val val val -> val
+    19     !propertylength     val val val -> val
+    1a     !propertyexists     val val val -> val
+    1b     !propertyvalue      val val val -> val
+    1c     !move               val val -> void
+    1d     !remove             val -> void
+    1e     !child              val -> val
+    1f     !children           val -> val
+    20     !sibling            val -> val
+    21     !parent             val -> val
+    22     !metaclass          val -> val
+    23     !not                val -> val
+    24     !and                val val -> val
+    25     !or                 val val -> val
+    26     !eq                 val val -> val
+    27     !ne                 val val -> val
+    28     !gt                 val val -> val
+    29     !ge                 val val -> val
+    2a     !lt                 val val -> val
+    2b     !le                 val val -> val
+    2c     !ofclass            val val -> val
+    2d     !in                 val val -> val
+    2e     !notin              val val -> val
+    2f     !alternative        val val -> val
+    30     !enableprinting     void -> void
+    31     !font               val -> void
+    32     !style              val -> void
+    33     !print              val -> void
+    34     !printnl            void -> void
+    35     !printchar          val -> void
+    36     !printobj           val -> void
+    37     !printnumber        val -> void
+    38     !printdword         val -> void
+    39     !printstring        val -> void
+    3a     !box                val -> void
+    3b     !spaces             val -> void
+    3c     !if                 val code -> void
+    3d     !ifdebug            code -> void
+    3e     !ifstrict           code -> void
+    3f     !ifelse             val code code -> void
+    40     !while              val code -> void
+    41     !do                 val code -> void
+    42     !for                val val val code -> void
+    43     !objectloop         ref val val code -> void
+    44     !objectloopx        ref val code -> void
+    45     !break              void -> void
+    46     !continue           void -> void
+    47     !switch             val code -> void
+    48     !case               val code -> void
+    49     !alternativecase    val val -> val
+    4a     !default            code -> void
+    4b     !return             val -> void
+    4c     !jump               lab -> void
+    4d     !quit               void -> void
+    4e     !restore            lab -> void
+    4f     !indirect0v         val -> void
+    50     !indirect1v         val val -> void
+    51     !indirect2v         val val val -> void
+    52     !indirect3v         val val val val -> void
+    53     !indirect4v         val val val val val -> void
+    54     !indirect5v         val val val val val val -> void
+    55     !indirect6v         val val val val val val val -> void
+    56     !indirect0          val -> val
+    57     !indirect1          val val -> val
+    58     !indirect2          val val val -> val
+    59     !indirect3          val val val val -> val
+    5a     !indirect4          val val val val val -> val
+    5b     !indirect5          val val val val val val -> val
+    5c     !indirect6          val val val val val val val -> val
+    5d     !message0           val val -> val
+    5e     !message1           val val val -> val
+    5f     !message2           val val val val -> val
+    60     !message3           val val val val val -> val
+    61     !externalcall       val val -> val
+
+== primitive table
+1 !plus terms=2 code=0 cats: 1 1 back=1
+2 !minus terms=2 code=0 cats: 1 1 back=2
+3 !unaryminus terms=1 code=0 cats: 1 back=3
+4 !times terms=2 code=0 cats: 1 1 back=4
+5 !divide terms=2 code=0 cats: 1 1 back=5
+6 !modulo terms=2 code=0 cats: 1 1 back=6
+7 !bitwiseand terms=2 code=0 cats: 1 1 back=7
+8 !bitwiseor terms=2 code=0 cats: 1 1 back=8
+9 !bitwisenot terms=1 code=0 cats: 1 back=9
+10 !sequential terms=2 code=0 cats: 1 1 back=10
+11 !ternarysequential terms=3 code=0 cats: 1 1 1 back=11
+12 !random terms=1 code=0 cats: 1 back=12
+13 !store terms=2 code=0 cats: 2 1 back=13
+14 !preincrement terms=1 code=0 cats: 2 back=14
+15 !postincrement terms=1 code=0 cats: 2 back=15
+16 !predecrement terms=1 code=0 cats: 2 back=16
+17 !postdecrement terms=1 code=0 cats: 2 back=17
+18 !setbit terms=2 code=0 cats: 2 1 back=18
+19 !clearbit terms=2 code=0 cats: 2 1 back=19
+20 !push terms=1 code=0 cats: 1 back=20
+21 !pull terms=1 code=0 cats: 2 back=21
+22 !lookup terms=2 code=0 cats: 1 1 back=22
+23 !lookupbyte terms=2 code=0 cats: 1 1 back=23
+24 !propertyarray terms=3 code=0 cats: 1 1 1 back=24
+25 !propertylength terms=3 code=0 cats: 1 1 1 back=25
+26 !propertyexists terms=3 code=0 cats: 1 1 1 back=26
+27 !propertyvalue terms=3 code=0 cats: 1 1 1 back=27
+28 !move terms=2 code=0 cats: 1 1 back=28
+29 !remove terms=1 code=0 cats: 1 back=29
+30 !child terms=1 code=0 cats: 1 back=30
+31 !children terms=1 code=0 cats: 1 back=31
+32 !sibling terms=1 code=0 cats: 1 back=32
+33 !parent terms=1 code=0 cats: 1 back=33
+34 !metaclass terms=1 code=0 cats: 1 back=34
+35 !not terms=1 code=0 cats: 1 back=35
+36 !and terms=2 code=0 cats: 1 1 back=36
+37 !or terms=2 code=0 cats: 1 1 back=37
+38 !eq terms=2 code=0 cats: 1 1 back=38
+39 !ne terms=2 code=0 cats: 1 1 back=39
+40 !gt terms=2 code=0 cats: 1 1 back=40
+41 !ge terms=2 code=0 cats: 1 1 back=41
+42 !lt terms=2 code=0 cats: 1 1 back=42
+43 !le terms=2 code=0 cats: 1 1 back=43
+44 !ofclass terms=2 code=0 cats: 1 1 back=44
+45 !in terms=2 code=0 cats: 1 1 back=45
+46 !notin terms=2 code=0 cats: 1 1 back=46
+47 !alternative terms=2 code=0 cats: 1 1 back=47
+48 !enableprinting terms=0 code=0 cats: back=48
+49 !font terms=1 code=0 cats: 1 back=49
+50 !style terms=1 code=0 cats: 1 back=50
+51 !print terms=1 code=0 cats: 1 back=51
+52 !printnl terms=0 code=0 cats: back=52
+53 !printchar terms=1 code=0 cats: 1 back=53
+54 !printobj terms=1 code=0 cats: 1 back=54
+55 !printnumber terms=1 code=0 cats: 1 back=55
+56 !printdword terms=1 code=0 cats: 1 back=56
+57 !printstring terms=1 code=0 cats: 1 back=57
+58 !box terms=1 code=0 cats: 1 back=58
+59 !spaces terms=1 code=0 cats: 1 back=59
+60 !if terms=2 code=1 cats: 1 4 back=60
+61 !ifdebug terms=1 code=1 cats: 4 back=61
+62 !ifstrict terms=1 code=1 cats: 4 back=62
+63 !ifelse terms=3 code=1 cats: 1 4 4 back=63
+64 !while terms=2 code=1 cats: 1 4 back=64
+65 !do terms=2 code=1 cats: 1 4 back=65
+66 !for terms=4 code=1 cats: 1 1 1 4 back=66
+67 !objectloop terms=4 code=1 cats: 2 1 1 4 back=67
+68 !objectloopx terms=3 code=1 cats: 2 1 4 back=68
+69 !break terms=0 code=0 cats: back=69
+70 !continue terms=0 code=0 cats: back=70
+71 !switch terms=2 code=1 cats: 1 4 back=71
+72 !case terms=2 code=1 cats: 1 4 back=72
+73 !alternativecase terms=2 code=0 cats: 1 1 back=73
+74 !default terms=1 code=1 cats: 4 back=74
+75 !return terms=1 code=0 cats: 1 back=75
+76 !jump terms=1 code=0 cats: 3 back=76
+77 !quit terms=0 code=0 cats: back=77
+78 !restore terms=1 code=0 cats: 3 back=78
+79 !indirect0v terms=1 code=0 cats: 1 back=79
+80 !indirect1v terms=2 code=0 cats: 1 1 back=80
+81 !indirect2v terms=3 code=0 cats: 1 1 1 back=81
+82 !indirect3v terms=4 code=0 cats: 1 1 1 1 back=82
+83 !indirect4v terms=5 code=0 cats: 1 1 1 1 1 back=83
+84 !indirect5v terms=6 code=0 cats: 1 1 1 1 1 1 back=84
+85 !indirect6v terms=7 code=0 cats: 1 1 1 1 1 1 1 back=85
+86 !indirect0 terms=1 code=0 cats: 1 back=86
+87 !indirect1 terms=2 code=0 cats: 1 1 back=87
+88 !indirect2 terms=3 code=0 cats: 1 1 1 back=88
+89 !indirect3 terms=4 code=0 cats: 1 1 1 1 back=89
+90 !indirect4 terms=5 code=0 cats: 1 1 1 1 1 back=90
+91 !indirect5 terms=6 code=0 cats: 1 1 1 1 1 1 back=91
+92 !indirect6 terms=7 code=0 cats: 1 1 1 1 1 1 1 back=92
+93 !message0 terms=2 code=0 cats: 1 1 back=93
+94 !message1 terms=3 code=0 cats: 1 1 1 back=94
+95 !message2 terms=4 code=0 cats: 1 1 1 1 back=95
+96 !message3 terms=5 code=0 cats: 1 1 1 1 1 back=96
+97 !externalcall terms=2 code=0 cats: 1 1 back=97
+name 0: <none>, name 98: <none>, name 200: <none>
+BIP of !nosuch: 0, of plus: 0
+xbip: terms=2 cat=1 code=0
+arity 0: too great=0 indirect=!indirect0 (1 0) void=!indirect0v (0 1)
+arity 1: too great=0 indirect=!indirect1 (1 0) void=!indirect1v (0 1)
+arity 2: too great=0 indirect=!indirect2 (1 0) void=!indirect2v (0 1) message=!message0
+arity 3: too great=0 indirect=!indirect3 (1 0) void=!indirect3v (0 1) message=!message1
+arity 4: too great=0 indirect=!indirect4 (1 0) void=!indirect4v (0 1) message=!message2
+arity 5: too great=0 indirect=!indirect5 (1 0) void=!indirect5v (0 1) message=!message3
+arity 6: too great=0 indirect=!indirect6 (1 0) void=!indirect6v (0 1)
+arity 7: too great=1

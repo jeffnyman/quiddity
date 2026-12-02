@@ -3,7 +3,7 @@
  * the oracle's inter split, which includes the foundation, literate and html modules.
  * Its output is a transcript which Chapter5ProbeTests reproduces call by call.
  *
- * Regenerate on Linux: compile this file with oracle/inter/*.c (flags as in
+ * Regenerate on Linux: compile this file with oracle/inter/*.c (clang, with the flags in
  * oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN, renaming inter's main with objcopy, as
  * for the other literate probe), then run it from this Data directory, with standard
  * error sent to standard output:

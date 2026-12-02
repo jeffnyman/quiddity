@@ -22,7 +22,7 @@ continued."
 	Partitioned at "parts.w":2
 	Tagged Section ^"special"
 
-Chapter 2: More (Independent Python)
+Chapter 2: More (Independent)
 	Pythonic
 
 Appendix A: Extras

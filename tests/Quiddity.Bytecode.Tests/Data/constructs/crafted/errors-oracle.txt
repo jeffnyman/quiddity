@@ -1,0 +1,80 @@
+inter: crafted/errors.intert, line 3: no such category: 'bogus'
+>--> primitive !alpha val bogus -> val
+inter: crafted/errors.intert, line 4: no such category: 'wrong'
+>--> primitive !beta val -> wrong
+inter: crafted/errors.intert, line 5: bad inter line
+>--> primitive gamma val -> val
+inter: crafted/errors.intert, line 8: file holds Inter written for specification v99.0.0, but I expect v8.0.0
+>--> version 99.0.0
+inter: crafted/errors.intert, line 9: unknown PLM code before text matter
+>--> splat NONSENSE "" "" "x"
+inter: crafted/errors.intert, line 10: not an origin
+>--> provenance @nowhere 3
+inter: crafted/errors.intert, line 11: bad provenance syntax
+>--> provenance something
+inter: crafted/errors.intert, line 13: symbol already exists: 'o1'
+>--> origin @o1 "b"
+inter: crafted/errors.intert, line 17: not a type which can have subtypes: 'K_number'
+>--> typename K_sub <= K_number
+inter: crafted/errors.intert, line 18: expected '=' or '<=': '~'
+>--> typename K_bad ~ int32
+inter: crafted/errors.intert, line 19: no such symbol: 'blorb'
+>--> typename K_x = blorb
+inter: crafted/errors.intert, line 21: unrecognised value: '{ 1, 2'
+>--> constant (K_number) C_list = { 1, 2
+inter: crafted/errors.intert, line 27: no such symbol: 'I_nobody'
+>--> permission for I_nobody to have P_p
+inter: crafted/errors.intert, line 28: no such symbol: 'P_missing'
+>--> permission for I_ok to have P_missing
+inter: crafted/errors.intert, line 34: no such symbol: 'P_q'
+>--> propertyvalue P_q of I_ok = 3
+inter: crafted/errors.intert, line 35: owner not an instance or enumerated type: 'C_a'
+>--> propertyvalue P_p of C_a = 3
+inter: crafted/errors.intert, line 36: bad plug syntax
+>--> plug p1 nowhere
+inter: crafted/errors.intert, line 37: a socket cannot wire to a name
+>--> socket s1 ~~> "named"
+inter: crafted/errors.intert, line 38: bad socket syntax
+>--> socket s2 nowhere
+inter: crafted/errors.intert, line 39: bad inter line
+>--> pragma target_I6 "unterminated
+inter: crafted/errors.intert, line 40: bad inter line
+>--> insert "a" "b" "c"
+inter: crafted/errors.intert, line 42: no such symbol: 'K_missing'
+>--> local (K_missing) z
+inter: crafted/errors.intert, line 45: unrecognised 'assembly' marker
+>--> assembly bogus
+inter: crafted/errors.intert, line 46: 'inv' on undeclared primitive: '!undeclared_one'
+>--> inv !undeclared_one
+inter: crafted/errors.intert, line 50: label_s defined in function once already
+>--> .lbl
+inter: crafted/errors.intert, line 54: no such symbol: 'K_number'
+>--> cast K_number <- K_number
+inter: unable to locate symbol: '/main/nonesuch'
+inter: crafted/errors.intert, line 26: property permission for non-enumerated kind
+inter: crafted/errors.intert, line 30: duplicate permission: 'P_p'
+inter: crafted/errors.intert, line 23: not a kind which has instances
+inter: crafted/errors.intert, line 32: duplicate property value
+inter: crafted/errors.intert, line 33: no permission for 'K_e' to have this property: 'P_p'
+inter: crafted/errors.intert, line 48: only executable matter can be below a code
+Backtrace of Inter code ('**' marks the problem node):
+ 1.    package main _plain
+	plug p1 ?
+ 2.    	package (K_number) R_1 _code
+ 3. ** 		code
+ 4.    			inv @foo
+ 4.    			inv nonesuch
+ 4.    			lab .nolabel
+ 4.    			.lbl
+ 4.    			inv !return
+ 4.    			ref 5
+inter: crafted/errors.intert, line 51: this inv of !return should have 1 argument(s), but has 2
+Backtrace of Inter code ('**' marks the problem node):
+ 1.    package main _plain
+	plug p1 ?
+ 2.    	package (K_number) R_1 _code
+ 3.    		code
+ 4. ** 			inv !return
+ 5.    				val 1
+ 5.    				val 2
+inter: crafted/errors.intert, line 14: symbol undefined in package: 'C_missing'

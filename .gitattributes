@@ -51,3 +51,18 @@ tests/Quiddity.Literate.Tests/Data/chapter5-oracle.txt -text diff
 # The tangler probe's crafted webs and transcript, compared byte for byte.
 tests/Quiddity.Literate.Tests/Data/tangle/** -text diff
 tests/Quiddity.Literate.Tests/Data/tangle-oracle.txt -text diff
+
+# The bytecode-module probe transcripts (one contains non-ASCII text), compared byte
+# for byte.
+tests/Quiddity.Bytecode.Tests/Data/bytecode-*oracle.txt -text diff
+tests/Quiddity.Bytecode.Tests/Data/building-*-oracle.txt -text diff
+
+# The constructs probe's transcripts and kit outputs, compared byte for byte; the kit
+# inputs are compiled binary Inter from the reference build.
+tests/Quiddity.Bytecode.Tests/Data/constructs/** -text diff
+tests/Quiddity.Bytecode.Tests/Data/constructs/kits/*.interb binary
+
+# The schema probe's corpus (schema texts harvested from reference runs, with exact
+# lengths) and its transcripts, compared byte for byte.
+tests/Quiddity.Bytecode.Tests/Data/schemas-corpus.txt -text diff
+tests/Quiddity.Bytecode.Tests/Data/schemas-*oracle.txt -text diff

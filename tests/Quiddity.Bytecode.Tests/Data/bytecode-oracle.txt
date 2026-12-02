@@ -1,0 +1,811 @@
+
+== version
+current: 8.0.0
+words: 8 0 0
+8.0.0 readable: 1
+8.1.0 readable: 0
+8.0.5 readable: 0
+7.9.9 readable: 0
+9.0.0 readable: 0
+0.0.0 readable: 0
+
+== binary words
+00000000 -> 00 -> 1 00000000
+00000001 -> 01 -> 1 00000001
+0000007f -> 7f -> 1 0000007f
+00000080 -> 80 80 -> 1 00000080
+00001fff -> 9f ff -> 1 00001fff
+00002000 -> a0 00 -> 1 00002000
+00003fff -> bf ff -> 1 00003fff
+00004000 -> c0 40 00 -> 1 00004000
+001fffff -> df ff ff -> 1 001fffff
+00200000 -> ff 00 20 00 00 -> 1 00200000
+3fffffff -> ff 3f ff ff ff -> 1 3fffffff
+40000000 -> e0 -> 1 40000000
+4000001e -> fe -> 1 4000001e
+4000001f -> ff 40 00 00 1f -> 1 4000001f
+40000020 -> ff 40 00 00 20 -> 1 40000020
+ffffffff -> ff ff ff ff ff -> 1 ffffffff
+12345678 -> ff 12 34 56 78 -> 1 12345678
+text -> 07 68 80 e9 6c 6c 6f 20 c0 4e 2d
+partial 81 -> 0
+partial c1 -> 0
+partial ff -> 0
+header 0: test 1 version 8.0.0 null 0
+header 1: test 1 version 7.2.1 null 0
+header 2: test 0 version null null 1
+header 3: test 0 version null null 1
+short: test 1 null 1
+absent: test 0
+
+== tree
+Giving warehouse 0 resource list of size 128 (up from 0)
+Created warehouse room 0 with capacity 00001000
+tree 0 warehouse 0
+globals ID 1 alloc 0, root package ID 2
+root node 00000 -> 2 { 00000005 00000000 } level 0
+root package head 1 root 1 function 0 linkage 0
+history 1 0
+history 1 00000009
+globals <0:/>
+
+== warehouse
+text 3: hello type 1 known 1
+text 4: hello type 1 known 1
+text 5: hello type 1 known 1
+node list 6 type 3 empty 1
+bare resource 7 type 0 text? 1
+known 0: 0, known 9999: 0
+
+== packages
+Created symbol //main{3} in <0:/>
+Package /main at IBM <after:4(0)>
+package /main: ID 9 scope 8 (table 1) baseline 0 flags 0 parent <none> type _plain head 00004 -> 7 { 00000007 00000000 40000003 00000001 40000000 00000008 00000009 } level 0
+package /main/a: ID 11 scope 10 (table 2) baseline 1 flags 0 parent /main type _plain head 00013 -> 7 { 00000007 00000001 40000000 00000001 40000000 0000000a 0000000b } level 1
+package /main/b: ID 13 scope 12 (table 3) baseline 1 flags 0 parent /main type _plain head 00022 -> 7 { 00000007 00000001 40000001 00000001 40000000 0000000c 0000000d } level 1
+package /main/a/c: ID 15 scope 14 (table 4) baseline 2 flags 2 parent /main/a type _code head 00031 -> 7 { 00000007 00000002 40000000 00000001 40000001 0000000e 0000000f } level 2
+package /main/a_1: ID 17 scope 16 (table 5) baseline 1 flags 0 parent /main type _plain head 00040 -> 7 { 00000007 00000001 40000002 00000001 40000000 00000010 00000011 } level 1
+package /main/a_2: ID 19 scope 18 (table 6) baseline 1 flags 0 parent /main type _plain head 00049 -> 7 { 00000007 00000001 40000003 00000001 40000000 00000012 00000013 } level 1
+error making b: inter: symbol already exists: 'b'
+package /main/abcdefghijklmnopqrstuvwxyz01234: ID 22 scope 21 (table 8) baseline 1 flags 0 parent /main type _plain head 00058 -> 7 { 00000007 00000001 40000004 00000001 40000000 00000015 00000016 } level 1
+package /main/abcdefghijklmnopqrstuvwxyz012_2: ID 24 scope 23 (table 9) baseline 1 flags 0 parent /main type _plain head 00067 -> 7 { 00000007 00000001 40000005 00000001 40000000 00000017 00000018 } level 1
+package /main/connectors: ID 26 scope 25 (table 10) baseline 1 flags 4 parent /main type _linkage head 00076 -> 7 { 00000007 00000001 40000006 00000001 40000002 00000019 0000001a } level 1
+URL '/main/a/c' -> /main/a/c
+URL '/main/a' -> /main/a
+URL '/main' -> /main
+URL 'main' -> /main
+URL '/main/zz' -> <none>
+URL '/main/a/c/d' -> <none>
+URL 'a' -> <none>
+URL '/' -> <none>
+URL '' -> <none>
+main package: /main
+container of c's head: /main/a
+container of main's head: <none>
+flags a 512 b 768 persistent b 0
+after unmark a 0 b 256
+persistent set b 511
+cleared b 0
+log /main/a/c and <none>
+
+== symbols
+dictionary 0 s1: ID 40000001 status 00000000 type 0 sort 200001 defined 0 private 0 meta 0 /main/a/s1
+dictionary 0 s2: ID 40000002 status 00000000 type 0 sort 200002 defined 0 private 0 meta 0 /main/a/s2
+dictionary 0 s3: ID 40000003 status 00000000 type 0 sort 200003 defined 0 private 0 meta 0 /main/a/s3
+dictionary 1 s4: ID 40000004 status 00000000 type 0 sort 200004 defined 0 private 0 meta 0 /main/a/s4
+dictionary 1 s5: ID 40000005 status 00000000 type 0 sort 200005 defined 0 private 0 meta 0 /main/a/s5
+dictionary 1 s6: ID 40000006 status 00000000 type 0 sort 200006 defined 0 private 0 meta 0 /main/a/s6
+dictionary 1 s7: ID 40000007 status 00000000 type 0 sort 200007 defined 0 private 0 meta 0 /main/a/s7
+s3: ID 40000003 status 00000000 type 0 sort 200003 defined 0 private 0 meta 0 /main/a/s3
+(none)
+s1_1: ID 40000008 status 00000000 type 0 sort 200008 defined 0 private 0 meta 0 /main/a/s1_1
+s1_2: ID 40000009 status 00000000 type 0 sort 200009 defined 0 private 0 meta 0 /main/a/s1_2
+s1_3: ID 4000000a status 00000000 type 0 sort 200010 defined 0 private 0 meta 0 /main/a/s1_3
+averyveryverylongsymbolnamethatgoeson: ID 4000000b status 00000000 type 0 sort 200011 defined 0 private 0 meta 0 /main/a/averyveryverylongsymbolnamethatgoeson
+averyveryverylongsymbolnamethat: ID 4000000c status 00000000 type 0 sort 200012 defined 0 private 0 meta 0 /main/a/averyveryverylongsymbolnamethat
+averyveryverylongsymbolnameth_2: ID 4000000d status 00000000 type 0 sort 200013 defined 0 private 0 meta 0 /main/a/averyveryverylongsymbolnameth_2
+render: s2_1
+render: fresh
+unname s3: 1
+unname nosuch: 0
+nameless__1073741827: ID 40000003 status 00000000 type 0 sort 200003 defined 0 private 0 meta 0 /main/a/nameless__1073741827
+(none)
+s3: ID 4000000e status 00000000 type 0 sort 200014 defined 0 private 0 meta 0 /main/a/s3
+(none)
+s4: ID 40000004 status 00000000 type 0 sort 200004 defined 0 private 0 meta 0 /main/a/s4
+at40: ID 40000028 status 00000000 type 0 sort 200040 defined 0 private 0 meta 0 /main/a/at40
+after40: ID 40000029 status 00000000 type 0 sort 200041 defined 0 private 0 meta 0 /main/a/after40
+at30: ID 4000001e status 00000000 type 0 sort 200030 defined 0 private 0 meta 0 /main/a/at30
+after30: ID 4000002a status 00000000 type 0 sort 200042 defined 0 private 0 meta 0 /main/a/after30
+(none)
+(none)
+(none)
+table size 64 next 4000002b
+in table: c s1 s2 nameless__1073741827 s5 s6 s7 s1_1 s1_2 s1_3 averyveryverylongsymbolnamethatgoeson averyveryverylongsymbolnamethat averyveryverylongsymbolnameth_2 s3 at30 at40 after40 after30
+.lab: ID 40000000 status 00000003 type 3 sort 400000 defined 0 private 1 meta 0 /main/a/c/.lab
+loc: ID 40000001 status 00000004 type 4 sort 400001 defined 0 private 1 meta 0 /main/a/c/loc
+^meta: ID 40000002 status 00000020 type 0 sort 400002 defined 0 private 1 meta 1 /main/a/c/^meta
+pl: ID 40000003 status 00000001 type 1 sort 400003 defined 0 private 0 meta 0 /main/a/c/pl
+plug: defined elsewhere 1 connector 1
+pl: ID 40000003 status 00000002 type 2 sort 400003 defined 0 private 0 meta 0 /main/a/c/pl
+pl: ID 40000003 status 00000208 type 0 sort 400003 defined 0 private 0 meta 0 /main/a/c/pl
+persistent 8
+pl: ID 40000003 status 00000008 type 0 sort 400003 defined 0 private 0 meta 0 /main/a/c/pl
+pl: ID 40000003 status 00000038 type 0 sort 400003 defined 0 private 1 meta 1 /main/a/c/pl
+pl: ID 40000003 status 00000028 type 0 sort 400003 defined 0 private 1 meta 1 /main/a/c/pl
+misc but undefined 1
+a: ID 40000000 status 00000000 type 0 sort 100000 defined 1 private 0 meta 0 /main/a
+defined inside: 1 0 1
+loc: ID 40000001 status 00000004 type 4 sort 400001 defined 0 private 1 meta 0 /main/a/c/loc
+(none)
+name of a: a
+tables <2:/main/a> <4:/main/a/c> <null-stable>
+
+== wiring
+Wired /main/b/x{0} to /main/a/s1{1}
+Wired /main/b/y{1} to /main/b/x{0}
+x wired 1 to s1; y end s1; incoming s1 1 x 1 y 0
+no incoming: 0 1
+lookup y following: s1, not following: y
+shortened y -> s1; incoming s1 2 x 0
+ID of s2 from b: 40000002
+again: 40000002
+ID of x from b: 40000000
+ID of s1 via package: 40000000
+ID of s1 via a: 40000001
+global ID of _plain: 40000000
+y wired 0 to name 1 '/main/a/s5'
+y wired to name 0
+URL /main/a/s2 -> s2: ID 40000002 status 00000000 type 0 sort 200002 defined 0 private 0 meta 0 /main/a/s2
+URL /main/a/nosuch -> (none)
+URL _plain -> _plain: ID 40000000 status 00000000 type 0 sort 0 defined 0 private 0 meta 0 //_plain
+URL /main/b/x -> s1: ID 40000001 status 00000000 type 0 sort 200001 defined 0 private 0 meta 0 /main/a/s1
+URL /zz/q -> (none)
+URL /main/a/ -> (none)
+wire to URL -> far: ID 40000003 status 00000000 type 0 sort 300003 defined 0 private 0 meta 0 /main/b/far
+   wired to name '/main/a/far'
+wire to URL -> far: ID 40000003 status 00000000 type 0 sort 300003 defined 0 private 0 meta 0 /main/b/far
+   wired to name '/main/a/far'
+wire to URL -> far: ID 40000003 status 00000000 type 0 sort 300003 defined 0 private 0 meta 0 /main/b/far
+   wired to name '/main/a/far'
+wire to existing URL -> s6: ID 40000006 status 00000000 type 0 sort 200006 defined 0 private 0 meta 0 /main/a/s6
+wire to URL ending in slash -> (none)
+write symbols: [/main/a/s1] [s1] [<invalid-symbol>] [_plain]
+
+== sockets and plugs
+Socket /main/connectors/sock{0} ~~> /main/a/s1{1}
+sock: ID 40000000 status 00000002 type 2 sort 1000000 defined 0 private 0 meta 0 /main/connectors/sock
+sock: ID 40000000 status 00000002 type 2 sort 1000000 defined 0 private 0 meta 0 /main/connectors/sock
+sock: ID 40000000 status 00000002 type 2 sort 1000000 defined 0 private 0 meta 0 /main/connectors/sock
+Socket /main/connectors/sock2{1} ~~> /main/a/s2{2}
+sock2: ID 40000001 status 00000002 type 2 sort 1000001 defined 0 private 0 meta 0 /main/connectors/sock2
+sock: ID 40000000 status 00000002 type 2 sort 1000000 defined 0 private 0 meta 0 /main/connectors/sock
+(none)
+Plug /main/connectors/_plug_sock{2} ~~> "sock"
+Plug /main/connectors/_plug_implied`sock2{3} ~~> "implied`sock2"
+Plug /main/connectors/_plug_main`sock{4} ~~> "main`sock"
+Plug /main/connectors/_plug_nothing{5} ~~> "nothing"
+Plug /main/connectors/_plug_ns`sock{6} ~~> "ns`sock"
+_plug_sock: ID 40000002 status 00000001 type 1 sort 1000002 defined 0 private 0 meta 0 /main/connectors/_plug_sock
+loose: 1 1 1 1 1, seeking 'implied`sock2'
+Plug /main/connectors/_plug_sock{2} ~~> socket /main/connectors/sock{0}
+Wire implied plug 'implied`sock2' to socket with global name: /main/connectors/_plug_implied`sock2{3}
+Plug /main/connectors/_plug_implied`sock2{3} ~~> socket /main/connectors/sock2{1}
+Wire implied plug 'main`sock' to socket with global name: /main/connectors/_plug_main`sock{4}
+Plug /main/connectors/_plug_main`sock{4} ~~> socket /main/connectors/sock{0}
+loose: 0 0 0 1 1
+Connectors in tree 0:
+    Socket (2x ~~>) /main/connectors/sock{0} ~~> /main/a/s1{1}
+    Socket (1x ~~>) /main/connectors/sock2{1} ~~> /main/a/s2{2}
+    Wired plug (0x ~~>) /main/connectors/_plug_sock{2} ~~> /main/connectors/sock{0}
+    Wired plug (0x ~~>) /main/connectors/_plug_implied`sock2{3} ~~> /main/connectors/sock2{1}
+    Wired plug (0x ~~>) /main/connectors/_plug_main`sock{4} ~~> /main/connectors/sock{0}
+    Loose plug (0x ~~>) /main/connectors/_plug_nothing{5} ~~> "nothing"
+    Loose plug (0x ~~>) /main/connectors/_plug_ns`sock{6} ~~> "ns`sock"
+symbols /main/connectors/sock{0} /main/connectors/_plug_sock{2} /main/a/s1{1} <no-symbol>
+
+== annotations
+translate before:  trans s1
+translate after: Trans1 trans Trans1
+translate Trans2 replacement Old namespace NS
+b 1 0 0 i -16 -1
+nonempty 1 0
+write [ __assimilated __translation="Trans2" __replacing="Old" __my="NS" __array_address=-16]
+log /main/a/s1{1}'Trans2'
+meta translate 
+read __translation="abc": invalid 0 pair 11 0
+read __assimilated: invalid 0 pair 1 1
+read __array_address=12: invalid 0 pair 6 12
+read __array_address=-3: invalid 0 pair 6 -3
+read __bogus: inter: unrecognised annotation: '__bogus'
+>--> __bogus
+invalid 1
+read __translation=5: inter: wrong sort of value for annotation: '__translation'
+>--> __translation=5
+invalid 0 pair 11 0
+read __assimilated="x": inter: wrong sort of value for annotation: '__assimilated'
+>--> __assimilated="x"
+invalid 0 pair 1 32
+read __my="a\tb": invalid 0 pair 13 0
+read __append="bad\q": inter: no such backslash escape
+invalid 0 pair 9 0
+read __object: invalid 0 pair 3 1
+set [ __assimilated __object __translation="abc" __array_address=-3 __my="a\tb"]
+copied [ __assimilated __object __translation="abc" __array_address=-3 __my="a\tb"]
+from pair 50: invalid 1; from pair 99: invalid 1
+declare 30: 1, again 1, clash 0
+  Code     Annotation              Type of value
+     1     __assimilated           none (boolean)
+     2     __fake_action           none (boolean)
+     3     __object                none (boolean)
+     4     __private               none (boolean)
+     5     __keeping               none (boolean)
+     6     __array_address         integer
+     7     __global_offset         integer
+     8     __object_kind_counter   integer
+     9     __append                text
+     a     __inner_property_name   text
+     b     __translation           text
+     c     __replacing             text
+     d     __my                    text
+    1e     __thirty                text
+
+== I6 numbers
+'0' -> 00010000 00000000 overflow 0 number 1 base 10 one 0 zero 1
+'123' -> 00010000 0000007b overflow 0 number 1 base 10 one 0 zero 0
+'-123' -> 00010000 ffffff85 overflow 0 number 1 base 10 one 0 zero 0
+'$FF' -> 00010000 000000ff overflow 0 number 1 base 10 one 0 zero 0
+'$$101' -> 00010000 00000005 overflow 0 number 1 base 10 one 0 zero 0
+'2147483647' -> 0001000a 00000000 overflow 1 number 0 base 0 one 0 zero 0
+'2147483648' -> 0001000a 00000000 overflow 1 number 0 base 0 one 0 zero 0
+'-2147483648' -> 0001000a 00000000 overflow 1 number 0 base 0 one 0 zero 0
+'-2147483649' -> 0001000a 00000000 overflow 1 number 0 base 0 one 0 zero 0
+'$FFFFFFFF' -> 00010000 ffffffff overflow 0 number 1 base 10 one 0 zero 0
+'$100000000' -> 0001000a 00000000 overflow 1 number 0 base 0 one 0 zero 0
+'12a' -> 0001000a 00000000 overflow 0 number 0 base 0 one 0 zero 0
+'$G' -> 0001000a 00000000 overflow 0 number 0 base 0 one 0 zero 0
+'' -> 00010000 00000000 overflow 0 number 1 base 10 one 0 zero 1
+'-' -> 00010000 00000000 overflow 0 number 1 base 10 one 0 zero 1
+'$$2' -> 0001000a 00000000 overflow 0 number 0 base 0 one 0 zero 0
+'0123456789012345678901234567890123456789' -> 0001000a 00000000 overflow 1 number 0 base 0 one 0 zero 0
+
+== pairs
+0 '12': 12 (00010000)
+0 '-5': -5 (00010003)
+0 '0x1F': 0x1f (00010001)
+0 '0b101': 0x5 (00010002)
+0 '0x1G': 0x20 (00010001)
+0 '0b2': 0x2 (00010002)
+0 '1z': inter: bad digit for this number base: '1z'
+>--> 1z
+0 '"hello\n"': "hello\n" (00010004)
+0 '"bad\q"': inter: no such backslash escape
+>--> "bad\q"
+0 '"x"y"': "x\"y" (00010004)
+0 'r"1.5"': r"1.5" (00010005)
+0 'r"$1.5e3"': r"1.5e3" (00010005)
+0 'dw"word"': dw"word" (00010006)
+0 'dwp"words"': dwp"words" (00010007)
+0 'glob"stuff"': glob"stuff" (00010009)
+0 '!undef': !undef (0001000a)
+0 's2': s2 (00010008) -> s2 speculative 0
+0 'brandnew': brandnew (00010008) -> brandnew speculative 1
+0 'brandnew': brandnew (00010008) -> brandnew speculative 1
+0 '/main/a/s6': s6 (00010008) -> s6 speculative 0
+0 '/main/b/x': s1 (00010008) -> s1 speculative 0
+0 '##thing': ##thing (00010008) -> ##thing speculative 1
+0 '?': inter: unrecognised value: '?'
+>--> ?
+0 '"': inter: mismatched quotes: '"'
+>--> "
+0 '-': 0 (00010003)
+0 '99999999999': inter: value out of range: '99999999999'
+>--> 99999999999
+0 '128': 128 (00010000)
+0 '-129': -129 (00010003)
+0 '2': 2 (00010000)
+0 '65535': 65535 (00010000)
+0 '0xFF': 0xff (00010001)
+0 '0x100': 0x100 (00010001)
+0 '0x1FFFFFFFF': inter: value out of range: '0x1FFFFFFFF'
+>--> 0x1FFFFFFFF
+0 '1234567890123456789012345678901234567': inter: value out of range: '1234567890123456789012345678901234567'
+>--> 1234567890123456789012345678901234567
+1 '12': 12 (00010000)
+1 '-5': -5 (00010003)
+1 '0x1F': 0x1f (00010001)
+1 '0b101': 0x5 (00010002)
+1 '0x1G': 0x20 (00010001)
+1 '0b2': 0x2 (00010002)
+1 '1z': inter: bad digit for this number base: '1z'
+>--> 1z
+1 '"hello\n"': "hello\n" (00010004)
+1 '"bad\q"': inter: no such backslash escape
+>--> "bad\q"
+1 '"x"y"': "x\"y" (00010004)
+1 '?': inter: unrecognised value: '?'
+>--> ?
+1 '"': inter: mismatched quotes: '"'
+>--> "
+1 '-': 0 (00010003)
+1 '99999999999': inter: value out of range: '99999999999'
+>--> 99999999999
+1 '128': inter: value out of range: '128'
+>--> 128
+1 '-129': inter: value out of range: '-129'
+>--> -129
+1 '2': 2 (00010000)
+1 '65535': inter: value out of range: '65535'
+>--> 65535
+1 '0xFF': 0xff (00010001)
+1 '0x100': inter: value out of range: '0x100'
+>--> 0x100
+1 '0x1FFFFFFFF': inter: value out of range: '0x1FFFFFFFF'
+>--> 0x1FFFFFFFF
+1 '1234567890123456789012345678901234567': inter: value out of range: '1234567890123456789012345678901234567'
+>--> 1234567890123456789012345678901234567
+2 '12': inter: value out of range: '12'
+>--> 12
+2 '-5': inter: value out of range: '-5'
+>--> -5
+2 '0x1F': inter: value out of range: '0x1F'
+>--> 0x1F
+2 '0b101': inter: value out of range: '0b101'
+>--> 0b101
+2 '0x1G': inter: value out of range: '0x1G'
+>--> 0x1G
+2 '0b2': inter: value out of range: '0b2'
+>--> 0b2
+2 '1z': inter: bad digit for this number base: '1z'
+>--> 1z
+2 '"hello\n"': "hello\n" (00010004)
+2 '"bad\q"': inter: no such backslash escape
+>--> "bad\q"
+2 '"x"y"': "x\"y" (00010004)
+2 '?': inter: unrecognised value: '?'
+>--> ?
+2 '"': inter: mismatched quotes: '"'
+>--> "
+2 '-': 0 (00010003)
+2 '99999999999': inter: value out of range: '99999999999'
+>--> 99999999999
+2 '128': inter: value out of range: '128'
+>--> 128
+2 '-129': inter: value out of range: '-129'
+>--> -129
+2 '2': inter: value out of range: '2'
+>--> 2
+2 '65535': inter: value out of range: '65535'
+>--> 65535
+2 '0xFF': inter: value out of range: '0xFF'
+>--> 0xFF
+2 '0x100': inter: value out of range: '0x100'
+>--> 0x100
+2 '0x1FFFFFFFF': inter: value out of range: '0x1FFFFFFFF'
+>--> 0x1FFFFFFFF
+2 '1234567890123456789012345678901234567': inter: value out of range: '1234567890123456789012345678901234567'
+>--> 1234567890123456789012345678901234567
+3 '12': 12 (00010000)
+3 '-5': -5 (00010003)
+3 '0x1F': 0x1f (00010001)
+3 '0b101': 0x5 (00010002)
+3 '0x1G': 0x20 (00010001)
+3 '0b2': 0x2 (00010002)
+3 '1z': inter: bad digit for this number base: '1z'
+>--> 1z
+3 '"hello\n"': "hello\n" (00010004)
+3 '"bad\q"': inter: no such backslash escape
+>--> "bad\q"
+3 '"x"y"': "x\"y" (00010004)
+3 '?': inter: unrecognised value: '?'
+>--> ?
+3 '"': inter: mismatched quotes: '"'
+>--> "
+3 '-': 0 (00010003)
+3 '99999999999': inter: value out of range: '99999999999'
+>--> 99999999999
+3 '128': 128 (00010000)
+3 '-129': -129 (00010003)
+3 '2': 2 (00010000)
+3 '65535': inter: value out of range: '65535'
+>--> 65535
+3 '0xFF': 0xff (00010001)
+3 '0x100': 0x100 (00010001)
+3 '0x1FFFFFFFF': inter: value out of range: '0x1FFFFFFFF'
+>--> 0x1FFFFFFFF
+3 '1234567890123456789012345678901234567': inter: value out of range: '1234567890123456789012345678901234567'
+>--> 1234567890123456789012345678901234567
+real: r"+1.5"
+real: r"-2.25"
+real: r"0"
+base: 0xff
+base: 0x5
+base: -7
+odd: <invalid-value-type>
+set/get: 00010004 00000037 words 00010004 00000037 node 00085 -> 4 { 00000005 00000002 00010004 00000037 }
+text in a real  dword  glob 
+transposed 00010004 0000041f / 00010000 00000005
+
+== pair verification
+verify 0: ok
+verify 1: inter: value out of range
+verify 2: inter: value out of range
+verify 3: ok
+verify 4: ok
+verify 5: inter: value of unknown category
+verify symbolic: ok
+verify bad symbolic: inter: no such symbol
+
+== type constructors
+0 valid 0: none
+1 valid 1: 'unchecked' -2147483648..2147483647 enum 0 base 1 arity 0 / unchecked / arity 0 possible0 1 possible1 0 possible2 0 possible3 0 unchecked 1 enum 0
+2 valid 1: 'int32' -2147483648..2147483647 enum 0 base 1 arity 0 / int32 / arity 0 possible0 1 possible1 0 possible2 0 possible3 0 unchecked 0 enum 0
+3 valid 1: 'int16' -32768..32767 enum 0 base 1 arity 0 / int16 / arity 0 possible0 1 possible1 0 possible2 0 possible3 0 unchecked 0 enum 0
+4 valid 1: 'int8' -128..127 enum 0 base 1 arity 0 / int8 / arity 0 possible0 1 possible1 0 possible2 0 possible3 0 unchecked 0 enum 0
+5 valid 1: 'int2' 0..1 enum 0 base 1 arity 0 / int2 / arity 0 possible0 1 possible1 0 possible2 0 possible3 0 unchecked 0 enum 0
+6 valid 1: 'real' -2147483648..2147483647 enum 0 base 1 arity 0 / real / arity 0 possible0 1 possible1 0 possible2 0 possible3 0 unchecked 0 enum 0
+7 valid 1: 'text' -2147483648..2147483647 enum 0 base 1 arity 0 / text / arity 0 possible0 1 possible1 0 possible2 0 possible3 0 unchecked 0 enum 0
+8 valid 1: 'enum' -2147483648..2147483647 enum 1 base 1 arity 0 / enum / arity 0 possible0 1 possible1 0 possible2 0 possible3 0 unchecked 0 enum 1
+9 valid 1: 'list' -2147483648..2147483647 enum 0 base 0 arity 1 / list of unchecked / arity 1 possible0 0 possible1 1 possible2 0 possible3 0 unchecked 0 enum 0
+10 valid 1: 'activity' -2147483648..2147483647 enum 0 base 0 arity 1 / activity on unchecked / arity 1 possible0 0 possible1 1 possible2 0 possible3 0 unchecked 0 enum 0
+11 valid 1: 'column' -2147483648..2147483647 enum 0 base 0 arity 1 / column of unchecked / arity 1 possible0 0 possible1 1 possible2 0 possible3 0 unchecked 0 enum 0
+12 valid 1: 'table' -2147483648..2147483647 enum 0 base 0 arity 1 / table / arity 1 possible0 1 possible1 1 possible2 0 possible3 0 unchecked 0 enum 0
+13 valid 1: 'function' -2147483648..2147483647 enum 0 base 0 arity 2 / function unchecked -> unchecked / arity 2 possible0 0 possible1 0 possible2 1 possible3 1 unchecked 0 enum 0
+14 valid 1: 'struct' -2147483648..2147483647 enum 0 base 0 arity 0 / struct / arity 0 possible0 1 possible1 1 possible2 1 possible3 1 unchecked 0 enum 0
+15 valid 1: 'relation' -2147483648..2147483647 enum 0 base 0 arity 2 / relation of unchecked to unchecked / arity 2 possible0 0 possible1 0 possible2 1 possible3 0 unchecked 0 enum 0
+16 valid 1: 'description' -2147483648..2147483647 enum 0 base 0 arity 1 / description of unchecked / arity 1 possible0 0 possible1 1 possible2 0 possible3 0 unchecked 0 enum 0
+17 valid 1: 'rule' -2147483648..2147483647 enum 0 base 0 arity 2 / rule unchecked -> unchecked / arity 2 possible0 0 possible1 0 possible2 1 possible3 1 unchecked 0 enum 0
+18 valid 1: 'rulebook' -2147483648..2147483647 enum 0 base 0 arity 1 / rulebook of unchecked / arity 1 possible0 0 possible1 1 possible2 0 possible3 0 unchecked 0 enum 0
+19 valid 1: '' -2147483648..2147483647 enum 0 base 0 arity 1 / unchecked / arity 1 possible0 0 possible1 1 possible2 0 possible3 0 unchecked 0 enum 0
+20 valid 1: 'unary-cov' -2147483648..2147483647 enum 0 base 0 arity 1 / unary-covunchecked / arity 1 possible0 0 possible1 1 possible2 0 possible3 0 unchecked 0 enum 0
+21 valid 1: 'unary-con' -2147483648..2147483647 enum 0 base 0 arity 1 / unary-conunchecked / arity 1 possible0 0 possible1 1 possible2 0 possible3 0 unchecked 0 enum 0
+22 valid 1: 'binary-cov-cov' -2147483648..2147483647 enum 0 base 0 arity 2 / binary-cov-covunchecked and unchecked / arity 2 possible0 0 possible1 0 possible2 1 possible3 0 unchecked 0 enum 0
+23 valid 1: 'binary-cov-con' -2147483648..2147483647 enum 0 base 0 arity 2 / binary-cov-conunchecked and unchecked / arity 2 possible0 0 possible1 0 possible2 1 possible3 0 unchecked 0 enum 0
+24 valid 1: 'binary-con-cov' -2147483648..2147483647 enum 0 base 0 arity 2 / binary-con-covunchecked and unchecked / arity 2 possible0 0 possible1 0 possible2 1 possible3 0 unchecked 0 enum 0
+25 valid 1: 'binary-con-con' -2147483648..2147483647 enum 0 base 0 arity 2 / binary-con-conunchecked and unchecked / arity 2 possible0 0 possible1 0 possible2 1 possible3 0 unchecked 0 enum 0
+26 valid 1: 'void' 1..0 enum 0 base 1 arity 0 / void / arity 0 possible0 1 possible1 0 possible2 0 possible3 0 unchecked 0 enum 0
+27 valid 0: none
+from name int16: 3, nosuch: 1, empty: 19
+
+== parsing types
+'int32': int32 (2)
+   semisimple 2 arity 0: error 0
+'int2': int2 (5)
+   semisimple 5 arity 0: error 0
+'void': inter: 'void' cannot be used as a type: 'void'
+>--> void
+   semisimple 26 arity 0: error 1
+'list of unchecked': list of unchecked (9)
+   semisimple 9 arity 1: 00000001 error 0
+'list of int32': inter: type too complex: 'list of int32'
+>--> list of int32
+   semisimple 9 arity 1: 00000002 error 0
+'rulebook of unchecked': rulebook of unchecked (18)
+   semisimple 18 arity 1: 00000001 error 0
+'activity on unchecked': activity on unchecked (10)
+   semisimple 10 arity 1: 00000001 error 0
+'column of unchecked': column of unchecked (11)
+   semisimple 11 arity 1: 00000001 error 0
+'table of unchecked': table (12)
+   semisimple 12 arity 1: 00000001 error 0
+'description of unchecked': description of unchecked (16)
+   semisimple 16 arity 1: 00000001 error 0
+'relation of unchecked to unchecked': relation of unchecked to unchecked (15)
+   semisimple 15 arity 2: 00000001 00000001 error 0
+'relation of int8 to int8': inter: type too complex: 'relation of int8 to int8'
+>--> relation of int8 to int8
+   semisimple 15 arity 2: 00000004 00000004 error 0
+'relation of nosuch to int8': inter: no such symbol: 'nosuch'
+>--> relation of nosuch to int8
+   semisimple 15 arity 2: 00000001 00000001 error 1
+'function unchecked unchecked -> unchecked': function unchecked -> unchecked (13)
+   semisimple 13 arity 3: 00000001 00000001 00000001 error 0
+'function void -> void': inter: type too complex: 'function void -> void'
+>--> function void -> void
+   semisimple 13 arity 2: 0000001a 0000001a error 0
+'rule unchecked -> int32': inter: type too complex: 'rule unchecked -> int32'
+>--> rule unchecked -> int32
+   semisimple 17 arity 2: 00000001 00000002 error 0
+'struct unchecked unchecked unchecked': struct (14)
+   semisimple 14 arity 3: 00000001 00000001 00000001 error 0
+'struct int8': inter: type too complex: 'struct int8'
+>--> struct int8
+   semisimple 14 arity 1: 00000004 error 0
+'unary-cov unchecked': unary-covunchecked (20)
+   semisimple 20 arity 1: 00000001 error 0
+'unary-con unchecked': unary-conunchecked (21)
+   semisimple 21 arity 1: 00000001 error 0
+'binary-cov-cov unchecked and unchecked': binary-cov-covunchecked and unchecked (22)
+   semisimple 22 arity 2: 00000001 00000001 error 0
+'binary-con-con int8 and unchecked': inter: type too complex: 'binary-con-con int8 and unchecked'
+>--> binary-con-con int8 and unchecked
+   semisimple 25 arity 2: 00000004 00000001 error 0
+'nosuch': inter: no such symbol: 'nosuch'
+>--> nosuch
+   semisimple 1 arity 0: error 1
+'/main/a/': inter: no typename at this URL: '/main/a/'
+>--> /main/a/
+   semisimple 1 arity 0: error 1
+'': unchecked (1)
+   semisimple 19 arity 0: error 0
+'list of': inter: no such symbol: 'list of'
+>--> list of
+   semisimple 1 arity 0: error 1
+big arity 70 capacity 128 last 18
+
+== type conformance
+1 as 1: ok
+1 as 2: ok
+1 as 3: ok
+1 as 4: ok
+1 as 5: ok
+1 as 6: ok
+1 as 7: ok
+1 as 8: ok
+1 as 9: ok
+1 as 13: ok
+1 as 14: ok
+1 as 26: ok
+2 as 1: ok
+2 as 2: ok
+2 as 3: value 'v' has type int32 which is not a int16
+2 as 4: value 'v' has type int32 which is not a int8
+2 as 5: value 'v' has type int32 which is not a int2
+2 as 6: value 'v' has type int32 which is not a real
+2 as 7: value 'v' has type int32 which is not a text
+2 as 8: value 'v' has type int32 which is not a enum
+2 as 9: value 'v' has type int32 which is not a list of unchecked
+2 as 13: value 'v' has type int32 which is not a function unchecked -> unchecked
+2 as 14: value 'v' has type int32 which is not a struct
+2 as 26: value 'v' has type int32 which is not a void
+3 as 1: ok
+3 as 2: ok
+3 as 3: ok
+3 as 4: value 'v' has type int16 which is not a int8
+3 as 5: value 'v' has type int16 which is not a int2
+3 as 6: value 'v' has type int16 which is not a real
+3 as 7: value 'v' has type int16 which is not a text
+3 as 8: value 'v' has type int16 which is not a enum
+3 as 9: value 'v' has type int16 which is not a list of unchecked
+3 as 13: value 'v' has type int16 which is not a function unchecked -> unchecked
+3 as 14: value 'v' has type int16 which is not a struct
+3 as 26: value 'v' has type int16 which is not a void
+4 as 1: ok
+4 as 2: ok
+4 as 3: ok
+4 as 4: ok
+4 as 5: value 'v' has type int8 which is not a int2
+4 as 6: value 'v' has type int8 which is not a real
+4 as 7: value 'v' has type int8 which is not a text
+4 as 8: value 'v' has type int8 which is not a enum
+4 as 9: value 'v' has type int8 which is not a list of unchecked
+4 as 13: value 'v' has type int8 which is not a function unchecked -> unchecked
+4 as 14: value 'v' has type int8 which is not a struct
+4 as 26: value 'v' has type int8 which is not a void
+5 as 1: ok
+5 as 2: ok
+5 as 3: ok
+5 as 4: ok
+5 as 5: ok
+5 as 6: value 'v' has type int2 which is not a real
+5 as 7: value 'v' has type int2 which is not a text
+5 as 8: value 'v' has type int2 which is not a enum
+5 as 9: value 'v' has type int2 which is not a list of unchecked
+5 as 13: value 'v' has type int2 which is not a function unchecked -> unchecked
+5 as 14: value 'v' has type int2 which is not a struct
+5 as 26: value 'v' has type int2 which is not a void
+6 as 1: ok
+6 as 2: value 'v' has type real which is not a int32
+6 as 3: value 'v' has type real which is not a int16
+6 as 4: value 'v' has type real which is not a int8
+6 as 5: value 'v' has type real which is not a int2
+6 as 6: ok
+6 as 7: value 'v' has type real which is not a text
+6 as 8: value 'v' has type real which is not a enum
+6 as 9: value 'v' has type real which is not a list of unchecked
+6 as 13: value 'v' has type real which is not a function unchecked -> unchecked
+6 as 14: value 'v' has type real which is not a struct
+6 as 26: value 'v' has type real which is not a void
+7 as 1: ok
+7 as 2: value 'v' has type text which is not a int32
+7 as 3: value 'v' has type text which is not a int16
+7 as 4: value 'v' has type text which is not a int8
+7 as 5: value 'v' has type text which is not a int2
+7 as 6: value 'v' has type text which is not a real
+7 as 7: ok
+7 as 8: value 'v' has type text which is not a enum
+7 as 9: value 'v' has type text which is not a list of unchecked
+7 as 13: value 'v' has type text which is not a function unchecked -> unchecked
+7 as 14: value 'v' has type text which is not a struct
+7 as 26: value 'v' has type text which is not a void
+8 as 1: ok
+8 as 2: value 'v' has type enum which is not a int32
+8 as 3: value 'v' has type enum which is not a int16
+8 as 4: value 'v' has type enum which is not a int8
+8 as 5: value 'v' has type enum which is not a int2
+8 as 6: value 'v' has type enum which is not a real
+8 as 7: value 'v' has type enum which is not a text
+8 as 8: ok
+8 as 9: value 'v' has type enum which is not a list of unchecked
+8 as 13: value 'v' has type enum which is not a function unchecked -> unchecked
+8 as 14: value 'v' has type enum which is not a struct
+8 as 26: value 'v' has type enum which is not a void
+9 as 1: ok
+9 as 2: value 'v' has type list of unchecked which is not a int32
+9 as 3: value 'v' has type list of unchecked which is not a int16
+9 as 4: value 'v' has type list of unchecked which is not a int8
+9 as 5: value 'v' has type list of unchecked which is not a int2
+9 as 6: value 'v' has type list of unchecked which is not a real
+9 as 7: value 'v' has type list of unchecked which is not a text
+9 as 8: value 'v' has type list of unchecked which is not a enum
+9 as 9: ok
+9 as 13: value 'v' has type list of unchecked which is not a function unchecked -> unchecked
+9 as 14: value 'v' has type list of unchecked which is not a struct
+9 as 26: value 'v' has type list of unchecked which is not a void
+13 as 1: ok
+13 as 2: value 'v' has type function unchecked -> unchecked which is not a int32
+13 as 3: value 'v' has type function unchecked -> unchecked which is not a int16
+13 as 4: value 'v' has type function unchecked -> unchecked which is not a int8
+13 as 5: value 'v' has type function unchecked -> unchecked which is not a int2
+13 as 6: value 'v' has type function unchecked -> unchecked which is not a real
+13 as 7: value 'v' has type function unchecked -> unchecked which is not a text
+13 as 8: value 'v' has type function unchecked -> unchecked which is not a enum
+13 as 9: value 'v' has type function unchecked -> unchecked which is not a list of unchecked
+13 as 13: ok
+13 as 14: value 'v' has type function unchecked -> unchecked which is not a struct
+13 as 26: value 'v' has type function unchecked -> unchecked which is not a void
+14 as 1: ok
+14 as 2: value 'v' has type struct which is not a int32
+14 as 3: value 'v' has type struct which is not a int16
+14 as 4: value 'v' has type struct which is not a int8
+14 as 5: value 'v' has type struct which is not a int2
+14 as 6: value 'v' has type struct which is not a real
+14 as 7: value 'v' has type struct which is not a text
+14 as 8: value 'v' has type struct which is not a enum
+14 as 9: value 'v' has type struct which is not a list of unchecked
+14 as 13: value 'v' has type struct which is not a function unchecked -> unchecked
+14 as 14: ok
+14 as 26: value 'v' has type struct which is not a void
+26 as 1: ok
+26 as 2: value 'v' has type void which is not a int32
+26 as 3: value 'v' has type void which is not a int16
+26 as 4: value 'v' has type void which is not a int8
+26 as 5: value 'v' has type void which is not a int2
+26 as 6: value 'v' has type void which is not a real
+26 as 7: value 'v' has type void which is not a text
+26 as 8: value 'v' has type void which is not a enum
+26 as 9: value 'v' has type void which is not a list of unchecked
+26 as 13: value 'v' has type void which is not a function unchecked -> unchecked
+26 as 14: value 'v' has type void which is not a struct
+26 as 26: ok
+0: 00 00 00 00 00 00 00 00 00 00 00 00
+1: 10 10 00 00 00 10 10 10 10 10 10 00
+2: 10 10 10 00 00 10 10 10 10 10 10 00
+3: 10 10 10 10 00 10 10 10 10 10 10 00
+4: 10 10 10 10 00 10 10 10 10 10 10 00
+5: 11 11 11 11 11 11 11 11 11 11 11 00
+6: 11 11 11 11 11 11 11 11 11 11 11 00
+7: 11 11 11 11 00 11 11 11 11 11 11 00
+8: 11 11 11 11 00 11 11 11 11 11 11 00
+9: 11 11 11 01 00 11 11 11 11 11 11 00
+10: 11 11 11 00 00 11 11 11 11 11 11 00
+11: 11 11 01 00 00 11 11 11 11 11 11 00
+12: 11 11 01 00 00 11 11 11 11 11 11 00
+13: 11 11 00 00 00 11 11 11 11 11 11 00
+14: 11 11 00 00 00 11 11 11 11 11 11 00
+15: 01 01 00 00 00 01 01 01 01 01 01 00
+16: 01 01 00 00 00 01 01 01 01 01 01 00
+17: 00 00 00 00 00 00 00 00 00 00 00 00
+bad constructor: 1 unchecked
+from TID: 1 9 1; to TID: 9
+of symbol s1: 1; expresses value 0
+of symbol a: 1; expresses value 1
+
+== node placement
+bookmark <last-child:22(1)>
+bookmark <after:91(1)>
+bookmark <after:111(1)>
+before <before:96(1)>
+shifted <first-child:136(1)> package /main/b baseline 1
+00022 -> 7 { 00000007 00000001 40000001 00000001 40000000 0000000c 0000000d } L1
+  00091 -> 3 { 00000005 00000002 00000001 } L2
+  00116 -> 3 { 00000005 00000002 00000006 } L2
+  00096 -> 3 { 00000005 00000002 00000002 } L2
+    00126 -> 3 { 00000005 00000003 00000008 } L3
+    00121 -> 3 { 00000005 00000003 00000007 } L3
+    00101 -> 3 { 00000005 00000003 00000003 } L3
+      00106 -> 3 { 00000005 00000004 00000004 } L4
+  00131 -> 3 { 00000005 00000002 00000009 } L2
+  00111 -> 3 { 00000005 00000002 00000005 } L2
+    00136 -> 3 { 00000005 00000003 0000000a } L3
+children of n2: 2nd 00121 -> 3 { 00000005 00000003 00000007 } 3rd 00101 -> 3 { 00000005 00000003 00000003 }
+removed n3: parent 1
+00022 -> 7 { 00000007 00000001 40000001 00000001 40000000 0000000c 0000000d } L1
+  00091 -> 3 { 00000005 00000002 00000001 } L2
+  00116 -> 3 { 00000005 00000002 00000006 } L2
+  00096 -> 3 { 00000005 00000002 00000002 } L2
+    00126 -> 3 { 00000005 00000003 00000008 } L3
+  00131 -> 3 { 00000005 00000006 00000009 } L6
+    00101 -> 3 { 00000005 00000007 00000003 } L7
+      00106 -> 3 { 00000005 00000008 00000004 } L8
+  00111 -> 3 { 00000005 00000002 00000005 } L2
+    00136 -> 3 { 00000005 00000003 0000000a } L3
+    00121 -> 3 { 00000005 00000003 00000007 } L3
+root first child 00004 -> 7 { 00000007 00000000 40000003 00000001 40000000 00000008 00000009 }
+moved into a: <after:31(1)> package /main/a scope <2:/main/a>
+moved into root: <after:141(0)> package / scope <0:/>
+nth: 00151 -> 3 { 00000005 00000003 00000047 } 00156 -> 3 { 00000005 00000003 00000048 } 00161 -> 3 { 00000005 00000003 00000049 } 00166 -> 3 { 00000005 00000003 0000004a } 00171 -> 3 { 00000005 00000003 0000004b } 00176 -> 3 { 00000005 00000003 0000004c } 00181 -> 3 { 00000005 00000003 0000004d }
+last 00186 -> 3 { 00000005 00000003 0000004e } parent of last 00146 -> 3 { 00000005 00000002 00000046 } prev 00181 -> 3 { 00000005 00000003 0000004d } next <no frame>
+traverse: 1 6 2 8 9 3 4 5 10 7 70 71 72 73 74 75 76 77 78 (19)
+traverse b only: 1 6 2 8 9 3 4 5 10 7 70 71 72 73 74 75 76 77 78 (19)
+traverse root: 11 (1)
+
+== extending
+e1 00191 -> 3 { 00000005 00000002 00000064 }
+e1 00191 -> 6 { 00000005 00000002 00000064 00000000 00000000 00000abc }
+Created warehouse room 1 with capacity 00001ffc
+last 02100 -> 3 { 00000005 00000002 00000577 }
+extended 5003 at 2100
+after 07105 -> 3 { 00000005 00000002 0000270f }
+Created warehouse room 2 with capacity 0000378c
+moved: extent 10003 at 0 in room 2: 00000005 00000002 0000270f ... 00000000 preframe 00002715
+later 10005 -> 3 { 00000005 00000002 000022b8 } in room 2
+is 1 isnt 0 id 5; null: is 0 isnt 1 id 0 level 0
+vflag 0 1 preframe 80000000
+
+== errors
+inter: somewhere/file.intert, line 17: plain error
+>--> the line
+inter: somewhere/file.intert, line 17: quoted error: 'the quote'
+>--> the line
+inter: no location
+kit/arch.interb, position 00001234: inter: binary error: 'q'
+inter: somewhere/file.intert, line 17: issued
+>--> the line
+inter: nowhere
+no eloc: 1
+preframe 00000011 blame somewhere/file.intert
+inter: somewhere/file.intert, line 17: node error: 'nq'
+preframe 90001234 vflag 1 blame kit/arch.interb
+kit/arch.interb, position 00001234: inter: node error 2
+preframe 80000000
+inter: big.interb, line 0: node error 3
+inter: null node
+
+== text
+["a\tb\nc\"d\\eé"]
+parse 0: [plain] ok
+parse 1: [esc	
+\"] ok
+parse 2: [] inter: no such backslash escape
+parse 3: [tab	here] ok
+parse 4: [] inter: bad character in text: '"ctl"'
+acceptable: 1 1 0 1
+
+== finding symbols
+find /main/a/s2: s2: ID 40000002 status 00000000 type 0 sort 200002 defined 0 private 0 meta 0 /main/a/s2
+find /main/a/: inter: URL ends in '/': '/main/a/'
+find /main/zz/q: q: ID 4000002d status 00000000 type 0 sort 200045 defined 0 private 0 meta 0 /main/a/q
+find nosuch: inter: no such symbol: 'nosuch'
+find s1: s1: ID 40000001 status 00000000 type 0 sort 200001 defined 0 private 0 meta 0 /main/a/s1
+find /main/a/s6: s6: ID 40000006 status 00000000 type 0 sort 200006 defined 0 private 0 meta 0 /main/a/s6
+find a as variable: inter: symbol has type 7 not 16: /main/a: 'a'
+find a as package: a: ID 40000000 status 00000000 type 0 sort 100000 defined 1 private 0 meta 0 /main/a
+find s1 as variable: s1: ID 40000001 status 00000000 type 0 sort 200001 defined 0 private 0 meta 0 /main/a/s1
+find global _plain: _plain: ID 40000000 status 00000000 type 0 sort 0 defined 0 private 0 meta 0 //_plain
+find global s1: inter: no such symbol: 's1'
+find at bookmark s2: s2: ID 40000002 status 00000000 type 0 sort 200002 defined 0 private 0 meta 0 /main/a/s2
+new s2: s2: ID 40000002 status 00000000 type 0 sort 200002 defined 0 private 0 meta 0 /main/a/s2
+new a: inter: symbol already exists: 'a'
+new newer: newer: ID 4000002e status 00000000 type 0 sort 200046 defined 0 private 0 meta 0 /main/a/newer
+
+== transmigration cache
+known 1
+known s2
+known 1
+
+== metadata and provenance
+keys: 1 0 0
+exists: 0
+p0 [<nowhere>] 0 0 p1 ["src/File.i6t" 15] 1 15 src/File.i6t
+set 99

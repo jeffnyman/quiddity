@@ -1,0 +1,122 @@
+# Crafted to exercise every construct which can be read from text.
+version 1.0.0
+packagetype _plain
+packagetype _code
+packagetype _linkage
+
+origin @src_one "inform7/Internal/Somewhere/One.i6t"
+origin @src_two "inform7/Internal/Somewhere/Two \"quoted\".i6t"
+primitive !return val -> void
+primitive !store ref val -> val
+primitive !plus val val -> val
+primitive !if val code -> void
+primitive !jump lab -> void
+primitive !enableprinting void -> void
+primitive !print val -> void
+pragma target_I6 "$MAX_STATIC_DATA=180000"
+pragma target_C "one\ttwo"
+splat ROUTINE "+replacing" "" "[ Foo; ];"
+splat ARRAY "" "ns" "Array A --> 1 2 3;"
+splat "" "" "!% mystery"
+
+package main _plain
+	typename K_number = int32
+	typename K_truth = int2
+	typename K_bytes = list of int8
+	typename K_words = list of /main/K_number
+	typename K_pair = struct /main/K_number /main/K_number
+	constant (K_number) C_one = 1
+	constant (K_number) C_two = 2
+	constant (K_number) C_sum = sum{ C_one, C_two, 3 }
+	constant (K_number) C_product = product{ C_two, 5 }
+	constant (K_number) C_difference = difference{ 10, C_one }
+	constant (K_number) C_quotient = quotient{ 12, C_two }
+	constant C_grammar = grammar{ 1, 2 }
+	constant C_inline = inline{ "a", "b" }
+	constant (K_words) C_words = { 1, 2, 3 }
+	constant (K_bytes) C_bytes = bytes{ 1, 2, 255 }
+	constant (K_words) C_wext = list of 4 words
+	constant (K_bytes) C_bext = list of 6 bytes
+	constant (K_words) C_bwords = bounded { 7, 8 }
+	constant (K_bytes) C_bbytes = bounded bytes{ 9 }
+	constant (K_words) C_bwext = bounded list of 3 words
+	constant (K_bytes) C_bbext = bounded list of 2 bytes
+	constant (K_pair) C_pair = struct{ 4, C_one }
+	constant C_real = r"+1.5e3"
+	constant C_dw = dw"frog"
+	constant C_pdw = pdw"frogs"
+	constant C_hex = 0x7fff
+	constant C_bin = 0b1011
+	constant C_neg = -17
+	constant C_text = "Line\none \"two\"\ttab\\"
+	variable (K_number) V_count = C_sum
+	variable V_untyped = 0
+	insert "Constant X = 1;" "Y" "inform7/Internal/Somewhere/One.i6t" 12
+	insert "Constant Z = 2;" "" "" 0
+	splat CONSTANT "" "" "Constant W = 3;"
+	typename K_colour = enum
+	typename K_shade <= K_colour
+	instance (K_colour) I_red
+	instance (K_shade) I_pink
+	instance (K_colour) I_blue = 9
+	property (K_number) P_weight
+	property P_untyped
+	permission for K_colour to have P_weight
+	permission for I_pink to have P_untyped C_one
+	propertyvalue P_weight of I_red = 3
+	propertyvalue P_weight of K_shade = 4
+	propertyvalue P_untyped of I_pink = C_two
+	package connectors _linkage
+		plug far ~~> "elsewhere"
+		plug near ~~> /main/C_one
+		socket outlet ~~> /main/C_two
+	typename K_fn = function /main/K_number -> /main/K_number
+	package (K_fn) R_1 _code
+		local (/main/K_number) x
+		local y
+		code
+			provenance @src_one 7
+			.start
+			inv !enableprinting
+			inv !print
+				val "hello"
+			inv !store
+				ref (/main/K_number) x
+				val (/main/K_number) 4
+			inv !store
+				reference
+					inv !plus
+						val x
+						val 1
+				val 2
+			evaluation
+				val x
+				inv !plus
+					val 1
+					val 2
+			inv @add
+				val x
+				val 1
+				assembly store_to
+				val y
+			inv @jz
+				val x
+				assembly branch_if_false
+				assembly return_true_if_true
+				assembly return_false_if_true
+				assembly return_true_if_false
+				assembly return_false_if_false
+				assembly stack
+			provenance -
+			inv !if
+				val 1
+				code
+					inv !jump
+						lab .start
+			splat "" "" "@nop;"
+			# A comment in code
+			inv /main/R_1
+				cast /main/K_number <- /main/K_truth
+					val (/main/K_truth) 1
+			inv !return
+				val (/main/K_number) x

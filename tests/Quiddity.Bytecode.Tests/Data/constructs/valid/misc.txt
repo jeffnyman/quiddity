@@ -1,0 +1,298 @@
+== text
+# This is a miscellany of tests.
+
+packagetype _plain
+packagetype _code
+
+primitive !return val -> void
+primitive !modulo val val -> val
+primitive !plus val val -> val
+
+pragma target_I6 "$MAX_STATIC_DATA=180000"
+
+package main _plain
+	typename K_number = int32
+	typename K_truth_state = int2
+	variable (K_number) V_banana = 100
+	constant (K_number) C_death = -5
+	constant (K_number) C_taxes = 14
+	variable (K_number) V_anxiety = C_death
+	constant (K_number) C_x = 0x7f2a
+	constant (K_number) cornelius = dw"frogs"
+	constant (K_number) gaius = dw"toads"
+	constant emptytext = ""
+	constant IMPROBABLE_VALUE = 0xdeadce11
+	splat "" "" "Sing a song of \"six splats\"...\nand don't wait up"
+	typename K_colour = enum
+	instance (K_colour) I_green = 1
+	instance (K_colour) I_red = 17
+	variable (K_colour) V_shade = I_red
+	typename K_list_of_number = list of /main/K_number
+	constant (K_list_of_number) C_primes = { 2, 3, 5, 7, 11, 13, 17, 19 }
+	constant (K_list_of_number) C_concealed = C_primes
+	variable (K_list_of_number) V_watch_list = C_concealed
+	typename K_text = text
+	constant (K_text) C_complaint = "This is already quite a long test case."
+	constant (K_number) C_raw = glob"SOME_I6_DRIVEL"
+	typename K_odour = enum
+	instance (K_odour) I_citrus = 5
+	instance (K_odour) I_leather = 10
+	property (K_number) P_strength
+	permission for K_odour to have P_strength
+	propertyvalue P_strength of I_citrus = 20
+	propertyvalue P_strength of I_leather = 7
+	property (K_number) P_lingeringness
+	permission for K_odour to have P_lingeringness
+	propertyvalue P_lingeringness of I_citrus = 1
+	propertyvalue P_lingeringness of I_leather = 3
+	propertyvalue P_lingeringness of K_odour = 2
+	typename K_table = table
+	typename K_column_of_number = column of /main/K_number
+	typename K_column_of_colour = column of /main/K_colour
+	constant (K_column_of_number) C_egtable_col1 = { 1, 4, 9, 16 }
+	constant (K_column_of_colour) C_egtable_col2 = { I_green, !undef, I_red }
+	constant (K_table) C_egtable = { C_egtable_col1, C_egtable_col2 }
+	typename K_object = enum
+	instance (K_object) I_board = 1
+	typename K_piece <= K_object
+	instance (K_piece) I_bishop = 2
+	instance (K_piece) I_rook = 3
+	typename K_list_of_objects = list of /main/K_object
+	constant (K_list_of_objects) C_majors = { I_bishop, I_rook }
+	permission for I_bishop to have P_lingeringness
+	typename K_func = function /main/K_colour /main/K_number -> /main/K_odour
+	typename K_rule = rule void -> void
+	typename K_rulebook = rulebook of /main/K_rule
+	typename K_stuff = struct /main/K_number /main/K_colour /main/K_odour
+	constant (K_stuff) S_stuff = struct{ 5, I_red, I_citrus }
+	package (K_rule) R_after1 _code
+	package (K_rule) R_after2 _code
+	constant (K_rulebook) RB_after = { R_after1, R_after2 }
+	typename K_colour____colour = function /main/K_colour -> /main/K_colour
+	package (K_colour____colour) R_101 _code
+		local (/main/K_colour) x
+		code
+			inv /main/R_102
+				val (/main/K_colour) /main/I_green
+			inv !return
+				inv !modulo
+					inv !plus
+						cast /main/K_number <- /main/K_colour
+							val (/main/K_colour) x
+						val (/main/K_number) 1
+					val (/main/K_truth_state) glob"a b"
+	package (K_colour____colour) R_102 _code
+		local (/main/K_colour) x
+		code
+			inv !return
+				val (/main/K_colour) /main/I_red
+	constant (K_number) amount = sum{ 2, C_taxes }
+	package glk_buffer_to_upper_case_uni _code
+		local _vararg_count
+		local ret
+		code
+			inv @glk
+				val 289
+				val _vararg_count
+				val ret
+			inv !return
+				val ret
+	constant (text) ^text = "A = B"
+== binary
+696e747200000000000000080000000000000000010d5f5f617373696d696c61
+74656401020d5f5f66616b655f616374696f6e0103085f5f6f626a6563740104
+095f5f707269766174650105095f5f6b656570696e670109085f5f617070656e
+64030a155f5f696e6e65725f70726f70657274795f6e616d65030b0d5f5f7472
+616e736c6174696f6e030c0b5f5f7265706c6163696e67030d045f5f6d790306
+0f5f5f61727261795f6164647265737302070f5f5f676c6f62616c5f6f666673
+65740208155f5f6f626a6563745f6b696e645f636f756e746572020051520102
+030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122
+232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142
+434445464748494a4b4c4d4e4f50510102e00000065f706c61696e00e1000005
+5f636f646500e20000072172657475726e00e3000007216d6f64756c6f00e400
+000521706c757300e50000046d61696e000002040001010003011f2054686973
+2069732061206d697363656c6c616e79206f662074657374732e040100050100
+0601000701097461726765745f4936080117244d41585f5354415449435f4441
+54413d3138303030300901000a02e00000084b5f6e756d62657200e100000d4b
+5f74727574685f737461746500e2000008565f62616e616e6100e3000007435f
+646561746800e4000007435f746178657300e5000009565f616e786965747900
+e6000003435f7800e7000009636f726e656c69757300e8000005676169757300
+e9000009656d7074797465787400ea000010494d50524f4241424c455f56414c
+554500eb0000084b5f636f6c6f757200ec000007495f677265656e00ed000005
+495f72656400ee000007565f736861646500ef0000104b5f6c6973745f6f665f
+6e756d62657200f0000008435f7072696d657300f100000b435f636f6e636561
+6c656400f200000c565f77617463685f6c69737400f30000064b5f7465787400
+f400000b435f636f6d706c61696e7400f5000005435f72617700f60000074b5f
+6f646f757200f7000008495f63697472757300f8000009495f6c656174686572
+00f900000a505f737472656e67746800fa00000f505f6c696e676572696e676e
+65737300fb0000074b5f7461626c6500fc0000124b5f636f6c756d6e5f6f665f
+6e756d62657200fd0000124b5f636f6c756d6e5f6f665f636f6c6f757200fe00
+000e435f65677461626c655f636f6c3100ff4000001f00000e435f6567746162
+6c655f636f6c3200ff40000020000009435f65677461626c6500ff4000002100
+00084b5f6f626a65637400ff40000022000007495f626f61726400ff40000023
+0000074b5f706965636500ff40000024000008495f626973686f7000ff400000
+25000006495f726f6f6b00ff400000260000114b5f6c6973745f6f665f6f626a
+6563747300ff40000027000008435f6d616a6f727300ff400000280000064b5f
+66756e6300ff400000290000064b5f72756c6500ff4000002a00000a4b5f7275
+6c65626f6f6b00ff4000002b0000074b5f737475666600ff4000002c00000753
+5f737475666600ff4000002d000008525f61667465723100ff4000002e000008
+525f61667465723200ff4000002f00000852425f616674657200ff4000003000
+00124b5f636f6c6f75725f5f5f5f636f6c6f757200ff40000031000005525f31
+303100ff40000032000005525f31303200ff40000033000006616d6f756e7400
+ff4000003400001c676c6b5f6275666665725f746f5f75707065725f63617365
+5f756e6900ff400000350020055e7465787400000b0400000a046d61696e0c03
+0d030e030f0310010566726f6773110105746f61647312010013013053696e67
+206120736f6e67206f6620227369782073706c617473222e2e2e0a616e642064
+6f6e2774207761697420757014011d696e7465722f54657374732f56616c6964
+2f6d6973632e696e74657274150316031703180319031a031b031c031d031e03
+1f01275468697320697320616c72656164792071756974652061206c6f6e6720
+7465737420636173652e20010e534f4d455f49365f44524956454c2103220323
+032403250326032703280329032a032b032c032d032e032f0330033103320333
+033403350336033703380339033a033b033c033d033e033f0340034103420343
+020044040b024308525f61667465723145020046040b024508525f6166746572
+32470348034902e00000084b5f636f6c6f757200e10400017800e2000005525f
+31303200e3000007495f677265656e00e40000084b5f6e756d62657200e50000
+0d4b5f74727574685f737461746500004a040b024905525f3130314b01036120
+624c02e00000084b5f636f6c6f757200e10400017800e2000005495f72656400
+004d040b024c05525f3130324e02e004000d5f7661726172675f636f756e7400
+e104000372657400004f040b024e1c676c6b5f6275666665725f746f5f757070
+65725f636173655f756e6950010440676c6b51010541203d204249e00aebe20a
+ff40000032e30aece40ae0e50ae1004ce00aebe20aed00000402010003040201
+000404020800e004020800e1040201000507020b00e24b010008020b00e30601
+010108020b00e401010101040201000605020a000708040201000908020700e5
+01e00a0b0a0b0f01e00000000c0d020a0b0f01e10000000e0f05070b1001e2e0
+c1000064080b0201e3e000c10003fffffffffb080b0201e4e000c100000e070b
+1001e5e0c10008e3080b0201e6e000c10001c07f2a080b0201e7e000c1000610
+080b0201e8e000c1000611080b0201e90100c1000412080b0201ea0100c10001
+ffdeadce11090b1b011312000014180a0b0f01eb000200151608090b0401eceb
+c10000011718090b0401edebc1000011191a070b1001eeebc10008ed0b0b0f01
+ef0000001b1c09e0160b0201f0ef01c1000002c1000003c1000005c1000007c1
+00000bc100000dc1000011c1000013080b0201f1ef00c10008f0070b1001f2ef
+c10008f10a0b0f01f30000001d1e07080b0201f4f300c100041f080b0201f5e0
+00c10009200a0b0f01f6000200212208090b0401f7f6c10000052324090b0401
+f8f6c100000a2526060b0c01f9e027060b0901f9f600070b0d01f9f7c1000014
+070b0d01f9f8c1000007060b0c01fae028060b0901faf600070b0d01faf7c100
+0001070b0d01faf8c1000003070b0d01faf6c10000020a0b0f01fb000000292a
+0c0b0b0f01fc0000002b2c0be00b0b0f01fd0000002d2e0beb0e0b0201fefc01
+c1000001c1000004c1000009c10000100c0b0201ff4000001ffd01c10008ecc1
+000a00c10008ed0a0b0201ff40000020fb01c10008fec10008ff4000001f0a0b
+0f01ff400000210003002f3008090b0401ff40000022ff40000021c100000131
+320a0b0f01ff400000230002ff40000021333408090b0401ff40000024ff4000
+0023c10000023536090b0401ff40000025ff40000023c100000337380b0b0f01
+ff40000026000000393a09ff400000210a0b0201ff40000027ff4000002601c1
+0008ff40000024c10008ff40000025060b0901faff40000024000d0b0f01ff40
+0000280000003b3c0debe0f60c0b0f01ff400000290000003d3e111a1a0b0b0f
+01ff4000002a0000003f4012ff400000290d0b0f01ff4000002b00000041420e
+e0ebf60c0b0201ff4000002cff4000002b0fc1000005c10008edc10008f7080b
+0701ff4000002dff40000029e14344080b0701ff4000002eff40000029e14546
+0a0b0201ff4000002fff4000002a01c10008ff4000002dc10008ff4000002e0c
+0b0f01ff4000003000000047480debeb080b0701ff40000031ff40000030e149
+4a054a1802e1e0034a1302054a150302e2064a1c04e0c10008e3054a150301e2
+054a150401e3054a150501e4054a1206e4e0064a1c07e0c10008e1064a1c06e4
+c1000001064a1c05e5c100094b080b0701ff40000032ff40000030e14c4d054d
+1802e1e0034d1302054d150301e2064d1c04e0c10008e20a0b0201ff40000033
+e00bc1000002c10008e4080b0701ff4000003401e14e4f054f1802e001054f18
+02e101034f1302054f15030350064f1c0401c100008121064f1c0401c10008e0
+064f1c0401c10008e1054f150301e2064f1c0401c10008e1080b0201ff400000
+350700c1000451
+(3047 bytes)
+== again
+# This is a miscellany of tests.
+
+packagetype _plain
+packagetype _code
+
+primitive !return val -> void
+primitive !modulo val val -> val
+primitive !plus val val -> val
+
+pragma target_I6 "$MAX_STATIC_DATA=180000"
+
+package main _plain
+	typename K_number = int32
+	typename K_truth_state = int2
+	variable (K_number) V_banana = 100
+	constant (K_number) C_death = -5
+	constant (K_number) C_taxes = 14
+	variable (K_number) V_anxiety = C_death
+	constant (K_number) C_x = 0x7f2a
+	constant (K_number) cornelius = dw"frogs"
+	constant (K_number) gaius = dw"toads"
+	constant emptytext = ""
+	constant IMPROBABLE_VALUE = 0xdeadce11
+	splat "" "" "Sing a song of \"six splats\"...\nand don't wait up"
+	typename K_colour = enum
+	instance (K_colour) I_green = 1
+	instance (K_colour) I_red = 17
+	variable (K_colour) V_shade = I_red
+	typename K_list_of_number = list of /main/K_number
+	constant (K_list_of_number) C_primes = { 2, 3, 5, 7, 11, 13, 17, 19 }
+	constant (K_list_of_number) C_concealed = C_primes
+	variable (K_list_of_number) V_watch_list = C_concealed
+	typename K_text = text
+	constant (K_text) C_complaint = "This is already quite a long test case."
+	constant (K_number) C_raw = glob"SOME_I6_DRIVEL"
+	typename K_odour = enum
+	instance (K_odour) I_citrus = 5
+	instance (K_odour) I_leather = 10
+	property (K_number) P_strength
+	permission for K_odour to have P_strength
+	propertyvalue P_strength of I_citrus = 20
+	propertyvalue P_strength of I_leather = 7
+	property (K_number) P_lingeringness
+	permission for K_odour to have P_lingeringness
+	propertyvalue P_lingeringness of I_citrus = 1
+	propertyvalue P_lingeringness of I_leather = 3
+	propertyvalue P_lingeringness of K_odour = 2
+	typename K_table = table
+	typename K_column_of_number = column of /main/K_number
+	typename K_column_of_colour = column of /main/K_colour
+	constant (K_column_of_number) C_egtable_col1 = { 1, 4, 9, 16 }
+	constant (K_column_of_colour) C_egtable_col2 = { I_green, !undef, I_red }
+	constant (K_table) C_egtable = { C_egtable_col1, C_egtable_col2 }
+	typename K_object = enum
+	instance (K_object) I_board = 1
+	typename K_piece <= K_object
+	instance (K_piece) I_bishop = 2
+	instance (K_piece) I_rook = 3
+	typename K_list_of_objects = list of /main/K_object
+	constant (K_list_of_objects) C_majors = { I_bishop, I_rook }
+	permission for I_bishop to have P_lingeringness
+	typename K_func = function /main/K_colour /main/K_number -> /main/K_odour
+	typename K_rule = rule void -> void
+	typename K_rulebook = rulebook of /main/K_rule
+	typename K_stuff = struct /main/K_number /main/K_colour /main/K_odour
+	constant (K_stuff) S_stuff = struct{ 5, I_red, I_citrus }
+	package (K_rule) R_after1 _code
+	package (K_rule) R_after2 _code
+	constant (K_rulebook) RB_after = { R_after1, R_after2 }
+	typename K_colour____colour = function /main/K_colour -> /main/K_colour
+	package (K_colour____colour) R_101 _code
+		local (/main/K_colour) x
+		code
+			inv /main/R_102
+				val (/main/K_colour) /main/I_green
+			inv !return
+				inv !modulo
+					inv !plus
+						cast /main/K_number <- /main/K_colour
+							val (/main/K_colour) x
+						val (/main/K_number) 1
+					val (/main/K_truth_state) glob"a b"
+	package (K_colour____colour) R_102 _code
+		local (/main/K_colour) x
+		code
+			inv !return
+				val (/main/K_colour) /main/I_red
+	constant (K_number) amount = sum{ 2, C_taxes }
+	package glk_buffer_to_upper_case_uni _code
+		local _vararg_count
+		local ret
+		code
+			inv @glk
+				val 289
+				val _vararg_count
+				val ret
+			inv !return
+				val ret
+	constant (text) ^text = "A = B"

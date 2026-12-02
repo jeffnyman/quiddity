@@ -3,7 +3,7 @@
  * callbacks into it (in inform7, the lexicon changes the flags of new vocabulary, and
  * lexer errors go to the problems module). Its output is a transcript which
  * WordsProbeTests reproduces call by call. Regenerate on Linux by compiling this file
- * with oracle/inter/*.c (flags as in oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN) and
+ * with oracle/inter/*.c (clang, with the flags in oracle/CMakeLists.txt, plus -DSUPPRESS_MAIN) and
  * running the result, with the path of Data/files as its argument, 2>&1 >
  * words-oracle.txt. */
 #include "inter.h"

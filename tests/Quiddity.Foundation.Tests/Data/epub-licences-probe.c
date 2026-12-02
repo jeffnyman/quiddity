@@ -11,7 +11,7 @@
  *                    two book directories are copied into epub-oracle/.
  *
  * Used by EpubAndLicenceTests. Regenerate on Linux by compiling this
- * file with oracle/inform7/*.c (flags as in oracle/CMakeLists.txt, plus
+ * file with oracle/inform7/*.c (clang, with the flags in oracle/CMakeLists.txt, plus
  * -DSUPPRESS_MAIN) and running it in an empty directory, in a UTF-8 locale. */
 #include "inform7.h"
 

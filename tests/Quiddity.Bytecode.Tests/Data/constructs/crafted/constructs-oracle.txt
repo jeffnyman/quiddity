@@ -1,0 +1,340 @@
+inter: crafted/constructs.intert, line 2: file holds Inter written for specification v1.0.0, but I expect v8.0.0
+>--> version 1.0.0
+inter: crafted/constructs.intert, line 37: value out of range: '255'
+>--> constant (K_bytes) C_bytes = bytes{ 1, 2, 255 }
+inter: crafted/constructs.intert, line 47: unrecognised value: 'pdw"frogs"'
+>--> constant C_pdw = pdw"frogs"
+== text
+# Crafted to exercise every construct which can be read from text.
+packagetype _plain
+packagetype _code
+packagetype _linkage
+
+origin @src_one "inform7/Internal/Somewhere/One.i6t"
+origin @src_two "inform7/Internal/Somewhere/Two \\\"quoted\\\".i6t"
+primitive !return val -> void
+primitive !store ref val -> val
+primitive !plus val val -> val
+primitive !if val code -> void
+primitive !jump lab -> void
+primitive !enableprinting void -> void
+primitive !print val -> void
+pragma target_I6 "$MAX_STATIC_DATA=180000"
+pragma target_C "one\ttwo"
+splat ROUTINE "+replacing" "" "[ Foo; ];"
+splat ARRAY "" "n" "Array A --> 1 2 3;"
+splat "" "" "!% mystery"
+
+package main _plain
+	typename K_number = int32
+	typename K_truth = int2
+	typename K_bytes = list of int8
+	typename K_words = list of /main/K_number
+	typename K_pair = struct /main/K_number /main/K_number
+	constant (K_number) C_one = 1
+	constant (K_number) C_two = 2
+	constant (K_number) C_sum = sum{ C_one, C_two, 3 }
+	constant (K_number) C_product = product{ C_two, 5 }
+	constant (K_number) C_difference = difference{ 10, C_one }
+	constant (K_number) C_quotient = quotient{ 12, C_two }
+	constant C_grammar = grammar{ 1, 2 }
+	constant C_inline = inline{ "a", "b" }
+	constant (K_words) C_words = { 1, 2, 3 }
+	constant (K_words) C_wext = list of 4 words
+	constant (K_bytes) C_bext = list of 6 bytes
+	constant (K_words) C_bwords = bounded { 7, 8 }
+	constant (K_bytes) C_bbytes = bounded bytes{ 9 }
+	constant (K_words) C_bwext = bounded list of 3 words
+	constant (K_bytes) C_bbext = bounded list of 2 bytes
+	constant (K_pair) C_pair = struct{ 4, C_one }
+	constant C_real = r"+1.5e3"
+	constant C_dw = dw"frog"
+	constant C_hex = 0x7fff
+	constant C_bin = 0xb
+	constant C_neg = -17
+	constant C_text = "Line\none \"two\"\ttab\\"
+	variable (K_number) V_count = C_sum
+	variable V_untyped = 0
+	insert "Constant X = 1;" "Y" "inform7/Internal/Somewhere/One.i6t" 12
+	insert "Constant Z = 2;" "" <nowhere>
+	splat CONSTANT "" "" "Constant W = 3;"
+	typename K_colour = enum
+	typename K_shade <= K_colour
+	instance (K_colour) I_red = 1
+	instance (K_shade) I_pink = 1
+	instance (K_colour) I_blue = 9
+	property (K_number) P_weight
+	property P_untyped
+	permission for K_colour to have P_weight
+	permission for I_pink to have P_untyped C_one
+	propertyvalue P_weight of I_red = 3
+	propertyvalue P_weight of K_shade = 4
+	propertyvalue P_untyped of I_pink = C_two
+	package connectors _linkage
+		plug far ~~> "elsewhere"
+		socket near ~~> /main/C_one
+		socket outlet ~~> /main/C_two
+	typename K_fn = function /main/K_number -> /main/K_number
+	package (K_fn) R_1 _code
+		local (/main/K_number) x
+		local y
+		code
+			provenance @src_one 7
+			.start
+			inv !enableprinting
+			inv !print
+				val "hello"
+			inv !store
+				ref (/main/K_number) x
+				val (/main/K_number) 4
+			inv !store
+				reference
+					inv !plus
+						val x
+						val 1
+				val 2
+			evaluation
+				val x
+				inv !plus
+					val 1
+					val 2
+			inv @add
+				val x
+				val 1
+				assembly store_to
+				val y
+			inv @jz
+				val x
+				assembly branch_if_false
+				assembly return_true_if_true
+				assembly return_false_if_true
+				assembly return_true_if_false
+				assembly return_false_if_false
+				assembly stack
+			provenance -
+			inv !if
+				val 1
+				code
+					inv !jump
+						lab .start
+			splat "" "" "@nop;"
+			# A comment in code
+			inv /main/R_1
+				cast /main/K_number <- /main/K_truth
+					val (/main/K_truth) 1
+			inv !return
+				val (/main/K_number) x
+== binary
+696e747200000000000000080000000000000000010d5f5f617373696d696c61
+74656401020d5f5f66616b655f616374696f6e0103085f5f6f626a6563740104
+095f5f707269766174650105095f5f6b656570696e670109085f5f617070656e
+64030a155f5f696e6e65725f70726f70657274795f6e616d65030b0d5f5f7472
+616e736c6174696f6e030c0b5f5f7265706c6163696e67030d045f5f6d790306
+0f5f5f61727261795f6164647265737302070f5f5f676c6f62616c5f6f666673
+65740208155f5f6f626a6563745f6b696e645f636f756e746572020044450102
+030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122
+232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142
+43440102e00000065f706c61696e00e10000055f636f646500e20000085f6c69
+6e6b61676500e30000077372635f6f6e6500e40000077372635f74776f00e500
+00072172657475726e00e60000062173746f726500e700000521706c757300e8
+00000321696600e9000005216a756d7000ea00000f21656e61626c657072696e
+74696e6700eb000006217072696e7400ec0000046d61696e0000020400010100
+030141204372616674656420746f20657865726369736520657665727920636f
+6e7374727563742077686963682063616e20626520726561642066726f6d2074
+6578742e040100050122696e666f726d372f496e7465726e616c2f536f6d6577
+686572652f4f6e652e69367406012d696e666f726d372f496e7465726e616c2f
+536f6d6577686572652f54776f205c2271756f7465645c222e69367407010974
+61726765745f4936080117244d41585f5354415449435f444154413d31383030
+30300901087461726765745f430a01076f6e650974776f0b01095b20466f6f3b
+205d3b0c010a2b7265706c6163696e670d0119637261667465642f636f6e7374
+72756374732e696e746572740e011241727261792041202d2d3e203120322033
+3b0f01016e100119637261667465642f636f6e737472756374732e696e746572
+7411010a2125206d797374657279120119637261667465642f636f6e73747275
+6374732e696e746572741301001402e00000084b5f6e756d62657200e1000007
+4b5f747275746800e20000074b5f627974657300e30000074b5f776f72647300
+e40000064b5f7061697200e5000005435f6f6e6500e6000005435f74776f00e7
+000005435f73756d00e8000009435f70726f6475637400e900000c435f646966
+666572656e636500ea00000a435f71756f7469656e7400eb000009435f677261
+6d6d617200ec000008435f696e6c696e6500ed000007435f776f72647300ee00
+0007435f627974657300ef000006435f7765787400f0000006435f6265787400
+f1000008435f62776f72647300f2000008435f62627974657300f3000007435f
+627765787400f4000007435f626265787400f5000006435f7061697200f60000
+06435f7265616c00f7000004435f647700f8000005435f70647700f900000543
+5f68657800fa000005435f62696e00fb000005435f6e656700fc000006435f74
+65787400fd000007565f636f756e7400fe000009565f756e747970656400ff40
+00001f0000084b5f636f6c6f757200ff400000200000074b5f736861646500ff
+40000021000005495f72656400ff40000022000006495f70696e6b00ff400000
+23000006495f626c756500ff40000024000008505f77656967687400ff400000
+25000009505f756e747970656400ff4000002600000a636f6e6e6563746f7273
+00ff400000270000044b5f666e00ff40000028000003525f3100001504000014
+046d61696e16031703180319031a031b031c031d031e031f0320010161210101
+622201062b312e35653323010466726f672401134c696e650a6f6e6520227477
+6f22097461625c25010f436f6e7374616e742058203d20313b26010159270122
+696e666f726d372f496e7465726e616c2f536f6d6577686572652f4f6e652e69
+367428010f436f6e7374616e74205a203d20323b2901002a01002b010f436f6e
+7374616e742057203d20333b2c0119637261667465642f636f6e737472756374
+732e696e746572742d032e032f03300331033203330334033503360337033803
+3902e00100036661720009656c73657768657265e10200046e65617200e20200
+066f75746c657400003a041504390a636f6e6e6563746f72733b033c033d02e0
+0000084b5f6e756d62657200e10400017800e20400017900e30300062e737461
+727400e4000003525f3100e50000074b5f747275746800003e0415023d03525f
+313f010568656c6c6f40010440616464410103406a7a420105406e6f703b4301
+19637261667465642f636f6e737472756374732e696e74657274440112204120
+636f6d6d656e7420696e20636f646539e114e5e214e6003de014e0e414ff4000
+0028e514e10000040201000304020800e004020800e104020800e20402010004
+05020600e30505020600e40607020b00e54b010008020b00e60d02010108020b
+00e70101010108020b00e83c01040007020b00e94c030006020b00ea30000702
+0b00eb33010005020a00070805020a00090a09021b000b0b0c000d1209021b00
+0e08000f101309021b00111200001214040201001308020700ec01e014150a15
+0f01e00000001617020a150f01e10000001819050b150f01e20000001a1b0904
+0b150f01e30000001c1d09e00c150f01e40000001e1f0ee0e008150201e5e000
+c100000108150201e6e000c10000020c150201e7e00bc10008e5c10008e6c100
+00030a150201e8e00cc10008e6c10000050a150201e9e00dc100000ac10008e5
+0a150201eae00ec100000cc10008e60a150201eb0109c1000001c10000020a15
+0201ec010ac1000420c10004210c150201ede301c1000001c1000002c1000003
+08150201efe302c100000408150201f0e204c10000060a150201f1e305c10000
+07c100000808150201f2e207c100000908150201f3e306c100000308150201f4
+e208c10000020a150201f5e40fc1000004c10008e508150201f60100c1000522
+08150201f70100c100062308150201f90100c10001c07fff08150201fa0100c1
+00020b08150201fb0100c10003ffffffffef08150201fc0100c1000424071510
+01fde0c10008e707151001fe01c1000000071503012526270c0715030128292a
+0009151b012b0700002c380a150f01ff4000001f0103002d2e080a150f01ff40
+0000200101ff4000001f2f300809150401ff40000021ff4000001fc100000131
+3209150401ff40000022ff40000020c1000001333409150401ff40000023ff40
+00001fc1000009353606150c01ff40000024e03706150c01ff40000025013806
+150901ff40000024ff4000001f0006150901ff40000025ff40000022e507150d
+01ff40000024ff40000021c100000307150d01ff40000024ff40000020c10000
+0407150d01ff40000025ff40000022c10008e608150701ff4000002601e2393a
+0c150f01ff400000270000003b3c0de0e008150701ff40000028ff40000027e1
+3d3e053e1802e1e0053e1802e201033e1302053e0e03e307043e1703e3053e15
+0301ea053e150301eb063e1c0401c100043f053e150301e6063e1904e0c10008
+e1063e1c04e0c1000004053e150301e6033e1a04053e150501e7063e1c0601c1
+0008e1063e1c0601c1000001063e1c0401c1000002033e1403063e1c0401c100
+08e1053e150401e7063e1c0501c1000001063e1c0501c1000002053e15030340
+063e1c0401c10008e1063e1c0401c1000001043e110401063e1c0401c10008e2
+053e15030341063e1c0401c10008e1043e110405043e110403043e110404043e
+110406043e110407043e110402053e0e030000053e150301e8063e1c0401c100
+0001033e1304053e150501e9043e1606e3093e1b03421200004374043e010344
+053e150302e4053e1204e0e5063e1c05e5c1000001053e150301e5063e1c04e0
+c10008e1
+(2916 bytes)
+== again
+# Crafted to exercise every construct which can be read from text.
+packagetype _plain
+packagetype _code
+packagetype _linkage
+
+origin @src_one "inform7/Internal/Somewhere/One.i6t"
+origin @src_two "inform7/Internal/Somewhere/Two \\\"quoted\\\".i6t"
+primitive !return val -> void
+primitive !store ref val -> val
+primitive !plus val val -> val
+primitive !if val code -> void
+primitive !jump lab -> void
+primitive !enableprinting void -> void
+primitive !print val -> void
+pragma target_I6 "$MAX_STATIC_DATA=180000"
+pragma target_C "one\ttwo"
+splat ROUTINE "+replacing" "" "[ Foo; ];"
+splat ARRAY "" "n" "Array A --> 1 2 3;"
+splat "" "" "!% mystery"
+
+package main _plain
+	typename K_number = int32
+	typename K_truth = int2
+	typename K_bytes = list of int8
+	typename K_words = list of /main/K_number
+	typename K_pair = struct /main/K_number /main/K_number
+	constant (K_number) C_one = 1
+	constant (K_number) C_two = 2
+	constant (K_number) C_sum = sum{ C_one, C_two, 3 }
+	constant (K_number) C_product = product{ C_two, 5 }
+	constant (K_number) C_difference = difference{ 10, C_one }
+	constant (K_number) C_quotient = quotient{ 12, C_two }
+	constant C_grammar = grammar{ 1, 2 }
+	constant C_inline = inline{ "a", "b" }
+	constant (K_words) C_words = { 1, 2, 3 }
+	constant (K_words) C_wext = list of 4 words
+	constant (K_bytes) C_bext = list of 6 bytes
+	constant (K_words) C_bwords = bounded { 7, 8 }
+	constant (K_bytes) C_bbytes = bounded bytes{ 9 }
+	constant (K_words) C_bwext = bounded list of 3 words
+	constant (K_bytes) C_bbext = bounded list of 2 bytes
+	constant (K_pair) C_pair = struct{ 4, C_one }
+	constant C_real = r"+1.5e3"
+	constant C_dw = dw"frog"
+	constant C_hex = 0x7fff
+	constant C_bin = 0xb
+	constant C_neg = -17
+	constant C_text = "Line\none \"two\"\ttab\\"
+	variable (K_number) V_count = C_sum
+	variable V_untyped = 0
+	insert "Constant X = 1;" "Y" "inform7/Internal/Somewhere/One.i6t" 12
+	insert "Constant Z = 2;" "" <nowhere>
+	splat CONSTANT "" "" "Constant W = 3;"
+	typename K_colour = enum
+	typename K_shade <= K_colour
+	instance (K_colour) I_red = 1
+	instance (K_shade) I_pink = 1
+	instance (K_colour) I_blue = 9
+	property (K_number) P_weight
+	property P_untyped
+	permission for K_colour to have P_weight
+	permission for I_pink to have P_untyped C_one
+	propertyvalue P_weight of I_red = 3
+	propertyvalue P_weight of K_shade = 4
+	propertyvalue P_untyped of I_pink = C_two
+	package connectors _linkage
+		plug far ~~> "elsewhere"
+		socket near ~~> /main/C_one
+		socket outlet ~~> /main/C_two
+	typename K_fn = function /main/K_number -> /main/K_number
+	package (K_fn) R_1 _code
+		local (/main/K_number) x
+		local y
+		code
+			provenance @src_one 7
+			.start
+			inv !enableprinting
+			inv !print
+				val "hello"
+			inv !store
+				ref (/main/K_number) x
+				val (/main/K_number) 4
+			inv !store
+				reference
+					inv !plus
+						val x
+						val 1
+				val 2
+			evaluation
+				val x
+				inv !plus
+					val 1
+					val 2
+			inv @add
+				val x
+				val 1
+				assembly store_to
+				val y
+			inv @jz
+				val x
+				assembly branch_if_false
+				assembly return_true_if_true
+				assembly return_false_if_true
+				assembly return_true_if_false
+				assembly return_false_if_false
+				assembly stack
+			provenance -
+			inv !if
+				val 1
+				code
+					inv !jump
+						lab .start
+			splat "" "" "@nop;"
+			# A comment in code
+			inv /main/R_1
+				cast /main/K_number <- /main/K_truth
+					val (/main/K_truth) 1
+			inv !return
+				val (/main/K_number) x
