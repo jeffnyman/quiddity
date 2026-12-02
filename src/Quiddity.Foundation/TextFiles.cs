@@ -38,6 +38,9 @@ public sealed class TextFilePosition
     internal ByteReader? handle;
     internal UnicodeFileBuffer ufb = UnicodeFileBuffer.Create();
 
+    /// <summary>The file being read, if known.</summary>
+    public Filename? TextFileFilename { get; internal set; }
+
     /// <summary>The line being read, counting from 1.</summary>
     public int LineCount { get; set; }
 
@@ -55,6 +58,58 @@ public sealed class TextFilePosition
 /// <summary>Reading text files one line at a time.</summary>
 public static class TextFiles
 {
+    /// <summary>A position in no file at all.</summary>
+    public static TextFilePosition Nowhere() => new();
+
+    /// <summary>A position at the given line of a file, for error messages.</summary>
+    public static TextFilePosition At(Filename? f, int line) => new() { TextFileFilename = f, LineCount = line };
+
+    public static int GetLineCount(TextFilePosition? tfp) => tfp?.LineCount ?? 0;
+
+    public static Filename? GetFilename(TextFilePosition? tfp) => tfp?.TextFileFilename;
+
+    /// <summary>Whether a file (not a directory) exists at this filename.</summary>
+    public static bool Exists(Filename f)
+    {
+        var path = f.ToString();
+        if (Platform.DirectoryExists(path)) return false;
+        using var handle = Filenames.OpenForReading(f);
+        return handle is not null;
+    }
+
+    /// <summary>
+    /// Reads a text file line by line. If it cannot be opened: with no
+    /// <paramref name="message"/>, nothing happens; otherwise the message is issued as
+    /// an error, fatal if <paramref name="serious"/>. Returns the resulting line count.
+    /// </summary>
+    public static int Read<TState>(FoundationModule f, Filename file, bool escapeOddities, string? message, bool serious,
+        Action<TextStream, TextFilePosition, TState> iterator, TextFilePosition? startAt, TState state)
+    {
+        byte[] contents;
+        using (var handle = Filenames.OpenForReading(file))
+        {
+            if (handle is null)
+            {
+                if (message is null) return 0;
+                if (serious) f.Errors.FatalWithFile(message, file);
+                else f.Errors.WithFile(message, file);
+                return 0;
+            }
+            using var buffer = new MemoryStream();
+            handle.CopyTo(buffer);
+            contents = buffer.ToArray();
+        }
+        return Read(contents, escapeOddities, iterator, startAt, state, file);
+    }
+
+    /// <summary>Copies a text file into a stream, line by line; returns the number of lines (0 if there is no file).</summary>
+    public static int WriteFileContents(FoundationModule f, TextStream? output, Filename file) =>
+        Read(f, file, false, null, false, static (text, tfp, o) =>
+        {
+            Streams.Copy(o, text);
+            Streams.PutC('\n', o);
+        }, null, output);
+
     /// <summary>The end-of-file marker, chosen to fit in a code point variable (upstream's <c>CH32EOF</c>).</summary>
     public const uint EndOfFile = 0xFFFFFFFFu;
 
@@ -64,7 +119,8 @@ public static class TextFiles
     /// Returns the line count that results.
     /// </summary>
     public static int Read<TState>(byte[] contents, bool escapeOddities,
-        Action<TextStream, TextFilePosition, TState> iterator, TextFilePosition? startAt, TState state)
+        Action<TextStream, TextFilePosition, TState> iterator, TextFilePosition? startAt, TState state,
+        Filename? file = null)
     {
         // As upstream, resuming from a saved position also resumes its decoder state.
         var tfp = startAt?.Clone() ?? new TextFilePosition
@@ -76,6 +132,7 @@ public static class TextFiles
         };
         tfp.handle = new ByteReader(contents) { Position = startAt is null ? 0 : tfp.LinePosition };
         tfp.ActivelyScanning = true;
+        tfp.TextFileFilename = file;
 
         var line = Streams.NewInMemory();
         var i = 0;

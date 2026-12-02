@@ -1,0 +1,72 @@
+P		.
+F		__empty_filename	__empty_filename		__empty_filename			0	.	__empty_filename.html
+P	a	a
+F	a	a	a		a			0	.	a.html
+P	/	/
+F	/	__empty_filename	__empty_filename		__empty_filename			0	.	__empty_filename.html
+P	a/	a
+F	a/	a/__empty_filename	__empty_filename		__empty_filename			0	a	a/__empty_filename.html
+P	a/b	a/b
+F	a/b	a/b	b		b			0	a	a/b.html
+P	/a/b	/a/b
+F	/a/b	/a/b	b		b			0	/a	/a/b.html
+P	a//b	a/b
+F	a//b	a/b	b		b			0	a	a/b.html
+P	/a/b/	/a/b
+F	/a/b/	/a/b/__empty_filename	__empty_filename		__empty_filename			0	/a/b	/a/b/__empty_filename.html
+P	./a	./a
+F	./a	./a	a		a			0	.	./a.html
+P	../x/y.txt	../x/y.txt
+F	../x/y.txt	../x/y.txt	y.txt	.txt	y	.txt		0	../x	../x/y.html
+P	Story.inform/Source/story.ni	Story.inform/Source/story.ni
+F	Story.inform/Source/story.ni	Story.inform/Source/story.ni	story.ni	.ni	story	.ni		0	Story.inform/Source	Story.inform/Source/story.html
+P	/Users/me/Library/Inform/Extensions/Emily Short/Locksmith.i7x	/Users/me/Library/Inform/Extensions/Emily Short/Locksmith.i7x
+F	/Users/me/Library/Inform/Extensions/Emily Short/Locksmith.i7x	/Users/me/Library/Inform/Extensions/Emily Short/Locksmith.i7x	Locksmith.i7x	.i7x	Locksmith	.i7x		8	/Users/me/Library/Inform/Extensions/Emily Short	/Users/me/Library/Inform/Extensions/Emily Short/Locksmith.html
+P	frog.jpg .	frog.jpg .
+F	frog.jpg .	frog.jpg .	frog.jpg .	.jpg	frog	.jpg		2	.	frog.html
+P	x.tar.zip	x.tar.zip
+F	x.tar.zip	x.tar.zip	x.tar.zip	.tar.zip	x	.zip	.tar	0	.	x.html
+P	.hidden	.hidden
+F	.hidden	.hidden	.hidden	.hidden		.hidden		0	.	.html
+P	noext	noext
+F	noext	noext	noext		noext			0	.	noext.html
+P	a/b.c/d	a/b.c/d
+F	a/b.c/d	a/b.c/d	d		d			0	a/b.c	a/b.c/d.html
+P	file.z5	file.z5
+F	file.z5	file.z5	file.z5	.z5	file	.z5		9	.	file.html
+P	file.z8	file.z8
+F	file.z8	file.z8	file.z8	.z8	file	.z8		9	.	file.html
+P	file.ulx	file.ulx
+F	file.ulx	file.ulx	file.ulx	.ulx	file	.ulx		8	.	file.html
+P	file.gblorb	file.gblorb
+F	file.gblorb	file.gblorb	file.gblorb	.gblorb	file	.gblorb		0	.	file.html
+P	pic.JPEG	pic.JPEG
+F	pic.JPEG	pic.JPEG	pic.JPEG	.JPEG	pic	.JPEG		2	.	pic.html
+P	song.mid	song.mid
+F	song.mid	song.mid	song.mid	.mid	song	.mid		6	.	song.html
+P	a.b.c.	a.b.c.
+F	a.b.c.	a.b.c.	a.b.c.	.b.c	a	.c	.b	0	.	a.html
+P	dir/	dir
+F	dir/	dir/__empty_filename	__empty_filename		__empty_filename			0	dir	dir/__empty_filename.html
+P	C:/x/y.txt	C:/x/y.txt
+F	C:/x/y.txt	C:/x/y.txt	y.txt	.txt	y	.txt		0	C:/x	C:/x/y.html
+P	weird\name.txt	weird\name.txt
+F	weird\name.txt	weird\name.txt	weird\name.txt	.txt	weird\name	.txt		0	.	weird\name.html
+R	/a/b/c.txt	/a	b/c.txt
+R	/a/b/c.txt	/a/b	c.txt
+R	/a/b/c.txt	/x/y	../..//a/b/c.txt
+R	a/b/c.txt	a	b/c.txt
+R	c.txt	/a	../c.txt
+R	/a/bc/d.txt	/a/b	../bc/d.txt
+U	/a/b	/a/b	
+U	/a/b	/a/b/c	c/
+U	/a/b/c	/a/b	../
+U	/a/b/c	/a/x/y	../../x/y/
+U	a/b	c/d	../../c/d/
+U	/a	/b	..//b/
+E	inform7: /a/b.txt: cannot open\n
+E	inform7: x/y.txt, line 17: bad line\n
+E	inform7: no file\n
+E	inform7: bad thing: frog\n
+E	inform7: nowhere message\n
+H	probe: a tool for testing help output\n\n\n-alpha             switch alpha\n-beta              use beta (default is -no-beta)\n-count=N           count to N\n-no-gamma-ray      don't use gamma rays (default is -gamma-ray)\n-name=X            set the name\n\nGroup two:\n  -Epsilon         mixed case\n  -zeta X          zeta takes X\n\nGroup five:\n  -omega           last group\n\n-at X              specify that this tool is installed at X\n-crash             intentionally crash on internal errors, for backtracing (default is -no-crash)\n-fixtime           pretend the time is 11 a.m. on 28 March 2016 for testing (default is -no-fixtime)\n-help              print general help information\n-locale X          set locales as 'L=E', L being shell or console, E platform, utf-8 or iso-latin1\n-log X             write the debugging log to include diagnostics on X\n-version           print out version number\n
