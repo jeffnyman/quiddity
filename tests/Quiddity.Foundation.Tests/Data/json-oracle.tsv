@@ -1,0 +1,98 @@
+V		ERROR whitespace where JSON value expected
+V	   	ERROR whitespace where JSON value expected
+V	1	1
+V	-1	-1
+V	-	ERROR number is not a decimal integer
+V	--1	ERROR number is not a decimal integer
+V	1-2	ERROR number is not a decimal integer
+V	007	7
+V	2147483647	2147483647
+V	2147483648	-2147483648
+V	-2147483649	2147483647
+V	12abc	ERROR number is not a decimal integer
+V	1.5	1.5
+V	-0.0	-0
+V	1e3	1000
+V	1E-7	ERROR number is not a decimal integer
+V	6.02e23	6.02e+23
+V	1.	1
+V	.5	ERROR unknown JSON value
+V	1.2.3	1.2
+V	+1	ERROR unknown JSON value
+V	123456789012345678901234567890.5	1.23457e+29
+V	1e400	inf
+V	0.1	0.1
+V	100000	100000
+V	1234567	1234567
+V	3.14159265358979	3.14159
+V	true	true
+V	false	false
+V	null	null
+V	True	ERROR unknown JSON value
+V	nul	ERROR unknown JSON value
+V	truex	ERROR unknown JSON value
+V	""	""
+V	"abc"	"abc"
+V	"a\\"b"	"a"b"
+V	"tab\\there"	"tab\\there"
+V	"\\u0041\\u00e9"	"Aé"
+V	"\\u004"	ERROR incomplete '\\u' escape
+V	"\\u00zz"	ERROR garbled '\\u' escape
+V	"bad \\q escape"	ERROR bad '\\' escape in string
+V	"\\/slash"	"/slash"
+V	"ctrl \\u0001 char"	"ctrl \\u0001 char"
+V	"café"	"café"
+V	"unterminated	ERROR mismatched quotation marks
+V	[]	[]
+V	[ ]	[]
+V	[1,2,3]	[ 1, 2, 3 ]
+V	[1,]	ERROR whitespace where JSON value expected
+V	[,1]	ERROR whitespace where JSON value expected
+V	[[1,2],[3]]	[ [ 1, 2 ], [ 3 ] ]
+V	[1	ERROR mismatched '[' ... ']'
+V	["a,b", "c]d"]	[ "a,b", "c]d" ]
+V	{}	{\n}
+V	{ "a": 1 }	{\n    "a": 1\n}
+V	{"a":1,"b":[true,null]}	{\n    "a": 1,\n    "b": [ true, null ]\n}
+V	{"a":1,}	ERROR object body ends with comma
+V	{"a" 1}	ERROR key is not followed by ':': '"a" 1'
+V	{a: 1}	ERROR key does not begin with quotation mark: 'a: 1'
+V	{"a":1,"a":2}	ERROR duplicate key: '"a":2'
+V	{"a": {"b": {"c": []}}}	{\n    "a": {\n        "b": {\n            "c": []\n        }\n    }\n}
+V	{"unterminated: 1}	ERROR key does not end with quotation mark: '"unterminated: 1'
+V	{"k\\"q": 2}	{\n    "k\\\\"q": 2\n}
+V	[1, {"x": ["y", -2.5]}, "\\n"]	[ 1, {\n    "x": [ "y", -2.5 ]\n}, "\\n" ]
+R	number	number
+R	double	double
+R	string	string
+R	boolean	boolean
+R	null	null
+R	5	5
+R	"x"	"x"
+R	( number | string )	( number | string )
+R	( number	ERROR mismatched '(' ... ')';
+R	[ number* ]	[ number* ]
+R	[ number, string ]	[ number, string ]
+R	[]	[]
+R	{ "a": number, ?"b": string }	{\n    "a": number,\n    ?"b": string\n}
+R	{ a: number }	ERROR key does not begin with quotation mark;
+R	{ "a": number, "a": string }	ERROR duplicate key;
+R	frog	ERROR unknown JSON type 'fro';
+R	<missing>	ERROR '<' ... '>' not allowed;
+R	( 1 | "a|b" | true )	ERROR JSON value error: mismatched quotation marks;ERROR unknown JSON type 'b';
+R	[ ( number | null )* ]	[ ( number | null )* ]
+R	"unterminated	ERROR JSON value error: mismatched quotation marks;
+R	{	ERROR mismatched '{' ... '}';
+R	   	ERROR whitespace where requirement expected;
+C	number	5	VERIFIES
+C	number	"5"	FAILS;expected number but found string
+C	( number | string )	true	FAILS;expected number but found boolean
+C	[ number* ]	[1, "two", 3]	FAILS;array[1]: expected number but found string
+C	[ number, string ]	[1, "a", 2]	FAILS;array[2]: unexpected array entry
+C	{ "a": number, ?"b": string }	{"b": 3}	FAILS;object.b: expected string but found number;object: member 'a' missing
+C	{ "a": number }	{"a": 1, "c": 2}	FAILS;object.c: unexpected member 'c'
+C	{ "a": { "b": [ string* ] } }	{"a": {"b": ["x", 2]}}	FAILS;object.a.b[1]: expected string but found number
+C	( 1 | 2 )	3	FAILS;value 3 not one of those allowed
+C	null	null	VERIFIES
+C	double	1.5	VERIFIES
+C	double	1	FAILS;expected double but found number

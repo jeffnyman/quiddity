@@ -6,6 +6,6 @@ Test cases and blessed outputs from the upstream projects, copied byte for byte.
 |---|---|---|
 | `foundation-test/Test Cases/` | inweb `foundation-test/Tests/Test Cases` at the inweb reference commit (see [NOTICE](../../NOTICE)) | `Quiddity.Foundation.Tests` (`FoundationTestCases`) |
 
-Each case `NAME.txt` has the blessed output `NAME--I.txt`. Cases are added as the code they exercise is ported. For example, the JSON and Markdown cases will arrive with those parts of foundation.
+Each case `NAME.txt` has the blessed output `NAME--I.txt`. Cases are added as the code they exercise is ported. For example, the Markdown cases will arrive with that part of foundation.
 
 These files are copyright Graham Nelson and published under the Artistic License 2.0.
