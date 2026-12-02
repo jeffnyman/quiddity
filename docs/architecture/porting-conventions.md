@@ -31,6 +31,7 @@ Functions that need module state take the state object, or are instance methods 
 - **Strings** are `TextStream`: a mutable buffer of code points, or a file being written. Lengths, positions and hashes are all in code points.
 - **The null stream.** Upstream's `NULL` stream, which discards output and reads as empty, is C# `null`. The functions in `Streams` and `Str` accept it wherever upstream's do.
 - **Wide-string literals** (`U"..."` in upstream) are .NET strings, converted to code points where they are used. **Text literals** (`I"..."`) are `Str.Literal("...")`, which returns the same read-only stream for the same text, so literals can be compared by reference as upstream does.
+- **Wide-string pointers** (`inchar32_t *`) whose identity or in-place changes matter, such as the word texts the lexer keeps in its workspace, are `WideText`: a buffer and an offset, with pointer arithmetic and pointer equality. `%w` writes them. Elsewhere, wide strings are `ReadOnlySpan<uint>` or .NET strings.
 - **Narrow C strings** (`char *`) are `ReadOnlySpan<byte>` where their bytes matter, and .NET strings where they are ASCII.
 - **Character classes** follow the C library in the "C" locale, as the reference build does: `Characters.IsAlpha` and `Characters.ToLower` know only ASCII.
 
@@ -66,6 +67,20 @@ Numbers are formatted by `CLibrary`, which emulates glibc's `printf` (flags, wid
 ## Hooks for Higher Modules
 
 Where upstream compiles code only when a higher module is present (`#ifdef LITERATE_MODULE`, `#ifdef SUPERVISOR_MODULE`, and so on), the lower module's C# port behaves as if that module were absent and offers a nullable delegate property in its place, for example `MdRenderer.RenderCodeBlock` or `MdInlineParser.NotifyImageUse`. When the higher module is ported, it installs the hook on the lower module's state at startup. The upstream test cases for a lower module reflect builds without the higher modules, so they test exactly the hook-less behavior.
+
+## Preform Grammar
+
+Upstream writes natural-language grammar in its literate source as `<name> ::=` definitions. inweb splits each definition in two: the productions go into a generated `Syntax.preform` file, which the tool reads at run time, and the code goes into C functions (a compositor for the actions after `==>`, or a matcher for an internal nonterminal written in code) plus a line in `Inweb_InC_register_nonterminals`, which registers every nonterminal in the program before anything else runs. The port keeps that split:
+
+- **The grammar is data.** A tool's `Syntax.preform` is taken unchanged from the upstream snapshot and loaded at run time, as upstream does. Test drivers with grammar of their own use their own upstream file, copied into `tests/GoldenMaster/`.
+- **The code is C#.** Each nonterminal becomes a `Nonterminal` held on its module's state, with a compositor delegate (the actions of every production, switching on the production number as upstream's compositor does) or, for an internal nonterminal, a matcher delegate and its length limits.
+- **Registration order is upstream's.** Nonterminals are created, and their names entered into the vocabulary, in a fixed order that can be observed (incidence bits, vocabulary order, debugging output). Each module has a method that registers its nonterminals in the order its sections define them, and a tool calls these in its upstream import order, which is the order of `Inweb_InC_register_nonterminals` in the tool's tangled C. Nonterminals named only in `Syntax.preform` are created later, as upstream creates them, when the file is read.
+
+In code:
+
+- **Registering.** Upstream registers every nonterminal inside `WordsModule::start`, so the `WordsModule` constructor takes the registrars of the higher modules (`Action<Nonterminals>`, one per module, in import order) and calls them after registering its own. A module's registrar belongs to an object created before the `WordsModule` (it holds the module's `Nonterminal` properties and compositor methods, and is handed to the module's state when that is created). A registrar calls `RegisterNonterminal(name, compositor)` for upstream's `REGISTER_NONTERMINAL` and `InternalNonterminal(name, matcher, min, max, voracious)` for `INTERNAL_NONTERMINAL`.
+- **Compositors** have the signature `int (ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)`: `r[0]` is the production number, `r[n]`/`rp[n]` the results of the production's nonterminals, `fw` the word ranges. A compositor without actions for a production uses upstream's default, `x = r[0]` (`BasicNonterminals.PassProductionNumber` when there are no actions at all). Internal matchers have the signature `int (Wording w, ref int x, ref object? xp)`.
+- **Parsing.** Upstream's `<nt>(W)` is `Preform.ParseNtAgainstWordRange(nt, W)`, nonzero for a match; `<<r>>` and `<<rp>>` are `Nonterminals.MostRecentResult` and `MostRecentResultP`; `GET_RW(<nt>, n)` is `nt.GetRW(n)`.
 
 ## Errors
 

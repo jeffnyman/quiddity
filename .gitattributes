@@ -23,3 +23,10 @@ tests/GoldenMaster/** -text diff
 
 # Binary test files for foundation media readers, built by media-gen.py.
 tests/Quiddity.Foundation.Tests/Data/media/** binary
+
+# Source files for the words-module probe, with exact line endings (CR, CRLF, LF CR)
+# and malformed UTF-8; and the probe's transcript, compared byte for byte.
+tests/Quiddity.Words.Tests/Data/files/** binary
+tests/Quiddity.Words.Tests/Data/words-oracle.txt -text diff
+tests/Quiddity.Words.Tests/Data/preform-oracle.txt -text diff
+tests/Quiddity.Words.Tests/Data/preform-inform7-oracle.txt -text diff

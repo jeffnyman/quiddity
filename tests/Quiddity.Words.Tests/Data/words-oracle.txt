@@ -1,0 +1,1398 @@
+== vocabulary
+<0>	hash=0	flags=08000000	val=0	ordinal=-1	well=2	perhaps=0	00000000-0-08000000	0	0
+<00>	hash=911	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	0000038f-00-00000000	00	00
+<->	hash=48	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	00000030---00000000	-	-
+<-5>	hash=0	flags=08000000	val=-5	ordinal=-1	well=2	perhaps=0	00000000--5-08000000	-5	-5
+<-0>	hash=0	flags=08000000	val=0	ordinal=-1	well=2	perhaps=0	00000000--0-08000000	-0	-0
+<-->	hash=605	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	0000025d----00000000	--	--
+<12>	hash=0	flags=08000000	val=12	ordinal=-1	well=2	perhaps=0	00000000-12-08000000	12	12
+<007>	hash=352	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	00000160-007-00000000	007	007
+<1st>	hash=432	flags=88000000	val=1	ordinal=1	well=2	perhaps=0	000001b0-1st-88000000	1st	1st
+<22nd>	hash=231	flags=88000000	val=22	ordinal=22	well=2	perhaps=0	000000e7-22nd-88000000	22nd	22nd
+<3rd>	hash=777	flags=88000000	val=3	ordinal=3	well=2	perhaps=0	00000309-3rd-88000000	3rd	3rd
+<4th>	hash=217	flags=88000000	val=4	ordinal=4	well=2	perhaps=0	000000d9-4th-88000000	4th	4th
+<11th>	hash=539	flags=88000000	val=11	ordinal=11	well=2	perhaps=0	0000021b-11th-88000000	11th	11th
+<0th>	hash=290	flags=88000000	val=0	ordinal=0	well=2	perhaps=0	00000122-0th-88000000	0th	0th
+<21ST>	hash=248	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	000000f8-21ST-00000000	21ST	21ST
+<st>	hash=767	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	000002ff-st-00000000	st	st
+<1a>	hash=64	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	00000040-1a-00000000	1a	1a
+<x1>	hash=208	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	000000d0-x1-00000000	x1	x1
+<twelve>	hash=680	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	000002a8-twelve-00000000	twelve	twelve
+<running>	hash=739	flags=04000000	val=-1	ordinal=-1	well=2	perhaps=0	000002e3-running-04000000	running	running
+<ing>	hash=261	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	00000105-ing-00000000	ing	ing
+<sing>	hash=662	flags=04000000	val=-1	ordinal=-1	well=2	perhaps=0	00000296-sing-04000000	sing	sing
+<"hello">	hash=1	flags=40000000	val=0	ordinal=-1	well=2	perhaps=0	00000001-"hello"-40000000	"hello"	"hello"
+<"a [b] c">	hash=1	flags=20000000	val=0	ordinal=-1	well=1	perhaps=1	00000001-"a [b] c"-20000000	"a [b] c"	"a [b] c"
+<"]">	hash=1	flags=20000000	val=0	ordinal=-1	well=0	perhaps=1	00000001-"]"-20000000	"]"	"]"
+<"[">	hash=1	flags=20000000	val=0	ordinal=-1	well=0	perhaps=1	00000001-"["-20000000	"["	"["
+< i6>	hash=2	flags=10000000	val=0	ordinal=-1	well=2	perhaps=0	00000002- i6-10000000	 i6	 i6
+<(-x>	hash=2	flags=10000000	val=0	ordinal=-1	well=2	perhaps=0	00000002-(-x-10000000	(-x	(-x
+<(>	hash=43	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	0000002b-(-00000000	(	(
+<(->	hash=2	flags=10000000	val=0	ordinal=-1	well=2	perhaps=0	00000002-(--10000000	(-	(-
+<hello>	hash=665	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	00000299-hello-00000000	hello	hello
+<Hello>	hash=83	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	00000053-Hello-00000000	Hello	Hello
+<2147483647>	hash=0	flags=08000000	val=2147483647	ordinal=-1	well=2	perhaps=0	00000000-2147483647-08000000	2147483647	2147483647
+<2147483648>	hash=0	flags=08000000	val=-2147483648	ordinal=-1	well=2	perhaps=0	00000000-2147483648-08000000	2147483648	2147483648
+<99999999999>	hash=0	flags=08000000	val=1215752191	ordinal=-1	well=2	perhaps=0	00000000-99999999999-08000000	99999999999	99999999999
+<1x>	hash=87	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	00000057-1x-00000000	1x	1x
+<cafÃ©>	hash=201	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	000000c9-cafÃ©-00000000	cafÃ©	cafÃ©
+<>	hash=3	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	00000003--00000000		
+<|__>	hash=260	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	00000104-|__-00000000	|__	|__
+<a b>	hash=438	flags=00000000	val=-1	ordinal=-1	well=2	perhaps=0	000001b6-a b-00000000	a b	a b
+same entry: 1
+case sensitive before: 0
+case sensitive after: 1 1 0 same=1 lower=1
+00000299-hello-00000000
+NULL
+partial 0: mister
+partial 3: ter
+partial 6: smith
+partial blank: 0
+== feeds
+-- plain 0
+words 7
+0	<The>	<the>	0a	0	1	00000000	-1
+1	<cat>	<cat>	20	0	1	00000000	-1
+2	<sat>	<sat>	20	0	1	00000000	-1
+3	<on>	<on>	20	0	1	00000000	-1
+4	<the>	<the>	20	0	1	00000000	-1
+5	<mat>	<mat>	20	0	1	00000000	-1
+6	<.>	<.>	20	0	1	00000000	-1
+-- expanding 0
+words 7
+0	<The>	<the>	0a	0	1	00000000	-1
+1	<cat>	<cat>	20	0	1	00000000	-1
+2	<sat>	<sat>	20	0	1	00000000	-1
+3	<on>	<on>	20	0	1	00000000	-1
+4	<the>	<the>	20	0	1	00000000	-1
+5	<mat>	<mat>	20	0	1	00000000	-1
+6	<.>	<.>	20	0	1	00000000	-1
+-- plain 1
+words 32
+0	<Numbers>	<numbers>	0a	0	1	00000000	-1
+1	<3.14>	<3.14>	20	0	1	00000000	-1
+2	<and>	<and>	20	0	1	00000000	-1
+3	<1-2>	<1-2>	20	0	1	00000000	-1
+4	<and>	<and>	20	0	1	00000000	-1
+5	<a.b>	<a.b>	20	0	1	00000000	-1
+6	<and>	<and>	20	0	1	00000000	-1
+7	<x>	<x>	20	0	1	00000000	-1
+8	<,>	<,>	20	0	1	00000000	-1
+9	<y>	<y>	20	0	1	00000000	-1
+10	<;>	<;>	20	0	1	00000000	-1
+11	<a/b>	<a/b>	20	0	1	00000000	-1
+12	<c>	<c>	20	0	1	00000000	-1
+13	</>	</>	20	0	1	00000000	-1
+14	<d>	<d>	20	0	1	00000000	-1
+15	<e/>	<e/>	20	0	1	00000000	-1
+16	<2.x>	<2.x>	20	0	1	00000000	-1
+17	<x.2>	<x.2>	20	0	1	00000000	-1
+18	<(>	<(>	20	0	1	00000000	-1
+19	<bracket>	<bracket>	20	0	1	00000000	-1
+20	<)>	<)>	20	0	1	00000000	-1
+21	<{>	<{>	20	0	1	00000000	-1
+22	<brace>	<brace>	20	0	1	00000000	-1
+23	<}>	<}>	20	0	1	00000000	-1
+24	<ok>	<ok>	20	0	1	00000000	-1
+25	<?>	<?>	20	0	1	00000000	-1
+26	<yes>	<yes>	20	0	1	00000000	-1
+27	<!>	<!>	20	0	1	00000000	-1
+28	<go>	<go>	20	0	1	00000000	-1
+29	<:>	<:>	20	0	1	00000000	-1
+30	<done>	<done>	20	0	1	00000000	-1
+31	<.>	<.>	20	0	1	00000000	-1
+-- expanding 1
+words 32
+0	<Numbers>	<numbers>	0a	0	1	00000000	-1
+1	<3.14>	<3.14>	20	0	1	00000000	-1
+2	<and>	<and>	20	0	1	00000000	-1
+3	<1-2>	<1-2>	20	0	1	00000000	-1
+4	<and>	<and>	20	0	1	00000000	-1
+5	<a.b>	<a.b>	20	0	1	00000000	-1
+6	<and>	<and>	20	0	1	00000000	-1
+7	<x>	<x>	20	0	1	00000000	-1
+8	<,>	<,>	20	0	1	00000000	-1
+9	<y>	<y>	20	0	1	00000000	-1
+10	<;>	<;>	20	0	1	00000000	-1
+11	<a/b>	<a/b>	20	0	1	00000000	-1
+12	<c>	<c>	20	0	1	00000000	-1
+13	</>	</>	20	0	1	00000000	-1
+14	<d>	<d>	20	0	1	00000000	-1
+15	<e/>	<e/>	20	0	1	00000000	-1
+16	<2.x>	<2.x>	20	0	1	00000000	-1
+17	<x.2>	<x.2>	20	0	1	00000000	-1
+18	<(>	<(>	20	0	1	00000000	-1
+19	<bracket>	<bracket>	20	0	1	00000000	-1
+20	<)>	<)>	20	0	1	00000000	-1
+21	<{>	<{>	20	0	1	00000000	-1
+22	<brace>	<brace>	20	0	1	00000000	-1
+23	<}>	<}>	20	0	1	00000000	-1
+24	<ok>	<ok>	20	0	1	00000000	-1
+25	<?>	<?>	20	0	1	00000000	-1
+26	<yes>	<yes>	20	0	1	00000000	-1
+27	<!>	<!>	20	0	1	00000000	-1
+28	<go>	<go>	20	0	1	00000000	-1
+29	<:>	<:>	20	0	1	00000000	-1
+30	<done>	<done>	20	0	1	00000000	-1
+31	<.>	<.>	20	0	1	00000000	-1
+-- plain 2
+words 2
+0	<say>	<say>	0a	0	1	00000000	-1
+1	<"Hello [name of player], welcome [if x is 1]in[otherwise]out[end if].">	<"Hello [name of player], welcome [if x is 1]in[otherwise]out[end if].">	20	0	1	20000000	0
+-- expanding 2
+words 24
+0	<say>	<say>	0a	0	1	00000000	-1
+1	<"Hello ">	<"Hello ">	20	0	1	40000000	0
+2	<,>	<,>	20	0	1	00000000	-1
+3	<name>	<name>	20	0	1	00000000	-1
+4	<of>	<of>	20	0	1	00000000	-1
+5	<player>	<player>	20	0	1	00000000	-1
+6	<,>	<,>	20	0	1	00000000	-1
+7	<", welcome ">	<", welcome ">	20	0	1	40000000	0
+8	<,>	<,>	20	0	1	00000000	-1
+9	<if>	<if>	20	0	1	00000000	-1
+10	<x>	<x>	20	0	1	00000000	-1
+11	<is>	<is>	20	0	1	00000000	-1
+12	<1>	<1>	20	0	1	08000000	1
+13	<,>	<,>	20	0	1	00000000	-1
+14	<"in">	<"in">	20	0	1	40000000	0
+15	<,>	<,>	20	0	1	00000000	-1
+16	<otherwise>	<otherwise>	20	0	1	00000000	-1
+17	<,>	<,>	20	0	1	00000000	-1
+18	<"out">	<"out">	20	0	1	40000000	0
+19	<,>	<,>	20	0	1	00000000	-1
+20	<end>	<end>	20	0	1	00000000	-1
+21	<if>	<if>	20	0	1	00000000	-1
+22	<,>	<,>	20	0	1	00000000	-1
+23	<".">	<".">	20	0	1	40000000	0
+-- plain 3
+words 1
+0	<"click [link to `[player], JUMP`]here[end link] to jump">	<"click [link to `[player], JUMP`]here[end link] to jump">	0a	0	1	20000000	0
+-- expanding 3
+words 12
+0	<"click ">	<"click ">	0a	0	1	40000000	0
+1	<,>	<,>	20	0	1	00000000	-1
+2	<link>	<link>	20	0	1	00000000	-1
+3	<to>	<to>	20	0	1	00000000	-1
+4	<"[player], JUMP">	<"[player], JUMP">	20	0	1	20000000	0
+5	<,>	<,>	20	0	1	00000000	-1
+6	<"here">	<"here">	20	0	1	40000000	0
+7	<,>	<,>	20	0	1	00000000	-1
+8	<end>	<end>	20	0	1	00000000	-1
+9	<link>	<link>	20	0	1	00000000	-1
+10	<,>	<,>	20	0	1	00000000	-1
+11	<" to jump">	<" to jump">	20	0	1	40000000	0
+-- plain 4
+words 10
+0	<Include>	<include>	0a	0	1	00000000	-1
+1	<(->	<(->	20	0	1	10000000	0
+2	< [ Foo; print "x"; >	< [ Foo; print "x"; >	20	0	1	10000000	0
+3	<now>	<now>	20	0	1	00000000	-1
+4	<.>	<.>	20	0	1	00000000	-1
+5	<Also>	<also>	20	0	1	00000000	-1
+6	<(>	<(>	20	0	1	00000000	-1
+7	<->	<->	20	0	1	00000000	-1
+8	<not>	<not>	20	0	1	00000000	-1
+9	<.>	<.>	20	0	1	00000000	-1
+-- expanding 4
+words 10
+0	<Include>	<include>	0a	0	1	00000000	-1
+1	<(->	<(->	20	0	1	10000000	0
+2	< [ Foo; print "x"; >	< [ Foo; print "x"; >	20	0	1	10000000	0
+3	<now>	<now>	20	0	1	00000000	-1
+4	<.>	<.>	20	0	1	00000000	-1
+5	<Also>	<also>	20	0	1	00000000	-1
+6	<(>	<(>	20	0	1	00000000	-1
+7	<->	<->	20	0	1	00000000	-1
+8	<not>	<not>	20	0	1	00000000	-1
+9	<.>	<.>	20	0	1	00000000	-1
+-- plain 5
+words 1
+0	<after>	<after>	20	0	1	00000000	-1
+-- expanding 5
+words 1
+0	<after>	<after>	20	0	1	00000000	-1
+-- plain 6
+words 9
+0	<Line>	<line>	0a	0	1	00000000	-1
+1	<one>	<one>	20	0	1	00000000	-1
+2	<|__>	<|__>	0a	0	1	00000000	-1
+3	<Line>	<line>	20	0	1	00000000	-1
+4	<two>	<two>	20	0	1	00000000	-1
+5	<|__>	<|__>	0a	0	1	00000000	-1
+6	<|__>	<|__>	0a	0	1	00000000	-1
+7	<Line>	<line>	20	0	1	00000000	-1
+8	<three>	<three>	20	0	1	00000000	-1
+-- expanding 6
+words 9
+0	<Line>	<line>	0a	0	1	00000000	-1
+1	<one>	<one>	20	0	1	00000000	-1
+2	<|__>	<|__>	0a	0	1	00000000	-1
+3	<Line>	<line>	20	0	1	00000000	-1
+4	<two>	<two>	20	0	1	00000000	-1
+5	<|__>	<|__>	0a	0	1	00000000	-1
+6	<|__>	<|__>	0a	0	1	00000000	-1
+7	<Line>	<line>	20	0	1	00000000	-1
+8	<three>	<three>	20	0	1	00000000	-1
+-- plain 7
+words 6
+0	<Indented>	<indented>	41	1	1	00000000	-1
+1	<Twice>	<twice>	42	2	1	00000000	-1
+2	<Many>	<many>	5a	26	1	00000000	-1
+3	<Spaced>	<spaced>	0a	0	1	00000000	-1
+4	<x>	<x>	0a	0	1	00000000	-1
+5	<y>	<y>	09	0	1	00000000	-1
+-- expanding 7
+words 6
+0	<Indented>	<indented>	41	1	1	00000000	-1
+1	<Twice>	<twice>	42	2	1	00000000	-1
+2	<Many>	<many>	5a	26	1	00000000	-1
+3	<Spaced>	<spaced>	0a	0	1	00000000	-1
+4	<x>	<x>	0a	0	1	00000000	-1
+5	<y>	<y>	09	0	1	00000000	-1
+-- plain 8
+words 1
+0	<"A string with
+a line breakand   spaces">	<"A string with
+a line breakand   spaces">	0a	0	1	40000000	0
+-- expanding 8
+words 1
+0	<"A string with
+a line breakand   spaces">	<"A string with
+a line breakand   spaces">	0a	0	1	40000000	0
+-- plain 9
+words 4
+0	<---->	<---->	0a	0	1	00000000	-1
+1	<documentation>	<documentation>	20	0	1	00000000	-1
+2	<---->	<---->	20	0	1	00000000	-1
+3	<after>	<after>	20	0	1	00000000	-1
+-- expanding 9
+words 4
+0	<---->	<---->	0a	0	1	00000000	-1
+1	<documentation>	<documentation>	20	0	1	00000000	-1
+2	<---->	<---->	20	0	1	00000000	-1
+3	<after>	<after>	20	0	1	00000000	-1
+-- plain 10
+words 10
+0	<-->>	<-->>	0a	0	1	00000000	-1
+1	<<->	<<->	20	0	1	00000000	-1
+2	<->>	<->>	20	0	1	00000000	-1
+3	<---->	<---->	20	0	1	00000000	-1
+4	<-->	<-->	20	0	1	00000000	-1
+5	<|__>	<|__>	20	0	1	00000000	-1
+6	<|>	<|>	20	0	1	00000000	-1
+7	<+>	<+>	20	0	1	00000000	-1
+8	<:>	<:>	20	0	1	00000000	-1
+9	<;>	<;>	20	0	1	00000000	-1
+-- expanding 10
+words 10
+0	<-->>	<-->>	0a	0	1	00000000	-1
+1	<<->	<<->	20	0	1	00000000	-1
+2	<->>	<->>	20	0	1	00000000	-1
+3	<---->	<---->	20	0	1	00000000	-1
+4	<-->	<-->	20	0	1	00000000	-1
+5	<|__>	<|__>	20	0	1	00000000	-1
+6	<|>	<|>	20	0	1	00000000	-1
+7	<+>	<+>	20	0	1	00000000	-1
+8	<:>	<:>	20	0	1	00000000	-1
+9	<;>	<;>	20	0	1	00000000	-1
+-- plain 11
+words 5
+0	<12:30>	<12:30>	0a	0	1	00000000	-1
+1	<3:45pm>	<3:45pm>	20	0	1	00000000	-1
+2	<1,000>	<1,000>	20	0	1	00000000	-1
+3	<-7>	<-7>	20	0	1	08000000	-7
+4	<x-ray>	<x-ray>	20	0	1	00000000	-1
+-- expanding 11
+words 5
+0	<12:30>	<12:30>	0a	0	1	00000000	-1
+1	<3:45pm>	<3:45pm>	20	0	1	00000000	-1
+2	<1,000>	<1,000>	20	0	1	00000000	-1
+3	<-7>	<-7>	20	0	1	08000000	-7
+4	<x-ray>	<x-ray>	20	0	1	00000000	-1
+-- punctuated
+words 12
+0	<a>	<a>	0a	0	1	00000000	-1
+1	<->	<->	20	0	1	00000000	-1
+2	<b>	<b>	20	0	1	00000000	-1
+3	<c>	<c>	20	0	1	00000000	-1
+4	<,>	<,>	20	0	1	00000000	-1
+5	<d>	<d>	20	0	1	00000000	-1
+6	<(>	<(>	20	0	1	00000000	-1
+7	<->	<->	20	0	1	00000000	-1
+8	<e>	<e>	20	0	1	00000000	-1
+9	<->	<->	20	0	1	00000000	-1
+10	<)>	<)>	20	0	1	00000000	-1
+11	<f.g>	<f.g>	20	0	1	00000000	-1
+-- C string
+words 7
+0	<one>	<one>	0a	0	1	00000000	-1
+1	<,>	<,>	20	0	1	00000000	-1
+2	<two>	<two>	20	0	1	00000000	-1
+3	<;>	<;>	20	0	1	00000000	-1
+4	<(>	<(>	20	0	1	00000000	-1
+5	<three>	<three>	20	0	1	00000000	-1
+6	<)>	<)>	20	0	1	00000000	-1
+-- C string expanding
+words 5
+0	<"a ">	<"a ">	0a	0	1	40000000	0
+1	<,>	<,>	20	0	1	00000000	-1
+2	<b>	<b>	20	0	1	00000000	-1
+3	<,>	<,>	20	0	1	00000000	-1
+4	<" c">	<" c">	20	0	1	40000000	0
+-- C string slashes
+words 3
+0	<a/b>	<a/b>	0a	0	1	00000000	-1
+1	<c/d/e>	<c/d/e>	20	0	1	00000000	-1
+2	<1/2>	<1/2>	20	0	1	00000000	-1
+-- C string nonstandard
+words 7
+0	<a>	<a>	0a	0	1	00000000	-1
+1	</>	</>	20	0	1	00000000	-1
+2	<b>	<b>	20	0	1	00000000	-1
+3	<c>	<c>	20	0	1	00000000	-1
+4	</>	</>	20	0	1	00000000	-1
+5	<d>	<d>	20	0	1	00000000	-1
+6	<(-e-)>	<(-e-)>	20	0	1	10000000	0
+-- empty
+empty: -1 -1 1
+-- spliced
+words 3
+0	<one>	<one>	0a	0	1	00000000	-1
+1	<two>	<two>	0a	0	1	00000000	-1
+2	<three>	<three>	20	0	1	00000000	-1
+words 3
+0	<alpha>	<alpha>	0a	0	1	00000000	-1
+1	<beta>	<beta>	20	0	1	00000000	-1
+2	<gamma>	<gamma>	20	0	1	00000000	-1
+copy distinct: 1 eq: 0 match: 1
+-- long word
+words 2
+0	<abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwx>	<abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwx>	0a	0	1	00000000	-1
+1	<"ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQR">	<"ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQR">	20	0	1	40000000	0
+== files
+-- file crlf.txt expanding=0
+source words 14 total 14 last 21
+body <The kitchen is a room.
+The pan is in the kitchen.
+
+It is hot.
+>
+torn <>
+words 22
+0	<The>	<the>	0a	0	1	00000000	-1
+1	<kitchen>	<kitchen>	20	0	1	00000000	-1
+2	<is>	<is>	20	0	1	00000000	-1
+3	<a>	<a>	20	0	1	00000000	-1
+4	<room>	<room>	20	0	1	00000000	-1
+5	<.>	<.>	20	0	1	00000000	-1
+6	<The>	<the>	0a	0	2	00000000	-1
+7	<pan>	<pan>	20	0	2	00000000	-1
+8	<is>	<is>	20	0	2	00000000	-1
+9	<in>	<in>	20	0	2	00000000	-1
+10	<the>	<the>	20	0	2	00000000	-1
+11	<kitchen>	<kitchen>	20	0	2	00000000	-1
+12	<.>	<.>	20	0	2	00000000	-1
+13	<|__>	<|__>	0a	0	3	00000000	-1
+14	<It>	<it>	20	0	4	00000000	-1
+15	<is>	<is>	20	0	4	00000000	-1
+16	<hot>	<hot>	20	0	4	00000000	-1
+17	<.>	<.>	20	0	4	00000000	-1
+18	<|__>	<|__>	0a	0	5	00000000	-1
+19	<|__>	<|__>	0a	0	5	00000000	-1
+20	<|__>	<|__>	0a	0	5	00000000	-1
+21	<|__>	<|__>	0a	0	5	00000000	-1
+1 1 1 1 1 0 1 1 1 1 1 1 0 0 1 1 1 0 0 0 0 0 
+-- file crlf.txt expanding=1
+source words 14 total 14 last 21
+body <The kitchen is a room.
+The pan is in the kitchen.
+
+It is hot.
+>
+torn <>
+words 22
+0	<The>	<the>	0a	0	1	00000000	-1
+1	<kitchen>	<kitchen>	20	0	1	00000000	-1
+2	<is>	<is>	20	0	1	00000000	-1
+3	<a>	<a>	20	0	1	00000000	-1
+4	<room>	<room>	20	0	1	00000000	-1
+5	<.>	<.>	20	0	1	00000000	-1
+6	<The>	<the>	0a	0	2	00000000	-1
+7	<pan>	<pan>	20	0	2	00000000	-1
+8	<is>	<is>	20	0	2	00000000	-1
+9	<in>	<in>	20	0	2	00000000	-1
+10	<the>	<the>	20	0	2	00000000	-1
+11	<kitchen>	<kitchen>	20	0	2	00000000	-1
+12	<.>	<.>	20	0	2	00000000	-1
+13	<|__>	<|__>	0a	0	3	00000000	-1
+14	<It>	<it>	20	0	4	00000000	-1
+15	<is>	<is>	20	0	4	00000000	-1
+16	<hot>	<hot>	20	0	4	00000000	-1
+17	<.>	<.>	20	0	4	00000000	-1
+18	<|__>	<|__>	0a	0	5	00000000	-1
+19	<|__>	<|__>	0a	0	5	00000000	-1
+20	<|__>	<|__>	0a	0	5	00000000	-1
+21	<|__>	<|__>	0a	0	5	00000000	-1
+1 1 1 1 1 0 1 1 1 1 1 1 0 0 1 1 1 0 0 0 0 0 
+-- file cr.txt expanding=0
+source words 8 total 8 last 16
+body <First line.
+Second line.
+
+Third, after a break.
+>
+torn <>
+words 17
+0	<First>	<first>	0a	0	1	00000000	-1
+1	<line>	<line>	20	0	1	00000000	-1
+2	<.>	<.>	20	0	1	00000000	-1
+3	<Second>	<second>	0a	0	2	00000000	-1
+4	<line>	<line>	20	0	2	00000000	-1
+5	<.>	<.>	20	0	2	00000000	-1
+6	<|__>	<|__>	0a	0	3	00000000	-1
+7	<Third>	<third>	20	0	4	00000000	-1
+8	<,>	<,>	20	0	4	00000000	-1
+9	<after>	<after>	20	0	4	00000000	-1
+10	<a>	<a>	20	0	4	00000000	-1
+11	<break>	<break>	20	0	4	00000000	-1
+12	<.>	<.>	20	0	4	00000000	-1
+13	<|__>	<|__>	0a	0	5	00000000	-1
+14	<|__>	<|__>	0a	0	5	00000000	-1
+15	<|__>	<|__>	0a	0	5	00000000	-1
+16	<|__>	<|__>	0a	0	5	00000000	-1
+1 1 0 1 1 0 0 1 0 1 1 1 0 0 0 0 0 
+-- file cr.txt expanding=1
+source words 8 total 8 last 16
+body <First line.
+Second line.
+
+Third, after a break.
+>
+torn <>
+words 17
+0	<First>	<first>	0a	0	1	00000000	-1
+1	<line>	<line>	20	0	1	00000000	-1
+2	<.>	<.>	20	0	1	00000000	-1
+3	<Second>	<second>	0a	0	2	00000000	-1
+4	<line>	<line>	20	0	2	00000000	-1
+5	<.>	<.>	20	0	2	00000000	-1
+6	<|__>	<|__>	0a	0	3	00000000	-1
+7	<Third>	<third>	20	0	4	00000000	-1
+8	<,>	<,>	20	0	4	00000000	-1
+9	<after>	<after>	20	0	4	00000000	-1
+10	<a>	<a>	20	0	4	00000000	-1
+11	<break>	<break>	20	0	4	00000000	-1
+12	<.>	<.>	20	0	4	00000000	-1
+13	<|__>	<|__>	0a	0	5	00000000	-1
+14	<|__>	<|__>	0a	0	5	00000000	-1
+15	<|__>	<|__>	0a	0	5	00000000	-1
+16	<|__>	<|__>	0a	0	5	00000000	-1
+1 1 0 1 1 0 0 1 0 1 1 1 0 0 0 0 0 
+-- file lfcr.txt expanding=0
+source words 3 total 3 last 9
+body <Alpha.
+Beta.
+
+Gamma.>
+torn <>
+words 10
+0	<Alpha>	<alpha>	0a	0	1	00000000	-1
+1	<.>	<.>	20	0	1	00000000	-1
+2	<Beta>	<beta>	0a	0	2	00000000	-1
+3	<.>	<.>	20	0	2	00000000	-1
+4	<|__>	<|__>	0a	0	3	00000000	-1
+5	<Gamma>	<gamma>	20	0	4	00000000	-1
+6	<.>	<.>	20	0	4	00000000	-1
+7	<|__>	<|__>	0a	0	4	00000000	-1
+8	<|__>	<|__>	0a	0	4	00000000	-1
+9	<|__>	<|__>	0a	0	4	00000000	-1
+1 0 1 0 0 1 0 0 0 0 
+-- file lfcr.txt expanding=1
+source words 3 total 3 last 9
+body <Alpha.
+Beta.
+
+Gamma.>
+torn <>
+words 10
+0	<Alpha>	<alpha>	0a	0	1	00000000	-1
+1	<.>	<.>	20	0	1	00000000	-1
+2	<Beta>	<beta>	0a	0	2	00000000	-1
+3	<.>	<.>	20	0	2	00000000	-1
+4	<|__>	<|__>	0a	0	3	00000000	-1
+5	<Gamma>	<gamma>	20	0	4	00000000	-1
+6	<.>	<.>	20	0	4	00000000	-1
+7	<|__>	<|__>	0a	0	4	00000000	-1
+8	<|__>	<|__>	0a	0	4	00000000	-1
+9	<|__>	<|__>	0a	0	4	00000000	-1
+1 0 1 0 0 1 0 0 0 0 
+-- file bom.txt expanding=0
+source words 4 total 4 last 7
+body <BOM text "with quotes".
+>
+torn <>
+words 8
+0	<BOM>	<bom>	0a	0	1	00000000	-1
+1	<text>	<text>	20	0	1	00000000	-1
+2	<"with quotes">	<"with quotes">	20	0	1	40000000	0
+3	<.>	<.>	20	0	1	00000000	-1
+4	<|__>	<|__>	0a	0	2	00000000	-1
+5	<|__>	<|__>	0a	0	2	00000000	-1
+6	<|__>	<|__>	0a	0	2	00000000	-1
+7	<|__>	<|__>	0a	0	2	00000000	-1
+1 1 2 0 0 0 0 0 
+-- file bom.txt expanding=1
+source words 4 total 4 last 7
+body <BOM text "with quotes".
+>
+torn <>
+words 8
+0	<BOM>	<bom>	0a	0	1	00000000	-1
+1	<text>	<text>	20	0	1	00000000	-1
+2	<"with quotes">	<"with quotes">	20	0	1	40000000	0
+3	<.>	<.>	20	0	1	00000000	-1
+4	<|__>	<|__>	0a	0	2	00000000	-1
+5	<|__>	<|__>	0a	0	2	00000000	-1
+6	<|__>	<|__>	0a	0	2	00000000	-1
+7	<|__>	<|__>	0a	0	2	00000000	-1
+1 1 2 0 0 0 0 0 
+-- file smart.txt expanding=0
+source words 10 total 10 last 15
+body <"Smart" quotes 'here' - and spaces em; café x 2.
+>
+torn <>
+words 16
+0	<"Smart">	<"Smart">	0a	0	1	40000000	0
+1	<quotes>	<quotes>	20	0	1	00000000	-1
+2	<'here'>	<'here'>	20	0	1	00000000	-1
+3	<->	<->	20	0	1	00000000	-1
+4	<and>	<and>	20	0	1	00000000	-1
+5	<spaces>	<spaces>	20	0	1	00000000	-1
+6	<em>	<em>	20	0	1	00000000	-1
+7	<;>	<;>	20	0	1	00000000	-1
+8	<café>	<café>	20	0	1	00000000	-1
+9	<x>	<x>	20	0	1	00000000	-1
+10	<2>	<2>	20	0	1	08000000	2
+11	<.>	<.>	20	0	1	00000000	-1
+12	<|__>	<|__>	0a	0	2	00000000	-1
+13	<|__>	<|__>	0a	0	2	00000000	-1
+14	<|__>	<|__>	0a	0	2	00000000	-1
+15	<|__>	<|__>	0a	0	2	00000000	-1
+1 1 1 1 1 1 1 0 1 1 1 0 0 0 0 0 
+-- file smart.txt expanding=1
+source words 10 total 10 last 15
+body <"Smart" quotes 'here' - and spaces em; café x 2.
+>
+torn <>
+words 16
+0	<"Smart">	<"Smart">	0a	0	1	40000000	0
+1	<quotes>	<quotes>	20	0	1	00000000	-1
+2	<'here'>	<'here'>	20	0	1	00000000	-1
+3	<->	<->	20	0	1	00000000	-1
+4	<and>	<and>	20	0	1	00000000	-1
+5	<spaces>	<spaces>	20	0	1	00000000	-1
+6	<em>	<em>	20	0	1	00000000	-1
+7	<;>	<;>	20	0	1	00000000	-1
+8	<café>	<café>	20	0	1	00000000	-1
+9	<x>	<x>	20	0	1	00000000	-1
+10	<2>	<2>	20	0	1	08000000	2
+11	<.>	<.>	20	0	1	00000000	-1
+12	<|__>	<|__>	0a	0	2	00000000	-1
+13	<|__>	<|__>	0a	0	2	00000000	-1
+14	<|__>	<|__>	0a	0	2	00000000	-1
+15	<|__>	<|__>	0a	0	2	00000000	-1
+1 1 1 1 1 1 1 0 1 1 1 0 0 0 0 0 
+-- file invalid.txt expanding=0
+source words 6 total 6 last 11
+body <Bad ? bytes àhere and èx ? end ?>
+torn <>
+words 12
+0	<Bad>	<bad>	0a	0	1	00000000	-1
+1	<?>	<?>	20	0	1	00000000	-1
+2	<bytes>	<bytes>	20	0	1	00000000	-1
+3	<àhere>	<àhere>	20	0	1	00000000	-1
+4	<and>	<and>	20	0	1	00000000	-1
+5	<èx>	<èx>	20	0	1	00000000	-1
+6	<?>	<?>	20	0	1	00000000	-1
+7	<end>	<end>	20	0	1	00000000	-1
+8	<?>	<?>	20	0	1	00000000	-1
+9	<|__>	<|__>	0a	0	1	00000000	-1
+10	<|__>	<|__>	0a	0	1	00000000	-1
+11	<|__>	<|__>	0a	0	1	00000000	-1
+1 0 1 1 1 1 0 1 0 0 0 0 
+-- file invalid.txt expanding=1
+source words 6 total 6 last 11
+body <Bad ? bytes àhere and èx ? end ?>
+torn <>
+words 12
+0	<Bad>	<bad>	0a	0	1	00000000	-1
+1	<?>	<?>	20	0	1	00000000	-1
+2	<bytes>	<bytes>	20	0	1	00000000	-1
+3	<àhere>	<àhere>	20	0	1	00000000	-1
+4	<and>	<and>	20	0	1	00000000	-1
+5	<èx>	<èx>	20	0	1	00000000	-1
+6	<?>	<?>	20	0	1	00000000	-1
+7	<end>	<end>	20	0	1	00000000	-1
+8	<?>	<?>	20	0	1	00000000	-1
+9	<|__>	<|__>	0a	0	1	00000000	-1
+10	<|__>	<|__>	0a	0	1	00000000	-1
+11	<|__>	<|__>	0a	0	1	00000000	-1
+1 0 1 1 1 1 0 1 0 0 0 0 
+-- file tabs.txt expanding=0
+source words 9 total 9 last 13
+body <Table 1
+	col	col2
+		nested
+			deeper
+  spaced
+
+x	y
+>
+torn <>
+words 14
+0	<Table>	<table>	0a	0	1	00000000	-1
+1	<1>	<1>	20	0	1	08000000	1
+2	<col>	<col>	41	1	2	00000000	-1
+3	<col2>	<col2>	09	0	2	00000000	-1
+4	<nested>	<nested>	42	2	3	00000000	-1
+5	<deeper>	<deeper>	43	3	4	00000000	-1
+6	<spaced>	<spaced>	0a	0	5	00000000	-1
+7	<|__>	<|__>	0a	0	6	00000000	-1
+8	<x>	<x>	20	0	7	00000000	-1
+9	<y>	<y>	09	0	7	00000000	-1
+10	<|__>	<|__>	0a	0	8	00000000	-1
+11	<|__>	<|__>	0a	0	8	00000000	-1
+12	<|__>	<|__>	0a	0	8	00000000	-1
+13	<|__>	<|__>	0a	0	8	00000000	-1
+1 1 1 1 1 1 1 0 1 1 0 0 0 0 
+-- file tabs.txt expanding=1
+source words 9 total 9 last 13
+body <Table 1
+	col	col2
+		nested
+			deeper
+  spaced
+
+x	y
+>
+torn <>
+words 14
+0	<Table>	<table>	0a	0	1	00000000	-1
+1	<1>	<1>	20	0	1	08000000	1
+2	<col>	<col>	41	1	2	00000000	-1
+3	<col2>	<col2>	09	0	2	00000000	-1
+4	<nested>	<nested>	42	2	3	00000000	-1
+5	<deeper>	<deeper>	43	3	4	00000000	-1
+6	<spaced>	<spaced>	0a	0	5	00000000	-1
+7	<|__>	<|__>	0a	0	6	00000000	-1
+8	<x>	<x>	20	0	7	00000000	-1
+9	<y>	<y>	09	0	7	00000000	-1
+10	<|__>	<|__>	0a	0	8	00000000	-1
+11	<|__>	<|__>	0a	0	8	00000000	-1
+12	<|__>	<|__>	0a	0	8	00000000	-1
+13	<|__>	<|__>	0a	0	8	00000000	-1
+1 1 1 1 1 1 1 0 1 1 0 0 0 0 
+-- file torn.txt expanding=0
+source words 7 total 7 last 12
+body <Volume 1
+
+Some text "in quotes" here.
+>
+torn <Docs here.
+
+   More docs.   
+
+>
+words 13
+0	<Volume>	<volume>	0a	0	1	00000000	-1
+1	<1>	<1>	20	0	1	08000000	1
+2	<|__>	<|__>	0a	0	2	00000000	-1
+3	<Some>	<some>	20	0	3	00000000	-1
+4	<text>	<text>	20	0	3	00000000	-1
+5	<"in quotes">	<"in quotes">	20	0	3	40000000	0
+6	<here>	<here>	20	0	3	00000000	-1
+7	<.>	<.>	20	0	3	00000000	-1
+8	<|__>	<|__>	0a	0	4	00000000	-1
+9	<|__>	<|__>	0a	0	6	00000000	-1
+10	<|__>	<|__>	0a	0	6	00000000	-1
+11	<|__>	<|__>	0a	0	6	00000000	-1
+12	<|__>	<|__>	0a	0	6	00000000	-1
+1 1 0 1 1 2 1 0 0 0 0 0 0 
+-- file torn.txt expanding=1
+source words 7 total 7 last 12
+body <Volume 1
+
+Some text "in quotes" here.
+>
+torn <Docs here.
+
+   More docs.   
+
+>
+words 13
+0	<Volume>	<volume>	0a	0	1	00000000	-1
+1	<1>	<1>	20	0	1	08000000	1
+2	<|__>	<|__>	0a	0	2	00000000	-1
+3	<Some>	<some>	20	0	3	00000000	-1
+4	<text>	<text>	20	0	3	00000000	-1
+5	<"in quotes">	<"in quotes">	20	0	3	40000000	0
+6	<here>	<here>	20	0	3	00000000	-1
+7	<.>	<.>	20	0	3	00000000	-1
+8	<|__>	<|__>	0a	0	4	00000000	-1
+9	<|__>	<|__>	0a	0	6	00000000	-1
+10	<|__>	<|__>	0a	0	6	00000000	-1
+11	<|__>	<|__>	0a	0	6	00000000	-1
+12	<|__>	<|__>	0a	0	6	00000000	-1
+1 1 0 1 1 2 1 0 0 0 0 0 0 
+-- file torn2.txt expanding=0
+source words 3 total 3 last 6
+body <Header ---- stuff>
+torn <Chapter on docs.
+
+>
+words 7
+0	<Header>	<header>	0a	0	1	00000000	-1
+1	<---->	<---->	20	0	1	00000000	-1
+2	<stuff>	<stuff>	20	0	1	00000000	-1
+3	<|__>	<|__>	0a	0	3	00000000	-1
+4	<|__>	<|__>	0a	0	3	00000000	-1
+5	<|__>	<|__>	0a	0	3	00000000	-1
+6	<|__>	<|__>	0a	0	3	00000000	-1
+1 1 1 0 0 0 0 
+-- file torn2.txt expanding=1
+source words 3 total 3 last 6
+body <Header ---- stuff>
+torn <Chapter on docs.
+
+>
+words 7
+0	<Header>	<header>	0a	0	1	00000000	-1
+1	<---->	<---->	20	0	1	00000000	-1
+2	<stuff>	<stuff>	20	0	1	00000000	-1
+3	<|__>	<|__>	0a	0	3	00000000	-1
+4	<|__>	<|__>	0a	0	3	00000000	-1
+5	<|__>	<|__>	0a	0	3	00000000	-1
+6	<|__>	<|__>	0a	0	3	00000000	-1
+1 1 1 0 0 0 0 
+-- file strings.txt expanding=0
+source words 13 total 13 last 10
+body <say "Hello,
+    world   
+
+  and   more." ; "trailing   ";
+"[a] b [c `d [e]` f] g" x
+>
+torn <>
+words 11
+0	<say>	<say>	0a	0	1	00000000	-1
+1	<"Hello,
+worldand   more.">	<"Hello,
+worldand   more.">	20	0	4	40000000	0
+2	<;>	<;>	20	0	4	00000000	-1
+3	<"trailing   ">	<"trailing   ">	20	0	4	40000000	0
+4	<;>	<;>	20	0	4	00000000	-1
+5	<"[a] b [c `d [e]` f] g">	<"[a] b [c `d [e]` f] g">	0a	0	5	20000000	0
+6	<x>	<x>	20	0	5	00000000	-1
+7	<|__>	<|__>	0a	0	6	00000000	-1
+8	<|__>	<|__>	0a	0	6	00000000	-1
+9	<|__>	<|__>	0a	0	6	00000000	-1
+10	<|__>	<|__>	0a	0	6	00000000	-1
+1 3 0 1 0 7 1 0 0 0 0 
+-- file strings.txt expanding=1
+source words 13 total 13 last 20
+body <say "Hello,
+    world   
+
+  and   more." ; "trailing   ";
+"[a] b [c `d [e]` f] g" x
+>
+torn <>
+words 21
+0	<say>	<say>	0a	0	1	00000000	-1
+1	<"Hello,
+worldand   more.">	<"Hello,
+worldand   more.">	20	0	4	40000000	0
+2	<;>	<;>	20	0	4	00000000	-1
+3	<"trailing   ">	<"trailing   ">	20	0	4	40000000	0
+4	<;>	<;>	20	0	4	00000000	-1
+5	<"">	<"">	0a	0	5	40000000	0
+6	<,>	<,>	20	0	5	00000000	-1
+7	<a>	<a>	20	0	5	00000000	-1
+8	<,>	<,>	20	0	5	00000000	-1
+9	<" b ">	<" b ">	20	0	5	40000000	0
+10	<,>	<,>	20	0	5	00000000	-1
+11	<c>	<c>	20	0	5	00000000	-1
+12	<"d [e]">	<"d [e]">	20	0	5	20000000	0
+13	<f>	<f>	20	0	5	00000000	-1
+14	<,>	<,>	20	0	5	00000000	-1
+15	<" g">	<" g">	20	0	5	40000000	0
+16	<x>	<x>	20	0	5	00000000	-1
+17	<|__>	<|__>	0a	0	6	00000000	-1
+18	<|__>	<|__>	0a	0	6	00000000	-1
+19	<|__>	<|__>	0a	0	6	00000000	-1
+20	<|__>	<|__>	0a	0	6	00000000	-1
+1 3 0 1 0 0 0 1 0 1 0 1 2 1 0 1 1 0 0 0 0 
+-- file i6.txt expanding=0
+source words 14 total 14 last 20
+body <Include (- [ Foo x; print "hi"; -) instead.
+The (- inline -) marker and ( - not one.
+[A comment [nested] here] after "q" [unclosed
+]
+>
+torn <>
+words 21
+0	<Include>	<include>	0a	0	1	00000000	-1
+1	<(->	<(->	20	0	1	10000000	0
+2	< [ Foo x; print "hi"; >	< [ Foo x; print "hi"; >	20	0	1	10000000	0
+3	<instead>	<instead>	20	0	1	00000000	-1
+4	<.>	<.>	20	0	1	00000000	-1
+5	<The>	<the>	0a	0	2	00000000	-1
+6	<(->	<(->	20	0	2	10000000	0
+7	< inline >	< inline >	20	0	2	10000000	0
+8	<marker>	<marker>	20	0	2	00000000	-1
+9	<and>	<and>	20	0	2	00000000	-1
+10	<(>	<(>	20	0	2	00000000	-1
+11	<->	<->	20	0	2	00000000	-1
+12	<not>	<not>	20	0	2	00000000	-1
+13	<one>	<one>	20	0	2	00000000	-1
+14	<.>	<.>	20	0	2	00000000	-1
+15	<after>	<after>	20	0	3	00000000	-1
+16	<"q">	<"q">	20	0	3	40000000	0
+17	<|__>	<|__>	0a	0	5	00000000	-1
+18	<|__>	<|__>	0a	0	5	00000000	-1
+19	<|__>	<|__>	0a	0	5	00000000	-1
+20	<|__>	<|__>	0a	0	5	00000000	-1
+1 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 0 0 0 
+-- file i6.txt expanding=1
+source words 14 total 14 last 20
+body <Include (- [ Foo x; print "hi"; -) instead.
+The (- inline -) marker and ( - not one.
+[A comment [nested] here] after "q" [unclosed
+]
+>
+torn <>
+words 21
+0	<Include>	<include>	0a	0	1	00000000	-1
+1	<(->	<(->	20	0	1	10000000	0
+2	< [ Foo x; print "hi"; >	< [ Foo x; print "hi"; >	20	0	1	10000000	0
+3	<instead>	<instead>	20	0	1	00000000	-1
+4	<.>	<.>	20	0	1	00000000	-1
+5	<The>	<the>	0a	0	2	00000000	-1
+6	<(->	<(->	20	0	2	10000000	0
+7	< inline >	< inline >	20	0	2	10000000	0
+8	<marker>	<marker>	20	0	2	00000000	-1
+9	<and>	<and>	20	0	2	00000000	-1
+10	<(>	<(>	20	0	2	00000000	-1
+11	<->	<->	20	0	2	00000000	-1
+12	<not>	<not>	20	0	2	00000000	-1
+13	<one>	<one>	20	0	2	00000000	-1
+14	<.>	<.>	20	0	2	00000000	-1
+15	<after>	<after>	20	0	3	00000000	-1
+16	<"q">	<"q">	20	0	3	40000000	0
+17	<|__>	<|__>	0a	0	5	00000000	-1
+18	<|__>	<|__>	0a	0	5	00000000	-1
+19	<|__>	<|__>	0a	0	5	00000000	-1
+20	<|__>	<|__>	0a	0	5	00000000	-1
+1 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 0 0 0 
+-- file punct.txt expanding=0
+source words 27 total 27 last 42
+body <Numbers 3.14 and 1-2 and a.b and x,y; a/b c / d e/ 2.x x.2 (bracket) {brace} ok? yes! go: done.
+--> <- -> ---- -- |__ |
+>
+torn <>
+words 43
+0	<Numbers>	<numbers>	0a	0	1	00000000	-1
+1	<3.14>	<3.14>	20	0	1	00000000	-1
+2	<and>	<and>	20	0	1	00000000	-1
+3	<1-2>	<1-2>	20	0	1	00000000	-1
+4	<and>	<and>	20	0	1	00000000	-1
+5	<a.b>	<a.b>	20	0	1	00000000	-1
+6	<and>	<and>	20	0	1	00000000	-1
+7	<x>	<x>	20	0	1	00000000	-1
+8	<,>	<,>	20	0	1	00000000	-1
+9	<y>	<y>	20	0	1	00000000	-1
+10	<;>	<;>	20	0	1	00000000	-1
+11	<a/b>	<a/b>	20	0	1	00000000	-1
+12	<c>	<c>	20	0	1	00000000	-1
+13	</>	</>	20	0	1	00000000	-1
+14	<d>	<d>	20	0	1	00000000	-1
+15	<e/>	<e/>	20	0	1	00000000	-1
+16	<2.x>	<2.x>	20	0	1	00000000	-1
+17	<x.2>	<x.2>	20	0	1	00000000	-1
+18	<(>	<(>	20	0	1	00000000	-1
+19	<bracket>	<bracket>	20	0	1	00000000	-1
+20	<)>	<)>	20	0	1	00000000	-1
+21	<{>	<{>	20	0	1	00000000	-1
+22	<brace>	<brace>	20	0	1	00000000	-1
+23	<}>	<}>	20	0	1	00000000	-1
+24	<ok>	<ok>	20	0	1	00000000	-1
+25	<?>	<?>	20	0	1	00000000	-1
+26	<yes>	<yes>	20	0	1	00000000	-1
+27	<!>	<!>	20	0	1	00000000	-1
+28	<go>	<go>	20	0	1	00000000	-1
+29	<:>	<:>	20	0	1	00000000	-1
+30	<done>	<done>	20	0	1	00000000	-1
+31	<.>	<.>	20	0	1	00000000	-1
+32	<-->>	<-->>	0a	0	2	00000000	-1
+33	<<->	<<->	20	0	2	00000000	-1
+34	<->>	<->>	20	0	2	00000000	-1
+35	<---->	<---->	20	0	2	00000000	-1
+36	<-->	<-->	20	0	2	00000000	-1
+37	<|__>	<|__>	20	0	2	00000000	-1
+38	<|>	<|>	20	0	2	00000000	-1
+39	<|__>	<|__>	0a	0	3	00000000	-1
+40	<|__>	<|__>	0a	0	3	00000000	-1
+41	<|__>	<|__>	0a	0	3	00000000	-1
+42	<|__>	<|__>	0a	0	3	00000000	-1
+1 1 1 1 1 1 1 1 0 1 0 1 1 1 1 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 1 0 1 1 1 1 1 0 0 0 0 0 0 
+-- file punct.txt expanding=1
+source words 27 total 27 last 42
+body <Numbers 3.14 and 1-2 and a.b and x,y; a/b c / d e/ 2.x x.2 (bracket) {brace} ok? yes! go: done.
+--> <- -> ---- -- |__ |
+>
+torn <>
+words 43
+0	<Numbers>	<numbers>	0a	0	1	00000000	-1
+1	<3.14>	<3.14>	20	0	1	00000000	-1
+2	<and>	<and>	20	0	1	00000000	-1
+3	<1-2>	<1-2>	20	0	1	00000000	-1
+4	<and>	<and>	20	0	1	00000000	-1
+5	<a.b>	<a.b>	20	0	1	00000000	-1
+6	<and>	<and>	20	0	1	00000000	-1
+7	<x>	<x>	20	0	1	00000000	-1
+8	<,>	<,>	20	0	1	00000000	-1
+9	<y>	<y>	20	0	1	00000000	-1
+10	<;>	<;>	20	0	1	00000000	-1
+11	<a/b>	<a/b>	20	0	1	00000000	-1
+12	<c>	<c>	20	0	1	00000000	-1
+13	</>	</>	20	0	1	00000000	-1
+14	<d>	<d>	20	0	1	00000000	-1
+15	<e/>	<e/>	20	0	1	00000000	-1
+16	<2.x>	<2.x>	20	0	1	00000000	-1
+17	<x.2>	<x.2>	20	0	1	00000000	-1
+18	<(>	<(>	20	0	1	00000000	-1
+19	<bracket>	<bracket>	20	0	1	00000000	-1
+20	<)>	<)>	20	0	1	00000000	-1
+21	<{>	<{>	20	0	1	00000000	-1
+22	<brace>	<brace>	20	0	1	00000000	-1
+23	<}>	<}>	20	0	1	00000000	-1
+24	<ok>	<ok>	20	0	1	00000000	-1
+25	<?>	<?>	20	0	1	00000000	-1
+26	<yes>	<yes>	20	0	1	00000000	-1
+27	<!>	<!>	20	0	1	00000000	-1
+28	<go>	<go>	20	0	1	00000000	-1
+29	<:>	<:>	20	0	1	00000000	-1
+30	<done>	<done>	20	0	1	00000000	-1
+31	<.>	<.>	20	0	1	00000000	-1
+32	<-->>	<-->>	0a	0	2	00000000	-1
+33	<<->	<<->	20	0	2	00000000	-1
+34	<->>	<->>	20	0	2	00000000	-1
+35	<---->	<---->	20	0	2	00000000	-1
+36	<-->	<-->	20	0	2	00000000	-1
+37	<|__>	<|__>	20	0	2	00000000	-1
+38	<|>	<|>	20	0	2	00000000	-1
+39	<|__>	<|__>	0a	0	3	00000000	-1
+40	<|__>	<|__>	0a	0	3	00000000	-1
+41	<|__>	<|__>	0a	0	3	00000000	-1
+42	<|__>	<|__>	0a	0	3	00000000	-1
+1 1 1 1 1 1 1 1 0 1 0 1 1 1 1 1 1 1 0 1 0 0 1 0 1 0 1 0 1 0 1 0 1 1 1 1 1 0 0 0 0 0 0 
+-- file numbers.txt expanding=0
+source words 23 total 23 last 26
+body <0 00 007 -5 - -0 12 1st 22nd 3rd 4th 11th 0th 21ST twelve 2147483647 2147483648 99999999999 1x x1 sing ing singing
+>
+torn <>
+words 27
+0	<0>	<0>	0a	0	1	08000000	0
+1	<00>	<00>	20	0	1	00000000	-1
+2	<007>	<007>	20	0	1	00000000	-1
+3	<-5>	<-5>	20	0	1	08000000	-5
+4	<->	<->	20	0	1	00000000	-1
+5	<-0>	<-0>	20	0	1	08000000	0
+6	<12>	<12>	20	0	1	08000000	12
+7	<1st>	<1st>	20	0	1	88000000	1
+8	<22nd>	<22nd>	20	0	1	88000000	22
+9	<3rd>	<3rd>	20	0	1	88000000	3
+10	<4th>	<4th>	20	0	1	88000000	4
+11	<11th>	<11th>	20	0	1	88000000	11
+12	<0th>	<0th>	20	0	1	88000000	0
+13	<21ST>	<21st>	20	0	1	88000000	21
+14	<twelve>	<twelve>	20	0	1	00000000	-1
+15	<2147483647>	<2147483647>	20	0	1	08000000	2147483647
+16	<2147483648>	<2147483648>	20	0	1	08000000	-2147483648
+17	<99999999999>	<99999999999>	20	0	1	08000000	1215752191
+18	<1x>	<1x>	20	0	1	00000000	-1
+19	<x1>	<x1>	20	0	1	00000000	-1
+20	<sing>	<sing>	20	0	1	04000000	-1
+21	<ing>	<ing>	20	0	1	00000000	-1
+22	<singing>	<singing>	20	0	1	04000000	-1
+23	<|__>	<|__>	0a	0	2	00000000	-1
+24	<|__>	<|__>	0a	0	2	00000000	-1
+25	<|__>	<|__>	0a	0	2	00000000	-1
+26	<|__>	<|__>	0a	0	2	00000000	-1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 
+-- file numbers.txt expanding=1
+source words 23 total 23 last 26
+body <0 00 007 -5 - -0 12 1st 22nd 3rd 4th 11th 0th 21ST twelve 2147483647 2147483648 99999999999 1x x1 sing ing singing
+>
+torn <>
+words 27
+0	<0>	<0>	0a	0	1	08000000	0
+1	<00>	<00>	20	0	1	00000000	-1
+2	<007>	<007>	20	0	1	00000000	-1
+3	<-5>	<-5>	20	0	1	08000000	-5
+4	<->	<->	20	0	1	00000000	-1
+5	<-0>	<-0>	20	0	1	08000000	0
+6	<12>	<12>	20	0	1	08000000	12
+7	<1st>	<1st>	20	0	1	88000000	1
+8	<22nd>	<22nd>	20	0	1	88000000	22
+9	<3rd>	<3rd>	20	0	1	88000000	3
+10	<4th>	<4th>	20	0	1	88000000	4
+11	<11th>	<11th>	20	0	1	88000000	11
+12	<0th>	<0th>	20	0	1	88000000	0
+13	<21ST>	<21st>	20	0	1	88000000	21
+14	<twelve>	<twelve>	20	0	1	00000000	-1
+15	<2147483647>	<2147483647>	20	0	1	08000000	2147483647
+16	<2147483648>	<2147483648>	20	0	1	08000000	-2147483648
+17	<99999999999>	<99999999999>	20	0	1	08000000	1215752191
+18	<1x>	<1x>	20	0	1	00000000	-1
+19	<x1>	<x1>	20	0	1	00000000	-1
+20	<sing>	<sing>	20	0	1	04000000	-1
+21	<ing>	<ing>	20	0	1	00000000	-1
+22	<singing>	<singing>	20	0	1	04000000	-1
+23	<|__>	<|__>	0a	0	2	00000000	-1
+24	<|__>	<|__>	0a	0	2	00000000	-1
+25	<|__>	<|__>	0a	0	2	00000000	-1
+26	<|__>	<|__>	0a	0	2	00000000	-1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 
+-- file empty.txt expanding=0
+source words 0 total 0 last 3
+body <>
+torn <>
+words 4
+0	<|__>	<|__>	0a	0	1	00000000	-1
+1	<|__>	<|__>	0a	0	1	00000000	-1
+2	<|__>	<|__>	0a	0	1	00000000	-1
+3	<|__>	<|__>	0a	0	1	00000000	-1
+0 0 0 0 
+-- file empty.txt expanding=1
+source words 0 total 0 last 3
+body <>
+torn <>
+words 4
+0	<|__>	<|__>	0a	0	1	00000000	-1
+1	<|__>	<|__>	0a	0	1	00000000	-1
+2	<|__>	<|__>	0a	0	1	00000000	-1
+3	<|__>	<|__>	0a	0	1	00000000	-1
+0 0 0 0 
+-- file blanklines.txt expanding=0
+source words 0 total 0 last 8
+body <
+
+
+   
+	
+>
+torn <>
+words 9
+0	<|__>	<|__>	0a	0	1	00000000	-1
+1	<|__>	<|__>	0a	0	2	00000000	-1
+2	<|__>	<|__>	0a	0	3	00000000	-1
+3	<|__>	<|__>	0a	0	4	00000000	-1
+4	<|__>	<|__>	0a	0	5	00000000	-1
+5	<|__>	<|__>	0a	0	6	00000000	-1
+6	<|__>	<|__>	0a	0	6	00000000	-1
+7	<|__>	<|__>	0a	0	6	00000000	-1
+8	<|__>	<|__>	0a	0	6	00000000	-1
+0 0 0 0 0 0 0 0 0 
+-- file blanklines.txt expanding=1
+source words 0 total 0 last 8
+body <
+
+
+   
+	
+>
+torn <>
+words 9
+0	<|__>	<|__>	0a	0	1	00000000	-1
+1	<|__>	<|__>	0a	0	2	00000000	-1
+2	<|__>	<|__>	0a	0	3	00000000	-1
+3	<|__>	<|__>	0a	0	4	00000000	-1
+4	<|__>	<|__>	0a	0	5	00000000	-1
+5	<|__>	<|__>	0a	0	6	00000000	-1
+6	<|__>	<|__>	0a	0	6	00000000	-1
+7	<|__>	<|__>	0a	0	6	00000000	-1
+8	<|__>	<|__>	0a	0	6	00000000	-1
+0 0 0 0 0 0 0 0 0 
+-- file missing.txt expanding=0
+failed to open
+-- file missing.txt expanding=1
+failed to open
+found tabs: 1
+found none: 1
+== writers
+W <the ( red ) box , which is open : "Hello there." { x } ; done>
+-W <the ( red ) box , which is open : "Hello there." { x } ; done>
++W <The (red) box, which is open: "Hello there." { x } ; done>
+<W <The (red) box, which is open: "Hello there." {x}; done>
+~W <The ( red ) box , which is open : ~Hello there.~ { x } ; done>
+[the|The|'the'|The][(|(|'(//'|(][red|red|'red'|red][)|)|')//'|)][box|box|'box'|box][,|,|',//'|,][which|which|'which'|which][is|is|'is'|is][open|open|'open'|open][:|:|'://'|:]["Hello there."|"Hello there."|'"Hello there."'|"Hello there."][{|{|'{//'|{][x|x|'x//'|x][}|}|'}//'|}][;|;|';//'|;][done|done|'done'|done]
+xml <The (red) box, which is open: "Hello there." {x}; done>
+W <include (-  [ Foo;  after>
+-W <include (-  [ Foo;  after>
++W <Include (-  [ Foo;  after>
+<W <Include (-  [ Foo; -) after>
+~W <Include (-  [ Foo;  after>
+[include|Include|'include'|Include][(-|(-|'(-'|(-][ [ Foo; | [ Foo; |' [ Foo; '| [ Foo; ][after|after|'after'|after]
+xml <Include (-  [ Foo; -) after>
+W <"This is a really very long quoted text which goes on and on well past the tolerance limit of seventy characters." end>
+-W <"This is a really very long quoted text which goes on and on well past the tolerance limit of seventy characters." end>
++W <"This is a really very long quoted text which goes on and on well past the tolerance limit of seventy characters." end>
+<W <"This is a really very long quoted  [...] rance limit of seventy characters." end>
+~W <~This is a really very long quoted text which goes on and on well past the tolerance limit of seventy characters.~ end>
+["This is a really very long quoted text which goes on and on well past the tolerance limit of seventy characters."|"This is a really very long quoted text which goes on and on well past the tolerance limit of seventy characters."|'"This is a really very long quoted'|"This is a really very long quoted text which goes on and on well past the tolerance limit of seventy characters."][end|end|'end'|end]
+xml <"This is a really very long quoted  [...] rance limit of seventy characters." end>
+W <"at @ sign ^ caret \ backslash" and 'apostrophe'>
+-W <"at @ sign ^ caret \ backslash" and 'apostrophe'>
++W <"at @ sign ^ caret \ backslash" and 'apostrophe'>
+<W <"at @ sign ^ caret \ backslash" and 'apostrophe'>
+~W <~at @@ sign [cr] caret [backslash] backslash~ and 'apostrophe'>
+["at @ sign ^ caret \ backslash"|"at @ sign ^ caret \ backslash"|'"at @{40} sign @{5E} caret \ backslash"'|"at @ sign ^ caret \ backslash"][and|and|'and'|and]['apostrophe'|'apostrophe'|'^apostrophe^'|'apostrophe']
+xml <"at @ sign ^ caret \ backslash" and 'apostrophe'>
+W <>
+-W <>
++W <>
+<W <<no text>>
+~W <>
+
+xml <&lt;no text&gt;>
+out of range <> <>
+'@{2F}//' '@{2F}//p'
+'a/b' 'a/b//p'
+'it^s' 'it^s//p'
+'x@{5E}y' 'x@{5E}y//p'
+'a@{7E}b' 'a@{7E}b//p'
+'a@{40}b' 'a@{40}b//p'
+'o//' 'o//p'
+'abcdefghijklmnopqrstuvwxyzabcdefgh' 'abcdefghijklmnopqrstuvwxyzabcdefgh//p'
+== wordings
+match 0 0 1
+perhaps quoted 0 1
+starts 1 0 0
+strcmp -1 -1 1 -14 -1 1
+strcmp empty 0
+<the big cat ( in a box ) , with { brace } and "Quoted" text> len 16 phrasual 10 paired 0 mismatched 0 comma 1 formatted 15 15
+<( a ( b ) c )> len 7 phrasual 1 paired 1 mismatched 0 comma 0 formatted 6 6
+<( a b ) ( c )> len 7 phrasual 2 paired 0 mismatched 0 comma 0 formatted 6 6
+<a ) b ( c> len 5 phrasual 3 paired 0 mismatched 1 comma 0 formatted 4 4
+<one , ( two , three ) , four> len 9 phrasual 5 paired 0 mismatched 0 comma 1 formatted 8 8
+<one ( two , three ) four> len 7 phrasual 3 paired 0 mismatched 0 comma 0 formatted 6 6
+<the big> len 2 phrasual 2 paired 0 mismatched 0 comma 0 formatted 1 1
+formatted 1 1
+formatted2 2 1
+part 0: 1 3 len 3 empty 0 <big cat (>
+part 1: 2 2 len 1 empty 0 <cat>
+part 2: 0 2 len 3 empty 0 <the big cat>
+part 3: 4 15 len 12 empty 0 <in a box ) , with { brace } and "Quoted" text>
+part 4: 0 2 len 3 empty 0 <the big cat>
+part 5: 0 0 len 1 empty 0 <the>
+part 6: 15 15 len 1 empty 0 <text>
+part 7: 1 15 len 15 empty 0 <big cat ( in a box ) , with { brace } and "Quoted" text>
+part 8: 0 14 len 15 empty 0 <the big cat ( in a box ) , with { brace } and "Quoted">
+part 9: 1 14 len 14 empty 0 <big cat ( in a box ) , with { brace } and "Quoted">
+part 10: -1 -1 len 0 empty 1 <>
+part 11: -1 -1 len 0 empty 1 <>
+part 12: 1 6 len 6 empty 0 <big cat ( in a box>
+part 13: 0 0 len 1 empty 0 <the>
+part 14: -1 -1 len 0 empty 1 <>
+part 15: -1 -1 len 0 empty 1 <>
+within 1 0 0 delta 4
+== assemblages
+A <the old curiosity shop> <the> <> <the the old curiosity shop> <<null-assemblage>>
+the the old curiosity shop|<null-words>|the  the  old  curiosity  shop |
+len 4 0 0 longer 3 -5 nonempty 1 0 empty 0 1
+first the last shop
+eq 1 0 1 cmp 1 0
+hyphenated the-old-curiosity-shop the-old-curiosity-shop flags 00000000
+to wording <the the old curiosity shop> len 5
+to wording empty 1
+truncate <old curiosity shop> orig <the the old curiosity shop>
+truncate big <the the old curiosity shop>
+truncate to <the the>
+initial 4 -879 876 -1
+fill -1 4 uuc -1
+with S 4
+is at 0 1 0
+array 5 shop
+ten hyphenated null 1
+== numbered words
+Alpha uuc 1 sq 0 end 0 strcmp 1 1
+Beta uuc 1 sq 0 end 0 strcmp 0 0
+. uuc 0 sq 0 end 0 strcmp 0 0
+Gamma uuc 0 sq 0 end 0 strcmp 0 0
+: uuc 0 sq 0 end 0 strcmp 0 0
+Delta uuc 0 sq 0 end 0 strcmp 0 0
+"Quote." uuc 0 sq 0 end 1 strcmp 0 0
+Echo uuc 0 sq 0 end 0 strcmp 0 0
+"Ask?" uuc 0 sq 0 end 1 strcmp 0 0
+Foxtrot uuc 0 sq 0 end 0 strcmp 0 0
+"Out.)" uuc 0 sq 0 end 1 strcmp 0 0
+Golf uuc 0 sq 0 end 0 strcmp 0 0
+"Done!'" uuc 0 sq 0 end 1 strcmp 0 0
+Hotel uuc 0 sq 0 end 0 strcmp 0 0
+"plain" uuc 0 sq 0 end 0 strcmp 0 0
+India uuc 1 sq 0 end 0 strcmp 0 0
+'single' uuc 0 sq 2 end 0 strcmp 0 0
+'left uuc 0 sq 1 end 0 strcmp 0 0
+right' uuc 0 sq 1 end 0 strcmp 0 0
+x uuc 0 sq 0 end 0 strcmp 0 0
+dequoted <Some quoted text> raw <"  Some quoted text  "> flags 00000000
+dequoted <> raw <""> flags 00000000
+dequoted <x> raw <"x"> flags 00000000
+dequoted <plain> raw <plain> flags 00000000
+dequoted <[sub]> raw <"[sub]"> flags 00000000
+changed <changed> <changed> changed
+disjunction 4c000000
+== identifiers
+valid <> 0
+valid <x> 1
+valid <_x> 1
+valid <9x> 0
+valid <x9> 1
+valid <a-b> 0
+valid <abcdefghijklmnopqrstuvwxyz01234> 1
+valid <abcdefghijklmnopqrstuvwxyz012345> 0
+valid <cafÃ©> 0
+compose <K17_the_big_red_ball>
+compose <I3_a_very_long_name_indeed_w>
+compose <V0>
+compose <X42_etc_word____quoted____x_>
+numberless <pre_fix_caf___au_lait>
+numberless <pre_fix>
+== errors
+inter: Word too long: abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwx
+words 2
+0	<abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwx>	<abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwx>	0a	0	1	00000000	-1
+1	<ok>	<ok>	20	0	1	00000000	-1
+inter: Too much text in quotation marks: "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZA
+long string 3 words, length 8192
+inter: I6 inclusion too long:  abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstu
+long I6 4 words, length 2
+inter: Quoted text never ends: 
+words 1
+0	<unterminated>	<unterminated>	0a	0	1	00000000	-1
+inter: Square-bracketed text never ends: 
+words 1
+0	<unterminated>	<unterminated>	0a	0	1	00000000	-1
+inter: I6 inclusion text never ends: 
+words 2
+0	<unterminated>	<unterminated>	0a	0	1	00000000	-1
+1	<(->	<(->	20	0	1	10000000	0
+inter: Quoted text never ends: 
+words 1
+0	<late>	<late>	0a	0	1	00000000	-1
+inter: Quoted text never ends: the description
+inter: Word too long: xyzzy
+inter: Quoted text never ends: unterminated.txt
+words 2
+0	<Some>	<some>	0a	0	1	00000000	-1
+1	<text>	<text>	20	0	1	00000000	-1
+== volume
+volume 90000 words
+0: word0 Word0 00000000
+997: word95009 Word95009 00000000
+1994: word90015 Word90015 00000000
+2991: word85021 Word85021 00000000
+3988: word80027 Word80027 00000000
+4985: word75033 Word75033 00000000
+5982: word70039 Word70039 00000000
+6979: word65045 Word65045 00000000
+7976: word60051 Word60051 00000000
+8973: word55057 Word55057 00000000
+9970: word50063 Word50063 00000000
+10967: word45069 Word45069 00000000
+11964: word40075 Word40075 00000000
+12961: word35081 Word35081 00000000
+13958: word30087 Word30087 00000000
+14955: word25093 Word25093 00000000
+15952: word20099 Word20099 00000000
+16949: word15105 Word15105 00000000
+17946: word10111 Word10111 00000000
+18943: word5117 Word5117 00000000
+19940: word123 Word123 00000000
+20937: word95132 Word95132 00000000
+21934: word90138 Word90138 00000000
+22931: word85144 Word85144 00000000
+23928: word80150 Word80150 00000000
+24925: word75156 Word75156 00000000
+25922: word70162 Word70162 00000000
+26919: word65168 Word65168 00000000
+27916: word60174 Word60174 00000000
+28913: word55180 Word55180 00000000
+29910: word50186 Word50186 00000000
+30907: word45192 Word45192 00000000
+31904: word40198 Word40198 00000000
+32901: word35204 Word35204 00000000
+33898: word30210 Word30210 00000000
+34895: word25216 Word25216 00000000
+35892: word20222 Word20222 00000000
+36889: word15228 Word15228 00000000
+37886: word10234 Word10234 00000000
+38883: word5240 Word5240 00000000
+39880: word246 Word246 00000000
+40877: word95255 Word95255 00000000
+41874: word90261 Word90261 00000000
+42871: word85267 Word85267 00000000
+43868: word80273 Word80273 00000000
+44865: word75279 Word75279 00000000
+45862: word70285 Word70285 00000000
+46859: word65291 Word65291 00000000
+47856: word60297 Word60297 00000000
+48853: word55303 Word55303 00000000
+49850: word50309 Word50309 00000000
+50847: word45315 Word45315 00000000
+51844: word40321 Word40321 00000000
+52841: word35327 Word35327 00000000
+53838: word30333 Word30333 00000000
+54835: word25339 Word25339 00000000
+55832: word20345 Word20345 00000000
+56829: word15351 Word15351 00000000
+57826: word10357 Word10357 00000000
+58823: word5363 Word5363 00000000
+59820: word369 Word369 00000000
+60817: word95378 Word95378 00000000
+61814: word90384 Word90384 00000000
+62811: word85390 Word85390 00000000
+63808: word80396 Word80396 00000000
+64805: word75402 Word75402 00000000
+65802: word70408 Word70408 00000000
+66799: word65414 Word65414 00000000
+67796: word60420 Word60420 00000000
+68793: word55426 Word55426 00000000
+69790: word50432 Word50432 00000000
+70787: word45438 Word45438 00000000
+71784: word40444 Word40444 00000000
+72781: word35450 Word35450 00000000
+73778: word30456 Word30456 00000000
+74775: word25462 Word25462 00000000
+75772: word20468 Word20468 00000000
+76769: word15474 Word15474 00000000
+77766: word10480 Word10480 00000000
+78763: word5486 Word5486 00000000
+79760: word492 Word492 00000000
+80757: word95501 Word95501 00000000
+81754: word90507 Word90507 00000000
+82751: word85513 Word85513 00000000
+83748: word80519 Word80519 00000000
+84745: word75525 Word75525 00000000
+85742: word70531 Word70531 00000000
+86739: word65537 Word65537 00000000
+87736: word60543 Word60543 00000000
+88733: word55549 Word55549 00000000
+89730: word50555 Word50555 00000000
+mismatches 0
+words 3
+0	<after>	<after>	0a	0	1	00000000	-1
+1	<the>	<the>	20	0	1	00000000	-1
+2	<volume>	<volume>	20	0	1	00000000	-1

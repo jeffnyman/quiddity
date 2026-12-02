@@ -227,3 +227,16 @@ public static class TextFiles
         return (uint)c;
     }
 }
+
+/// <summary>
+/// Reads the characters of UTF-8 file contents one at a time, as upstream's
+/// <c>TextFiles::utf8_fgetc</c> does on an open file with a filtered buffer.
+/// </summary>
+public sealed class Utf8CharacterReader(byte[] contents, UnicodeHandling mode)
+{
+    private readonly ByteReader reader = new(contents);
+    private UnicodeFileBuffer ufb = UnicodeFileBuffer.CreateFiltered(mode);
+
+    /// <summary>The next character, or <see cref="TextFiles.EndOfFile"/>.</summary>
+    public uint Next() => TextFiles.Utf8FGetC(reader, ref ufb);
+}

@@ -1,0 +1,1406 @@
+== grammar
+declarations: 14
+<preform-nonterminal> internal nti 16 constraint (none) extremes [1, 1]
+
+<if-start-of-paragraph> internal nti 17 constraint (none) extremes [0, 0]
+
+<if-not-cap> internal nti 18 constraint (none) extremes [0, 0]
+
+<balanced-text> nti 19 constraint (none) extremes [0, 0]
+
+<list-comma-division> nti 20 constraint (none) extremes [0, 0]
+
+<any-integer> internal nti 21 constraint (none) extremes [1, 1]
+
+<quoted-text> internal nti 22 constraint (none) extremes [1, 1]
+
+<quoted-text-with-subs> internal nti 23 constraint (none) extremes [1, 1]
+
+<quoted-text-without-subs> internal nti 24 constraint (none) extremes [1, 1]
+
+<empty-text> internal nti 25 constraint (none) extremes [1, 1]
+
+<documentation-symbol-tail> nti 26 constraint (none) extremes [0, 0]
+
+<documentation-symbol> nti 27 constraint (none) extremes [0, 0]
+
+<p-command> nti 9 constraint DW = {7, 8, 9} & DS = {9} extremes [2, infinity)
+    (any):
+        (@1)seek {1:...:1} <p-stopper>=1 
+          constraint DS = {6, 9} extremes [3, infinity)
+        (@1)maybe {1:...:1} 
+          constraint DS = {9} extremes [2, infinity)
+        (@1)call {1:...:1} (S0)by {2:...:2} 
+          constraint DS = {9} extremes [4, infinity)
+        <p-noun>=1 (S0)and <p-noun>=2 
+          constraint DW = {7, 8} & DS = {8, 9} extremes [3, infinity)
+
+<p-stopper> nti 6 constraint DS = {6} extremes [1, infinity)
+    (any):
+        (@1)halt 
+          constraint CS = {6} extremes [1, 1]
+        (@1)stop {1:...:1} 
+          constraint DS = {6} extremes [2, infinity)
+
+<p-greedy> internal nti 28 constraint (none) extremes [1, infinity)
+
+<p-pair> internal nti 29 constraint (none) extremes [2, 2]
+
+<p-number> nti r0 constraint CS = {r0} extremes [1, 1]
+    (any):
+        (@1)one 
+          constraint CS = {r0} extremes [1, 1]
+        (@1)two 
+          constraint CS = {r0} extremes [1, 1]
+        (@1)three 
+          constraint CS = {r0} extremes [1, 1]
+
+<p-colour> nti 7 constraint DS = {7} extremes [1, infinity)
+    (any):
+        (@1)red 
+          constraint CS = {7} extremes [1, 1]
+        (@1)green/vert 
+          constraint CS = {7} extremes [1, 1]
+        (@1)sky (@2)blue 
+          constraint CS = {7} extremes [2, 2]
+        (@1)_navy 
+          constraint CS = {7} extremes [1, 1]
+        (@1)pale {1:...:1} 
+          constraint DS = {7} extremes [2, infinity)
+
+<p-noun> nti 8 constraint DW = {7, 8} & DS = {8} extremes [1, infinity)
+    (any):
+        (@1)box 
+          constraint CS = {8} extremes [1, 1]
+        (@1)ball 
+          constraint CS = {8} extremes [1, 1]
+        <p-colour>=1 (@-1)box 
+          constraint DS = {7, 8} extremes [2, infinity)
+        (@1)the <p-noun>=1 
+          constraint DS = {8} extremes [2, infinity)
+        (@1)box (@2)of <p-colour>=3 (@-1)balls 
+          constraint DS = {7, 8} extremes [4, infinity)
+
+<p-number-fr> nti 10 constraint CS = {10} extremes [1, 1]
+    (any):
+        (@1)un 
+          constraint CS = {10} extremes [1, 1]
+        (@1)deux 
+          constraint CS = {10} extremes [1, 1]
+        (@1)trois 
+          constraint CS = {10} extremes [1, 1]
+
+<p-opt> nti 11 constraint (none) extremes [0, infinity)
+    (any):
+        {1:***:1} 
+          constraint (none) extremes [0, infinity)
+        (@1)maybe 
+          constraint CS = {11} extremes [1, 1]
+
+<p-sentence> nti 12 constraint (none) extremes [1, infinity)
+    (any):
+        (@1)put {1:...:1} (S0)in/into {2:...:2} 
+          constraint DS = {12} extremes [4, infinity)
+        (@1)take (@2)^the {1:...:1} 
+          constraint DS = {12} extremes [3, infinity)
+        (@1)drop {1:***:1} (@-1)now 
+          constraint DS = {12} extremes [2, infinity)
+        (@1)<any-integer>=1 (@2){1:###:1} 
+          constraint (none) extremes [2, 2]
+        (@1)say (@2)<quoted-text>=1 
+          constraint DS = {12} extremes [2, 2]
+        (@1)whisper (@2)<quoted-text-without-subs>=1 
+          constraint DS = {12} extremes [2, 2]
+        (@1)shout (@2)<quoted-text-with-subs>=1 
+          constraint DS = {12} extremes [2, 2]
+        <p-noun>=1 (S0)is <p-colour>=2 
+          constraint DS = {7, 8, 12} extremes [3, infinity)
+        (@1)( {1:......:1} (@-1)) 
+          constraint DS = {12} extremes [3, infinity)
+        (@1)go (@2)to (@3){1:###:1} (@4){2:###:2} 
+          constraint DS = {12} extremes [4, 4]
+        {2:<p-colour>=1 (S0)thing:2} (S0)called {1:...:1} 
+          constraint DS = {7, 12} extremes [4, infinity)
+        {1:...:1} (S0)wait {2:...:2} 
+          constraint DS = {12} extremes [3, infinity)
+        (@1)count (@2)<p-number>=1 
+          constraint DS = {r0, 12} & CW = {r0, 12} extremes [2, 2]
+        (@1)not ^<p-colour>=1 (@-1)here 
+          constraint DS = {12} extremes [2, infinity)
+        (@1)<if-start-of-paragraph>=1 (@1)start {1:...:1} 
+          constraint DS = {12} extremes [2, infinity)
+        (@1)shout (@2)<if-not-cap>=1 (@2){1:###:1} 
+          constraint DS = {12} extremes [2, 2]
+        (@1)gobble <p-greedy>=1 
+          constraint DS = {12} extremes [2, infinity)
+        (@1)feast <p-greedy>=1 (@-2)yum (@-1)done 
+          constraint DS = {12} extremes [4, infinity)
+        (@1)munch <p-greedy>=1 (S0)yum {1:...:1} 
+          constraint DS = {12} extremes [4, infinity)
+        (@1)pair (@2)<p-pair>=1 (@4)end 
+          constraint DS = {12} extremes [4, 4]
+        (@1)list (@2)<list-comma-division>=1 
+          constraint CS = {12} extremes [1, 1]
+        (@1)bal (@2)<balanced-text>=1 
+          constraint CS = {12} extremes [1, 1]
+        (@1)empty (@2)<empty-text>=1 
+          constraint DS = {12} extremes [2, 2]
+        (@1)name (@2)<preform-nonterminal>=1 
+          constraint DS = {12} extremes [2, 2]
+        (@1)third-labelled 
+          constraint CS = {12} extremes [1, 1]
+        (@1)deep-labelled 
+          constraint CS = {12} extremes [1, 1]
+        (@1)<p-colour> (@2)literal 
+          constraint CS = {12} extremes [2, 2]
+        (@1)from {1:...:1} (S0)via {2:...:2} (S1)until {3:...:3} 
+          constraint DS = {12} extremes [6, infinity)
+        <p-opt>=1 (@-1)optional 
+          constraint DS = {12} extremes [1, infinity)
+        {1:***:1} (@-1)ending 
+          constraint DS = {12} extremes [1, infinity)
+
+<p-trie-a> nti 13 constraint CS = {13} extremes [2, 2]
+    (any):
+        (@1)*y (@2)ies 
+          constraint CS = {13} extremes [2, 2]
+        (@1)*s (@2)0 
+          constraint CS = {13} extremes [2, 2]
+
+<p-trie-b> nti 14 constraint CS = {14} extremes [2, 2]
+    (any):
+        (@1)ox (@2)oxen 
+          constraint CS = {14} extremes [2, 2]
+        (@1)child* (@2)children 
+          constraint CS = {14} extremes [2, 2]
+
+<p-trie> nti 30 constraint DW = {13, 14} extremes [2, infinity)
+    (any):
+        (@1)<p-trie-a>=1 
+          constraint CS = {13} extremes [2, 2]
+        {1:...:1} (@-1)<p-trie-b>=1 
+          constraint DS = {14} extremes [3, infinity)
+
+<p-trie-bad> nti 15 constraint CW = {13, 15} extremes [2, 3]
+    (any):
+        (@1)<p-trie-a>=1 
+          constraint CS = {13} extremes [2, 2]
+        (@1)x (@2)y 
+          constraint CS = {15} extremes [2, 2]
+        (@1)a (@2)b (@3)c 
+          constraint CS = {15} extremes [3, 3]
+
+word red: flags=00010000 val=-1 nti=00000080
+word green: flags=00010000 val=-1 nti=00000080
+word vert: flags=00010000 val=-1 nti=00000080
+word sky: flags=00010000 val=-1 nti=00000080
+word navy: flags=00010000 val=-1 nti=00000080
+word box: flags=00000000 val=-1 nti=00000100
+word one: flags=00000000 val=0 nti=00000001
+word two: flags=00000000 val=1 nti=00000001
+word three: flags=00000000 val=2 nti=00000001
+word un: flags=00000000 val=-1 nti=00000400
+word the: flags=00000000 val=-1 nti=00000100
+word put: flags=00000000 val=-1 nti=00001000
+word in: flags=00000000 val=-1 nti=00001000
+word into: flags=00000000 val=-1 nti=00001000
+word yum: flags=00000000 val=-1 nti=00001000
+word <p-colour>: flags=00000000 val=-1 nti=00001000
+word ...: flags=00000000 val=-1 nti=00000000
+word ::=: flags=00000000 val=-1 nti=00000000
+word k: flags=00000000 val=-1 nti=00000000
+word l: flags=00000000 val=-1 nti=00000000
+== parsing
+<p-sentence> <red>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <red>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <red>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <red>: q=1 r=0 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-opt> <red>: q=1 r=0 rp=- mrr=0 rw1=<red> rw2=<> rw3=<> rw4=<>
+<p-sentence> <vert>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <vert>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <vert>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <vert>: q=1 r=1 rp=- mrr=1 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-opt> <vert>: q=1 r=0 rp=- mrr=0 rw1=<vert> rw2=<> rw3=<> rw4=<>
+<p-sentence> <sky blue>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <sky blue>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <sky blue>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <sky blue>: q=1 r=2 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-opt> <sky blue>: q=1 r=0 rp=- mrr=0 rw1=<sky blue> rw2=<> rw3=<> rw4=<>
+<p-sentence> <navy>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <navy>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <navy>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <navy>: q=1 r=3 rp=- mrr=3 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-opt> <navy>: q=1 r=0 rp=- mrr=0 rw1=<navy> rw2=<> rw3=<> rw4=<>
+<p-sentence> <navy>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <navy>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <navy>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <navy>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-opt> <navy>: q=1 r=0 rp=- mrr=0 rw1=<navy> rw2=<> rw3=<> rw4=<>
+<p-sentence> <pale pink>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <pale pink>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <pale pink>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <pale pink>: q=1 r=4 rp=- mrr=4 rw1=<pink> rw2=<> rw3=<> rw4=<>
+<p-opt> <pale pink>: q=1 r=0 rp=- mrr=0 rw1=<pale pink> rw2=<> rw3=<> rw4=<>
+<p-sentence> <pale>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <pale>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <pale>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <pale>: q=0 r=-1 rp=- mrr=0 rw1=<pink> rw2=<> rw3=<> rw4=<>
+<p-opt> <pale>: q=1 r=0 rp=- mrr=0 rw1=<pale> rw2=<> rw3=<> rw4=<>
+<p-sentence> <box>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <box>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <box>: q=1 r=0 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <box>: q=0 r=-1 rp=- mrr=0 rw1=<pink> rw2=<> rw3=<> rw4=<>
+<p-opt> <box>: q=1 r=0 rp=- mrr=0 rw1=<box> rw2=<> rw3=<> rw4=<>
+<p-sentence> <the the box>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <the the box>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <the the box>: q=1 r=3 rp=- mrr=3 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <the the box>: q=0 r=-1 rp=- mrr=3 rw1=<pink> rw2=<> rw3=<> rw4=<>
+<p-opt> <the the box>: q=1 r=0 rp=- mrr=0 rw1=<the the box> rw2=<> rw3=<> rw4=<>
+<p-sentence> <red box>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <red box>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <red box>: q=1 r=2 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <red box>: q=0 r=-1 rp=- mrr=2 rw1=<pink> rw2=<> rw3=<> rw4=<>
+<p-opt> <red box>: q=1 r=0 rp=- mrr=0 rw1=<red box> rw2=<> rw3=<> rw4=<>
+<p-sentence> <sky blue box>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <sky blue box>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <sky blue box>: q=1 r=2 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <sky blue box>: q=0 r=-1 rp=- mrr=2 rw1=<pink> rw2=<> rw3=<> rw4=<>
+<p-opt> <sky blue box>: q=1 r=0 rp=- mrr=0 rw1=<sky blue box> rw2=<> rw3=<> rw4=<>
+<p-sentence> <box of red balls>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <box of red balls>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <box of red balls>: q=1 r=4 rp=- mrr=4 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <box of red balls>: q=0 r=-1 rp=- mrr=4 rw1=<pink> rw2=<> rw3=<> rw4=<>
+<p-opt> <box of red balls>: q=1 r=0 rp=- mrr=0 rw1=<box of red balls> rw2=<> rw3=<> rw4=<>
+<p-sentence> <box of pale blue green balls>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-command> <box of pale blue green balls>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <box of pale blue green balls>: q=1 r=4 rp=- mrr=4 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <box of pale blue green balls>: q=0 r=-1 rp=- mrr=4 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <box of pale blue green balls>: q=1 r=0 rp=- mrr=0 rw1=<box of pale blue green balls> rw2=<> rw3=<> rw4=<>
+<p-sentence> <put the box in the bag>: q=1 r=0 rp=- mrr=0 rw1=<the box> rw2=<the bag> rw3=<> rw4=<>
+<p-command> <put the box in the bag>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <put the box in the bag>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <put the box in the bag>: q=0 r=-1 rp=- mrr=0 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <put the box in the bag>: q=1 r=0 rp=- mrr=0 rw1=<put the box in the bag> rw2=<> rw3=<> rw4=<>
+<p-sentence> <put box into bag>: q=1 r=0 rp=- mrr=0 rw1=<box> rw2=<bag> rw3=<> rw4=<>
+<p-command> <put box into bag>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <put box into bag>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <put box into bag>: q=0 r=-1 rp=- mrr=0 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <put box into bag>: q=1 r=0 rp=- mrr=0 rw1=<put box into bag> rw2=<> rw3=<> rw4=<>
+<p-sentence> <put in bag>: q=0 r=-1 rp=- mrr=0 rw1=<box> rw2=<bag> rw3=<> rw4=<>
+<p-command> <put in bag>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <put in bag>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <put in bag>: q=0 r=-1 rp=- mrr=0 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <put in bag>: q=1 r=0 rp=- mrr=0 rw1=<put in bag> rw2=<> rw3=<> rw4=<>
+<p-sentence> <take the ball>: q=0 r=-1 rp=- mrr=0 rw1=<box> rw2=<bag> rw3=<> rw4=<>
+<p-command> <take the ball>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <take the ball>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <take the ball>: q=0 r=-1 rp=- mrr=0 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <take the ball>: q=1 r=0 rp=- mrr=0 rw1=<take the ball> rw2=<> rw3=<> rw4=<>
+<p-sentence> <take a ball>: q=1 r=1 rp=- mrr=1 rw1=<ball> rw2=<bag> rw3=<> rw4=<>
+<p-command> <take a ball>: q=0 r=-1 rp=- mrr=1 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <take a ball>: q=0 r=-1 rp=- mrr=1 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <take a ball>: q=0 r=-1 rp=- mrr=1 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <take a ball>: q=1 r=0 rp=- mrr=0 rw1=<take a ball> rw2=<> rw3=<> rw4=<>
+<p-sentence> <drop now>: q=1 r=2 rp=- mrr=2 rw1=<> rw2=<bag> rw3=<> rw4=<>
+<p-command> <drop now>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <drop now>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <drop now>: q=0 r=-1 rp=- mrr=2 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <drop now>: q=1 r=0 rp=- mrr=0 rw1=<drop now> rw2=<> rw3=<> rw4=<>
+<p-sentence> <drop it now>: q=1 r=2 rp=- mrr=2 rw1=<it> rw2=<bag> rw3=<> rw4=<>
+<p-command> <drop it now>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <drop it now>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <drop it now>: q=0 r=-1 rp=- mrr=2 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <drop it now>: q=1 r=0 rp=- mrr=0 rw1=<drop it now> rw2=<> rw3=<> rw4=<>
+<p-sentence> <42 fish>: q=1 r=3 rp=- mrr=3 rw1=<fish> rw2=<bag> rw3=<> rw4=<>
+<p-command> <42 fish>: q=0 r=-1 rp=- mrr=3 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <42 fish>: q=0 r=-1 rp=- mrr=3 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <42 fish>: q=0 r=-1 rp=- mrr=3 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <42 fish>: q=1 r=0 rp=- mrr=0 rw1=<42 fish> rw2=<> rw3=<> rw4=<>
+<p-sentence> <two fish>: q=0 r=-1 rp=- mrr=0 rw1=<fish> rw2=<bag> rw3=<> rw4=<>
+<p-command> <two fish>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <two fish>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <two fish>: q=0 r=-1 rp=- mrr=0 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <two fish>: q=1 r=0 rp=- mrr=0 rw1=<two fish> rw2=<> rw3=<> rw4=<>
+<p-sentence> <say "hello">: q=1 r=4 rp=- mrr=4 rw1=<fish> rw2=<bag> rw3=<> rw4=<>
+<p-command> <say "hello">: q=0 r=-1 rp=- mrr=4 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <say "hello">: q=0 r=-1 rp=- mrr=4 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <say "hello">: q=0 r=-1 rp=- mrr=4 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <say "hello">: q=1 r=0 rp=- mrr=0 rw1=<say "hello"> rw2=<> rw3=<> rw4=<>
+<p-sentence> <whisper "hi [x]">: q=0 r=-1 rp=- mrr=0 rw1=<fish> rw2=<bag> rw3=<> rw4=<>
+<p-command> <whisper "hi [x]">: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <whisper "hi [x]">: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <whisper "hi [x]">: q=0 r=-1 rp=- mrr=0 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <whisper "hi [x]">: q=1 r=0 rp=- mrr=0 rw1=<whisper "hi [x]"> rw2=<> rw3=<> rw4=<>
+<p-sentence> <shout "hi [x]">: q=1 r=6 rp=- mrr=6 rw1=<fish> rw2=<bag> rw3=<> rw4=<>
+<p-command> <shout "hi [x]">: q=0 r=-1 rp=- mrr=6 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <shout "hi [x]">: q=0 r=-1 rp=- mrr=6 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <shout "hi [x]">: q=0 r=-1 rp=- mrr=6 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <shout "hi [x]">: q=1 r=0 rp=- mrr=0 rw1=<shout "hi [x]"> rw2=<> rw3=<> rw4=<>
+<p-sentence> <whisper "plain">: q=1 r=5 rp=- mrr=5 rw1=<fish> rw2=<bag> rw3=<> rw4=<>
+<p-command> <whisper "plain">: q=0 r=-1 rp=- mrr=5 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <whisper "plain">: q=0 r=-1 rp=- mrr=5 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <whisper "plain">: q=0 r=-1 rp=- mrr=5 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <whisper "plain">: q=1 r=0 rp=- mrr=0 rw1=<whisper "plain"> rw2=<> rw3=<> rw4=<>
+<p-sentence> <box is red>: q=1 r=7 rp=- mrr=7 rw1=<fish> rw2=<bag> rw3=<> rw4=<>
+<p-command> <box is red>: q=0 r=-1 rp=- mrr=7 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <box is red>: q=0 r=-1 rp=- mrr=7 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <box is red>: q=0 r=-1 rp=- mrr=7 rw1=<blue green> rw2=<> rw3=<> rw4=<>
+<p-opt> <box is red>: q=1 r=0 rp=- mrr=0 rw1=<box is red> rw2=<> rw3=<> rw4=<>
+<p-sentence> <the box is pale green>: q=1 r=7 rp=- mrr=7 rw1=<fish> rw2=<bag> rw3=<> rw4=<>
+<p-command> <the box is pale green>: q=0 r=-1 rp=- mrr=7 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <the box is pale green>: q=0 r=-1 rp=- mrr=7 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <the box is pale green>: q=0 r=-1 rp=- mrr=7 rw1=<green> rw2=<> rw3=<> rw4=<>
+<p-opt> <the box is pale green>: q=1 r=0 rp=- mrr=0 rw1=<the box is pale green> rw2=<> rw3=<> rw4=<>
+<p-sentence> <( a ( b ) c )>: q=1 r=8 rp=- mrr=8 rw1=<a ( b ) c> rw2=<bag> rw3=<> rw4=<>
+<p-command> <( a ( b ) c )>: q=0 r=-1 rp=- mrr=8 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <( a ( b ) c )>: q=0 r=-1 rp=- mrr=8 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <( a ( b ) c )>: q=0 r=-1 rp=- mrr=8 rw1=<green> rw2=<> rw3=<> rw4=<>
+<p-opt> <( a ( b ) c )>: q=1 r=0 rp=- mrr=0 rw1=<( a ( b ) c )> rw2=<> rw3=<> rw4=<>
+<p-sentence> <( a ) b )>: q=0 r=-1 rp=- mrr=0 rw1=<a> rw2=<bag> rw3=<> rw4=<>
+<p-command> <( a ) b )>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <( a ) b )>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <( a ) b )>: q=0 r=-1 rp=- mrr=0 rw1=<green> rw2=<> rw3=<> rw4=<>
+<p-opt> <( a ) b )>: q=1 r=0 rp=- mrr=0 rw1=<( a ) b )> rw2=<> rw3=<> rw4=<>
+<p-sentence> <( a>: q=0 r=-1 rp=- mrr=0 rw1=<a> rw2=<bag> rw3=<> rw4=<>
+<p-command> <( a>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <( a>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <( a>: q=0 r=-1 rp=- mrr=0 rw1=<green> rw2=<> rw3=<> rw4=<>
+<p-opt> <( a>: q=1 r=0 rp=- mrr=0 rw1=<( a> rw2=<> rw3=<> rw4=<>
+<p-sentence> <go to big house>: q=1 r=9 rp=- mrr=9 rw1=<big> rw2=<house> rw3=<> rw4=<>
+<p-command> <go to big house>: q=0 r=-1 rp=- mrr=9 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <go to big house>: q=0 r=-1 rp=- mrr=9 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <go to big house>: q=0 r=-1 rp=- mrr=9 rw1=<green> rw2=<> rw3=<> rw4=<>
+<p-opt> <go to big house>: q=1 r=0 rp=- mrr=0 rw1=<go to big house> rw2=<> rw3=<> rw4=<>
+<p-sentence> <go to house>: q=0 r=-1 rp=- mrr=0 rw1=<big> rw2=<house> rw3=<> rw4=<>
+<p-command> <go to house>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <go to house>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <go to house>: q=0 r=-1 rp=- mrr=0 rw1=<green> rw2=<> rw3=<> rw4=<>
+<p-opt> <go to house>: q=1 r=0 rp=- mrr=0 rw1=<go to house> rw2=<> rw3=<> rw4=<>
+<p-sentence> <red thing called fred>: q=1 r=10 rp=- mrr=10 rw1=<fred> rw2=<red thing> rw3=<> rw4=<>
+<p-command> <red thing called fred>: q=0 r=-1 rp=- mrr=10 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <red thing called fred>: q=0 r=-1 rp=- mrr=10 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <red thing called fred>: q=0 r=-1 rp=- mrr=10 rw1=<green> rw2=<> rw3=<> rw4=<>
+<p-opt> <red thing called fred>: q=1 r=0 rp=- mrr=0 rw1=<red thing called fred> rw2=<> rw3=<> rw4=<>
+<p-sentence> <pale x y thing called the big one>: q=1 r=10 rp=- mrr=10 rw1=<the big one> rw2=<pale x y thing> rw3=<> rw4=<>
+<p-command> <pale x y thing called the big one>: q=0 r=-1 rp=- mrr=10 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <pale x y thing called the big one>: q=0 r=-1 rp=- mrr=10 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <pale x y thing called the big one>: q=1 r=4 rp=- mrr=4 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <pale x y thing called the big one>: q=1 r=0 rp=- mrr=0 rw1=<pale x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-sentence> <a b wait c d>: q=1 r=11 rp=- mrr=11 rw1=<a b> rw2=<c d> rw3=<> rw4=<>
+<p-command> <a b wait c d>: q=0 r=-1 rp=- mrr=11 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <a b wait c d>: q=0 r=-1 rp=- mrr=11 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <a b wait c d>: q=0 r=-1 rp=- mrr=11 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <a b wait c d>: q=1 r=0 rp=- mrr=0 rw1=<a b wait c d> rw2=<> rw3=<> rw4=<>
+<p-sentence> <wait>: q=0 r=-1 rp=- mrr=0 rw1=<a b> rw2=<c d> rw3=<> rw4=<>
+<p-command> <wait>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <wait>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <wait>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <wait>: q=1 r=0 rp=- mrr=0 rw1=<wait> rw2=<> rw3=<> rw4=<>
+<p-sentence> <count two>: q=1 r=12 rp=- mrr=12 rw1=<a b> rw2=<c d> rw3=<> rw4=<>
+<p-command> <count two>: q=0 r=-1 rp=- mrr=12 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <count two>: q=0 r=-1 rp=- mrr=12 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <count two>: q=0 r=-1 rp=- mrr=12 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <count two>: q=1 r=0 rp=- mrr=0 rw1=<count two> rw2=<> rw3=<> rw4=<>
+<p-sentence> <count four>: q=0 r=-1 rp=- mrr=0 rw1=<a b> rw2=<c d> rw3=<> rw4=<>
+<p-command> <count four>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <count four>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <count four>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <count four>: q=1 r=0 rp=- mrr=0 rw1=<count four> rw2=<> rw3=<> rw4=<>
+<p-sentence> <not red here>: q=0 r=-1 rp=- mrr=0 rw1=<a b> rw2=<c d> rw3=<> rw4=<>
+<p-command> <not red here>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <not red here>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <not red here>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <not red here>: q=1 r=0 rp=- mrr=0 rw1=<not red here> rw2=<> rw3=<> rw4=<>
+<p-sentence> <not box here>: q=1 r=13 rp=- mrr=13 rw1=<a b> rw2=<c d> rw3=<> rw4=<>
+<p-command> <not box here>: q=0 r=-1 rp=- mrr=13 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <not box here>: q=0 r=-1 rp=- mrr=13 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <not box here>: q=0 r=-1 rp=- mrr=13 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <not box here>: q=1 r=0 rp=- mrr=0 rw1=<not box here> rw2=<> rw3=<> rw4=<>
+<p-sentence> <not here>: q=1 r=13 rp=- mrr=13 rw1=<a b> rw2=<c d> rw3=<> rw4=<>
+<p-command> <not here>: q=0 r=-1 rp=- mrr=13 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <not here>: q=0 r=-1 rp=- mrr=13 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <not here>: q=0 r=-1 rp=- mrr=13 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <not here>: q=1 r=0 rp=- mrr=0 rw1=<not here> rw2=<> rw3=<> rw4=<>
+<p-sentence> <shout bob>: q=0 r=-1 rp=- mrr=0 rw1=<a b> rw2=<c d> rw3=<> rw4=<>
+<p-command> <shout bob>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <shout bob>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <shout bob>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <shout bob>: q=1 r=0 rp=- mrr=0 rw1=<shout bob> rw2=<> rw3=<> rw4=<>
+<p-sentence> <shout bob>: q=1 r=15 rp=- mrr=15 rw1=<bob> rw2=<c d> rw3=<> rw4=<>
+<p-command> <shout bob>: q=0 r=-1 rp=- mrr=15 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <shout bob>: q=0 r=-1 rp=- mrr=15 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <shout bob>: q=0 r=-1 rp=- mrr=15 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <shout bob>: q=1 r=0 rp=- mrr=0 rw1=<shout bob> rw2=<> rw3=<> rw4=<>
+[greedy 3]<p-sentence> <gobble yum yum yum>: q=1 r=16 rp=- mrr=16 rw1=<bob> rw2=<c d> rw3=<> rw4=<>
+<p-command> <gobble yum yum yum>: q=0 r=-1 rp=- mrr=16 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <gobble yum yum yum>: q=0 r=-1 rp=- mrr=16 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <gobble yum yum yum>: q=0 r=-1 rp=- mrr=16 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <gobble yum yum yum>: q=1 r=0 rp=- mrr=0 rw1=<gobble yum yum yum> rw2=<> rw3=<> rw4=<>
+[greedy 1]<p-sentence> <gobble yum>: q=1 r=16 rp=- mrr=16 rw1=<bob> rw2=<c d> rw3=<> rw4=<>
+<p-command> <gobble yum>: q=0 r=-1 rp=- mrr=16 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <gobble yum>: q=0 r=-1 rp=- mrr=16 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <gobble yum>: q=0 r=-1 rp=- mrr=16 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <gobble yum>: q=1 r=0 rp=- mrr=0 rw1=<gobble yum> rw2=<> rw3=<> rw4=<>
+[greedy 0]<p-sentence> <gobble nope>: q=0 r=-1 rp=- mrr=0 rw1=<bob> rw2=<c d> rw3=<> rw4=<>
+<p-command> <gobble nope>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <gobble nope>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <gobble nope>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <gobble nope>: q=1 r=0 rp=- mrr=0 rw1=<gobble nope> rw2=<> rw3=<> rw4=<>
+[greedy 3]<p-sentence> <feast yum yum yum done>: q=0 r=-1 rp=- mrr=3 rw1=<bob> rw2=<c d> rw3=<> rw4=<>
+<p-command> <feast yum yum yum done>: q=0 r=-1 rp=- mrr=3 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <feast yum yum yum done>: q=0 r=-1 rp=- mrr=3 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <feast yum yum yum done>: q=0 r=-1 rp=- mrr=3 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <feast yum yum yum done>: q=1 r=0 rp=- mrr=0 rw1=<feast yum yum yum done> rw2=<> rw3=<> rw4=<>
+<p-sentence> <feast yum done>: q=0 r=-1 rp=- mrr=0 rw1=<bob> rw2=<c d> rw3=<> rw4=<>
+<p-command> <feast yum done>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <feast yum done>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <feast yum done>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <feast yum done>: q=1 r=0 rp=- mrr=0 rw1=<feast yum done> rw2=<> rw3=<> rw4=<>
+[greedy 3][greedy 2]<p-sentence> <munch yum yum yum x>: q=1 r=18 rp=- mrr=18 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <munch yum yum yum x>: q=0 r=-1 rp=- mrr=18 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <munch yum yum yum x>: q=0 r=-1 rp=- mrr=18 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <munch yum yum yum x>: q=0 r=-1 rp=- mrr=18 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <munch yum yum yum x>: q=1 r=0 rp=- mrr=0 rw1=<munch yum yum yum x> rw2=<> rw3=<> rw4=<>
+<p-sentence> <munch yum x>: q=0 r=-1 rp=- mrr=0 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <munch yum x>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <munch yum x>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <munch yum x>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <munch yum x>: q=1 r=0 rp=- mrr=0 rw1=<munch yum x> rw2=<> rw3=<> rw4=<>
+<p-sentence> <pair x x end>: q=1 r=19 rp=- mrr=19 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <pair x x end>: q=0 r=-1 rp=- mrr=19 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <pair x x end>: q=0 r=-1 rp=- mrr=19 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <pair x x end>: q=0 r=-1 rp=- mrr=19 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <pair x x end>: q=1 r=0 rp=- mrr=0 rw1=<pair x x end> rw2=<> rw3=<> rw4=<>
+<p-sentence> <pair x y end>: q=0 r=-1 rp=- mrr=0 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <pair x y end>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <pair x y end>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <pair x y end>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <pair x y end>: q=1 r=0 rp=- mrr=0 rw1=<pair x y end> rw2=<> rw3=<> rw4=<>
+<p-sentence> <list a , b>: q=0 r=-1 rp=- mrr=0 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <list a , b>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <list a , b>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <list a , b>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <list a , b>: q=1 r=0 rp=- mrr=0 rw1=<list a , b> rw2=<> rw3=<> rw4=<>
+<p-sentence> <list a b>: q=0 r=-1 rp=- mrr=0 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <list a b>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <list a b>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <list a b>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <list a b>: q=1 r=0 rp=- mrr=0 rw1=<list a b> rw2=<> rw3=<> rw4=<>
+<p-sentence> <bal ( x ) y>: q=0 r=-1 rp=- mrr=0 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <bal ( x ) y>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <bal ( x ) y>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <bal ( x ) y>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <bal ( x ) y>: q=1 r=0 rp=- mrr=0 rw1=<bal ( x ) y> rw2=<> rw3=<> rw4=<>
+<p-sentence> <bal ( x>: q=0 r=-1 rp=- mrr=0 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <bal ( x>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <bal ( x>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <bal ( x>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <bal ( x>: q=1 r=0 rp=- mrr=0 rw1=<bal ( x> rw2=<> rw3=<> rw4=<>
+<p-sentence> <empty "">: q=1 r=22 rp=- mrr=22 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <empty "">: q=0 r=-1 rp=- mrr=22 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <empty "">: q=0 r=-1 rp=- mrr=22 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <empty "">: q=0 r=-1 rp=- mrr=22 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <empty "">: q=1 r=0 rp=- mrr=0 rw1=<empty ""> rw2=<> rw3=<> rw4=<>
+<p-sentence> <empty "x">: q=0 r=-1 rp=- mrr=0 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <empty "x">: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <empty "x">: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <empty "x">: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <empty "x">: q=1 r=0 rp=- mrr=0 rw1=<empty "x"> rw2=<> rw3=<> rw4=<>
+<p-sentence> <name <p-colour>>: q=1 r=23 rp=- mrr=23 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <name <p-colour>>: q=0 r=-1 rp=- mrr=23 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <name <p-colour>>: q=0 r=-1 rp=- mrr=23 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <name <p-colour>>: q=0 r=-1 rp=- mrr=23 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <name <p-colour>>: q=1 r=0 rp=- mrr=0 rw1=<name <p-colour>> rw2=<> rw3=<> rw4=<>
+<p-sentence> <name <nothing>>: q=0 r=-1 rp=- mrr=0 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <name <nothing>>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <name <nothing>>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <name <nothing>>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <name <nothing>>: q=1 r=0 rp=- mrr=0 rw1=<name <nothing>> rw2=<> rw3=<> rw4=<>
+<p-sentence> <third-labelled>: q=1 r=2 rp=- mrr=2 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <third-labelled>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <third-labelled>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <third-labelled>: q=0 r=-1 rp=- mrr=2 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <third-labelled>: q=1 r=0 rp=- mrr=0 rw1=<third-labelled> rw2=<> rw3=<> rw4=<>
+<p-sentence> <deep-labelled>: q=1 r=51 rp=- mrr=51 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <deep-labelled>: q=0 r=-1 rp=- mrr=51 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <deep-labelled>: q=0 r=-1 rp=- mrr=51 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <deep-labelled>: q=0 r=-1 rp=- mrr=51 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <deep-labelled>: q=1 r=0 rp=- mrr=0 rw1=<deep-labelled> rw2=<> rw3=<> rw4=<>
+<p-sentence> <<p-colour> literal>: q=1 r=26 rp=- mrr=26 rw1=<x> rw2=<c d> rw3=<> rw4=<>
+<p-command> <<p-colour> literal>: q=0 r=-1 rp=- mrr=26 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <<p-colour> literal>: q=0 r=-1 rp=- mrr=26 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <<p-colour> literal>: q=0 r=-1 rp=- mrr=26 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <<p-colour> literal>: q=1 r=0 rp=- mrr=0 rw1=<<p-colour> literal> rw2=<> rw3=<> rw4=<>
+<p-sentence> <from a via b via c until d until e>: q=1 r=27 rp=- mrr=27 rw1=<a> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <from a via b via c until d until e>: q=0 r=-1 rp=- mrr=27 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <from a via b via c until d until e>: q=0 r=-1 rp=- mrr=27 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <from a via b via c until d until e>: q=0 r=-1 rp=- mrr=27 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <from a via b via c until d until e>: q=1 r=0 rp=- mrr=0 rw1=<from a via b via c until d until e> rw2=<> rw3=<> rw4=<>
+<p-sentence> <from a via b>: q=0 r=-1 rp=- mrr=0 rw1=<a> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <from a via b>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <from a via b>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <from a via b>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <from a via b>: q=1 r=0 rp=- mrr=0 rw1=<from a via b> rw2=<> rw3=<> rw4=<>
+<p-sentence> <optional>: q=1 r=28 rp=- mrr=28 rw1=<a> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <optional>: q=0 r=-1 rp=- mrr=28 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-noun> <optional>: q=0 r=-1 rp=- mrr=28 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <optional>: q=0 r=-1 rp=- mrr=28 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <optional>: q=1 r=0 rp=- mrr=0 rw1=<optional> rw2=<> rw3=<> rw4=<>
+<p-sentence> <maybe optional>: q=1 r=28 rp=- mrr=28 rw1=<a> rw2=<b via c> rw3=<d until e> rw4=<>
+[maybe odd]<p-command> <maybe optional>: q=0 r=-1 rp=- mrr=28 rw1=<optional> rw2=<> rw3=<> rw4=<>
+<p-noun> <maybe optional>: q=0 r=-1 rp=- mrr=28 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <maybe optional>: q=0 r=-1 rp=- mrr=28 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <maybe optional>: q=1 r=0 rp=- mrr=0 rw1=<maybe optional> rw2=<> rw3=<> rw4=<>
+<p-sentence> <x y optional>: q=1 r=28 rp=- mrr=28 rw1=<a> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <x y optional>: q=0 r=-1 rp=- mrr=28 rw1=<optional> rw2=<> rw3=<> rw4=<>
+<p-noun> <x y optional>: q=0 r=-1 rp=- mrr=28 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <x y optional>: q=0 r=-1 rp=- mrr=28 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <x y optional>: q=1 r=0 rp=- mrr=0 rw1=<x y optional> rw2=<> rw3=<> rw4=<>
+<p-sentence> <ending>: q=1 r=29 rp=- mrr=29 rw1=<> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <ending>: q=0 r=-1 rp=- mrr=29 rw1=<optional> rw2=<> rw3=<> rw4=<>
+<p-noun> <ending>: q=0 r=-1 rp=- mrr=29 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <ending>: q=0 r=-1 rp=- mrr=29 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <ending>: q=1 r=0 rp=- mrr=0 rw1=<ending> rw2=<> rw3=<> rw4=<>
+<p-sentence> <anything at all ending>: q=1 r=29 rp=- mrr=29 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <anything at all ending>: q=0 r=-1 rp=- mrr=29 rw1=<optional> rw2=<> rw3=<> rw4=<>
+<p-noun> <anything at all ending>: q=0 r=-1 rp=- mrr=29 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <anything at all ending>: q=0 r=-1 rp=- mrr=29 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <anything at all ending>: q=1 r=0 rp=- mrr=0 rw1=<anything at all ending> rw2=<> rw3=<> rw4=<>
+<p-sentence> <zzz qqq>: q=0 r=-1 rp=- mrr=0 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <zzz qqq>: q=0 r=-1 rp=- mrr=0 rw1=<optional> rw2=<> rw3=<> rw4=<>
+<p-noun> <zzz qqq>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <zzz qqq>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <zzz qqq>: q=1 r=0 rp=- mrr=0 rw1=<zzz qqq> rw2=<> rw3=<> rw4=<>
+<p-sentence> <seek a b halt>: q=0 r=-1 rp=- mrr=0 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+[halt]<p-command> <seek a b halt>: q=0 r=-1 rp=- mrr=0 rw1=<a> rw2=<> rw3=<> rw4=<>
+<p-noun> <seek a b halt>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <seek a b halt>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <seek a b halt>: q=1 r=0 rp=- mrr=0 rw1=<seek a b halt> rw2=<> rw3=<> rw4=<>
+<p-sentence> <seek a stop x>: q=0 r=-1 rp=- mrr=0 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+[seek <a>]<p-command> <seek a stop x>: q=1 r=1007 rp=- mrr=1007 rw1=<a> rw2=<> rw3=<> rw4=<>
+<p-noun> <seek a stop x>: q=0 r=-1 rp=- mrr=1007 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <seek a stop x>: q=0 r=-1 rp=- mrr=1007 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <seek a stop x>: q=1 r=0 rp=- mrr=0 rw1=<seek a stop x> rw2=<> rw3=<> rw4=<>
+<p-sentence> <seek a halt b c stop d>: q=0 r=-1 rp=- mrr=0 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+[seek <a halt b c>]<p-command> <seek a halt b c stop d>: q=1 r=1007 rp=- mrr=1007 rw1=<a halt b c> rw2=<> rw3=<> rw4=<>
+<p-noun> <seek a halt b c stop d>: q=0 r=-1 rp=- mrr=1007 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <seek a halt b c stop d>: q=0 r=-1 rp=- mrr=1007 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <seek a halt b c stop d>: q=1 r=0 rp=- mrr=0 rw1=<seek a halt b c stop d> rw2=<> rw3=<> rw4=<>
+<p-sentence> <maybe a>: q=0 r=-1 rp=- mrr=0 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+[maybe odd]<p-command> <maybe a>: q=0 r=-1 rp=- mrr=0 rw1=<a> rw2=<> rw3=<> rw4=<>
+<p-noun> <maybe a>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <maybe a>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <maybe a>: q=1 r=0 rp=- mrr=0 rw1=<maybe a> rw2=<> rw3=<> rw4=<>
+<p-sentence> <maybe a b>: q=0 r=-1 rp=- mrr=0 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <maybe a b>: q=1 r=2000 rp=- mrr=2000 rw1=<a b> rw2=<> rw3=<> rw4=<>
+<p-noun> <maybe a b>: q=0 r=-1 rp=- mrr=2000 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <maybe a b>: q=0 r=-1 rp=- mrr=2000 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <maybe a b>: q=1 r=0 rp=- mrr=0 rw1=<maybe a b> rw2=<> rw3=<> rw4=<>
+<p-sentence> <call x y by z>: q=0 r=-1 rp=- mrr=0 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+[call <x y> by <z>]<p-command> <call x y by z>: q=1 r=3000 rp=- mrr=3000 rw1=<x y> rw2=<z> rw3=<> rw4=<>
+<p-noun> <call x y by z>: q=0 r=-1 rp=- mrr=3000 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <call x y by z>: q=0 r=-1 rp=- mrr=3000 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <call x y by z>: q=1 r=0 rp=- mrr=0 rw1=<call x y by z> rw2=<> rw3=<> rw4=<>
+<p-sentence> <box and ball>: q=0 r=-1 rp=- mrr=0 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <box and ball>: q=1 r=1 rp=- mrr=1 rw1=<x y> rw2=<z> rw3=<> rw4=<>
+<p-noun> <box and ball>: q=0 r=-1 rp=- mrr=1 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <box and ball>: q=0 r=-1 rp=- mrr=1 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <box and ball>: q=1 r=0 rp=- mrr=0 rw1=<box and ball> rw2=<> rw3=<> rw4=<>
+<p-sentence> <red box and the ball>: q=0 r=-1 rp=- mrr=0 rw1=<anything at all> rw2=<b via c> rw3=<d until e> rw4=<>
+<p-command> <red box and the ball>: q=1 r=23 rp=- mrr=23 rw1=<x y> rw2=<z> rw3=<> rw4=<>
+<p-noun> <red box and the ball>: q=0 r=-1 rp=- mrr=23 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <red box and the ball>: q=0 r=-1 rp=- mrr=23 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <red box and the ball>: q=1 r=0 rp=- mrr=0 rw1=<red box and the ball> rw2=<> rw3=<> rw4=<>
+<p-sentence> <put a b c d e f g h i j in k>: q=1 r=0 rp=- mrr=0 rw1=<a b c d e f g h i j> rw2=<k> rw3=<d until e> rw4=<>
+<p-command> <put a b c d e f g h i j in k>: q=0 r=-1 rp=- mrr=0 rw1=<x y> rw2=<z> rw3=<> rw4=<>
+<p-noun> <put a b c d e f g h i j in k>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <put a b c d e f g h i j in k>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <put a b c d e f g h i j in k>: q=1 r=0 rp=- mrr=0 rw1=<put a b c d e f g h i j in k> rw2=<> rw3=<> rw4=<>
+<p-sentence> <q r s t u v w x y z a b>: q=0 r=-1 rp=- mrr=0 rw1=<a b c d e f g h i j> rw2=<k> rw3=<d until e> rw4=<>
+<p-command> <q r s t u v w x y z a b>: q=0 r=-1 rp=- mrr=0 rw1=<x y> rw2=<z> rw3=<> rw4=<>
+<p-noun> <q r s t u v w x y z a b>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <q r s t u v w x y z a b>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-opt> <q r s t u v w x y z a b>: q=1 r=0 rp=- mrr=0 rw1=<q r s t u v w x y z a b> rw2=<> rw3=<> rw4=<>
+fed 5 words
+<p-sentence> <start the game>: q=1 r=14 rp=- mrr=14 rw1=<the game> rw2=<k> rw3=<d until e> rw4=<>
+<p-sentence> <|__ start the game>: q=0 r=-1 rp=- mrr=14 rw1=<the game> rw2=<k> rw3=<d until e> rw4=<>
+<p-opt> <>: q=1 r=0 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-sentence> <>: q=0 r=-1 rp=- mrr=0 rw1=<the game> rw2=<k> rw3=<d until e> rw4=<>
+<any-integer> <17>: q=1 r=17 rp=- mrr=17 rw1=<> rw2=<> rw3=<> rw4=<>
+<any-integer> <three>: q=0 r=-1 rp=- mrr=17 rw1=<> rw2=<> rw3=<> rw4=<>
+<preform-nonterminal>: q=1 rp=<p-noun>
+== tracing
+<p-sentence>: <put the box in the bag>
+    production /a/: put {...} in/into {...} 
+    production /a/: succeeded (slowly): result: 0
+<p-sentence> <put the box in the bag>: q=1 r=0 rp=- mrr=0 rw1=<the box> rw2=<the bag> rw3=<d until e> rw4=<>
+<p-command>: <put the box in the bag>
+<p-command>: <put the box in the bag> violates DW = {7, 8, 9} & DS = {9}
+Failed <p-command> (time 0)
+<p-command> <put the box in the bag>: q=0 r=-1 rp=- mrr=0 rw1=<x y> rw2=<z> rw3=<> rw4=<>
+<p-sentence>: <seek a b halt c stop d>
+production in <p-sentence>: put {...} in/into {...} : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: take ^the {...} : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: drop {***} now : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: <any-integer> {###} : <seek a b halt c stop d> violates length [2, 2]
+production in <p-sentence>: say <quoted-text> : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: whisper <quoted-text-without-subs> : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: shout <quoted-text-with-subs> : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: <p-noun> is <p-colour> : <seek a b halt c stop d> violates DS = {7, 8, 12}
+production in <p-sentence>: ( {......} ) : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: go to {###} {###} : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: {<p-colour> thing} called {...} : <seek a b halt c stop d> violates DS = {7, 12}
+production in <p-sentence>: {...} wait {...} : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: count <p-number> : <seek a b halt c stop d> violates DS = {r0, 12} & CW = {r0, 12}
+production in <p-sentence>: not ^<p-colour> here : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: <if-start-of-paragraph> start {...} : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: shout <if-not-cap> {###} : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: gobble <p-greedy> : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: feast <p-greedy> yum done : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: munch <p-greedy> yum {...} : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: pair <p-pair> end : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: list <list-comma-division> : <seek a b halt c stop d> violates CS = {12}
+production in <p-sentence>: bal <balanced-text> : <seek a b halt c stop d> violates CS = {12}
+production in <p-sentence>: empty <empty-text> : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: name <preform-nonterminal> : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: third-labelled : <seek a b halt c stop d> violates CS = {12}
+production in <p-sentence>: deep-labelled : <seek a b halt c stop d> violates CS = {12}
+production in <p-sentence>: <p-colour> literal : <seek a b halt c stop d> violates CS = {12}
+production in <p-sentence>: from {...} via {...} until {...} : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: <p-opt> optional : <seek a b halt c stop d> violates DS = {12}
+production in <p-sentence>: {***} ending : <seek a b halt c stop d> violates DS = {12}
+Failed <p-sentence> (time 0)
+<p-sentence> <seek a b halt c stop d>: q=0 r=-1 rp=- mrr=0 rw1=<the box> rw2=<the bag> rw3=<d until e> rw4=<>
+<p-command>: <seek a b halt c stop d>
+    production /a/: seek {...} <p-stopper> 
+    [seek <a b halt c>]production /a/: succeeded (slowly): result: 1007
+<p-command> <seek a b halt c stop d>: q=1 r=1007 rp=- mrr=1007 rw1=<a b halt c> rw2=<z> rw3=<> rw4=<>
+<p-sentence>: <feast yum yum yum done>
+    production /a/: put {...} in/into {...} 
+    production /a/: failed (quickly)
+    production /b/: take ^the {...} 
+    production /b/: failed (quickly)
+    production /c/: drop {***} now 
+    production /c/: failed (quickly)
+production in <p-sentence>: <any-integer> {###} : <feast yum yum yum done> violates length [2, 2]
+production in <p-sentence>: say <quoted-text> : <feast yum yum yum done> violates length [2, 2]
+production in <p-sentence>: whisper <quoted-text-without-subs> : <feast yum yum yum done> violates length [2, 2]
+production in <p-sentence>: shout <quoted-text-with-subs> : <feast yum yum yum done> violates length [2, 2]
+production in <p-sentence>: <p-noun> is <p-colour> : <feast yum yum yum done> violates DS = {7, 8, 12}
+    production /i/: ( {......} ) 
+    production /i/: failed (quickly)
+production in <p-sentence>: go to {###} {###} : <feast yum yum yum done> violates length [4, 4]
+production in <p-sentence>: {<p-colour> thing} called {...} : <feast yum yum yum done> violates DS = {7, 12}
+    production /l/: {...} wait {...} 
+    production /l/: failed (slowly)
+production in <p-sentence>: count <p-number> : <feast yum yum yum done> violates DS = {r0, 12} & CW = {r0, 12}
+    production /n/: not ^<p-colour> here 
+    production /n/: failed (quickly)
+    production /o/: <if-start-of-paragraph> start {...} 
+    production /o/: failed (quickly)
+production in <p-sentence>: shout <if-not-cap> {###} : <feast yum yum yum done> violates length [2, 2]
+    production /q/: gobble <p-greedy> 
+    production /q/: failed (quickly)
+    production /r/: feast <p-greedy> yum done 
+        <p-greedy>: <yum yum yum done>
+        [greedy 3]Succeeded 0
+    Set backtrack position <p-greedy>: <yum yum yum>
+    production /r/: failed (slowly)
+    production /s/: munch <p-greedy> yum {...} 
+    production /s/: failed (quickly)
+production in <p-sentence>: pair <p-pair> end : <feast yum yum yum done> violates length [4, 4]
+production in <p-sentence>: list <list-comma-division> : <feast yum yum yum done> violates length [1, 1]
+production in <p-sentence>: bal <balanced-text> : <feast yum yum yum done> violates length [1, 1]
+production in <p-sentence>: empty <empty-text> : <feast yum yum yum done> violates length [2, 2]
+production in <p-sentence>: name <preform-nonterminal> : <feast yum yum yum done> violates length [2, 2]
+production in <p-sentence>: third-labelled : <feast yum yum yum done> violates length [1, 1]
+production in <p-sentence>: deep-labelled : <feast yum yum yum done> violates length [1, 1]
+production in <p-sentence>: <p-colour> literal : <feast yum yum yum done> violates length [2, 2]
+production in <p-sentence>: from {...} via {...} until {...} : <feast yum yum yum done> violates length [6, infinity)
+    production /cc/: <p-opt> optional 
+    production /cc/: failed (quickly)
+    production /dd/: {***} ending 
+    production /dd/: failed (quickly)
+Failed <p-sentence> (time 0)
+<p-sentence> <feast yum yum yum done>: q=0 r=-1 rp=- mrr=3 rw1=<the box> rw2=<the bag> rw3=<d until e> rw4=<>
+<p-command>: <feast yum yum yum done>
+<p-command>: <feast yum yum yum done> violates DW = {7, 8, 9} & DS = {9}
+Failed <p-command> (time 0)
+<p-command> <feast yum yum yum done>: q=0 r=-1 rp=- mrr=3 rw1=<a b halt c> rw2=<z> rw3=<> rw4=<>
+<p-sentence>: <munch yum yum yum x>
+    production /a/: put {...} in/into {...} 
+    production /a/: failed (quickly)
+    production /b/: take ^the {...} 
+    production /b/: failed (quickly)
+    production /c/: drop {***} now 
+    production /c/: failed (quickly)
+production in <p-sentence>: <any-integer> {###} : <munch yum yum yum x> violates length [2, 2]
+production in <p-sentence>: say <quoted-text> : <munch yum yum yum x> violates length [2, 2]
+production in <p-sentence>: whisper <quoted-text-without-subs> : <munch yum yum yum x> violates length [2, 2]
+production in <p-sentence>: shout <quoted-text-with-subs> : <munch yum yum yum x> violates length [2, 2]
+production in <p-sentence>: <p-noun> is <p-colour> : <munch yum yum yum x> violates DS = {7, 8, 12}
+    production /i/: ( {......} ) 
+    production /i/: failed (quickly)
+production in <p-sentence>: go to {###} {###} : <munch yum yum yum x> violates length [4, 4]
+production in <p-sentence>: {<p-colour> thing} called {...} : <munch yum yum yum x> violates DS = {7, 12}
+    production /l/: {...} wait {...} 
+    production /l/: failed (slowly)
+production in <p-sentence>: count <p-number> : <munch yum yum yum x> violates DS = {r0, 12} & CW = {r0, 12}
+    production /n/: not ^<p-colour> here 
+    production /n/: failed (quickly)
+    production /o/: <if-start-of-paragraph> start {...} 
+    production /o/: failed (quickly)
+production in <p-sentence>: shout <if-not-cap> {###} : <munch yum yum yum x> violates length [2, 2]
+    production /q/: gobble <p-greedy> 
+    production /q/: failed (quickly)
+    production /r/: feast <p-greedy> yum done 
+    production /r/: failed (quickly)
+    production /s/: munch <p-greedy> yum {...} 
+        <p-greedy>: <yum yum yum x>
+        [greedy 3]Succeeded 0
+    Set backtrack position <p-greedy>: <yum yum yum>
+    Reached backtrack position <p-greedy>: <yum yum yum x>
+        <p-greedy>: <yum yum yum x>
+        [greedy 2]Succeeded 0
+    Set backtrack position <p-greedy>: <yum yum>
+    production /s/: succeeded (slowly): result: 18
+<p-sentence> <munch yum yum yum x>: q=1 r=18 rp=- mrr=18 rw1=<x> rw2=<the bag> rw3=<d until e> rw4=<>
+<p-command>: <munch yum yum yum x>
+<p-command>: <munch yum yum yum x> violates DW = {7, 8, 9} & DS = {9}
+Failed <p-command> (time 0)
+<p-command> <munch yum yum yum x>: q=0 r=-1 rp=- mrr=18 rw1=<a b halt c> rw2=<z> rw3=<> rw4=<>
+<p-sentence>: <a b wait c d>
+    production /a/: put {...} in/into {...} 
+    production /a/: failed (quickly)
+    production /b/: take ^the {...} 
+    production /b/: failed (quickly)
+    production /c/: drop {***} now 
+    production /c/: failed (quickly)
+production in <p-sentence>: <any-integer> {###} : <a b wait c d> violates length [2, 2]
+production in <p-sentence>: say <quoted-text> : <a b wait c d> violates length [2, 2]
+production in <p-sentence>: whisper <quoted-text-without-subs> : <a b wait c d> violates length [2, 2]
+production in <p-sentence>: shout <quoted-text-with-subs> : <a b wait c d> violates length [2, 2]
+production in <p-sentence>: <p-noun> is <p-colour> : <a b wait c d> violates DS = {7, 8, 12}
+    production /i/: ( {......} ) 
+    production /i/: failed (quickly)
+production in <p-sentence>: go to {###} {###} : <a b wait c d> violates length [4, 4]
+production in <p-sentence>: {<p-colour> thing} called {...} : <a b wait c d> violates DS = {7, 12}
+    production /l/: {...} wait {...} 
+    production /l/: succeeded (slowly): result: 11
+<p-sentence> <a b wait c d>: q=1 r=11 rp=- mrr=11 rw1=<a b> rw2=<c d> rw3=<d until e> rw4=<>
+<p-command>: <a b wait c d>
+<p-command>: <a b wait c d> violates DW = {7, 8, 9} & DS = {9}
+Failed <p-command> (time 0)
+<p-command> <a b wait c d>: q=0 r=-1 rp=- mrr=11 rw1=<a b halt c> rw2=<z> rw3=<> rw4=<>
+<p-sentence>: <zzz>
+production in <p-sentence>: put {...} in/into {...} : <zzz> violates DS = {12}
+production in <p-sentence>: take ^the {...} : <zzz> violates DS = {12}
+production in <p-sentence>: drop {***} now : <zzz> violates DS = {12}
+production in <p-sentence>: <any-integer> {###} : <zzz> violates length [2, 2]
+production in <p-sentence>: say <quoted-text> : <zzz> violates DS = {12}
+production in <p-sentence>: whisper <quoted-text-without-subs> : <zzz> violates DS = {12}
+production in <p-sentence>: shout <quoted-text-with-subs> : <zzz> violates DS = {12}
+production in <p-sentence>: <p-noun> is <p-colour> : <zzz> violates DS = {7, 8, 12}
+production in <p-sentence>: ( {......} ) : <zzz> violates DS = {12}
+production in <p-sentence>: go to {###} {###} : <zzz> violates DS = {12}
+production in <p-sentence>: {<p-colour> thing} called {...} : <zzz> violates DS = {7, 12}
+production in <p-sentence>: {...} wait {...} : <zzz> violates DS = {12}
+production in <p-sentence>: count <p-number> : <zzz> violates DS = {r0, 12} & CW = {r0, 12}
+production in <p-sentence>: not ^<p-colour> here : <zzz> violates DS = {12}
+production in <p-sentence>: <if-start-of-paragraph> start {...} : <zzz> violates DS = {12}
+production in <p-sentence>: shout <if-not-cap> {###} : <zzz> violates DS = {12}
+production in <p-sentence>: gobble <p-greedy> : <zzz> violates DS = {12}
+production in <p-sentence>: feast <p-greedy> yum done : <zzz> violates DS = {12}
+production in <p-sentence>: munch <p-greedy> yum {...} : <zzz> violates DS = {12}
+production in <p-sentence>: pair <p-pair> end : <zzz> violates DS = {12}
+production in <p-sentence>: list <list-comma-division> : <zzz> violates CS = {12}
+production in <p-sentence>: bal <balanced-text> : <zzz> violates CS = {12}
+production in <p-sentence>: empty <empty-text> : <zzz> violates DS = {12}
+production in <p-sentence>: name <preform-nonterminal> : <zzz> violates DS = {12}
+production in <p-sentence>: third-labelled : <zzz> violates CS = {12}
+production in <p-sentence>: deep-labelled : <zzz> violates CS = {12}
+production in <p-sentence>: <p-colour> literal : <zzz> violates CS = {12}
+production in <p-sentence>: from {...} via {...} until {...} : <zzz> violates DS = {12}
+production in <p-sentence>: <p-opt> optional : <zzz> violates DS = {12}
+production in <p-sentence>: {***} ending : <zzz> violates DS = {12}
+Failed <p-sentence> (time 0)
+<p-sentence> <zzz>: q=0 r=-1 rp=- mrr=11 rw1=<a b> rw2=<c d> rw3=<d until e> rw4=<>
+<p-command>: <zzz>
+Failed <p-command> (time 0)
+<p-command> <zzz>: q=0 r=-1 rp=- mrr=11 rw1=<a b halt c> rw2=<z> rw3=<> rw4=<>
+<p-sentence>: <go to house>
+production in <p-sentence>: put {...} in/into {...} : <go to house> violates length [4, infinity)
+    production /b/: take ^the {...} 
+    production /b/: failed (quickly)
+    production /c/: drop {***} now 
+    production /c/: failed (quickly)
+production in <p-sentence>: <any-integer> {###} : <go to house> violates length [2, 2]
+production in <p-sentence>: say <quoted-text> : <go to house> violates length [2, 2]
+production in <p-sentence>: whisper <quoted-text-without-subs> : <go to house> violates length [2, 2]
+production in <p-sentence>: shout <quoted-text-with-subs> : <go to house> violates length [2, 2]
+production in <p-sentence>: <p-noun> is <p-colour> : <go to house> violates DS = {7, 8, 12}
+    production /i/: ( {......} ) 
+    production /i/: failed (quickly)
+production in <p-sentence>: go to {###} {###} : <go to house> violates length [4, 4]
+production in <p-sentence>: {<p-colour> thing} called {...} : <go to house> violates DS = {7, 12}
+    production /l/: {...} wait {...} 
+    production /l/: failed (slowly)
+production in <p-sentence>: count <p-number> : <go to house> violates DS = {r0, 12} & CW = {r0, 12}
+    production /n/: not ^<p-colour> here 
+    production /n/: failed (quickly)
+    production /o/: <if-start-of-paragraph> start {...} 
+    production /o/: failed (quickly)
+production in <p-sentence>: shout <if-not-cap> {###} : <go to house> violates length [2, 2]
+    production /q/: gobble <p-greedy> 
+    production /q/: failed (quickly)
+production in <p-sentence>: feast <p-greedy> yum done : <go to house> violates length [4, infinity)
+production in <p-sentence>: munch <p-greedy> yum {...} : <go to house> violates length [4, infinity)
+production in <p-sentence>: pair <p-pair> end : <go to house> violates length [4, 4]
+production in <p-sentence>: list <list-comma-division> : <go to house> violates CS = {12}
+production in <p-sentence>: bal <balanced-text> : <go to house> violates CS = {12}
+production in <p-sentence>: empty <empty-text> : <go to house> violates length [2, 2]
+production in <p-sentence>: name <preform-nonterminal> : <go to house> violates length [2, 2]
+production in <p-sentence>: third-labelled : <go to house> violates CS = {12}
+production in <p-sentence>: deep-labelled : <go to house> violates CS = {12}
+production in <p-sentence>: <p-colour> literal : <go to house> violates CS = {12}
+production in <p-sentence>: from {...} via {...} until {...} : <go to house> violates length [6, infinity)
+    production /cc/: <p-opt> optional 
+    production /cc/: failed (quickly)
+    production /dd/: {***} ending 
+    production /dd/: failed (quickly)
+Failed <p-sentence> (time 0)
+<p-sentence> <go to house>: q=0 r=-1 rp=- mrr=11 rw1=<a b> rw2=<c d> rw3=<d until e> rw4=<>
+<p-command>: <go to house>
+<p-command>: <go to house> violates DW = {7, 8, 9} & DS = {9}
+Failed <p-command> (time 0)
+<p-command> <go to house>: q=0 r=-1 rp=- mrr=11 rw1=<a b halt c> rw2=<z> rw3=<> rw4=<>
+<p-sentence>: <red thing called fred>
+    production /a/: put {...} in/into {...} 
+    production /a/: failed (quickly)
+    production /b/: take ^the {...} 
+    production /b/: failed (quickly)
+    production /c/: drop {***} now 
+    production /c/: failed (quickly)
+production in <p-sentence>: <any-integer> {###} : <red thing called fred> violates length [2, 2]
+production in <p-sentence>: say <quoted-text> : <red thing called fred> violates length [2, 2]
+production in <p-sentence>: whisper <quoted-text-without-subs> : <red thing called fred> violates length [2, 2]
+production in <p-sentence>: shout <quoted-text-with-subs> : <red thing called fred> violates length [2, 2]
+production in <p-sentence>: <p-noun> is <p-colour> : <red thing called fred> violates DS = {7, 8, 12}
+    production /i/: ( {......} ) 
+    production /i/: failed (quickly)
+    production /j/: go to {###} {###} 
+    production /j/: failed (quickly)
+    production /k/: {<p-colour> thing} called {...} 
+    production /k/: succeeded (slowly): result: 10
+<p-sentence> <red thing called fred>: q=1 r=10 rp=- mrr=10 rw1=<fred> rw2=<red thing> rw3=<d until e> rw4=<>
+<p-command>: <red thing called fred>
+<p-command>: <red thing called fred> violates DW = {7, 8, 9} & DS = {9}
+Failed <p-command> (time 0)
+<p-command> <red thing called fred>: q=0 r=-1 rp=- mrr=10 rw1=<a b halt c> rw2=<z> rw3=<> rw4=<>
+<p-sentence>: <box and ball>
+production in <p-sentence>: put {...} in/into {...} : <box and ball> violates DS = {12}
+production in <p-sentence>: take ^the {...} : <box and ball> violates DS = {12}
+production in <p-sentence>: drop {***} now : <box and ball> violates DS = {12}
+production in <p-sentence>: <any-integer> {###} : <box and ball> violates length [2, 2]
+production in <p-sentence>: say <quoted-text> : <box and ball> violates DS = {12}
+production in <p-sentence>: whisper <quoted-text-without-subs> : <box and ball> violates DS = {12}
+production in <p-sentence>: shout <quoted-text-with-subs> : <box and ball> violates DS = {12}
+production in <p-sentence>: <p-noun> is <p-colour> : <box and ball> violates DS = {7, 8, 12}
+production in <p-sentence>: ( {......} ) : <box and ball> violates DS = {12}
+production in <p-sentence>: go to {###} {###} : <box and ball> violates DS = {12}
+production in <p-sentence>: {<p-colour> thing} called {...} : <box and ball> violates DS = {7, 12}
+production in <p-sentence>: {...} wait {...} : <box and ball> violates DS = {12}
+production in <p-sentence>: count <p-number> : <box and ball> violates DS = {r0, 12} & CW = {r0, 12}
+production in <p-sentence>: not ^<p-colour> here : <box and ball> violates DS = {12}
+production in <p-sentence>: <if-start-of-paragraph> start {...} : <box and ball> violates DS = {12}
+production in <p-sentence>: shout <if-not-cap> {###} : <box and ball> violates DS = {12}
+production in <p-sentence>: gobble <p-greedy> : <box and ball> violates DS = {12}
+production in <p-sentence>: feast <p-greedy> yum done : <box and ball> violates DS = {12}
+production in <p-sentence>: munch <p-greedy> yum {...} : <box and ball> violates DS = {12}
+production in <p-sentence>: pair <p-pair> end : <box and ball> violates DS = {12}
+production in <p-sentence>: list <list-comma-division> : <box and ball> violates CS = {12}
+production in <p-sentence>: bal <balanced-text> : <box and ball> violates CS = {12}
+production in <p-sentence>: empty <empty-text> : <box and ball> violates DS = {12}
+production in <p-sentence>: name <preform-nonterminal> : <box and ball> violates DS = {12}
+production in <p-sentence>: third-labelled : <box and ball> violates CS = {12}
+production in <p-sentence>: deep-labelled : <box and ball> violates CS = {12}
+production in <p-sentence>: <p-colour> literal : <box and ball> violates CS = {12}
+production in <p-sentence>: from {...} via {...} until {...} : <box and ball> violates DS = {12}
+production in <p-sentence>: <p-opt> optional : <box and ball> violates DS = {12}
+production in <p-sentence>: {***} ending : <box and ball> violates DS = {12}
+Failed <p-sentence> (time 0)
+<p-sentence> <box and ball>: q=0 r=-1 rp=- mrr=10 rw1=<fred> rw2=<red thing> rw3=<d until e> rw4=<>
+<p-command>: <box and ball>
+production in <p-command>: seek {...} <p-stopper> : <box and ball> violates DS = {6, 9}
+    production /b/: maybe {...} 
+    production /b/: failed (quickly)
+production in <p-command>: call {...} by {...} : <box and ball> violates length [4, infinity)
+    production /d/: <p-noun> and <p-noun> 
+    production /d/: succeeded (slowly): result: 1
+<p-command> <box and ball>: q=1 r=1 rp=- mrr=1 rw1=<a b halt c> rw2=<z> rw3=<> rw4=<>
+<p-sentence>: <maybe a>
+production in <p-sentence>: put {...} in/into {...} : <maybe a> violates DS = {12}
+production in <p-sentence>: take ^the {...} : <maybe a> violates DS = {12}
+production in <p-sentence>: drop {***} now : <maybe a> violates DS = {12}
+    production /d/: <any-integer> {###} 
+    production /d/: failed (slowly)
+production in <p-sentence>: say <quoted-text> : <maybe a> violates DS = {12}
+production in <p-sentence>: whisper <quoted-text-without-subs> : <maybe a> violates DS = {12}
+production in <p-sentence>: shout <quoted-text-with-subs> : <maybe a> violates DS = {12}
+production in <p-sentence>: <p-noun> is <p-colour> : <maybe a> violates DS = {7, 8, 12}
+production in <p-sentence>: ( {......} ) : <maybe a> violates DS = {12}
+production in <p-sentence>: go to {###} {###} : <maybe a> violates DS = {12}
+production in <p-sentence>: {<p-colour> thing} called {...} : <maybe a> violates DS = {7, 12}
+production in <p-sentence>: {...} wait {...} : <maybe a> violates DS = {12}
+production in <p-sentence>: count <p-number> : <maybe a> violates DS = {r0, 12} & CW = {r0, 12}
+production in <p-sentence>: not ^<p-colour> here : <maybe a> violates DS = {12}
+production in <p-sentence>: <if-start-of-paragraph> start {...} : <maybe a> violates DS = {12}
+production in <p-sentence>: shout <if-not-cap> {###} : <maybe a> violates DS = {12}
+production in <p-sentence>: gobble <p-greedy> : <maybe a> violates DS = {12}
+production in <p-sentence>: feast <p-greedy> yum done : <maybe a> violates DS = {12}
+production in <p-sentence>: munch <p-greedy> yum {...} : <maybe a> violates DS = {12}
+production in <p-sentence>: pair <p-pair> end : <maybe a> violates DS = {12}
+production in <p-sentence>: list <list-comma-division> : <maybe a> violates CS = {12}
+production in <p-sentence>: bal <balanced-text> : <maybe a> violates CS = {12}
+production in <p-sentence>: empty <empty-text> : <maybe a> violates DS = {12}
+production in <p-sentence>: name <preform-nonterminal> : <maybe a> violates DS = {12}
+production in <p-sentence>: third-labelled : <maybe a> violates CS = {12}
+production in <p-sentence>: deep-labelled : <maybe a> violates CS = {12}
+production in <p-sentence>: <p-colour> literal : <maybe a> violates CS = {12}
+production in <p-sentence>: from {...} via {...} until {...} : <maybe a> violates DS = {12}
+production in <p-sentence>: <p-opt> optional : <maybe a> violates DS = {12}
+production in <p-sentence>: {***} ending : <maybe a> violates DS = {12}
+Failed <p-sentence> (time 0)
+<p-sentence> <maybe a>: q=0 r=-1 rp=- mrr=1 rw1=<fred> rw2=<red thing> rw3=<d until e> rw4=<>
+<p-command>: <maybe a>
+production in <p-command>: seek {...} <p-stopper> : <maybe a> violates DS = {6, 9}
+    production /b/: maybe {...} 
+    [maybe odd]production /b/: failed (slowly)
+production in <p-command>: call {...} by {...} : <maybe a> violates length [4, infinity)
+production in <p-command>: <p-noun> and <p-noun> : <maybe a> violates DW = {7, 8} & DS = {8, 9}
+Failed <p-command> (time 0)
+<p-command> <maybe a>: q=0 r=-1 rp=- mrr=1 rw1=<a> rw2=<z> rw3=<> rw4=<>
+== utilities
+wording 0: <red>
+merge 0: <red>
+word 0: red
+wording 1: <green>
+merge 1: <green>
+word 1: green
+wording 2: <sky blue>
+merge 2: <sky blue>
+word 2: none
+wording 3: <navy>
+merge 3: <navy>
+word 3: navy
+wording 4: <pale>
+merge 4: <pale rose>
+word 4: pale
+wording 5: <>
+merge 5: <>
+word 5: none
+corresponding one: un
+corresponding two: deux
+corresponding three: trois
+corresponding four: four
+trie pony: none
+trie cats: none
+trie ox: oxen
+trie box: none
+trie children: none
+trie childish: none
+trie sky: none
+trie fish: none
+same avinue: 1
+The production at fault is:
+x y 
+inter: Preform error: nonterminal <p-trie-bad>: line 1 ('x y'): this should either be a list of other nonterminals, or a list of patterns and instructions, but not a mixture
+a b c The production at fault is:
+a b c 
+inter: Preform error: nonterminal <p-trie-bad>: line 2 ('a b c'): trie line with more than 2 words
+== errors
+-- grammar 0
+inter: Preform error: nonterminal <e1>: nonterminal internal in one definition and regular in another
+declarations: 2
+-- grammar 1
+inter: Preform error: nonterminal <e2>: nonterminal internal in one definition and regular in another
+declarations: 2
+-- grammar 2
+inter: Preform error: (no nonterminal): syntax error in Preform declarations
+inter: Preform error: (no nonterminal): syntax error in Preform declarations
+inter: Preform error: (no nonterminal): syntax error in Preform declarations
+declarations: 0
+-- grammar 3
+The production at fault is:
+<empty-production>
+inter: Preform error: nonterminal <e3>: line 0 (''): range number out of range
+declarations: 1
+-- grammar 4
+The production at fault is:
+<empty-production>
+inter: Preform error: nonterminal <e4>: line 0 (''): result number out of range
+declarations: 1
+-- grammar 5
+The production at fault is:
+<empty-production>
+inter: Preform error: nonterminal <e5>: line 0 (''): too many nonterminals for one production to hold
+The production at fault is:
+<empty-production>
+inter: Preform error: nonterminal <e5>: line 0 (''): too many nonterminals for one production to hold
+declarations: 1
+-- grammar 6
+The production at fault is:
+<empty-production>
+inter: Preform error: nonterminal <e6>: line 0 (''): too many tokens on production for nonterminal
+The production at fault is:
+<empty-production>
+inter: Preform error: nonterminal <e6>: line 0 (''): too many tokens on production for nonterminal
+declarations: 1
+-- grammar 7
+Missing: french
+inter: Preform error: (no nonterminal): tried to define for missing language
+declarations: 1
+-- grammar 8
+The production at fault is:
+<empty-production>
+inter: Preform error: nonterminal <e8>: line 0 (''): range number out of range
+declarations: 1
+-- grammar 9
+The production at fault is:
+<empty-production>
+inter: Preform error: nonterminal <e9>: line 1 (''): range number out of range
+declarations: 1
+<e9> nti 11 constraint (none) extremes [0, infinity)
+    (any):
+        (@1)} (@2)x 
+          constraint CS = {11} extremes [2, 2]
+        (@1){1:a (@2)b:1} (@3)y 
+          constraint CS = {11} extremes [3, 3]
+        (@1)x (@2){4:a:4} 
+          constraint CS = {11} extremes [2, 2]
+        (@1)y 
+          constraint CS = {11} extremes [1, 1]
+        (@1)^ (@2)z 
+          constraint CS = {11} extremes [2, 2]
+        _^<p-noun>=1 
+          constraint (none) extremes [0, infinity)
+        (@1)w 
+          constraint CS = {11} extremes [1, 1]
+The production at fault is:
+{...} a {...} b {...} c {###} d {###} e 
+inter: Preform error: nonterminal <e8>: can't conjugate verb 'go': line 0 ('{...} a {...} b {...} c {###} d {###} e'): a made-up problem
+inter: Preform error: (no nonterminal): another
+<p-colour> hits 17/190 nti 7 constraint DS = {7} & CS = {7} & FS = {7} extremes [1, infinity)
+    (any):
+        red 
+          (hits 8/12) (matched: 'red') constraint CS = {7} extremes [1, 1]
+        green/vert 
+          (hits 1/4) (matched: 'vert') constraint CS = {7} extremes [1, 1]
+        sky blue 
+          (hits 2/3) (matched: 'sky blue') constraint CS = {7} extremes [2, 2]
+        _navy 
+          (hits 1/3) (matched: 'navy') constraint CS = {7} extremes [1, 1]
+        pale {...} 
+          (hits 5/17) (matched: 'pale x y thing called the big one') constraint DS = {7} extremes [2, infinity)
+<p-noun> hits 18/190 nti 8 constraint DW = {7, 8} & DS = {8} & CW = {r1, 8} extremes [1, infinity)
+    (any):
+        box 
+          (hits 6/9) (matched: 'box') constraint CS = {8} extremes [1, 1]
+        ball 
+          (hits 3/3) (matched: 'ball') constraint CS = {8} extremes [1, 1]
+        <p-colour> box 
+          (hits 3/13) (matched: 'sky blue box') constraint DS = {7, 8} extremes [2, infinity)
+        the <p-noun> 
+          (hits 4/20) (matched: 'the the box') constraint DS = {8} extremes [2, infinity)
+        box of <p-colour> balls 
+          (hits 2/9) (matched: 'box of pale blue green balls') constraint DS = {7, 8} extremes [4, infinity)
+disjunction 00000180 conjunction 00000000
+test 1 0
+== languages
+declarations: 2
+<p-colour> <rouge>: q=1 r=0 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-noun> <rouge>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-only-b> <rouge>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <red>: q=0 r=-1 rp=- mrr=0 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-noun> <red>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-only-b> <red>: q=0 r=-1 rp=- mrr=0 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <bleu ciel>: q=1 r=1 rp=- mrr=1 rw1=<x y thing called the big one> rw2=<> rw3=<> rw4=<>
+<p-noun> <bleu ciel>: q=0 r=-1 rp=- mrr=1 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-only-b> <bleu ciel>: q=0 r=-1 rp=- mrr=1 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <pale x>: q=1 r=2 rp=- mrr=2 rw1=<x> rw2=<> rw3=<> rw4=<>
+<p-noun> <pale x>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-only-b> <pale x>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <box>: q=0 r=-1 rp=- mrr=2 rw1=<x> rw2=<> rw3=<> rw4=<>
+<p-noun> <box>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-only-b> <box>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-colour> <bonjour monde>: q=0 r=-1 rp=- mrr=2 rw1=<x> rw2=<> rw3=<> rw4=<>
+<p-noun> <bonjour monde>: q=0 r=-1 rp=- mrr=2 rw1=<> rw2=<> rw3=<> rw4=<>
+<p-only-b> <bonjour monde>: q=1 r=0 rp=- mrr=0 rw1=<monde> rw2=<> rw3=<> rw4=<>
+<p-colour> <rouge>: q=1 r=0 rp=- mrr=0 rw1=<x> rw2=<> rw3=<> rw4=<>
+<p-colour> <red>: q=1 r=0 rp=- mrr=0 rw1=<x> rw2=<> rw3=<> rw4=<>
+<p-colour> <bleu ciel>: q=1 r=1 rp=- mrr=1 rw1=<x> rw2=<> rw3=<> rw4=<>
+<p-colour> <pale x>: q=1 r=4 rp=- mrr=4 rw1=<x> rw2=<> rw3=<> rw4=<>
+<p-colour> <box>: q=0 r=-1 rp=- mrr=4 rw1=<x> rw2=<> rw3=<> rw4=<>
+<p-colour> <bonjour monde>: q=0 r=-1 rp=- mrr=4 rw1=<x> rw2=<> rw3=<> rw4=<>
+== log
+<preform-nonterminal> internal hits 2/6 nti 16 constraint (none) extremes [1, 1]
+
+<if-start-of-paragraph> internal hits 1/2 nti 17 constraint (none) extremes [0, 0]
+
+<if-not-cap> internal hits 1/4 nti 18 constraint (none) extremes [0, 0]
+
+<balanced-text> nti 19 constraint (none) extremes [0, 0]
+
+<list-comma-division> nti 20 constraint (none) extremes [0, 0]
+
+<any-integer> internal hits 2/56 nti 21 constraint (none) extremes [1, 1]
+
+<quoted-text> internal hits 1/2 nti 22 constraint (none) extremes [1, 1]
+
+<quoted-text-with-subs> internal hits 1/6 nti 23 constraint (none) extremes [1, 1]
+
+<quoted-text-without-subs> internal hits 1/4 nti 24 constraint (none) extremes [1, 1]
+
+<empty-text> internal hits 1/4 nti 25 constraint (none) extremes [1, 1]
+
+<documentation-symbol-tail> nti 26 constraint (none) extremes [0, 0]
+
+<documentation-symbol> nti 27 constraint (none) extremes [0, 0]
+
+<p-command> hits 8/184 nti 9 constraint DW = {7, 8, 9} & DS = {9} extremes [2, infinity)
+    (any):
+        seek {...} <p-stopper> 
+          (hits 3/7) (matched: 'seek a halt b c stop d') constraint DS = {6, 9} extremes [3, infinity)
+        maybe {...} 
+          (hits 1/12) (matched: 'maybe a b') constraint DS = {9} extremes [2, infinity)
+        call {...} by {...} 
+          (hits 1/6) (matched: 'call x y by z') constraint DS = {9} extremes [4, infinity)
+        <p-noun> and <p-noun> 
+          (hits 3/6) (matched: 'red box and the ball') constraint DW = {7, 8} & DS = {8, 9} extremes [3, infinity)
+
+<p-stopper> hits 6/28 nti 6 constraint DS = {6} extremes [1, infinity)
+    (any):
+        halt 
+          constraint CS = {6} extremes [1, 1]
+        stop {...} 
+          (hits 6/13) (matched: 'stop x') constraint DS = {6} extremes [2, infinity)
+
+<p-greedy> internal hits 8/18 nti 28 constraint (none) extremes [1, infinity)
+
+<p-pair> internal hits 1/4 nti 29 constraint (none) extremes [2, 2]
+
+<p-number> hits 1/2 nti r0 constraint CS = {r0} extremes [1, 1]
+    (any):
+        one 
+          (hits 0/1) constraint CS = {r0} extremes [1, 1]
+        two 
+          (hits 1/1) (matched: 'two') constraint CS = {r0} extremes [1, 1]
+        three 
+          constraint CS = {r0} extremes [1, 1]
+
+<p-colour> hits 24/214 nti 7 constraint DS = {7} extremes [1, infinity)
+    (any):
+        red 
+          (hits 9/14) (matched: 'red') constraint CS = {7} extremes [1, 1]
+        green/vert 
+          (hits 1/5) (matched: 'vert') constraint CS = {7} extremes [1, 1]
+        sky blue 
+          (hits 2/5) (matched: 'sky blue') constraint CS = {7} extremes [2, 2]
+        _navy 
+          (hits 1/4) (matched: 'navy') constraint CS = {7} extremes [1, 1]
+        pale {...} 
+          (hits 6/19) (matched: 'pale x y thing called the big one') constraint DS = {7} extremes [2, infinity)
+    Bish:
+        rouge 
+          (hits 2/3) (matched: 'rouge') constraint CS = {7} extremes [1, 1]
+        bleu ciel 
+          (hits 2/3) (matched: 'bleu ciel') constraint CS = {7} extremes [2, 2]
+        pale {...} 
+          (hits 1/1) (matched: 'pale x') constraint DS = {7} extremes [2, infinity)
+
+<p-noun> hits 18/202 nti 8 constraint DW = {7, 8} & DS = {8} extremes [1, infinity)
+    (any):
+        box 
+          (hits 6/9) (matched: 'box') constraint CS = {8} extremes [1, 1]
+        ball 
+          (hits 3/3) (matched: 'ball') constraint CS = {8} extremes [1, 1]
+        <p-colour> box 
+          (hits 3/13) (matched: 'sky blue box') constraint DS = {7, 8} extremes [2, infinity)
+        the <p-noun> 
+          (hits 4/20) (matched: 'the the box') constraint DS = {8} extremes [2, infinity)
+        box of <p-colour> balls 
+          (hits 2/9) (matched: 'box of pale blue green balls') constraint DS = {7, 8} extremes [4, infinity)
+
+<p-number-fr> nti 10 constraint CS = {10} extremes [1, 1]
+    (any):
+        un 
+          constraint CS = {10} extremes [1, 1]
+        deux 
+          constraint CS = {10} extremes [1, 1]
+        trois 
+          constraint CS = {10} extremes [1, 1]
+
+<p-opt> hits 86/172 nti 11 constraint (none) extremes [0, infinity)
+    (any):
+        {***} 
+          (hits 86/86) (matched long text) constraint (none) extremes [0, infinity)
+        maybe 
+          constraint CS = {11} extremes [1, 1]
+
+<p-sentence> hits 41/190 nti 12 constraint (none) extremes [1, infinity)
+    (any):
+        put {...} in/into {...} 
+          (hits 4/27) (matched long text) constraint DS = {12} extremes [4, infinity)
+        take ^the {...} 
+          (hits 1/38) (matched: 'take a ball') constraint DS = {12} extremes [3, infinity)
+        drop {***} now 
+          (hits 2/56) (matched: 'drop it now') constraint DS = {12} extremes [2, infinity)
+        <any-integer> {###} 
+          (hits 1/26) (matched: '42 fish') constraint (none) extremes [2, 2]
+        say <quoted-text> 
+          (hits 1/18) (matched: 'say "hello"') constraint DS = {12} extremes [2, 2]
+        whisper <quoted-text-without-subs> 
+          (hits 1/17) (matched: 'whisper "plain"') constraint DS = {12} extremes [2, 2]
+        shout <quoted-text-with-subs> 
+          (hits 1/16) (matched: 'shout "hi [x]"') constraint DS = {12} extremes [2, 2]
+        <p-noun> is <p-colour> 
+          (hits 2/5) (matched: 'the box is pale green') constraint DS = {7, 8, 12} extremes [3, infinity)
+        ( {......} ) 
+          (hits 1/34) (matched: '( a ( b ) c )') constraint DS = {12} extremes [3, infinity)
+        go to {###} {###} 
+          (hits 1/10) (matched: 'go to big house') constraint DS = {12} extremes [4, 4]
+        {<p-colour> thing} called {...} 
+          (hits 3/5) (matched: 'pale x y thing called the big one') constraint DS = {7, 12} extremes [4, infinity)
+        {...} wait {...} 
+          (hits 2/29) (matched: 'a b wait c d') constraint DS = {12} extremes [3, infinity)
+        count <p-number> 
+          (hits 1/1) (matched: 'count two') constraint DS = {r0, 12} & CW = {r0, 12} extremes [2, 2]
+        not ^<p-colour> here 
+          (hits 2/41) (matched: 'not box here') constraint DS = {12} extremes [2, infinity)
+        <if-start-of-paragraph> start {...} 
+          (hits 1/39) (matched: 'start the game') constraint DS = {12} extremes [2, infinity)
+        shout <if-not-cap> {###} 
+          (hits 1/13) (matched: 'shout bob') constraint DS = {12} extremes [2, 2]
+        gobble <p-greedy> 
+          (hits 2/37) (matched: 'gobble yum yum yum') constraint DS = {12} extremes [2, infinity)
+        feast <p-greedy> yum done 
+          (hits 0/14) constraint DS = {12} extremes [4, infinity)
+        munch <p-greedy> yum {...} 
+          (hits 2/14) (matched: 'munch yum yum yum x') constraint DS = {12} extremes [4, infinity)
+        pair <p-pair> end 
+          (hits 1/6) (matched: 'pair x x end') constraint DS = {12} extremes [4, 4]
+        list <list-comma-division> 
+          (hits 0/5) constraint CS = {12} extremes [1, 1]
+        bal <balanced-text> 
+          (hits 0/5) constraint CS = {12} extremes [1, 1]
+        empty <empty-text> 
+          (hits 1/11) (matched: 'empty ""') constraint DS = {12} extremes [2, 2]
+        name <preform-nonterminal> 
+          (hits 1/10) (matched: 'name <p-colour>') constraint DS = {12} extremes [2, 2]
+        third-labelled 
+          (hits 1/5) (matched: 'third-labelled') constraint CS = {12} extremes [1, 1]
+        deep-labelled 
+          (hits 1/4) (matched: 'deep-labelled') constraint CS = {12} extremes [1, 1]
+        <p-colour> literal 
+          (hits 1/1) (matched: '<p-colour> literal') constraint CS = {12} extremes [2, 2]
+        from {...} via {...} until {...} 
+          (hits 1/2) (matched long text) constraint DS = {12} extremes [6, infinity)
+        <p-opt> optional 
+          (hits 3/31) (matched: 'x y optional') constraint DS = {12} extremes [1, infinity)
+        {***} ending 
+          (hits 2/28) (matched: 'anything at all ending') constraint DS = {12} extremes [1, infinity)
+
+<p-trie-a> nti 13 constraint CS = {13} extremes [2, 2]
+    (any):
+        *y ies 
+          constraint CS = {13} extremes [2, 2]
+        *s 0 
+          constraint CS = {13} extremes [2, 2]
+
+<p-trie-b> nti 14 constraint CS = {14} extremes [2, 2]
+    (any):
+        ox oxen 
+          constraint CS = {14} extremes [2, 2]
+        child* children 
+          constraint CS = {14} extremes [2, 2]
+
+<p-trie> nti 30 constraint DW = {13, 14} extremes [2, infinity)
+    (any):
+        <p-trie-a> 
+          constraint CS = {13} extremes [2, 2]
+        {...} <p-trie-b> 
+          constraint DS = {14} extremes [3, infinity)
+
+<p-trie-bad> nti 15 constraint CW = {13, 15} extremes [2, 3]
+    (any):
+        <p-trie-a> 
+          constraint CS = {13} extremes [2, 2]
+        x y 
+          constraint CS = {15} extremes [2, 2]
+        a b c 
+          constraint CS = {15} extremes [3, 3]
+
+<e1> internal nti 13 constraint (none) extremes [1, infinity)
+    (any):
+        a 
+          constraint (none) extremes [1, infinity)
+
+<e2> internal nti 14 constraint (none) extremes [1, infinity)
+    (any):
+        b 
+          constraint (none) extremes [1, infinity)
+
+<e3> nti 6 constraint DS = {6} extremes [2, infinity)
+    (any):
+        {...} x 
+          constraint DS = {6} extremes [2, infinity)
+
+<e4> nti 7 constraint DS = {7, 8} extremes [2, infinity)
+    (any):
+        <p-noun> x 
+          constraint DS = {7, 8} extremes [2, infinity)
+
+<e5> nti 15 constraint (none) extremes [0, 0]
+    (any):
+        <a> <a> <a> <a> <a> <a> <a> <a> <a> <a> <a> 
+          constraint (none) extremes [0, 0]
+
+<a> nti 16 constraint (none) extremes [0, 0]
+
+<e6> nti 8 constraint CS = {8} extremes [32, 32]
+    (any):
+        a b c d e f g h i j k l m n o p q r s t u v w x y z aa bb cc dd ee ff 
+          constraint CS = {8} extremes [32, 32]
+
+<e7> nti 9 constraint CS = {9} extremes [1, 1]
+    (any):
+        bonjour 
+          constraint CS = {9} extremes [1, 1]
+
+<e8> nti 10 constraint DS = {10} extremes [10, infinity)
+    (any):
+        {...} a {...} b {...} c {###} d {###} e 
+          constraint DS = {10} extremes [10, infinity)
+
+<e9> nti 11 constraint (none) extremes [0, infinity)
+    (any):
+        } x 
+          constraint CS = {11} extremes [2, 2]
+        {a b} y 
+          constraint CS = {11} extremes [3, 3]
+        x {a} 
+          constraint CS = {11} extremes [2, 2]
+        y 
+          constraint CS = {11} extremes [1, 1]
+        ^ z 
+          constraint CS = {11} extremes [2, 2]
+        _^<p-noun> 
+          constraint (none) extremes [0, infinity)
+        w 
+          constraint CS = {11} extremes [1, 1]
+
+<p-only-b> hits 1/12 nti 12 constraint DS = {12} extremes [2, 2]
+    Bish:
+        bonjour {###} 
+          (hits 1/1) (matched: 'bonjour monde') constraint DS = {12} extremes [2, 2]
+
