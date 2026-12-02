@@ -27,6 +27,16 @@ dotnet test
 
 The reference toolchain in `upstream/` and `oracle/` builds on Linux (or WSL); see the README in each.
 
+## Inform 10.2 as Plain C
+
+A side benefit of the extraction: `oracle/` builds a complete Inform 10.2 toolchain (`inform7`, `inter`, `inbuild`, `inblorb`, and `inform6`) from ordinary modular C with CMake, without inweb, intest, or any other literate-programming tool:
+
+```sh
+oracle/build.sh [output-dir]
+```
+
+This build is upstream Inform, not Quiddity: its output is verified byte for byte against the standard build at the reference commit (see [NOTICE](NOTICE)), and it will not receive Quiddity's own changes. It is kept as the reference that the C# port is tested against, and is offered as is to anyone who wants to build Inform from plain C.
+
 ## Why the Name?
 
 See [Why "Quiddity"?](docs/whence.md) and [Received According to the Receiver](docs/meditation.md).
