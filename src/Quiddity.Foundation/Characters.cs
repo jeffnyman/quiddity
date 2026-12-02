@@ -15,7 +15,7 @@ namespace Quiddity.Foundation;
 /// case conversion affects only <c>A</c> to <c>Z</c> and <c>a</c> to <c>z</c>.
 /// These functions reproduce that exactly, for every code point.
 /// </remarks>
-public static class Characters
+public static partial class Characters
 {
     /// <summary>The single character value given a non-Unicode meaning: a newline inside quoted text.</summary>
     public const uint NewlineInString = 0x7F;
