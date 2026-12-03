@@ -1,0 +1,20 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 153 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+--- stderr
+--- exit 0
+--- test output
+1. MT
+Map component 0: extent (-1...1, -1...1, -1...1): population 8
+  0,   0,   0:   Chateau Bibliotheque  (benchmark)
+  0,   1,   0:   Isle
+  0,  -1,   0:   Miscellany Manana
+  1,   0,   0:   Alphabet Soup
+  1,  -1,   0:   Gaming Lounge
+  1,   0,   1:   Astrological Observatory
+  1,   0,  -1:   Danger Zone
+ -1,   0,   0:   Deutsche Universitat Bucherei
+
+
