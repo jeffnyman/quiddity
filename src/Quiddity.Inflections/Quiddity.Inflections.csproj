@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Inflections</RootNamespace>
+    <Description>Port of the inflections module of Inform 7: articles, plurals, participles, adjective grading, declensions and verb conjugation.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Inflections.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Words\Quiddity.Words.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,101 @@
+<verb-conjugation-instructions> ::=
+	avoir      <fr-avoir-conjugation> |
+	etre       <fr-etre-conjugation> |
+	-er        <fr-er-conjugation> |
+	...        <fr-er-conjugation>
+
+<fr-avoir-conjugation> ::=
+	2 ayant |
+	3 eu |
+	<auxiliary-verb-only> |
+	<fr-avoir-tabulation>
+
+<fr-avoir-tabulation> ::=
+	a1+ <fr-avoir-present> |
+	a1- ne-' <fr-avoir-present> pas |
+	a2+ avais |
+	a2- ne-' avais pas |
+	p* etre
+
+<fr-avoir-present> ::=
+	ai | as | a | avons | avez | ont
+
+<fr-etre-conjugation> ::=
+	2 etant |
+	3 ete |
+	<not-instance-of-verb-at-run-time> |
+	<fr-etre-tabulation>
+
+<fr-etre-tabulation> ::=
+	a1 <fr-etre-present> |
+	a2+ ( t1 avoir ) 3 |
+	a2- ne-' ( t1 avoir ) pas 3 |
+	a3 3 ( avoir ) |
+	a5 ( t1- avoir ) |
+	p1 etre-' ete |
+	p2- ne-' ete-' onc
+
+<fr-etre-present> ::=
+	suis | es | est | sommes | etes | sont
+
+<fr-er-conjugation> ::=
+	2 <fr-trie-present-participle> |
+	3 <fr-trie-past-participle> |
+	5 <fr-trie-stem> |
+	7 fish~to~fry |
+	<fr-er-tabulation>
+
+<fr-trie-present-participle> ::=
+	*er 2ant
+
+<fr-trie-past-participle> ::=
+	*er 2e |
+	* 0e
+
+<fr-trie-stem> ::=
+	*er 2
+
+<fr-er-tabulation> ::=
+	a1+ <fr-er-present> |
+	a1- ne-' <fr-er-present> pas |
+	a2+ ( t1 avoir ) 3 |
+	a2- ne-' ( t1 avoir ) pas 3 |
+	a3 3 ( avoir ) 3 |
+	a4 ++1 aller 1 |
+	a5+ 5+ai~5+ais |
+	a6 7 |
+	p* ( etre ) 3
+
+<fr-er-present> ::=
+	5+e | 5+es | 5+e | 5+ons | 5+ez | 5+ent
+
+<noun-declension> ::=
+	*	<fr-noun-declension-group> <fr-noun-declension-tables>
+
+<fr-noun-declension-group> ::=
+	*x	2 |
+	*	1
+
+<fr-noun-declension-tables> ::=
+	<fr-noun-declension-regular> |
+	<fr-noun-declension-x>
+
+<fr-noun-declension-regular> ::=
+	0 | 0 | 0s | 0s
+
+<fr-noun-declension-x> ::=
+	0 | 0 | 0 | 0
+
+<adjective-to-masculine-singular> ::=
+	*	0
+
+<adjective-to-feminine-singular> ::=
+	*e	0 |
+	*	0e
+
+<adjective-to-masculine-plural> ::=
+	*x	0 |
+	*	0s
+
+<adjective-to-feminine-plural> ::=
+	*	0s

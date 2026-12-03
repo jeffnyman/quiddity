@@ -30,8 +30,11 @@ public sealed class Errors(FoundationModule f)
     /// <summary>If set, called to report an internal error in place of the usual fatal error message.</summary>
     public Action<string>? InternalHandler { get; set; }
 
-    /// <summary>The number of non-fatal errors issued so far.</summary>
-    public int ProblemCount { get; private set; }
+    /// <summary>
+    /// The number of non-fatal errors issued so far (upstream's <c>problem_count</c>), which
+    /// the problems module also counts its problem messages in.
+    /// </summary>
+    public int ProblemCount { get; set; }
 
     public bool HaveOccurred => ProblemCount > 0;
 

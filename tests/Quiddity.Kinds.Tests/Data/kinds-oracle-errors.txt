@@ -1,0 +1,1151 @@
+-- load BasicInformKit/Macros.neptune
+-- load BasicInformKit/Protocols.neptune
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 0/
+Macro #PROTOCOL ended
+apply: singular (2/0//) to 0/VALUE_TY
+apply: plural (2/0//) to 0/VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 1/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//VALUE_TY) to 1/STORED_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 2/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 2/SAYABLE_VALUE_TY
+apply: singular (2/0//) to 2/SAYABLE_VALUE_TY
+apply: plural (2/0//) to 2/SAYABLE_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 3/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 3/UNDERSTANDABLE_VALUE_TY
+apply: singular (2/0//) to 3/UNDERSTANDABLE_VALUE_TY
+apply: plural (2/0//) to 3/UNDERSTANDABLE_VALUE_TY
+apply: invent-source-text (2/0//) to 3/UNDERSTANDABLE_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 4/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//UNDERSTANDABLE_VALUE_TY) to 4/ARITHMETIC_VALUE_TY
+apply: singular (2/0//) to 4/ARITHMETIC_VALUE_TY
+apply: plural (2/0//) to 4/ARITHMETIC_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 5/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//ARITHMETIC_VALUE_TY) to 5/REAL_ARITHMETIC_VALUE_TY
+apply: singular (2/0//) to 5/REAL_ARITHMETIC_VALUE_TY
+apply: plural (2/0//) to 5/REAL_ARITHMETIC_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 6/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//UNDERSTANDABLE_VALUE_TY) to 6/ENUMERATED_VALUE_TY
+apply: singular (2/0//) to 6/ENUMERATED_VALUE_TY
+apply: plural (2/0//) to 6/ENUMERATED_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 7/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 7/POINTER_VALUE_TY
+-- load BasicInformKit/Core.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 8/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 8/OBJECT_TY
+apply: singular (2/0//) to 8/OBJECT_TY
+apply: plural (2/0//) to 8/OBJECT_TY
+apply: default-value (2/0/0/) to 8/OBJECT_TY
+apply: constant-compilation-method (2/0//) to 8/OBJECT_TY
+apply: say-function (2/0/PrintShortName/) to 8/OBJECT_TY
+apply: index-priority (2/1//) to 8/OBJECT_TY
+apply: index-default-value (2/0/nothing/) to 8/OBJECT_TY
+apply: specification-text (2/0/Objects are values intended to simulate physical things: places, people, things, and so on. They come in many kinds. The special value 'nothing' is also allowed, and can be used to mean 'no object at all'./) to 8/OBJECT_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 9/
+Macro #BASE ended
+apply: conforms-to (2/0//ARITHMETIC_VALUE_TY) to 9/NUMBER_TY
+apply: singular (2/0//) to 9/NUMBER_TY
+apply: plural (2/0//) to 9/NUMBER_TY
+apply: default-value (2/0/0/) to 9/NUMBER_TY
+apply: can-exchange (1/0//) to 9/NUMBER_TY
+apply: constant-compilation-method (2/0//) to 9/NUMBER_TY
+apply: compare-function (2/0/signed/) to 9/NUMBER_TY
+apply: understand-function (2/0/DECIMAL_TOKEN/) to 9/NUMBER_TY
+apply: say-function (2/0/DecimalNumber/) to 9/NUMBER_TY
+apply: plus-schema (2/0/*1 + *2/) to 9/NUMBER_TY
+apply: minus-schema (2/0/*1 - *2/) to 9/NUMBER_TY
+apply: times-schema (2/0/*1 ** *2/) to 9/NUMBER_TY
+apply: divide-schema (2/0/IntegerDivide(*1, *2)/) to 9/NUMBER_TY
+apply: remainder-schema (2/0/IntegerRemainder(*1, *2)/) to 9/NUMBER_TY
+apply: approximate-schema (2/0/RoundOffValue(*1, *2)/) to 9/NUMBER_TY
+apply: negate-schema (2/0/(-(*1))/) to 9/NUMBER_TY
+apply: root-schema (2/0/SquareRoot(*1)/) to 9/NUMBER_TY
+apply: cuberoot-schema (2/0/CubeRoot(*1)/) to 9/NUMBER_TY
+apply: documentation-reference (2/0/kind_number/) to 9/NUMBER_TY
+apply: index-priority (2/2//) to 9/NUMBER_TY
+apply: index-default-value (2/0/0/) to 9/NUMBER_TY
+apply: specification-text (2/0/Whole number in the range -32768, -32767, ..., -2, -1, 0, 1, 2, 3, ..., 32767: small numbers can be written textually as 'one', 'two', 'three', ..., 'ten', 'eleven', 'twelve'. (A much larger number range is allowed if we compile the source to Glulx rather than the Z-machine: see the Settings panel.)/) to 9/NUMBER_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 10/
+Macro #BASE ended
+apply: conforms-to (2/0//REAL_ARITHMETIC_VALUE_TY) to 10/REAL_NUMBER_TY
+apply: compatible-with (2/0//NUMBER_TY) to 10/REAL_NUMBER_TY
+apply: singular (2/0//) to 10/REAL_NUMBER_TY
+apply: plural (2/0//) to 10/REAL_NUMBER_TY
+apply: default-value (2/0/0/) to 10/REAL_NUMBER_TY
+apply: can-exchange (1/0//) to 10/REAL_NUMBER_TY
+apply: constant-compilation-method (2/0//) to 10/REAL_NUMBER_TY
+apply: compare-function (2/0/REAL_NUMBER_TY_Compare/) to 10/REAL_NUMBER_TY
+apply: understand-function (2/0/FLOAT_TOKEN/) to 10/REAL_NUMBER_TY
+apply: say-function (2/0/REAL_NUMBER_TY_Say/) to 10/REAL_NUMBER_TY
+apply: plus-schema (2/0/REAL_NUMBER_TY_Plus(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: minus-schema (2/0/REAL_NUMBER_TY_Minus(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: times-schema (2/0/REAL_NUMBER_TY_Times(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: divide-schema (2/0/REAL_NUMBER_TY_Divide(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: remainder-schema (2/0/REAL_NUMBER_TY_Remainder(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: approximate-schema (2/0/REAL_NUMBER_TY_Approximate(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: negate-schema (2/0/REAL_NUMBER_TY_Negate(*1)/) to 10/REAL_NUMBER_TY
+apply: root-schema (2/0/REAL_NUMBER_TY_Root(*1)/) to 10/REAL_NUMBER_TY
+apply: cuberoot-schema (2/0/REAL_NUMBER_TY_CubeRoot(*1)/) to 10/REAL_NUMBER_TY
+apply: power-schema (2/0/REAL_NUMBER_TY_Pow(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: documentation-reference (2/0/kind_real_number/) to 10/REAL_NUMBER_TY
+apply: index-priority (2/2//) to 10/REAL_NUMBER_TY
+apply: index-default-value (2/0/0/) to 10/REAL_NUMBER_TY
+apply: specification-text (2/0/A real, or 'floating-point' number: the difference between this and ordinary "number" is that real numbers can hold values like 3.141, which aren't whole numbers, and can also hold very large or very small quantities in an approximate way. (Use of real numbers is only allowed if we compile the source to Glulx rather than the Z-machine: see the Settings panel.)/) to 10/REAL_NUMBER_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 11/
+Macro #BASE ended
+apply: conforms-to (2/0//UNDERSTANDABLE_VALUE_TY) to 11/TRUTH_STATE_TY
+apply: singular (2/0//) to 11/TRUTH_STATE_TY
+apply: plural (2/0//) to 11/TRUTH_STATE_TY
+apply: default-value (2/0/false/) to 11/TRUTH_STATE_TY
+apply: can-exchange (1/0//) to 11/TRUTH_STATE_TY
+apply: loop-domain-schema (2/0/for (*1=0: *1<=1: *1++)/) to 11/TRUTH_STATE_TY
+apply: constant-compilation-method (2/0//) to 11/TRUTH_STATE_TY
+apply: understand-function (2/0/TRUTH_STATE_TOKEN/) to 11/TRUTH_STATE_TY
+apply: say-function (2/0/DA_TruthState/) to 11/TRUTH_STATE_TY
+apply: documentation-reference (2/0/kind_truthstate/) to 11/TRUTH_STATE_TY
+apply: index-default-value (2/0/false/) to 11/TRUTH_STATE_TY
+apply: specification-text (2/0/The state of whether something is 'true' or 'false'. (In other computing languages, this might be called 'boolean', after the 19th-century logician George Boole, who first realised this was a kind of value.)/) to 11/TRUTH_STATE_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 12/
+Macro #BASE ended
+apply: conforms-to (2/0//POINTER_VALUE_TY) to 12/TEXT_TY
+apply: compatible-with (2/0//SNIPPET_TY) to 12/TEXT_TY
+apply: singular (2/0//) to 12/TEXT_TY
+apply: plural (2/0//) to 12/TEXT_TY
+apply: default-value (2/0/0/) to 12/TEXT_TY
+apply: flexible-long-block-size (2/200//) to 12/TEXT_TY
+apply: long-block-size-function (2/0/TEXT_TY_LongBlockSize/) to 12/TEXT_TY
+apply: short-block-size (2/2//) to 12/TEXT_TY
+apply: can-exchange (1/0//) to 12/TEXT_TY
+apply: constant-compilation-method (2/0//) to 12/TEXT_TY
+apply: compare-function (2/0/TEXT_TY_Compare/) to 12/TEXT_TY
+apply: distinguish-function (2/0/TEXT_TY_Distinguish/) to 12/TEXT_TY
+apply: say-function (2/0/TEXT_TY_Say/) to 12/TEXT_TY
+apply: recognise-function (2/0/TEXT_TY_ROGPR/) to 12/TEXT_TY
+apply: create-function (2/0/TEXT_TY_Create/) to 12/TEXT_TY
+apply: make-mutable-function (2/0/TEXT_TY_Mutable/) to 12/TEXT_TY
+apply: hash-function (2/0/TEXT_TY_Hash/) to 12/TEXT_TY
+apply: cast-function (2/0/TEXT_TY_Cast/) to 12/TEXT_TY
+apply: serialise-function (2/0/TEXT_TY_Serialise/) to 12/TEXT_TY
+apply: unserialise-function (2/0/TEXT_TY_Unserialise/) to 12/TEXT_TY
+apply: copy-function (2/0/TEXT_TY_Copy/) to 12/TEXT_TY
+apply: copy-short-block-function (2/0/TEXT_TY_CopyShortBlock/) to 12/TEXT_TY
+apply: index-default-value (2/0/""/) to 12/TEXT_TY
+apply: specification-text (2/0/Some text in double quotation marks, perhaps with substitutions written in square brackets./) to 12/TEXT_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 13/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 13/SNIPPET_TY
+apply: singular (2/0//) to 13/SNIPPET_TY
+apply: plural (2/0//) to 13/SNIPPET_TY
+apply: default-value (2/0/101/) to 13/SNIPPET_TY
+apply: constant-compilation-method (2/0//) to 13/SNIPPET_TY
+apply: say-function (2/0/PrintSnippet/) to 13/SNIPPET_TY
+apply: documentation-reference (2/0/kind_snippet/) to 13/SNIPPET_TY
+apply: index-default-value (2/0/<i>word 1 of command</i>/) to 13/SNIPPET_TY
+apply: specification-text (2/0/A fragment of the player's most recent typed command, taking in a run of consecutive words./) to 13/SNIPPET_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 14/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 14/UNICODE_CHARACTER_TY
+apply: singular (2/0//) to 14/UNICODE_CHARACTER_TY
+apply: plural (2/0//) to 14/UNICODE_CHARACTER_TY
+apply: default-value (2/0/32/) to 14/UNICODE_CHARACTER_TY
+apply: constant-compilation-method (2/0//) to 14/UNICODE_CHARACTER_TY
+apply: say-function (2/0/UNICODE_CHARACTER_TY_Say/) to 14/UNICODE_CHARACTER_TY
+apply: index-default-value (2/0/unicode 32 (<i>a space</i>)/) to 14/UNICODE_CHARACTER_TY
+apply: specification-text (2/0/A single character - a letter or item of punctuation./) to 14/UNICODE_CHARACTER_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 15/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 15/USE_OPTION_TY
+apply: singular (2/0//) to 15/USE_OPTION_TY
+apply: plural (2/0//) to 15/USE_OPTION_TY
+apply: default-value (2/0/0/) to 15/USE_OPTION_TY
+apply: loop-domain-schema (2/0/for (*1=0: *1<NO_USE_OPTIONS: *1++)/) to 15/USE_OPTION_TY
+apply: constant-compilation-method (2/0//) to 15/USE_OPTION_TY
+apply: say-function (2/0/PrintUseOption/) to 15/USE_OPTION_TY
+apply: index-priority (2/6//) to 15/USE_OPTION_TY
+apply: index-default-value (2/0/the ineffectual option/) to 15/USE_OPTION_TY
+apply: specification-text (2/0/One of the optional ways to configure Inform, such as the 'authorial modesty option'./) to 15/USE_OPTION_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 16/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 16/RESPONSE_TY
+apply: singular (2/0//) to 16/RESPONSE_TY
+apply: plural (2/0//) to 16/RESPONSE_TY
+apply: default-value (2/0/0/) to 16/RESPONSE_TY
+apply: loop-domain-schema (2/0/for (*1=1: *1<=NO_RESPONSES: *1++)/) to 16/RESPONSE_TY
+apply: constant-compilation-method (2/0//) to 16/RESPONSE_TY
+apply: say-function (2/0/PrintResponse/) to 16/RESPONSE_TY
+apply: index-priority (2/6//) to 16/RESPONSE_TY
+apply: index-default-value (2/0/?/) to 16/RESPONSE_TY
+apply: specification-text (2/0/One of the standard responses issued by the Standard Rules or other extensions./) to 16/RESPONSE_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 17/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 17/VERB_TY
+apply: singular (2/0//) to 17/VERB_TY
+apply: plural (2/0//) to 17/VERB_TY
+apply: default-value (2/0/0/) to 17/VERB_TY
+apply: loop-domain-schema (2/0/for (*2=0, *1=TableOfVerbs-->*2: *1: *2++, *1=TableOfVerbs-->*2)/) to 17/VERB_TY
+apply: constant-compilation-method (2/0//) to 17/VERB_TY
+apply: say-function (2/0/PrintVerbAsValue/) to 17/VERB_TY
+apply: documentation-reference (2/0/kind_verb/) to 17/VERB_TY
+apply: index-priority (2/6//) to 17/VERB_TY
+apply: index-default-value (2/0/verb be/) to 17/VERB_TY
+apply: specification-text (2/0/One of the verbs which Inform knows how to conjugate./) to 17/VERB_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 18/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 18/TABLE_TY
+apply: singular (2/0//) to 18/TABLE_TY
+apply: plural (2/0//) to 18/TABLE_TY
+apply: default-value (2/0/TheEmptyTable/) to 18/TABLE_TY
+apply: loop-domain-schema (2/0/for (*2=0, *1=TableOfTables-->*2: *1: *2++, *1=TableOfTables-->*2)/) to 18/TABLE_TY
+apply: constant-compilation-method (2/0//) to 18/TABLE_TY
+apply: say-function (2/0/PrintTableName/) to 18/TABLE_TY
+apply: documentation-reference (2/0/kind_tablename/) to 18/TABLE_TY
+apply: index-priority (2/6//) to 18/TABLE_TY
+apply: index-default-value (2/0/<i>a table with no rows or columns</i>/) to 18/TABLE_TY
+apply: indexed-grey-if-empty (0/0//) to 18/TABLE_TY
+apply: specification-text (2/0/Like tables of information in a book or newspaper, tables in Inform hold values which have been organised into rows and columns. A table name is just a single value, identifying which table is meant - say, 'Table of US Presidents' might be a table name value./) to 18/TABLE_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 19/
+Macro #BASE ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 19/EQUATION_TY
+apply: singular (2/0//) to 19/EQUATION_TY
+apply: plural (2/0//) to 19/EQUATION_TY
+apply: default-value (2/0/0/) to 19/EQUATION_TY
+apply: constant-compilation-method (2/0//) to 19/EQUATION_TY
+apply: say-function (2/0/DA_Number/) to 19/EQUATION_TY
+apply: index-priority (2/6//) to 19/EQUATION_TY
+apply: index-default-value (2/0/<i>an equation doing nothing</i>/) to 19/EQUATION_TY
+apply: indexed-grey-if-empty (1/0//) to 19/EQUATION_TY
+apply: specification-text (2/0/Like formulae in a textbook or a scientific paper, equations in Inform are written out in displayed form and given names./) to 19/EQUATION_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 20/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 20/RULEBOOK_OUTCOME_TY
+apply: singular (2/0//) to 20/RULEBOOK_OUTCOME_TY
+apply: plural (2/0//) to 20/RULEBOOK_OUTCOME_TY
+apply: constant-compilation-method (2/0//) to 20/RULEBOOK_OUTCOME_TY
+apply: say-function (2/0/RulebookOutcomePrintingRule/) to 20/RULEBOOK_OUTCOME_TY
+apply: index-default-value (2/0/allow access/) to 20/RULEBOOK_OUTCOME_TY
+apply: index-priority (2/6//) to 20/RULEBOOK_OUTCOME_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 21/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 21/PHRASE_TY
+apply: singular (2/0//) to 21/PHRASE_TY
+apply: plural (2/0//) to 21/PHRASE_TY
+apply: terms (2/0/contravariant list, covariant optional/) to 21/PHRASE_TY
+apply: constant-compilation-method (2/0//) to 21/PHRASE_TY
+apply: say-function (2/0/SayPhraseName/) to 21/PHRASE_TY
+apply: index-default-value (2/0/<i>always the default value of L</i>/) to 21/PHRASE_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 22/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 22/VARIABLE_TY
+apply: singular (2/0//) to 22/VARIABLE_TY
+apply: plural (2/0//) to 22/VARIABLE_TY
+apply: terms (2/0/covariant/) to 22/VARIABLE_TY
+apply: index-priority (2/0//) to 22/VARIABLE_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 23/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//POINTER_VALUE_TY) to 23/RELATION_TY
+apply: singular (2/0//) to 23/RELATION_TY
+apply: plural (2/0//) to 23/RELATION_TY
+apply: terms (2/0/covariant, covariant/) to 23/RELATION_TY
+apply: default-value (2/0/0/) to 23/RELATION_TY
+apply: flexible-long-block-size (2/8//) to 23/RELATION_TY
+apply: long-block-size-function (2/0/RELATION_TY_LongBlockSize/) to 23/RELATION_TY
+apply: can-exchange (1/0//) to 23/RELATION_TY
+apply: constant-compilation-method (2/0//) to 23/RELATION_TY
+apply: compare-function (2/0/RELATION_TY_Compare/) to 23/RELATION_TY
+apply: distinguish-function (2/0/RELATION_TY_Distinguish/) to 23/RELATION_TY
+apply: say-function (2/0/RELATION_TY_Say/) to 23/RELATION_TY
+apply: create-function (2/0/RELATION_TY_Create/) to 23/RELATION_TY
+apply: copy-function (2/0/RELATION_TY_Copy/) to 23/RELATION_TY
+apply: destroy-function (2/0/RELATION_TY_Destroy/) to 23/RELATION_TY
+apply: index-default-value (2/0/<i>a relation never holding</i>/) to 23/RELATION_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 24/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 24/RULE_TY
+apply: compatible-with (2/0//RULEBOOK_TY) to 24/RULE_TY
+apply: singular (2/0//) to 24/RULE_TY
+apply: plural (2/0//) to 24/RULE_TY
+apply: terms (2/0/contravariant optional, covariant optional/) to 24/RULE_TY
+apply: default-value (2/0/LITTLE_USED_DO_NOTHING_R/) to 24/RULE_TY
+apply: constant-compilation-method (2/0//) to 24/RULE_TY
+apply: say-function (2/0/RulePrintingRule/) to 24/RULE_TY
+apply: documentation-reference (2/0/kind_rule/) to 24/RULE_TY
+apply: index-default-value (2/0/the little-used do nothing rule/) to 24/RULE_TY
+apply: indexed-grey-if-empty (0/0//) to 24/RULE_TY
+apply: specification-text (2/0/One of many, many rules which determine what happens during play. Rules can be triggered by scenes beginning or ending, by certain actions, at certain times, or in the course of carrying out certain activities./) to 24/RULE_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 25/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 25/RULEBOOK_TY
+apply: singular (2/0//) to 25/RULEBOOK_TY
+apply: plural (2/0//) to 25/RULEBOOK_TY
+apply: terms (2/0/contravariant optional, covariant optional/) to 25/RULEBOOK_TY
+apply: default-value (2/0/0/) to 25/RULEBOOK_TY
+apply: constant-compilation-method (2/0//) to 25/RULEBOOK_TY
+apply: say-function (2/0/RulePrintingRule/) to 25/RULEBOOK_TY
+apply: documentation-reference (2/0/kind_rulebook/) to 25/RULEBOOK_TY
+apply: index-default-value (2/0/the action-processing rules/) to 25/RULEBOOK_TY
+apply: specification-text (2/0/A list of rules to follow, in sequence, to get something done. A rulebook is like a ring-binder, with the individual rules as sheets of paper. Inform normally sorts these into their 'natural' order, with the most specific rules first, but it's easy to shuffle the pages if you need to. When some task is carried out during play, Inform is normally working through a rulebook, turning the pages one by one./) to 25/RULEBOOK_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 26/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 26/ACTIVITY_TY
+apply: singular (2/0//) to 26/ACTIVITY_TY
+apply: plural (2/0//) to 26/ACTIVITY_TY
+apply: terms (2/0/contravariant optional/) to 26/ACTIVITY_TY
+apply: default-value (2/0/PRINTING_THE_NAME_ACT/) to 26/ACTIVITY_TY
+apply: constant-compilation-method (2/0//) to 26/ACTIVITY_TY
+apply: documentation-reference (2/0/kind_activity/) to 26/ACTIVITY_TY
+apply: index-default-value (2/0/printing the name/) to 26/ACTIVITY_TY
+apply: specification-text (2/0/An activity is something which Inform does as part of the mechanics of play - for instance, printing the name of an object, which Inform often has to do. An activity can happen by itself ('printing the banner text', for instance) or can be applied to an object ('printing the name of something', say)./) to 26/ACTIVITY_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 27/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//POINTER_VALUE_TY) to 27/LIST_OF_TY
+apply: singular (2/0//) to 27/LIST_OF_TY
+apply: plural (2/0//) to 27/LIST_OF_TY
+apply: terms (2/0/covariant/) to 27/LIST_OF_TY
+apply: default-value (2/0/0/) to 27/LIST_OF_TY
+apply: flexible-long-block-size (2/200//) to 27/LIST_OF_TY
+apply: long-block-size-function (2/0/LIST_OF_TY_LongBlockSize/) to 27/LIST_OF_TY
+apply: can-exchange (1/0//) to 27/LIST_OF_TY
+apply: constant-compilation-method (2/0//) to 27/LIST_OF_TY
+apply: compare-function (2/0/LIST_OF_TY_Compare/) to 27/LIST_OF_TY
+apply: distinguish-function (2/0/LIST_OF_TY_Distinguish/) to 27/LIST_OF_TY
+apply: say-function (2/0/LIST_OF_TY_Say/) to 27/LIST_OF_TY
+apply: create-function (2/0/LIST_OF_TY_Create/) to 27/LIST_OF_TY
+apply: copy-function (2/0/LIST_OF_TY_Copy/) to 27/LIST_OF_TY
+apply: quick-copy-function (2/0/LIST_OF_TY_QuickCopy/) to 27/LIST_OF_TY
+apply: destroy-function (2/0/LIST_OF_TY_Destroy/) to 27/LIST_OF_TY
+apply: hash-function (2/0/LIST_OF_TY_Hash/) to 27/LIST_OF_TY
+apply: documentation-reference (2/0/kind_listof/) to 27/LIST_OF_TY
+apply: index-default-value (2/0/{ }/) to 27/LIST_OF_TY
+apply: specification-text (2/0/A flexible-length list of values, where all of the items have to have the same kind of value as each other - for instance, a list of rooms, or a list of lists of numbers. The empty list, with no items yet, is written { }, and a list with items in is written with commas dividing them - say {2, 5, 9}./) to 27/LIST_OF_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 28/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 28/DESCRIPTION_OF_TY
+apply: singular (2/0//) to 28/DESCRIPTION_OF_TY
+apply: plural (2/0//) to 28/DESCRIPTION_OF_TY
+apply: terms (2/0/covariant/) to 28/DESCRIPTION_OF_TY
+apply: default-value (2/0/Prop_Falsity/) to 28/DESCRIPTION_OF_TY
+apply: constant-compilation-method (2/0//) to 28/DESCRIPTION_OF_TY
+apply: documentation-reference (2/0/kind_description/) to 28/DESCRIPTION_OF_TY
+apply: index-default-value (2/0/<i>matching nothing</i>/) to 28/DESCRIPTION_OF_TY
+apply: specification-text (2/0/A description of a set of values, where all of the items have to have the same kind of value as each other - for instance, 'even numbers' or 'open doors which are in lighted rooms'./) to 28/DESCRIPTION_OF_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 29/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 29/PROPERTY_TY
+apply: singular (2/0//) to 29/PROPERTY_TY
+apply: plural (2/0//) to 29/PROPERTY_TY
+apply: terms (2/0/covariant/) to 29/PROPERTY_TY
+apply: constant-compilation-method (2/0//) to 29/PROPERTY_TY
+apply: say-function (2/0/PROPERTY_TY_Say/) to 29/PROPERTY_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 30/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 30/TABLE_COLUMN_TY
+apply: singular (2/0//) to 30/TABLE_COLUMN_TY
+apply: plural (2/0//) to 30/TABLE_COLUMN_TY
+apply: terms (2/0/covariant/) to 30/TABLE_COLUMN_TY
+apply: constant-compilation-method (2/0//) to 30/TABLE_COLUMN_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 31/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//POINTER_VALUE_TY) to 31/COMBINATION_TY
+apply: singular (2/0//) to 31/COMBINATION_TY
+apply: plural (2/0//) to 31/COMBINATION_TY
+apply: terms (2/0/covariant list, covariant list/) to 31/COMBINATION_TY
+apply: default-value (2/0/0/) to 31/COMBINATION_TY
+apply: flexible-long-block-size (2/8//) to 31/COMBINATION_TY
+apply: can-exchange (1/0//) to 31/COMBINATION_TY
+apply: constant-compilation-method (2/0//) to 31/COMBINATION_TY
+apply: compare-function (2/0/COMBINATION_TY_Compare/) to 31/COMBINATION_TY
+apply: distinguish-function (2/0/COMBINATION_TY_Distinguish/) to 31/COMBINATION_TY
+apply: say-function (2/0/COMBINATION_TY_Say/) to 31/COMBINATION_TY
+apply: create-function (2/0/COMBINATION_TY_Create/) to 31/COMBINATION_TY
+apply: copy-function (2/0/COMBINATION_TY_Copy/) to 31/COMBINATION_TY
+apply: destroy-function (2/0/COMBINATION_TY_Destroy/) to 31/COMBINATION_TY
+apply: hash-function (2/0/COMBINATION_TY_Hash/) to 31/COMBINATION_TY
+apply: documentation-reference (2/0/kind_listof/) to 31/COMBINATION_TY
+apply: index-priority (2/0//) to 31/COMBINATION_TY
+apply: index-default-value (2/0/{ }/) to 31/COMBINATION_TY
+apply: specification-text (2/0/A way to combine a fixed small number of values, of possibly different kinds, together./) to 31/COMBINATION_TY
+-- load BasicInformKit/Punctuation.neptune
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 32/
+Macro #PUNCTUATION ended
+apply: conforms-to (2/0//ARITHMETIC_VALUE_TY) to 32/INTERMEDIATE_TY
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 33/
+Macro #PUNCTUATION ended
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 34/
+Macro #PUNCTUATION ended
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 35/
+Macro #PUNCTUATION ended
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 36/
+Macro #PUNCTUATION ended
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 37/
+Macro #CONSTRUCTOR ended
+apply: terms (2/0/covariant, covariant/) to 37/TUPLE_ENTRY_TY
+apply: index-priority (2/0//) to 37/TUPLE_ENTRY_TY
+-- load bad.neptune
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 3 ('singular: orphan'): kind command describes unspecified kind
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 10 ('#EXTRA'): duplicate definition of kind command macro
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 11 ('can-exchange: no'): kind command describes unspecified kind
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 34 ('#LONG'): kind macro contains too many lines
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 38/
+Macro #BASE ended
+apply: singular (2/0//) to 38/GADGET_TY
+apply: plural (2/0//) to 38/GADGET_TY
+apply: apply-macro (2/0//) to 38/GADGET_TY
+Macro #EXTRA on GADGET_TY (3 lines)
+    apply: can-exchange (1/0//) to 38/GADGET_TY
+    apply: default-value (2/0/17/) to 38/GADGET_TY
+    apply: index-priority (2/3//) to 38/GADGET_TY
+Macro #EXTRA ended
+apply: apply-macro (2/0//) to 38/GADGET_TY
+Macro #LONG on GADGET_TY (20 lines)
+    apply: index-priority (2/1//) to 38/GADGET_TY
+    apply: index-priority (2/2//) to 38/GADGET_TY
+    apply: index-priority (2/3//) to 38/GADGET_TY
+    apply: index-priority (2/4//) to 38/GADGET_TY
+    apply: index-priority (2/5//) to 38/GADGET_TY
+    apply: index-priority (2/6//) to 38/GADGET_TY
+    apply: index-priority (2/7//) to 38/GADGET_TY
+    apply: index-priority (2/8//) to 38/GADGET_TY
+    apply: index-priority (2/9//) to 38/GADGET_TY
+    apply: index-priority (2/10//) to 38/GADGET_TY
+    apply: index-priority (2/11//) to 38/GADGET_TY
+    apply: index-priority (2/12//) to 38/GADGET_TY
+    apply: index-priority (2/13//) to 38/GADGET_TY
+    apply: index-priority (2/14//) to 38/GADGET_TY
+    apply: index-priority (2/15//) to 38/GADGET_TY
+    apply: index-priority (2/16//) to 38/GADGET_TY
+    apply: index-priority (2/17//) to 38/GADGET_TY
+    apply: index-priority (2/18//) to 38/GADGET_TY
+    apply: index-priority (2/19//) to 38/GADGET_TY
+    apply: index-priority (2/20//) to 38/GADGET_TY
+Macro #LONG ended
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 48 ('apply-macro'): unknown template name in kind command
+apply: invent-source-text (2/0//) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 50 ('invent-source-text'): unknown template name in kind command
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 51 ('can-exchange'): boolean kind command takes yes/no argument
+apply: can-exchange (2/0//) to 38/GADGET_TY
+apply: constant-compilation-method (2/0//) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 53 ('constant-compilation-method'): kind command with unknown constant-compilation-method
+kinds-test: error in Neptune file: warning on Neptune file 'bad.neptune', line 54 ('comparison-routine'): comparison-routine: this command has been renamed 'compare-function'
+apply: comparison-routine (2/0/OldCompare/) to 38/GADGET_TY
+kinds-test: error in Neptune file: warning on Neptune file 'bad.neptune', line 55 ('printing-routine'): printing-routine: this command has been renamed 'say-function'
+apply: printing-routine (2/0/OldPrint/) to 38/GADGET_TY
+kinds-test: error in Neptune file: warning on Neptune file 'bad.neptune', line 56 ('parsing-routine'): parsing-routine: this command has been renamed 'understand-function'
+apply: parsing-routine (2/0/OldParse/) to 38/GADGET_TY
+kinds-test: error in Neptune file: warning on Neptune file 'bad.neptune', line 57 ('distinguishing-routine'): distinguishing-routine: this command has been renamed 'distinguish-function'
+apply: distinguishing-routine (2/0/OldDistinguish/) to 38/GADGET_TY
+kinds-test: error in Neptune file: warning on Neptune file 'bad.neptune', line 58 ('recognition-routine'): recognition-routine: this command has been renamed 'recognise-function'
+apply: recognition-routine (2/0/OldRecognise/) to 38/GADGET_TY
+kinds-test: error in Neptune file: warning on Neptune file 'bad.neptune', line 59 ('small-block-size'): small-block-size: this command has been renamed 'short-block-size'
+apply: small-block-size (2/3//) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 60 ('multiple-block'): multiple-block: 'multiple-block: no' can be omitted; 'multiple-block: yes' should now be 'flexible-long-block-size: N' for some typical field count N
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 61 ('printing-routine-for-debugging'): printing-routine-for-debugging: this command has been withdrawn
+apply: compare-function (2/0/AnIdentifierWhichIsFarTooLongToBeAllowed/) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 62 ('AnIdentifierWhichIsFarTooLongToBeAllowed'): overlong identifier
+apply: say-function (2/0/AnotherIdentifierWhichIsMuchTooLong/) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 63 ('AnotherIdentifierWhichIsMuchTooLong'): overlong identifier
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 64 ('no-such-command'): no such kind command
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 65 ('trailing-colon:'): trailing colon was unexpected
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 66 ('no colon here'): kind command without argument
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 66 (''): no such kind command
+apply: terms (2/0/covariant, contravariant/) to 38/GADGET_TY
+apply: terms (2/0/optional, list/) to 38/GADGET_TY
+apply: terms (2/0/bendy/) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 69 ('bendy'): illegal constructor-arity keyword
+apply: terms (2/0/, , ,/) to 38/GADGET_TY
+apply: instance (2/0/first gadget = GADGET_ONE = 1/) to 38/GADGET_TY
+apply: instance (2/0/second gadget = GADGET_TWO = $1F/) to 38/GADGET_TY
+apply: instance (2/0/third gadget = GADGET_THREE = $$101/) to 38/GADGET_TY
+apply: instance (2/0/fourth gadget = GADGET_FOUR = (-7)/) to 38/GADGET_TY
+apply: instance (2/0/fifth gadget = GADGET_FIVE = 1x/) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 75 ('fifth gadget = GADGET_FIVE = 1x'): value after the final '=' is not a valid Inform 6 literal
+apply: instance (2/0/sixth gadget = GADGET_SIX/) to 38/GADGET_TY
+apply: instance (2/0/nothing to see here/) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 77 ('nothing to see here'): instance not in form NAME = IDENTIFIER = VALUE
+apply: plus-schema (2/0/GADGET_TY, NUMBER_TY: GadgetPlus({-1}, {-2})/) to 38/GADGET_TY
+apply: minus-schema (2/0/GadgetMinus({-1}, {-2})/) to 38/GADGET_TY
+apply: comparison-schema (2/0/GadgetCompare(*1, *2)/NUMBER_TY) to 38/GADGET_TY
+apply: comparison-schema (2/0/GadgetSelfCompare(*1, *2)/) to 38/GADGET_TY
+apply: compatible-with (2/0//NUMBER_TY) to 38/GADGET_TY
+apply: conforms-to (2/0//ARITHMETIC_VALUE_TY) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 84 ('plural'): too many words in kind command
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 85 ('singular:'): trailing colon was unexpected
+apply: index-default-value (2/0/0/) to 38/GADGET_TY
+apply: specification-text (2/0/A gadget./) to 38/GADGET_TY
+apply: arithmetic-modulus (2/12//) to 38/GADGET_TY
+apply: dimensionless (0/0//) to 38/GADGET_TY
+apply: short-block-size (2/2//) to 38/GADGET_TY
+apply: long-block-size (2/5//) to 38/GADGET_TY
+apply: flexible-long-block-size (2/7//) to 38/GADGET_TY
+apply: documentation-reference (2/0/GADGETS/) to 38/GADGET_TY
+apply: loop-domain-schema (2/0/for (*1=1: *1<=3: *1++)/) to 38/GADGET_TY
+apply: can-coincide-with-property (1/0//) to 38/GADGET_TY
+apply: forbid-assertion-creation (1/0//) to 38/GADGET_TY
+apply: indexed-grey-if-empty (1/0//) to 38/GADGET_TY
+apply: is-incompletely-defined (0/0//) to 38/GADGET_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 100 ('new base NUMBER_TY {'): kind command describes already-known kind
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 39/
+Macro #BASE ended
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 102 ('builtin base NOVELTY_TY {'): kind command describes kind with no known name
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 40/
+Macro #BASE ended
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 104 ('fancy base WHATEVER_TY {'): declaration must begin 'new' or 'builtin'
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 106 ('new fancy WHATEVER_TY {'): must declare 'variable', 'protocol', 'base' or 'constructor', or 'property'
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 108 ('new base WHATNOT_TY'): kind command without argument
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 108 (''): no such kind command
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 41/
+Macro #BASE ended
+apply: singular (2/0//) to 41/THINGUMMY_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 111 ('new base DOODAD_TY {'): previous declaration not closed with '}'
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 42/
+Macro #BASE ended
+apply: singular (2/0//) to 42/DOODAD_TY
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 119 ('attribute: lit = 1'): only 'property' commands can use '='
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 120 ('property: ~heavy'): only 'attribute' commands can use '~'
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 121 ('strangeness: 1'): only 'attribute' and 'property' commands are allowed here
+kinds-test: error in Neptune file: error in Neptune file 'bad.neptune', line 124 ('property:'): trailing colon was unexpected
+kinds-test: error in Neptune file: error in Neptune command execution: no such kind command
+kinds-test: error in Neptune file: error in Neptune command execution: kind command describes unspecified kind
+kinds-test: error in Neptune file: error in Neptune command execution: illegal constructor-arity keyword
+kinds-test: error in Neptune file: error in Neptune command execution: value after the final '=' is not a valid Inform 6 literal
+
+== constructors
+con 0 VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <value> <values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 1 STORED_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (stored value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'VALUE_TY' -
+con 2 SAYABLE_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <sayable value> <sayable values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (sayable value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 3 UNDERSTANDABLE_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <understandable value> <understandable values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (understandable value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 4 ARITHMETIC_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <arithmetic value> <arithmetic values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (arithmetic value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'UNDERSTANDABLE_VALUE_TY' -
+con 5 REAL_ARITHMETIC_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <real arithmetic value> <real arithmetic values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (real arithmetic value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'ARITHMETIC_VALUE_TY' -
+con 6 ENUMERATED_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <enumerated value> <enumerated values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (enumerated value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'UNDERSTANDABLE_VALUE_TY' -
+con 7 POINTER_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (pointer value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 8 OBJECT_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <object> <objects> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (object) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintShortName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'Objects are values intended to simulate physical things: places, people, things, and so on. They come in many kinds. The special value 'nothing' is also allowed, and can be used to mean 'no object at all'.' index 'nothing' '--' '--' priority 1 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 9 NUMBER_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <number> <numbers> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default '0' coincide 0
+  compare 'signed' dimensionless 1 form dimensionless fixed 0 relative - class 0
+  blocks 1/0/0 exchange 1 distinguish '-' loop '-'
+  say 'DecimalNumber' actions '' understand 'DECIMAL_TOKEN' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  schema 0: '-' '-' '*1 + *2'
+  schema 1: '-' '-' '*1 - *2'
+  schema 2: '-' '-' '*1 ** *2'
+  schema 3: '-' '-' 'IntegerDivide(*1, *2)'
+  schema 4: '-' '-' 'IntegerRemainder(*1, *2)'
+  schema 5: '-' '-' 'RoundOffValue(*1, *2)'
+  schema 6: '-' '-' 'SquareRoot(*1)'
+  schema 8: '-' '-' 'CubeRoot(*1)'
+  schema 11: '-' '-' '(-(*1))'
+  modulus 0 spec 'Whole number in the range -32768, -32767, ..., -2, -1, 0, 1, 2, 3, ..., 32767: small numbers can be written textually as 'one', 'two', 'three', ..., 'ten', 'eleven', 'twelve'. (A much larger number range is allowed if we compile the source to Glulx rather than the Z-machine: see the Settings panel.)' index '0' '--' '--' priority 2 linguistic 0 grey 0 doc 'kind_number'
+  instance of 'ARITHMETIC_VALUE_TY' -
+con 10 REAL_NUMBER_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <real number> <real numbers> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default '0' coincide 0
+  compare 'REAL_NUMBER_TY_Compare' dimensionless 1 form dimensionless fixed 0 relative - class 0
+  blocks 1/0/0 exchange 1 distinguish '-' loop '-'
+  say 'REAL_NUMBER_TY_Say' actions '' understand 'FLOAT_TOKEN' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  schema 0: '-' '-' 'REAL_NUMBER_TY_Plus(*1, *2)'
+  schema 1: '-' '-' 'REAL_NUMBER_TY_Minus(*1, *2)'
+  schema 2: '-' '-' 'REAL_NUMBER_TY_Times(*1, *2)'
+  schema 3: '-' '-' 'REAL_NUMBER_TY_Divide(*1, *2)'
+  schema 4: '-' '-' 'REAL_NUMBER_TY_Remainder(*1, *2)'
+  schema 5: '-' '-' 'REAL_NUMBER_TY_Approximate(*1, *2)'
+  schema 6: '-' '-' 'REAL_NUMBER_TY_Root(*1)'
+  schema 8: '-' '-' 'REAL_NUMBER_TY_CubeRoot(*1)'
+  schema 10: '-' '-' 'REAL_NUMBER_TY_Pow(*1, *2)'
+  schema 11: '-' '-' 'REAL_NUMBER_TY_Negate(*1)'
+  modulus 0 spec 'A real, or 'floating-point' number: the difference between this and ordinary "number" is that real numbers can hold values like 3.141, which aren't whole numbers, and can also hold very large or very small quantities in an approximate way. (Use of real numbers is only allowed if we compile the source to Glulx rather than the Z-machine: see the Settings panel.)' index '0' '--' '--' priority 2 linguistic 0 grey 0 doc 'kind_real_number'
+  cast from 'NUMBER_TY' -
+  instance of 'REAL_ARITHMETIC_VALUE_TY' -
+con 11 TRUTH_STATE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <truth state> <truth states> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default 'false' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (truth state) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 1 distinguish '-' loop 'for (*1=0: *1<=1: *1++)'
+  say 'DA_TruthState' actions '' understand 'TRUTH_STATE_TOKEN' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'The state of whether something is 'true' or 'false'. (In other computing languages, this might be called 'boolean', after the 19th-century logician George Boole, who first realised this was a kind of value.)' index 'false' '--' '--' priority 3 linguistic 0 grey 0 doc 'kind_truthstate'
+  instance of 'UNDERSTANDABLE_VALUE_TY' -
+con 12 TEXT_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <text> <texts> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'TEXT_TY_Compare' dimensionless 1 form (text) fixed 0 relative - class 0
+  blocks 2/0/200 exchange 1 distinguish 'TEXT_TY_Distinguish' loop '-'
+  say 'TEXT_TY_Say' actions '' understand '-' recognise 'TEXT_TY_ROGPR'
+  functions 'TEXT_TY_Create' 'TEXT_TY_Cast' 'TEXT_TY_Copy' 'TEXT_TY_CopyShortBlock' '-' '-' 'TEXT_TY_Mutable' 'TEXT_TY_Hash' 'TEXT_TY_LongBlockSize' 'TEXT_TY_Serialise' 'TEXT_TY_Unserialise'
+  modulus 0 spec 'Some text in double quotation marks, perhaps with substitutions written in square brackets.' index '""' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  cast from 'SNIPPET_TY' -
+  instance of 'POINTER_VALUE_TY' -
+con 13 SNIPPET_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <snippet> <snippets> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '101' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (snippet) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintSnippet' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A fragment of the player's most recent typed command, taking in a run of consecutive words.' index '<i>word 1 of command</i>' '--' '--' priority 3 linguistic 0 grey 0 doc 'kind_snippet'
+  instance of 'SAYABLE_VALUE_TY' -
+con 14 UNICODE_CHARACTER_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <unicode character> <unicode characters> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default '32' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (unicode character) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'UNICODE_CHARACTER_TY_Say' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A single character - a letter or item of punctuation.' index 'unicode 32 (<i>a space</i>)' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 15 USE_OPTION_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <use option> <use options> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (use option) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*1=0: *1<NO_USE_OPTIONS: *1++)'
+  say 'PrintUseOption' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'One of the optional ways to configure Inform, such as the 'authorial modesty option'.' index 'the ineffectual option' '--' '--' priority 6 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 16 RESPONSE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <response> <responses> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (response) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*1=1: *1<=NO_RESPONSES: *1++)'
+  say 'PrintResponse' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'One of the standard responses issued by the Standard Rules or other extensions.' index '?' '--' '--' priority 6 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 17 VERB_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <verb> <verbs> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (verb) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*2=0, *1=TableOfVerbs-->*2: *1: *2++, *1=TableOfVerbs-->*2)'
+  say 'PrintVerbAsValue' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'One of the verbs which Inform knows how to conjugate.' index 'verb be' '--' '--' priority 6 linguistic 0 grey 0 doc 'kind_verb'
+  instance of 'SAYABLE_VALUE_TY' -
+con 18 TABLE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <table name> <table names> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default 'TheEmptyTable' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (table name) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*2=0, *1=TableOfTables-->*2: *1: *2++, *1=TableOfTables-->*2)'
+  say 'PrintTableName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'Like tables of information in a book or newspaper, tables in Inform hold values which have been organised into rows and columns. A table name is just a single value, identifying which table is meant - say, 'Table of US Presidents' might be a table name value.' index '<i>a table with no rows or columns</i>' '--' '--' priority 6 linguistic 0 grey 0 doc 'kind_tablename'
+  instance of 'SAYABLE_VALUE_TY' -
+con 19 EQUATION_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <equation name> <equation names> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (equation name) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'DA_Number' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'Like formulae in a textbook or a scientific paper, equations in Inform are written out in displayed form and given names.' index '<i>an equation doing nothing</i>' '--' '--' priority 6 linguistic 0 grey 1 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 20 RULEBOOK_OUTCOME_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <rulebook outcome> <rulebook outcomes> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (rulebook outcome) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'RulebookOutcomePrintingRule' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index 'allow access' '--' '--' priority 6 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 21 PHRASE_TY: group 4 arity 2 variance -1/1 tupling 10000/1
+  names <phrase k -> l> <phrases k -> l> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (phrase nothing -> nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'SayPhraseName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '<i>always the default value of L</i>' '--' '--' priority 8 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 22 VARIABLE_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <variable-pointer | k variable-pointer> <variable-pointers | k variable-pointers> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing variable-pointer) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 23 RELATION_TY: group 4 arity 2 variance 1/1 tupling 0/0
+  names <relation | relation of k to l | relation of k> <relations | relations of k to l | relations of k> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'RELATION_TY_Compare' dimensionless 1 form (relation of nothing) fixed 0 relative - class 0
+  blocks 1/0/8 exchange 1 distinguish 'RELATION_TY_Distinguish' loop '-'
+  say 'RELATION_TY_Say' actions '' understand '-' recognise '-'
+  functions 'RELATION_TY_Create' '-' 'RELATION_TY_Copy' '-' '-' 'RELATION_TY_Destroy' '-' '-' 'RELATION_TY_LongBlockSize' '-' '-'
+  modulus 0 spec '-' index '<i>a relation never holding</i>' '--' '--' priority 8 linguistic 0 grey 0 doc '-'
+  instance of 'POINTER_VALUE_TY' -
+con 24 RULE_TY: group 4 arity 2 variance -1/1 tupling 1/1
+  names <rule | k based rule | rule producing l | k based rule producing l> <rules | k based rules | rules producing l | k based rules producing l> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default 'LITTLE_USED_DO_NOTHING_R' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing based rule producing nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'RulePrintingRule' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'One of many, many rules which determine what happens during play. Rules can be triggered by scenes beginning or ending, by certain actions, at certain times, or in the course of carrying out certain activities.' index 'the little-used do nothing rule' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_rule'
+  cast from 'RULEBOOK_TY' -
+  instance of 'SAYABLE_VALUE_TY' -
+con 25 RULEBOOK_TY: group 4 arity 2 variance -1/1 tupling 1/1
+  names <rulebook | k based rulebook | rulebook producing l | k based rulebook producing l> <rulebooks | k based rulebooks | rulebooks producing l | k based rulebooks producing l> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing based rulebook producing nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'RulePrintingRule' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A list of rules to follow, in sequence, to get something done. A rulebook is like a ring-binder, with the individual rules as sheets of paper. Inform normally sorts these into their 'natural' order, with the most specific rules first, but it's easy to shuffle the pages if you need to. When some task is carried out during play, Inform is normally working through a rulebook, turning the pages one by one.' index 'the action-processing rules' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_rulebook'
+  instance of 'SAYABLE_VALUE_TY' -
+con 26 ACTIVITY_TY: group 4 arity 1 variance -1/1 tupling 1/0
+  names <activity | activity on k> <activities | activities on k> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default 'PRINTING_THE_NAME_ACT' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (activity on nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'An activity is something which Inform does as part of the mechanics of play - for instance, printing the name of an object, which Inform often has to do. An activity can happen by itself ('printing the banner text', for instance) or can be applied to an object ('printing the name of something', say).' index 'printing the name' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_activity'
+  instance of 'STORED_VALUE_TY' -
+con 27 LIST_OF_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <list of k> <lists of k> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'LIST_OF_TY_Compare' dimensionless 1 form (list of nothing) fixed 0 relative - class 0
+  blocks 1/0/200 exchange 1 distinguish 'LIST_OF_TY_Distinguish' loop '-'
+  say 'LIST_OF_TY_Say' actions '' understand '-' recognise '-'
+  functions 'LIST_OF_TY_Create' '-' 'LIST_OF_TY_Copy' '-' 'LIST_OF_TY_QuickCopy' 'LIST_OF_TY_Destroy' '-' 'LIST_OF_TY_Hash' 'LIST_OF_TY_LongBlockSize' '-' '-'
+  modulus 0 spec 'A flexible-length list of values, where all of the items have to have the same kind of value as each other - for instance, a list of rooms, or a list of lists of numbers. The empty list, with no items yet, is written { }, and a list with items in is written with commas dividing them - say {2, 5, 9}.' index '{ }' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_listof'
+  instance of 'POINTER_VALUE_TY' -
+con 28 DESCRIPTION_OF_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <description of k> <descriptions of k> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default 'Prop_Falsity' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (description of nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A description of a set of values, where all of the items have to have the same kind of value as each other - for instance, 'even numbers' or 'open doors which are in lighted rooms'.' index '<i>matching nothing</i>' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_description'
+  instance of 'STORED_VALUE_TY' -
+con 29 PROPERTY_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <property | k valued property> <properties | k valued properties> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing valued property) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PROPERTY_TY_Say' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 8 linguistic 0 grey 0 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 30 TABLE_COLUMN_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <table column | k valued table column> <table columns | k valued table columns> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing valued table column) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 8 linguistic 0 grey 0 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 31 COMBINATION_TY: group 4 arity 2 variance 1/1 tupling 10000/10000
+  names <combination | combination k | combination k and l> <combinations | combinations k | combinations k and l> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'COMBINATION_TY_Compare' dimensionless 1 form (combination nothing and nothing) fixed 0 relative - class 0
+  blocks 1/0/8 exchange 1 distinguish 'COMBINATION_TY_Distinguish' loop '-'
+  say 'COMBINATION_TY_Say' actions '' understand '-' recognise '-'
+  functions 'COMBINATION_TY_Create' '-' 'COMBINATION_TY_Copy' '-' '-' 'COMBINATION_TY_Destroy' '-' 'COMBINATION_TY_Hash' '-' '-' '-'
+  modulus 0 spec 'A way to combine a fixed small number of values, of possibly different kinds, together.' index '{ }' '--' '--' priority 0 linguistic 0 grey 0 doc 'kind_listof'
+  instance of 'POINTER_VALUE_TY' -
+con 32 INTERMEDIATE_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 0 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form dimensionless fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'ARITHMETIC_VALUE_TY' -
+con 33 NIL_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 34 UNKNOWN_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form () fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 35 VOID_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 36 KIND_VARIABLE_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 0 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form dimensionless fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 37 TUPLE_ENTRY_TY: group 4 arity 2 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing, nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 38 GADGET_TY: group 3 arity 4 variance 1/-1 tupling 1/10000
+  names <gadget | gizmo> <gadgets> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 1 default '17' coincide 1
+  compare 'OldCompare' dimensionless 0 form (gadget | gizmo) fixed 0 relative - class 0
+  blocks 2/5/7 exchange 2 distinguish 'OldDistinguish' loop 'for (*1=1: *1<=3: *1++)'
+  instance 'first gadget' = 'GADGET_ONE' = 1 (1)
+  instance 'second gadget' = 'GADGET_TWO' = 31 (1)
+  instance 'third gadget' = 'GADGET_THREE' = 5 (1)
+  instance 'fourth gadget' = 'GADGET_FOUR' = -7 (1)
+  instance 'fifth gadget' = 'GADGET_FIVE' = 0 (0)
+  instance 'sixth gadget' = 'GADGET_SIX' = 0 (0)
+  say 'OldPrint' actions '' understand 'OldParse' recognise 'OldRecognise'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  schema 0: 'GADGET_TY' 'NUMBER_TY' 'GadgetPlus({-1}, {-2})'
+  schema 1: '-' '-' 'GadgetMinus({-1}, {-2})'
+  modulus 12 spec 'A gadget.' index '0' '--' '--' priority 20 linguistic 0 grey 1 doc 'GADGETS'
+  cast from 'NUMBER_TY' -
+  instance of 'ARITHMETIC_VALUE_TY' -
+  comparison '' 'GadgetSelfCompare(*1, *2)'
+  comparison 'NUMBER_TY' 'GadgetCompare(*1, *2)'
+con 39 NUMBER_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form dimensionless fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+con 40 NOVELTY_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form () fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+con 41 THINGUMMY_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <thingummy> <thingummies> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (thingummy) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+con 42 DOODAD_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <doodad> <doodads> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (doodad) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+con 43 WIDGET_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <widget> <widgets> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (widget) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+con 44 WOTSIT_TY: group 3 arity 1 variance 1/1 tupling 0/0
+  names <wotsit> <wotsits> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (wotsit) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  instance 'a' = 'B' = 0 (0)
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+
+== macros
+macro #BASE: 1 lines
+  index-priority 2 3 '' '' -1
+macro #CONSTRUCTOR: 1 lines
+  index-priority 2 8 '' '' -1
+macro #PUNCTUATION: 1 lines
+  index-priority 2 0 '' '' -1
+macro #PROTOCOL: 1 lines
+  index-priority 2 0 '' '' -1
+macro #NEW: 5 lines
+  conforms-to 2 0 '' 'STORED_VALUE_TY' -1
+  is-incompletely-defined 1 0 '' '' -1
+  can-exchange 1 0 '' '' -1
+  can-coincide-with-property 1 0 '' '' -1
+  compare-function 2 0 'signed' '' -1
+macro #ENUMERATION: 6 lines
+  conforms-to 2 0 '' 'ENUMERATED_VALUE_TY' -1
+  is-incompletely-defined 0 0 '' '' -1
+  default-value 2 0 '1' '' -1
+  index-default-value 2 0 '<first-constant>' '' -1
+  index-priority 2 5 '' '' -1
+  constant-compilation-method 2 0 '' '' 3
+macro #LINGUISTIC: 1 lines
+  index-priority 2 7 '' '' -1
+macro #UNIT: 7 lines
+  conforms-to 2 0 '' 'ARITHMETIC_VALUE_TY' -1
+  is-incompletely-defined 0 0 '' '' -1
+  default-value 2 0 '0' '' -1
+  index-default-value 2 0 '<0-in-literal-pattern>' '' -1
+  index-priority 2 2 '' '' -1
+  constant-compilation-method 2 0 '' '' 2
+  dimensionless 0 0 '' '' -1
+macro #REAL: 1 lines
+  conforms-to 2 0 '' 'REAL_ARITHMETIC_VALUE_TY' -1
+macro #EXTRA: 3 lines
+  can-exchange 1 0 '' '' -1
+  default-value 2 0 '17' '' -1
+  index-priority 2 3 '' '' -1
+macro #LONG: 20 lines
+  index-priority 2 1 '' '' -1
+  index-priority 2 2 '' '' -1
+  index-priority 2 3 '' '' -1
+  index-priority 2 4 '' '' -1
+  index-priority 2 5 '' '' -1
+  index-priority 2 6 '' '' -1
+  index-priority 2 7 '' '' -1
+  index-priority 2 8 '' '' -1
+  index-priority 2 9 '' '' -1
+  index-priority 2 10 '' '' -1
+  index-priority 2 11 '' '' -1
+  index-priority 2 12 '' '' -1
+  index-priority 2 13 '' '' -1
+  index-priority 2 14 '' '' -1
+  index-priority 2 15 '' '' -1
+  index-priority 2 16 '' '' -1
+  index-priority 2 17 '' '' -1
+  index-priority 2 18 '' '' -1
+  index-priority 2 19 '' '' -1
+  index-priority 2 20 '' '' -1
+
+== templates
+template *UNDERSTOOD-VARIABLE:
+<kind> understood is a <kind> which varies.
+template *WIDGETRY:
+A <kind> is a kind of value.
+The <lower-case-kind> is a <kind> that varies:
+Say <say-function> and compare <compare-function>.
+Nothing to see here
+Trailing stop at end.
+template *BAD:
+The <kind> has <nonsense> and <broken
+is ignored
+Done.
+invention *UNDERSTOOD-VARIABLE for UNDERSTANDABLE_VALUE_TY
+invention *WIDGETRY for GADGET_TY
+invention *BAD for WOTSIT_TY
+properties of IO window
+  0 wn_rock = 5
+  0 wn_status = 0
+  1 light = 0
+  1 open = 1
+  1 lit = 1
+  0 ~heavy = 0
+properties of Nothing Much
+
+== familiar
+0: value
+1: stored value
+2: pointer value
+3: sayable value
+4: understandable value
+5: arithmetic value
+6: real arithmetic value
+7: enumerated value
+8: nothing
+9: nothing
+10: 
+11: equation name
+12: nothing
+13: nothing
+14: 
+15: object
+16: nothing
+17: real number
+18: response
+19: snippet
+20: table name
+21: text
+22: truth state
+23: unicode character
+24: use option
+25: verb
+26: nothing
+27: rulebook outcome
+28: nothing
+0: TUPLE_ENTRY_TY
+1: VOID_TY
+2: NIL_TY
+3: UNKNOWN_TY
+4: INTERMEDIATE_TY
+5: KIND_VARIABLE_TY
+6: LIST_OF_TY
+7: DESCRIPTION_OF_TY
+8: RELATION_TY
+9: RULE_TY
+10: RULEBOOK_TY
+11: ACTIVITY_TY
+12: PHRASE_TY
+13: PROPERTY_TY
+14: TABLE_COLUMN_TY
+15: COMBINATION_TY
+16: VARIABLE_TY
+base kinds: value stored value sayable value understandable value arithmetic value real arithmetic value enumerated value pointer value object number real number truth state text snippet unicode character use option response verb table name equation name rulebook outcome phrase value -> value values variable-pointer relation of values values based rule producing values values based rulebook producing values activity on values list of nothing description of values property table column combination value and value nothing  nothing value, value gadget | gizmo   thingummy doodad widget wotsit
+
+== templates
+kinds-test: error in Neptune file: error in Neptune command execution: no such source text template wildcard
+kinds-test: error in Neptune file: error in Neptune command execution: no such source text template wildcard
+ROOT_NT
+    SENTENCE_NT'the cat is here'
+    SENTENCE_NT'section 1 - cats'
+    SENTENCE_NT'number understood is a number which varies'
+    SENTENCE_NT'real number understood is a real number which varies'
+    SENTENCE_NT'truth state understood is a truth state which varies'
+    SENTENCE_NT'gadget | gizmo understood is a gadget | gizmo which varies'
+    SENTENCE_NT'a gadget | gizmo is a kind of value'
+    SENTENCE_NT'the gadget | gizmo is a gadget | gizmo that varies'
+    SENTENCE_NT'say oldprint and compare oldcompare'
+    SENTENCE_NT'trailing stop at end'
+    SENTENCE_NT'done'
+
+== dimension errors
+kinds-test: multiplication rule given twice: 
+kinds-test: multiplication rule too complex: 
+kinds-test: multiplication rule quotes non-numerical kinds: 
+kinds-test: subtraction rules can only subtract a dimensionless kind from itself
+kinds-test: multiplication rule quotes non-numerical kinds: 
+kinds-test: multiplication rule too complex: 
+kinds-test: tries to scale a value with no point of reference: 
+scaling: x units --> 100 x + 0 stored at runtime (int) (defined as benchmark * 10)
+problem count 51
+-- load missing.neptune
+kinds-test: fatal error: unable to read kinds file: missing.neptune

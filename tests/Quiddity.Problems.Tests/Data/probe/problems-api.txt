@@ -1,0 +1,444 @@
+Read 110 words
+[start: problems=0 warnings=0 occurred=0 internal=0 latest=]
+8 sentences
+Problem PM_First issued from probe.w, line 10
+  >--> You wrote <no text>: but you cannot do that, because it is wrong.
+
+  >--> You wrote <no text>: but you cannot do that, because it is wrong.
+
+Problem PM_Second issued from probe.w, line 20
+  >--> You wrote <no text>: again, you cannot do that.
+
+  >--> You wrote <no text>: again, you cannot do that.
+
+Problem PM_Handmade issued from probe.w, line 30
+  >--> In The kitchen is a room, bold text and a  & "quote"; 42
+    'scan-individual-phrase' (no nonterminal) wide ☃ text the kitchen is a room
+    the kitchen is a room 100% new para it sp f  l B I <em>em</em> end first
+    only any%
+
+  >--> In The kitchen is a room, bold text and a  & "quote"; 42
+    'scan-individual-phrase' (no nonterminal) wide ☃ text the kitchen is a room
+    the kitchen is a room 100% new para it sp f  l B I <em>em</em> end first
+    only any%
+
+Problem PM_Handmade issued from probe.w, line 31
+  >--> subsequent only any, The kitchen is a room.
+
+  >--> subsequent only any, The kitchen is a room.
+
+Problem PM_Detail issued from probe.w, line 40
+  >--> You wrote <no text>, and in particular 'The': but the detail is wrong,
+    and must be put right.
+
+  >--> You wrote <no text>, and in particular 'The': but the detail is wrong,
+    and must be put right.
+
+Problem PM_Note issued from probe.w, line 50
+  >--> You wrote <no text>: but this sentence is far too long to be read by
+    anybody with a limited amount of patience, and it goes on, and on, and on:
+    wrapping is needed here, at a width of eighty characters, and with an
+    indentation of one level on the lines which follow the first one. A note
+    after a paragraph break, which is also long enough that it has to be
+    wrapped onto a further line.
+
+  >--> You wrote <no text>: but this sentence is far too long to be read by
+    anybody with a limited amount of patience, and it goes on, and on, and on:
+    wrapping is needed here, at a width of eighty characters, and with an
+    indentation of one level on the lines which follow the first one. A note
+    after a paragraph break, which is also long enough that it has to be
+    wrapped onto a further line.
+
+Problem WM_Warning issued from probe.w, line 60
+Warning__ WM_Warning
+  >--> Be warned: green , the cellar is dark, red.
+
+  >--> Be warned: green , the cellar is dark, red.
+
+Problem PM_Echoed issued from probe.w, line 61
+Problem__ PM_Echoed
+  >--> Echoed.
+
+  >--> Echoed.
+
+Problem PM_Continued issued from probe.w, line 70
+  >--> A problem in several paragraphs.
+
+  >--> A problem in several paragraphs.
+
+    A continuation, with long form,
+
+    A continuation, with long form,
+
+  Another, with no arrow.
+
+  Another, with no arrow.
+
+    A third.
+
+    A third.
+
+    A fourth.
+
+    A fourth.
+
+Problem PM_Lexical issued from probe.w, line 80
+  >--> a lexical problem: . This is a low-level problem happening when I am
+    still reading in the source. Such problems sometimes arise because I have
+    been told to read a source file which is not text at all.
+
+  >--> a lexical problem: . This is a low-level problem happening when I am
+    still reading in the source. Such problems sometimes arise because I have
+    been told to read a source file which is not text at all.
+
+Problem PM_Lexical issued from probe.w, line 81
+  >--> a lexical problem: zzz. with an explanation of its own
+
+  >--> a lexical problem: zzz. with an explanation of its own
+
+Problem PM_LexicalS issued from probe.w, line 82
+  >--> another: yyy.
+
+  >--> another: yyy.
+
+Problem PM_Definition issued from probe.w, line 83
+  >--> You gave as a definition 'The banana is a fruit' (/probe-source.txt, line 1):
+    but the definition fails, and that is that.
+
+  >--> You gave as a definition 'The banana is a fruit' (/probe-source.txt, line 1):
+    but the definition fails, and that is that.
+
+Problem PM_Adjective issued from probe.w, line 84
+  >--> In <no text> you defined an adjective by 'The' intending that it would
+    apply to 'locked': but the adjective fails, for reasons.
+
+  >--> In <no text> you defined an adjective by 'The' intending that it would
+    apply to 'locked': but the adjective fails, for reasons.
+
+Problem PM_Negative issued from probe.w, line 85
+  >--> You wrote <no text>: but assertions about the initial state of play must
+    be positive, not negative, so 'The cat is an animal' is fine but not 'The
+    cat is not a container'. I have only very feeble powers of deduction -
+    sometimes the implications of a negative statement are obvious to a human
+    reader, but not to me.
+
+  >--> You wrote <no text>: but assertions about the initial state of play must
+    be positive, not negative, so 'The cat is an animal' is fine but not 'The
+    cat is not a container'. I have only very feeble powers of deduction -
+    sometimes the implications of a negative statement are obvious to a human
+    reader, but not to me.
+
+Problem PM_Negative issued from probe.w, line 86
+  >--> You wrote <no text>: again, assertions about the initial state of play
+    must be positive, not negative.
+
+  >--> You wrote <no text>: again, assertions about the initial state of play
+    must be positive, not negative.
+
+Problem PM_Unlocated issued from probe.w, line 87
+  >--> An unlocated problem, which quotes %1 as <no text>.
+
+  >--> An unlocated problem, which quotes %1 as <no text>.
+
+Problem PM_OnFile issued from probe.w, line 88
+  >--> A problem with the file some/folder/file.txt.
+
+  >--> A problem with the file some/folder/file.txt.
+
+[after traverse: problems=17 warnings=1 occurred=1 internal=0 latest=PM_OnFile]
+== located
+Problem PM_Located issued from probe.w, line 90
+  >--> Located at 'The banana is a fruit' (/probe-source.txt, line 1).
+
+  >--> Located at 'The banana is a fruit' (/probe-source.txt, line 1).
+
+Problem PM_Located issued from probe.w, line 90
+  >--> Located at 'A melon is here' (/probe-source.txt, line 1).
+
+  >--> Located at 'A melon is here' (/probe-source.txt, line 1).
+
+Problem PM_Located issued from probe.w, line 90
+ In Chapter 1 - The Start:
+
+ In Chapter 1 - The Start:
+
+  >--> Located at 'The kitchen is a room' (/probe-source.txt, line 5).
+
+  >--> Located at 'The kitchen is a room' (/probe-source.txt, line 5).
+
+Problem PM_Located issued from probe.w, line 90
+  >--> Located at 'The table is in the kitchen' (/probe-source.txt, line 5).
+
+  >--> Located at 'The table is in the kitchen' (/probe-source.txt, line 5).
+
+Problem PM_Located issued from probe.w, line 90
+ In Section 2 - Within:
+
+ In Section 2 - Within:
+
+  >--> Located at 'The pantry contains a very long and winding list of
+    provisions which goes on and on with a great many words in it, so that the
+    wrapping of problem messages can be seen at work over more than one line of
+    text' (/probe-source.txt, line 9).
+
+  >--> Located at 'The pantry contains a very long and winding list of
+    provisions which goes on and on with a great many words in it, so that the
+    wrapping of problem messages can be seen at work over more than one line of
+    text' (/probe-source.txt, line 9).
+
+Problem WM_Located issued from probe.w, line 91
+  >--> A warning here too.
+
+  >--> A warning here too.
+
+Problem PM_Located issued from probe.w, line 90
+ In Chapter 3 - Beyond:
+
+ In Chapter 3 - Beyond:
+
+  >--> Located at 'The cellar is dark' (/probe-source.txt, line 13).
+
+  >--> Located at 'The cellar is dark' (/probe-source.txt, line 13).
+
+Problem PM_Located issued from probe.w, line 90
+  >--> Located at 'Banana split' (/probe-source.txt, line 13).
+
+  >--> Located at 'Banana split' (/probe-source.txt, line 13).
+
+Problem PM_Located issued from probe.w, line 90
+ In Section 4 - Deeper:
+
+ In Section 4 - Deeper:
+
+  >--> Located at 'The vault is locked' (/probe-source.txt, line 17).
+
+  >--> Located at 'The vault is locked' (/probe-source.txt, line 17).
+
+== unlocated
+Problem PM_NoTree issued from probe.w, line 100
+  >--> No tree, so no location.
+
+  >--> No tree, so no location.
+
+== redirected stream
+Problem PM_Redirected issued from probe.w, line 110
+redirected: <  >--> This goes only to the redirected stream.
+>
+== redirected sentence
+Problem PM_Asserts issued from probe.w, line 120
+  >--> Quoting 'The banana is a fruit' (/probe-source.txt, line 1) (which
+    asserts that 'A melon is here' (/probe-source.txt, line 1) is/are 'The
+    kitchen is a room' (/probe-source.txt, line 5)), then 'A melon is here' (/probe-source.txt, line 1),
+    then <no text> and <no text>.
+
+  >--> Quoting 'The banana is a fruit' (/probe-source.txt, line 1) (which
+    asserts that 'A melon is here' (/probe-source.txt, line 1) is/are 'The
+    kitchen is a room' (/probe-source.txt, line 5)), then 'A melon is here' (/probe-source.txt, line 1),
+    then <no text> and <no text>.
+
+== files
+Problem PM_Files issued from probe.w, line 130
+  >--> See (, line 7) and (elsewhere/x.txt, line 12).
+
+  >--> See (, line 7) and (elsewhere/x.txt, line 12).
+
+Problem PM_Files issued from probe.w, line 131
+  >--> Now without abbreviation: (elsewhere/x.txt(no file), line 12), and 'Fed
+    text here' ((no file), line 1).
+
+  >--> Now without abbreviation: (elsewhere/x.txt(no file), line 12), and 'Fed
+    text here' ((no file), line 1).
+
+== truncation
+Problem PM_Long issued from probe.w, line 140
+  >--> Long: w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18
+    w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37
+    w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56
+    w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70 w71 w72 w73 w74 w75
+    w76 w77 w78 w79 w80 w81 w82 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94
+    w95 w96 w97 w98 w99. Long word: "abcdefghabcdefghabcdefghabcdefghab [...]
+    ghabcdefghabcdefghabcdefghabcdefgh".
+
+  >--> Long: w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18
+    w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37
+    w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56
+    w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70 w71 w72 w73 w74 w75
+    w76 w77 w78 w79 w80 w81 w82 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94
+    w95 w96 w97 w98 w99. Long word: "abcdefghabcdefghabcdefghabcdefghab [...]
+    ghabcdefghabcdefghabcdefghabcdefgh".
+
+within reason: 389 characters
+== from stream
+Problem PM_Stream issued from probe.w, line 150
+  >--> Text with %1 and tags, unexpanded.
+
+  >--> Text with %1 and tags, unexpanded.
+
+== annotations
+SENTENCE_NT'the banana is a fruit'{under: 'the banana is a fruit'}
+SENTENCE_NT'a melon is here'{under: 'the banana is a fruit'}
+SENTENCE_NT'the kitchen is a room'{under: 'chapter 1 - the start'}
+SENTENCE_NT'the table is in the kitchen'{under: 'chapter 1 - the start'}
+SENTENCE_NT'the pantry contains a very long and winding list of provisio'{under: 'section 2 - within'}
+SENTENCE_NT'the cellar is dark'{under: 'chapter 3 - beyond'}
+SENTENCE_NT'banana split'{under: 'chapter 3 - beyond'}
+SENTENCE_NT'the vault is locked'{under: 'section 4 - deeper'}
+[end: problems=32 warnings=2 occurred=1 internal=0 latest=PM_Stream]
+== banner
+<!-- BANNER BEGINS -->
+<table cellspacing="3" border="0" width="100%">
+    <tr id="surround0">
+        <td style="width:100%">
+            <!-- HEADING BEGINS -->
+            <div class="headingpanellayout headingpanelsucceeded">
+                <div class="headingtext">
+                    <span class="headingpaneltext">Report on Translation: Succeeded</span></div>
+                <div class="headingrubric">
+                    <span class="headingpanelrubric">Produced by BUILD(0)</span></div>
+            </div>
+            <!-- HEADING ENDS -->
+
+        </td>
+    </tr>
+</table>
+<!-- BANNER ENDS -->
+<!-- BANNER BEGINS -->
+<table cellspacing="3" border="0" width="100%">
+    <tr id="surround0">
+        <td style="width:100%">
+            <!-- HEADING BEGINS -->
+            <div class="headingpanellayout headingpanelfailed">
+                <div class="headingtext">
+                    <span class="headingpaneltext">Report on Translation: Failed</span></div>
+                <div class="headingrubric">
+                    <span class="headingpanelrubric">Produced by BUILD(0)</span></div>
+            </div>
+            <!-- HEADING ENDS -->
+
+        </td>
+    </tr>
+</table>
+<!-- BANNER ENDS -->
+== problems file
+  <p class="hang"><b>Problem.</b>  You wrote <no text>: but you cannot do that, because it is wrong.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  You wrote <no text>: again, you cannot do that.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  In The kitchen is a room, <b>bold</b> text and a <tag> & "quote"; 42 'scan-individual-phrase' (no nonterminal) wide ☃ text the kitchen is a room <span class="problemred">the kitchen is a room</span> 100% Ðnew para <i>it</i> <span class="x">sp</span> <font>f</font> <img src="y"> <a href="z">l</a> <B>B</B> <I>I</I> <em>em</em> end first only any%</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  subsequent only any, The kitchen is a room.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  You wrote <no text>, and in particular 'The': but the detail is wrong, and must be put right.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  You wrote <no text>: but this sentence is far too long to be read by anybody with a limited amount of patience, and it goes on, and on, and on: wrapping is needed here, at a width of eighty characters, and with an indentation of one level on the lines which follow the first one. ÐA note after a paragraph break, which is also long enough that it has to be wrapped onto a further line.</p>
+
+  <hr>
+<p class="hang"><b>Warning.</b>  Be warned: <span class="problemgreen">green <text></span>, <span class="problemgreen">the cellar is dark</span>, <span class="problemred">red</span>.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  Echoed.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  A problem in several paragraphs.</p>
+
+  <p class="in2">A continuation, with long form,</p>
+
+  <p>Another, with no arrow.</p>
+
+  <p halftightin3">A third.</p>
+
+  <p class="tightin3">A fourth.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  a lexical problem: <text generated internally>. This is a low-level problem happening when I am still reading in the source. Such problems sometimes arise because I have been told to read a source file which is not text at all.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  a lexical problem: zzz. with an explanation of its own</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  another: yyy.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  You gave as a definition 'The banana is a fruit' ð/probe-source.txtð/probe-source.txtð1ð: but the definition fails, and that is that.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  In <no text> you defined an adjective by 'The' intending that it would apply to 'locked': but the adjective fails, for reasons.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  You wrote <no text>: but assertions about the initial state of play must be positive, not negative, so 'The cat is an animal' is fine but not 'The cat is not a container'. I have only very feeble powers of deduction - sometimes the implications of a negative statement are obvious to a human reader, but not to me.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  You wrote <no text>: again, assertions about the initial state of play must be positive, not negative.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  An unlocated problem, which quotes %1 as <no text>.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  A problem with the file some/folder/file.txt.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  Located at 'The banana is a fruit' ð/probe-source.txtð/probe-source.txtð1ð.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  Located at 'A melon is here' ð/probe-source.txtð/probe-source.txtð1ð.</p>
+
+</p>
+<hr>
+ In Chapter 1 - The Start:</p>
+
+  <p class="hang"><b>Problem.</b>  Located at 'The kitchen is a room' ð/probe-source.txtð/probe-source.txtð5ð.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  Located at 'The table is in the kitchen' ð/probe-source.txtð/probe-source.txtð5ð.</p>
+
+</p>
+<hr>
+ In Section 2 - Within:</p>
+
+  <p class="hang"><b>Problem.</b>  Located at 'The pantry contains a very long and winding list of provisions which goes on and on with a great many words in it, so that the wrapping of problem messages can be seen at work over more than one line of text' ð/probe-source.txtð/probe-source.txtð9ð.</p>
+
+  <p class="hang"><b>Warning.</b>  A warning here too.</p>
+
+</p>
+<hr>
+ In Chapter 3 - Beyond:</p>
+
+  <p class="hang"><b>Problem.</b>  Located at 'The cellar is dark' ð/probe-source.txtð/probe-source.txtð13ð.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  Located at 'Banana split' ð/probe-source.txtð/probe-source.txtð13ð.</p>
+
+</p>
+<hr>
+ In Section 4 - Deeper:</p>
+
+  <p class="hang"><b>Problem.</b>  Located at 'The vault is locked' ð/probe-source.txtð/probe-source.txtð17ð.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  No tree, so no location.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  Quoting 'The banana is a fruit' ð/probe-source.txtð/probe-source.txtð1ð (which asserts that 'A melon is here' ð/probe-source.txtð/probe-source.txtð1ð is/are 'The kitchen is a room' ð/probe-source.txtð/probe-source.txtð5ð), then 'A melon is here' ð/probe-source.txtð/probe-source.txtð1ð, then <no text> and <no text>.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  See ððð7ð and ðelsewhere/x.txtðelsewhere/x.txtð12ð.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  Now without abbreviation: ðelsewhere/x.txt(no file)ðelsewhere/x.txt(no file)ð12ð, and 'Fed text here' ð(no file)ð(no file)ð1ð.</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  Long: w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70 w71 w72 w73 w74 w75 w76 w77 w78 w79 w80 w81 w82 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94 w95 w96 w97 w98 w99. Long word: "abcdefghabcdefghabcdefghabcdefghab [...] ghabcdefghabcdefghabcdefghabcdefgh".</p>
+
+  <hr>
+<p class="hang"><b>Problem.</b>  Text with %1 and <b>tags</b>, unexpanded.</p>
+
+
+</body>
+</html>
+== end
+exit=0

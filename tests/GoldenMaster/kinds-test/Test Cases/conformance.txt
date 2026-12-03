@@ -1,0 +1,16 @@
+new kind thing of object.
+new kind device of thing.
+new kind vehicle of thing.
+new unit length.
+
+number <= number.
+number <= real number.
+value <= number.
+object <= text.
+object <= thing.
+thing <= object.
+device <= thing.
+device <= object.
+
+list of devices <= thing.
+list of devices <= list of things.

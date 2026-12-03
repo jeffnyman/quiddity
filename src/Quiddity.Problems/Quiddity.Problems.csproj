@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Problems</RootNamespace>
+    <Description>Port of the problems module of Inform 7: the issuing of problem messages, as plain text and as HTML.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Problems.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Words\Quiddity.Words.csproj" />
+    <ProjectReference Include="..\Quiddity.Syntax\Quiddity.Syntax.csproj" />
+  </ItemGroup>
+
+</Project>

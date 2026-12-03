@@ -11,6 +11,11 @@
     <Project Path="src/Quiddity.Supervisor/Quiddity.Supervisor.csproj" />
     <Project Path="src/Quiddity.InbuildTool/Quiddity.InbuildTool.csproj" />
     <Project Path="src/Quiddity.Syntax/Quiddity.Syntax.csproj" />
+    <Project Path="src/Quiddity.Inflections/Quiddity.Inflections.csproj" />
+    <Project Path="src/Quiddity.Problems/Quiddity.Problems.csproj" />
+    <Project Path="src/Quiddity.Linguistics/Quiddity.Linguistics.csproj" />
+    <Project Path="src/Quiddity.Kinds/Quiddity.Kinds.csproj" />
+    <Project Path="src/Quiddity.Calculus/Quiddity.Calculus.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />
@@ -22,5 +27,10 @@
     <Project Path="tests/Quiddity.Pipeline.Tests/Quiddity.Pipeline.Tests.csproj" />
     <Project Path="tests/Quiddity.Supervisor.Tests/Quiddity.Supervisor.Tests.csproj" />
     <Project Path="tests/Quiddity.Syntax.Tests/Quiddity.Syntax.Tests.csproj" />
+    <Project Path="tests/Quiddity.Inflections.Tests/Quiddity.Inflections.Tests.csproj" />
+    <Project Path="tests/Quiddity.Problems.Tests/Quiddity.Problems.Tests.csproj" />
+    <Project Path="tests/Quiddity.Linguistics.Tests/Quiddity.Linguistics.Tests.csproj" />
+    <Project Path="tests/Quiddity.Kinds.Tests/Quiddity.Kinds.Tests.csproj" />
+    <Project Path="tests/Quiddity.Calculus.Tests/Quiddity.Calculus.Tests.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,23 @@
+Seek verb in: beth is a sailor
+    viability map of 'beth is a sailor':
+    -- is[1] -- -- 
+    Found usage, pass 1 tier 2: (beth) be(0) (a sailor)
+    Accepted as be(0) + ___ + ___
+Seek succeeded: VERB_NT'is' {verb 'be' 3p s act IS_TENSE +ve}
+
+Sentence subtree:
+    VERB_NT'is' {verb 'be' 3p s act IS_TENSE +ve}
+    UNPARSED_NOUN_NT'beth'
+    UNPARSED_NOUN_NT'sailor' {indefinite 'a' n/m/f nom/acc s}
+Seek verb in: a ming vase is carried by anna
+    viability map of 'a ming vase is carried by anna':
+    -- -- -- is[1] carried[1] -- -- 
+    Found usage, pass 1 tier 2: (a ming vase) be(0) (carried by anna)
+    Accepted as be(0) + carried by + ___
+Seek succeeded: VERB_NT'is carried by' {verb 'be' 3p s act IS_TENSE +ve} {prep1: carried by}
+
+Sentence subtree:
+    VERB_NT'is carried by' {verb 'be' 3p s act IS_TENSE +ve} {prep1: carried by}
+    UNPARSED_NOUN_NT'ming vase' {indefinite 'a' n/m/f nom/acc s}
+    RELATIONSHIP_NT'is carried by' {meaning: carries}
+        UNPARSED_NOUN_NT'anna'

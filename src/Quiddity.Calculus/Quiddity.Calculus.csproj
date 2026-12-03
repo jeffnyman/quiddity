@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Calculus</RootNamespace>
+    <Description>Port of the calculus module of Inform 7: unary and binary predicates, compilation schemas, and propositions in predicate calculus, with their binding, type-checking, simplification and construction from sentences.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Calculus.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Words\Quiddity.Words.csproj" />
+    <ProjectReference Include="..\Quiddity.Syntax\Quiddity.Syntax.csproj" />
+    <ProjectReference Include="..\Quiddity.Inflections\Quiddity.Inflections.csproj" />
+    <ProjectReference Include="..\Quiddity.Linguistics\Quiddity.Linguistics.csproj" />
+    <ProjectReference Include="..\Quiddity.Kinds\Quiddity.Kinds.csproj" />
+  </ItemGroup>
+
+</Project>

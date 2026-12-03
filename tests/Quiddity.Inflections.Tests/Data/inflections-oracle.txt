@@ -1,0 +1,2668 @@
+== Lcon
+id 0: 0 -> 0
+  29563: 0 3 2 1 1 13 6 1: f 3p p pass case13 CUSTOM2_TENSE -ve / 2551931: f acc CUSTOM2_TENSE / 1 0 1
+id 1: 32768 -> 1
+  62331: 1 3 2 1 1 13 6 1: f 3p p pass case13 CUSTOM2_TENSE -ve / 2551931: f acc CUSTOM2_TENSE / 1 0 1
+id 2: 65536 -> 2
+  95099: 2 3 2 1 1 13 6 1: f 3p p pass case13 CUSTOM2_TENSE -ve / 2551931: f acc CUSTOM2_TENSE / 1 0 1
+id 100: 3276800 -> 100
+  3306363: 100 3 2 1 1 13 6 1: f 3p p pass case13 CUSTOM2_TENSE -ve / 2551931: f acc CUSTOM2_TENSE / 1 0 1
+id 65535: 2147450880 -> 65535
+  2147480443: 65535 3 2 1 1 13 6 1: f 3p p pass case13 CUSTOM2_TENSE -ve / 2551931: f acc CUSTOM2_TENSE / 1 0 1
+id 131071: -32768 -> -1
+  -3205: 0 3 2 1 1 13 6 1: f 3p p pass case13 CUSTOM2_TENSE -ve / 2551931: f acc CUSTOM2_TENSE / 1 0 1
+id -1: -32768 -> -1
+  -3205: 0 3 2 1 1 13 6 1: f 3p p pass case13 CUSTOM2_TENSE -ve / 2551931: f acc CUSTOM2_TENSE / 1 0 1
+id -5: -163840 -> -5
+  -134277: -4 3 2 1 1 13 6 1: f 3p p pass case13 CUSTOM2_TENSE -ve / 2551931: f acc CUSTOM2_TENSE / 1 0 1
+set: 1p/2p/3p s/p
+set: 1p/2p/3p s + 1p/2p p
+set 13/38: 2p s WAS_TENSE + 1p s HADBEEN_TENSE + 2p s WAS_TENSE + 3p p HADBEEN_TENSE + 3p s CUSTOM2_TENSE + 2p s WILLBE_TENSE + 1p s WAS_TENSE + 1p p CUSTOM2_TENSE + 3p p CUSTOM2_TENSE + 1p s IS_TENSE + 1p s CUSTOM1_TENSE + 1p s CUSTOM2_TENSE + 3p s HADBEEN_TENSE
+set 19/69: f s +ve + m s +ve + m/f s -ve + f s +ve + m s -ve + m s +ve + m p +ve + n p +ve + m p +ve + f p -ve + m s +ve + n s +ve + f s +ve + f s -ve + n p +ve + f p +ve + f p +ve + n s -ve
+set 20/122: 3p pass case2 WAS_TENSE +ve + 2p act acc IS_TENSE -ve + 2p pass nom WAS_TENSE -ve + 3p pass acc IS_TENSE +ve + 2p act nom WAS_TENSE -ve + 3p/2p act nom HADBEEN_TENSE -ve + 3p act case2 CUSTOM1_TENSE -ve + 2p act nom IS_TENSE +ve + 2p act case2 WILLBE_TENSE -ve + 3p pass nom WAS_TENSE +ve + 3p act case2 IS_TENSE +ve + 2p pass acc WAS_TENSE +ve + 2p pass nom HASBEEN_TENSE +ve + 3p act nom CUSTOM2_TENSE +ve + 1p pass acc CUSTOM2_TENSE +ve + 1p pass acc CUSTOM2_TENSE +ve + 3p act case2 WILLBE_TENSE -ve + 3p pass nom IS_TENSE -ve + 2p pass acc WAS_TENSE +ve
+set 11/83: f 1p acc +ve + n 2p acc -ve + f 1p acc -ve + m 1p nom +ve + m 3p case2 -ve + f 3p acc +ve + f 3p acc -ve + n 2p acc -ve + n 3p acc +ve + m 2p case2 +ve + n 1p case2 +ve
+set 2/47: f 1p s act HADBEEN_TENSE + n 2p p pass WILLBE_TENSE
+set 14/45: HADBEEN_TENSE/CUSTOM1_TENSE f p act + m s act HADBEEN_TENSE + n p pass WAS_TENSE + m s pass WILLBE_TENSE + HADBEEN_TENSE/HASBEEN_TENSE m s act + n p pass CUSTOM2_TENSE + n s pass WILLBE_TENSE + m p act CUSTOM1_TENSE + f s act CUSTOM2_TENSE + n p act HASBEEN_TENSE + f p act HASBEEN_TENSE + n s pass WILLBE_TENSE
+set 18/37: f p HADBEEN_TENSE + m s CUSTOM1_TENSE + n p CUSTOM2_TENSE + f p CUSTOM2_TENSE + m p HASBEEN_TENSE + m p CUSTOM2_TENSE + n s HADBEEN_TENSE + f s WAS_TENSE + m s HADBEEN_TENSE + f p CUSTOM1_TENSE + f s IS_TENSE + m s HADBEEN_TENSE + n s WAS_TENSE + CUSTOM2_TENSE/CUSTOM1_TENSE n p + m s WAS_TENSE + f p CUSTOM2_TENSE + n p WILLBE_TENSE
+set 6/117: n p case2 CUSTOM2_TENSE -ve + f s case2 CUSTOM1_TENSE +ve + m s acc WAS_TENSE +ve + f s acc CUSTOM1_TENSE -ve + m p nom CUSTOM2_TENSE +ve + m s acc HASBEEN_TENSE +ve
+set 19/67: n 3p -ve + m 1p +ve + n 1p -ve + n 2p +ve + n 1p -ve + n 3p +ve + n 3p +ve + n 2p -ve + f 2p +ve + f 2p -ve + f 2p -ve + f 3p +ve + n 2p -ve + m 2p -ve + +ve/-ve m 2p + f 2p +ve + n 3p +ve + m 3p -ve
+set 24/80: case2 +ve + case2 -ve + acc +ve + acc -ve + nom -ve + acc -ve + acc +ve + case2 -ve + acc -ve + nom -ve + nom -ve + case2 +ve + acc +ve + nom +ve + nom +ve + case2 -ve + case2 -ve + case2 +ve + nom +ve + case2 -ve + nom +ve + nom +ve + nom -ve
+set 23/48: case2 HASBEEN_TENSE + acc CUSTOM1_TENSE + case2 IS_TENSE + acc WAS_TENSE + acc IS_TENSE + acc CUSTOM2_TENSE + acc HADBEEN_TENSE + acc HASBEEN_TENSE + acc CUSTOM1_TENSE + acc HASBEEN_TENSE + case2 CUSTOM1_TENSE + nom WAS_TENSE + nom WILLBE_TENSE + acc HADBEEN_TENSE + case2 IS_TENSE + case2 WAS_TENSE + case2 CUSTOM2_TENSE + case2 HADBEEN_TENSE + case2 CUSTOM1_TENSE + nom WAS_TENSE + nom HADBEEN_TENSE + case2 CUSTOM1_TENSE + nom HASBEEN_TENSE
+set 18/27: m 1p pass acc + f 1p act case2 + n 2p pass case2 + n 3p act case2 + f 1p pass case2 + n 2p pass case2 + n 3p act case2 + m 3p pass case2 + n 1p act case2 + nom/acc m 2p act + n 2p pass acc + f 3p act acc + n 1p act nom + m 3p pass acc + f 1p act acc + m 3p act acc + m 2p act acc
+set 1/67: f 2p -ve
+set 1/64: -ve
+set 12/16: acc + case2 + nom + acc + acc + nom + acc + case2 + nom + case2 + nom + case2
+set 18/120: pass acc IS_TENSE -ve + act nom HASBEEN_TENSE -ve + pass case2 WAS_TENSE -ve + pass case2 IS_TENSE +ve + act case2 HADBEEN_TENSE +ve + pass acc IS_TENSE +ve + pass case2 WILLBE_TENSE -ve + act case2 CUSTOM1_TENSE -ve + pass acc IS_TENSE -ve + act acc WAS_TENSE +ve + pass acc CUSTOM2_TENSE +ve + act case2 WILLBE_TENSE -ve + pass nom WAS_TENSE -ve + act acc HADBEEN_TENSE +ve + pass acc HASBEEN_TENSE -ve + pass case2 IS_TENSE +ve + pass case2 WAS_TENSE -ve + pass acc HADBEEN_TENSE -ve
+set 13/124: p act acc HASBEEN_TENSE +ve + s pass nom WAS_TENSE -ve + p pass nom CUSTOM2_TENSE +ve + s act case2 HADBEEN_TENSE -ve + s pass nom IS_TENSE +ve + p pass acc HASBEEN_TENSE -ve + p pass case2 CUSTOM2_TENSE -ve + s act case2 WAS_TENSE -ve + p act nom HASBEEN_TENSE -ve + s act nom CUSTOM1_TENSE +ve + p pass acc CUSTOM2_TENSE +ve + s pass acc WAS_TENSE -ve + s pass acc HASBEEN_TENSE +ve
+set 11/28: s pass nom + s act case2 + s act case2 + s pass case2 + p act acc + p act nom + p act acc + s pass case2 + s act nom + s pass nom + p pass nom
+set 19/126: 1p p act nom IS_TENSE -ve + 2p p act nom IS_TENSE +ve + 1p p pass acc WILLBE_TENSE -ve + 2p s act nom WILLBE_TENSE +ve + 1p s act acc WILLBE_TENSE +ve + 3p s act case2 HASBEEN_TENSE -ve + IS_TENSE/CUSTOM1_TENSE 1p s act acc +ve + 3p s act acc CUSTOM1_TENSE -ve + 1p s pass acc WILLBE_TENSE -ve + 1p s act acc IS_TENSE -ve + 3p p pass case2 CUSTOM2_TENSE +ve + 2p p pass nom IS_TENSE +ve + 2p s act nom CUSTOM1_TENSE -ve + 3p p pass acc WAS_TENSE +ve + 3p p pass case2 CUSTOM1_TENSE +ve
+set 9/5: m p + m s + n s + n s + f s + n s + m p + f p + m p
+set 16/127: n 3p p act acc CUSTOM2_TENSE -ve + 2p/3p f p act acc CUSTOM1_TENSE -ve + f 3p p pass acc HASBEEN_TENSE -ve + f 3p s pass case2 WAS_TENSE -ve + HASBEEN_TENSE/CUSTOM2_TENSE f 1p s pass case2 +ve + f 3p s act case2 IS_TENSE -ve + n 2p s act acc CUSTOM2_TENSE -ve + m 3p s pass acc WAS_TENSE -ve + n 2p p pass case2 HASBEEN_TENSE -ve + m 3p p pass case2 IS_TENSE +ve + f 2p s act case2 CUSTOM1_TENSE +ve + m 1p p act nom WAS_TENSE -ve + m 3p p pass nom CUSTOM1_TENSE +ve + m 2p s act nom WILLBE_TENSE +ve
+set 17/127: m 2p p act nom WAS_TENSE +ve + f 3p s act acc IS_TENSE +ve + f 1p p act acc IS_TENSE -ve + n 2p s pass acc CUSTOM2_TENSE -ve + n 1p p pass case2 CUSTOM2_TENSE -ve + n 3p s act acc IS_TENSE -ve + n 1p p pass acc WAS_TENSE +ve + m 1p s pass nom CUSTOM1_TENSE -ve + WILLBE_TENSE/HASBEEN_TENSE m 1p s pass acc +ve + f 1p p act case2 HADBEEN_TENSE +ve + f 1p s pass acc IS_TENSE +ve + n 2p p act nom IS_TENSE -ve + f 2p p act nom CUSTOM1_TENSE -ve + f 2p p pass nom HADBEEN_TENSE +ve + m 2p s pass acc HADBEEN_TENSE +ve + f 3p s act acc WILLBE_TENSE -ve
+set 7/127: n 3p p pass nom CUSTOM1_TENSE +ve + m 3p p act case2 CUSTOM1_TENSE -ve + m 1p s act acc CUSTOM2_TENSE +ve + f 3p s pass acc WILLBE_TENSE +ve + m 3p s pass acc HADBEEN_TENSE -ve + n 1p s pass acc HADBEEN_TENSE +ve + f 2p p act nom IS_TENSE -ve
+set 8/127: f 1p p pass nom WAS_TENSE +ve + m 2p p act nom IS_TENSE +ve + n 2p s act nom WILLBE_TENSE +ve + f 2p p act case2 IS_TENSE +ve + f 1p s pass nom HASBEEN_TENSE -ve + n 2p p act acc WILLBE_TENSE -ve + f 2p p act acc CUSTOM2_TENSE -ve + m 1p p pass nom HADBEEN_TENSE +ve
+set 2/127: f 2p p pass acc CUSTOM2_TENSE -ve + m 3p s pass nom CUSTOM1_TENSE -ve
+set 3/127: f 1p p act nom CUSTOM2_TENSE -ve + n 1p s act nom CUSTOM1_TENSE -ve + n 1p s act nom HADBEEN_TENSE +ve
+set 12/127: m 3p s act nom CUSTOM2_TENSE +ve + f 3p s pass nom CUSTOM1_TENSE +ve + m 2p p act acc WILLBE_TENSE +ve + n 1p s act case2 WAS_TENSE -ve + n 1p s act nom HASBEEN_TENSE -ve + n 1p p act nom CUSTOM1_TENSE +ve + n 1p s pass acc WAS_TENSE +ve + m 3p p act case2 IS_TENSE +ve + f 3p p act case2 WAS_TENSE +ve + f 3p p pass acc HASBEEN_TENSE -ve + m 1p p pass acc CUSTOM1_TENSE +ve + f 2p p act case2 HASBEEN_TENSE -ve
+set 17/127: f 1p s pass nom IS_TENSE +ve + act/pass n 2p p acc WILLBE_TENSE -ve + m 3p s pass acc CUSTOM2_TENSE -ve + n 3p p act case2 WILLBE_TENSE +ve + n 1p s act acc WILLBE_TENSE -ve + n 1p p act nom CUSTOM1_TENSE +ve + n 3p s pass acc CUSTOM1_TENSE +ve + m 2p s act nom HADBEEN_TENSE -ve + m 3p s act nom WILLBE_TENSE +ve + 2p/3p f p pass acc IS_TENSE +ve + f 1p p pass case2 WILLBE_TENSE +ve + HADBEEN_TENSE/HASBEEN_TENSE f 1p s act nom -ve + f 1p p act acc HASBEEN_TENSE +ve + f 3p s act nom WAS_TENSE -ve
+set 21/127: f 2p p act case2 CUSTOM2_TENSE +ve + f 3p p act nom CUSTOM2_TENSE -ve + m 2p s pass case2 WILLBE_TENSE +ve + n 1p p act nom WILLBE_TENSE -ve + act/pass f 3p p acc WAS_TENSE +ve + n 1p s pass acc HADBEEN_TENSE +ve + n 1p p pass nom CUSTOM2_TENSE -ve + n 1p p act case2 CUSTOM1_TENSE -ve + m 1p p act case2 WAS_TENSE +ve + f 2p s act case2 IS_TENSE +ve + f 2p s act case2 CUSTOM1_TENSE -ve + m 2p p pass acc CUSTOM2_TENSE -ve + f 3p p pass acc CUSTOM1_TENSE +ve + f 1p p act acc HADBEEN_TENSE +ve + m 3p s pass nom HADBEEN_TENSE -ve + n 2p s pass case2 CUSTOM1_TENSE -ve + m 2p p act nom IS_TENSE +ve + n 2p p act acc WILLBE_TENSE +ve + m 3p p act nom IS_TENSE -ve + n 3p p pass nom CUSTOM1_TENSE +ve
+set 22/127: f 1p p pass nom HADBEEN_TENSE -ve + n 2p s act acc HASBEEN_TENSE +ve + m 1p p pass case2 WILLBE_TENSE +ve + m 1p s act case2 CUSTOM2_TENSE +ve + n 1p p act nom CUSTOM1_TENSE +ve + f 1p p act case2 WAS_TENSE +ve + f 2p s pass nom CUSTOM1_TENSE +ve + f 2p s pass case2 CUSTOM2_TENSE -ve + n 1p s act case2 IS_TENSE +ve + f 3p p pass nom HASBEEN_TENSE -ve + n 1p s pass acc CUSTOM1_TENSE -ve + n 1p p pass acc IS_TENSE -ve + n 2p s pass nom CUSTOM2_TENSE -ve + f 2p s act case2 CUSTOM1_TENSE -ve + f 3p s pass case2 HASBEEN_TENSE -ve + n 3p p act acc WILLBE_TENSE +ve + m 2p p act case2 IS_TENSE +ve + m 3p s pass nom WILLBE_TENSE +ve + n 1p s pass case2 WAS_TENSE -ve + n 3p s act case2 IS_TENSE -ve + f 1p s act case2 HASBEEN_TENSE -ve + f 2p p act acc CUSTOM2_TENSE +ve
+set 7/127: n 1p s pass nom WAS_TENSE -ve + m 1p s pass acc CUSTOM1_TENSE -ve + n 3p s act nom WAS_TENSE -ve + f 2p p act nom WILLBE_TENSE -ve + m 3p p pass case2 CUSTOM2_TENSE -ve + n 2p p pass acc IS_TENSE -ve + m 3p p act case2 IS_TENSE +ve
+set 3/127: f 1p s pass case2 WAS_TENSE +ve + n 2p p act acc WAS_TENSE -ve + m 2p s act case2 WILLBE_TENSE -ve
+set 17/127: n 2p p pass acc WAS_TENSE +ve + f 2p p pass acc HADBEEN_TENSE +ve + m 1p s act acc CUSTOM2_TENSE +ve + f 3p s act nom HADBEEN_TENSE -ve + n 3p s pass case2 CUSTOM2_TENSE -ve + m 3p p pass case2 WAS_TENSE -ve + m 3p p act nom IS_TENSE -ve + m 3p s pass nom WILLBE_TENSE -ve + f 2p p act case2 WILLBE_TENSE -ve + m 2p s act nom WAS_TENSE -ve + f 2p s pass acc HASBEEN_TENSE +ve + m 1p s act case2 HADBEEN_TENSE +ve + n 3p s act acc HADBEEN_TENSE +ve + f 2p p pass case2 HASBEEN_TENSE +ve + n 3p p act case2 WAS_TENSE +ve + n 3p p pass nom IS_TENSE -ve + n 3p s act case2 WILLBE_TENSE +ve
+set 21/127: n 2p p act acc HADBEEN_TENSE +ve + f 2p s pass nom CUSTOM2_TENSE -ve + m 3p s act acc CUSTOM2_TENSE +ve + m 3p p pass acc WAS_TENSE +ve + n 3p s act nom WAS_TENSE +ve + f 1p p pass acc CUSTOM2_TENSE +ve + f 1p p pass case2 WAS_TENSE +ve + n 2p s pass acc WAS_TENSE +ve + m 1p s pass acc WAS_TENSE -ve + m 1p p act nom CUSTOM1_TENSE +ve + f 3p s pass case2 CUSTOM2_TENSE +ve + f 1p p act acc CUSTOM1_TENSE -ve + m 2p s pass case2 CUSTOM2_TENSE -ve + n 2p s pass case2 WAS_TENSE -ve + f 1p s pass acc HADBEEN_TENSE -ve + f 2p s act nom WILLBE_TENSE -ve + n 1p s pass nom WAS_TENSE +ve + m 1p s act nom HASBEEN_TENSE +ve + n 2p s pass nom HADBEEN_TENSE -ve + f 3p p act case2 WAS_TENSE +ve + f 1p s act acc HASBEEN_TENSE +ve
+set 3/127: m 1p s act nom IS_TENSE +ve + n 1p p pass case2 HASBEEN_TENSE +ve + m 3p s pass acc WAS_TENSE -ve
+set 4/127: m 2p s pass case2 HADBEEN_TENSE +ve + f 3p s act acc CUSTOM2_TENSE +ve + m 1p s pass nom HADBEEN_TENSE +ve + n 1p s pass case2 IS_TENSE -ve
+set 18/127: n 3p s pass nom HADBEEN_TENSE -ve + f 2p s act nom WILLBE_TENSE -ve + n 1p s act acc HADBEEN_TENSE -ve + m 3p s act case2 HADBEEN_TENSE -ve + m 3p p act nom HASBEEN_TENSE +ve + m 2p p act acc HADBEEN_TENSE -ve + m 1p s pass nom CUSTOM1_TENSE -ve + n 2p s pass case2 CUSTOM1_TENSE +ve + n 2p s act nom HADBEEN_TENSE -ve + m 3p p pass case2 IS_TENSE +ve + n 2p s act acc WAS_TENSE +ve + m 3p s pass acc HASBEEN_TENSE +ve + n 2p p pass case2 HADBEEN_TENSE -ve + m 1p s pass nom HASBEEN_TENSE +ve + m 3p p pass acc IS_TENSE -ve + f 3p s act nom CUSTOM2_TENSE -ve + m 2p p pass nom CUSTOM1_TENSE -ve + n 2p s act case2 WILLBE_TENSE -ve
+set 21/127: n 3p s pass case2 CUSTOM1_TENSE -ve + f 3p s pass case2 HASBEEN_TENSE +ve + f 3p p act nom IS_TENSE +ve + m 1p s act acc CUSTOM2_TENSE -ve + n 3p p act case2 WAS_TENSE -ve + m 1p s act nom WILLBE_TENSE +ve + m 3p p act nom CUSTOM2_TENSE -ve + n 2p p pass acc IS_TENSE -ve + m 3p s pass nom HASBEEN_TENSE -ve + f 2p s pass case2 HADBEEN_TENSE +ve + f 2p p act acc WILLBE_TENSE +ve + m 2p p act nom HASBEEN_TENSE -ve + n 3p s pass case2 WILLBE_TENSE +ve + m 2p p pass nom HADBEEN_TENSE +ve + n 3p s pass acc HADBEEN_TENSE +ve + n 2p s act acc IS_TENSE +ve + f 3p p act acc WILLBE_TENSE -ve + m 3p p act acc WAS_TENSE -ve + m 2p s act acc HASBEEN_TENSE +ve + m 2p s act case2 IS_TENSE -ve + f 1p p act nom HASBEEN_TENSE +ve
+set 20/127: m 3p p act acc WILLBE_TENSE +ve + m 1p s act acc HASBEEN_TENSE +ve + n 2p s act nom CUSTOM2_TENSE +ve + n 2p p pass nom WAS_TENSE +ve + 2p/3p n s act acc CUSTOM1_TENSE +ve + f 1p s pass nom CUSTOM1_TENSE +ve + m 2p s pass nom WILLBE_TENSE -ve + acc/case2 n 2p p pass WILLBE_TENSE +ve + f 3p p pass acc WILLBE_TENSE +ve + f 3p s pass nom HADBEEN_TENSE +ve + m 3p p act nom IS_TENSE +ve + f 2p s act acc IS_TENSE +ve + m 1p s act acc IS_TENSE -ve + m 3p s act nom HADBEEN_TENSE +ve + n 1p p pass acc CUSTOM2_TENSE +ve + m 2p s pass case2 CUSTOM2_TENSE +ve + f 3p s act acc IS_TENSE -ve + f 1p s pass case2 CUSTOM1_TENSE -ve
+set 9/127: nom/acc n 2p s act CUSTOM1_TENSE -ve + n 1p s pass acc HADBEEN_TENSE -ve + f 1p s pass nom CUSTOM2_TENSE +ve + f 3p p act nom CUSTOM1_TENSE -ve + f 1p s act case2 CUSTOM1_TENSE -ve + n 2p p pass case2 WAS_TENSE +ve + n 3p p pass acc CUSTOM1_TENSE +ve + f 2p p pass nom HASBEEN_TENSE +ve
+== Plurals
+person --> persons (1) persons [1]
+man --> men (1) men [1]
+woman --> women (1) women [1]
+child --> children (1) children [1]
+ox --> oxen (1) oxen [1]
+mouse --> mice (1) mice [1]
+louse --> lice (1) lice [1]
+goose --> geese (1) geese [1]
+foot --> feet (1) feet [1]
+tooth --> teeth (1) teeth [1]
+die --> dies (1) dies [1]
+penny --> pennies (1) pennies [1]
+dwarf --> dwarves (1) dwarves [1]
+roof --> roofs (1) roofs [1]
+scarf --> scarves (1) scarves [1]
+leaf --> leaves (1) leaves [1]
+knife --> knives (1) knives [1]
+wife --> wives (1) wives [1]
+life --> lives (1) lives [1]
+thief --> thiefs (1) thiefs [1]
+half --> halves (1) halves [1]
+calf --> calves (1) calves [1]
+hoof --> hoofs (1) hoofs [1]
+proof --> proofs (1) proofs [1]
+chief --> chiefs (1) chiefs [1]
+box --> boxes (1) boxes [1]
+fox --> foxes (1) foxes [1]
+church --> churches (1) churches [1]
+bus --> buses (1) buses [1]
+gas --> gases (1) gases [1]
+quiz --> quizes (1) quizes [1]
+buzz --> buzzes (1) buzzes [1]
+kiss --> kisses (1) kisses [1]
+dish --> dishes (1) dishes [1]
+watch --> watches (1) watches [1]
+match --> matches (1) matches [1]
+city --> cities (1) cities [1]
+day --> days (1) days [1]
+boy --> boys (1) boys [1]
+toy --> toys (1) toys [1]
+lady --> ladies (1) ladies [1]
+fly --> flies (1) flies [1]
+key --> keys (1) keys [1]
+monkey --> monkeys (1) monkeys [1]
+jockey --> jockeys (1) jockeys [1]
+soliloquy --> soliloquies (1) soliloquies [1]
+army --> armies (1) armies [1]
+potato --> potatoes (1) potatoes [1]
+tomato --> tomatoes (1) tomatoes [1]
+hero --> heroes (1) heroes [1]
+echo --> echoes (1) echoes [1]
+photo --> photos (1) photos [1]
+piano --> pianoes (1) pianoes [1]
+solo --> solos (1) solos [1]
+zero --> zeroes (1) zeroes [1]
+radio --> radios (1) radios [1]
+studio --> studios (1) studios [1]
+kangaroo --> kangaroos (1) kangaroos [1]
+cactus --> cactuses (1) cactuses [1]
+fungus --> funguses (1) funguses [1]
+nucleus --> nucleuses (1) nucleuses [1]
+radius --> radiuses (1) radiuses [1]
+stimulus --> stimuluses (1) stimuluses [1]
+syllabus --> syllabuses (1) syllabuses [1]
+octopus --> octopuses (1) octopuses [1]
+virus --> viruses (1) viruses [1]
+genus --> genuses (1) genuses [1]
+opus --> opuses (1) opuses [1]
+corpus --> corpuses (1) corpuses [1]
+analysis --> analyses (1) analyses [1]
+basis --> bases (1) bases [1]
+crisis --> crises (1) crises [1]
+thesis --> theses (1) theses [1]
+axis --> axes (1) axes [1]
+oasis --> oases (1) oases [1]
+phenomenon --> phenomena (1) phenomena [1]
+criterion --> criteria (1) criteria [1]
+automaton --> automatons (1) automatons [1]
+alumna --> alumnae (1) alumnae [1]
+larva --> larvas (1) larvas [1]
+formula --> formulas (1) formulas [1]
+antenna --> antennas (1) antennas [1]
+nebula --> nebulas (1) nebulas [1]
+vertebra --> vertebrae (1) vertebrae [1]
+index --> indexes (1) indexes [1]
+appendix --> appendixes (1) appendixes [1]
+matrix --> matrixes (1) matrixes [1]
+vertex --> vertexes (1) vertexes [1]
+apex --> apexes (1) apexes [1]
+bureau --> bureaus (1) bureaus [1]
+chateau --> chateaus (1) chateaus [1]
+plateau --> plateaus (1) plateaus [1]
+tableau --> tableaus (1) tableaus [1]
+cherub --> cherubs (1) cherubs [1]
+seraph --> seraphs (1) seraphs [1]
+kibbutz --> kibbutzs (1) kibbutzs [1]
+sheep --> sheep (1) sheep [1]
+deer --> deer (1) deer [1]
+fish --> fish (1) fish [1]
+moose --> mooses (1) mooses [1]
+series --> series (1) series [1]
+species --> species (1) species [1]
+aircraft --> aircrafts (1) aircrafts [1]
+offspring --> offsprings (1) offsprings [1]
+he --> they (1) they [1]
+she --> they (1) they [1]
+it --> they (1) they [1]
+they --> they (1) they [1]
+i --> we (1) we [1]
+you --> you (1) you [1]
+we --> wes (1) wes [1]
+me --> us (1) us [1]
+him --> them (1) them [1]
+her --> them (1) them [1]
+us --> uses (1) uses [1]
+them --> them (1) them [1]
+myself --> ourselves (1) ourselves [1]
+yourself --> yourself (1) yourself [1]
+himself --> themselves (1) themselves [1]
+herself --> themselves (1) themselves [1]
+itself --> themselves (1) themselves [1]
+brother-in-law --> brother-in-laws (1) brother-in-laws [1]
+passer-by --> passer-bies (1) passer-bies [1]
+attorney-general --> attorney-generals (1) attorney-generals [1]
+datum --> data (1) data [1]
+medium --> mediums (1) mediums [1]
+memorandum --> memorandums (1) memorandums [1]
+bacterium --> bacteria (1) bacteria [1]
+curriculum --> curriculums (1) curriculums [1]
+stadium --> stadiums (1) stadiums [1]
+seraphim --> seraphims (1) seraphims [1]
+cello --> celloes (1) celloes [1]
+concerto --> concertoes (1) concertoes [1]
+libretto --> librettoes (1) librettoes [1]
+tempo --> tempos (1) tempos [1]
+money --> moneys (1) moneys [1]
+mongoose --> mongooses (1) mongooses [1]
+talisman --> talismen (1) talismen [1]
+human --> humans (1) humans [1]
+german --> germen (1) germen [1]
+roman --> romen (1) romen [1]
+cow --> cows (1) cows [1]
+sow --> sows (1) sows [1]
+englishman --> englishmen (1) englishmen [1]
+frenchman --> frenchmen (1) frenchmen [1]
+spoonful --> spoonfuls (1) spoonfuls [1]
+hertz --> hertzs (1) hertzs [1]
+waltz --> waltzs (1) waltzs [1]
+blitz --> blitzs (1) blitzs [1]
+unesco --> unescoes (1) unescoes [1]
+tv --> tvs (1) tvs [1]
+dvd --> dvds (1) dvds [1]
+x-ray --> x-rays (1) x-rays [1]
+== Articles
+hour --> an hour
+honest --> a honest
+honor --> an honor
+heir --> an heir
+herb --> a herb
+house --> a house
+unicorn --> a unicorn
+university --> a university
+union --> a union
+unit --> a unit
+uniform --> a uniform
+umbrella --> an umbrella
+usher --> an usher
+european --> a european
+ewe --> a ewe
+euro --> a euro
+one --> a one
+one-way --> a one-way
+once --> a once
+apple --> an apple
+egg --> an egg
+ice --> an ice
+orange --> an orange
+ox --> an ox
+fbi --> an fbi
+mp --> a mp
+un --> an un
+unesco --> a unesco
+nato --> a nato
+x-ray --> an x-ray
+led --> a led
+html --> a html
+sql --> a sql
+yttrium --> an yttrium
+ytterbium --> an ytterbium
+yellow --> a yellow
+ypsilon --> an ypsilon
+eight --> an eight
+eleven --> an eleven
+eighteen --> an eighteen
+8-ball --> a 8-ball
+11th --> a 11th
+18th --> a 18th
+uranium --> a uranium
+unanimous --> a unanimous
+useless --> a useless
+upper --> an upper
+utopia --> a utopia
+uvula --> a uvula
+historic --> a historic
+hotel --> a hotel
+hymn --> a hymn
+yeoman --> a yeoman
+== Adjectives
+big --> bigger than, biggest, bigness
+small --> smaller than, smallest, smallness
+tall --> taller than, tallest, tallness
+short --> shorter than, shortest, shortness
+happy --> happier than, happiest, happiness
+steely --> steelier than, steeliest, steeliness
+red --> reer than, reest, redness
+good --> better than, best, goodness
+bad --> worse than, worst, badness
+far --> farther than, farthest, farness
+little --> littler than, littlest, littleness
+many --> manier than, maniest, maniness
+early --> earlier than, earliest, earliness
+late --> later than, latest, lateness
+heavy --> heavier than, heaviest, heaviness
+pretty --> prettier than, prettiest, prettiness
+simple --> simpler than, simplest, simpleness
+gentle --> gentler than, gentlest, gentleness
+able --> abler than, ablest, ableness
+noble --> nobler than, noblest, nobleness
+clever --> cleverer than, cleverest, cleverness
+dry --> drier than, driest, driness
+shy --> shier than, shiest, shiness
+sly --> slier than, sliest, sliness
+wet --> weter than, wetest, wetness
+thin --> thinner than, thinnest, thinness
+fat --> fatter than, fattest, fatness
+hot --> hotter than, hottest, hotness
+cold --> colder than, coldest, coldness
+blue --> bluer than, bluest, blueness
+grey --> greyer than, greyest, greyness
+grey-green --> grey-greener than, grey-greenest, grey-greenness
+beautiful --> beautifuler than, beautifulest, beautifulness
+interesting --> interestinger than, interestingest, interestingness
+famous --> famouser than, famousest, famousness
+important --> importanter than, importantest, importantness
+open --> openner than, opennest, openness
+closed --> closeer than, closeest, closedness
+lit --> litter than, littest, litness
+"quoted text" big --> some-long-texter than, some-long-textest, some-long-textness
+== Participles
+turning --> turned
+running --> run
+going --> gone
+seeing --> seen
+being --> beed
+having --> haved
+doing --> done
+taking --> taken
+dying --> died
+lying --> lied
+tying --> tied
+panicking --> panicked
+picnicking --> picnicked
+stopping --> stopped
+hopping --> hopped
+hoping --> hoped
+beginning --> beginned
+visiting --> visited
+entering --> entered
+singing --> sung
+bringing --> brought
+thinking --> thought
+fleeing --> fled
+seeing --> seen
+agreeing --> agreeed
+turning away from --> turned away from (3)
+the turning point --> the thetheturned point (3)
+"going" home -->  (0)
+carefully opening the door --> carefully carefullycarefullyopened the door (4)
+nothing at all --> nothed at all (3)
+keep running --> keep keepkeeprunned (2)
+== Dictionary
+plurals of person (-): <people>#0 <peoples>#4 <persons>
+plurals of person (L): <people>#0 <persons>#1 <peoples>#4 <person>
+plurals of dwarf (-): <dwarves>#2 <dwarves>
+plurals of wicker basket (-): <wicker baskets of doom>#3 <wicker baskets>
+plurals of large wicker basket (-): <large wicker baskets>
+plurals of tall man (-): <tall men>
+plurals of "quoted" (-): <some-long-text>
+plurals of box of "quoted" (-): <box of some-long-text>
+== Clusters
+added 4
+added 3
+added 1
+  person: 1 n0 g1 - [1]
+  people: 17 n1 g1 - [1]
+  peoples: 17 n1 g1 - [1]
+  persons: 17 n1 g1 - [1]
+  dwarf: 2 n0 g2 L [2]
+  dwarvess: 18 n1 g2 L [1]
+  dwarfs: 18 n1 g2 L [1]
+  tall man: 19 n1 g3 - [1 1]
+get_form: person / people
+in L: dwarf / dwarvess
+general: dwarf / people / tall man / 
+  person: 1 n0 g1 - [1]
+  peoplezs: 17 n1 g1 L [1]
+  peoples: 17 n1 g1 - [1]
+  persons: 17 n1 g1 - [1]
+  dwarf: 2 n0 g2 L [2]
+  dwarvess: 18 n1 g2 L [1]
+  dwarfs: 18 n1 g2 L [1]
+  tall man: 19 n1 g3 - [1 1]
+  goose: 1 n0 g1 - [1]
+  geese: 17 n1 g1 - [1]
+  big: 1 n0 g1 - [1]
+  grand old: 1 n0 g1 L [1 1]
+  grand old: 2 n0 g2 L [1 1]
+  grandgrand olds: 17 n1 g1 L [1 1]
+  grandgrand olds: 18 n1 g2 L [1 1]
+== Declensions
+person g1 n0: 1 [1] 65 [1] -- nominative: the person, accusative: the person
+person g1 n1: 17 [1] 81 [1] -- nominative: the person, accusative: the person
+person g2 n0: 2 [1] 66 [1] -- nominative: the person, accusative: the person
+person g2 n1: 18 [1] 82 [1] -- nominative: the person, accusative: the person
+person g3 n0: 3 [1] 67 [1] -- nominative: the person, accusative: the person
+person g3 n1: 19 [1] 83 [1] -- nominative: the person, accusative: the person
+goose g1 n0: 1 [1] 65 [1] -- nominative: the goose, accusative: the goose
+goose g1 n1: 17 [1] 81 [1] -- nominative: the goose, accusative: the goose
+goose g2 n0: 2 [1] 66 [1] -- nominative: the goose, accusative: the goose
+goose g2 n1: 18 [1] 82 [1] -- nominative: the goose, accusative: the goose
+goose g3 n0: 3 [1] 67 [1] -- nominative: the goose, accusative: the goose
+goose g3 n1: 19 [1] 83 [1] -- nominative: the goose, accusative: the goose
+scarf g1 n0: 1 [2] 65 [2] -- nominative: the scarf, accusative: the scarf
+scarf g1 n1: 17 [2] 81 [2] -- nominative: the scarf, accusative: the scarf
+scarf g2 n0: 2 [2] 66 [2] -- nominative: the scarf, accusative: the scarf
+scarf g2 n1: 18 [2] 82 [2] -- nominative: the scarf, accusative: the scarf
+scarf g3 n0: 3 [2] 67 [2] -- nominative: the scarf, accusative: the scarf
+scarf g3 n1: 19 [2] 83 [2] -- nominative: the scarf, accusative: the scarf
+calf g1 n0: 1 [2] 65 [2] -- nominative: the calf, accusative: the calf
+calf g1 n1: 17 [2] 81 [2] -- nominative: the calf, accusative: the calf
+calf g2 n0: 2 [2] 66 [2] -- nominative: the calf, accusative: the calf
+calf g2 n1: 18 [2] 82 [2] -- nominative: the calf, accusative: the calf
+calf g3 n0: 3 [2] 67 [2] -- nominative: the calf, accusative: the calf
+calf g3 n1: 19 [2] 83 [2] -- nominative: the calf, accusative: the calf
+bus g1 n0: 1 [3] 65 [3] -- nominative: the bus, accusative: the bus
+bus g1 n1: 17 [3] 81 [3] -- nominative: the bus, accusative: the bus
+bus g2 n0: 2 [3] 66 [3] -- nominative: the bus, accusative: the bus
+bus g2 n1: 18 [3] 82 [3] -- nominative: the bus, accusative: the bus
+bus g3 n0: 3 [3] 67 [3] -- nominative: the bus, accusative: the bus
+bus g3 n1: 19 [3] 83 [3] -- nominative: the bus, accusative: the bus
+match g1 n0: 1 [3] 65 [3] -- nominative: the match, accusative: the match
+match g1 n1: 17 [3] 81 [3] -- nominative: the match, accusative: the match
+match g2 n0: 2 [3] 66 [3] -- nominative: the match, accusative: the match
+match g2 n1: 18 [3] 82 [3] -- nominative: the match, accusative: the match
+match g3 n0: 3 [3] 67 [3] -- nominative: the match, accusative: the match
+match g3 n1: 19 [3] 83 [3] -- nominative: the match, accusative: the match
+key g1 n0: 1 [4] 65 [4] -- nominative: the key, accusative: the key
+key g1 n1: 17 [4] 81 [4] -- nominative: the key, accusative: the key
+key g2 n0: 2 [4] 66 [4] -- nominative: the key, accusative: the key
+key g2 n1: 18 [4] 82 [4] -- nominative: the key, accusative: the key
+key g3 n0: 3 [4] 67 [4] -- nominative: the key, accusative: the key
+key g3 n1: 19 [4] 83 [4] -- nominative: the key, accusative: the key
+hero g1 n0: 1 [5] 65 [5] -- nominative: the hero, accusative: the hero
+hero g1 n1: 17 [5] 81 [5] -- nominative: the hero, accusative: the hero
+hero g2 n0: 2 [5] 66 [5] -- nominative: the hero, accusative: the hero
+hero g2 n1: 18 [5] 82 [5] -- nominative: the hero, accusative: the hero
+hero g3 n0: 3 [5] 67 [5] -- nominative: the hero, accusative: the hero
+hero g3 n1: 19 [5] 83 [5] -- nominative: the hero, accusative: the hero
+studio g1 n0: 1 [5] 65 [5] -- nominative: the studio, accusative: the studio
+studio g1 n1: 17 [5] 81 [5] -- nominative: the studio, accusative: the studio
+studio g2 n0: 2 [5] 66 [5] -- nominative: the studio, accusative: the studio
+studio g2 n1: 18 [5] 82 [5] -- nominative: the studio, accusative: the studio
+studio g3 n0: 3 [5] 67 [5] -- nominative: the studio, accusative: the studio
+studio g3 n1: 19 [5] 83 [5] -- nominative: the studio, accusative: the studio
+syllabus g1 n0: 1 [6] 65 [6] -- nominative: the syllabus, accusative: the syllabus
+syllabus g1 n1: 17 [6] 81 [6] -- nominative: the syllabus, accusative: the syllabus
+syllabus g2 n0: 2 [6] 66 [6] -- nominative: the syllabus, accusative: the syllabus
+syllabus g2 n1: 18 [6] 82 [6] -- nominative: the syllabus, accusative: the syllabus
+syllabus g3 n0: 3 [6] 67 [6] -- nominative: the syllabus, accusative: the syllabus
+syllabus g3 n1: 19 [6] 83 [6] -- nominative: the syllabus, accusative: the syllabus
+basis g1 n0: 1 [7] 65 [7] -- nominative: the basis, accusative: the basis
+basis g1 n1: 17 [7] 81 [7] -- nominative: the basis, accusative: the basis
+basis g2 n0: 2 [7] 66 [7] -- nominative: the basis, accusative: the basis
+basis g2 n1: 18 [7] 82 [7] -- nominative: the basis, accusative: the basis
+basis g3 n0: 3 [7] 67 [7] -- nominative: the basis, accusative: the basis
+basis g3 n1: 19 [7] 83 [7] -- nominative: the basis, accusative: the basis
+automaton g1 n0: 1 [8] 65 [8] -- nominative: the automaton, accusative: the automaton
+automaton g1 n1: 17 [8] 81 [8] -- nominative: the automaton, accusative: the automaton
+automaton g2 n0: 2 [8] 66 [8] -- nominative: the automaton, accusative: the automaton
+automaton g2 n1: 18 [8] 82 [8] -- nominative: the automaton, accusative: the automaton
+automaton g3 n0: 3 [8] 67 [8] -- nominative: the automaton, accusative: the automaton
+automaton g3 n1: 19 [8] 83 [8] -- nominative: the automaton, accusative: the automaton
+index g1 n0: 1 [10] 65 [10] -- nominative: the index, accusative: the index
+index g1 n1: 17 [10] 81 [10] -- nominative: the index, accusative: the index
+index g2 n0: 2 [10] 66 [10] -- nominative: the index, accusative: the index
+index g2 n1: 18 [10] 82 [10] -- nominative: the index, accusative: the index
+index g3 n0: 3 [10] 67 [10] -- nominative: the index, accusative: the index
+index g3 n1: 19 [10] 83 [10] -- nominative: the index, accusative: the index
+plateau g1 n0: 1 [11] 65 [11] -- nominative: the plateau, accusative: the plateau
+plateau g1 n1: 17 [11] 81 [11] -- nominative: the plateau, accusative: the plateau
+plateau g2 n0: 2 [11] 66 [11] -- nominative: the plateau, accusative: the plateau
+plateau g2 n1: 18 [11] 82 [11] -- nominative: the plateau, accusative: the plateau
+plateau g3 n0: 3 [11] 67 [11] -- nominative: the plateau, accusative: the plateau
+plateau g3 n1: 19 [11] 83 [11] -- nominative: the plateau, accusative: the plateau
+fish g1 n0: 1 [13] 65 [13] -- nominative: the fish, accusative: the fish
+fish g1 n1: 17 [13] 81 [13] -- nominative: the fish, accusative: the fish
+fish g2 n0: 2 [13] 66 [13] -- nominative: the fish, accusative: the fish
+fish g2 n1: 18 [13] 82 [13] -- nominative: the fish, accusative: the fish
+fish g3 n0: 3 [13] 67 [13] -- nominative: the fish, accusative: the fish
+fish g3 n1: 19 [13] 83 [13] -- nominative: the fish, accusative: the fish
+she g1 n0: 1 [14] 65 [14] -- nominative: the she, accusative: the she
+she g1 n1: 17 [14] 81 [14] -- nominative: the she, accusative: the she
+she g2 n0: 2 [14] 66 [14] -- nominative: the she, accusative: the she
+she g2 n1: 18 [14] 82 [14] -- nominative: the she, accusative: the she
+she g3 n0: 3 [14] 67 [14] -- nominative: the she, accusative: the she
+she g3 n1: 19 [14] 83 [14] -- nominative: the she, accusative: the she
+him g1 n0: 1 [14] 65 [14] -- nominative: the him, accusative: the him
+him g1 n1: 17 [14] 81 [14] -- nominative: the him, accusative: the him
+him g2 n0: 2 [14] 66 [14] -- nominative: the him, accusative: the him
+him g2 n1: 18 [14] 82 [14] -- nominative: the him, accusative: the him
+him g3 n0: 3 [14] 67 [14] -- nominative: the him, accusative: the him
+him g3 n1: 19 [14] 83 [14] -- nominative: the him, accusative: the him
+herself g1 n0: 1 [14] 65 [14] -- nominative: the herself, accusative: the herself
+herself g1 n1: 17 [14] 81 [14] -- nominative: the herself, accusative: the herself
+herself g2 n0: 2 [14] 66 [14] -- nominative: the herself, accusative: the herself
+herself g2 n1: 18 [14] 82 [14] -- nominative: the herself, accusative: the herself
+herself g3 n0: 3 [14] 67 [14] -- nominative: the herself, accusative: the herself
+herself g3 n1: 19 [14] 83 [14] -- nominative: the herself, accusative: the herself
+memorandum g1 n0: 1 [16] 65 [16] -- nominative: the memorandum, accusative: the memorandum
+memorandum g1 n1: 17 [16] 81 [16] -- nominative: the memorandum, accusative: the memorandum
+memorandum g2 n0: 2 [16] 66 [16] -- nominative: the memorandum, accusative: the memorandum
+memorandum g2 n1: 18 [16] 82 [16] -- nominative: the memorandum, accusative: the memorandum
+memorandum g3 n0: 3 [16] 67 [16] -- nominative: the memorandum, accusative: the memorandum
+memorandum g3 n1: 19 [16] 83 [16] -- nominative: the memorandum, accusative: the memorandum
+libretto g1 n0: 1 [17] 65 [17] -- nominative: the libretto, accusative: the libretto
+libretto g1 n1: 17 [17] 81 [17] -- nominative: the libretto, accusative: the libretto
+libretto g2 n0: 2 [17] 66 [17] -- nominative: the libretto, accusative: the libretto
+libretto g2 n1: 18 [17] 82 [17] -- nominative: the libretto, accusative: the libretto
+libretto g3 n0: 3 [17] 67 [17] -- nominative: the libretto, accusative: the libretto
+libretto g3 n1: 19 [17] 83 [17] -- nominative: the libretto, accusative: the libretto
+roman g1 n0: 1 [18] 65 [18] -- nominative: the roman, accusative: the roman
+roman g1 n1: 17 [18] 81 [18] -- nominative: the roman, accusative: the roman
+roman g2 n0: 2 [18] 66 [18] -- nominative: the roman, accusative: the roman
+roman g2 n1: 18 [18] 82 [18] -- nominative: the roman, accusative: the roman
+roman g3 n0: 3 [18] 67 [18] -- nominative: the roman, accusative: the roman
+roman g3 n1: 19 [18] 83 [18] -- nominative: the roman, accusative: the roman
+waltz g1 n0: 1 [21] 65 [21] -- nominative: the waltz, accusative: the waltz
+waltz g1 n1: 17 [21] 81 [21] -- nominative: the waltz, accusative: the waltz
+waltz g2 n0: 2 [21] 66 [21] -- nominative: the waltz, accusative: the waltz
+waltz g2 n1: 18 [21] 82 [21] -- nominative: the waltz, accusative: the waltz
+waltz g3 n0: 3 [21] 67 [21] -- nominative: the waltz, accusative: the waltz
+waltz g3 n1: 19 [21] 83 [21] -- nominative: the waltz, accusative: the waltz
+wicker baskets L
+== Conjugations
+Verb be -->
+Infinitive: be / Present participle: being / Past participle: been
+Active positive
+Tense 0: am / are / is / are / are / are
+Tense 1: was / were / was / were / were / were
+Tense 2: have been / have been / has been / have been / have been / have been
+Tense 3: had been / had been / had been / had been / had been / had been
+Tense 4: will be / will be / will be / will be / will be / will be
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: am not / are not / is not / are not / are not / are not
+Tense 1: was not / were not / was not / were not / were not / were not
+Tense 2: have not been / have not been / has not been / have not been / have not been / have not been
+Tense 3: had not been / had not been / had not been / had not been / had not been / had not been
+Tense 4: will not be / will not be / will not be / will not be / will not be / will not be
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#0 aux 0 inst 1 lang -
+Verb be able to -->
+Infinitive: be able to / Present participle: being able to / Past participle: been able to
+Active positive
+Tense 0: can / can / can / can / can / can
+Tense 1: could / could / could / could / could / could
+Tense 2: have been able to / have been able to / has been able to / have been able to / have been able to / have been able to
+Tense 3: had been able to / had been able to / had been able to / had been able to / had been able to / had been able to
+Tense 4: will be able to / will be able to / will be able to / will be able to / will be able to / will be able to
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: cannot / cannot / cannot / cannot / cannot / cannot
+Tense 1: could not / could not / could not / could not / could not / could not
+Tense 2: have not been able to / have not been able to / has not been able to / have not been able to / have not been able to / have not been able to
+Tense 3: had not been able to / had not been able to / had not been able to / had not been able to / had not been able to / had not been able to
+Tense 4: will not be able to / will not be able to / will not be able to / will not be able to / will not be able to / will not be able to
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#2 aux 0 inst 1 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 00100 = 1
+modal 00101 = 1
+modal 00110 = 1
+modal 00111 = 1
+modal 00120 = 1
+modal 00121 = 1
+modal 01000 = 1
+modal 01001 = 1
+modal 01010 = 1
+modal 01011 = 1
+modal 01020 = 1
+modal 01021 = 1
+modal 01100 = 1
+modal 01101 = 1
+modal 01110 = 1
+modal 01111 = 1
+modal 01120 = 1
+modal 01121 = 1
+modal 02000 = 1
+modal 02001 = 1
+modal 02010 = 1
+modal 02011 = 1
+modal 02020 = 1
+modal 02021 = 1
+modal 02100 = 1
+modal 02101 = 1
+modal 02110 = 1
+modal 02111 = 1
+modal 02120 = 1
+modal 02121 = 1
+modal 03000 = 1
+modal 03001 = 1
+modal 03010 = 1
+modal 03011 = 1
+modal 03020 = 1
+modal 03021 = 1
+modal 03100 = 1
+modal 03101 = 1
+modal 03110 = 1
+modal 03111 = 1
+modal 03120 = 1
+modal 03121 = 1
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+modal 04100 = 1
+modal 04101 = 1
+modal 04110 = 1
+modal 04111 = 1
+modal 04120 = 1
+modal 04121 = 1
+Verb be able to see -->
+Infinitive: be able to see / Present participle: being able to see / Past participle: been able to see
+Active positive
+Tense 0: can see / can see / can see / can see / can see / can see
+Tense 1: could see / could see / could see / could see / could see / could see
+Tense 2: have been able to see / have been able to see / has been able to see / have been able to see / have been able to see / have been able to see
+Tense 3: had been able to see / had been able to see / had been able to see / had been able to see / had been able to see / had been able to see
+Tense 4: will be able to see / will be able to see / will be able to see / will be able to see / will be able to see / will be able to see
+Tense 5: see / see / see / see / see / see
+Tense 6: see / see / see / see / see / see
+Active negative
+Tense 0: cannot see / cannot see / cannot see / cannot see / cannot see / cannot see
+Tense 1: could not see / could not see / could not see / could not see / could not see / could not see
+Tense 2: have not been able to see / have not been able to see / has not been able to see / have not been able to see / have not been able to see / have not been able to see
+Tense 3: had not been able to see / had not been able to see / had not been able to see / had not been able to see / had not been able to see / had not been able to see
+Tense 4: will not be able to see / will not be able to see / will not be able to see / will not be able to see / will not be able to see / will not be able to see
+Tense 5: see / see / see / see / see / see
+Tense 6: see / see / see / see / see / see
+Passive positive
+Tense 0: can be seen by / can be seen by / can be seen by / can be seen by / can be seen by / can be seen by
+Tense 1: could be seen by / could be seen by / could be seen by / could be seen by / could be seen by / could be seen by
+Tense 2: have been able to be seen by / have been able to be seen by / has been able to be seen by / have been able to be seen by / have been able to be seen by / have been able to be seen by
+Tense 3: had been able to be seen by / had been able to be seen by / had been able to be seen by / had been able to be seen by / had been able to be seen by / had been able to be seen by
+Tense 4: will be able to be seen by / will be able to be seen by / will be able to be seen by / will be able to be seen by / will be able to be seen by / will be able to be seen by
+Tense 5: be seen by / be seen by / be seen by / be seen by / be seen by / be seen by
+Tense 6: be seen by / be seen by / be seen by / be seen by / be seen by / be seen by
+Passive negative
+Tense 0: cannot be seen by / cannot be seen by / cannot be seen by / cannot be seen by / cannot be seen by / cannot be seen by
+Tense 1: could not be seen by / could not be seen by / could not be seen by / could not be seen by / could not be seen by / could not be seen by
+Tense 2: have not been able to be seen by / have not been able to be seen by / has not been able to be seen by / have not been able to be seen by / have not been able to be seen by / have not been able to be seen by
+Tense 3: had not been able to be seen by / had not been able to be seen by / had not been able to be seen by / had not been able to be seen by / had not been able to be seen by / had not been able to be seen by
+Tense 4: will not be able to be seen by / will not be able to be seen by / will not be able to be seen by / will not be able to be seen by / will not be able to be seen by / will not be able to be seen by
+Tense 5: be seen by / be seen by / be seen by / be seen by / be seen by / be seen by
+Tense 6: be seen by / be seen by / be seen by / be seen by / be seen by / be seen by
+#3 aux 0 inst 1 lang -
+Verb could -->
+Infinitive: could / Present participle: coulding / Past participle: coulded
+Active positive
+Tense 0: could / could / could / could / could / could
+Tense 1: could have / could have / could have / could have / could have / could have
+Tense 2: could have / could have / could have / could have / could have / could have
+Tense 3: could have / could have / could have / could have / could have / could have
+Tense 4: could / could / could / could / could / could
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: could not / could not / could not / could not / could not / could not
+Tense 1: could not have / could not have / could not have / could not have / could not have / could not have
+Tense 2: could not have / could not have / could not have / could not have / could not have / could not have
+Tense 3: could not have / could not have / could not have / could not have / could not have / could not have
+Tense 4: could not / could not / could not / could not / could not / could not
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#6 aux 0 inst 1 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 00100 = 1
+modal 00101 = 1
+modal 00110 = 1
+modal 00111 = 1
+modal 00120 = 1
+modal 00121 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 01100 = 2
+modal 01101 = 2
+modal 01110 = 2
+modal 01111 = 2
+modal 01120 = 2
+modal 01121 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 02100 = 2
+modal 02101 = 2
+modal 02110 = 2
+modal 02111 = 2
+modal 02120 = 2
+modal 02121 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 03100 = 2
+modal 03101 = 2
+modal 03110 = 2
+modal 03111 = 2
+modal 03120 = 2
+modal 03121 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+modal 04100 = 1
+modal 04101 = 1
+modal 04110 = 1
+modal 04111 = 1
+modal 04120 = 1
+modal 04121 = 1
+Verb may -->
+Infinitive: may / Present participle: maying / Past participle: mayed
+Active positive
+Tense 0: may / may / may / may / may / may
+Tense 1: may have / may have / may have / may have / may have / may have
+Tense 2: may have / may have / may have / may have / may have / may have
+Tense 3: may have / may have / may have / may have / may have / may have
+Tense 4: may / may / may / may / may / may
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: may not / may not / may not / may not / may not / may not
+Tense 1: may not have / may not have / may not have / may not have / may not have / may not have
+Tense 2: may not have / may not have / may not have / may not have / may not have / may not have
+Tense 3: may not have / may not have / may not have / may not have / may not have / may not have
+Tense 4: may not / may not / may not / may not / may not / may not
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#7 aux 0 inst 1 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 00100 = 1
+modal 00101 = 1
+modal 00110 = 1
+modal 00111 = 1
+modal 00120 = 1
+modal 00121 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 01100 = 2
+modal 01101 = 2
+modal 01110 = 2
+modal 01111 = 2
+modal 01120 = 2
+modal 01121 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 02100 = 2
+modal 02101 = 2
+modal 02110 = 2
+modal 02111 = 2
+modal 02120 = 2
+modal 02121 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 03100 = 2
+modal 03101 = 2
+modal 03110 = 2
+modal 03111 = 2
+modal 03120 = 2
+modal 03121 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+modal 04100 = 1
+modal 04101 = 1
+modal 04110 = 1
+modal 04111 = 1
+modal 04120 = 1
+modal 04121 = 1
+Verb might -->
+Infinitive: might / Present participle: mighting / Past participle: mighted
+Active positive
+Tense 0: might / might / might / might / might / might
+Tense 1: might have / might have / might have / might have / might have / might have
+Tense 2: might have / might have / might have / might have / might have / might have
+Tense 3: might have / might have / might have / might have / might have / might have
+Tense 4: might / might / might / might / might / might
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: might not / might not / might not / might not / might not / might not
+Tense 1: might not have / might not have / might not have / might not have / might not have / might not have
+Tense 2: might not have / might not have / might not have / might not have / might not have / might not have
+Tense 3: might not have / might not have / might not have / might not have / might not have / might not have
+Tense 4: might not / might not / might not / might not / might not / might not
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#8 aux 0 inst 1 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 00100 = 1
+modal 00101 = 1
+modal 00110 = 1
+modal 00111 = 1
+modal 00120 = 1
+modal 00121 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 01100 = 2
+modal 01101 = 2
+modal 01110 = 2
+modal 01111 = 2
+modal 01120 = 2
+modal 01121 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 02100 = 2
+modal 02101 = 2
+modal 02110 = 2
+modal 02111 = 2
+modal 02120 = 2
+modal 02121 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 03100 = 2
+modal 03101 = 2
+modal 03110 = 2
+modal 03111 = 2
+modal 03120 = 2
+modal 03121 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+modal 04100 = 1
+modal 04101 = 1
+modal 04110 = 1
+modal 04111 = 1
+modal 04120 = 1
+modal 04121 = 1
+Verb must -->
+Infinitive: must / Present participle: musting / Past participle: musted
+Active positive
+Tense 0: must / must / must / must / must / must
+Tense 1: must have / must have / must have / must have / must have / must have
+Tense 2: must have / must have / must have / must have / must have / must have
+Tense 3: must have / must have / must have / must have / must have / must have
+Tense 4: must / must / must / must / must / must
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: must not / must not / must not / must not / must not / must not
+Tense 1: must not have / must not have / must not have / must not have / must not have / must not have
+Tense 2: must not have / must not have / must not have / must not have / must not have / must not have
+Tense 3: must not have / must not have / must not have / must not have / must not have / must not have
+Tense 4: must not / must not / must not / must not / must not / must not
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#9 aux 0 inst 1 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 00100 = 1
+modal 00101 = 1
+modal 00110 = 1
+modal 00111 = 1
+modal 00120 = 1
+modal 00121 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 01100 = 2
+modal 01101 = 2
+modal 01110 = 2
+modal 01111 = 2
+modal 01120 = 2
+modal 01121 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 02100 = 2
+modal 02101 = 2
+modal 02110 = 2
+modal 02111 = 2
+modal 02120 = 2
+modal 02121 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 03100 = 2
+modal 03101 = 2
+modal 03110 = 2
+modal 03111 = 2
+modal 03120 = 2
+modal 03121 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+modal 04100 = 1
+modal 04101 = 1
+modal 04110 = 1
+modal 04111 = 1
+modal 04120 = 1
+modal 04121 = 1
+Verb should -->
+Infinitive: should / Present participle: shoulding / Past participle: shoulded
+Active positive
+Tense 0: should / should / should / should / should / should
+Tense 1: should have / should have / should have / should have / should have / should have
+Tense 2: should have / should have / should have / should have / should have / should have
+Tense 3: should have / should have / should have / should have / should have / should have
+Tense 4: should / should / should / should / should / should
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: should not / should not / should not / should not / should not / should not
+Tense 1: should not have / should not have / should not have / should not have / should not have / should not have
+Tense 2: should not have / should not have / should not have / should not have / should not have / should not have
+Tense 3: should not have / should not have / should not have / should not have / should not have / should not have
+Tense 4: should not / should not / should not / should not / should not / should not
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#10 aux 0 inst 1 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 00100 = 1
+modal 00101 = 1
+modal 00110 = 1
+modal 00111 = 1
+modal 00120 = 1
+modal 00121 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 01100 = 2
+modal 01101 = 2
+modal 01110 = 2
+modal 01111 = 2
+modal 01120 = 2
+modal 01121 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 02100 = 2
+modal 02101 = 2
+modal 02110 = 2
+modal 02111 = 2
+modal 02120 = 2
+modal 02121 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 03100 = 2
+modal 03101 = 2
+modal 03110 = 2
+modal 03111 = 2
+modal 03120 = 2
+modal 03121 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+modal 04100 = 1
+modal 04101 = 1
+modal 04110 = 1
+modal 04111 = 1
+modal 04120 = 1
+modal 04121 = 1
+Verb would -->
+Infinitive: would / Present participle: woulding / Past participle: woulded
+Active positive
+Tense 0: would / would / would / would / would / would
+Tense 1: would have / would have / would have / would have / would have / would have
+Tense 2: would have / would have / would have / would have / would have / would have
+Tense 3: would have / would have / would have / would have / would have / would have
+Tense 4: would / would / would / would / would / would
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: would not / would not / would not / would not / would not / would not
+Tense 1: would not have / would not have / would not have / would not have / would not have / would not have
+Tense 2: would not have / would not have / would not have / would not have / would not have / would not have
+Tense 3: would not have / would not have / would not have / would not have / would not have / would not have
+Tense 4: would not / would not / would not / would not / would not / would not
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#11 aux 0 inst 1 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 00100 = 1
+modal 00101 = 1
+modal 00110 = 1
+modal 00111 = 1
+modal 00120 = 1
+modal 00121 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 01100 = 2
+modal 01101 = 2
+modal 01110 = 2
+modal 01111 = 2
+modal 01120 = 2
+modal 01121 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 02100 = 2
+modal 02101 = 2
+modal 02110 = 2
+modal 02111 = 2
+modal 02120 = 2
+modal 02121 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 03100 = 2
+modal 03101 = 2
+modal 03110 = 2
+modal 03111 = 2
+modal 03120 = 2
+modal 03121 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+modal 04100 = 1
+modal 04101 = 1
+modal 04110 = 1
+modal 04111 = 1
+modal 04120 = 1
+modal 04121 = 1
+Verb auxiliary-have -->
+Infinitive: auxiliary-have / Present participle: having / Past participle: had
+Active positive
+Tense 0: have / have / has / have / have / have
+Tense 1: had / had / had / had / had / had
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: have not / have not / has not / have not / have not / have not
+Tense 1: had not / had not / had not / had not / had not / had not
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#12 aux 1 inst 0 lang -
+Verb do -->
+Infinitive: do / Present participle: doing / Past participle: done
+Active positive
+Tense 0: do / do / does / do / do / do
+Tense 1: did / did / did / did / did / did
+Tense 2: have done / have done / has done / have done / have done / have done
+Tense 3: had done / had done / had done / had done / had done / had done
+Tense 4: will do / will do / will do / will do / will do / will do
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not / do not / does not / do not / do not / do not
+Tense 1: did not / did not / did not / did not / did not / did not
+Tense 2: have not done / have not done / has not done / have not done / have not done / have not done
+Tense 3: had not done / had not done / had not done / had not done / had not done / had not done
+Tense 4: will not do / will not do / will not do / will not do / will not do / will not do
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + done by
+#13 aux 0 inst 1 lang -
+Verb 're -->
+Infinitive: 're / Present participle: being / Past participle: been
+Active positive
+Tense 0: 'm / 're / 's / 're / 're / 're
+Tense 1: was / were / was / were / were / were
+Tense 2: 've been / 've been / 's been / 've been / 've been / 've been
+Tense 3: 'd been / 'd been / 'd been / 'd been / 'd been / 'd been
+Tense 4: 'll be / 'll be / 'll be / 'll be / 'll be / 'll be
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: 'm not / 're not / 's not / 're not / 're not / 're not
+Tense 1: wasn't / weren't / wasn't / weren't / weren't / weren't
+Tense 2: 've not been / 've not been / 's not been / 've not been / 've not been / 've not been
+Tense 3: 'd not been / 'd not been / 'd not been / 'd not been / 'd not been / 'd not been
+Tense 4: 'll not be / 'll not be / 'll not be / 'll not be / 'll not be / 'll not be
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#14 aux 0 inst 0 lang -
+Verb 've -->
+Infinitive: 've / Present participle: having / Past participle: had
+Active positive
+Tense 0: 've / 've / 's / 've / 've / 've
+Tense 1: had / had / had / had / had / had
+Tense 2: 've had / 've had / 's had / 've had / 've had / 've had
+Tense 3: 'd had / 'd had / 'd had / 'd had / 'd had / 'd had
+Tense 4: 'll have / 'll have / 'll have / 'll have / 'll have / 'll have
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: 've not / 've not / 's not / 've not / 've not / 've not
+Tense 1: hadn't / hadn't / hadn't / hadn't / hadn't / hadn't
+Tense 2: 've not had / 've not had / 's not had / 've not had / 've not had / 've not had
+Tense 3: 'd not had / 'd not had / 'd not had / 'd not had / 'd not had / 'd not had
+Tense 4: 'll not have / 'll not have / 'll not have / 'll not have / 'll not have / 'll not have
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#15 aux 0 inst 0 lang -
+Verb aren't -->
+Infinitive: aren't / Present participle: aren'ting / Past participle: aren'ted
+Active positive
+Tense 0: am not / aren't / isn't / aren't / aren't / aren't
+Tense 1: wasn't / weren't / wasn't / weren't / weren't / weren't
+Tense 2: haven't been / haven't been / hasn't been / haven't been / haven't been / haven't been
+Tense 3: hadn't been / hadn't been / hadn't been / hadn't been / hadn't been / hadn't been
+Tense 4: won't be / won't be / won't be / won't be / won't be / won't be
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#16 aux 0 inst 0 lang -
+Verb can't -->
+Infinitive: can't / Present participle: can'ting / Past participle: can'ted
+Active positive
+Tense 0: can't / can't / can't / can't / can't / can't
+Tense 1: couldn't / couldn't / couldn't / couldn't / couldn't / couldn't
+Tense 2: haven't been able to / haven't been able to / hasn't been able to / haven't been able to / haven't been able to / haven't been able to
+Tense 3: hadn't been able to / hadn't been able to / hadn't been able to / hadn't been able to / hadn't been able to / hadn't been able to
+Tense 4: won't be able to / won't be able to / won't be able to / won't be able to / won't be able to / won't be able to
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#17 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 1
+modal 01001 = 1
+modal 01010 = 1
+modal 01011 = 1
+modal 01020 = 1
+modal 01021 = 1
+modal 02000 = 1
+modal 02001 = 1
+modal 02010 = 1
+modal 02011 = 1
+modal 02020 = 1
+modal 02021 = 1
+modal 03000 = 1
+modal 03001 = 1
+modal 03010 = 1
+modal 03011 = 1
+modal 03020 = 1
+modal 03021 = 1
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb don't -->
+Infinitive: don't / Present participle: don'ting / Past participle: don'ted
+Active positive
+Tense 0: don't / don't / doesn't / don't / don't / don't
+Tense 1: didn't / didn't / didn't / didn't / didn't / didn't
+Tense 2: didn't / didn't / didn't / didn't / didn't / didn't
+Tense 3: didn't / didn't / didn't / didn't / didn't / didn't
+Tense 4: won't / won't / won't / won't / won't / won't
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#19 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb haven't -->
+Infinitive: haven't / Present participle: haven'ting / Past participle: haven'ted
+Active positive
+Tense 0: haven't / haven't / hasn't / haven't / haven't / haven't
+Tense 1: hadn't / hadn't / hadn't / hadn't / hadn't / hadn't
+Tense 2: hadn't / hadn't / hadn't / hadn't / hadn't / hadn't
+Tense 3: hadn't / hadn't / hadn't / hadn't / hadn't / hadn't
+Tense 4: won't have / won't have / won't have / won't have / won't have / won't have
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#20 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb mayn't -->
+Infinitive: mayn't / Present participle: mayn'ting / Past participle: mayn'ted
+Active positive
+Tense 0: mayn't / mayn't / mayn't / mayn't / mayn't / mayn't
+Tense 1: mayn't have / mayn't have / mayn't have / mayn't have / mayn't have / mayn't have
+Tense 2: mayn't have / mayn't have / mayn't have / mayn't have / mayn't have / mayn't have
+Tense 3: mayn't have / mayn't have / mayn't have / mayn't have / mayn't have / mayn't have
+Tense 4: mayn't / mayn't / mayn't / mayn't / mayn't / mayn't
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#21 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb mightn't -->
+Infinitive: mightn't / Present participle: mightn'ting / Past participle: mightn'ted
+Active positive
+Tense 0: mightn't / mightn't / mightn't / mightn't / mightn't / mightn't
+Tense 1: mightn't have / mightn't have / mightn't have / mightn't have / mightn't have / mightn't have
+Tense 2: mightn't have / mightn't have / mightn't have / mightn't have / mightn't have / mightn't have
+Tense 3: mightn't have / mightn't have / mightn't have / mightn't have / mightn't have / mightn't have
+Tense 4: mightn't / mightn't / mightn't / mightn't / mightn't / mightn't
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#22 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb mustn't -->
+Infinitive: mustn't / Present participle: mustn'ting / Past participle: mustn'ted
+Active positive
+Tense 0: mustn't / mustn't / mustn't / mustn't / mustn't / mustn't
+Tense 1: mustn't have / mustn't have / mustn't have / mustn't have / mustn't have / mustn't have
+Tense 2: mustn't have / mustn't have / mustn't have / mustn't have / mustn't have / mustn't have
+Tense 3: mustn't have / mustn't have / mustn't have / mustn't have / mustn't have / mustn't have
+Tense 4: mustn't / mustn't / mustn't / mustn't / mustn't / mustn't
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#23 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb wouldn't -->
+Infinitive: wouldn't / Present participle: wouldn'ting / Past participle: wouldn'ted
+Active positive
+Tense 0: wouldn't / wouldn't / wouldn't / wouldn't / wouldn't / wouldn't
+Tense 1: wouldn't have / wouldn't have / wouldn't have / wouldn't have / wouldn't have / wouldn't have
+Tense 2: wouldn't have / wouldn't have / wouldn't have / wouldn't have / wouldn't have / wouldn't have
+Tense 3: wouldn't have / wouldn't have / wouldn't have / wouldn't have / wouldn't have / wouldn't have
+Tense 4: wouldn't / wouldn't / wouldn't / wouldn't / wouldn't / wouldn't
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#24 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb couldn't -->
+Infinitive: couldn't / Present participle: couldn'ting / Past participle: couldn'ted
+Active positive
+Tense 0: couldn't / couldn't / couldn't / couldn't / couldn't / couldn't
+Tense 1: couldn't have / couldn't have / couldn't have / couldn't have / couldn't have / couldn't have
+Tense 2: couldn't have / couldn't have / couldn't have / couldn't have / couldn't have / couldn't have
+Tense 3: couldn't have / couldn't have / couldn't have / couldn't have / couldn't have / couldn't have
+Tense 4: couldn't / couldn't / couldn't / couldn't / couldn't / couldn't
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#25 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb shouldn't -->
+Infinitive: shouldn't / Present participle: shouldn'ting / Past participle: shouldn'ted
+Active positive
+Tense 0: shouldn't / shouldn't / shouldn't / shouldn't / shouldn't / shouldn't
+Tense 1: shouldn't have / shouldn't have / shouldn't have / shouldn't have / shouldn't have / shouldn't have
+Tense 2: shouldn't have / shouldn't have / shouldn't have / shouldn't have / shouldn't have / shouldn't have
+Tense 3: shouldn't have / shouldn't have / shouldn't have / shouldn't have / shouldn't have / shouldn't have
+Tense 4: shouldn't / shouldn't / shouldn't / shouldn't / shouldn't / shouldn't
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#26 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb won't -->
+Infinitive: won't / Present participle: won'ting / Past participle: won'ted
+Active positive
+Tense 0: won't / won't / won't / won't / won't / won't
+Tense 1: wouldn't / wouldn't / wouldn't / wouldn't / wouldn't / wouldn't
+Tense 2: wouldn't / wouldn't / wouldn't / wouldn't / wouldn't / wouldn't
+Tense 3: wouldn't / wouldn't / wouldn't / wouldn't / wouldn't / wouldn't
+Tense 4: won't / won't / won't / won't / won't / won't
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: -- / -- / -- / -- / -- / --
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#27 aux 0 inst 0 lang -
+modal 00000 = 1
+modal 00001 = 1
+modal 00010 = 1
+modal 00011 = 1
+modal 00020 = 1
+modal 00021 = 1
+modal 01000 = 2
+modal 01001 = 2
+modal 01010 = 2
+modal 01011 = 2
+modal 01020 = 2
+modal 01021 = 2
+modal 02000 = 2
+modal 02001 = 2
+modal 02010 = 2
+modal 02011 = 2
+modal 02020 = 2
+modal 02021 = 2
+modal 03000 = 2
+modal 03001 = 2
+modal 03010 = 2
+modal 03011 = 2
+modal 03020 = 2
+modal 03021 = 2
+modal 04000 = 1
+modal 04001 = 1
+modal 04010 = 1
+modal 04011 = 1
+modal 04020 = 1
+modal 04021 = 1
+Verb have -->
+Infinitive: have / Present participle: having / Past participle: had
+Active positive
+Tense 0: have / have / has / have / have / have
+Tense 1: had / had / had / had / had / had
+Tense 2: have had / have had / has had / have had / have had / have had
+Tense 3: had had / had had / had had / had had / had had / had had
+Tense 4: will have / will have / will have / will have / will have / will have
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not have / do not have / does not have / do not have / do not have / do not have
+Tense 1: did not have / did not have / did not have / did not have / did not have / did not have
+Tense 2: have not had / have not had / has not had / have not had / have not had / have not had
+Tense 3: had not had / had not had / had not had / had not had / had not had / had not had
+Tense 4: will not have / will not have / will not have / will not have / will not have / will not have
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + had by
+#28 aux 0 inst 1 lang -
+Verb contain -->
+Infinitive: contain / Present participle: containing / Past participle: contained
+Active positive
+Tense 0: contain / contain / contains / contain / contain / contain
+Tense 1: contained / contained / contained / contained / contained / contained
+Tense 2: have contained / have contained / has contained / have contained / have contained / have contained
+Tense 3: had contained / had contained / had contained / had contained / had contained / had contained
+Tense 4: will contain / will contain / will contain / will contain / will contain / will contain
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not contain / do not contain / does not contain / do not contain / do not contain / do not contain
+Tense 1: did not contain / did not contain / did not contain / did not contain / did not contain / did not contain
+Tense 2: have not contained / have not contained / has not contained / have not contained / have not contained / have not contained
+Tense 3: had not contained / had not contained / had not contained / had not contained / had not contained / had not contained
+Tense 4: will not contain / will not contain / will not contain / will not contain / will not contain / will not contain
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + contained by
+#29 aux 0 inst 1 lang -
+Verb carry -->
+Infinitive: carry / Present participle: carrying / Past participle: carried
+Active positive
+Tense 0: carry / carry / carries / carry / carry / carry
+Tense 1: carried / carried / carried / carried / carried / carried
+Tense 2: have carried / have carried / has carried / have carried / have carried / have carried
+Tense 3: had carried / had carried / had carried / had carried / had carried / had carried
+Tense 4: will carry / will carry / will carry / will carry / will carry / will carry
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not carry / do not carry / does not carry / do not carry / do not carry / do not carry
+Tense 1: did not carry / did not carry / did not carry / did not carry / did not carry / did not carry
+Tense 2: have not carried / have not carried / has not carried / have not carried / have not carried / have not carried
+Tense 3: had not carried / had not carried / had not carried / had not carried / had not carried / had not carried
+Tense 4: will not carry / will not carry / will not carry / will not carry / will not carry / will not carry
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + carried by
+#30 aux 0 inst 1 lang -
+Verb wear -->
+Infinitive: wear / Present participle: wearing / Past participle: worn
+Active positive
+Tense 0: wear / wear / wears / wear / wear / wear
+Tense 1: wore / wore / wore / wore / wore / wore
+Tense 2: have worn / have worn / has worn / have worn / have worn / have worn
+Tense 3: had worn / had worn / had worn / had worn / had worn / had worn
+Tense 4: will wear / will wear / will wear / will wear / will wear / will wear
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not wear / do not wear / does not wear / do not wear / do not wear / do not wear
+Tense 1: did not wear / did not wear / did not wear / did not wear / did not wear / did not wear
+Tense 2: have not worn / have not worn / has not worn / have not worn / have not worn / have not worn
+Tense 3: had not worn / had not worn / had not worn / had not worn / had not worn / had not worn
+Tense 4: will not wear / will not wear / will not wear / will not wear / will not wear / will not wear
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + worn by
+#31 aux 0 inst 1 lang -
+Verb provide -->
+Infinitive: provide / Present participle: providing / Past participle: provided
+Active positive
+Tense 0: provide / provide / provides / provide / provide / provide
+Tense 1: provided / provided / provided / provided / provided / provided
+Tense 2: have provided / have provided / has provided / have provided / have provided / have provided
+Tense 3: had provided / had provided / had provided / had provided / had provided / had provided
+Tense 4: will provide / will provide / will provide / will provide / will provide / will provide
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not provide / do not provide / does not provide / do not provide / do not provide / do not provide
+Tense 1: did not provide / did not provide / did not provide / did not provide / did not provide / did not provide
+Tense 2: have not provided / have not provided / has not provided / have not provided / have not provided / have not provided
+Tense 3: had not provided / had not provided / had not provided / had not provided / had not provided / had not provided
+Tense 4: will not provide / will not provide / will not provide / will not provide / will not provide / will not provide
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + provided by
+#32 aux 0 inst 1 lang -
+Verb support -->
+Infinitive: support / Present participle: supporting / Past participle: supported
+Active positive
+Tense 0: support / support / supports / support / support / support
+Tense 1: supported / supported / supported / supported / supported / supported
+Tense 2: have supported / have supported / has supported / have supported / have supported / have supported
+Tense 3: had supported / had supported / had supported / had supported / had supported / had supported
+Tense 4: will support / will support / will support / will support / will support / will support
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not support / do not support / does not support / do not support / do not support / do not support
+Tense 1: did not support / did not support / did not support / did not support / did not support / did not support
+Tense 2: have not supported / have not supported / has not supported / have not supported / have not supported / have not supported
+Tense 3: had not supported / had not supported / had not supported / had not supported / had not supported / had not supported
+Tense 4: will not support / will not support / will not support / will not support / will not support / will not support
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + supported by
+#33 aux 0 inst 1 lang -
+Verb incorporate -->
+Infinitive: incorporate / Present participle: incorporating / Past participle: incorporated
+Active positive
+Tense 0: incorporate / incorporate / incorporates / incorporate / incorporate / incorporate
+Tense 1: incorporated / incorporated / incorporated / incorporated / incorporated / incorporated
+Tense 2: have incorporated / have incorporated / has incorporated / have incorporated / have incorporated / have incorporated
+Tense 3: had incorporated / had incorporated / had incorporated / had incorporated / had incorporated / had incorporated
+Tense 4: will incorporate / will incorporate / will incorporate / will incorporate / will incorporate / will incorporate
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not incorporate / do not incorporate / does not incorporate / do not incorporate / do not incorporate / do not incorporate
+Tense 1: did not incorporate / did not incorporate / did not incorporate / did not incorporate / did not incorporate / did not incorporate
+Tense 2: have not incorporated / have not incorporated / has not incorporated / have not incorporated / have not incorporated / have not incorporated
+Tense 3: had not incorporated / had not incorporated / had not incorporated / had not incorporated / had not incorporated / had not incorporated
+Tense 4: will not incorporate / will not incorporate / will not incorporate / will not incorporate / will not incorporate / will not incorporate
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + incorporated by
+#34 aux 0 inst 1 lang -
+Verb enclose -->
+Infinitive: enclose / Present participle: enclosing / Past participle: enclosed
+Active positive
+Tense 0: enclose / enclose / encloses / enclose / enclose / enclose
+Tense 1: enclosed / enclosed / enclosed / enclosed / enclosed / enclosed
+Tense 2: have enclosed / have enclosed / has enclosed / have enclosed / have enclosed / have enclosed
+Tense 3: had enclosed / had enclosed / had enclosed / had enclosed / had enclosed / had enclosed
+Tense 4: will enclose / will enclose / will enclose / will enclose / will enclose / will enclose
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not enclose / do not enclose / does not enclose / do not enclose / do not enclose / do not enclose
+Tense 1: did not enclose / did not enclose / did not enclose / did not enclose / did not enclose / did not enclose
+Tense 2: have not enclosed / have not enclosed / has not enclosed / have not enclosed / have not enclosed / have not enclosed
+Tense 3: had not enclosed / had not enclosed / had not enclosed / had not enclosed / had not enclosed / had not enclosed
+Tense 4: will not enclose / will not enclose / will not enclose / will not enclose / will not enclose / will not enclose
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + enclosed by
+#35 aux 0 inst 1 lang -
+Verb hold -->
+Infinitive: hold / Present participle: holding / Past participle: held
+Active positive
+Tense 0: hold / hold / holds / hold / hold / hold
+Tense 1: held / held / held / held / held / held
+Tense 2: have held / have held / has held / have held / have held / have held
+Tense 3: had held / had held / had held / had held / had held / had held
+Tense 4: will hold / will hold / will hold / will hold / will hold / will hold
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not hold / do not hold / does not hold / do not hold / do not hold / do not hold
+Tense 1: did not hold / did not hold / did not hold / did not hold / did not hold / did not hold
+Tense 2: have not held / have not held / has not held / have not held / have not held / have not held
+Tense 3: had not held / had not held / had not held / had not held / had not held / had not held
+Tense 4: will not hold / will not hold / will not hold / will not hold / will not hold / will not hold
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + held by
+#36 aux 0 inst 1 lang -
+Verb relate to -->
+Infinitive: relate to / Present participle: relating to / Past participle: related to
+Active positive
+Tense 0: relate to / relate to / relates to / relate to / relate to / relate to
+Tense 1: related to / related to / related to / related to / related to / related to
+Tense 2: have related to / have related to / has related to / have related to / have related to / have related to
+Tense 3: had related to / had related to / had related to / had related to / had related to / had related to
+Tense 4: will relate to / will relate to / will relate to / will relate to / will relate to / will relate to
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not relate to / do not relate to / does not relate to / do not relate to / do not relate to / do not relate to
+Tense 1: did not relate to / did not relate to / did not relate to / did not relate to / did not relate to / did not relate to
+Tense 2: have not related to / have not related to / has not related to / have not related to / have not related to / have not related to
+Tense 3: had not related to / had not related to / had not related to / had not related to / had not related to / had not related to
+Tense 4: will not relate to / will not relate to / will not relate to / will not relate to / will not relate to / will not relate to
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + related to by
+#37 aux 0 inst 1 lang -
+Verb look at -->
+Infinitive: look at / Present participle: looking at / Past participle: looked at
+Active positive
+Tense 0: look at / look at / looks at / look at / look at / look at
+Tense 1: looked at / looked at / looked at / looked at / looked at / looked at
+Tense 2: have looked at / have looked at / has looked at / have looked at / have looked at / have looked at
+Tense 3: had looked at / had looked at / had looked at / had looked at / had looked at / had looked at
+Tense 4: will look at / will look at / will look at / will look at / will look at / will look at
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not look at / do not look at / does not look at / do not look at / do not look at / do not look at
+Tense 1: did not look at / did not look at / did not look at / did not look at / did not look at / did not look at
+Tense 2: have not looked at / have not looked at / has not looked at / have not looked at / have not looked at / have not looked at
+Tense 3: had not looked at / had not looked at / had not looked at / had not looked at / had not looked at / had not looked at
+Tense 4: will not look at / will not look at / will not look at / will not look at / will not look at / will not look at
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + looked at by
+#38 aux 0 inst 1 lang -
+Verb mean -->
+Infinitive: mean / Present participle: meaning / Past participle: meant
+Active positive
+Tense 0: mean / mean / means / mean / mean / mean
+Tense 1: meant / meant / meant / meant / meant / meant
+Tense 2: have meant / have meant / has meant / have meant / have meant / have meant
+Tense 3: had meant / had meant / had meant / had meant / had meant / had meant
+Tense 4: will mean / will mean / will mean / will mean / will mean / will mean
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not mean / do not mean / does not mean / do not mean / do not mean / do not mean
+Tense 1: did not mean / did not mean / did not mean / did not mean / did not mean / did not mean
+Tense 2: have not meant / have not meant / has not meant / have not meant / have not meant / have not meant
+Tense 3: had not meant / had not meant / had not meant / had not meant / had not meant / had not meant
+Tense 4: will not mean / will not mean / will not mean / will not mean / will not mean / will not mean
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + meant by
+#39 aux 0 inst 1 lang -
+Verb fly -->
+Infinitive: fly / Present participle: flying / Past participle: flown
+Active positive
+Tense 0: fly / fly / flies / fly / fly / fly
+Tense 1: flew / flew / flew / flew / flew / flew
+Tense 2: have flown / have flown / has flown / have flown / have flown / have flown
+Tense 3: had flown / had flown / had flown / had flown / had flown / had flown
+Tense 4: will fly / will fly / will fly / will fly / will fly / will fly
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not fly / do not fly / does not fly / do not fly / do not fly / do not fly
+Tense 1: did not fly / did not fly / did not fly / did not fly / did not fly / did not fly
+Tense 2: have not flown / have not flown / has not flown / have not flown / have not flown / have not flown
+Tense 3: had not flown / had not flown / had not flown / had not flown / had not flown / had not flown
+Tense 4: will not fly / will not fly / will not fly / will not fly / will not fly / will not fly
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + flown by
+#40 aux 0 inst 1 lang -
+Verb go -->
+Infinitive: go / Present participle: going / Past participle: gone
+Active positive
+Tense 0: go / go / goes / go / go / go
+Tense 1: went / went / went / went / went / went
+Tense 2: have gone / have gone / has gone / have gone / have gone / have gone
+Tense 3: had gone / had gone / had gone / had gone / had gone / had gone
+Tense 4: will go / will go / will go / will go / will go / will go
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not go / do not go / does not go / do not go / do not go / do not go
+Tense 1: did not go / did not go / did not go / did not go / did not go / did not go
+Tense 2: have not gone / have not gone / has not gone / have not gone / have not gone / have not gone
+Tense 3: had not gone / had not gone / had not gone / had not gone / had not gone / had not gone
+Tense 4: will not go / will not go / will not go / will not go / will not go / will not go
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + gone by
+#41 aux 0 inst 1 lang -
+Verb see -->
+Infinitive: see / Present participle: seeing / Past participle: seen
+Active positive
+Tense 0: see / see / sees / see / see / see
+Tense 1: saw / saw / saw / saw / saw / saw
+Tense 2: have seen / have seen / has seen / have seen / have seen / have seen
+Tense 3: had seen / had seen / had seen / had seen / had seen / had seen
+Tense 4: will see / will see / will see / will see / will see / will see
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not see / do not see / does not see / do not see / do not see / do not see
+Tense 1: did not see / did not see / did not see / did not see / did not see / did not see
+Tense 2: have not seen / have not seen / has not seen / have not seen / have not seen / have not seen
+Tense 3: had not seen / had not seen / had not seen / had not seen / had not seen / had not seen
+Tense 4: will not see / will not see / will not see / will not see / will not see / will not see
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + seen by
+#42 aux 0 inst 1 lang -
+Verb run -->
+Infinitive: run / Present participle: running / Past participle: run
+Active positive
+Tense 0: run / run / runs / run / run / run
+Tense 1: ran / ran / ran / ran / ran / ran
+Tense 2: have run / have run / has run / have run / have run / have run
+Tense 3: had run / had run / had run / had run / had run / had run
+Tense 4: will run / will run / will run / will run / will run / will run
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not run / do not run / does not run / do not run / do not run / do not run
+Tense 1: did not run / did not run / did not run / did not run / did not run / did not run
+Tense 2: have not run / have not run / has not run / have not run / have not run / have not run
+Tense 3: had not run / had not run / had not run / had not run / had not run / had not run
+Tense 4: will not run / will not run / will not run / will not run / will not run / will not run
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + run by
+#43 aux 0 inst 1 lang -
+Verb stop -->
+Infinitive: stop / Present participle: stopping / Past participle: stopped
+Active positive
+Tense 0: stop / stop / stops / stop / stop / stop
+Tense 1: stopped / stopped / stopped / stopped / stopped / stopped
+Tense 2: have stopped / have stopped / has stopped / have stopped / have stopped / have stopped
+Tense 3: had stopped / had stopped / had stopped / had stopped / had stopped / had stopped
+Tense 4: will stop / will stop / will stop / will stop / will stop / will stop
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not stop / do not stop / does not stop / do not stop / do not stop / do not stop
+Tense 1: did not stop / did not stop / did not stop / did not stop / did not stop / did not stop
+Tense 2: have not stopped / have not stopped / has not stopped / have not stopped / have not stopped / have not stopped
+Tense 3: had not stopped / had not stopped / had not stopped / had not stopped / had not stopped / had not stopped
+Tense 4: will not stop / will not stop / will not stop / will not stop / will not stop / will not stop
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + stopped by
+#44 aux 0 inst 1 lang -
+Verb panic -->
+Infinitive: panic / Present participle: panicking / Past participle: panicked
+Active positive
+Tense 0: panic / panic / panics / panic / panic / panic
+Tense 1: panicked / panicked / panicked / panicked / panicked / panicked
+Tense 2: have panicked / have panicked / has panicked / have panicked / have panicked / have panicked
+Tense 3: had panicked / had panicked / had panicked / had panicked / had panicked / had panicked
+Tense 4: will panic / will panic / will panic / will panic / will panic / will panic
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not panic / do not panic / does not panic / do not panic / do not panic / do not panic
+Tense 1: did not panic / did not panic / did not panic / did not panic / did not panic / did not panic
+Tense 2: have not panicked / have not panicked / has not panicked / have not panicked / have not panicked / have not panicked
+Tense 3: had not panicked / had not panicked / had not panicked / had not panicked / had not panicked / had not panicked
+Tense 4: will not panic / will not panic / will not panic / will not panic / will not panic / will not panic
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + panicked by
+#45 aux 0 inst 1 lang -
+Verb die -->
+Infinitive: die / Present participle: dying / Past participle: died
+Active positive
+Tense 0: die / die / dies / die / die / die
+Tense 1: died / died / died / died / died / died
+Tense 2: have died / have died / has died / have died / have died / have died
+Tense 3: had died / had died / had died / had died / had died / had died
+Tense 4: will die / will die / will die / will die / will die / will die
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not die / do not die / does not die / do not die / do not die / do not die
+Tense 1: did not die / did not die / did not die / did not die / did not die / did not die
+Tense 2: have not died / have not died / has not died / have not died / have not died / have not died
+Tense 3: had not died / had not died / had not died / had not died / had not died / had not died
+Tense 4: will not die / will not die / will not die / will not die / will not die / will not die
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + died by
+#46 aux 0 inst 1 lang -
+Verb lie -->
+Infinitive: lie / Present participle: lying / Past participle: lied
+Active positive
+Tense 0: lie / lie / lies / lie / lie / lie
+Tense 1: lied / lied / lied / lied / lied / lied
+Tense 2: have lied / have lied / has lied / have lied / have lied / have lied
+Tense 3: had lied / had lied / had lied / had lied / had lied / had lied
+Tense 4: will lie / will lie / will lie / will lie / will lie / will lie
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not lie / do not lie / does not lie / do not lie / do not lie / do not lie
+Tense 1: did not lie / did not lie / did not lie / did not lie / did not lie / did not lie
+Tense 2: have not lied / have not lied / has not lied / have not lied / have not lied / have not lied
+Tense 3: had not lied / had not lied / had not lied / had not lied / had not lied / had not lied
+Tense 4: will not lie / will not lie / will not lie / will not lie / will not lie / will not lie
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + lied by
+#47 aux 0 inst 1 lang -
+carry: #48 prior #30 found #30 eq 1
+Infinitive: blend / Present participle: blending-ish / Past participle: blent
+Active positive
+Tense 0: blend / blend / blends / blend / blend / blend
+Tense 1: blended / blended / blended / blended / blended / blended
+Tense 2: have blent / have blent / has blent / have blent / have blent / have blent
+Tense 3: had blent / had blent / had blent / had blent / had blent / had blent
+Tense 4: will blend / will blend / will blend / will blend / will blend / will blend
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: do not blend / do not blend / does not blend / do not blend / do not blend / do not blend
+Tense 1: did not blend / did not blend / did not blend / did not blend / did not blend / did not blend
+Tense 2: have not blent / have not blent / has not blent / have not blent / have not blent / have not blent
+Tense 3: had not blent / had not blent / had not blent / had not blent / had not blent / had not blent
+Tense 4: will not blend / will not blend / will not blend / will not blend / will not blend / will not blend
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + blent by
+#49 aux 0 inst 1 lang -
+blend: prior -1 eq 0
+be auxiliary-have be able to be able to see see do could may might must should would auxiliary-have do 're 've aren't can't haven't don't haven't mayn't mightn't mustn't wouldn't couldn't shouldn't won't have contain carry wear provide support incorporate enclose hold relate to look at mean fly go see run stop panic die lie carry blend blend
+Infinitive: dance / Present participle: dancing / Past participle: danced^Active positive^Tense 0: dance / dance / dances / dance / dance / dance^Tense 1: danced / danced / danced / danced / danced / danced^Tense 2: have danced / have danced / has danced / have danced / have danced / have danced^Tense 3: had danced / had danced / had danced / had danced / had danced / had danced^Tense 4: will dance / will dance / will dance / will dance / will dance / will dance^Tense 5: -- / -- / -- / -- / -- / --^Tense 6: -- / -- / -- / -- / -- / --^Active negative^Tense 0: do not dance / do not dance / does not dance / do not dance / do not dance / do not dance^Tense 1: did not dance / did not dance / did not dance / did not dance / did not dance / did not dance^Tense 2: have not danced / have not danced / has not danced / have not danced / have not danced / have not danced^Tense 3: had not danced / had not danced / had not danced / had not danced / had not danced / had not danced^Tense 4: will not dance / will not dance / will not dance / will not dance / will not dance / will not dance^Tense 5: -- / -- / -- / -- / -- / --^Tense 6: -- / -- / -- / -- / -- / --^Form passive as to be + danced by
+To waltz: he is waltzing; it was waltzed.
+count 51
+== French
+Verb parler -->
+Infinitive: parler / Present participle: parlant / Past participle: parle
+Active positive
+Tense 0: parle / parles / parle / parlons / parlez / parlent
+Tense 1: ai parle / as parle / a parle / avons parle / avez parle / ont parle
+Tense 2: eu parle / eu parle / eu parle / eu parle / eu parle / eu parle
+Tense 3: aller parler / aller parler / aller parler / aller parler / aller parler / aller parler
+Tense 4: parlai parlais / parlai parlais / parlai parlais / parlai parlais / parlai parlais / parlai parlais
+Tense 5: fish to fry / fish to fry / fish to fry / fish to fry / fish to fry / fish to fry
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: ne parle pas / ne parles pas / ne parle pas / ne parlons pas / ne parlez pas / ne parlent pas
+Tense 1: ne n'ai pas pas parle / ne n'as pas pas parle / ne n'a pas pas parle / ne n'avons pas pas parle / ne n'avez pas pas parle / ne n'ont pas pas parle
+Tense 2: eu parle / eu parle / eu parle / eu parle / eu parle / eu parle
+Tense 3: aller parler / aller parler / aller parler / aller parler / aller parler / aller parler
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: fish to fry / fish to fry / fish to fry / fish to fry / fish to fry / fish to fry
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + suis parle
+#53 aux 0 inst 1 lang L
+modal 03000 = 1
+modal 03001 = 1
+modal 03010 = 1
+modal 03011 = 1
+modal 03020 = 1
+modal 03021 = 1
+modal 03100 = 1
+modal 03101 = 1
+modal 03110 = 1
+modal 03111 = 1
+modal 03120 = 1
+modal 03121 = 1
+Verb aimer -->
+Infinitive: aimer / Present participle: aimant / Past participle: aime
+Active positive
+Tense 0: aime / aimes / aime / aimons / aimez / aiment
+Tense 1: ai aime / as aime / a aime / avons aime / avez aime / ont aime
+Tense 2: eu aime / eu aime / eu aime / eu aime / eu aime / eu aime
+Tense 3: aller aimer / aller aimer / aller aimer / aller aimer / aller aimer / aller aimer
+Tense 4: aimai aimais / aimai aimais / aimai aimais / aimai aimais / aimai aimais / aimai aimais
+Tense 5: fish to fry / fish to fry / fish to fry / fish to fry / fish to fry / fish to fry
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: n'aime pas / n'aimes pas / n'aime pas / n'aimons pas / n'aimez pas / n'aiment pas
+Tense 1: ne n'ai pas pas aime / ne n'as pas pas aime / ne n'a pas pas aime / ne n'avons pas pas aime / ne n'avez pas pas aime / ne n'ont pas pas aime
+Tense 2: eu aime / eu aime / eu aime / eu aime / eu aime / eu aime
+Tense 3: aller aimer / aller aimer / aller aimer / aller aimer / aller aimer / aller aimer
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: fish to fry / fish to fry / fish to fry / fish to fry / fish to fry / fish to fry
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + suis aime
+#56 aux 0 inst 1 lang L
+modal 03000 = 1
+modal 03001 = 1
+modal 03010 = 1
+modal 03011 = 1
+modal 03020 = 1
+modal 03021 = 1
+modal 03100 = 1
+modal 03101 = 1
+modal 03110 = 1
+modal 03111 = 1
+modal 03120 = 1
+modal 03121 = 1
+Verb avoir -->
+Infinitive: avoir / Present participle: ayant / Past participle: eu
+Active positive
+Tense 0: ai / as / a / avons / avez / ont
+Tense 1: avais / avais / avais / avais / avais / avais
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: n'ai pas / n'as pas / n'a pas / n'avons pas / n'avez pas / n'ont pas
+Tense 1: n'avais pas / n'avais pas / n'avais pas / n'avais pas / n'avais pas / n'avais pas
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + etre
+#57 aux 1 inst 1 lang L
+Verb etre -->
+Infinitive: etre / Present participle: etant / Past participle: ete
+Active positive
+Tense 0: suis / es / est / sommes / etes / sont
+Tense 1: ai ete / as ete / a ete / avons ete / avez ete / ont ete
+Tense 2: eu / eu / eu / eu / eu / eu
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: n'ai pas / n'as pas / n'a pas / n'avons pas / n'avez pas / n'ont pas
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: suis / es / est / sommes / etes / sont
+Tense 1: ne n'ai pas pas ete / ne n'as pas pas ete / ne n'a pas pas ete / ne n'avons pas pas ete / ne n'avez pas pas ete / ne n'ont pas pas ete
+Tense 2: eu / eu / eu / eu / eu / eu
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: n'ai pas / n'as pas / n'a pas / n'avons pas / n'avez pas / n'ont pas
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive positive
+Tense 0: etr'ete / etr'ete / etr'ete / etr'ete / etr'ete / etr'ete
+Tense 1: -- / -- / -- / -- / -- / --
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+Passive negative
+Tense 0: etr'ete / etr'ete / etr'ete / etr'ete / etr'ete / etr'ete
+Tense 1: n'ete-' onc / n'ete-' onc / n'ete-' onc / n'ete-' onc / n'ete-' onc / n'ete-' onc
+Tense 2: -- / -- / -- / -- / -- / --
+Tense 3: -- / -- / -- / -- / -- / --
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: -- / -- / -- / -- / -- / --
+Tense 6: -- / -- / -- / -- / -- / --
+#58 aux 0 inst 0 lang L
+Verb ecouter la radio -->
+Infinitive: ecouter la radio / Present participle: ecoutant la radio / Past participle: ecoute la radio
+Active positive
+Tense 0: ecout la radioe / ecout la radioes / ecout la radioe / ecout la radioons / ecout la radioez / ecout la radioent
+Tense 1: ai ecoute la radio / as ecoute la radio / a ecoute la radio / avons ecoute la radio / avez ecoute la radio / ont ecoute la radio
+Tense 2: eu ecoute la radio / eu ecoute la radio / eu ecoute la radio / eu ecoute la radio / eu ecoute la radio / eu ecoute la radio
+Tense 3: aller ecouter la radio / aller ecouter la radio / aller ecouter la radio / aller ecouter la radio / aller ecouter la radio / aller ecouter la radio
+Tense 4: ecout la radioai ecout la radioais / ecout la radioai ecout la radioais / ecout la radioai ecout la radioais / ecout la radioai ecout la radioais / ecout la radioai ecout la radioais / ecout la radioai ecout la radioais
+Tense 5: fish to fry / fish to fry / fish to fry / fish to fry / fish to fry / fish to fry
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: n'ecout la radioe pas / n'ecout la radioes pas / n'ecout la radioe pas / n'ecout la radioons pas / n'ecout la radioez pas / n'ecout la radioent pas
+Tense 1: ne n'ai pas pas ecoute la radio / ne n'as pas pas ecoute la radio / ne n'a pas pas ecoute la radio / ne n'avons pas pas ecoute la radio / ne n'avez pas pas ecoute la radio / ne n'ont pas pas ecoute la radio
+Tense 2: eu ecoute la radio / eu ecoute la radio / eu ecoute la radio / eu ecoute la radio / eu ecoute la radio / eu ecoute la radio
+Tense 3: aller ecouter la radio / aller ecouter la radio / aller ecouter la radio / aller ecouter la radio / aller ecouter la radio / aller ecouter la radio
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: fish to fry / fish to fry / fish to fry / fish to fry / fish to fry / fish to fry
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + suis ecoute la radio
+#59 aux 0 inst 1 lang L
+modal 03000 = 1
+modal 03001 = 1
+modal 03010 = 1
+modal 03011 = 1
+modal 03020 = 1
+modal 03021 = 1
+modal 03100 = 1
+modal 03101 = 1
+modal 03110 = 1
+modal 03111 = 1
+modal 03120 = 1
+modal 03121 = 1
+Verb oublier -->
+Infinitive: oublier / Present participle: oubliant / Past participle: oublie
+Active positive
+Tense 0: oublie / oublies / oublie / oublions / oubliez / oublient
+Tense 1: ai oublie / as oublie / a oublie / avons oublie / avez oublie / ont oublie
+Tense 2: eu oublie / eu oublie / eu oublie / eu oublie / eu oublie / eu oublie
+Tense 3: aller oublier / aller oublier / aller oublier / aller oublier / aller oublier / aller oublier
+Tense 4: oubliai oubliais / oubliai oubliais / oubliai oubliais / oubliai oubliais / oubliai oubliais / oubliai oubliais
+Tense 5: fish to fry / fish to fry / fish to fry / fish to fry / fish to fry / fish to fry
+Tense 6: -- / -- / -- / -- / -- / --
+Active negative
+Tense 0: n'oublie pas / n'oublies pas / n'oublie pas / n'oublions pas / n'oubliez pas / n'oublient pas
+Tense 1: ne n'ai pas pas oublie / ne n'as pas pas oublie / ne n'a pas pas oublie / ne n'avons pas pas oublie / ne n'avez pas pas oublie / ne n'ont pas pas oublie
+Tense 2: eu oublie / eu oublie / eu oublie / eu oublie / eu oublie / eu oublie
+Tense 3: aller oublier / aller oublier / aller oublier / aller oublier / aller oublier / aller oublier
+Tense 4: -- / -- / -- / -- / -- / --
+Tense 5: fish to fry / fish to fry / fish to fry / fish to fry / fish to fry / fish to fry
+Tense 6: -- / -- / -- / -- / -- / --
+Form passive as to be + suis oublie
+#60 aux 0 inst 1 lang L
+modal 03000 = 1
+modal 03001 = 1
+modal 03010 = 1
+modal 03011 = 1
+modal 03020 = 1
+modal 03021 = 1
+modal 03100 = 1
+modal 03101 = 1
+modal 03110 = 1
+modal 03111 = 1
+modal 03120 = 1
+modal 03121 = 1

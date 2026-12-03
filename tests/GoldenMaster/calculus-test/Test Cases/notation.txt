@@ -1,0 +1,18 @@
+<< >>.
+<< kind = number(x) >>.
+
+new unary even.
+<< even(12) >>.
+<< even(x) >>.
+
+<< (x == 7) >>.
+new binary sees(none, sees-f1).
+<< sees(x, y) >>.
+
+<< NOT< ^ even(x) ^ NOT> >>.
+<< Forall x IN< kind = number(x) IN> : even(x) >>.
+
+<< Exists x >>.
+<< DoesNotExist x IN< kind = number(x) IN> : even(x) >>.
+<< Forall x IN< kind = number(x) IN> : even(x) >>.
+<< Card= 6 x IN< kind = number(x) IN> : even(x) >>.

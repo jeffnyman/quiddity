@@ -233,7 +233,8 @@ public sealed class Html(FoundationModule f)
     {
         var fmt = PairFormatting(tag);
         if (fmt >= 3) f.WriteTo(output, "\n");
-        if (fmt >= 2) Streams.Outdent(output);
+        // Upstream's OUTDENT tolerates negative indentation once errors have occurred.
+        if (fmt >= 2) Streams.Outdent(output, f.Errors.HaveOccurred);
         f.WriteTo(output, "</%s>", tag);
         PopTag(output, tag, fn, lc);
         if (fmt >= 1) f.WriteTo(output, "\n");
