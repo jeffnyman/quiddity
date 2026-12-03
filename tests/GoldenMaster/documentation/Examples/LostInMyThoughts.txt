@@ -1,0 +1,26 @@
+Example: * Lost In My Thoughts
+Location: Timer events
+RecipeLocation: Glk
+Index: Handle Glk timer events
+Description: Create and handle timer events.
+For: Glulx
+
+^^{Handle Glk timer events}
+
+While Inform does track the time of day, it doesn't, by default, show the time in the status line. So we'll first set that up.
+
+	{*}"Lost In My Thoughts"
+	
+	Lost in my thoughts is a room. "All day long I sit here, lost in my thoughts."
+	
+	When play begins:
+		now the right hand status line is "Time: [time of day]".
+
+Now all we need to do is create an event handler, and then start the timer. 500ms is of course a half-second, so the game minutes will tick by very rapidly during this daydream.
+
+	{**}Glk event handling rule for a timer event:
+		increase the time of day by 1 minute;
+		draw the status window;
+	
+	When play begins:
+		request timer events every 500 milliseconds.

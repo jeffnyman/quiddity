@@ -167,7 +167,8 @@ public static partial class InternalTests
     {
         var session = IndexSessionFor(cm, Emit.Tree(cm)!, Task.Project(cm));
         var elt = Str.New();
-        cm.Foundation.WriteTo(elt, "%W", itc!.TextSupplyingTheCase);
+        // Upstream passes the wording, which Elements::test_card writes with %+W.
+        cm.Foundation.WriteTo(elt, "%+W", itc!.TextSupplyingTheCase);
         Indexing.GenerateOneElement(session, OUT, elt);
         Indexing.CloseSession(session);
     }

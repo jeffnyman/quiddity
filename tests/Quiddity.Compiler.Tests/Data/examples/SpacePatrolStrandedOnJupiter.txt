@@ -1,0 +1,34 @@
+--- format Inform6/16/no-orig-source-directives
+--- story.ni sha256 472e0da59a9e8525bd3db19becaf9de312fb82e8aef4cc29e3bca4acb33a031e
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 999 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+I've also read version 9 of Basic Screen Effects by Emily Short, which is 508 words long.
+Inform 7 has finished.
+--- stderr
+  >--> Something went wrong late in compilation, when working through the
+    'pipeline' of code-generation steps. (This should not normally happen
+    unless your source text is making use of '(-' and '-)' and getting that
+    wrong, or unless you are experimenting with non-standard pipelines.) The
+    pipeline looks like so:
+    1. read 
+    2. parse-insertions
+    3. resolve-conditional-compilation
+    4. compile-splats
+    5. load-binary-kits
+    6. make-synoptic-module
+    7. shorten-wiring
+    Problem: unable to find definitions for the following name(s):
+    VM_MoveCursorInStatusLine, VM_StatusLineHeight
+    8. detect-indirect-calls
+    9. make-identifiers-unique
+    10. reconcile-verbs
+    11. eliminate-redundant-labels
+    12. eliminate-redundant-operations
+    13. optionally-generate text -> 
+    14. generate
+    15. index
+--- exit 1
+--- auto.inf sha256 none
