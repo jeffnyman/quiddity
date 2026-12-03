@@ -1,0 +1,47 @@
+(1) he knows her
+
+SENTENCE_NT'he knows her'
+    VERB_NT'knows' {verb 'know' 3p s act IS_TENSE +ve}
+    PRONOUN_NT'he' {third person pronoun m 3p s nom}
+    RELATIONSHIP_NT'knows' {meaning: knows-reversed}
+        PRONOUN_NT'her' {third person pronoun f 3p s acc}
+
+(2) she knows him
+
+SENTENCE_NT'she knows him'
+    VERB_NT'knows' {verb 'know' 3p s act IS_TENSE +ve}
+    PRONOUN_NT'she' {third person pronoun f 3p s nom}
+    RELATIONSHIP_NT'knows' {meaning: knows-reversed}
+        PRONOUN_NT'him' {third person pronoun m 3p s acc}
+
+(3) i carry the ming vase
+
+SENTENCE_NT'i carry the ming vase'
+    VERB_NT'carry' {verb 'carry' 1p/2p s/p act IS_TENSE +ve + 3p p act IS_TENSE +ve}
+    PRONOUN_NT'i' {first person pronoun n/m/f 1p s nom}
+    RELATIONSHIP_NT'carry' {meaning: carries-reversed}
+        COMMON_NOUN_NT'ming vase' {definite 'the' n/m/f s/p nom/acc} {common nom/acc n s}
+
+(4) the sailors know them
+
+SENTENCE_NT'the sailors know them'
+    VERB_NT'know' {verb 'know' 1p/2p s/p act IS_TENSE +ve + 3p p act IS_TENSE +ve}
+    COMMON_NOUN_NT'sailors' {definite 'the' n/m/f s/p nom/acc} {common nom/acc m p}
+    RELATIONSHIP_NT'know' {meaning: knows-reversed}
+        PRONOUN_NT'them' {third person pronoun n/m/f 3p p acc}
+
+(5) you know us
+
+SENTENCE_NT'you know us'
+    VERB_NT'know' {verb 'know' 1p/2p s/p act IS_TENSE +ve + 3p p act IS_TENSE +ve}
+    PRONOUN_NT'you' {second person pronoun n/m/f s/p nom/acc 2p}
+    RELATIONSHIP_NT'know' {meaning: knows-reversed}
+        PRONOUN_NT'us' {first person pronoun n/m/f 1p p acc}
+
+(6) anna is here
+
+SENTENCE_NT'anna is here'
+    VERB_NT'is' {verb 'be' 3p s act IS_TENSE +ve}
+    PROPER_NOUN_NT'anna' {proper nom/acc f s}
+    PRONOUN_NT'here' {location pronoun n/m/f s/p nom/acc 3p}
+

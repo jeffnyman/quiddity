@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Linguistics</RootNamespace>
+    <Description>Port of the lexicon and linguistics modules of Inform 7: excerpt meanings, the stock of nouns, adjectives, articles, pronouns, determiners, verbs and prepositions, and sentence diagrams.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Linguistics.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Words\Quiddity.Words.csproj" />
+    <ProjectReference Include="..\Quiddity.Syntax\Quiddity.Syntax.csproj" />
+    <ProjectReference Include="..\Quiddity.Inflections\Quiddity.Inflections.csproj" />
+  </ItemGroup>
+
+</Project>
