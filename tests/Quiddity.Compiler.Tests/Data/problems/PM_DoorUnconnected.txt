@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 12 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_DoorUnconnected
+  >--> The Great Gate seems to be a door with no way in or out, so either you
+    didn't mean it to be a door or you haven't specified what's on each side.
+    You could do this by writing something like 'The blue door is east of the
+    Library and west of the Conservatory'.
+--- exit 1
+--- last phase
+Phase VII ... Completing the model world

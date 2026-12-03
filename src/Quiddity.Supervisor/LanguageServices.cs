@@ -302,6 +302,8 @@ public sealed partial class SupervisorNonterminals
                 xp = L;
                 return 1;
             }
-        return 0;
+        // Upstream's "==> { fail }" returns FAIL_NONTERMINAL, which is not zero, so a
+        // direct parse of this nonterminal succeeds with no language when none matches.
+        return Preform.FailNonterminal;
     }
 }

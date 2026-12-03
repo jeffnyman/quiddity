@@ -450,7 +450,7 @@ public static class Simplifications
     {
         changed = false;
         if (!m.IfModulePresent) return prop;
-        var w = m.WorldModel!;
+        var w = m.CurrentWorldModel();
         var km = m.Kinds;
         PcalcProp? pl, plPrev;
         var plRepeat = false;
@@ -767,7 +767,7 @@ public static class Simplifications
     {
         changed = false;
         if (!m.IfModulePresent) return prop;
-        var w = m.WorldModel!;
+        var w = m.CurrentWorldModel();
         var found = new PcalcProp?[6];
         PcalcProp? pl, plPrev;
         var plRepeat = false;
@@ -884,4 +884,14 @@ public sealed partial class CalculusModule
 
     /// <summary>The if module's relations, kinds and predicates (set with <see cref="IfModulePresent"/>).</summary>
     public WorldModelHooks? WorldModel { get; set; }
+
+    /// <summary>
+    /// Makes the if module's relations, kinds and predicates as they are now: upstream reads
+    /// them from globals which are set as the source text is read. When set, this is used in
+    /// preference to <see cref="WorldModel"/>.
+    /// </summary>
+    public Func<WorldModelHooks>? WorldModelProvider { get; set; }
+
+    /// <summary>The if module's relations, kinds and predicates at this moment.</summary>
+    public WorldModelHooks CurrentWorldModel() => WorldModelProvider?.Invoke() ?? WorldModel!;
 }

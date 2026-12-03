@@ -1,0 +1,20 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 8 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_KindRelated
+  >--> You wrote 'A door is in the Hall of Infinity' (source text, line 1): but
+    something described only by its kind should not be given a specific place
+    or role in the world, to avoid ambiguity. For instance, suppose 'car' is a
+    kind. Then we are not allowed to say 'a car is in the garage': there's too
+    much risk of confusion between whether an individual (but nameless) car is
+    referred to, or whether cars are generically to be found there. Sentences
+    of this form are therefore prohibited, though more specific ones like 'a
+    car called Genevieve is in the garage' are fine, as is the reverse, 'In the
+    garage is a car.'
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

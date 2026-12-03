@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 43 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_PropertyOfPronoun
+  >--> You wrote 'It can be pointing down' (source text, line 4): but it's
+    often a little ambiguous to declare properties for 'it' (or some similarly
+    vague pronoun like 'him' or 'her'), so it seems best to spell this out by
+    saying exactly what the property's owner or owners would be.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

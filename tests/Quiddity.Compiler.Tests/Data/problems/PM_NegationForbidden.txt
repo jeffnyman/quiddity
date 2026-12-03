@@ -1,0 +1,14 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 26 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_NegationForbidden
+  >--> You wrote 'X is -14:4' (source text, line 5): but the minus sign is not
+    allowed here, since this is a kind of value which only allows positive
+    values to be written.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

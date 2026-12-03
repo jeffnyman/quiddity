@@ -1,0 +1,7 @@
+Problem: PM_LiteralOverflow
+For: Z-Machine
+
+Laboratory is a room.
+
+When play begins:
+	let F be given by F = 12345678901234, where F is a number.

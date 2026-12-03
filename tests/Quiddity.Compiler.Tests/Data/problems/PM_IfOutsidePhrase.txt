@@ -1,0 +1,18 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 5 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_IfOutsidePhrase
+  >--> You wrote 'If the score exceeds 10' (source text, line 1): but I can't
+    find a verb that I know how to deal with. This looks like an 'if' phrase
+    which has slipped its moorings, so I am ignoring it. ('If' phrases, like
+    all other such instructions, belong inside definitions of rules or phrases
+    - not as sentences which have no context. Maybe a full stop or a skipped
+    line was accidentally used instead of semicolon, so that you inadvertently
+    ended the last rule early?)
+--- exit 1
+--- last phase
+Phase III ... Pre-pass through major nodes

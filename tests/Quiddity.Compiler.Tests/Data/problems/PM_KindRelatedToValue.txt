@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 54 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_KindRelatedToValue
+  >--> You wrote 'A chair usually allows sitting' (source text, line 12): but
+    relations between objects and values have to be made one object at a time,
+    not using kinds of object to make multiple relationships in a single
+    sentence. (Sorry for this restriction. It's sometimes possible to get
+    around it using words like 'every': for example, 'Every person is in the
+    Ballroom.' is allowed.)
+--- exit 1
+--- last phase
+Phase V ... Second pass through major nodes

@@ -1,0 +1,16 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 21 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_NotInOldSyntax
+  >--> The construction 'if N is begin' (source text, line 3), in the rule or
+    phrase definition 'When play begins' (source text, line 3), is only allowed
+    if the rule is written in the 'new' format, that is, with the phrases
+    written one to a line with indentation showing how they are grouped
+    together, and with colons indicating the start of such a group.
+--- exit 1
+--- last phase
+Phase III ... Pre-pass through major nodes

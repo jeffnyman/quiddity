@@ -10,7 +10,7 @@ namespace Quiddity.Kinds;
 /// A note that the kind-checker inferred the value of a kind variable (upstream's
 /// <c>kind_variable_declaration</c>).
 /// </summary>
-public sealed class KindVariableDeclaration
+public sealed class KindVariableDeclaration : Allocated
 {
     /// <summary>Must be from 1 to 26.</summary>
     public int KvNumber;
@@ -271,8 +271,9 @@ public static class Latticework
                                 m.Foundation.LogIf(m.KindCheckingDA, "Inferring kind variable %d from %u (declaration %u)\n",
                                     vn, otherK, Kinds.GetVariableStipulation(m, varK));
                                 m.ValuesOfKindVariables[vn] = otherK;
-                                // Upstream also creates a declaration object here, which nothing uses.
-                                _ = new KindVariableDeclaration { KvNumber = vn, KvValue = otherK, Next = null };
+                                // The declaration is registered, as Dash walks the declarations made
+                                // since a marker in creation order.
+                                m.Foundation.Memory.Register(new KindVariableDeclaration { KvNumber = vn, KvValue = otherK, Next = null });
                                 return Kinds.AlwaysMatch;
                             case MatchKindVariablesAsValues:
                                 return Kinds.AlwaysMatch;

@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 77 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_PrepositionLong
+  >--> You wrote 'The verb to be very long preposition 4 5 6 7 8 9 10 11 12 13
+    14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 implies the
+    concealment relation' (source text, line 4): but prepositions can be very
+    long indeed in today's Inform, but not as long as this.
+--- exit 1
+--- last phase
+Phase III ... Pre-pass through major nodes

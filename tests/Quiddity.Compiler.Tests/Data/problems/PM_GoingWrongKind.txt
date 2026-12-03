@@ -1,0 +1,18 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 45 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_GoingWrongKind
+  >--> In the sentence 'Instead of going from the ball of string' (source text, line 4),
+    ball of string seems to be intended as something the player might be going
+    from, but this has the wrong kind: a thing rather than a room or a region.
+Problem__ PM_GoingWrongKind
+  >--> In the sentence 'Instead of going nowhere from Ledge by Bridge' (source
+    text, line 7), Ledge by Bridge seems to be intended as something the player
+    might be going by, but this has the wrong kind: a room rather than a thing.
+--- exit 1
+--- last phase
+Phase X ... Phrases and rules

@@ -1,0 +1,14 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 11 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_UnknownLanguageElement
+  >--> You wrote 'Section 1 (for Parnassian language element only)' (source
+    text, line 3): but this heading contains a stipulation about the current
+    Inform language definition which I can't understand, and should be
+    something like '(for Glulx external files language element only)'.
+--- exit 1
+--- last phase

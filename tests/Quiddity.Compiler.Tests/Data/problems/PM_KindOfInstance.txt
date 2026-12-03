@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 16 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_KindOfInstance
+  >--> You wrote 'A Renaissance portrait is a kind of Mona Lisa' (source text, line 3):
+    but kinds can only be made from other kinds, so 'a kind of container' is
+    allowed but 'a kind of Mona Lisa' (where Mona Lisa is a specific thing
+    you've already made), wouldn't be allowed. There is only one Mona Lisa.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

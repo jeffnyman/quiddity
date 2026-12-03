@@ -88,3 +88,7 @@ tests/Quiddity.Supervisor.Tests/Data/documentation/sets/**/Images/* binary
 # archive of corpus inputs with their reference outputs.
 tests/Quiddity.Syntax.Tests/Data/** -text diff
 tests/Quiddity.Syntax.Tests/Data/*.zip binary
+
+# The compiler tests' data: transcripts recorded from the reference build's inform7,
+# and the hashes of the kits and generated code, compared byte for byte.
+tests/Quiddity.Compiler.Tests/Data/** -text diff

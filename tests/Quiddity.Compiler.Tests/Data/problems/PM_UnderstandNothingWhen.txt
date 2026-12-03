@@ -1,0 +1,14 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 19 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_UnderstandNothingWhen
+  >--> You wrote 'Understand nothing as mumbling when 1 is 2' (source text, line 5):
+    but 'Understand nothing as ...' must be unconditional, so your 'when' or
+    'while' condition will have to go.
+--- exit 1
+--- last phase
+Phase VIII ... Tables and grammar

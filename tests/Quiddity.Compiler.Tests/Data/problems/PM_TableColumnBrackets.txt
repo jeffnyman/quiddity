@@ -1,0 +1,16 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 19 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_TableColumnBrackets
+  >--> In 'Table of Exempla' (source text, line 3), I can't use the column
+    heading 'model name (trade marked)' (source text, line 4). Brackets are
+    only allowed in table column names when giving the kind of value which will
+    be stored in the column. So 'poems (text)' is legal, but not 'poems
+    (chiefly lyrical)'.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

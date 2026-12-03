@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 19 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_ChoiceSelectionUnknown
+In Section 1 - Meeting:
+  >--> The dialogue choice offered by '-- arfle barfle gloop' (source text, line 7)
+    is apparently 'arfle barfle gloop', but that isn't one of the possible ways
+    to write a choice.
+--- exit 1
+--- last phase
+Phase III ... Pre-pass through major nodes

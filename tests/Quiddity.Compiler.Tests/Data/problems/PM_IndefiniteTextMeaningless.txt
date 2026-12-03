@@ -1,0 +1,16 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 16 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_IndefiniteTextMeaningless
+  >--> You wrote '"He's green."' (source text, line 3): but the property
+    indefinite appearance text for the Kermit is not allowed, i.e., you can't
+    write a double-quoted piece of text as a sentence all by itself here. Some
+    kinds or kinds of value are allowed this - objects and scenes, for instance
+    - but most are not. (They would need to provide a 'description' property.)
+--- exit 1
+--- last phase
+Phase VII ... Completing the model world

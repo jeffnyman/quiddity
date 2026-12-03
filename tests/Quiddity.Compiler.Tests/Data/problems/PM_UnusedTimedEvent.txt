@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 20 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_UnusedTimedEvent
+  >--> You wrote 'At the time when supply of the air tank is -4' (source text, line 3):
+    but this sets up a timed event which is never used, since you never use any
+    of the phrases which could cause it. (A timed event is just a name, and it
+    needs other instructions elsewhere before it can have any effect.)
+--- exit 1
+--- last phase
+Phase XV ... Generating inter (5)

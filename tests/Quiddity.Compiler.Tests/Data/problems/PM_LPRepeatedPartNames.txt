@@ -1,0 +1,14 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 20 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_LPRepeatedPartNames
+  >--> You wrote '12a5 specifies a blorb with parts trog and trog' (source text, line 2):
+    but this repeats a part name, that is, it uses the same name for two
+    different parts of the pattern.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

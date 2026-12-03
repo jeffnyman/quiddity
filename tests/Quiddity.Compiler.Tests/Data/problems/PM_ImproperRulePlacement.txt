@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 13 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_ImproperRulePlacement
+  >--> In 'The splodge rule is listed all over the place' (source text, line 3),
+    you used the special verb 'to be listed' - which specifies how rules are
+    listed in rulebooks - in a way I didn't recognise. The usual form is: 'The
+    summer breeze rule is listed in the meadow noises rulebook'.
+--- exit 1
+--- last phase
+Phase X ... Phrases and rules

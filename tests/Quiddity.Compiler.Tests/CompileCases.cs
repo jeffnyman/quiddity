@@ -1,0 +1,181 @@
+using System.Security.Cryptography;
+using System.Text;
+
+namespace Quiddity.Compiler.Tests;
+
+/// <summary>
+/// Runs the test cases of upstream's <c>inform7/Tests/Test Basic</c> and
+/// <c>inform7/Tests/Test Cases</c> (in <c>tests/GoldenMaster/inform7</c>) through the
+/// compiler in-process, as upstream's <c>Main.delia</c> recipe runs <c>inform7</c>, and
+/// compares what it prints and the Inform 6 it generates with the reference build's,
+/// recorded in <c>Data/compiles/basic</c> and <c>Data/compiles/cases</c>. Each recording
+/// holds the standard output, then <c>--- stderr</c> and the standard error, then
+/// <c>--- exit N</c>, then <c>--- auto.inf sha256</c> and the SHA-256 hash of the
+/// generated <c>auto.inf</c> (or <c>none</c>). These are made with the 32-bit Inform 6
+/// format for every case. Upstream's recipe chooses the format from each case's
+/// <c>For:</c> line, so the cases for the Z-machine (16-bit Inform 6) and for C are
+/// recorded again in that format in <c>Data/compiles/basic-fmt</c> and
+/// <c>Data/compiles/cases-fmt</c>, whose recordings begin with a line
+/// <c>--- format F</c>. Upstream's recipe goes on to compile and run the story, which
+/// needs the Inform 6 compiler, not yet ported.
+/// </summary>
+public sealed class CompileCases
+{
+    private static readonly string Corpus = Path.Combine(Staging.RepositoryRoot, "tests", "GoldenMaster", "inform7");
+
+    private static readonly string References = Path.Combine(AppContext.BaseDirectory, "Data", "compiles");
+
+    /// <summary>
+    /// The cases expected to pass, listed in <c>Data/compiles-passing.txt</c> as
+    /// <c>SET/NAME</c>, where the set is <c>basic</c>, <c>cases</c>, <c>basic-fmt</c> or
+    /// <c>cases-fmt</c>.
+    /// </summary>
+    public static TheoryData<string> PassingCases()
+    {
+        var data = new TheoryData<string>();
+        foreach (var line in File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Data", "compiles-passing.txt")))
+        {
+            var name = line.Trim();
+            if (name.Length > 0 && !name.StartsWith('#')) data.Add(name);
+        }
+        if (data.Count == 0) data.Add("");
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(PassingCases))]
+    public void MatchesReference(string name)
+    {
+        if (name.Length == 0) return;
+        var (expected, actual, _) = Run(name);
+        Assert.Equal(expected, actual);
+    }
+
+    /// <summary>
+    /// Runs every case and writes which pass to <c>compiles-report.txt</c> in the test
+    /// output directory, keeping the <c>auto.inf</c> of each case whose code differs in
+    /// <c>compiles-failures</c> there. This is slow, and runs only when the environment
+    /// variable <c>QUIDDITY_COMPILES_REPORT</c> is set (to a filter on case names, or to
+    /// <c>all</c>); it never fails.
+    /// </summary>
+    [Fact]
+    public void Report()
+    {
+        var filter = Environment.GetEnvironmentVariable("QUIDDITY_COMPILES_REPORT");
+        if (filter is null) return;
+        var failures = Path.Combine(AppContext.BaseDirectory, "compiles-failures");
+        if (Directory.Exists(failures)) Directory.Delete(failures, true);
+        Directory.CreateDirectory(failures);
+        var report = new StringBuilder();
+        var passed = 0;
+        var total = 0;
+        foreach (var name in AllCases())
+        {
+            if (filter != "all" && !name.Contains(filter, StringComparison.Ordinal)) continue;
+            total++;
+            string verdict;
+            try
+            {
+                var (expected, actual, auto) = Run(name);
+                if (expected == actual) verdict = "pass";
+                else
+                {
+                    verdict = "differs" + Staging.FirstDifference(expected, actual);
+                    if (auto is not null)
+                        File.Copy(auto, Path.Combine(failures, name.Replace('/', '-') + ".inf"), true);
+                }
+            }
+            catch (Exception e)
+            {
+                var frame = (e.StackTrace ?? "").Split('\n')
+                    .FirstOrDefault(l => l.Contains("Quiddity.", StringComparison.Ordinal))?.Trim();
+                verdict = "throws " + e.GetType().Name + ": " + e.Message.Split('\n')[0] + " | " + frame;
+            }
+            if (verdict == "pass") passed++;
+            report.Append(name).Append('\t').Append(verdict).Append('\n');
+        }
+        report.Insert(0, $"{passed} of {total} cases pass\n");
+        File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "compiles-report.txt"), report.ToString());
+    }
+
+    private static IEnumerable<string> AllCases()
+    {
+        foreach (var set in new[] { "basic", "cases", "basic-fmt", "cases-fmt" })
+            foreach (var file in Directory.GetFiles(Path.Combine(References, set), "*.txt")
+                         .Select(Path.GetFileNameWithoutExtension).Order(StringComparer.Ordinal))
+                yield return set + "/" + file;
+    }
+
+    /// <summary>
+    /// Kits in the test corpus's extensions (such as <c>TestKit</c>) are built when a case
+    /// first needs them, and the compiler then prints "(Building ...)". The reference's
+    /// recordings were made in two passes: in the first, each such kit was built by the
+    /// case using it; in the second (the <c>-fmt</c> sets), it was already built. So that
+    /// the result does not depend on the order cases run in, a case whose recording shows
+    /// a kit being built first has that kit's binaries removed, and a case of a
+    /// <c>-fmt</c> set first has its first-pass counterpart run, if that built kits.
+    /// </summary>
+    private static void PrepareTestKits(string set, string caseName, string expected)
+    {
+        foreach (var kit in KitsBuiltIn(expected)) RemoveTestKitBinaries(kit);
+        if (!set.EndsWith("-fmt", StringComparison.Ordinal)) return;
+        var firstSet = set[..^"-fmt".Length];
+        var first = Path.Combine(References, firstSet, caseName + ".txt");
+        if (File.Exists(first) && KitsBuiltIn(Staging.ReadText(first)).Count > 0) Run(firstSet + "/" + caseName);
+    }
+
+    private static List<string> KitsBuiltIn(string transcript)
+    {
+        const string prefix = "(Building ";
+        var kits = new List<string>();
+        foreach (var line in transcript.Split('\n'))
+        {
+            if (!line.StartsWith(prefix, StringComparison.Ordinal)) continue;
+            var end = line.IndexOf(" for architecture", StringComparison.Ordinal);
+            if (end > prefix.Length && !kits.Contains(line[prefix.Length..end])) kits.Add(line[prefix.Length..end]);
+        }
+        return kits;
+    }
+
+    private static void RemoveTestKitBinaries(string kit)
+    {
+        var extensions = Path.Combine(Staging.Root, "inform7", "Tests", "Extensions");
+        foreach (var dir in Directory.GetDirectories(extensions, kit, SearchOption.AllDirectories))
+            foreach (var file in Directory.GetFiles(dir, "*.interb")) File.Delete(file);
+    }
+
+    /// <summary>
+    /// The expected and actual transcripts of one case, the actual one ending with the hash
+    /// of the <c>auto.inf</c> made; and that file, if one was made.
+    /// </summary>
+    private static (string Expected, string Actual, string? Auto) Run(string name)
+    {
+        var cut = name.IndexOf('/', StringComparison.Ordinal);
+        var set = name[..cut];
+        var caseName = name[(cut + 1)..];
+        var expected = Staging.ReadText(Path.Combine(References, set, caseName + ".txt"));
+        string? format = null;
+        const string formatLine = "--- format ";
+        if (expected.StartsWith(formatLine, StringComparison.Ordinal))
+        {
+            var end = expected.IndexOf('\n', StringComparison.Ordinal);
+            format = expected[formatLine.Length..end];
+            expected = expected[(end + 1)..];
+        }
+        PrepareTestKits(set, caseName, expected);
+        var directory = set.StartsWith("basic", StringComparison.Ordinal) ? "Test Basic" : "Test Cases";
+        var (source, basic) = Staging.SourceOf(Staging.ReadText(Path.Combine(Corpus, directory, caseName + ".txt")));
+        var project = Staging.MakeProject(Path.Combine(Path.GetTempPath(), "quiddity-compiles", set, caseName), source);
+        var args = new List<string>();
+        if (basic) args.Add("-basic");
+        var options = Staging.CommonOptions();
+        if (format is not null) options[0] = "-format=" + format;
+        args.AddRange(options);
+        args.AddRange(["-project", Staging.Slashed(project)]);
+        var actual = Staging.RunCompiler(args);
+        var auto = Path.Combine(project, "Build", "auto.inf");
+        var hash = File.Exists(auto) ? Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(auto))) : "none";
+        actual += "--- auto.inf sha256 " + hash + "\n";
+        return (expected, actual, File.Exists(auto) ? auto : null);
+    }
+}

@@ -1,0 +1,16 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 24 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_DoorToNonRoom
+  >--> The Great Gate seems to be a door opening on something not a room, but a
+    door must connect one or two rooms (and in particular is not allowed to
+    connect to another door).
+Problem__ PM_DoorToNonRoom
+  >--> The Lesser Gate seems to be a door opening on something not a room.
+--- exit 1
+--- last phase
+Phase VII ... Completing the model world

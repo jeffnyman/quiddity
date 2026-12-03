@@ -1,0 +1,39 @@
+Test: BIP-Gestalts-G
+Language: Basic
+For: Glulx
+
+To begin:
+	say "Glk version: [glk version number][line break]";
+	say "Graphics window mouse input: [whether or not graphics window mouse input feature is supported][line break]";
+	say "Grid window mouse input: [whether or not grid window mouse input feature is supported][line break]";
+	say "Timers: [whether or not timers feature is supported][line break]";
+	say "Glk graphics: [whether or not graphics feature is supported][line break]";
+	say "Buffer window images: [whether or not buffer window graphics feature is supported][line break]";
+	say "Graphics window images: [whether or not graphics window graphics feature is supported][line break]";
+	say "Basic sounds: [whether or not basic sounds feature is supported][line break]";
+	say "Sound volume: [whether or not sound volume feature is supported][line break]";
+	say "Sound notifications: [whether or not sound notifications feature is supported][line break]";
+	say "Hyperlinks: [whether or not hyperlinks feature is supported][line break]";
+	say "Buffer window hyperlinks: [whether or not buffer window hyperlinks feature is supported][line break]";
+	say "Grid window hyperlinks: [whether or not grid window hyperlinks feature is supported][line break]";
+	say "MOD sounds: [whether or not MOD sounds feature is supported][line break]";
+	say "PNG transparency: [whether or not PNG transparency feature is supported][line break]";
+	say "Glk unicode: [whether or not glk unicode feature is supported][line break]";
+	say "Unicode normalization: [whether or not unicode normalization feature is supported][line break]";
+	say "Line input echo suppression: [whether or not line input echo suppression feature is supported][line break]";
+	say "Line input terminators: [whether or not line input terminators feature is supported][line break]";
+	say "System clock: [whether or not system clock feature is supported][line break]";
+	say "Extended sounds: [whether or not extended sounds feature is supported][line break]";
+	say "Resource streams: [whether or not resource streams feature is supported][line break]";
+	say "Graphics window character input: [whether or not graphics window character input feature is supported][line break]";
+	say "Text formatting: [whether or not text formatting feature is supported][line break]";
+	say "Glulx version: [glulx version number][line break]";
+	say "Interpreter version: [interpreter version number][line break]";
+	say "Memory resizing: [whether or not memory resizing feature is supported][line break]";
+	say "Undo: [whether or not undo feature is supported][line break]";
+	say "Glulx unicode: [whether or not glulx unicode feature is supported][line break]";
+	say "Memory copying: [whether or not memory copying feature is supported][line break]";
+	say "Glulx acceleration: [whether or not glulx acceleration feature is supported][line break]";
+	say "Real numbers: [whether or not real numbers feature is supported][line break]";
+	say "Extended undo: [whether or not extended undo feature is supported][line break]";
+	say "Double precision real numbers: [whether or not double precision real numbers feature is supported][line break]";

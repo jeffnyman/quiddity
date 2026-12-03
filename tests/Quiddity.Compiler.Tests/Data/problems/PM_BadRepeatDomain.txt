@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 15 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_BadRepeatDomain
+  >--> In 'repeat with X running through numbers' (source text, line 4), you
+    seem to want to repeat through all possible values which have the kind 'a
+    number', and there are just too many of those. For instance, you can
+    'repeat with D running through doors' because there are only a small number
+    of doors, but you can't 'repeat with N running through numbers' because
+    numbers are without end.
+--- exit 1
+--- last phase
+Phase XIII ... Generating inter (3)

@@ -1,0 +1,20 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 64 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_CantUncreate
+  >--> In order to act on 'The winch switch states are lock, free, reel in, run
+    out' (source text, line 3), I seem to need to give a new meaning to 'lock',
+    which currently means something created by the earlier sentence 'The lock
+    is scenery in the Service Area' (source text, line 2). That must be wrong,
+    so I'm guessing that there is an accidental clash of names. This sometimes
+    happens when adjectives are being made after objects whose names include
+    them: for instance, defining 'big' as an adjective after having already
+    made a 'big top'. The simplest way to avoid this is to define the
+    adjectives in question first.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

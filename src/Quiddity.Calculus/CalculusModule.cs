@@ -34,8 +34,9 @@ public sealed partial class CalculusModule
     /// <c>subject_term_ANNOT</c> (21 in <c>calculus-test</c>, 22 in <c>inform7</c>).
     /// </summary>
     public CalculusModule(KindsModule kinds, CalculusNonterminals nonterminals, int subjectTermAnnot,
-        int firstDebugAspect = DefaultFirstDebugAspect)
+        int firstDebugAspect = DefaultFirstDebugAspect, bool ifModulePresent = false)
     {
+        IfModulePresent = ifModulePresent;
         Kinds = kinds;
         Linguistics = kinds.Linguistics;
         Lexicon = kinds.Lexicon;

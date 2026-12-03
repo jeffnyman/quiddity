@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 66 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_TableOfQuantifiedKind
+  >--> You wrote 'Three berries on the bush are defined by the Table of Tasty
+    Berries' (source text, line 5): but you can't use 'defined by' a table
+    while also talking about the number of things to be defined, since that
+    could too easily lead to contradictions. (So 'Six doors are defined by the
+    Table of Portals' is not allowed - suppose there are ten rows in the Table,
+    making ten doors?)
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

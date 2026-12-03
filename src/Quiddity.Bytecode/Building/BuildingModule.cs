@@ -72,8 +72,19 @@ public sealed class BuildingModule
     /// <summary>
     /// The kind whose values need no declaration, upstream's <c>K_value</c>; the
     /// <c>inter</c> tool has none (its <c>K_value</c> is null). Kinds are opaque here.
+    /// When <see cref="KValueProvider"/> is set, the kind is read from it each time, since
+    /// upstream reads the kinds module's global, which is set only when the kinds are made.
     /// </summary>
-    public object? KValue { get; set; }
+    public object? KValue
+    {
+        get => KValueProvider is not null ? KValueProvider() : kValue;
+        set => kValue = value;
+    }
+
+    private object? kValue;
+
+    /// <summary>For the kinds module: supplies <see cref="KValue"/> as it is now.</summary>
+    public Func<object?>? KValueProvider { get; set; }
 
     /// <summary>
     /// Hook for <c>Produce::kind_to_symbol</c>, which upstream compiles only with the

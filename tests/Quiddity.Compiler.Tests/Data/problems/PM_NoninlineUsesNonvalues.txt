@@ -1,0 +1,18 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 22 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_NoninlineUsesNonvalues
+  >--> In 'To disregard (act - an existing variable)' (source text, line 3),
+    the text 'an existing variable' after the hyphen should tell me what kind
+    of value goes here (like 'a number', or 'a vehicle'), but this is not a
+    kind: it does describe something I can understand, but not something which
+    can then be used as a value. (It would be allowed in low-level, so-called
+    'inline' phrase definitions, but not in a standard phrase definition like
+    this one.)
+--- exit 1
+--- last phase
+Phase X ... Phrases and rules

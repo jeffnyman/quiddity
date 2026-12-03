@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 36 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_PropertyNonConstant
+  >--> In 'The x of the hat is v' (source text, line 4) you give a value of the
+    x property as 'v', and while this does make sense as a number, it is a
+    value which exists and changes during play, and which doesn't make sense to
+    use when setting up the initial state of things.
+--- exit 1
+--- last phase
+Phase V ... Second pass through major nodes

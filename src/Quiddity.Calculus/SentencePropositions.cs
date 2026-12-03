@@ -97,7 +97,7 @@ public static class SentencePropositions
             // Deal with the English irregularity concerning -where words
             if (m.IfModulePresent)
             {
-                var w2 = m.WorldModel!;
+                var w2 = m.CurrentWorldModel();
                 var kAtom = Propositions.CompositedKind(m, objectPhraseProp);
                 if (kAtom is not null && KindsApi.Eq(KindPredicates.GetKind(m, kAtom), w2.KRoom) &&
                     verbPhraseRelation == m.REquality && w2.RRoomContainment is not null)

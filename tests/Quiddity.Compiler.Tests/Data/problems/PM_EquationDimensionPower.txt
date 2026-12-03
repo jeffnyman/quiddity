@@ -1,0 +1,18 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 84 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_EquationDimensionPower
+  >--> In 'Equation 1 Q = I^n where Q is an electric charge, I is an electric
+    current, n is a number' (source text, line 11), you define an equation 'Q =
+    I^n': but the '^' raise-to-power symbol can only be used to raise a value
+    with dimensions to a specific number. So 'mv^2' is fine, but not 'mv^n' or
+    'mv^(1+n)'. (This is because I would need to work out what kind of value
+    'v^n' would be, and the answer would depend on 'n', but I wouldn't know
+    what 'n' is.)
+--- exit 1
+--- last phase
+Phase X ... Phrases and rules

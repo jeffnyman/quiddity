@@ -1,0 +1,91 @@
+--- format Inform6/16/no-orig-source-directives
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 199 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+
+  The 199-word source text has successfully been translated. There were 1 room
+    and 4 things.
+Inform 7 has finished.
+--- stderr
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ Laboratory +)' is needed when compiling 'say "Should be
+    in [the Lab name]."' (source text, line 39).) This feature is being phased
+    out, and will not work in future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ Geiger counter +)' is needed when compiling 'tick' (source
+    text, line 41).) This feature is being phased out, and will not work in
+    future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ Geiger counter +)' is needed when compiling 'tick' (source
+    text, line 42).) This feature is being phased out, and will not work in
+    future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ Geiger counter +)' is needed when compiling 'tick' (source
+    text, line 43).) This feature is being phased out, and will not work in
+    future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ Geiger counter +)' is needed when compiling 'watch the
+    dial' (source text, line 45).) This feature is being phased out, and will
+    not work in future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ thing +)' is needed when compiling 'say "All smooshed
+    together are [the survey of things]."' (source text, line 46).) This
+    feature is being phased out, and will not work in future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ thing +)' is needed when compiling 'say "All smooshed
+    together are [the survey of things]."' (source text, line 46).) This
+    feature is being phased out, and will not work in future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ radioactive +)' is needed when compiling 'if T radiates'
+    (source text, line 48).) This feature is being phased out, and will not
+    work in future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ supporter +)' is needed when compiling 'if T helps' (source
+    text, line 53).) This feature is being phased out, and will not work in
+    future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ sack of pitchblende +)' is needed when compiling 'if T
+    sacks' (source text, line 58).) This feature is being phased out, and will
+    not work in future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ 253 +)' is needed when compiling 'demonstrate vals' (source
+    text, line 62).) This feature is being phased out, and will not work in
+    future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ 11:32 PM +)' is needed when compiling 'demonstrate vals'
+    (source text, line 62).) This feature is being phased out, and will not
+    work in future releases.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ "some text about it being [time of day] right now" +)'
+    is needed when compiling 'demonstrate vals' (source text, line 62).) This
+    feature is being phased out, and will not work in future releases.
+--- exit 0
+--- auto.inf sha256 8f85416ca04fea1dd5d137714d145677d8bb7823548e7500fc3d8be96ffeb2ee

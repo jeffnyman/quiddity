@@ -11,7 +11,7 @@ namespace Quiddity.Supervisor;
 public sealed partial class SupervisorModule
 {
     /// <summary>The words read from the options file, if any (upstream's <c>options_file_wording</c>).</summary>
-    internal Wording OptionsFileWording { get; set; } = Wordings.EmptyWording;
+    public Wording OptionsFileWording { get; set; } = Wordings.EmptyWording;
 
     /// <summary>
     /// Hook for the core module: acts on a use option found in the options file at once

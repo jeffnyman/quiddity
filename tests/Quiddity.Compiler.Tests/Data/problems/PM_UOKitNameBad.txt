@@ -1,0 +1,23 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 39 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_UOKitNameBad
+  >--> You wrote 'Use frog count translates as the configuration flag
+    FROG_COUNT in Amphibian_Kit' (source text, line 3): but the name of that
+    kit is invalid, and must begin with an upper-case letter A to Z, must end
+    with 'Kit', and must contain only letters and digits.
+Problem__ PM_UOKitNameBad
+  >--> You wrote 'Use toad count translates as the configuration flag
+    TOAD_COUNT in AmphibianK' (source text, line 4): again, the name of that
+    kit is invalid.
+Problem__ PM_UOKitNameBad
+  >--> You wrote 'Use newt count translates as the configuration flag
+    NEWT_COUNT in amphibianKit' (source text, line 5): again, the name of that
+    kit is invalid.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

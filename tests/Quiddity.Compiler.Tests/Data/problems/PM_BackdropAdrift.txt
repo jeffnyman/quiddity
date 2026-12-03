@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 22 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_BackdropAdrift
+  >--> You wrote 'A backdrop is a kind of door' (source text, line 1): but
+    'backdrop' is not allowed to be a kind of 'door', because it's too
+    fundamental to the way Inform maps out the geography of the physical world.
+Problem__ PM_BackdropAdrift
+  >--> You wrote 'A backdrop is a kind of door' (source text, line 1): again,
+    'backdrop' is not allowed to be a kind of 'door'.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

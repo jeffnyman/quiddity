@@ -1,0 +1,18 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 17 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_GradingUnless
+  >--> You gave as a definition 'a thing is stately unless its carrying
+    capacity is 10 or more' (source text, line 3): but 'unless' is not allowed
+    when defining grading adjectives, so 'Definition: a container is large if
+    its carrying capacity is 10 or more.' is fine, but so 'Definition: a
+    container is modest unless its carrying capacity is 10 or more.' is not -
+    of course a similar effect could be achieved by 'Definition: a container is
+    modest if its carrying capacity is 9 or less.'
+--- exit 1
+--- last phase
+Phase III ... Pre-pass through major nodes

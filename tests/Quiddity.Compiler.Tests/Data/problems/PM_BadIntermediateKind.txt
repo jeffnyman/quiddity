@@ -1,0 +1,25 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 38 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_BadIntermediateKind
+  >--> In 'if foo bar yourself is odd' (source text, line 5), the phrase 'bar
+    yourself' doesn't seem to fit: I was hoping it would be a number, but in
+    fact it's a time.
+    I was trying to match this phrase:
+      bar (yourself - object) 
+    I recognised:
+    yourself = a person
+Problem__ PM_AllInvsFailed
+  >--> You wrote 'if foo bar yourself is odd' (source text, line 5), which I
+    tried to match against several possible phrase definitions. None of them
+    worked.
+      foo (bar yourself - number) 
+    I recognised:
+    bar yourself = an instruction to work out a time
+--- exit 1
+--- last phase
+Phase XIII ... Generating inter (3)

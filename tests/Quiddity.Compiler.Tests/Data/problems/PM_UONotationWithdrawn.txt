@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 13 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_UONotationWithdrawn
+  >--> In 'Use crazy paving translates as (- Property crazed; -)' (source text, line 3),
+    you set up a use option, but you use the deprecated notation '(- Property
+    crazed; -)' to say what to do if this option is set. For now, that still
+    works if a simple form is used, such as '(- Constant X; -)' or '(- Constant
+    Y = {N}; -)' or even '(- Constant Z = 2*{N}; -)', but the ability to write
+    arbitrary Inform 6-syntax code here has been withdrawn.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

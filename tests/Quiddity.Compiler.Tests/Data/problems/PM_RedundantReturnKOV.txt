@@ -1,0 +1,14 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 13 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_RedundantReturnKOV
+  >--> You wrote 'decide on 1' (source text, line 4) as the outcome of a
+    phrase, a number, but in the definition of something which was not a phrase
+    to decide a value.
+--- exit 1
+--- last phase
+Phase XIII ... Generating inter (3)

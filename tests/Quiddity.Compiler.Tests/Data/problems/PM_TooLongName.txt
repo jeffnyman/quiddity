@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 42 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_TooLongName
+  >--> You wrote 'The Red Orange Yellow Green Blue Indigo Violet Ultraviolet
+    Spectrally Splendid Place Or Location Triumphantly Present Here To Be
+    Graced By Your Exalted Presence As Much As To Make Offering As To
+    Filibuster Inform Into A Grotesquely Long Name is a room' (source text, line 1):
+    but that seems to involve far too long a name, since in general names are
+    limited to a maximum of 32 words.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

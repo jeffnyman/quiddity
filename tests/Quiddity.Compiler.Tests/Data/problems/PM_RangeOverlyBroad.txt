@@ -1,0 +1,22 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 35 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_RangeOverlyBroad
+  >--> You wrote 'Globbing relates various people to various values' (source
+    text, line 5): but relations aren't allowed to range over all 'objects' or
+    all 'values', as these are too broad. A relation has to be between two
+    kinds of object, or kinds of value. So 'Taming relates various people to
+    various animals' is fine, because 'people' and 'animals' both mean kinds of
+    object, but 'Wanting relates various objects to various values' is not
+    allowed.
+Problem__ PM_RangeOverlyBroad
+  >--> You wrote 'Knowing relates various people to various objects' (source
+    text, line 7): again, relations aren't allowed to range over all 'objects'
+    or all 'values'.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

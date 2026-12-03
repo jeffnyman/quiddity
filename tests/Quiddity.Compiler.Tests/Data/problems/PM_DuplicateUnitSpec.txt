@@ -1,0 +1,25 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 34 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_DuplicateUnitSpec
+  >--> In the sentence '100 specifies a foo' (source text, line 5), it looks as
+    if you intend to give a new meaning to expressions like '100', but this is
+    already something I recognise - specifying a number - so a more distinctive
+    specification must be chosen.
+Problem__ PM_DuplicateUnitSpec
+  >--> In the sentence '"250" specifies a foo' (source text, line 6), it looks
+    as if you intend to give a new meaning to expressions like '"250"', but
+    this is already something I recognise - specifying a text - so a more
+    distinctive specification must be chosen.
+Problem__ PM_DuplicateUnitSpec
+  >--> In the sentence '2/19 specifies a foo' (source text, line 8), it looks
+    as if you intend to give a new meaning to expressions like '2/19', but this
+    is already something I recognise - specifying a bar - so a more distinctive
+    specification must be chosen.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes
