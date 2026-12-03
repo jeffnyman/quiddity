@@ -241,7 +241,7 @@ public static class Startup
         calc.EmptyRelationName = 3;
 
         // building
-        cm.Building.KValue = km.KValue;
+        cm.Building.KValueProvider = () => km.KValue;
         cm.Building.ExoticPackage = x => Hierarchy.ExoticPackage(cm, x);
         // Upstream's Produce::kind_to_symbol, as compiled with the core module.
         cm.Building.KindToSymbol = k =>
@@ -262,6 +262,8 @@ public static class Startup
         s.ReadNeptuneCommand = (text, tfp) => NeptuneFiles.ReadCommand(km, text, tfp);
         s.DefaultLanguage = () => (InformLanguage?)DefaultLanguage.Get(cm.Inflections, null);
         s.BuildKitInternally = (S, BM, searchList) => BuildKitInternally(cm, S, searchList);
+
+        CompilerHooks.Install(cm);
     }
 
     /// <summary>

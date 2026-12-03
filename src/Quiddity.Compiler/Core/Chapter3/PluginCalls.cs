@@ -109,7 +109,18 @@ public static partial class PluginCalls
     {
         foreach (var R in cm.Core.PluginRulebooks[code]!)
         {
-            var rv = (int)((Delegate)R).DynamicInvoke(args)!;
+            int rv;
+            try
+            {
+                rv = (int)((Delegate)R).DynamicInvoke(args)!;
+            }
+            catch (System.Reflection.TargetInvocationException e) when (e.InnerException is not null)
+            {
+                // A plugged function which ends the run (a fatal problem, say) must end it
+                // as if called directly.
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e.InnerException).Throw();
+                throw;
+            }
             if (rv != 0) return rv;
         }
         return 0;

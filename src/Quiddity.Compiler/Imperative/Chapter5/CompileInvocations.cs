@@ -405,12 +405,12 @@ public static partial class CompileInvocations
     public static TokensPacket? NewTokensPacket(CompilerModule cm, ParseNode? inv)
     {
         var km = cm.Kinds;
-        var idb = AssertionsNodeAnnotations.PhraseInvoked.Get(inv)!;
+        var idb = AssertionsNodeAnnotations.PhraseInvoked.Get(inv);
         var tokens = new TokensPacket { TokensCount = Invocations.GetNoTokensNeeded(cm, inv) };
         for (var i = 0; i < tokens.TokensCount; i++)
         {
             var val = Invocations.GetTokenAsParsed(cm, inv, i);
-            var K = Specifications.ToKind(cm, idb.TypeData.TokenSequence[i].ToMatch);
+            var K = Specifications.ToKind(cm, idb!.TypeData.TokenSequence[i].ToMatch);
             if (IDTypeData.InvokedInline(cm, idb) == 0 &&
                 !KindsBehaviour.Definite(km, K))
                 tokens.TokenKinds[i] = Specifications.ToKind(cm, val);
@@ -422,7 +422,7 @@ public static partial class CompileInvocations
                 tokens.TokenVals[i] = val;
         }
         var returnKind = AssertionsNodeAnnotations.KindResulting.Get(inv);
-        if (returnKind is null) returnKind = idb.TypeData.ReturnKind;
+        if (returnKind is null && idb is not null) returnKind = idb.TypeData.ReturnKind;
         tokens.FnKind = QKinds.FunctionKind(km, tokens.TokensCount, tokens.TokenKinds, returnKind);
         return tokens;
     }

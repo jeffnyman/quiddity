@@ -45,6 +45,8 @@ public static partial class Task
     public static void StartTimers(CompilerModule cm)
     {
         cm.Core.Inform7Timer = cm.Foundation.Time.StartStopwatch(null, Str.Literal("inform7 run"));
+        // Under CORE_MODULE, pipelines are timed within the whole run.
+        cm.Pipeline.OuterTimer = cm.Core.Inform7Timer;
         cm.Core.SupervisorTimer = cm.Foundation.Time.StartStopwatch(cm.Core.Inform7Timer, Str.Literal("supervisor"));
     }
 

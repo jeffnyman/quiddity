@@ -37,7 +37,32 @@ public sealed class ProblemCases
         File.Copy(Path.Combine(RepositoryRoot, "upstream", "src", "inform7", "Syntax.preform"),
             Path.Combine(to, "Extensions", "Graham Nelson", "English Language.i7xd", "Materials", "Languages", "English",
                 "Syntax.preform"));
+        BuildKits(to);
         return to;
+    }
+
+    /// <summary>
+    /// Builds every kit in the staged resources, as upstream's makefile does before any
+    /// test is run, so that no case's output includes the building of a kit. A compilation
+    /// builds the kits its project needs, for every architecture: a story with dialogue
+    /// needs all of them, once for each word size.
+    /// </summary>
+    private static void BuildKits(string internalPath)
+    {
+        var project = Path.Combine(Path.GetTempPath(), "quiddity-kits-" + Environment.ProcessId, "Example.inform");
+        if (Directory.Exists(project)) Directory.Delete(project, true);
+        Directory.CreateDirectory(Path.Combine(project, "Source"));
+        Directory.CreateDirectory(Path.Combine(project, "Build"));
+        File.WriteAllText(Path.Combine(project, "Source", "story.ni"),
+            "The Lab is a room.\n\nSection 1 (dialogue)\n\n(This is the starting beat.)\n\nNarration: \"Hello.\"\n");
+        File.WriteAllText(Path.Combine(project, "uuid.txt"), Uuid + "\n");
+        foreach (var format in new[] { "-format=Inform6/32", "-format=Inform6/16" })
+        {
+            var f = new FoundationModule(Streams.NewInMemory(), Streams.NewInMemory(), Cli.InformTool.Identity)
+            { PlatformName = "linux" };
+            Cli.InformTool.Run(f, [format, "-no-progress", "-fixtime", "-rng", "-internal", Slashed(internalPath),
+                "-no-index", "-project", Slashed(project)]);
+        }
     }
 
     private static void CopyTree(string from, string to)
@@ -90,17 +115,33 @@ public sealed class ProblemCases
             try
             {
                 var (expected, actual) = Run(name!);
-                verdict = expected == actual ? "pass" : "differs";
+                verdict = expected == actual ? "pass" : "differs" + FirstDifference(expected, actual);
             }
             catch (Exception e)
             {
-                verdict = "throws " + e.GetType().Name + ": " + e.Message.Split('\n')[0];
+                var frame = (e.StackTrace ?? "").Split('\n')
+                    .FirstOrDefault(l => l.Contains("Quiddity.", StringComparison.Ordinal))?.Trim();
+                verdict = "throws " + e.GetType().Name + ": " + e.Message.Split('\n')[0] + " | " + frame;
             }
             if (verdict == "pass") passed++;
             report.Append(name).Append('\t').Append(verdict).Append('\n');
         }
         report.Insert(0, $"{passed} cases pass\n");
         File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "problems-report.txt"), report.ToString());
+    }
+
+    /// <summary>The first line at which two transcripts differ, for the report.</summary>
+    private static string FirstDifference(string expected, string actual)
+    {
+        var e = expected.Split('\n');
+        var a = actual.Split('\n');
+        for (var i = 0; i < Math.Max(e.Length, a.Length); i++)
+        {
+            var el = i < e.Length ? e[i] : "<end>";
+            var al = i < a.Length ? a[i] : "<end>";
+            if (el != al) return "\tline " + (i + 1) + "\texpected: " + el + "\tactual: " + al;
+        }
+        return "";
     }
 
     /// <summary>The expected and actual transcripts of one case, in the recording's format (less the last phase).</summary>

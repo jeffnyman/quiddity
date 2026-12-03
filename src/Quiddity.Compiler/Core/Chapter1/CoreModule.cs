@@ -29,7 +29,7 @@ public sealed partial class CoreModule
         log.DeclareAspect(InterDa, "inter", false, false);
         log.DeclareAspect(InformInterDa, "inform inter", false, false);
 
-        cm.Foundation.Writers.RegisterWriter('B', (stream, format, data) => Writer(cm, stream, format, (int)data!));
+        cm.Foundation.Writers.RegisterWriter('B', (stream, format, data) => Writer(cm, stream, format, data is bool b ? (b ? 1 : 0) : (int)data!));
         CorePreform.SetCoreInternalNTIs(cm);
         CoreSyntax.DeclareAnnotations(cm);
         InternalTests.Begin(cm);

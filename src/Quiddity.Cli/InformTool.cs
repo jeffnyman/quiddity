@@ -34,6 +34,33 @@ public static class InformTool
     /// </summary>
     public static int Run(FoundationModule f, IReadOnlyList<string> args, Pathname? pathToInform7 = null)
     {
+        // Upstream's parsing recurses deeply on long or very ambiguous text (it relies on
+        // the C stack of its platform, 8 MB on the reference's), and .NET frames are larger,
+        // so the run is made on a thread with a stack big enough for any case in the corpus.
+        var code = 0;
+        System.Runtime.ExceptionServices.ExceptionDispatchInfo? failure = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                code = RunOnThisThread(f, args, pathToInform7);
+            }
+            catch (Exception e)
+            {
+                failure = System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e);
+            }
+        }, CompilerStackSize);
+        thread.Start();
+        thread.Join();
+        failure?.Throw();
+        return code;
+    }
+
+    /// <summary>The stack size of the thread a run is made on: 1 GB, reserved but committed only as used.</summary>
+    public const int CompilerStackSize = 1 << 30;
+
+    private static int RunOnThisThread(FoundationModule f, IReadOnlyList<string> args, Pathname? pathToInform7)
+    {
         if (pathToInform7 is not null) f.InstallationPathOverride = pathToInform7;
         var cm = new CompilerModule { Foundation = f };
         int code;

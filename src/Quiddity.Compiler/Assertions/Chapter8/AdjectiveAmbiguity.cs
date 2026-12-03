@@ -130,7 +130,11 @@ public static partial class AdjectiveAmbiguity
         var data = Data(adj!);
         foreach (var am in data.InDefnOrder!)
             AdjectiveMeaningDomains.DetermineIfPossible(cm, am);
-        data.InPrecedenceOrder!.Clear();
+        // Upstream empties the linked list, which leaves the old items, and their links, as
+        // they were: a loop already walking the list (as compiling a support function does
+        // when it sorts the meanings again) carries on through the old order. So the list
+        // is replaced rather than cleared.
+        data.InPrecedenceOrder = [];
         foreach (var am in data.InDefnOrder!)
         {
             var pos = 0;

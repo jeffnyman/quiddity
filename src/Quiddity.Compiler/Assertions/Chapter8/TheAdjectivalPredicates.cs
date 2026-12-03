@@ -19,6 +19,7 @@ public static partial class AdjectivalPredicates
     {
         var f = UnaryPredicateFamilies.New(cm.Calculus);
         cm.Assertions.AdjectivalUpFamily = f;
+        cm.Calculus.AdjectivalUpFamily = f;
         f.Methods.Add(UnaryPredicateFamilies.TypecheckUpfMtid,
             (UpfTypecheck)((self, up, prop, vta, tck) => Typecheck(cm, self, up, prop, vta, tck)));
         f.Methods.Add(UnaryPredicateFamilies.InferKindUpfMtid,

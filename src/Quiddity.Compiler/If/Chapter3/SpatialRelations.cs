@@ -94,6 +94,10 @@ public static partial class SpatialRelations
         m.RWearing.LoopParentOptimisationProviso = "WearerOf";
         m.RWearing.TaskFunctions[BinaryPredicateFamilies.NowAtomFalseTask] =
             Sch(cm, "UnwearObject(*2,*1)");
+        // The linguistics module reads upstream's R_wearing and R_carrying globals for its
+        // implied relationships ("worn", "carried").
+        cm.Linguistics.RWearing = m.RWearing;
+        cm.Linguistics.RCarrying = m.RCarrying;
 
         var hasB = BinaryPredicates.MakePair(c, f,
             BPTerms.NewFull(null, null, Wordings.EmptyWording, Sch(cm, "OwnerOf(*1)")),

@@ -12,7 +12,19 @@ namespace Quiddity.Foundation;
 public sealed class InternalErrorException(string message) : Exception(message)
 {
     /// <summary>Throws an internal error. Declared to return a value so it can end an expression.</summary>
-    public static T Raise<T>(string message) => throw new InternalErrorException(message);
+    public static T Raise<T>(string message) => throw Make(message);
 
-    public static void Raise(string message) => throw new InternalErrorException(message);
+    public static void Raise(string message) => throw Make(message);
+
+    /// <summary>
+    /// A debugging aid with no upstream equivalent: if the environment variable
+    /// <c>QUIDDITY_STACK_ON_INTERNAL_ERROR</c> is set, the C# stack at the point of
+    /// the error is written to standard error.
+    /// </summary>
+    private static InternalErrorException Make(string message)
+    {
+        if (Environment.GetEnvironmentVariable("QUIDDITY_STACK_ON_INTERNAL_ERROR") is not null)
+            Console.Error.WriteLine("internal error: " + message + Environment.NewLine + Environment.StackTrace);
+        return new InternalErrorException(message);
+    }
 }
