@@ -6,9 +6,31 @@ namespace Quiddity.Compiler.Runtime;
 
 public static partial class VersionNumberLiterals
 {
-    public static InterName? Default(CompilerModule cm) =>
-        throw Seam.NotPorted("VersionNumberLiterals__default");
+    public static InterName? Default(CompilerModule cm)
+    {
+        var smallBlock = Enclosures.NewSmallBlockForConstant(cm);
+        var save = EmitArrays.BeginUnchecked(cm, smallBlock);
+        TheHeap.EmitBlockValueHeader(cm, cm.Kinds.KVersionNumber, 0, 3);
+        EmitArrays.NumericEntry(cm, 0);
+        EmitArrays.NumericEntry(cm, 0);
+        EmitArrays.NumericEntry(cm, 0);
+        EmitArrays.End(cm, save);
+        return smallBlock;
+    }
 
-    public static InterName? SmallBlock(CompilerModule cm, SemanticVersionNumber V) =>
-        throw Seam.NotPorted("VersionNumberLiterals__small_block");
+    public static InterName? SmallBlock(CompilerModule cm, SemanticVersionNumber V)
+    {
+        if (cm.Kinds.KVersionNumber is null) InternalErrorException.Raise("no version number kind exists");
+        var smallBlock = Enclosures.NewSmallBlockForConstant(cm);
+        var save = EmitArrays.BeginUnchecked(cm, smallBlock);
+        TheHeap.EmitBlockValueHeader(cm, cm.Kinds.KVersionNumber, 0, 3);
+        for (var s = 0; s < 3; s++)
+        {
+            var v = V.VersionNumbers[s];
+            if (v != -1) EmitArrays.NumericEntry(cm, unchecked((uint)v));
+            else EmitArrays.NumericEntry(cm, 0);
+        }
+        EmitArrays.End(cm, save);
+        return smallBlock;
+    }
 }

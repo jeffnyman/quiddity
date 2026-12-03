@@ -4,6 +4,9 @@
 
 namespace Quiddity.Compiler.If;
 
+using KindsOps = Quiddity.Kinds.Kinds;
+using NA = Quiddity.Compiler.Assertions.AssertionsNodeAnnotations;
+
 public sealed partial class IFModule
 {
     public Kind? KActionName; // K_action_name
@@ -13,33 +16,91 @@ public sealed partial class IFModule
 
 public static partial class ARvalues
 {
-    public static int NewBaseKindNotify(CompilerModule cm, Kind? newBase, TextStream? name, Wording W) =>
-        throw Seam.NotPorted("ARvalues__new_base_kind_notify");
+    public static int NewBaseKindNotify(CompilerModule cm, Kind? newBase, TextStream? name, Wording W)
+    {
+        if (Str.EqWideString(name, "ACTION_NAME_TY"))
+        {
+            cm.If.KActionName = newBase;
+            cm.Kinds.KActionName = newBase;
+            return 1;
+        }
+        if (Str.EqWideString(name, "DESCRIPTION_OF_ACTION_TY"))
+        {
+            cm.If.KDescriptionOfAction = newBase;
+            return 1;
+        }
+        if (Str.EqWideString(name, "STORED_ACTION_TY"))
+        {
+            cm.If.KStoredAction = newBase;
+            cm.Kinds.KStoredAction = newBase;
+            return 1;
+        }
+        return 0;
+    }
 
-    public static int ActionsTypecheckEquality(CompilerModule cm, Kind? K1, Kind? K2) =>
-        throw Seam.NotPorted("ARvalues__actions_typecheck_equality");
+    public static int ActionsTypecheckEquality(CompilerModule cm, Kind? K1, Kind? K2)
+    {
+        if (KindsOps.Eq(K1, cm.If.KStoredAction) && KindsOps.Eq(K2, cm.If.KDescriptionOfAction))
+            return 1;
+        return 0;
+    }
+
+    // Upstream's CONV_FROM macro.
+    private static ParseNode ConvFrom<T>(CompilerModule cm, ObjectAnnotation<T> annot, T? val, Kind? K) where T : class
+    {
+        var spec = Node.New(cm.Syntax, (uint)CoreModule.ConstantNt);
+        NA.KindOfValue.Set(spec, K);
+        annot.Set(spec, val);
+        return spec;
+    }
+
+    // Upstream's CONV_TO macro.
+    private static T? ConvTo<T>(ObjectAnnotation<T> annot, ParseNode? spec) where T : class =>
+        spec is null ? null : annot.Get(spec);
 
     public static ParseNode? FromActionName(CompilerModule cm, ActionName? val) =>
-        throw Seam.NotPorted("ARvalues__from_action_name");
+        ConvFrom(cm, NA.ConstantActionName, val, cm.If.KActionName);
 
     public static ActionName? ToActionName(CompilerModule cm, ParseNode? spec) =>
-        throw Seam.NotPorted("ARvalues__to_action_name");
+        ConvTo(NA.ConstantActionName, spec);
 
-    public static ParseNode? FromActionPattern(CompilerModule cm, ActionPattern? val) =>
-        throw Seam.NotPorted("ARvalues__from_action_pattern");
+    public static ParseNode? FromActionPattern(CompilerModule cm, ActionPattern? val)
+    {
+        var failureCode = 0;
+        var ea = ExplicitActions.FromActionPattern(cm, val, ref failureCode);
+        if (ea is not null)
+        {
+            var spec = Node.New(cm.Syntax, (uint)CoreModule.ConstantNt);
+            NA.KindOfValue.Set(spec, cm.If.KStoredAction);
+            NA.ConstantExplicitAction.Set(spec, ea);
+            return spec;
+        }
+        return ConvFrom(cm, NA.ConstantActionPattern, val, cm.If.KDescriptionOfAction);
+    }
 
     public static ActionPattern? ToActionPattern(CompilerModule cm, ParseNode? spec) =>
-        throw Seam.NotPorted("ARvalues__to_action_pattern");
+        ConvTo(NA.ConstantActionPattern, spec);
 
     public static ExplicitAction? ToExplicitAction(CompilerModule cm, ParseNode? spec) =>
-        throw Seam.NotPorted("ARvalues__to_explicit_action");
+        ConvTo(NA.ConstantExplicitAction, spec);
 
     public static ParseNode? FromNamedActionPattern(CompilerModule cm, NamedActionPattern? val) =>
-        throw Seam.NotPorted("ARvalues__from_named_action_pattern");
+        ConvFrom(cm, NA.ConstantNamedActionPattern, val, cm.If.KDescriptionOfAction);
 
     public static NamedActionPattern? ToNamedActionPattern(CompilerModule cm, ParseNode? spec) =>
-        throw Seam.NotPorted("ARvalues__to_named_action_pattern");
+        ConvTo(NA.ConstantNamedActionPattern, spec);
 
-    public static int CompareCONSTANT(CompilerModule cm, ParseNode? spec1, ParseNode? spec2, ref int rv) =>
-        throw Seam.NotPorted("ARvalues__compare_CONSTANT");
+    public static int CompareCONSTANT(CompilerModule cm, ParseNode? spec1, ParseNode? spec2, ref int rv)
+    {
+        var K = NA.KindOfValue.Get(spec1);
+        if (KindsOps.Eq(K, cm.If.KActionName))
+        {
+            if (ToActionName(cm, spec1) == ToActionName(cm, spec2))
+                rv = 1;
+            // Upstream overwrites the result unconditionally here.
+            rv = 0;
+            return 1;
+        }
+        return 0;
+    }
 }

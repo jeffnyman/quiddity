@@ -2,6 +2,8 @@
 // Copyright (c) Graham Nelson. Licensed under the Artistic License 2.0.
 // Modified for Quiddity; see CHANGES-FROM-UPSTREAM.md.
 
+using KindsK = Quiddity.Kinds.Kinds;
+
 namespace Quiddity.Compiler.Multimedia;
 
 /// <summary>Upstream's <c>figures_data</c>.</summary>
@@ -23,66 +25,300 @@ public sealed partial class MultimediaModule
 
 public sealed partial class MultimediaNonterminals
 {
-    private int NewFigureSentenceObjectC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w) =>
-        throw Seam.NotPorted("new_figure_sentence_object_NTMC");
+    private const string FiguresW = "inform7/multimedia-module/Chapter 2/Figures.w";
 
-    private int NewFigureSentenceObjectUnarticledC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w) =>
-        throw Seam.NotPorted("new_figure_sentence_object_unarticled_NTMC");
+    /// <summary>Upstream's Preform variable <c>&lt;&lt;alttext&gt;&gt;</c>, shared by figures and sounds.</summary>
+    public int Alttext;
 
-    private int NounphraseFigureC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w) =>
-        throw Seam.NotPorted("nounphrase_figure_NTMC");
+    private int NewFigureSentenceObjectC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)
+    {
+        switch (r[0])
+        {
+            case 0: x = r[2]; xp = rp[2]; break;
+            case 1: x = r[1]; xp = rp[1]; break;
+            default: x = r[0]; break;
+        }
+        return 1;
+    }
 
-    private int FigureSentenceObjectC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w) =>
-        throw Seam.NotPorted("figure_sentence_object_NTMC");
+    private int NewFigureSentenceObjectUnarticledC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)
+    {
+        switch (r[0])
+        {
+            case 0: x = 1; xp = rp[1]; break;
+            default: x = r[0]; break;
+        }
+        return 1;
+    }
 
-    private int FigureSourceC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w) =>
-        throw Seam.NotPorted("figure_source_NTMC");
+    private int NounphraseFigureC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)
+    {
+        switch (r[0])
+        {
+            case 0: x = 0; xp = Diagrams.NewUnparsedNoun(Module!.Linguistics, w); break;
+            default: x = r[0]; break;
+        }
+        return 1;
+    }
 
-    private int NotableFiguresC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w) =>
-        throw Seam.NotPorted("notable_figures_NTMC");
+    private int FigureSentenceObjectC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)
+    {
+        switch (r[0])
+        {
+            case 0: x = r[1]; Alttext = r[2]; break;
+            case 1: x = r[1]; xp = rp[1]; break;
+            default: x = r[0]; break;
+        }
+        return 1;
+    }
+
+    private int FigureSourceC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)
+    {
+        var cm = Module!;
+        switch (r[0])
+        {
+            case 0: x = -1; break;
+            case 1: x = r[1]; xp = rp[1]; break;
+            case 2:
+                StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+                    new Sigil("PM_PictureNotTextual", FiguresW, 79),
+                    "a figure can only be declared as a quoted file name",
+                    "which should be the name of a JPEG or PNG image inside the " +
+                    "project's .materials folder. For instance, 'Figure 2 is the " +
+                    "file \"Crossed Swords.png\".'");
+                x = 0;
+                break;
+            default: x = r[0]; break;
+        }
+        return 1;
+    }
+
+    private int NotableFiguresC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)
+    {
+        x = r[0];
+        return 1;
+    }
 }
 
 public static partial class Figures
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("Figures__start");
+    private const string FiguresW = "inform7/multimedia-module/Chapter 2/Figures.w";
 
-    public static int ProductionLine(CompilerModule cm, int stage, int debugging, StopwatchTimer? sequenceTimer) =>
-        throw Seam.NotPorted("Figures__production_line");
+    public static void Start(CompilerModule cm)
+    {
+        PluginCalls.Plug(cm, CoreModule.MakeSpecialMeaningsPlug,
+            (Func<CompilerModule, int>)MakeSpecialMeanings);
+        PluginCalls.Plug(cm, CoreModule.NewBaseKindNotifyPlug,
+            (Func<CompilerModule, Kind?, TextStream?, Wording, int>)FiguresNewBaseKindNotify);
+        PluginCalls.Plug(cm, CoreModule.NewInstanceNotifyPlug,
+            (Func<CompilerModule, Instance?, int>)FiguresNewNamedInstanceNotify);
+        PluginCalls.Plug(cm, CoreModule.ProductionLinePlug,
+            (Func<CompilerModule, int, int, StopwatchTimer?, int>)ProductionLine);
+    }
 
-    public static int MakeSpecialMeanings(CompilerModule cm) =>
-        throw Seam.NotPorted("Figures__make_special_meanings");
+    public static int ProductionLine(CompilerModule cm, int stage, int debugging, StopwatchTimer? sequenceTimer)
+    {
+        if (stage == CoreModule.Inter1Cseq)
+            Sequence.Bench(cm, sequenceTimer, "RTMultimedia__compile_figures", RTMultimedia.CompileFigures);
+        return 0;
+    }
 
-    public static int NewFigureSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
-        throw Seam.NotPorted("Figures__new_figure_SMF");
+    public static int MakeSpecialMeanings(CompilerModule cm)
+    {
+        BootVerbs.Declare(cm, NewFigureSMF, "new-figure", 2);
+        return 0;
+    }
 
-    public static void RegisterFigure(CompilerModule cm, Wording W, Wording FN) =>
-        throw Seam.NotPorted("Figures__register_figure");
+    public static int NewFigureSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs)
+    {
+        var SW = NPs is not null ? NPs[0] : Wordings.EmptyWording;
+        var OW = NPs is not null ? NPs[1] : Wordings.EmptyWording;
+        var nts = cm.Multimedia.Nonterminals;
+        var preform = cm.Words.Preform;
+        switch (task)
+        {
+            case SpecialMeanings.AcceptSmft:
+                if ((preform.ParseNtAgainstWordRange(nts.NounphraseFigure, SW) != 0) &&
+                    (preform.ParseNtAgainstWordRange(nts.NewFigureSentenceObject, OW) != 0))
+                {
+                    var O = (ParseNode?)cm.Words.Nonterminals.MostRecentResultP;
+                    preform.ParseNtAgainstWordRange(cm.Linguistics.Nonterminals.NpUnparsed, SW);
+                    V!.Next = (ParseNode?)cm.Words.Nonterminals.MostRecentResultP;
+                    V.Next!.Next = O;
+                    return 1;
+                }
+                break;
+            case AssertionsModule.Pass1Smft:
+                RegisterFigure(cm, Node.GetText(V!.Next), Node.GetText(V.Next!.Next));
+                break;
+        }
+        return 0;
+    }
 
-    public static int FiguresNewBaseKindNotify(CompilerModule cm, Kind? newBase, TextStream? name, Wording W) =>
-        throw Seam.NotPorted("Figures__figures_new_base_kind_notify");
+    public static void RegisterFigure(CompilerModule cm, Wording W, Wording FN)
+    {
+        var nts = cm.Multimedia.Nonterminals;
+        nts.Alttext = -1;
+        if (cm.Words.Preform.ParseNtAgainstWordRange(nts.FigureSentenceObject, FN) != 0)
+        {
+            var wn = cm.Words.Nonterminals.MostRecentResult;
+            if (wn > 0) cm.Words.Word.Dequote(wn);
+            if (nts.Alttext > 0) cm.Words.Word.Dequote(nts.Alttext);
+            // Vet the figure name for safety
+            AssertionsCreator.VetNameForNoun(cm, W);
+            if ((cm.Words.Preform.ParseNtAgainstWordRange(cm.Values.Nonterminals.SValue, W) != 0) &&
+                (Rvalues.IsCONSTANTOfKind(cm, (ParseNode?)cm.Words.Nonterminals.MostRecentResultP,
+                    cm.Multimedia.KFigureName) != 0))
+            {
+                StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+                    new Sigil("PM_PictureDuplicate", FiguresW, 132),
+                    "this is already the name of a Figure",
+                    "so there must be some duplication somewhere.");
+                return;
+            }
+            var id = 1;
+            if (wn >= 0) id = Task.GetNextFreeBlorbResourceID(cm);
+            var leaf = Str.New();
+            cm.Foundation.WriteTo(leaf, "%N", wn);
+            if ((wn >= 0) && Str.IsWhitespace(leaf))
+            {
+                StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+                    new Sigil("PM_FigureWhiteSpace", FiguresW, 110),
+                    "this is not a filename I can use",
+                    "because it is either empty or contains only spaces.");
+                return;
+            }
+            Filename? figureFile = null;
+            if (wn >= 0)
+                figureFile = ResourceFinder.FindResource(cm, Task.FiguresDepartment(cm), leaf, FN);
+            if ((wn < 0) || (figureFile is not null))
+            {
+                FiguresCreate(cm, W, id, figureFile, nts.Alttext);
+                if (cm.Foundation.DebuggingLog.AspectSwitchedOn(MultimediaModule.MultimediaCreationsDa))
+                    cm.Foundation.Log("Created figure <%W> = filename '%f' = resource ID %d\n",
+                        W, figureFile, id);
+            }
+        }
+    }
 
-    public static Instance? FiguresCreate(CompilerModule cm, Wording W, int id, Filename? figureFile, int alt) =>
-        throw Seam.NotPorted("Figures__figures_create");
+    public static int FiguresNewBaseKindNotify(CompilerModule cm, Kind? newBase, TextStream? name, Wording W)
+    {
+        if (Str.EqWideString(name, "FIGURE_NAME_TY"))
+        {
+            cm.Multimedia.KFigureName = newBase;
+            return 1;
+        }
+        return 0;
+    }
 
-    public static int FiguresNewNamedInstanceNotify(CompilerModule cm, Instance? I) =>
-        throw Seam.NotPorted("Figures__figures_new_named_instance_notify");
+    public static Instance? FiguresCreate(CompilerModule cm, Wording W, int id, Filename? figureFile, int alt)
+    {
+        var m = cm.Multimedia;
+        m.AllowFigureCreations = 1;
+        Assert.True(cm, PropositionsAbstract.ToCreateSomething(cm, m.KFigureName, W), Certainty.CertainCe);
+        m.AllowFigureCreations = 0;
+        var I = Instances.Latest(cm);
+        var figd = Data(cm, I);
+        figd.FilenameOfImageFile = figureFile;
+        figd.Name = W;
+        figd.FigureNumber = id;
+        figd.AltDescription = alt;
+        figd.AsInstance = I;
+        if (id == 1) m.FCoverArt = figd;
+        return I;
+    }
 
-    public static WideText DescriptionOfCoverArt(CompilerModule cm) =>
-        throw Seam.NotPorted("Figures__description_of_cover_art");
+    /// <summary>Upstream's <c>FEATURE_DATA_ON_INSTANCE(figures, I)</c>.</summary>
+    private static FiguresData Data(CompilerModule cm, Instance? I) =>
+        (FiguresData)I!.AsSubject!.AdditionalDataForFeatures[cm.Multimedia.FiguresFeature!.AllocationId]!;
 
-    public static void WritePictureManifest(CompilerModule cm, TextStream? OUT, int includeCover, string? coverArtFormat) =>
-        throw Seam.NotPorted("Figures__write_picture_manifest");
+    public static int FiguresNewNamedInstanceNotify(CompilerModule cm, Instance? I)
+    {
+        var m = cm.Multimedia;
+        if ((m.KFigureName is not null) && KindsK.Eq(Instances.ToKind(cm, I), m.KFigureName))
+        {
+            if (m.AllowFigureCreations == 0)
+                StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+                    new Sigil("PM_BackdoorFigureCreation", FiguresW, 195),
+                    "this is not the way to create a new figure name",
+                    "which should be done with a special 'Figure ... is the file ...' " +
+                    "sentence.");
+            I!.AsSubject!.AdditionalDataForFeatures[m.FiguresFeature!.AllocationId] =
+                cm.Foundation.Memory.Create<FiguresData>();
+            return 1;
+        }
+        return 0;
+    }
 
-    public static void WriteBlurbCommands(CompilerModule cm, TextStream? OUT) =>
-        throw Seam.NotPorted("Figures__write_blurb_commands");
+    public static WideText DescriptionOfCoverArt(CompilerModule cm)
+    {
+        var art = cm.Multimedia.FCoverArt;
+        if ((art is null) || (art.AltDescription == -1)) return WideText.FromString("");
+        return cm.Words.Lexer.WordText(art.AltDescription);
+    }
+
+    public static void WritePictureManifest(CompilerModule cm, TextStream? OUT, int includeCover, string? coverArtFormat)
+    {
+        if (!Features.IsActive(cm.Multimedia.FiguresFeature!)) return;
+        var f = cm.Foundation;
+        f.WriteTo(OUT, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+        f.WriteTo(OUT, "<!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" " +
+            "\"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n");
+        f.WriteTo(OUT, "<plist version=\"1.0\">\n"); Streams.Indent(OUT);
+        f.WriteTo(OUT, "<dict>\n"); Streams.Indent(OUT);
+        f.WriteTo(OUT, "<key>Graphics</key>\n");
+        f.WriteTo(OUT, "<dict>\n"); Streams.Indent(OUT);
+        if (includeCover != 0)
+        {
+            f.WriteTo(OUT, "<key>1</key>\n");
+            Filename? large;
+            if (coverArtFormat == "jpg")
+                large = Task.LargeCoverArtFile(cm, 1);
+            else
+                large = Task.LargeCoverArtFile(cm, 0);
+            f.WriteTo(OUT, "<string>%f</string>\n", large);
+        }
+        foreach (var figd in f.Memory.LoopOver<FiguresData>())
+            if (figd.FigureNumber > 1)
+            {
+                f.WriteTo(OUT, "<key>%d</key>\n", figd.FigureNumber);
+                var rel = Str.New();
+                Filenames.ToTextRelative(rel, figd.FilenameOfImageFile,
+                    Projects.MaterialsPath(Task.Project(cm)));
+                f.WriteTo(OUT, "<string>%S</string>\n", rel);
+            }
+        Streams.Outdent(OUT, f.Errors.HaveOccurred); f.WriteTo(OUT, "</dict>\n");
+        Sounds.WriteSoundsManifest(cm, OUT);
+        InternalFiles.WriteFilesManifest(cm, OUT);
+        Streams.Outdent(OUT, f.Errors.HaveOccurred); f.WriteTo(OUT, "</dict>\n");
+        Streams.Outdent(OUT, f.Errors.HaveOccurred); f.WriteTo(OUT, "</plist>\n");
+    }
+
+    public static void WriteBlurbCommands(CompilerModule cm, TextStream? OUT)
+    {
+        if (!Features.IsActive(cm.Multimedia.FiguresFeature!)) return;
+        foreach (var figd in cm.Foundation.Memory.LoopOver<FiguresData>())
+            if (figd.FigureNumber > 1)
+                WriteBlurbCommandFor(cm, OUT, figd.FigureNumber, figd.AltDescription, figd.FilenameOfImageFile);
+    }
 
     public static void WriteCoverBlurbCommand(CompilerModule cm, TextStream? OUT, Filename? F, int altWn) =>
-        throw Seam.NotPorted("Figures__write_cover_blurb_command");
+        WriteBlurbCommandFor(cm, OUT, 1, altWn, F);
 
-    public static void WriteBlurbCommandFor(CompilerModule cm, TextStream? OUT, int n, int altWn, Filename? F) =>
-        throw Seam.NotPorted("Figures__write_blurb_command_for");
+    public static void WriteBlurbCommandFor(CompilerModule cm, TextStream? OUT, int n, int altWn, Filename? F)
+    {
+        if ((altWn >= 0) && (cm.Words.Lexer.WordText(altWn).Length > 0))
+            cm.Foundation.WriteTo(OUT, "picture %d \"%f\" \"%N\"\n", n, F, altWn);
+        else
+            cm.Foundation.WriteTo(OUT, "picture %d \"%f\"\n", n, F);
+    }
 
-    public static void WriteCopyCommands(CompilerModule cm, ReleaseInstructions? rel) =>
-        throw Seam.NotPorted("Figures__write_copy_commands");
+    public static void WriteCopyCommands(CompilerModule cm, ReleaseInstructions? rel)
+    {
+        if (!Features.IsActive(cm.Multimedia.FiguresFeature!)) return;
+        foreach (var figd in cm.Foundation.Memory.LoopOver<FiguresData>())
+            if (figd.FigureNumber > 1)
+                IfReleaseInstructions.AddAuxFile(cm, rel, figd.FilenameOfImageFile,
+                    Task.ReleasedFiguresPath(cm), WideText.FromString("--"), IFModule.SeparateFiguresPayload);
+    }
 }

@@ -11,18 +11,42 @@ public sealed partial class IFModule
 
 public sealed partial class IFNonterminals
 {
-    private int NotableDeviceKindsC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w) =>
-        throw Seam.NotPorted("notable_device_kinds_NTMC");
+    private int NotableDeviceKindsC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)
+    {
+        x = r[0];
+        return 1;
+    }
 }
 
 public static partial class PLDevices
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("PL__Devices__start");
+    public static void Start(CompilerModule cm)
+    {
+        PluginCalls.Plug(cm, CoreModule.NewBaseKindNotifyPlug,
+            (Func<CompilerModule, Kind?, TextStream?, Wording, int>)NewBaseKindNotify);
+        PluginCalls.Plug(cm, CoreModule.CompleteModelPlug, (Func<CompilerModule, int, int>)IFCompleteModel);
+    }
 
-    public static int NewBaseKindNotify(CompilerModule cm, Kind? newBase, TextStream? name, Wording W) =>
-        throw Seam.NotPorted("PL__Devices__new_base_kind_notify");
+    public static int NewBaseKindNotify(CompilerModule cm, Kind? newBase, TextStream? name, Wording W)
+    {
+        if (cm.Words.Preform.ParseNtAgainstWordRange(cm.If.Nonterminals.NotableDeviceKinds, W) != 0)
+        {
+            cm.If.KDevice = newBase;
+            return 1;
+        }
+        return 0;
+    }
 
-    public static int IFCompleteModel(CompilerModule cm, int stage) =>
-        throw Seam.NotPorted("PL__Devices__IF_complete_model");
+    public static int IFCompleteModel(CompilerModule cm, int stage)
+    {
+        if (stage == KnowledgeModule.WorldStageIii)
+        {
+            var pSwitchable = EitherOrProperties.NewNameless(cm, Str.Literal("switchable"));
+            foreach (var I in Instances.LoopOverInstances(cm, cm.Kinds.KObject))
+                if (Instances.OfKind(cm, I, cm.If.KDevice) != 0)
+                    EitherOrProperties.Assert(cm,
+                        pSwitchable, Instances.AsSubject(cm, I), 1, Certainty.CertainCe);
+        }
+        return 0;
+    }
 }

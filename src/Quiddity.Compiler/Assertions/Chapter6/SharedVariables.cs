@@ -36,60 +36,152 @@ public sealed partial class AssertionsModule
 
 public static partial class SharedVariables
 {
-    public static SharedVariable? New(CompilerModule cm, SharedVariableSet? set, Wording W, Kind? K, int isActor) =>
-        throw Seam.NotPorted("SharedVariables__new");
+    public static SharedVariable? New(CompilerModule cm, SharedVariableSet? set, Wording W, Kind? K, int isActor)
+    {
+        var shv = new SharedVariable();
+        W = Articles.RemoveThe(cm.Linguistics, W);
+        shv.Name = W;
+        shv.Owner = set;
+        shv.IndexInOwner = set!.Variables!.Count;
+        shv.AssignedAt = cm.Syntax.CurrentSentence;
+        shv.MatchWordingText = Wordings.EmptyWording;
+        var nlv = NonlocalVariables.New(cm, W, K, shv);
+        shv.UnderlyingVar = nlv;
+        shv.IsActor = isActor;
+        RTVariables.TieNLVToSharedVariable(cm, nlv, shv);
+        AddToSet(cm, shv, set);
+        return shv;
+    }
 
-    public static InterName? GetOwnerIname(CompilerModule cm, SharedVariable? shv) =>
-        throw Seam.NotPorted("SharedVariables__get_owner_iname");
+    public static InterName? GetOwnerIname(CompilerModule cm, SharedVariable? shv) => shv!.Owner!.RecognitionIname;
 
-    public static int GetIndex(CompilerModule cm, SharedVariable? shv) =>
-        throw Seam.NotPorted("SharedVariables__get_index");
+    public static int GetIndex(CompilerModule cm, SharedVariable? shv) => shv!.IndexInOwner;
 
-    public static Kind? GetKind(CompilerModule cm, SharedVariable? shv) =>
-        throw Seam.NotPorted("SharedVariables__get_kind");
+    public static Kind? GetKind(CompilerModule cm, SharedVariable? shv)
+    {
+        var nlv = GetVariable(cm, shv);
+        return NonlocalVariables.Kind(cm, nlv);
+    }
 
-    public static NonlocalVariable? GetVariable(CompilerModule cm, SharedVariable? shv) =>
-        throw Seam.NotPorted("SharedVariables__get_variable");
+    public static NonlocalVariable? GetVariable(CompilerModule cm, SharedVariable? shv)
+    {
+        if (shv is null) return null;
+        return shv.UnderlyingVar;
+    }
 
-    public static int IsActor(CompilerModule cm, SharedVariable? shv) =>
-        throw Seam.NotPorted("SharedVariables__is_actor");
+    public static int IsActor(CompilerModule cm, SharedVariable? shv)
+    {
+        if (shv is null) return 0;
+        return shv.IsActor;
+    }
 
-    public static void SetMatchingText(CompilerModule cm, SharedVariable? shv, Wording W) =>
-        throw Seam.NotPorted("SharedVariables__set_matching_text");
+    public static void SetMatchingText(CompilerModule cm, SharedVariable? shv, Wording W) => shv!.MatchWordingText = W;
 
-    public static Wording GetMatchingText(CompilerModule cm, SharedVariable? shv) =>
-        throw Seam.NotPorted("SharedVariables__get_matching_text");
+    public static Wording GetMatchingText(CompilerModule cm, SharedVariable? shv) => shv!.MatchWordingText;
 
-    public static SharedVariableSet? NewSet(CompilerModule cm, InterName? iname) =>
-        throw Seam.NotPorted("SharedVariables__new_set");
+    public static SharedVariableSet? NewSet(CompilerModule cm, InterName? iname)
+    {
+        var set = cm.Foundation.Memory.Create<SharedVariableSet>();
+        set.RecognitionIname = iname;
+        set.Variables = [];
+        return set;
+    }
 
-    public static int SetEmpty(CompilerModule cm, SharedVariableSet? set) =>
-        throw Seam.NotPorted("SharedVariables__set_empty");
+    public static int SetEmpty(CompilerModule cm, SharedVariableSet? set)
+    {
+        if (set is null) return 1;
+        if (set.Variables!.Count == 0) return 1;
+        return 0;
+    }
 
-    public static void AddToSet(CompilerModule cm, SharedVariable? shv, SharedVariableSet? set) =>
-        throw Seam.NotPorted("SharedVariables__add_to_set");
+    public static void AddToSet(CompilerModule cm, SharedVariable? shv, SharedVariableSet? set)
+    {
+        set!.Variables!.Add(shv!);
+        if (set.Variables.Count > cm.Assertions.SizeOfLargestSet)
+            cm.Assertions.SizeOfLargestSet = set.Variables.Count;
+    }
 
-    public static int SizeOfLargestSet(CompilerModule cm) =>
-        throw Seam.NotPorted("SharedVariables__size_of_largest_set");
+    public static int SizeOfLargestSet(CompilerModule cm) => cm.Assertions.SizeOfLargestSet;
 
-    public static SharedVariable? ParseMatchClause(CompilerModule cm, SharedVariableSet? set, Wording W) =>
-        throw Seam.NotPorted("SharedVariables__parse_match_clause");
+    public static SharedVariable? ParseMatchClause(CompilerModule cm, SharedVariableSet? set, Wording W)
+    {
+        foreach (var shv in set!.Variables!)
+            if (cm.Words.Wordings.StartsWith(W, shv.MatchWordingText))
+                return shv;
+        return null;
+    }
 
-    public static SharedVariableAccessList? NewAccessList(CompilerModule cm) =>
-        throw Seam.NotPorted("SharedVariables__new_access_list");
+    public static SharedVariableAccessList? NewAccessList(CompilerModule cm) => new() { Sets = [] };
 
-    public static void AddSetToAccessList(CompilerModule cm, SharedVariableAccessList? access, SharedVariableSet? set) =>
-        throw Seam.NotPorted("SharedVariables__add_set_to_access_list");
+    public static void AddSetToAccessList(CompilerModule cm, SharedVariableAccessList? access, SharedVariableSet? set)
+    {
+        if (access is not null)
+        {
+            foreach (var existing in access.Sets!)
+                if (existing == set)
+                    return;
+            access.Sets!.Add(set!);
+        }
+    }
 
-    public static void AppendAccessList(CompilerModule cm, SharedVariableAccessList? access, SharedVariableAccessList? extras) =>
-        throw Seam.NotPorted("SharedVariables__append_access_list");
+    public static void AppendAccessList(CompilerModule cm, SharedVariableAccessList? access, SharedVariableAccessList? extras)
+    {
+        if ((extras is not null) && (access is not null))
+            foreach (var set in extras.Sets!.ToList())
+                AddSetToAccessList(cm, access, set);
+    }
 
-    public static SharedVariable? ParseFromAccessList(CompilerModule cm, SharedVariableAccessList? access, Wording W) =>
-        throw Seam.NotPorted("SharedVariables__parse_from_access_list");
+    public static SharedVariable? ParseFromAccessList(CompilerModule cm, SharedVariableAccessList? access, Wording W)
+    {
+        if (Wordings.Empty(W)) return null;
+        W = Articles.RemoveThe(cm.Linguistics, W);
+        if (access is not null)
+            foreach (var set in access.Sets!)
+            {
+                foreach (var shv in set.Variables!)
+                    if (cm.Words.Wordings.Match(shv.Name, W))
+                        return shv;
+            }
+        return null;
+    }
 
-    public static void LogAccessList(CompilerModule cm, SharedVariableAccessList? list) =>
-        throw Seam.NotPorted("SharedVariables__log_access_list");
+    public static void LogAccessList(CompilerModule cm, SharedVariableAccessList? list)
+    {
+        var f = cm.Foundation;
+        if (list is not null)
+        {
+            f.Log("Shared access list = { ");
+            var n = 1;
+            foreach (var set in list.Sets!)
+            {
+                if (n++ > 1) f.Log(", ");
+                LogSet(cm, set);
+            }
+            f.Log(" }\n");
+        }
+        else
+        {
+            f.Log("No access list\n");
+        }
+    }
 
-    public static void LogSet(CompilerModule cm, SharedVariableSet? set) =>
-        throw Seam.NotPorted("SharedVariables__log_set");
+    public static void LogSet(CompilerModule cm, SharedVariableSet? set)
+    {
+        var f = cm.Foundation;
+        if (set is not null)
+        {
+            f.Log("{ ");
+            var n = 1;
+            foreach (var shv in set.Variables!)
+            {
+                if (n++ > 1) f.Log(", ");
+                f.Log("%W", shv.Name);
+            }
+            f.Log(" }");
+        }
+        else
+        {
+            f.Log("null");
+        }
+    }
 }

@@ -559,30 +559,276 @@ public sealed partial class IFModule
 
 public static partial class DialogueNodes
 {
-    public static void ClearPrecursors(CompilerModule cm, int from) =>
-        throw Seam.NotPorted("DialogueNodes__clear_precursors");
+    private static Sigil P(string name, int line) =>
+        new(name, "inform7/if-module/Chapter 6/Dialogue Nodes.w", line);
 
-    public static DialogueNode? AddToCurrentBeat(CompilerModule cm, int L, DialogueLine? dl, DialogueChoice? dc) =>
-        throw Seam.NotPorted("DialogueNodes__add_to_current_beat");
+    public static void ClearPrecursors(CompilerModule cm, int from)
+    {
+        for (var i = from; i < IFModule.MaxDialogueNodeNesting; i++)
+            cm.If.PrecursorDialogueNodes[i] = null;
+    }
 
-    public static void FindDecisionsInBeat(CompilerModule cm, DialogueBeat? db) =>
-        throw Seam.NotPorted("DialogueNodes__find_decisions_in_beat");
+    public static DialogueNode? AddToCurrentBeat(CompilerModule cm, int L, DialogueLine? dl, DialogueChoice? dc)
+    {
+        var m = cm.If;
+        var w = 0; if (dl is not null) w++; if (dc is not null) w++;
+        if (w != 1) InternalErrorException.Raise("exactly one should be non-NULL");
+        // Require the current beat to exist
+        if (m.DialogueSectionBeingScanned is null) InternalErrorException.Raise("node outside dialogue section");
+        if (m.CurrentDialogueBeat is null)
+        {
+            StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm), P("PM_LineWithoutBeat", 97),
+                "this dialogue material seems to appear before any beat has begun",
+                "which is not allowed - every line or choice has to be part of a 'beat', which " +
+                "has to be introduced with a bracketed paragraph looking like a stage " +
+                "direction in a play.");
+            return null;
+        }
+        // Require the indentation to be reasonable
+        if (L >= IFModule.MaxDialogueNodeNesting)
+        {
+            StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm), P("PM_OvernestedLine", 107),
+                "this dialogue material is indented further than I can cope with",
+                "and indeed further than any human reader could really make sense of.");
+            return null;
+        }
+        if (L > 0 && m.PrecursorDialogueNodes[L - 1] is null)
+        {
+            StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm), P("PM_OrphanLine", 113),
+                "this dialogue material is indented too far",
+                "and should either not be indented at all, or indented by just one tab " +
+                "stop from the material it is dependent on.");
+            return null;
+        }
+        var dn = cm.Foundation.Memory.Create<DialogueNode>();
+        // Initialise the node
+        dn.IfLine = dl;
+        dn.IfChoice = dc;
+        dn.IfDecision = null;
+        dn.OwningBeat = m.CurrentDialogueBeat;
+        if (L > 0) dn.ParentNode = m.PrecursorDialogueNodes[L - 1];
+        else dn.ParentNode = null;
+        dn.ChildNode = null;
+        dn.NextNode = null;
+        // Place the node in the tree of the current beat
+        if (m.CurrentDialogueBeat.Root is null)
+            m.CurrentDialogueBeat.Root = dn;
+        else if (m.PrecursorDialogueNodes[L] is not null)
+            m.PrecursorDialogueNodes[L]!.NextNode = dn;
+        else
+            m.PrecursorDialogueNodes[L - 1]!.ChildNode = dn;
+        // Make the node the precursor at its level
+        m.PrecursorDialogueNodes[L] = dn;
+        ClearPrecursors(cm, L + 1);
+        return dn;
+    }
 
-    public static void FindDecisionsInBeatR(CompilerModule cm, DialogueBeat? db, DialogueNode? dn, DialogueNode? parent) =>
-        throw Seam.NotPorted("DialogueNodes__find_decisions_in_beat_r");
+    public static void FindDecisionsInBeat(CompilerModule cm, DialogueBeat? db)
+    {
+        FindDecisionsInBeatR(cm, db, db!.Root, null);
+        ExamineDecisionsInBeatR(cm, db, db.Root, null);
+    }
 
-    public static int IsDivider(CompilerModule cm, DialogueNode? dn) =>
-        throw Seam.NotPorted("DialogueNodes__is_divider");
+    public static void FindDecisionsInBeatR(CompilerModule cm, DialogueBeat? db, DialogueNode? dn, DialogueNode? parent)
+    {
+        if (dn is null) return;
+        for (DialogueNode? c = dn, prev = null; c is not null; prev = c, c = c.NextNode)
+        {
+            if (c.IfChoice is not null)
+            {
+                var d = c;
+                if (IsDivider(cm, c) != 0)
+                {
+                    if (c.ChildNode is not null)
+                    {
+                        cm.Syntax.CurrentSentence = c.IfChoice.ChoiceAt;
+                        StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+                            P("PM_ChoiceDividerDependent", 154),
+                            "this choice can't have dependent material",
+                            "that is, can't have lines or other choices indented below it.");
+                        c.ChildNode = null;
+                    }
+                }
+                else
+                {
+                    while (d is not null && d.NextNode is not null && d.NextNode.IfChoice is not null &&
+                        IsDivider(cm, d.NextNode) == 0) d = d.NextNode;
+                }
+                var dd = cm.Foundation.Memory.Create<DialogueDecision>();
+                dd.DecisionType = IFModule.BlankDdt;
+                dd.AsNode = cm.Foundation.Memory.Create<DialogueNode>();
+                dd.AsNode.IfLine = null;
+                dd.AsNode.IfChoice = null;
+                dd.AsNode.IfDecision = dd;
+                dd.AsNode.ParentNode = parent;
+                if (prev is not null) prev.NextNode = dd.AsNode;
+                else if (parent is not null) parent.ChildNode = dd.AsNode;
+                else db!.Root = dd.AsNode;
+                dd.AsNode.NextNode = d!.NextNode; d.NextNode = null;
+                dd.AsNode.ChildNode = c;
+                for (var e = c; e is not null; e = e.NextNode)
+                    e.ParentNode = dd.AsNode;
+                for (var e = c; e is not null; e = e.NextNode)
+                    FindDecisionsInBeatR(cm, db, e.ChildNode, e);
+                c = dd.AsNode;
+            }
+            else
+            {
+                FindDecisionsInBeatR(cm, db, c.ChildNode, c);
+            }
+        }
+    }
 
-    public static void ExamineDecisionsInBeatR(CompilerModule cm, DialogueBeat? db, DialogueNode? dn, DialogueNode? parent) =>
-        throw Seam.NotPorted("DialogueNodes__examine_decisions_in_beat_r");
+    public static int IsDivider(CompilerModule cm, DialogueNode? dn)
+    {
+        if (dn is not null && dn.IfChoice is not null &&
+            (dn.IfChoice.SelectionType == IFModule.AnotherChoiceDsel ||
+                dn.IfChoice.SelectionType == IFModule.AgainDsel ||
+                dn.IfChoice.SelectionType == IFModule.StopDsel ||
+                dn.IfChoice.SelectionType == IFModule.EndingDsel ||
+                dn.IfChoice.SelectionType == IFModule.EndingSayingDsel ||
+                dn.IfChoice.SelectionType == IFModule.EndingFinallyDsel ||
+                dn.IfChoice.SelectionType == IFModule.EndingFinallySayingDsel ||
+                dn.IfChoice.SelectionType == IFModule.PerformDsel))
+            return 1;
+        return 0;
+    }
 
-    public static void LogNodeTree(CompilerModule cm, DialogueNode? dn) =>
-        throw Seam.NotPorted("DialogueNodes__log_node_tree");
+    public static void ExamineDecisionsInBeatR(CompilerModule cm, DialogueBeat? db, DialogueNode? dn, DialogueNode? parent)
+    {
+        for (DialogueNode? c = dn, prev = null; c is not null; prev = c, c = c.NextNode)
+        {
+            if (c.IfDecision is not null)
+            {
+                var t = -1;
+                if (c.ChildNode is not null) t = DecisionType(cm, c.ChildNode);
+                if (t == IFModule.RandomisedControlDdt ||
+                    t == IFModule.ShuffleControlDdt ||
+                    t == IFModule.CycleControlDdt ||
+                    t == IFModule.StepControlDdt ||
+                    t == IFModule.StepStopControlDdt)
+                {
+                    // Vet the choices in a randomised run
+                    for (var d = c.ChildNode!.NextNode; d is not null; d = d.NextNode)
+                        if (d.IfChoice!.SelectionType != IFModule.OrDsel)
+                        {
+                            cm.Syntax.CurrentSentence = d.IfChoice.ChoiceAt;
+                            StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+                                P("...", 223),
+                                "this is a run of choices where all choices other than the" +
+                                "first must be just '-- or'",
+                                "since it is a list of alternatives.");
+                        }
+                    c.IfDecision.DecisionType = t;
+                }
+                else
+                {
+                    // Vet the choices in a regular run
+                    var tt = -1;
+                    DialogueNode? badOtherwise = null, mixedChoices = null;
+                    for (var d = c.ChildNode; d is not null; d = d.NextNode)
+                    {
+                        if (d.IfChoice!.SelectionType == IFModule.OtherwiseDsel)
+                        {
+                            if (tt != IFModule.ParsedCommandDdt) badOtherwise = d;
+                            if (d.NextNode is not null) badOtherwise = d;
+                        }
+                        else
+                        {
+                            var ddt = DecisionType(cm, d);
+                            if (tt == -1) tt = ddt;
+                            else if (tt != ddt) mixedChoices = d;
+                        }
+                    }
+                    if (badOtherwise is not null)
+                    {
+                        cm.Syntax.CurrentSentence = badOtherwise.IfChoice!.ChoiceAt;
+                        StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+                            P("PM_ChoiceOtherwiseUnexpected", 246),
+                            "this run of choices uses 'otherwise' unexpectedly",
+                            "since 'otherwise' can only be used as the last option, and " +
+                            "only where the options are written in terms of actions.");
+                    }
+                    if (mixedChoices is not null)
+                    {
+                        cm.Syntax.CurrentSentence = mixedChoices.IfChoice!.ChoiceAt;
+                        StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm), P("PM_ChoicesMixed", 253),
+                            "this run of choices mixes up the possible sorts of choice",
+                            "and should either all be action-dependent choices (perhaps " +
+                            "finishing with an 'otherwise'), or else all textual choices.");
+                    }
+                    if (c.ChildNode is not null && c.ChildNode.IfChoice!.SelectionType == IFModule.AnotherChoiceDsel)
+                    {
+                        if (prev is null || prev.IfLine is not null ||
+                            c.NextNode is null || c.NextNode.IfLine is not null)
+                        {
+                            cm.Syntax.CurrentSentence = c.ChildNode.IfChoice.ChoiceAt;
+                            StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+                                P("PM_ChoiceBlankRedundant", 263),
+                                "this use of '-> another choice' looks redundant",
+                                "occurring at the start or end of a set of options. " +
+                                "'-> another choice' should be used only where there's " +
+                                "a need to mark a division point between two sets " +
+                                "of options running on from one to the other.");
+                        }
+                    }
+                    c.IfDecision.DecisionType = tt;
+                }
+            }
+            ExamineDecisionsInBeatR(cm, db, c.ChildNode, c);
+        }
+    }
 
-    public static void LogNode(CompilerModule cm, DialogueNode? dn) =>
-        throw Seam.NotPorted("DialogueNodes__log_node");
+    public static void LogNodeTree(CompilerModule cm, DialogueNode? dn)
+    {
+        var f = cm.Foundation;
+        for (; dn is not null; dn = dn.NextNode)
+        {
+            LogNode(cm, dn); f.Log("\n");
+            if (dn.ChildNode is not null)
+            {
+                Streams.Indent(f.DebugLog);
+                LogNodeTree(cm, dn.ChildNode);
+                Streams.Outdent(f.DebugLog);
+            }
+        }
+    }
 
-    public static int DecisionType(CompilerModule cm, DialogueNode? dn) =>
-        throw Seam.NotPorted("DialogueNodes__decision_type");
+    public static void LogNode(CompilerModule cm, DialogueNode? dn)
+    {
+        var f = cm.Foundation;
+        if (dn is null) f.Log("<null>");
+        else if (dn.IfLine is not null) f.Log("line %d %W", dn.IfLine.AllocationId, Node.GetText(dn.IfLine.LineAt));
+        else if (dn.IfChoice is not null) f.Log("choice %d %W", dn.IfChoice.AllocationId, Node.GetText(dn.IfChoice.ChoiceAt));
+        else if (dn.IfDecision is not null) f.Log("decision %d", dn.IfDecision.AllocationId);
+    }
+
+    public static int DecisionType(CompilerModule cm, DialogueNode? dn)
+    {
+        if (dn is null || dn.IfChoice is null) return -1;
+        switch (dn.IfChoice.SelectionType)
+        {
+            case IFModule.AnotherChoiceDsel: return IFModule.ParsedCommandDdt;
+            case IFModule.TextualDsel: return IFModule.TextualDdt;
+            case IFModule.AgainDsel: return IFModule.FlowControlDdt;
+            case IFModule.StopDsel: return IFModule.FlowControlDdt;
+            case IFModule.EndingDsel: return IFModule.FlowControlDdt;
+            case IFModule.EndingSayingDsel: return IFModule.FlowControlDdt;
+            case IFModule.EndingFinallyDsel: return IFModule.FlowControlDdt;
+            case IFModule.EndingFinallySayingDsel: return IFModule.FlowControlDdt;
+            case IFModule.OtherwiseDsel: return IFModule.FlowControlDdt;
+            case IFModule.InsteadOfDsel: return IFModule.ParsedCommandDdt;
+            case IFModule.AfterDsel: return IFModule.ParsedCommandDdt;
+            case IFModule.BeforeDsel: return IFModule.ParsedCommandDdt;
+            case IFModule.PerformDsel: return IFModule.FlowControlDdt;
+            case IFModule.ChooseRandomlyDsel: return IFModule.RandomisedControlDdt;
+            case IFModule.ShuffleThroughDsel: return IFModule.ShuffleControlDdt;
+            case IFModule.CycleThroughDsel: return IFModule.CycleControlDdt;
+            case IFModule.StepThroughDsel: return IFModule.StepControlDdt;
+            case IFModule.StepThroughAndStopDsel: return IFModule.StepStopControlDdt;
+            case IFModule.OrDsel: return IFModule.RandomisedControlDdt;
+            default: InternalErrorException.Raise("unimplemented DSEL"); break;
+        }
+        return -1;
+    }
 }

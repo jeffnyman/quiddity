@@ -4,23 +4,77 @@
 
 namespace Quiddity.Compiler.If;
 
+using NA = Quiddity.Compiler.Assertions.AssertionsNodeAnnotations;
+
 public static partial class AConditions
 {
-    public static ParseNode? NewActionTESTVALUE(CompilerModule cm, ActionPattern? ap, Wording W) =>
-        throw Seam.NotPorted("AConditions__new_action_TEST_VALUE");
+    public static ParseNode? NewActionTESTVALUE(CompilerModule cm, ActionPattern? ap, Wording W)
+    {
+        if (ap is null) InternalErrorException.Raise("null action pattern");
+        var spec = Node.NewWithWords(cm.Syntax, (uint)CoreModule.TestValueNt, W);
+        spec.Down = ARvalues.FromActionPattern(cm, ap);
+        Node.SetText(spec.Down, W);
+        return spec;
+    }
 
-    public static ParseNode? NewPastActionTESTVALUE(CompilerModule cm, ActionPattern? ap, Wording W) =>
-        throw Seam.NotPorted("AConditions__new_past_action_TEST_VALUE");
+    public static ParseNode? NewPastActionTESTVALUE(CompilerModule cm, ActionPattern? ap, Wording W)
+    {
+        var spec = NewActionTESTVALUE(cm, ap, W);
+        if (ActionPatterns.MakesCallings(cm, ap) != 0)
+        {
+            StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+                ActionsSigils.P("PM_PastActionCalled", "Action Conditions.w", 34),
+                "a description of an action cannot both refer to past history and also " +
+                "use '(called ...)'",
+                "because that would require Inform in general to remember too much " +
+                "information about past events.");
+        }
+        else
+        {
+            spec = Conditions.AttachTense(cm, spec, Lcon.HasbeenTense);
+        }
+        return spec;
+    }
 
-    public static int IsActionTESTVALUE(CompilerModule cm, ParseNode? spec) =>
-        throw Seam.NotPorted("AConditions__is_action_TEST_VALUE");
+    public static int IsActionTESTVALUE(CompilerModule cm, ParseNode? spec)
+    {
+        if (Node.Is(spec, (uint)CoreModule.TestValueNt) &&
+            (ARvalues.ToActionPattern(cm, spec!.Down) is not null ||
+             ARvalues.ToExplicitAction(cm, spec.Down) is not null)) return 1;
+        return 0;
+    }
 
-    public static ParseNode? GerundFromTESTVALUE(CompilerModule cm, ParseNode? spec) =>
-        throw Seam.NotPorted("AConditions__gerund_from_TEST_VALUE");
+    public static ParseNode? GerundFromTESTVALUE(CompilerModule cm, ParseNode? spec)
+    {
+        if (IsActionTESTVALUE(cm, spec) == 0)
+            InternalErrorException.Raise("gerund improperly extracted");
+        return spec!.Down;
+    }
 
-    public static ActionPattern? PatternFromActionTESTVALUE(CompilerModule cm, ParseNode? spec) =>
-        throw Seam.NotPorted("AConditions__pattern_from_action_TEST_VALUE");
+    public static ActionPattern? PatternFromActionTESTVALUE(CompilerModule cm, ParseNode? spec)
+    {
+        if (IsActionTESTVALUE(cm, spec) != 0)
+        {
+            var gerund = GerundFromTESTVALUE(cm, spec);
+            var ap = ARvalues.ToActionPattern(cm, gerund);
+            if (ap is null)
+            {
+                var ea = NA.ConstantExplicitAction.Get(gerund);
+                if (ea is not null) ap = ea.AsDescribed;
+            }
+            return ap;
+        }
+        return null;
+    }
 
-    public static int CompileCondition(CompilerModule cm, ValueHolster? VH, ParseNode? spec) =>
-        throw Seam.NotPorted("AConditions__compile_condition");
+    public static int CompileCondition(CompilerModule cm, ValueHolster? VH, ParseNode? spec)
+    {
+        if (IsActionTESTVALUE(cm, spec) != 0)
+        {
+            var ap = PatternFromActionTESTVALUE(cm, spec);
+            RTActionPatterns.CompilePatternMatch(cm, ap);
+            return 1;
+        }
+        return 0;
+    }
 }

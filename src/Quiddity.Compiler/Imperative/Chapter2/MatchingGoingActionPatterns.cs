@@ -14,9 +14,47 @@ public sealed partial class ImperativeModule
 
 public static partial class RTGoing
 {
-    public static int SetPatternMatchRequirements(CompilerModule cm, ActionPattern? ap, ref int cpm, ref int needed, ref ApClause? neededApoc) =>
-        throw Seam.NotPorted("RTGoing__set_pattern_match_requirements");
+    public static int SetPatternMatchRequirements(CompilerModule cm, ActionPattern? ap, ref int cpm, int[] needed, ApClause?[] neededApoc)
+    {
+        int cpmCount = cpm;
+        if (GoingPlugin.GoingNowhere(cm, ap) != 0)
+            RTActionPatterns.CpmcNeeded(ref cpmCount, needed, neededApoc, ImperativeModule.NowhereCpmc, null);
+        else if (GoingPlugin.GoingSomewhere(cm, ap) != 0)
+            RTActionPatterns.CpmcNeeded(ref cpmCount, needed, neededApoc, ImperativeModule.SomewhereCpmc, null);
+        else if (GoingPlugin.NeedToCheckDestinationExists(cm, ap) != 0)
+            RTActionPatterns.CpmcNeeded(ref cpmCount, needed, neededApoc, ImperativeModule.NotNowhereCpmc, null);
+        cpm = cpmCount;
+        return 0;
+    }
 
-    public static int CompilePatternMatchClause(CompilerModule cm, ActionPattern? ap, int cpmc) =>
-        throw Seam.NotPorted("RTGoing__compile_pattern_match_clause");
+    public static int CompilePatternMatchClause(CompilerModule cm, ActionPattern? ap, int cpmc)
+    {
+        var nve = RTVariables.NveFromMstack(cm, GoingPlugin.Id(cm), 1, 1);
+        switch (cpmc)
+        {
+            case ImperativeModule.NowhereCpmc:
+                EmitCode.Inv(cm, Primitives.EqBip);
+                EmitCode.Down(cm);
+                RTVariables.CompileNVEAsVal(cm, null, nve);
+                EmitCode.ValNumber(cm, 0);
+                EmitCode.Up(cm);
+                return 1;
+            case ImperativeModule.NotNowhereCpmc:
+                EmitCode.Inv(cm, Primitives.NeBip);
+                EmitCode.Down(cm);
+                RTVariables.CompileNVEAsVal(cm, null, nve);
+                EmitCode.ValNumber(cm, 0);
+                EmitCode.Up(cm);
+                return 1;
+            case ImperativeModule.SomewhereCpmc:
+                {
+                    var somewhere = Specifications.FromKind(cm, cm.If.KRoom);
+                    RTActionPatterns.VariableMatchesSpecification(cm,
+                        TemporaryVariables.FromNve(cm, nve, cm.Kinds.KObject),
+                        somewhere, cm.Kinds.KObject, 0);
+                    return 1;
+                }
+        }
+        return 0;
+    }
 }

@@ -17,44 +17,128 @@ public sealed class ActionPattern
 public static partial class ActionPatterns
 {
     public static ActionPattern? New(CompilerModule cm, Wording W) =>
-        throw Seam.NotPorted("ActionPatterns__new");
+        new ActionPattern
+        {
+            ApClauses = null,
+            TextOfPattern = W,
+            ActionList = null,
+            ParameterKind = null,
+            Duration = null,
+        };
 
-    public static void Log(CompilerModule cm, ActionPattern? ap) =>
-        throw Seam.NotPorted("ActionPatterns__log");
+    public static void Log(CompilerModule cm, ActionPattern? ap) => Write(cm, cm.Foundation.DebugLog, ap);
 
-    public static void Write(CompilerModule cm, TextStream? OUT, ActionPattern? ap) =>
-        throw Seam.NotPorted("ActionPatterns__write");
+    public static void Write(CompilerModule cm, TextStream? OUT, ActionPattern? ap)
+    {
+        if (ap is null) cm.Foundation.WriteTo(OUT, "<null-ap>");
+        else if (ap.ParameterKind is not null)
+        {
+            cm.Foundation.WriteTo(OUT, "<parametric: ");
+            APClauses.Write(cm, OUT, ap);
+            cm.Foundation.WriteTo(OUT, ">");
+        }
+        else
+        {
+            cm.Foundation.WriteTo(OUT, "<action-based: ");
+            if (ap.ActionList is null) cm.Foundation.WriteTo(OUT, "unspecified");
+            // Upstream writes the list to the debugging log, not to OUT.
+            else ActionNameLists.LogBriefly(cm, ap.ActionList);
+            if (ap.ApClauses is not null) { cm.Foundation.WriteTo(OUT, " * "); APClauses.Write(cm, OUT, ap); }
+            if (ap.Duration is not null) { cm.Foundation.WriteTo(OUT, " * duration: "); Occurrence.Log(cm.Linguistics, OUT, ap.Duration); }
+            cm.Foundation.WriteTo(OUT, ">");
+        }
+    }
 
-    public static ActionPattern? ParseActionBased(CompilerModule cm, Wording W) =>
-        throw Seam.NotPorted("ActionPatterns__parse_action_based");
+    public static ActionPattern? ParseActionBased(CompilerModule cm, Wording W)
+    {
+        ActionPattern? ap = null;
+        var saved = ParseActionPatterns.EnterMode(cm, IFModule.PermitTryingOmission);
+        if (Rules.AllActionProcessingVariables(cm) is not null)
+            Frames.SetSharedVariableAccessList(cm,
+                Frames.CurrentStackFrame(cm), Rules.AllActionProcessingVariables(cm));
+        if (cm.Words.Preform.ParseNtAgainstWordRange(cm.If.Nonterminals.ActionPattern, W) != 0)
+            ap = (ActionPattern?)cm.Words.Nonterminals.MostRecentResultP;
+        Frames.RemoveNonphraseStackFrame(cm);
+        ParseActionPatterns.RestoreMode(cm, saved);
+        return ap;
+    }
 
-    public static ActionPattern? ParseParametric(CompilerModule cm, Wording W, Kind? K) =>
-        throw Seam.NotPorted("ActionPatterns__parse_parametric");
+    public static ActionPattern? ParseParametric(CompilerModule cm, Wording W, Kind? K)
+    {
+        ParseNode? spec;
+        if (cm.Words.Preform.ParseNtAgainstWordRange(cm.If.Nonterminals.SApParameter, W) != 0)
+            spec = (ParseNode?)cm.Words.Nonterminals.MostRecentResultP;
+        else spec = Specifications.NewUNKNOWN(cm, W);
+        if (Dash.ValidateParameter(cm, spec, K) == 0) return null;
+        var ap = New(cm, W)!;
+        ap.ParameterKind = K;
+        APClauses.SetSpec(cm, ap, IFModule.ParametricApClause, spec);
+        return ap;
+    }
 
-    public static int InvolvesActions(CompilerModule cm, ActionPattern? ap) =>
-        throw Seam.NotPorted("ActionPatterns__involves_actions");
+    public static int InvolvesActions(CompilerModule cm, ActionPattern? ap)
+    {
+        if (ap is not null && ActionNameLists.Nonempty(cm, ap.ActionList) != 0) return 1;
+        return 0;
+    }
 
-    public static int CoversAction(CompilerModule cm, ActionPattern? ap, ActionName? an) =>
-        throw Seam.NotPorted("ActionPatterns__covers_action");
+    public static int CoversAction(CompilerModule cm, ActionPattern? ap, ActionName? an)
+    {
+        if (ap is null) return 1;
+        return ActionNameLists.CoversAction(cm, ap.ActionList, an);
+    }
 
     public static ActionName? SinglePositiveAction(CompilerModule cm, ActionPattern? ap) =>
-        throw Seam.NotPorted("ActionPatterns__single_positive_action");
+        ap is not null ? ActionNameLists.SinglePositiveAction(cm, ap.ActionList) : null;
 
-    public static int IsNamed(CompilerModule cm, ActionPattern? ap) =>
-        throw Seam.NotPorted("ActionPatterns__is_named");
+    public static int IsNamed(CompilerModule cm, ActionPattern? ap)
+    {
+        if (ap is not null) return ActionNameLists.IsSingleNAP(cm, ap.ActionList) is not null ? 1 : 0;
+        return 0;
+    }
 
-    public static void SuppressActionTesting(CompilerModule cm, ActionPattern? ap) =>
-        throw Seam.NotPorted("ActionPatterns__suppress_action_testing");
+    public static void SuppressActionTesting(CompilerModule cm, ActionPattern? ap)
+    {
+        if (ap!.Duration is null && ap.ActionList is not null)
+            ActionNameLists.SuppressActionTesting(cm, ap.ActionList);
+    }
 
-    public static int RefersToPast(CompilerModule cm, ActionPattern? ap) =>
-        throw Seam.NotPorted("ActionPatterns__refers_to_past");
+    public static int RefersToPast(CompilerModule cm, ActionPattern? ap) => ap!.Duration is not null ? 1 : 0;
 
-    public static void ConvertToPresentTense(CompilerModule cm, ActionPattern? ap) =>
-        throw Seam.NotPorted("ActionPatterns__convert_to_present_tense");
+    public static void ConvertToPresentTense(CompilerModule cm, ActionPattern? ap) => ap!.Duration = null;
 
-    public static int MakesCallings(CompilerModule cm, ActionPattern? ap) =>
-        throw Seam.NotPorted("ActionPatterns__makes_callings");
+    public static int MakesCallings(CompilerModule cm, ActionPattern? ap)
+    {
+        for (var apoc = ap?.ApClauses; apoc is not null; apoc = apoc.Next)
+            if (Descriptions.MakesCallings(cm, apoc.ClauseSpec) != 0)
+                return 1;
+        return 0;
+    }
 
-    public static int CompareSpecificity(CompilerModule cm, ActionPattern? ap1, ActionPattern? ap2) =>
-        throw Seam.NotPorted("ActionPatterns__compare_specificity");
+    public static int CompareSpecificity(CompilerModule cm, ActionPattern? ap1, ActionPattern? ap2)
+    {
+        if (ap1 is null && ap2 is not null) return -1;
+        if (ap1 is not null && ap2 is null) return 1;
+        if (ap1 is null && ap2 is null) return 0;
+        cm.Foundation.LogIf(ValuesModule.SpecificitiesDa,
+            "Comparing specificity of action patterns:\n(1) $A\n(2) $A\n", ap1, ap2);
+        var rv = APClauses.CompareSpecificity(cm, ap1, ap2);
+        if (rv != 0) return rv;
+        Specifications.Law(cm, Str.Literal("III.4.1 - Action/How/What Happens"));
+        rv = ActionNameLists.CompareSpecificity(cm, ap1!.ActionList, ap2!.ActionList);
+        if (rv != 0) return rv;
+        Specifications.Law(cm, Str.Literal("III.5.1 - Action/When/Duration"));
+        rv = Occurrence.CompareSpecificity(ap1.Duration, ap2.Duration);
+        if (rv != 0) return rv;
+        Specifications.Law(cm, Str.Literal("III.5.2 - Action/When/Circumstances"));
+        rv = Conditions.CompareSpecificityOfCONDITIONs(cm,
+            APClauses.Spec(cm, ap1, IFModule.WhenApClause), APClauses.Spec(cm, ap2, IFModule.WhenApClause));
+        if (rv != 0) return rv;
+        Specifications.Law(cm, Str.Literal("III.6.1 - Action/Name/Is This Named"));
+        if (IsNamed(cm, ap1) != 0 && IsNamed(cm, ap2) == 0)
+            return 1;
+        if (IsNamed(cm, ap1) == 0 && IsNamed(cm, ap2) != 0)
+            return -1;
+        return 0;
+    }
 }

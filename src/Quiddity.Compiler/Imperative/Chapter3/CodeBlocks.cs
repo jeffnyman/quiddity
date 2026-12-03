@@ -34,60 +34,192 @@ public sealed partial class ImperativeModule
 
 public static partial class CodeBlocks
 {
-    public static void EmptyStack(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__empty_stack");
+    public static void EmptyStack(CompilerModule cm)
+    {
+        var im = cm.Imperative;
+        im.CurrentBlockStack.PbSp = 0;
+        im.BlockBeingCompiled = null;
+        im.BlockBeingOpened = null;
+    }
 
-    public static void PrepushStack(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__prepush_stack");
+    public static void PrepushStack(CompilerModule cm)
+    {
+        var im = cm.Imperative;
+        im.BlockBeingOpened = im.CurrentBlockStack.PbStack[im.CurrentBlockStack.PbSp];
+    }
 
-    public static void PushStack(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__push_stack");
+    public static void PushStack(CompilerModule cm)
+    {
+        var im = cm.Imperative;
+        im.CurrentBlockStack.PbSp++;
+        im.BlockBeingCompiled = im.BlockBeingOpened;
+        im.BlockBeingOpened = null;
+    }
 
-    public static void PopStack(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__pop_stack");
+    public static void PopStack(CompilerModule cm)
+    {
+        var im = cm.Imperative;
+        im.CurrentBlockStack.PbSp--;
+        if (im.CurrentBlockStack.PbSp > 0)
+            im.BlockBeingCompiled = im.CurrentBlockStack.PbStack[im.CurrentBlockStack.PbSp - 1];
+        else
+            im.BlockBeingCompiled = null;
+        im.BlockBeingOpened = null;
+    }
 
-    public static void BeginCodeBlocks(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__begin_code_blocks");
+    public static void BeginCodeBlocks(CompilerModule cm)
+    {
+        if (Frames.CurrentStackFrame(cm) is null)
+            InternalErrorException.Raise("tried to use blocks outside stack frame");
+        if (cm.Imperative.BlockBeingCompiled is not null)
+            InternalErrorException.Raise("tried to begin block stack already in use");
+        EmptyStack(cm);
+        cm.Foundation.LogIf(ImperativeModule.LocalVariablesDa, "Block stack now active\n");
+    }
 
-    public static void EndCodeBlocks(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__end_code_blocks");
+    public static void EndCodeBlocks(CompilerModule cm)
+    {
+        var im = cm.Imperative;
+        while (im.BlockBeingCompiled is not null)
+        {
+            cm.Syntax.CurrentSentence = im.BlockBeingCompiled.BlockLocation;
+            PopStack(cm);
+        }
+        im.BlockBeingCompiled = null;
+        cm.Foundation.LogIf(ImperativeModule.LocalVariablesDa, "Block stack now inactive\n");
+    }
 
-    public static void BeginningBlockPhrase(CompilerModule cm, ControlStructurePhrase? csp) =>
-        throw Seam.NotPorted("CodeBlocks__beginning_block_phrase");
+    public static void BeginningBlockPhrase(CompilerModule cm, ControlStructurePhrase? csp)
+    {
+        var im = cm.Imperative;
+        if (im.CurrentBlockStack.PbSp == ImperativeModule.MaxBlockNesting)
+        {
+            if (cm.Foundation.Errors.ProblemCount == 0) InternalErrorException.Raise("block stack overflow");
+            PopStack(cm);
+        }
+        PrepushStack(cm);
+        var opened = im.BlockBeingOpened;
+        if (opened is not null)
+        {
+            opened.SwitchVal = null;
+            opened.TailSchema = null;
+            opened.BlockLocation = cm.Syntax.CurrentSentence;
+            opened.FromStructure = csp;
+            opened.LabelFollowing = -1;
+        }
+    }
 
-    public static int AttachBackSchema(CompilerModule cm, InterSchema? I, CsiState? CSIS) =>
-        throw Seam.NotPorted("CodeBlocks__attach_back_schema");
+    public static int AttachBackSchema(CompilerModule cm, InterSchema? I, CsiState? CSIS)
+    {
+        var opened = cm.Imperative.BlockBeingOpened;
+        if (opened is not null)
+        {
+            opened.SwitchVal = null;
+            if (Invocations.GetNoTokens(cm, CSIS!.Inv) > 0)
+                opened.SwitchVal = CSIS.Tokens!.TokenVals[0];
+            opened.TailSchema = I;
+            // Upstream copies the state structure by value.
+            var copy = new CsiState
+            {
+                WhereFrom = CSIS.WhereFrom,
+                VH = CSIS.VH,
+                Idb = CSIS.Idb,
+                Inv = CSIS.Inv,
+                Tokens = CSIS.Tokens,
+            };
+            System.Array.Copy(CSIS.MyVars, copy.MyVars, copy.MyVars.Length);
+            opened.CompilationState = copy;
+            return 1;
+        }
+        return 0;
+    }
 
-    public static void OpenCodeBlock(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__open_code_block");
+    public static void OpenCodeBlock(CompilerModule cm)
+    {
+        var im = cm.Imperative;
+        if (im.CurrentBlockStack.PbSp != ImperativeModule.MaxBlockNesting) PushStack(cm);
+        cm.Foundation.LogIf(ImperativeModule.LocalVariablesDa, "Start of block level %d\n", im.CurrentBlockStack.PbSp);
+    }
 
-    public static void DivideCodeBlock(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__divide_code_block");
+    public static void DivideCodeBlock(CompilerModule cm)
+    {
+        var im = cm.Imperative;
+        if (im.BlockBeingCompiled is null) return;
+        cm.Foundation.LogIf(ImperativeModule.LocalVariablesDa, "Division in block level %d\n", im.CurrentBlockStack.PbSp);
+        LocalVariableSlates.EndScope(cm, im.CurrentBlockStack.PbSp);
+    }
 
-    public static void CloseCodeBlock(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__close_code_block");
+    public static void CloseCodeBlock(CompilerModule cm)
+    {
+        var im = cm.Imperative;
+        var block = im.BlockBeingCompiled;
+        if (block is null) return;
+        if (block.LabelFollowing >= 0)
+        {
+            var TL = Str.New();
+            cm.Foundation.WriteTo(TL, ".loop_break_%d", block.LabelFollowing);
+            EmitCode.PlaceLabel(cm, EmitCode.ReserveLabel(cm, TL));
+        }
 
-    public static int InsideALoopBody(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__inside_a_loop_body");
+        cm.Foundation.LogIf(ImperativeModule.LocalVariablesDa, "End of block level %d\n", im.CurrentBlockStack.PbSp);
+        LocalVariableSlates.EndScope(cm, im.CurrentBlockStack.PbSp);
+        CSIInline.CsiInlineBack(cm, block.TailSchema, block.CompilationState);
+        PopStack(cm);
+    }
 
-    public static int CurrentBlockLevel(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__current_block_level");
+    public static int InsideALoopBody(CompilerModule cm)
+    {
+        var bs = cm.Imperative.CurrentBlockStack;
+        for (int i = bs.PbSp - 1; i >= 0; i--)
+            if (ControlStructures.IsALoop(bs.PbStack[i].FromStructure))
+                return 1;
+        return 0;
+    }
 
-    public static WideText NameOfCurrentBlock(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__name_of_current_block");
+    public static int CurrentBlockLevel(CompilerModule cm) => cm.Imperative.CurrentBlockStack.PbSp;
+
+    public static WideText NameOfCurrentBlock(CompilerModule cm)
+    {
+        var block = cm.Imperative.BlockBeingCompiled;
+        if (block is null) return default;
+        return WideText.FromString(ControlStructures.Incipit(block.FromStructure));
+    }
 
     public static ParseNode? StartOfCurrentBlock(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__start_of_current_block");
+        cm.Imperative.BlockBeingCompiled?.BlockLocation;
 
     public static ParseNode? SwitchValue(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__switch_value");
+        cm.Imperative.BlockBeingCompiled?.SwitchVal;
 
-    public static void EmitBreak(CompilerModule cm) =>
-        throw Seam.NotPorted("CodeBlocks__emit_break");
+    public static void EmitBreak(CompilerModule cm)
+    {
+        var im = cm.Imperative;
+        var bs = im.CurrentBlockStack;
+        for (int i = bs.PbSp - 1; i >= 0; i--)
+            if (ControlStructures.PermitsBreak(cm.Supervisor, bs.PbStack[i].FromStructure))
+            {
+                if (bs.PbStack[i].LabelFollowing == -1)
+                    bs.PbStack[i].LabelFollowing = im.UniqueBreakageCount++;
+                EmitCode.Inv(cm, Primitives.JumpBip);
+                EmitCode.Down(cm);
+                var TL = Str.New();
+                cm.Foundation.WriteTo(TL, ".loop_break_%d", bs.PbStack[i].LabelFollowing);
+                EmitCode.Lab(cm, EmitCode.ReserveLabel(cm, TL));
+                EmitCode.Up(cm);
+                return;
+            }
+        InternalErrorException.Raise("not inside a loop block");
+    }
 
-    public static void SetScopeToCurrentBlock(CompilerModule cm, LocalVariable? lvar) =>
-        throw Seam.NotPorted("CodeBlocks__set_scope_to_current_block");
+    public static void SetScopeToCurrentBlock(CompilerModule cm, LocalVariable? lvar)
+    {
+        if (Frames.CurrentStackFrame(cm) is not null)
+            LocalVariableSlates.SetScopeTo(cm, lvar, cm.Imperative.CurrentBlockStack.PbSp);
+    }
 
-    public static void SetScopeToBlockAboutToOpen(CompilerModule cm, LocalVariable? lvar) =>
-        throw Seam.NotPorted("CodeBlocks__set_scope_to_block_about_to_open");
+    public static void SetScopeToBlockAboutToOpen(CompilerModule cm, LocalVariable? lvar)
+    {
+        if (Frames.CurrentStackFrame(cm) is not null)
+            LocalVariableSlates.SetScopeTo(cm, lvar, cm.Imperative.CurrentBlockStack.PbSp + 1);
+    }
 }

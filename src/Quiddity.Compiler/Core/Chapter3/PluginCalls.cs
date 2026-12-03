@@ -405,13 +405,11 @@ public static partial class PluginCalls
         return result;
     }
 
-    public static int SetPatternMatchRequirements(CompilerModule cm, ActionPattern? ap, ref int cpm, ref int needed, ref ApClause? neededApoc)
+    public static int SetPatternMatchRequirements(CompilerModule cm, ActionPattern? ap, ref int cpm, int[] needed, ApClause?[] neededApoc)
     {
         object?[] args = [cm, ap, cpm, needed, neededApoc];
         var result = CallWith(cm, CoreModule.SetPatternMatchRequirementsPlug, args);
         cpm = (int)args[2]!;
-        needed = (int)args[3]!;
-        neededApoc = (ApClause?)args[4];
         return result;
     }
 

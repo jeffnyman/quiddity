@@ -299,9 +299,8 @@ public static partial class AdjectiveMeanings
             {
                 var itVar = Lvalues.NewLOCALVARIABLE(cm, Wordings.EmptyWording,
                     LocalVariables.ItVariable(cm));
-                var itTerm = Terms.NewConstant(itVar);
-                var noTerm = new PcalcTerm(); // upstream passes no second term (NULL)
-                CompileSchemas.FromTermsInValContext(cm, sch, ref itTerm, ref noTerm);
+                var itTerm = new PcalcTermBox(Terms.NewConstant(itVar));
+                CompileSchemas.FromTermsInValContext(cm, sch, itTerm, null);
             }
             return 1;
         }

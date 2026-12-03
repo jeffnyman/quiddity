@@ -6,9 +6,13 @@ namespace Quiddity.Compiler.Runtime;
 
 public static partial class Enclosures
 {
-    public static InterName? NewIname(CompilerModule cm, int hap, int hl) =>
-        throw Seam.NotPorted("Enclosures__new_iname");
+    public static InterName? NewIname(CompilerModule cm, int hap, int hl)
+    {
+        var PR = HierarchyLocations.AttachNewPackage(
+            Emit.Tree(cm), null, Emit.CurrentEnclosure(cm), hap);
+        return Hierarchy.MakeInameIn(cm, hl, PR);
+    }
 
     public static InterName? NewSmallBlockForConstant(CompilerModule cm) =>
-        throw Seam.NotPorted("Enclosures__new_small_block_for_constant");
+        NewIname(cm, RuntimeModule.BlockConstantsHap, RuntimeModule.BlockConstantHl);
 }

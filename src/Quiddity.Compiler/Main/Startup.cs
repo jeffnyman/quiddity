@@ -74,6 +74,8 @@ public static class Startup
         cm.Problems = new ProblemsModule(cm.Words, cm.Syntax, ProblemFallsUnderAnnot);
         // The arch module holds the compiler features, which the core module starts with.
         cm.Arch = new ArchModule(f);
+        // Upstream's dialogue feature is activated by Dialogue::start when the if module is present.
+        cm.Arch.Features.DialogueStart = () => Dialogue.Start(cm);
 
         CoreModule.Start(cm);
         AssertionsModule.Start(cm);
@@ -241,6 +243,13 @@ public static class Startup
         // building
         cm.Building.KValue = km.KValue;
         cm.Building.ExoticPackage = x => Hierarchy.ExoticPackage(cm, x);
+        // Upstream's Produce::kind_to_symbol, as compiled with the core module.
+        cm.Building.KindToSymbol = k =>
+        {
+            var K = (Kind?)k;
+            if (K is null || K == km.KValue || K.Construct == km.ConIntermediate) return null;
+            return InterNames.ToSymbol(RTKindDeclarations.Iname(cm, K)!);
+        };
 
         // supervisor
         var s = cm.Supervisor;
