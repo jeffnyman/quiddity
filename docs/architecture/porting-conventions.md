@@ -153,6 +153,17 @@ The compiler group (`Quiddity.Compiler`) was generated as a skeleton by `tools/c
 - **Nonterminals.** Each module's nonterminals are properties of its class `CoreNonterminals`, `AssertionsNonterminals`, ... (reached as `cm.Assertions.Nonterminals`), whose `Register(Nonterminals)` registers them in upstream's order; the tool calls them in the order of the modules. The compositor of `<x-y>` is the instance method `XYC` and an internal definition `XYR`, in the file of the section defining the nonterminal; they reach the compilation through `Module`.
 - **Porting a section.** Replace the stubs' bodies; keep the signatures, unless every caller is changed in the same commit. Upstream's macros taking arguments (listed per section in PORTING.md) are ported by hand where they are used. Run `dotnet run tools/compiler-skeleton.cs -- status` to update PORTING.md.
 
+## The Compiler
+
+The compiler group is fully ported; these are the conventions its sections settled on.
+
+- **Starting a compilation.** `Main/Startup.cs` creates every module in `inform7`'s import order, with `inform7`'s numbering of debugging aspects, annotations and node types, and installs the hooks of the lower modules; `Main/CompilerHooks.cs` installs the rest, each matched to the upstream `*_CALLBACK` or the code upstream compiles only with a module present. Hooks which `inform7` does not define (`DIVIDE_AT_COLON`, `ALLOW_VERB_*`, `PARSE_EXACTLY`) stay unset. The `quiddity` tool (`src/Quiddity.Cli`) runs a compilation on a thread with a 1 GB stack, and closes the problems report when the run ends, since upstream relies on C's `exit` to flush it.
+- **Annotations.** Read and write annotations through `Assertions/AssertionsNodeAnnotations.cs` (typed accessors for every core and if annotation) or with `Annotations.ReadObject`/`WriteObject`/`ReadInt` and the `CoreModule.*Annot` and `IFModule.*Annot` numbers.
+- **Plugins.** `PluginCalls.Plug(cm, XPlug, (Func<CompilerModule, ..., int>)Fn)`; plugged functions take the compilation first and return `int`, and are called dynamically. Those with arguments passed by reference use named delegate types (in `ActionPlugs` and elsewhere), whose arguments are written back after the call. `Sequence.Bench` is upstream's `BENCH`, for production-line plugins.
+- **Special meanings** are compared by identity, as upstream compares function pointers: get them through `BootVerbs.Smf` or `BootVerbs.Declare`, never as a fresh lambda.
+- **Sigils** carry upstream's `.w` file and line, taken from the oracle's `#line` directives.
+- **Kits in tests.** The tests stage `Internal` and build the 24 kits as the reference build did, each architecture in a separate `inter` run (`tests/Quiddity.Compiler.Tests/Staging.cs`). Kits built by the compiler itself share upstream's program-wide counters, such as the one numbering computed constants, so a compilation which builds several kits gives them different names, as upstream's would.
+
 ## Inter
 
 The bytecode and building modules form one project, `Quiddity.Bytecode`, with namespaces `Quiddity.Bytecode` and `Quiddity.Building`. Their representation of Inter follows upstream's exactly, because the numbers it allocates reach binary Inter files and debugging output:
