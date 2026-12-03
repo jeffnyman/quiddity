@@ -16,6 +16,7 @@
     <Project Path="src/Quiddity.Linguistics/Quiddity.Linguistics.csproj" />
     <Project Path="src/Quiddity.Kinds/Quiddity.Kinds.csproj" />
     <Project Path="src/Quiddity.Calculus/Quiddity.Calculus.csproj" />
+    <Project Path="src/Quiddity.Compiler/Quiddity.Compiler.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />

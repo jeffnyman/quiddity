@@ -1,0 +1,34 @@
+// The namespaces every file of the compiler group uses.
+
+global using Quiddity.Arch;
+global using Quiddity.Building;
+global using Quiddity.Bytecode;
+global using Quiddity.Calculus;
+global using Quiddity.Compiler;
+global using Quiddity.Compiler.Assertions;
+global using Quiddity.Compiler.Core;
+global using Quiddity.Compiler.If;
+global using Quiddity.Compiler.Imperative;
+global using Quiddity.Compiler.Knowledge;
+global using Quiddity.Compiler.Main;
+global using Quiddity.Compiler.Multimedia;
+global using Quiddity.Compiler.Runtime;
+global using Quiddity.Compiler.Values;
+global using Quiddity.Final;
+global using Quiddity.Foundation;
+global using Quiddity.Html;
+global using Quiddity.Index;
+global using Quiddity.Inflections;
+global using Quiddity.Kinds;
+global using Quiddity.Lexicon;
+global using Quiddity.Linguistics;
+global using Quiddity.Literate;
+global using Quiddity.Pipeline;
+global using Quiddity.Problems;
+global using Quiddity.Supervisor;
+global using Quiddity.Syntax;
+global using Quiddity.Words;
+global using System;
+global using System.Collections.Generic;
+global using System.IO;
+global using System.Linq;
