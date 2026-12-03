@@ -71,7 +71,7 @@ public static class Kinds
     /// <summary>A construction for the intermediate result of a calculation, never cached.</summary>
     public static Kind IntermediateConstruction(KindsModule m, UnitSequence? ik)
     {
-        if (ik is null) InternalErrorException.Raise("made unknown as Kinds::intermediate_construction");
+        if (ik is null) InternalErrorException.Raise("made unknown as Kinds__intermediate_construction");
         var k = NewRaw();
         k.Construct = m.ConIntermediate!;
         k.IntermediateResult = ik!.Copy();
@@ -490,7 +490,7 @@ public static class Kinds
             case SometimesMatch: m.Foundation.LogIf(m.KindCheckingDA, " Sometimes)\n"); return SometimesMatch;
         }
 
-        InternalErrorException.Raise("bad return value from Kinds::compatible");
+        InternalErrorException.Raise("bad return value from Kinds__compatible");
         return NeverMatch;
     }
 }

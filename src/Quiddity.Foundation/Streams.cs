@@ -78,6 +78,10 @@ public static class Streams
         if (stream is not null) stream.flags &= ~TextStream.UsesI6Escapes;
     }
 
+    /// <summary>Whether <c>"</c> prints as <c>~</c> in formatted output to this stream (upstream's <c>Streams::I6_escapes_enabled</c>).</summary>
+    public static bool I6EscapesEnabled(TextStream? stream) =>
+        stream is not null && (stream.flags & TextStream.UsesI6Escapes) != 0;
+
     /// <summary>Allows <c>$</c> escapes (debugging-log writers) in formatted output to this stream.</summary>
     public static void EnableDebugging(TextStream? stream)
     {

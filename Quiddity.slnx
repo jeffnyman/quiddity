@@ -15,6 +15,7 @@
     <Project Path="src/Quiddity.Problems/Quiddity.Problems.csproj" />
     <Project Path="src/Quiddity.Linguistics/Quiddity.Linguistics.csproj" />
     <Project Path="src/Quiddity.Kinds/Quiddity.Kinds.csproj" />
+    <Project Path="src/Quiddity.Calculus/Quiddity.Calculus.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />
@@ -30,5 +31,6 @@
     <Project Path="tests/Quiddity.Problems.Tests/Quiddity.Problems.Tests.csproj" />
     <Project Path="tests/Quiddity.Linguistics.Tests/Quiddity.Linguistics.Tests.csproj" />
     <Project Path="tests/Quiddity.Kinds.Tests/Quiddity.Kinds.Tests.csproj" />
+    <Project Path="tests/Quiddity.Calculus.Tests/Quiddity.Calculus.Tests.csproj" />
   </Folder>
 </Solution>

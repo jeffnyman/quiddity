@@ -79,7 +79,7 @@ public sealed class KindConstructor : Allocated
     /// <summary>Used for built-in types only.</summary>
     public TextStream? DefaultValue;
 
-    // F: behaviour as a property as well
+    // F: behavior as a property as well
 
     public int CanCoincideWithProperty;
 
@@ -379,7 +379,7 @@ public static class KindConstructors
         // E: knowledge about values of this kind
         con.BaseAsInfs = null; // but will be filled in imminently, in almost all cases
         con.DefaultValue = Str.New();
-        // F: behaviour as a property as well
+        // F: behavior as a property as well
         con.CanCoincideWithProperty = 0;
         con.CoincidingProperty = null;
         // G: performing arithmetic

@@ -1,0 +1,60 @@
+new unary even.
+new unary odd.
+new binary sees(none, sees-f1).
+new binary knows(knows-f0, none).
+new binary likes(none, none).
+
+set Empty to << >>.
+set Even to << even(x) >>.
+set KindFirst to << kind = number(x) ^ even(x) >>.
+set KindLast to << even(x) ^ kind = number(x) >>.
+set KindTwice to << kind = number(x) ^ even(x) ^ kind = number(x) >>.
+set KindValue to << kind = value(x) ^ even(x) ^ kind = number(x) >>.
+set KindClash to << kind = number(x) ^ kind = text(x) >>.
+set KindCompatible to << kind = number(x) ^ kind = value(x) >>.
+set KindOnConstant to << kind = number(7) ^ even(x) >>.
+set EqConst to << (x == 7) >>.
+set EqConstLeft to << (7 == x) >>.
+set EqConsts to << (4 == 10) >>.
+set EqVars to << (y == x) >>.
+set ExistsEq to << Exists x : (x == 7) ^ even(x) >>.
+set ExistsEqLate to << Exists x : even(x) ^ (x == 7) >>.
+set ExistsTwo to << Exists x : Exists y : sees(x, y) ^ (y == 7) >>.
+set ExistsChain to << Exists x : Exists y : (x == y) ^ even(y) >>.
+set ExistsCircular to << Exists x : (x == sees-f1(x)) >>.
+set ExistsLater to << Exists x : Exists y : (y == x) ^ odd(x) >>.
+set ExistsFree to << Exists x : (x == y) ^ even(y) >>.
+set NegatedExists to << NOT< Exists x : kind = number(x) ^ sees(x, 4) NOT> >>.
+set NegatedExistsEq to << NOT< Exists x : kind = number(x) ^ (x == 4) NOT> >>.
+set NegatedExistsBare to << NOT< Exists x : even(x) NOT> >>.
+set NegatedForAll to << NOT< Forall x IN< kind = number(x) IN> : even(x) NOT> >>.
+set NegatedCard to << NOT< Card= 3 x IN< kind = number(x) IN> : even(x) NOT> >>.
+set NegatedNotAll to << NOT< NotAll x IN< kind = number(x) IN> : even(x) NOT> >>.
+set NestedNegation to << NOT< NOT< even(x) NOT> NOT> >>.
+set Sees to << sees(x, y) >>.
+set SeesConst to << sees(12, 7) >>.
+set Knows to << knows(x, 7) >>.
+set KnowsBoth to << knows(x, y) ^ sees(y, x) >>.
+set Likes to << likes(x, 3) ^ likes(3, x) >>.
+set Function to << (sees-f1(x) == 7) >>.
+set FunctionNested to << even(knows-f0(sees-f1(x))) >>.
+set ForAllDomain to << Forall x IN< kind = number(x) ^ even(x) IN> : kind = number(x) ^ odd(x) >>.
+set ForAllInner to << Forall x IN< kind = number(x) IN> : Exists y : kind = number(y) ^ sees(x, y) >>.
+set NotExistsDomain to << DoesNotExist x IN< kind = number(x) ^ sees(x, 2) IN> : kind = number(x) ^ even(x) >>.
+set CardDomain to << Card= 3 x IN< kind = number(x) IN> : even(x) >>.
+set AtLeast to << Card>= 2 y IN< odd(y) ^ kind = number(y) IN> : sees(x, y) >>.
+set AllBut to << AllBut 2 x IN< kind = number(x) IN> : even(x) >>.
+set Mixed to << even(x) ^ Exists y : sees(x, y) >>.
+set ExistsKinds to << Exists x : kind = number(x) ^ kind = number(x) >>.
+set ExistsDomain to << Exists x IN< kind = number(x) IN> : even(x) >>.
+set Group to << NOT< even(x) ^ odd(x) NOT> >>.
+set DomainGroup to << NOT< Forall x IN< kind = number(x) IN> : NOT< even(x) NOT> NOT> >>.
+set TwoGroups to << NOT< even(x) NOT> ^ NOT< odd(x) NOT> >>.
+set Deep to << Exists x : NOT< Exists y : kind = number(y) ^ sees(x, y) ^ NOT< odd(y) NOT> NOT> >>.
+set Unbindable to << Exists x : even(x) >>.
+set FreeThree to << sees(x, y) ^ knows(y, z) >>.
+set FreeLate to << even(z) ^ odd(y) >>.
+set Invalid to << NOT> >>.
+set Unclosed to << NOT< even(x) >>.
+set Unavailable to << NOT< Exists x : even(x) NOT> ^ odd(x) >>.
+set Rebound to << even(x) ^ Exists x : odd(x) >>.

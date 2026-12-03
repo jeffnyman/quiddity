@@ -1,0 +1,14 @@
+'<< >>': << >>
+'<< kind = number (x) >>': << kind=number(x) >>
+'new unary even': ok
+'<< even (12) >>': << even('12') >>
+'<< even (x) >>': << even(x) >>
+'<< (x == 7) >>': << (x == '7') >>
+'new binary sees (none, sees-f1)': ok
+'<< sees (x, y) >>': << sees(x, y) >>
+'<< NOT< ^ even (x) ^ NOT> >>': << NOT< even(x) NOT> >>
+'<< Forall x IN< kind = number (x) IN>: even (x) >>': << ForAll x IN< kind=number(x) IN> : even(x) >>
+'<< Exists x >>': << Exists x >>
+'<< DoesNotExist x IN< kind = number (x) IN>: even (x) >>': << DoesNotExist x IN< kind=number(x) IN> : even(x) >>
+'<< Forall x IN< kind = number (x) IN>: even (x) >>': << ForAll x IN< kind=number(x) IN> : even(x) >>
+'<< Card= 6 x IN< kind = number (x) IN>: even (x) >>': << Card=6 x IN< kind=number(x) IN> : even(x) >>
