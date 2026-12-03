@@ -1,0 +1,43 @@
+   Forest of Arden
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Forest of Arden
+  You can see a sturdy oak here.
+  
+> >   Forest of Arden
+  (Testing.)
+  
+  >[1] showtree
+  Forest of Arden = location
+    yourself = player
+      hat (worn)
+        parts:
+          feather
+    sturdy oak
+      parts:
+        willowy branch
+          acorn (on)
+          green leaf (on)
+        knot-hole
+          bee's nest
+  
+  >[2] showtree oak
+  sturdy oak (in Forest of Arden)
+    parts:
+      willowy branch
+        acorn (on)
+        green leaf (on)
+      knot-hole
+        bee's nest
+  
+  >[3] showtree branch
+  willowy branch (part of sturdy oak)
+    acorn (on)
+    green leaf (on)
+  
+  >[4] showtree acorn
+  acorn (on willowy branch)
+  
+> >

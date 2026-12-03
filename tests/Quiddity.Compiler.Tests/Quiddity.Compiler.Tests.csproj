@@ -14,6 +14,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Quiddity.Compiler\Quiddity.Compiler.csproj" />
     <ProjectReference Include="..\..\src\Quiddity.Cli\Quiddity.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Quiddity.InbuildTool\Quiddity.InbuildTool.csproj" />
+    <ProjectReference Include="..\..\src\Quiddity.InterTool\Quiddity.InterTool.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -15,64 +15,12 @@ namespace Quiddity.Compiler.Tests;
 /// </summary>
 public sealed class ProblemCases
 {
-    private static readonly string RepositoryRoot = FindRepositoryRoot();
+    private static readonly string RepositoryRoot = Staging.RepositoryRoot;
 
     private static readonly string CasesDirectory =
         Path.Combine(RepositoryRoot, "tests", "GoldenMaster", "inform7", "Test Problems");
 
     private static readonly string ReferenceDirectory = Path.Combine(AppContext.BaseDirectory, "Data", "problems");
-
-    /// <summary>
-    /// The resources, staged as upstream's makefile installs them: <c>upstream/Internal</c>
-    /// with the grammar file generated for <c>inform7</c> placed in the English Language
-    /// bundle (as <c>upstream/stage.sh</c> does).
-    /// </summary>
-    private static readonly Lazy<string> Internal = new(StageInternal);
-
-    private static string StageInternal()
-    {
-        var to = Path.Combine(Path.GetTempPath(), "quiddity-internal-" + Environment.ProcessId);
-        if (Directory.Exists(to)) Directory.Delete(to, true);
-        CopyTree(Path.Combine(RepositoryRoot, "upstream", "Internal"), to);
-        File.Copy(Path.Combine(RepositoryRoot, "upstream", "src", "inform7", "Syntax.preform"),
-            Path.Combine(to, "Extensions", "Graham Nelson", "English Language.i7xd", "Materials", "Languages", "English",
-                "Syntax.preform"));
-        BuildKits(to);
-        return to;
-    }
-
-    /// <summary>
-    /// Builds every kit in the staged resources, as upstream's makefile does before any
-    /// test is run, so that no case's output includes the building of a kit. A compilation
-    /// builds the kits its project needs, for every architecture: a story with dialogue
-    /// needs all of them, once for each word size.
-    /// </summary>
-    private static void BuildKits(string internalPath)
-    {
-        var project = Path.Combine(Path.GetTempPath(), "quiddity-kits-" + Environment.ProcessId, "Example.inform");
-        if (Directory.Exists(project)) Directory.Delete(project, true);
-        Directory.CreateDirectory(Path.Combine(project, "Source"));
-        Directory.CreateDirectory(Path.Combine(project, "Build"));
-        File.WriteAllText(Path.Combine(project, "Source", "story.ni"),
-            "The Lab is a room.\n\nSection 1 (dialogue)\n\n(This is the starting beat.)\n\nNarration: \"Hello.\"\n");
-        File.WriteAllText(Path.Combine(project, "uuid.txt"), Uuid + "\n");
-        foreach (var format in new[] { "-format=Inform6/32", "-format=Inform6/16" })
-        {
-            var f = new FoundationModule(Streams.NewInMemory(), Streams.NewInMemory(), Cli.InformTool.Identity)
-            { PlatformName = "linux" };
-            Cli.InformTool.Run(f, [format, "-no-progress", "-fixtime", "-rng", "-internal", Slashed(internalPath),
-                "-no-index", "-project", Slashed(project)]);
-        }
-    }
-
-    private static void CopyTree(string from, string to)
-    {
-        Directory.CreateDirectory(to);
-        foreach (var file in Directory.GetFiles(from)) File.Copy(file, Path.Combine(to, Path.GetFileName(file)));
-        foreach (var dir in Directory.GetDirectories(from)) CopyTree(dir, Path.Combine(to, Path.GetFileName(dir)));
-    }
-
-    private const string Uuid = "D3A3A3B6-1C51-4E2A-9F0E-6A4C5B7D8E9F";
 
     /// <summary>The cases expected to pass, listed in <c>Data/problems-passing.txt</c>.</summary>
     public static TheoryData<string> PassingCases()
@@ -150,58 +98,17 @@ public sealed class ProblemCases
         var reference = ReadText(Path.Combine(ReferenceDirectory, name + ".txt"));
         var expected = reference[..reference.IndexOf("--- last phase\n", StringComparison.Ordinal)];
 
-        var caseText = ReadText(Path.Combine(CasesDirectory, name + ".txt"));
-        var basic = false;
-        var body = new StringBuilder();
-        var inBody = false;
-        // As awk prints the lines after the first blank one, each ending in a newline.
-        var lines = caseText.Split('\n');
-        var count = caseText.EndsWith('\n') ? lines.Length - 1 : lines.Length;
-        foreach (var line in lines.Take(count))
-        {
-            if (inBody) body.Append(line).Append('\n');
-            else if (line.Length == 0) inBody = true;
-            else if (line.StartsWith("Language:", StringComparison.OrdinalIgnoreCase) &&
-                line[9..].Trim().Equals("Basic", StringComparison.OrdinalIgnoreCase)) basic = true;
-        }
-        var source = body.ToString();
-
-        var work = Path.Combine(Path.GetTempPath(), "quiddity-problems", name);
-        if (Directory.Exists(work)) Directory.Delete(work, true);
-        var project = Path.Combine(work, "Example.inform");
-        Directory.CreateDirectory(Path.Combine(project, "Source"));
-        Directory.CreateDirectory(Path.Combine(project, "Build"));
-        File.WriteAllBytes(Path.Combine(project, "Source", "story.ni"), Encoding.UTF8.GetBytes(source));
-        File.WriteAllText(Path.Combine(project, "uuid.txt"), Uuid + "\n");
-
+        var (source, basic) = Staging.SourceOf(ReadText(Path.Combine(CasesDirectory, name + ".txt")));
+        var project = Staging.MakeProject(Path.Combine(Path.GetTempPath(), "quiddity-problems", name), source);
         var args = new List<string>();
         if (basic) args.Add("-basic");
-        args.AddRange([
-            "-format=Inform6/32/no-orig-source-directives", "-no-progress", "-no-resource-checking",
-            "-fixtime", "-rng", "-sigils",
-            "-internal", Slashed(Internal.Value),
-            "-external", Slashed(Path.Combine(RepositoryRoot, "tests", "GoldenMaster", "inform7")),
-            "-no-index", "-require-problem", name, "-project", Slashed(project),
-        ]);
-        var stdout = Streams.NewInMemory();
-        var stderr = Streams.NewInMemory();
-        var f = new FoundationModule(stdout, stderr, Cli.InformTool.Identity) { PlatformName = "linux" };
-        var code = Cli.InformTool.Run(f, args);
-        var actual = Utf8(stdout) + "--- stderr\n" + Utf8(stderr) + "--- exit " + code + "\n";
+        args.AddRange(Staging.CommonOptions());
+        args.AddRange(["-require-problem", name, "-project", Slashed(project)]);
+        var actual = Staging.RunCompiler(args);
         return (expected, actual);
     }
 
-    private static string Utf8(TextStream s) => Encoding.UTF8.GetString(Streams.AsUtf8String(s));
+    private static string Slashed(string path) => Staging.Slashed(path);
 
-    private static string Slashed(string path) => path.Replace('\\', '/');
-
-    private static string ReadText(string path) => Encoding.UTF8.GetString(File.ReadAllBytes(path));
-
-    private static string FindRepositoryRoot()
-    {
-        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
-            if (File.Exists(Path.Combine(dir.FullName, "Quiddity.slnx")))
-                return dir.FullName;
-        throw new DirectoryNotFoundException("could not find the repository root (Quiddity.slnx)");
-    }
+    private static string ReadText(string path) => Staging.ReadText(path);
 }

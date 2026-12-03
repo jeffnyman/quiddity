@@ -1,0 +1,21 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 67 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_NoSuchVerbComma
+  >--> In the sentence 'n n eat cheeseburger i s get in truck s s w w w w get
+    out e e n ride stick s w w w w e x gate jump shake the backpack i put all
+    in backpack shake it shake backpack i listen smell e e e pete, jump e u in
+    u jim, jump out d out n n n larry, jump janet, jump' (source text, line 1),
+    I can't find a verb that I know how to deal with. (I notice there's a comma
+    here, which is sometimes used to abbreviate rules which would normally be
+    written with a colon - for instance, 'Before taking: say "You draw
+    breath."' can be abbreviated to 'Before taking, say...' - but that's only
+    allowed for Before, Instead and After rules. I mention all this in case you
+    meant this sentence as a rule in some rulebook, but used a comma where
+    there should have been a colon ':'?)
+--- exit 1
+--- auto.inf sha256 none

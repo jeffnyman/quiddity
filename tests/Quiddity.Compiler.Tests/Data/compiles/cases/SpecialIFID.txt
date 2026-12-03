@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 13 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+
+  The 13-word source text has successfully been translated. There were 1 room
+    and 1 thing.
+Inform 7 has finished.
+--- stderr
+Problem__ Untestable
+  >--> The 'uuid.txt' file for the project gives the IFID of this story as
+    'D3A3A3B6-1C51-4E2A-9F0E-6A4C5B7D8E9F', which disagrees with the explicit
+    setting in the text, 'deadbeef-007'. I'm assuming you have a good reason
+    for doing this! The source text version, 'deadbeef-007', will be used.
+--- exit 0
+--- auto.inf sha256 b34b58ffda074275ac3ba3747a5d4c7e717104111ecab2e23ec046fc09bfad97
