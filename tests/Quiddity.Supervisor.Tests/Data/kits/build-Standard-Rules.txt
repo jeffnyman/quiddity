@@ -1,0 +1,15 @@
+--- stdout
+'bin/inter' -architecture 16 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/CommandParserKit' 
+'bin/inter' -architecture 16d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/CommandParserKit' 
+'bin/inter' -architecture 32 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/CommandParserKit' 
+'bin/inter' -architecture 32d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/CommandParserKit' 
+'bin/inter' -architecture 16 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/DialogueKit' 
+'bin/inter' -architecture 16d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/DialogueKit' 
+'bin/inter' -architecture 32 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/DialogueKit' 
+'bin/inter' -architecture 32d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/DialogueKit' 
+'bin/inter' -architecture 16 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/WorldModelKit' 
+'bin/inter' -architecture 16d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/WorldModelKit' 
+'bin/inter' -architecture 32 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/WorldModelKit' 
+'bin/inter' -architecture 32d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/WorldModelKit' 
+--- stderr
+exit 0

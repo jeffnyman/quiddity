@@ -1,0 +1,60 @@
+--- stdout
+--- stderr
+inbuild: projects (which is what 'Plain Sailing' is) cannot be copied to nests
+exit 1
+--- files
+nest/Extensions/Test Author/.hidden.i7x 74 a3e71a579dc6548df438c70642d27eac
+nest/Extensions/Test Author/Backup.i7x~ 48 c6bc7f04cd3ff35303de1ae59e02f53d
+nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd/Documentation/Documentation.md 25 fdae1138d9b6237760fd1929188cadb7
+nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd/Materials/Inter/BundleKit/Contents.w 101 e905f1d1cdda30b8c0c753d8d82737cb
+nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd/Materials/Inter/BundleKit/Sections/Stuff.i6t 56 200c3d6c417a7c355c97ee59431c6c31
+nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd/Materials/Inter/BundleKit/kit_metadata.json 154 314e9a65757bd657f3cff52447843124
+nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd/Materials/Junk/x.txt 2 401b30e3b8b5d629635a5c613cdb7919
+nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd/Source/Bundled Thing.i7x 132 130a837ad3973ff12331df475622f43f
+nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd/extension_metadata.json 494 71449a38044a69c0c2b39c63ed54a052
+nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd/stray.txt 2 401b30e3b8b5d629635a5c613cdb7919
+nest/Extensions/Test Author/Empty.i7x 16 79cef48f4589bcf4ca19c062eed2e5a1
+nest/Extensions/Test Author/Literate Thing-v2.i7xd/Source/Contents.w 102 b5bb131723bf06283acd6ea6dfce29bc
+nest/Extensions/Test Author/Literate Thing-v2.i7xd/Source/Sections/Main Part.w 69 b3162a28b68edd376a42e6049f6a65e3
+nest/Extensions/Test Author/Literate Thing-v2.i7xd/extension_metadata.json 142 1d5915dbeeeadf89a2133cd98e580002
+nest/Extensions/Test Author/No Json-v1.i7xd/Source/Misnamed.i7x 68 fd8ceff5823d55d787525d755b8a989f
+nest/Extensions/Test Author/Odd (Brackets) By Test Author.i7x 47 1ed61d0aed7f3dd62b015991ec56d3e5
+nest/Extensions/Test Author/Plain Thing.i7x 177 996f41c01a8b9906c9811ccf8dbe0d91
+nest/Extensions/Test Author/Tiny Thing.i7x 97 52a50b257cba13bfd19ec24caa5779fd
+nest/Extensions/Test Author/Wrongly Versioned-v3.i7xd/Source/Wrongly Versioned.i7x 88 8d9541c67af29649d3af658072fdbfc1
+nest/Extensions/Test Author/Wrongly Versioned-v3.i7xd/extension_metadata.json 145 b84f4c8244847a00086236f173e045b7
+nest/Inter/SpareKit/Contents.w 94 e1e8cd4be2f78e879a0666f6a434a3eb
+nest/Inter/SpareKit/Sections/Spare.i6t 39 0fd3cf99552a00c87a236aba7f1f5a33
+nest/Inter/SpareKit/kit_metadata.json 184 b251f05bba6b692d8851b05099df7444
+nest/Inter/TinyKit-v0_5/Contents.w 95 7fe52d0584272ddae47ccedf836ec6fa
+nest/Inter/TinyKit-v0_5/Sections/One.i6t 37 2b6ccb1e2fa7f4a79fd71af07d4d1a0f
+nest/Inter/TinyKit-v0_5/Sections/Two.i6t 39 94b15f85fae6ab2e67bc224cf995b323
+nest/Inter/TinyKit-v0_5/kit_metadata.json 1084 b3403f51bc953a730818bfb874c9b7e5
+nest/Inter/TinyKit/Contents.w 95 7fe52d0584272ddae47ccedf836ec6fa
+nest/Inter/TinyKit/Sections/One.i6t 37 2b6ccb1e2fa7f4a79fd71af07d4d1a0f
+nest/Inter/TinyKit/Sections/Two.i6t 39 94b15f85fae6ab2e67bc224cf995b323
+nest/Inter/TinyKit/kit_metadata.json 1084 b3403f51bc953a730818bfb874c9b7e5
+nest/Languages/Klingon/language_metadata.json 271 41c84d8c92c6e2b22a58a42b6f320d7b
+nest/Languages/Ruritanian/about.txt 12 4eaedfdc722c669edd729cdf0f148551
+nest/Pipelines/mine.interpipeline 29 2bffcbfaefeb614be1bb8fa5188af762
+nest/Templates/Fancy/(manifest).txt 11 057afec834fe44c96ffd83cbe7c6488e
+projects/Kitted.inform/Source/story.ni 193 4059a6954ad0e2bb18a1687b124879ee
+projects/Kitted.inform/uuid.txt 9 9662b3f8ab8f891c0fae4264788bd42d
+projects/Kitted.materials/Extensions/Test Author/Local Thing.i7x 183 f27c08d69793b796cad4349f8791096d
+projects/Kitted.materials/project_metadata.json 672 b0ad061e29de1bdff741dc4d3c12a4f1
+projects/Messy.inform/Extras/readme.txt 2 401b30e3b8b5d629635a5c613cdb7919
+projects/Messy.inform/Index/Details/a.png 2 401b30e3b8b5d629635a5c613cdb7919
+projects/Messy.inform/Index/b.html 2 401b30e3b8b5d629635a5c613cdb7919
+projects/Messy.inform/Source/notes.txt 2 401b30e3b8b5d629635a5c613cdb7919
+projects/Messy.inform/Source/story.ni 6 72bba7debab6c014626c6cf709454019
+projects/Messy.inform/stray.dat 2 401b30e3b8b5d629635a5c613cdb7919
+projects/Meta.inform/Source/story.ni 42 b3cb4cdc3c3d7c6ece058eaecb1110ee
+projects/Meta.inform/uuid.txt 2 bf072e9119077b4e76437a93986787ef
+projects/Meta.materials/project_metadata.json 416 fd6d54522a9a6d19f80e3fed83ea23ad
+projects/Simple.inform/Source/story.ni 126 3f05e2f1c872eebb065e6ff56c32a5ea
+projects/Simple.inform/uuid.txt 37 a002f982c5c7b83746105785ccfe8f91
+projects/Simple.materials/Extensions/Test Author/Tiny Thing.i7x 122 144b07bf5a415150318d1c96df7a04c5
+projects/badtitle.txt 44 d72d1bade4149df77a1d61ad7e58823a
+projects/basic.txt 102 c14928687f33d125f0173d11a279beb7
+projects/french.txt 90 fa0756eeadeadde16d801c4358e0e5a3
+projects/plain.txt 130 0a3546e1f64642414761cceec80aaefa

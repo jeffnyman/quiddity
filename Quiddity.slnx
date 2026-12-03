@@ -8,6 +8,9 @@
     <Project Path="src/Quiddity.Bytecode/Quiddity.Bytecode.csproj" />
     <Project Path="src/Quiddity.Pipeline/Quiddity.Pipeline.csproj" />
     <Project Path="src/Quiddity.InterTool/Quiddity.InterTool.csproj" />
+    <Project Path="src/Quiddity.Supervisor/Quiddity.Supervisor.csproj" />
+    <Project Path="src/Quiddity.InbuildTool/Quiddity.InbuildTool.csproj" />
+    <Project Path="src/Quiddity.Syntax/Quiddity.Syntax.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />
@@ -17,5 +20,7 @@
     <Project Path="tests/Quiddity.Html.Tests/Quiddity.Html.Tests.csproj" />
     <Project Path="tests/Quiddity.Bytecode.Tests/Quiddity.Bytecode.Tests.csproj" />
     <Project Path="tests/Quiddity.Pipeline.Tests/Quiddity.Pipeline.Tests.csproj" />
+    <Project Path="tests/Quiddity.Supervisor.Tests/Quiddity.Supervisor.Tests.csproj" />
+    <Project Path="tests/Quiddity.Syntax.Tests/Quiddity.Syntax.Tests.csproj" />
   </Folder>
 </Solution>

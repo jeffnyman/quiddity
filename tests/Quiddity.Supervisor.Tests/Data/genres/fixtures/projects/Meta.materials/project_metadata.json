@@ -1,0 +1,21 @@
+{
+    "is": {
+        "type": "project",
+        "title": "Meta",
+        "author": "Test Author",
+        "version": "3.1"
+    },
+    "needs": [ {
+        "need": {
+            "type": "kit",
+            "title": "BasicInformKit"
+        }
+    }, {
+        "need": {
+            "type": "kit",
+            "title": "WorldModelKit",
+            "version": "10.1"
+        }
+    } ],
+    "activates": [ "dialogue" ]
+}

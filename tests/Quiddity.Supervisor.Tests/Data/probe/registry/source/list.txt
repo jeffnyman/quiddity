@@ -1,0 +1,2 @@
+All: {resources in:ALL}{ID}={title of:{ID} escape:spaces}; {end-resources}
+Bad: {title of:99} {section-title of:7} {subsection-title of:8} {author of:0 escape:sideways}

@@ -1,0 +1,11 @@
+N1 is SENTENCE_NT: should not be a child of ROOT_NT
+Failing subtree:
+SENTENCE_NT'a good sentence'
+N2 is (INVALID_NT), which is not allowed except temporarily
+Failing subtree:
+(INVALID_NT)
+N2 is (INVALID_NT): should not be a child of ROOT_NT
+Failing subtree:
+(INVALID_NT)
+[Verification failed: 4 node errors]
+syntax-test: fatal error: internal error (Parse tree broken)

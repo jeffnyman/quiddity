@@ -1,0 +1,4 @@
+(inbuild verbosity set to 1)
+(in absence of explicit -internal, inventing -internal inform7/Internal)
+inbuild: fatal error: internal error (no VM)
+exit 2

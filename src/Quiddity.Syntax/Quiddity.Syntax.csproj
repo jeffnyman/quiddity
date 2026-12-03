@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Syntax</RootNamespace>
+    <Description>Port of the syntax module of Inform 7: syntax trees, their nodes and annotations, and sentence breaking.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Syntax.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Words\Quiddity.Words.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,32 @@
+{
+    "is": {
+        "type": "project",
+        "title": "Kitted Out",
+        "author": "Test Author",
+        "version": "1.0.2"
+    },
+    "needs": [ {
+        "need": {
+            "type": "kit",
+            "title": "BasicInformKit"
+        }
+    }, {
+        "need": {
+            "type": "kit",
+            "title": "WorldModelKit"
+        }
+    }, {
+        "need": {
+            "type": "kit",
+            "title": "TinyKit",
+            "version": "0.5"
+        }
+    }, {
+        "need": {
+            "type": "extension",
+            "title": "Unused"
+        }
+    } ],
+    "activates": [ "glulx external files" ],
+    "deactivates": [ "no such feature" ]
+}

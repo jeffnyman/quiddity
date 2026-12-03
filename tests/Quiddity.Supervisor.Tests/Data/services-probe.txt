@@ -1,0 +1,229 @@
+== graphing
+Required but could not find kit WorldModelKit
+Using Inform kit 'BasicInformKit' (priority 0).
+Using Inform kit 'Architecture32Kit' (priority 1).
+Using Inform kit 'EnglishLanguageKit' (priority 1).
+Using Inform kit 'TinyKit' (priority 3).
+Using Inform kit 'SpareKit' (priority 10).
+Included by the end of the kit stage: 
+1. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+2. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+3. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+4. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+5. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+6. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+7. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+8. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+9. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+10. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+11. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+12. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+13. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+14. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+15. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+16. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+17. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+18. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+Included by the end of the extension stage: 
+Excluded: 
+1. projectbundle has incorrect metadata: project metadata refers to unknown compiler feature 'glulx external files'
+2. projectbundle has incorrect metadata: project metadata refers to unknown compiler feature 'no such feature'
+[f29] projects/Kitted.inform/Build/output.ulx
+  --build-> [f28] projects/Kitted.inform/Build/auto.inf
+    --build-> [f27] projects/Kitted.inform/Build/auto.inf
+      --build-> [c0] Kitted Out v1.0.2
+        --build-> [r23] genre=kit,work=WorldModelKit
+        --build-> [r24] genre=extension,work=Absent Thing,author=Nobody,range=[2.1,3-A)
+        --build-> [c7] Bundled Thing v1.2
+        --build-> [c2] Local Thing by Test Author v3
+          --use---> [c6] Tiny Thing by Test Author v1
+        --build-> [r25] genre=extension,work=Tiny Thing,author=Test Author,range=[1.1,2-A)
+        --build-> [f1] projects/Kitted.inform/Source/story.ni
+        --build-> [c22] BasicInformKit v10.2.0
+          --use---> [c13] Basic Inform v10.2.0
+          --use---> [c14] English Language v10.2.0
+        --build-> [c21] Architecture32Kit v10.2.0
+        --build-> [c18] TinyKit v0.5
+          --use---> [c6] Tiny Thing by Test Author v1 q.v.
+          --use---> [r31] genre=extension,work=Absent Thing,author=Nobody,range=[2.1,3-A)
+          --use---> [c17] SpareKit
+        --build-> [c26] BundleKit v1.2
+        --build-> [c16] English
+          --use---> [c14] English Language v10.2.0 q.v.
+          --use---> [c19] EnglishLanguageKit v10.2.0
+            --use---> [c14] English Language v10.2.0 q.v.
+== project
+project Kitted Out by Test Author: stand-alone 0, path projects/Kitted.inform, build projects/Kitted.inform/Build, materials projects/Kitted.materials, output projects/Kitted.inform/Build/auto.inf, releasing 0, version 1.0.2, Main 1, index Basic.indext
+uses BasicInformKit because of kit , language 
+uses Architecture32Kit because of kit , language 
+uses EnglishLanguageKit because of kit , language English
+uses TinyKit because of kit , language 
+uses SpareKit because of kit TinyKit, language 
+uses BundleKit because of kit , language 
+config BasicInformKit`AMERICAN_DIALECT flag 1
+config BasicInformKit`AUTHORIAL_MODESTY flag 1
+config BasicInformKit`ECHO_COMMANDS flag 1
+config BasicInformKit`FIX_RNG flag 1
+config BasicInformKit`MANUAL_INPUT_ECHOING flag 1
+config BasicInformKit`MEMORY_ECONOMY flag 1
+config BasicInformKit`NO_AUTO_PLURAL_NAMES flag 1
+config BasicInformKit`NO_DEPRECATED flag 1
+config BasicInformKit`NO_STATUS_WINDOW flag 1
+config BasicInformKit`NUMBERED_RULES flag 1
+config BasicInformKit`PRINT_ENGINEER_EXPS flag 1
+config BasicInformKit`SERIAL_COMMA flag 1
+config BasicInformKit`STACK_FRAME_CAPACITY flag 0
+config BasicInformKit`TEXT_BUFFER_SIZE flag 0
+config BasicInformKit`DICT_RESOLUTION flag 0
+config TinyKit`TINY_FLAG flag 1
+config TinyKit`TINY_VALUE flag 0
+linked tinykit 1, nope 0; uses TinyKit 1, tinykit 0
+early source text:
+Include Basic Inform by Graham Nelson.
+
+Include English Language by Graham Nelson.
+
+Include English Language by Graham Nelson.
+
+Include Tiny Thing by Test Author.
+
+Include version 2.1 of Absent Thing by Nobody.
+
+Use American dialect.
+
+
+
+inter path projects/Kitted.materials/Inter
+inter path projects/Kitted.materials/Inter
+inter path nest/Inter
+inter path inform7/Internal/Inter
+inter path inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter
+inter path inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter
+source projects/Kitted.inform/Source/story.ni (your source text) draws 1
+materialise: a/b/Story.materials story.ni.materials nodot
+1. projectbundle has incorrect metadata: project metadata refers to unknown compiler feature 'glulx external files'
+2. projectbundle has incorrect metadata: project metadata refers to unknown compiler feature 'no such feature'
+== kits
+kit BasicInformKit: attach at /main/BasicInformKit, priority 0, Main 0, nl 0, index Basic.indext
+  kinds: Macros.neptune
+  kinds: Protocols.neptune
+  kinds: Core.neptune
+  kinds: Punctuation.neptune
+  kinds: Files.neptune
+  activation: glulx external files 1
+  activation: glulx internal files 1
+  early source text:
+Include Basic Inform by Graham Nelson.
+
+Include English Language by Graham Nelson.
+
+  flag? AMERICAN_DIALECT 1, TINY_FLAG 2, TINY_VALUE 2, nope 2
+1. kit has incorrect metadata: kit metadata refers to unknown compiler feature 'glulx external files'
+2. kit has incorrect metadata: kit metadata refers to unknown compiler feature 'glulx internal files'
+3. kit has incorrect metadata: kit metadata refers to unknown compiler feature 'glulx external files'
+4. kit has incorrect metadata: kit metadata refers to unknown compiler feature 'glulx internal files'
+kit Architecture32Kit: attach at /main/Architecture32Kit, priority 1, Main 0, nl 0, index 
+  kinds: BasicIO.neptune
+  kinds: Glk.neptune
+  kinds: VersionNumbers.neptune
+  early source text:
+  flag? AMERICAN_DIALECT 2, TINY_FLAG 2, TINY_VALUE 2, nope 2
+kit EnglishLanguageKit: attach at /main/EnglishLanguageKit, priority 1, Main 0, nl 0, index 
+  early source text:
+Include English Language by Graham Nelson.
+
+  flag? AMERICAN_DIALECT 2, TINY_FLAG 2, TINY_VALUE 2, nope 2
+kit TinyKit: attach at /main/TinyKit, priority 3, Main 1, nl 0, index 
+  ittt: if WorldModelKit 1 then BundleKit
+  ittt: if DialogueKit 0 then SpareKit
+  activation: glulx external files 1
+  early source text:
+Include Tiny Thing by Test Author.
+
+Include version 2.1 of Absent Thing by Nobody.
+
+Use American dialect.
+
+
+
+  flag? AMERICAN_DIALECT 2, TINY_FLAG 1, TINY_VALUE 0, nope 2
+1. kit has incorrect metadata: kit metadata refers to unknown compiler feature 'glulx external files'
+2. kit has incorrect metadata: kit metadata refers to unknown compiler feature 'glulx external files'
+kit SpareKit: attach at /main/SpareKit, priority 10, Main 0, nl 0, index 
+  early source text:
+  flag? AMERICAN_DIALECT 2, TINY_FLAG 2, TINY_VALUE 2, nope 2
+1. kit has incorrect metadata: the metadata did not validate: 'object.kit-details.is-language-kit: unexpected member 'is-language-kit''
+kit BundleKit: attach at /main/BundleKit, priority 5, Main 0, nl 0, index 
+  early source text:
+  flag? AMERICAN_DIALECT 2, TINY_FLAG 2, TINY_VALUE 2, nope 2
+== extensions
+extension Basic Inform by Graham Nelson: rubric 'Basic Inform, included in every project, defines the basic framework of Inform as a programming language.', sort count '       0', words 0, standard 1, satisfies 1, literate 1
+  name 'Basic Inform' author 'Graham Nelson'; materials inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials; nests 4; from project 1; corresponds 1; draws 0
+  top line 1; inclusion 
+  kit need: genre=kit,work=Basicinformkit
+extension English Language by Graham Nelson: rubric 'To make English the language of play.', sort count '       0', words 0, standard 0, satisfies 1, literate 0
+  name 'English Language' author 'Graham Nelson'; materials inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials; nests 4; from project 1; corresponds 1; draws 0
+  top line 1; inclusion section 3 - adjectives for real numbers ( not for z-machine )
+  cmp previous: edition 1, author 1, title -1, length 1
+extension Tiny Thing by Test Author: rubric '', sort count '       0', words 0, standard 0, satisfies 1, literate 0
+  name 'Tiny Thing' author 'Test Author'; materials .; nests 4; from project 1; corresponds 1; draws 0
+  top line 1; inclusion section 3 - further pronouns ( for interactive fiction language element only )
+  cmp previous: edition -1, author -1, title -1, length -1
+extension Bundled Thing by Test Author: rubric 'A thing in a bundle.', sort count '       0', words 0, standard 0, satisfies 1, literate 0
+  name 'Bundled Thing' author 'Test Author'; materials nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd/Materials; nests 4; from project 1; corresponds 0; draws 0
+  top line 1; inclusion 
+  kit need: genre=kit,work=Bundlekit
+  extension need: genre=extension,work=Tiny Thing,author=Test Author,range=[1,2-A)
+  activation: dialogue 1
+  activation: concepts 0
+1. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+2. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+3. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+4. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+5. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+6. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+7. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+8. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+9. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+10. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+11. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+12. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+13. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+14. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+15. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+16. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+17. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+18. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+19. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+20. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+21. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+22. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+23. extraneous content: the 'Materials' subdirectory of the extension directory 'Bundled Thing-v1_2.i7xd' contains a further subdirectory called 'Junk', but this is not one of the possibilities allowed
+24. extraneous content: the extension directory 'Bundled Thing-v1_2.i7xd' contains a file called 'stray.txt', which I don't recognise
+25. extensionbundle has incorrect metadata: extension metadata refers to unknown compiler feature 'dialogue'
+26. extensionbundle has incorrect metadata: extension metadata refers to unknown compiler feature 'concepts'
+  cmp previous: edition 1, author 1, title 1, length 1
+extension Local Thing by Test Author: rubric 'A thing found only in the Materials folder.', sort count '       0', words 0, standard 0, satisfies 1, literate 0
+  name 'Local Thing' author 'Test Author'; materials .; nests 4; from project 1; corresponds 1; draws 0
+  top line 1; inclusion 
+  cmp previous: edition -1, author -1, title -1, length -1
+all extensions: Local Thing by Test Author Unknown by Anonymous Odd by Anonymous Plain Thing by Test Author Tiny Thing by Test Author Bundled Thing by Test Author Literate Thing by Test Author No Json by Test Author Wrongly Versioned by Test Author Basic Inform by Graham Nelson English Language by Graham Nelson Standard Rules by Graham Nelson
+== languages
+play: English, iso en, translated English, cue in English, belongs to English Language by Graham Nelson, supports 1111, person -1, instance english language
+syntax: English, iso en, translated English, cue in English, belongs to English Language by Graham Nelson, supports 1111, person -1, instance english language
+index: English, iso en, translated English, cue in English, belongs to English Language by Graham Nelson, supports 1111, person -1, instance english language
+find English language: English, iso en, translated English, cue in English, belongs to English Language by Graham Nelson, supports 1111, person -1, instance english language
+find English by Graham Nelson: English, iso en, translated English, cue in English, belongs to English Language by Graham Nelson, supports 1111, person -1, instance english language
+find Klingon: Klingon, iso tlh, translated tlhIngan Hol, cue in tlhIngan Hol, belongs to none, supports 1000, person -1, instance klingon language
+find Ruritanian: Ruritanian, iso en, translated English, cue , belongs to none, supports 0000, person -1, instance ruritanian language
+find Martian: none
+cue 'in English' English; 'IN TLHINGAN HOL' Klingon; 'nope' 
+all languages: Klingon Ruritanian English
+== census
+census: Local Thing by Test Author v3 in projects/Kitted.materials
+census: Basic Inform v10.2.0 in inform7/Internal
+census: English Language v10.2.0 in inform7/Internal
+census: Standard Rules v10.2.0 in inform7/Internal
+== features
+
+

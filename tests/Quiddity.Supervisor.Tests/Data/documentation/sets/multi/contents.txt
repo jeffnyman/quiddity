@@ -1,0 +1,18 @@
+# A documentation set in two volumes, with custom index notations.
+volume: "Alpha Guide" or "AG"
+text: "Alpha*.md"
+
+volume: "Beta Recipes" or "BR"
+text: "Beta.md"
+
+index notation: ^{headword+cmd+} = command
+index notation: ^{>headword} = command
+index notation: ^{headword+person+} = name (invert)
+index notation: ^{headword+phr+} = phrase ("phrase") (bracketed)
+index notation: ^{headword+part+} = part (unbracketed)
+index notation: ^{headword+prop+} = prop (bracketed) (under {properties: catalogue})
+index notation: ^{headword+rel+} = rel (also under {relations: all})
+index notation: ^{headword+tok+} = tok ("grammar token") (bracketed) (prefix "[") (suffix "]")
+index notation: definition = phrase ("phrase") (bracketed)
+index notation: if-definition = ifphrase ("if phrase") (bracketed)
+index notation: example = example ("example")

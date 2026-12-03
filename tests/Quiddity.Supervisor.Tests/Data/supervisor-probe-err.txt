@@ -1,0 +1,13 @@
+inbuild: already present (to overwrite, use -sync-to not -copy-to): 'Alpha by Ann'
+Build failed at 'false'
+Build failed at 'false'
+Build failed at ''inter' -architecture 32d -build-kit 'nest/Inter/Probe Kit' '
+error: no such resource ID as '99'
+error: no such section ID as '7'
+error: no such subsection ID as '8'
+error: no such escape as 'sideways'
+nosuchregistry/roster.json: roster file does not exist
+badroster/roster.json: JSON syntax error: badroster/roster.json: mismatched '{' ... '}'
+invalidroster/roster.json: metadata did not validate: 'object.sections[0]: member 'leafname' missing'
+invalidroster/roster.json: metadata did not validate: 'object.extra: unexpected member 'extra''
+error: no such escape as 'wrong'

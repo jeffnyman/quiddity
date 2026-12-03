@@ -1,0 +1,3 @@
+# Beta page
+
+Beta text.

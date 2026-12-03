@@ -1,0 +1,18 @@
+(inbuild verbosity set to 2)
+(in absence of explicit -internal, inventing -internal inform7/Internal)
+(shared internal nest set at inform7/Internal)
+(Supervisor phase 2: configuration -> 3: pretinkering)
+(target VM set to Inform6/32d/v3.1.2)
+(no designated project)
+(Supervisor phase 3: pretinkering -> 4: tinkering)
+(unsorted nest list:
+    internal inform7/Internal)
+(shared nest list:
+    internal inform7/Internal)
+(shared internal nest: inform7/Internal)
+(shared external nest: .)
+(Supervisor phase 4: tinkering -> 5: nested)
+(Supervisor phase 5: nested -> 6: targeted)
+(Supervisor phase 6: targeted -> 7: graphing)
+(Supervisor phase 7: graphing -> 8: operational)
+exit 0

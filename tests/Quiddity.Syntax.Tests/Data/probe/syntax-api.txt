@@ -1,0 +1,437 @@
+== node types
+80000000 (INVALID_NT) (INVALID_NT) cat=0 top=0 flags=0000 enum=1 sentence=0 visitable=1
+80000001 ROOT_NT ROOT_NT cat=1 top=1 flags=1000 enum=1 sentence=0 visitable=0
+80000002 INCLUSION_NT INCLUSION_NT cat=1 top=1 flags=1000 enum=1 sentence=0 visitable=0
+80000003 HEADING_NT HEADING_NT cat=1 top=1 flags=0000 enum=1 sentence=0 visitable=1
+80000004 INCLUDE_NT INCLUDE_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+80000005 BEGINHERE_NT BEGINHERE_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+80000006 ENDHERE_NT ENDHERE_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+80000007 SENTENCE_NT SENTENCE_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+80000008 AMBIGUITY_NT AMBIGUITY_NT cat=1 top=1 flags=0000 enum=1 sentence=0 visitable=1
+80000009 UNKNOWN_NT UNKNOWN_NT cat=3 top=0 flags=0000 enum=1 sentence=0 visitable=1
+8000000a DIALOGUE_CUE_NT DIALOGUE_CUE_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+8000000b DIALOGUE_CHOICE_NT DIALOGUE_CHOICE_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+8000000c DIALOGUE_LINE_NT DIALOGUE_LINE_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+8000000d DIALOGUE_SPEAKER_NT DIALOGUE_SPEAKER_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+8000000e DIALOGUE_SPEECH_NT DIALOGUE_SPEECH_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+8000000f DIALOGUE_SELECTION_NT DIALOGUE_SELECTION_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+80000010 DIALOGUE_CLAUSE_NT DIALOGUE_CLAUSE_NT cat=2 top=0 flags=0000 enum=1 sentence=0 visitable=1
+00000000 ?00000000_NT ? cat=0 enum=0
+00000010 ?00000010_NT ? cat=0 enum=0
+7fffffff ?7fffffff_NT ? cat=0 enum=0
+80000011 ?80000011_NT ? cat=0 enum=0
+ffffffff ?ffffffff_NT ? cat=0 enum=0
+parentage:
+ 0:00000000100000000 0
+ 1:01110000100000000 0
+ 2:01110000100000000 0
+ 3:01111111101111111 0
+ 4:00000000100000000 0
+ 5:00000000100000000 0
+ 6:00000000100000000 0
+ 7:00000000100000000 0
+ 8:11111111111111111 0
+ 9:00000000100000000 0
+10:00000000100000001 0
+11:00000000100000011 0
+12:00000000100001101 0
+13:00000000100000000 0
+14:00000000100000000 0
+15:00000000100000000 0
+16:00000000100000000 0
+annotations allowed:
+ 0:00000000
+ 1:00000000
+ 2:00000000
+ 3:10110000
+ 4:00000000
+ 5:00000000
+ 6:00000000
+ 7:01000000
+ 8:00000000
+ 9:00000000
+10:00001110
+11:00001000
+12:00001000
+13:00000000
+14:00000000
+15:00000000
+16:00000000
+meaning code allowed: 0
+== annotations
+HEADING_NT'chapter 1 - the start'
+HEADING_NT'chapter 1 - the start' {implied} {heading 3}
+HEADING_NT'chapter 1 - the start' {suppress dependencies}
+has: 1 0 0 read: 7 0 0
+object: 1
+DIALOGUE_CUE_NT'( this is the cue . )' {level 2}
+DIALOGUE_CUE_NT'( this is the cue . )' {level 2} {dialogue during text: the long dark night}
+DIALOGUE_CUE_NT'( this is the cue . )' {level 2}
+DIALOGUE_CUE_NT'( this is the cue . )'
+SENTENCE_NT'use american dialect' {language element} SENTENCE_NT'use american dialect' {language element}|
+SENTENCE_NT'use american dialect'
+DIALOGUE_CUE_NT'section 4'
+DIALOGUE_LINE_NT'section 4' {level 1}
+DIALOGUE_CHOICE_NT'section 4' {level 1}
+DIALOGUE_LINE_NT'section 4' {level 4} {heading 2}
+HEADING_NT'section 4'
+?00000010_NT'section 4'
+== nodes
+SENTENCE_NT'the garden is a room'|SENTENCE_NT'the shed is east of the garden'|UNKNOWN_NT|<null-parse-node>
+text: the garden is a room||-1 -1
+type: SENTENCE_NT (INVALID_NT) is=1 0 0
+compose: 1 1
+next: 1
+SENTENCE_NT'instead of doing something other than looking , examining or'
+children: 2 0 1 0
+edges: 114 155 -1 -1 119 155
+empty edges: -1 -1
+contains: 1 0 0 1
+dup: 1 1 3 ids 1 1
+HEADING_NT'part 2 - elsewhere' {heading 3} / HEADING_NT'part 2 - elsewhere' {heading 1}
+in place: SENTENCE_NT'the shed is east of the garden' next=1 down=1
+deep:
+HEADING_NT'part 2 - elsewhere' {heading 3}
+    SENTENCE_NT'the garden is a room'
+    SENTENCE_NT'the shed is east of the garden'
+        DIALOGUE_LINE_NT'james : " Hello ! "'
+deep1:
+HEADING_NT'part 2 - elsewhere' {heading 3}
+    SENTENCE_NT'the garden is a room'
+    SENTENCE_NT'the shed is east of the garden'
+        DIALOGUE_LINE_NT'james : " Hello ! "'
+SENTENCE_NT'instead of doing something other than looking , examining or'
+deep separate: 1 1
+score: 7
+== readings
+first: 1
+unknown ignored: 1
+AMBIGUITY_NT'orange'
+    [1/2] SENTENCE_NT'orange'/1
+    [2/2] DIALOGUE_CLAUSE_NT'orange'
+AMBIGUITY_NT'orange'
+    [1/3] SENTENCE_NT'orange'/2
+    [2/3] DIALOGUE_CLAUSE_NT'orange'/1
+    [3/3] HEADING_NT'orange'
+AMBIGUITY_NT'orange'
+    [1/5] (score 3) SENTENCE_NT'orange'/4
+    [2/5] DIALOGUE_CLAUSE_NT'orange'/3
+    [3/5] (score -2) HEADING_NT'orange'/2
+    [4/5] SENTENCE_NT'orange'/1
+    [5/5] INCLUDE_NT'orange'
+SENTENCE_NT'orange'/4
+AMBIGUITY_NT'orange'
+    [1/5] (score 3) SENTENCE_NT'orange'/4
+    [2/5] DIALOGUE_CLAUSE_NT'orange'/3
+    [3/5] (score -2) HEADING_NT'orange'/2
+    [4/5] SENTENCE_NT'orange'/1
+    [5/5] INCLUDE_NT'orange'
+graft alt: 1
+graft alt: 1
+graft alt: 1
+alt SENTENCE_NT'first alternative'/2
+alt SENTENCE_NT'second'/1
+alt SENTENCE_NT'third'
+ROOT_NT
+    [1/3] SENTENCE_NT'first alternative'/2
+    [2/3] SENTENCE_NT'second'/1
+    [3/3] SENTENCE_NT'third'
+== trees
+ROOT_NT
+    HEADING_NT'source text' {heading 0}
+        SENTENCE_NT'alpha is a room'
+        HEADING_NT'part one' {heading 3}
+            SENTENCE_NT'beta is a room'
+            HEADING_NT'chapter one' {heading 4}
+                BEGINHERE_NT'gamma begins here'
+                SENTENCE_NT'gamma is a room'
+                ENDHERE_NT'gamma ends here'
+        HEADING_NT'part two' {heading 3}
+            AMBIGUITY_NT'delta'
+                [1/2] SENTENCE_NT'delta one'/1
+                [2/2] SENTENCE_NT'delta two'
+            INCLUSION_NT'included'
+                SENTENCE_NT'epsilon is a room'
+        HEADING_NT'volume two' {heading 1}
+            SENTENCE_NT'zeta is a room'
+            HEADING_NT'unlevelled'
+                SENTENCE_NT'eta is a room'
+                HEADING_NT'second source' {heading 0}
+                    SENTENCE_NT'theta is a room'
+ROOT_NT
+    HEADING_NT'source text' {heading 0}
+        SENTENCE_NT'alpha is a room'
+        HEADING_NT'part one' {heading 3}
+            SENTENCE_NT'beta is a room'
+            HEADING_NT'chapter one' {heading 4}
+                BEGINHERE_NT'gamma begins here'
+                ...
+                ENDHERE_NT'gamma ends here'
+        HEADING_NT'part two' {heading 3}
+            AMBIGUITY_NT'delta'
+                [1/2] SENTENCE_NT'delta one'/1
+                [2/2] SENTENCE_NT'delta two'
+            INCLUSION_NT'included'
+                SENTENCE_NT'epsilon is a room'
+        HEADING_NT'volume two' {heading 1}
+            SENTENCE_NT'zeta is a room'
+            HEADING_NT'unlevelled'
+                SENTENCE_NT'eta is a room'
+                HEADING_NT'second source' {heading 0}
+                    SENTENCE_NT'theta is a room'
+HEADING_NT'source text' {heading 0}
+    SENTENCE_NT'alpha is a room'
+    HEADING_NT'part one' {heading 3}
+        SENTENCE_NT'beta is a room'
+        HEADING_NT'chapter one' {heading 4}
+            BEGINHERE_NT'gamma begins here'
+            SENTENCE_NT'gamma is a room'
+            ENDHERE_NT'gamma ends here'
+    HEADING_NT'part two' {heading 3}
+        AMBIGUITY_NT'delta'
+            [1/2] SENTENCE_NT'delta one'/1
+            [2/2] SENTENCE_NT'delta two'
+        INCLUSION_NT'included'
+            SENTENCE_NT'epsilon is a room'
+    HEADING_NT'volume two' {heading 1}
+        SENTENCE_NT'zeta is a room'
+        HEADING_NT'unlevelled'
+            SENTENCE_NT'eta is a room'
+            HEADING_NT'second source' {heading 0}
+                SENTENCE_NT'theta is a room'
+bud sp 5
+visit HEADING_NT'source text' {heading 0}
+visit SENTENCE_NT'alpha is a room'
+visit HEADING_NT'part one' {heading 3}
+visit SENTENCE_NT'beta is a room'
+visit HEADING_NT'chapter one' {heading 4}
+visit BEGINHERE_NT'gamma begins here'
+visit SENTENCE_NT'gamma is a room'
+visit ENDHERE_NT'gamma ends here'
+visit HEADING_NT'part two' {heading 3}
+visit AMBIGUITY_NT'delta'
+visit SENTENCE_NT'delta one'/1
+visit SENTENCE_NT'epsilon is a room'
+visit HEADING_NT'volume two' {heading 1}
+visit SENTENCE_NT'zeta is a room'
+visit HEADING_NT'unlevelled'
+visit SENTENCE_NT'eta is a room'
+visit HEADING_NT'second source' {heading 0}
+visit SENTENCE_NT'theta is a room'
+visit SENTENCE_NT'alpha is a room'
+visit HEADING_NT'part one' {heading 3}
+visit SENTENCE_NT'beta is a room'
+visit HEADING_NT'chapter one' {heading 4}
+visit BEGINHERE_NT'gamma begins here'
+visit SENTENCE_NT'gamma is a room'
+visit ENDHERE_NT'gamma ends here'
+visit HEADING_NT'part two' {heading 3}
+visit AMBIGUITY_NT'delta'
+visit SENTENCE_NT'delta one'/1
+visit SENTENCE_NT'epsilon is a room'
+visit HEADING_NT'volume two' {heading 1}
+visit SENTENCE_NT'zeta is a room'
+visit HEADING_NT'unlevelled'
+visit SENTENCE_NT'eta is a room'
+visit HEADING_NT'second source' {heading 0}
+visit SENTENCE_NT'theta is a room'
+text source text
+text alpha is a room
+text part one
+text beta is a room
+text chapter one
+text gamma begins here
+text gamma is a room
+text gamma ends here
+text part two
+text delta
+text delta one
+text epsilon is a room
+text volume two
+text zeta is a room
+text unlevelled
+text eta is a room
+text second source
+text theta is a room
+intp 50
+intp_intp 18 7
+nodep SENTENCE_NT'theta is a room'
+1: HEADING_NT'source text' {heading 0} under <null-parse-node>
+2: SENTENCE_NT'alpha is a room' under HEADING_NT'source text' {heading 0}
+3: HEADING_NT'part one' {heading 3} under HEADING_NT'source text' {heading 0}
+4: SENTENCE_NT'beta is a room' under HEADING_NT'source text' {heading 0}
+5: HEADING_NT'chapter one' {heading 4} under HEADING_NT'source text' {heading 0}
+6: BEGINHERE_NT'gamma begins here' under HEADING_NT'source text' {heading 0}
+7: SENTENCE_NT'gamma is a room' under HEADING_NT'source text' {heading 0}
+8: ENDHERE_NT'gamma ends here' under HEADING_NT'source text' {heading 0}
+9: HEADING_NT'part two' {heading 3} under HEADING_NT'source text' {heading 0}
+10: AMBIGUITY_NT'delta' under HEADING_NT'source text' {heading 0}
+11: SENTENCE_NT'delta one'/1 under HEADING_NT'source text' {heading 0}
+12: SENTENCE_NT'epsilon is a room' under HEADING_NT'source text' {heading 0}
+13: HEADING_NT'volume two' {heading 1} under HEADING_NT'source text' {heading 0}
+14: SENTENCE_NT'zeta is a room' under HEADING_NT'source text' {heading 0}
+15: HEADING_NT'unlevelled' under HEADING_NT'source text' {heading 0}
+16: SENTENCE_NT'eta is a room' under HEADING_NT'unlevelled'
+17: HEADING_NT'second source' {heading 0} under HEADING_NT'unlevelled'
+18: SENTENCE_NT'theta is a room' under HEADING_NT'second source' {heading 0}
+considering HEADING_NT'source text' {heading 0} from ROOT_NT
+considering SENTENCE_NT'alpha is a room' from HEADING_NT'source text' {heading 0}
+considering HEADING_NT'part one' {heading 3} from HEADING_NT'source text' {heading 0}
+considering SENTENCE_NT'beta is a room' from HEADING_NT'part one' {heading 3}
+considering HEADING_NT'chapter one' {heading 4} from HEADING_NT'part one' {heading 3}
+considering BEGINHERE_NT'gamma begins here' from HEADING_NT'chapter one' {heading 4}
+considering SENTENCE_NT'gamma is a room' from HEADING_NT'chapter one' {heading 4}
+considering ENDHERE_NT'gamma ends here' from HEADING_NT'chapter one' {heading 4}
+considering HEADING_NT'part two' {heading 3} from HEADING_NT'source text' {heading 0}
+considering AMBIGUITY_NT'delta' from HEADING_NT'part two' {heading 3}
+considering SENTENCE_NT'delta one'/1 from AMBIGUITY_NT'delta'
+find 1
+found SENTENCE_NT'delta one'/1
+find never 0 1
+up to HEADING_NT'chapter one' {heading 4}
+ip HEADING_NT'source text' {heading 0}
+ip SENTENCE_NT'alpha is a room'
+ip HEADING_NT'part one' {heading 3}
+ip SENTENCE_NT'beta is a room'
+ip count 4
+ip HEADING_NT'source text' {heading 0}
+ip SENTENCE_NT'alpha is a room'
+ip HEADING_NT'part one' {heading 3}
+ip SENTENCE_NT'beta is a room'
+ip HEADING_NT'chapter one' {heading 4}
+ip BEGINHERE_NT'gamma begins here'
+ip SENTENCE_NT'gamma is a room'
+ip ENDHERE_NT'gamma ends here'
+ip HEADING_NT'part two' {heading 3}
+ip AMBIGUITY_NT'delta'
+ip SENTENCE_NT'delta one'/1
+ip SENTENCE_NT'epsilon is a room'
+ip HEADING_NT'volume two' {heading 1}
+ip SENTENCE_NT'zeta is a room'
+ip HEADING_NT'unlevelled'
+ip SENTENCE_NT'eta is a room'
+ip HEADING_NT'second source' {heading 0}
+ip SENTENCE_NT'theta is a room'
+ip count 18
+visit SENTENCE_NT
+visit SENTENCE_NT'run two'
+current sentence null: 1
+stats 20 4 3
+trace 0 1 0 1 0
+graft 1 1 1 1
+ROOT_NT
+    SENTENCE_NT'one'
+    SENTENCE_NT'two'
+    SENTENCE_NT'three'
+    SENTENCE_NT'four'
+ROOT_NT
+    SENTENCE_NT'one'
+        SENTENCE_NT'under one'
+    SENTENCE_NT'two'
+    SENTENCE_NT'three'
+    SENTENCE_NT'four'
+    SENTENCE_NT'five'
+SENTENCE_NT'loop'
+SENTENCE_NT'loop two'
+*** Not a tree: loop ***
+<null-meaning-list>
+<null-parse-node><null-meaning-list>
+
+== sentences
+ROOT_NT
+    SENTENCE_NT'he went out at 1:34 pm'
+    SENTENCE_NT'he went out at 1 pm'
+    SENTENCE_NT'the snow was still falling'
+    SENTENCE_NT'at 3 : 4 it ended .'
+ROOT_NT
+    SENTENCE_NT'"Look out!"'
+    SENTENCE_NT'the explosion shattered the calm'
+    SENTENCE_NT'"Is it?" he asked'
+    SENTENCE_NT'"Yes." no'
+    SENTENCE_NT'"Really!)"'
+    SENTENCE_NT'"Hmm.'"'
+    SENTENCE_NT'fine .'
+syntax-test: unexpected semicolon in sentence: say "Northward ho!"
+syntax-test: paragraph ends with a semicolon and full stop: say "No" ; .
+syntax-test: paragraph ends with a colon and semicolon: A thing: ;
+syntax-test: paragraph ends with a full stop and semicolon: B thing . ;
+syntax-test: paragraph ends with a semicolon and full stop: C thing ; .
+syntax-test: paragraph ends with a colon: D:
+ROOT_NT
+    SENTENCE_NT'before going north'
+    SENTENCE_NT'say "Northward ho!"'
+    SENTENCE_NT'now the compass points north'
+    SENTENCE_NT'instead of eating'
+    SENTENCE_NT'say "No"'
+    SENTENCE_NT'a thing'
+    SENTENCE_NT'b thing'
+    SENTENCE_NT'c thing'
+    SENTENCE_NT'd'
+    SENTENCE_NT'e .'
+syntax-test: heading contains a line break: Chapter 1 - Hello with a break
+syntax-test: heading stops before end of line: Section 2 - x
+syntax-test: heading contains a line break: Book 5 - Indented continues
+ROOT_NT
+    HEADING_NT'chapter 1 - hello with a break' {heading 4}
+        HEADING_NT'section 2 - x' {heading 5}
+            SENTENCE_NT'then more'
+    HEADING_NT'part 3 - last' {heading 3}
+    HEADING_NT'volume 4' {heading 1}
+        HEADING_NT'book 5 - indented continues' {heading 2}
+            SENTENCE_NT'the end .'
+ROOT_NT
+    HEADING_NT'section 1 ( dialogue )' {heading 5}
+        DIALOGUE_CUE_NT'( this is the start . )' {level 0}
+            DIALOGUE_CLAUSE_NT'this is the start'
+        DIALOGUE_LINE_NT'james : "Hello!"' {level 0}
+            DIALOGUE_SPEAKER_NT'james'
+            DIALOGUE_SPEECH_NT'"Hello!"'
+        DIALOGUE_CHOICE_NT'-- "Bye"' {level 0}
+            DIALOGUE_SELECTION_NT'"Bye"'
+        UNKNOWN_NT'--> ( if the player is in the garden ; after examining ) "Go'
+        UNKNOWN_NT'<-- ( stop )'
+        DIALOGUE_CHOICE_NT'->' {level 0}
+        DIALOGUE_LINE_NT'james ( whispering ; loudly ) : "Hi."' {level 0}
+            DIALOGUE_SPEAKER_NT'james'
+            DIALOGUE_SPEECH_NT'"Hi."'
+            DIALOGUE_CLAUSE_NT'whispering'
+            DIALOGUE_CLAUSE_NT'loudly'
+        DIALOGUE_LINE_NT'peter ( eh ( ah ) ) : "Bracketed."' {level 0}
+            DIALOGUE_SPEAKER_NT'peter'
+            DIALOGUE_SPEECH_NT'"Bracketed."'
+            DIALOGUE_CLAUSE_NT'eh ( ah )'
+        UNKNOWN_NT'peter "no colon"'
+        UNKNOWN_NT'fred : no quotes'
+        DIALOGUE_CUE_NT'( cue ( unbalanced . )' {level 0}
+        DIALOGUE_CUE_NT'( ( . ) . )' {level 0}
+        DIALOGUE_CUE_NT'( a . ( b ; c ) . d )' {level 0}
+            DIALOGUE_CLAUSE_NT'a'
+            DIALOGUE_CLAUSE_NT'b ; c'
+            DIALOGUE_CLAUSE_NT'd'
+        DIALOGUE_LINE_NT'mary ( a : "b"' {level 0}
+            DIALOGUE_SPEAKER_NT'mary'
+            DIALOGUE_SPEECH_NT'"b"'
+        DIALOGUE_LINE_NT'mary ( a ) ) ( b ) : "c"' {level 0}
+            DIALOGUE_SPEAKER_NT'mary'
+            DIALOGUE_SPEECH_NT'"c"'
+    HEADING_NT'section 2' {heading 5}
+        SENTENCE_NT'the study is a room .'
+ROOT_NT
+ROOT_NT
+ROOT_NT
+    SENTENCE_NT'one sentence only'
+syntax-test: extension has no beginning
+ROOT_NT
+    SENTENCE_NT'some text'
+    SENTENCE_NT'more text .'
+== preform
+<if-start-of-source-text> this is a paragraph .: 0
+<if-start-of-source-text> |__: 1
+<if-start-of-source-text> and so is this: 1
+<if-start-of-source-text> so is this: 0
+<if-start-of-source-text> . |__ and: 0
+<list-or-division> a , b , or c: 1 r=0 [a , b] [c]
+<list-or-division> a or b: 1 r=1 [a] [b]
+<list-or-division> a , b: 0 r=-1
+<list-or-division> or: 0 r=-1
+<list-or-division> a , or: 0 r=-1

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Supervisor</RootNamespace>
+    <Description>Port of the supervisor module of Inform 7: managing copies of works such as extensions, kits and projects, the nests which hold them, their build graphs, and incremental building.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Supervisor.Tests" />
+    <InternalsVisibleTo Include="quiddity-inbuild" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Arch\Quiddity.Arch.csproj" />
+    <ProjectReference Include="..\Quiddity.Words\Quiddity.Words.csproj" />
+    <ProjectReference Include="..\Quiddity.Syntax\Quiddity.Syntax.csproj" />
+    <ProjectReference Include="..\Quiddity.Html\Quiddity.Html.csproj" />
+    <ProjectReference Include="..\Quiddity.Literate\Quiddity.Literate.csproj" />
+  </ItemGroup>
+
+</Project>

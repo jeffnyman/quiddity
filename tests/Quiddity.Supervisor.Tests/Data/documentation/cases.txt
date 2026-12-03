@@ -1,0 +1,30 @@
+# Documentation cases: NAME, then the arguments to inbuild, separated by tabs. Each runs
+# in a directory holding Internal (the internal nest), sets (from this folder) and Ext
+# (upstream's test extensions); "OUT" stands for out/NAME, created empty first.
+md-rich-commonmark	-internal	Internal	-markdown-from	sets/md/Rich.md	-markdown-to	OUT/Rich.html	-markdown-variation	CommonMark	-markdown-model	none
+md-rich-github	-internal	Internal	-markdown-from	sets/md/Rich.md	-markdown-to	OUT/Rich.html	-markdown-variation	GitHub	-markdown-model	none
+md-rich-inform	-internal	Internal	-markdown-from	sets/md/Rich.md	-markdown-to	OUT/Rich.html	-markdown-variation	Inform	-markdown-model	none
+md-rich-rtp	-internal	Internal	-markdown-from	sets/md/Rich.md	-markdown-to	OUT/Rich.html	-markdown-variation	RTP	-markdown-model	NONE
+md-rich-default	-internal	Internal	-markdown-from	sets/md/Rich.md	-markdown-to	OUT/Rich.html
+md-custom-model	-internal	Internal	-markdown-from	sets/md/P001.md	-markdown-to	OUT/P001.html	-markdown-model	sets/models/custom.html
+md-css-model	-internal	Internal	-markdown-from	sets/md/P001.md	-markdown-to	OUT/P001.html	-markdown-model	sets/models/rtp-model.html
+md-notitle	-internal	Internal	-markdown-from	sets/md/NoTitle.md	-markdown-to	OUT/NoTitle.html
+md-blank	-internal	Internal	-markdown-from	sets/md/Blank.md	-markdown-to	OUT/Blank.html
+md-missing	-internal	Internal	-markdown-from	sets/md/Missing.md	-markdown-to	OUT/Missing.html
+md-unwritable	-internal	Internal	-markdown-from	sets/md/P001.md	-markdown-to	OUT/nowhere/P001.html
+md-bad-variation	-internal	Internal	-markdown-from	sets/md/P001.md	-markdown-to	OUT/P001.html	-markdown-variation	Bogus
+md-missing-model	-internal	Internal	-markdown-from	sets/md/P001.md	-markdown-to	OUT/P001.html	-markdown-model	sets/models/missing.html
+md-dir	-internal	Internal	-markdown-from-dir	sets/mddir	-markdown-to-dir	OUT	-markdown-variation	Inform
+md-roster	-internal	Internal	-markdown-from-dir	sets/roster	-markdown-to-dir	OUT
+docset-multi	-internal	Internal	-document-set	sets/multi	-document-to	OUT
+docset-multi-sitemap	-internal	Internal	-document-set	sets/multi	-document-to	OUT	-document-sitemap	sets/single/map.txt
+docset-badlayout	-internal	Internal	-document-set	sets/badlayout	-document-to	OUT
+docset-untallied	-internal	Internal	-document-set	sets/untallied	-document-to	OUT
+docset-no-to	-internal	Internal	-document-set	sets/multi
+docset-missing-to	-internal	Internal	-document-set	sets/multi	-document-to	OUT/nowhere
+docset-verbose	-internal	Internal	-verbosity=2	-document-set	sets/untallied	-document-to	OUT
+docfrom-sitemap	-internal	Internal	-document-from	sets/single/Doc.md	-document-to	OUT	-document-sitemap	sets/single/map.txt
+docfrom-plain	-internal	Internal	-document-from	sets/single/Doc.md	-document-to	OUT
+docfrom-no-to	-internal	Internal	-document-from	sets/single/Doc.md
+docset-badlayout2	-internal	Internal	-document-set	sets/badlayout2	-document-to	OUT
+docset-nomd	-internal	Internal	-document-set	sets/nomd	-document-to	OUT
