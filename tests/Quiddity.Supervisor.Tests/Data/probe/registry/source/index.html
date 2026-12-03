@@ -1,0 +1,8 @@
+<html>
+{include file:header.html}
+{sections}<h1>{SECTIONID}: {section-mark of:{SECTIONID}} {section-title of:{SECTIONID}}</h1>
+{subsections in:{SECTIONID}}<h2>{subsection-mark of:{SUBSECTIONID}} {subsection-title of:{SUBSECTIONID}}</h2>
+{resources in:{SUBSECTIONID}}<p>{ID}: {title of:{ID}} by {author of:{ID} escape:quotes} v{version of:{ID}} [{summary of:{ID} escape:both}] in {section of:{ID}}/{subsection of:{ID}}{if-forum-thread for:{ID}} thread {forum-thread of:{ID}}{end-if-forum-thread}</p>
+{end-resources}{end-subsections}{end-sections}
+{process file:proc.html}
+</html>

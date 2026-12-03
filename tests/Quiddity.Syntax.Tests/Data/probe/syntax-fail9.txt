@@ -1,0 +1,15 @@
+N1 is SENTENCE_NT: should not be a child of ROOT_NT
+Failing subtree:
+SENTENCE_NT'a good sentence'
+N4 is INCLUDE_NT: should not be a child of SENTENCE_NT
+Failing subtree:
+SENTENCE_NT'ambiguous'/1
+    [1/2] INCLUDE_NT'alternative'/1
+    [2/2] UNKNOWN_NT'x'
+N5 is UNKNOWN_NT: should not be a child of SENTENCE_NT
+Failing subtree:
+SENTENCE_NT'ambiguous'/1
+    [1/2] INCLUDE_NT'alternative'/1
+    [2/2] UNKNOWN_NT'x'
+[Verification failed: 14 node errors]
+syntax-test: fatal error: internal error (Parse tree broken)

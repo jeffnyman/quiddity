@@ -1,0 +1,35 @@
+{
+	"sections": [
+		{
+			"title": "Games",
+			"leafname": "games",
+			"subsections": [
+				{
+					"title": "Board games",
+					"holdings": [
+						{ "author": "Jo O'Neill", "title": "Chess Pieces", "version": "1.2", "summary": "Kings and 'queens'.", "time": "2024", "forum-thread": 1234 },
+						{ "author": "Al", "title": "Draughts", "version": "3", "summary": "Men.", "time": "2023" }
+					]
+				},
+				{
+					"title": "Card games",
+					"holdings": [
+						{ "author": "Bea", "title": "Patience", "version": "0.9", "summary": "Waiting.", "time": "2022", "visible": false }
+					]
+				}
+			]
+		},
+		{
+			"title": "Tools",
+			"leafname": "tools",
+			"subsections": [
+				{
+					"title": "Hammers",
+					"holdings": [
+						{ "author": "Cy", "title": "Mallet", "version": "2", "summary": "Hits.", "time": "2021", "forum-thread": 99 }
+					]
+				}
+			]
+		}
+	]
+}

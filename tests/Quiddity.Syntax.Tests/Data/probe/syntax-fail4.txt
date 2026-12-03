@@ -1,0 +1,17 @@
+N1 is SENTENCE_NT: should not be a child of ROOT_NT
+Failing subtree:
+SENTENCE_NT'a good sentence'
+N2 is INCLUDE_NT: should not be a child of ROOT_NT
+Failing subtree:
+INCLUDE_NT'include foo by bar'
+    UNKNOWN_NT'x'
+N3 is UNKNOWN_NT: should not be a child of INCLUDE_NT
+Failing subtree:
+INCLUDE_NT'include foo by bar'
+    UNKNOWN_NT'x'
+N2 has 1 children, but max for INCLUDE_NT is 0:
+Failing subtree:
+INCLUDE_NT'include foo by bar'
+    UNKNOWN_NT'x'
+[Verification failed: 7 node errors]
+syntax-test: fatal error: internal error (Parse tree broken)

@@ -1,0 +1,16 @@
+{
+	"is": {
+		"type": "kit",
+		"title": "NeedyKit"
+	},
+	"needs": [
+		{
+			"if": { "type": "kit", "title": "IfKit", "version": "1.2", "version-range": "1-2" },
+			"unless": { "type": "kit", "title": "UnlessKit", "version": "frog" },
+			"need": { "type": "kit", "title": "NeedKit", "version-range": "3" }
+		},
+		{
+			"need": { "type": "extension", "title": "Thing", "author": "Someone", "version": "2.0" }
+		}
+	]
+}

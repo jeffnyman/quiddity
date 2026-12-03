@@ -403,7 +403,8 @@ public sealed class MarkdownVariations(Markdown md)
     /// </summary>
     public Func<MarkdownItem, TextStream>? HomeUrlAtVolumeItem { get; set; }
 
-    private void AssignUrlsToHeadings(MarkdownItem tree, MdLinksDictionary? linkReferences)
+    /// <summary>Upstream's <c>MarkdownVariations::assign_URLs_to_headings</c>, which the supervisor module also calls.</summary>
+    public void AssignUrlsToHeadings(MarkdownItem tree, MdLinksDictionary? linkReferences)
     {
         if (tree.Down!.Type != Mit.Volume)
         {

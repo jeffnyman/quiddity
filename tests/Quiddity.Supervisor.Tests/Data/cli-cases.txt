@@ -1,0 +1,45 @@
+# Cases for the command-line tests: a name, then the arguments, separated by tabs.
+# An argument beginning with @ is a path relative to this directory. Each case's
+# expected output (standard output and error together, then the exit code) is in
+# cli/NAME.txt, recorded from the reference build's inbuild run in this directory.
+# The cases need nothing from the genre managers: no copy is claimed or found.
+version	-version
+help	-help
+noargs
+badswitch	-frobnicate
+transient	-transient	x
+kit	-kit	x
+var1	-variable	a=b
+var2	-variable	*a=b
+var3	-variable	abc
+census	-census
+nocensus	-no-census
+verbose3	-verbosity=3
+nests	-verbosity=2	-internal	I	-external	E	-nest	N	-deprecated-external	D	-nest	N2
+verbose1	-verbose	-format=Glulx	-release
+badformat	-format=Frob
+vmdebug	-verbosity=1	-format=Inform6/16	-debug	-release
+matching1	-matching	genre=extension
+matching2	-matching	foo
+matching3	-matching	genre=nope
+matching4	-matching	title=X,min=1.2,max=bad
+matching5	-matching	version=1.2.3,author=Me
+matching6	-matching	all, genre=KIT , author=Graham Nelson,max=7
+matching7	-matching	title=,author=X
+matching8	-matching	min=3-alpha.1+exp,version=x
+search	-verbosity=3	-matching	genre=kit,title=BasicInformKit,min=2	-internal	nonexistent	-external	nowhere
+recursive	-contents-of	@contents	-recursive
+contents	-verbosity=3	-recursive	-contents-of	@contents
+preprocess	-preprocess-html	x.html
+registry	-verify-registry	nosuch
+mdvar	-markdown-variation	nope
+bareword	frob.xyz
+rng	-rng	-verbosity=1
+case	-case	A	-verbosity=2
+tools	-tools	T	-verbosity=2
+graph	-graph
+build	-build	-verbosity=2
+twotasks	-graph	-build-needs	-use-missing	-verbosity=1
+project2	-source	a.txt	-source	b.txt
+doc	-document-from	x.md
+docset	-document-set	x

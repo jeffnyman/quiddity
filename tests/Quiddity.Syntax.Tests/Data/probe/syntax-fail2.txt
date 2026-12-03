@@ -1,0 +1,16 @@
+N1 is SENTENCE_NT: should not be a child of ROOT_NT
+Failing subtree:
+SENTENCE_NT'a good sentence'
+N2 is SENTENCE_NT, which is not allowed to have annotation 1
+Node 80000007, ann 1
+Failing subtree:
+SENTENCE_NT'annotated wrongly' {heading 2} {level 1}
+N2 is SENTENCE_NT, which is not allowed to have annotation 5
+Node 80000007, ann 5
+Failing subtree:
+SENTENCE_NT'annotated wrongly' {heading 2} {level 1}
+N2 is SENTENCE_NT: should not be a child of ROOT_NT
+Failing subtree:
+SENTENCE_NT'annotated wrongly' {heading 2} {level 1}
+[Verification failed: 5 node errors]
+syntax-test: fatal error: internal error (Parse tree broken)

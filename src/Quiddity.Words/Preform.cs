@@ -24,7 +24,9 @@ public sealed class Preform(WordsModule w)
     /// <summary>Whether the nonterminal being parsed is being traced (upstream's <c>ptraci</c>).</summary>
     private bool ptraci;
 
-    private bool preformLookaheadMode;
+    /// <summary>Whether the parser is looking ahead (upstream's <c>preform_lookahead_mode</c>); the syntax module's cache turns it off while parsing.</summary>
+    public bool PreformLookaheadMode { get; set; }
+
     private int failNonterminalQuantum;
 
     /// <summary>
@@ -80,7 +82,7 @@ public sealed class Preform(WordsModule w)
         ptraci = nt.Ins.Watched;
         if (ptraci)
         {
-            if (preformLookaheadMode) ptraci = false;
+            if (PreformLookaheadMode) ptraci = false;
             else F.Log("%V: <%W>\n", nt.NonterminalId, wd);
         }
 
@@ -532,8 +534,8 @@ public sealed class Preform(WordsModule w)
             {
                 wt = -1;
                 var target = lookahead.NtPt;
-                var savePreformLookaheadMode = preformLookaheadMode;
-                preformLookaheadMode = true;
+                var savePreformLookaheadMode = PreformLookaheadMode;
+                PreformLookaheadMode = true;
                 for (var j = wn + 1; j <= Wordings.LastWn(wd); j++)
                 {
                     if (Parse(target, Wordings.New(j, Wordings.LastWn(wd)), null, null, 0) != 0)
@@ -550,7 +552,7 @@ public sealed class Preform(WordsModule w)
                         if (failNonterminalQuantum > 0) j += failNonterminalQuantum - 1;
                     }
                 }
-                preformLookaheadMode = savePreformLookaheadMode;
+                PreformLookaheadMode = savePreformLookaheadMode;
                 if (wt < 0) return LookaheadFailed;
             }
             else wt = wn;

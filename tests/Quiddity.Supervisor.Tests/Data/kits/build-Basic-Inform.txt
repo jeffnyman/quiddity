@@ -1,0 +1,11 @@
+--- stdout
+'bin/inter' -architecture 16 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture16Kit' 
+'bin/inter' -architecture 16d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture16Kit' 
+'bin/inter' -architecture 32 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture32Kit' 
+'bin/inter' -architecture 32d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture32Kit' 
+'bin/inter' -architecture 16 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit' 
+'bin/inter' -architecture 16d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit' 
+'bin/inter' -architecture 32 -build-kit 'inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit' 
+'bin/inter' -architecture 32d -build-kit 'inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit' 
+--- stderr
+exit 0

@@ -1,0 +1,59 @@
+# Cases for SourceTextProbeTests: a name, the source, then inbuild's arguments, separated
+# by tabs. A name ending in + has its syntax trees dumped in full; otherwise they are
+# summarised. The source is a test case under tests/GoldenMaster/inform7, whose story
+# (the text after its intest annotations) is written to story.txt in the working
+# directory; or bundle, for a copy of bundles/ there; or - for nothing. In the
+# arguments, @E is tests/GoldenMaster/inform7 (which holds upstream's test extensions),
+# @Z is inbuild's Zoo in tests/GoldenMaster/inbuild, and @O is options-nest here.
+# The working directory also holds inform7/Internal, a copy of upstream/Internal. When
+# no -internal is given and the only target is a project, or there are no nests at all,
+# inbuild invents an internal nest there, and then reads its own Preform grammar (as
+# installed at inbuild/Tangled/Syntax.preform) rather than a language bundle's: that is
+# what recognises headings and inclusions, so most cases name the project as a target.
+Locks+	Test Cases/Locks.txt	-external	@E	-format=Inform6/16	-graph	story.txt
+Seeing+	bundle	-external	@E	-graph	Seeing.inform
+Seeing-release	bundle	-external	@E	-release	-graph	Seeing.inform
+Options	Test Cases/Carpooling.txt	-external	@O	-format=Inform6/16	-graph	story.txt
+C4HeadingDependency	Test Cases/C4HeadingDependency.txt	-external	@E	-format=Inform6/16	-graph	story.txt
+C4HeadingDependency2	Test Cases/C4HeadingDependency2.txt	-external	@E	-format=Inform6/16	-graph	story.txt
+VolumeVMOnly	Test Cases/VolumeVMOnly.txt	-external	@E	-format=Inform6/16	-graph	story.txt
+VolumeVMOnly-G	Test Cases/VolumeVMOnly.txt	-external	@E	-format=Inform6/32	-graph	story.txt
+Chapter8	Test Cases/Chapter8.txt	-external	@E	-format=Inform6/16	-graph	story.txt
+Chapter8-release	Test Cases/Chapter8.txt	-external	@E	-format=Inform6/16	-release	-graph	story.txt
+Dialogue	Test Cases/Dialogue.txt	-external	@E	-format=Inform6/16	-graph	story.txt
+DialogueDuringScenes+	Test Cases/DialogueDuringScenes.txt	-external	@E	-format=Inform6/16	-graph	story.txt
+Optionals	Test Cases/Optionals.txt	-external	@E	-graph	story.txt
+CMYKColours	Test Cases/CMYKColours.txt	-external	@E	-graph	story.txt
+EquationWithRootedDims-G	Test Cases/EquationWithRootedDims-G.txt	-external	@E	-format=Inform6/32	-graph	story.txt
+PM_BadTitleSentence	Test Problems/PM_BadTitleSentence.txt	-external	@E	-graph	story.txt
+PM_BogusExtension	Test Problems/PM_BogusExtension.txt	-external	@E	-graph	story.txt
+PM_DialogueOnSectionsOnly	Test Problems/PM_DialogueOnSectionsOnly.txt	-external	@E	-graph	story.txt
+PM_ExtAuthorTooLong	Test Problems/PM_ExtAuthorTooLong.txt	-external	@E	-graph	story.txt
+PM_ExtBeginsAfterEndsHere	Test Problems/PM_ExtBeginsAfterEndsHere.txt	-external	@E	-graph	story.txt
+PM_ExtInadequateVM	Test Problems/PM_ExtInadequateVM.txt	-external	@E	-format=Inform6/16	-graph	story.txt
+PM_ExtMisidentifiedEnds	Test Problems/PM_ExtMisidentifiedEnds.txt	-external	@E	-graph	story.txt
+PM_ExtMultipleBeginsHere	Test Problems/PM_ExtMultipleBeginsHere.txt	-external	@E	-graph	story.txt
+PM_ExtMultipleEndsHere	Test Problems/PM_ExtMultipleEndsHere.txt	-external	@E	-graph	story.txt
+PM_ExtNoEndsHere	Test Problems/PM_ExtNoEndsHere.txt	-external	@E	-graph	story.txt
+PM_ExtSpuriouslyContinues	Test Problems/PM_ExtSpuriouslyContinues.txt	-external	@E	-graph	story.txt
+PM_ExtTitleTooLong	Test Problems/PM_ExtTitleTooLong.txt	-external	@E	-graph	story.txt
+PM_ExtVersionMalformed	Test Problems/PM_ExtVersionMalformed.txt	-external	@E	-graph	story.txt
+PM_ExtVersionTooLow	Test Problems/PM_ExtVersionTooLow.txt	-external	@E	-graph	story.txt
+PM_HeadingInPlaceOfSubordinate	Test Problems/PM_HeadingInPlaceOfSubordinate.txt	-external	@E	-graph	story.txt
+PM_HeadingInPlaceOfUnincluded	Test Problems/PM_HeadingInPlaceOfUnincluded.txt	-external	@E	-graph	story.txt
+PM_HeadingInPlaceOfUnknown	Test Problems/PM_HeadingInPlaceOfUnknown.txt	-external	@E	-graph	story.txt
+PM_UnequalHeadingInPlaceOf	Test Problems/PM_UnequalHeadingInPlaceOf.txt	-external	@E	-graph	story.txt
+PM_HeadingOverLine	Test Problems/PM_HeadingOverLine.txt	-external	@E	-graph	story.txt
+PM_HeadingStopsBeforeEndOfLine	Test Problems/PM_HeadingStopsBeforeEndOfLine.txt	-external	@E	-graph	story.txt
+PM_IncludeExtQuoted	Test Problems/PM_IncludeExtQuoted.txt	-external	@E	-graph	story.txt
+PM_IncludeInsteadOf	Test Problems/PM_IncludeInsteadOf.txt	-external	@E	-graph	story.txt
+PM_UnknownLanguageElement	Test Problems/PM_UnknownLanguageElement.txt	-external	@E	-graph	story.txt
+PM_UnknownVirtualMachine	Test Problems/PM_UnknownVirtualMachine.txt	-external	@E	-graph	story.txt
+PM_UseElementWithdrawn	Test Problems/PM_UseElementWithdrawn.txt	-external	@E	-graph	story.txt
+Ext-Damaged	-	-graph	@Z/Extensions/Robert Fripp/Damaged.i7x
+Ext-Tuning+	-	-graph	@Z/Extensions/Robert Fripp/New Standard Tuning.i7x
+Ext-Multiple	-	-graph	@E/Extensions/Araminta Intest/Extmultiplebeginshere Extension.i7x
+Ext-Vectors+	-	-graph	@E/Extensions/Graham Nelson/Vectors-v1.i7xd
+Ext-Locksmith+	-	-graph	@E/Extensions/Emily Short/Locksmith.i7x
+Locks-internal	Test Cases/Locks.txt	-internal	inform7/Internal	-external	@E	-format=Inform6/16	-source	story.txt	-graph
+Ext-Locksmith-internal	-	-internal	inform7/Internal	-graph	@E/Extensions/Emily Short/Locksmith.i7x

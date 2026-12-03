@@ -1,0 +1,10 @@
+# One malformed text declaration (which closes upstream's literal), and other errors.
+volume: "Main" or "M"
+text: "notmarkdown.txt"
+text: "sub/dir.md"
+text: "a*b*.md"
+text: "Nomatch*.md"
+text: "Doc*.md"
+index notation: rubbish here
+index notation: ^{headword+x+} = xcat (fancy)
+something unknown

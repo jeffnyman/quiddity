@@ -1,0 +1,6 @@
+N16 is SENTENCE_NT: should not be a child of INCLUSION_NT
+Failing subtree:
+INCLUSION_NT'included'
+    SENTENCE_NT'epsilon is a room'
+[Verification failed: 15 node errors]
+syntax-test: fatal error: internal error (Parse tree broken)

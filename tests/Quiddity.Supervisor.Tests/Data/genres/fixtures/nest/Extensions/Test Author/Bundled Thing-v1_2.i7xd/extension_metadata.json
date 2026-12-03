@@ -1,0 +1,23 @@
+{
+    "is": {
+        "type": "extension",
+        "title": "Bundled Thing",
+        "author": "Test Author",
+        "version": "1.2"
+    },
+    "needs": [ {
+        "need": {
+            "type": "kit",
+            "title": "BundleKit"
+        }
+    }, {
+        "need": {
+            "type": "extension",
+            "title": "Tiny Thing",
+            "author": "Test Author",
+            "version": "1"
+        }
+    } ],
+    "activates": [ "dialogue" ],
+    "deactivates": [ "concepts" ]
+}

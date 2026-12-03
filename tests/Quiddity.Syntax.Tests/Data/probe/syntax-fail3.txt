@@ -1,0 +1,20 @@
+N1 is SENTENCE_NT: should not be a child of ROOT_NT
+Failing subtree:
+SENTENCE_NT'a good sentence'
+N2 is SENTENCE_NT: should not be a child of ROOT_NT
+Failing subtree:
+SENTENCE_NT'parent'
+    SENTENCE_NT'child'
+    DIALOGUE_SPEAKER_NT'speaker'
+N3 is SENTENCE_NT: should not be a child of SENTENCE_NT
+Failing subtree:
+SENTENCE_NT'parent'
+    SENTENCE_NT'child'
+    DIALOGUE_SPEAKER_NT'speaker'
+N4 is DIALOGUE_SPEAKER_NT: should not be a child of SENTENCE_NT
+Failing subtree:
+SENTENCE_NT'parent'
+    SENTENCE_NT'child'
+    DIALOGUE_SPEAKER_NT'speaker'
+[Verification failed: 12 node errors]
+syntax-test: fatal error: internal error (Parse tree broken)

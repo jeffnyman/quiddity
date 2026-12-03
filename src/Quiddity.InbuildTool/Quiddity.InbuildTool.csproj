@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>quiddity-inbuild</AssemblyName>
+    <RootNamespace>Quiddity.InbuildTool</RootNamespace>
+    <Description>Port of the inbuild tool of Inform 7: inspecting, graphing, building and copying works such as extensions, kits and projects.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Arch\Quiddity.Arch.csproj" />
+    <ProjectReference Include="..\Quiddity.Literate\Quiddity.Literate.csproj" />
+    <ProjectReference Include="..\Quiddity.Words\Quiddity.Words.csproj" />
+    <ProjectReference Include="..\Quiddity.Syntax\Quiddity.Syntax.csproj" />
+    <ProjectReference Include="..\Quiddity.Html\Quiddity.Html.csproj" />
+    <ProjectReference Include="..\Quiddity.Supervisor\Quiddity.Supervisor.csproj" />
+  </ItemGroup>
+
+</Project>

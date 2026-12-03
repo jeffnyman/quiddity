@@ -1,0 +1,47 @@
+{
+    "is": {
+        "type": "kit",
+        "title": "TinyKit",
+        "version": "0.5"
+    },
+    "needs": [ {
+        "need": {
+            "type": "extension",
+            "title": "Tiny Thing",
+            "author": "Test Author"
+        }
+    }, {
+        "need": {
+            "type": "extension",
+            "title": "Absent Thing",
+            "author": "Nobody",
+            "version": "2.1"
+        }
+    }, {
+        "if": {
+            "type": "kit",
+            "title": "WorldModelKit"
+        },
+        "need": {
+            "type": "kit",
+            "title": "BundleKit"
+        }
+    }, {
+        "unless": {
+            "type": "kit",
+            "title": "DialogueKit"
+        },
+        "need": {
+            "type": "kit",
+            "title": "SpareKit"
+        }
+    } ],
+    "activates": [ "glulx external files" ],
+    "kit-details": {
+        "has-priority": 3,
+        "defines-Main": true,
+        "inserts-source-text": "Use American dialect.",
+        "configuration-flags": [ "TINY_FLAG" ],
+        "configuration-values": [ "TINY_VALUE" ]
+    }
+}

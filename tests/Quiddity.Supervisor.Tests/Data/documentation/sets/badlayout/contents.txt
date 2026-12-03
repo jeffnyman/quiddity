@@ -1,0 +1,10 @@
+# Every kind of error in a contents file.
+volume: "Main" or "M"
+text: Documentation.md
+text: "notmarkdown.txt"
+text: "sub/dir.md"
+text: "a*b*.md"
+text: "Nomatch*.md"
+index notation: rubbish here
+index notation: ^{headword+x+} = xcat (fancy)
+something unknown

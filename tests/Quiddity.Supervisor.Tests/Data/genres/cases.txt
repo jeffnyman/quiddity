@@ -1,0 +1,56 @@
+# Cases for the genre tests: a name, then the arguments, separated by tabs. Each runs
+# in a fixture directory holding inform7/Internal (upstream's resources), Zoo
+# (upstream's inbuild test nest), and fresh copies of fixtures/projects and
+# fixtures/nest; record.sh describes it. Each case's expected output (standard output
+# and error together, the exit code, then the files in projects, nest and newnest) is
+# in expected/NAME.txt, recorded from the reference build's inbuild.
+inspect-internal	-internal	inform7/Internal	-inspect	-matching	all
+inspect-internal-json	-internal	inform7/Internal	-inspect	-json	-	-matching	all
+inspect-nest	-internal	inform7/Internal	-nest	nest	-inspect	-matching	all
+inspect-nest-json	-internal	inform7/Internal	-nest	nest	-json	-	-matching	all
+inspect-nest-verbose	-internal	inform7/Internal	-nest	nest	-verbosity=3	-inspect	-matching	genre=extension
+inspect-zoo	-internal	inform7/Internal	-external	Zoo	-inspect	-matching	all
+inspect-matching	-internal	inform7/Internal	-nest	nest	-inspect	-matching	genre=extension,author=Test Author,min=1.1
+inspect-contents	-internal	inform7/Internal	-inspect	-contents-of	nest/Extensions/Test Author
+inspect-recursive	-internal	inform7/Internal	-inspect	-recursive	-contents-of	nest
+inspect-languages	-internal	inform7/Internal	-inspect	nest/Languages/Klingon/	nest/Languages/Ruritanian/	inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Languages/English/
+inspect-files	-internal	inform7/Internal	-inspect	nest/Templates/Fancy/	nest/Pipelines/mine.interpipeline	inform7/Internal/Templates/Standard/	inform7/Internal/Pipelines/compile.interpipeline
+inspect-projects	-internal	inform7/Internal	-inspect	projects/Messy.inform	projects/french.txt	projects/badtitle.txt	projects/plain.txt
+inspect-projects-json	-internal	inform7/Internal	-inspect	-json	-	projects/Messy.inform	projects/Meta.inform
+inspect-unknown	-internal	inform7/Internal	-inspect	nest/Pipelines	nosuchthing.i7x
+graph-kit	-internal	inform7/Internal	-graph	inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit
+graph-arch-kits	-internal	inform7/Internal	-graph	inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture16Kit	inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/Architecture32Kit
+graph-tinykit	-internal	inform7/Internal	-nest	nest	-graph	nest/Inter/TinyKit
+needs-tinykit	-internal	inform7/Internal	-nest	nest	-build-needs	nest/Inter/TinyKit
+use-needs-tinykit	-internal	inform7/Internal	-nest	nest	-use-needs	nest/Inter/TinyKit
+locate-tinykit	-internal	inform7/Internal	-nest	nest	-build-locate	nest/Inter/TinyKit
+use-locate-tinykit	-internal	inform7/Internal	-nest	nest	-use-locate	nest/Inter/TinyKit
+missing-tinykit	-internal	inform7/Internal	-nest	nest	-use-missing	nest/Inter/TinyKit
+build-missing-tinykit	-internal	inform7/Internal	-nest	nest	-build-missing	nest/Inter/TinyKit
+build-dry-kits	-internal	inform7/Internal	-tools	bin	-build	-dry	-contents-of	inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter
+rebuild-dry-kits	-internal	inform7/Internal	-tools	bin	-rebuild	-dry	-contents-of	inform7/Internal/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter
+build-tinykit	-internal	inform7/Internal	-nest	nest	-tools	bin	-build	nest/Inter/TinyKit
+graph-ext	-internal	inform7/Internal	-nest	nest	-graph	nest/Extensions/Test Author/Plain Thing.i7x
+needs-ext	-internal	inform7/Internal	-nest	nest	-use-needs	nest/Extensions/Test Author/Plain Thing.i7x
+graph-bundle	-internal	inform7/Internal	-nest	nest	-graph	nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd
+graph-literate	-internal	inform7/Internal	-nest	nest	-graph	nest/Extensions/Test Author/Literate Thing-v2.i7xd
+graph-basic-inform	-internal	inform7/Internal	-graph	inform7/Internal/Extensions/Graham Nelson/Basic Inform.i7xd
+graph-project	-internal	inform7/Internal	-graph	projects/Simple.inform
+needs-project	-internal	inform7/Internal	-build-needs	projects/Simple.inform
+missing-project	-internal	inform7/Internal	-build-missing	projects/Simple.inform
+locate-project	-internal	inform7/Internal	-use-locate	projects/Simple.inform
+graph-plain	-internal	inform7/Internal	-graph	projects/plain.txt
+graph-french	-internal	inform7/Internal	-graph	projects/french.txt
+graph-basic16	-internal	inform7/Internal	-format=Inform6/16	-basic	-graph	projects/basic.txt
+graph-meta	-internal	inform7/Internal	-format=C	-graph	projects/Meta.inform
+build-dry-project	-internal	inform7/Internal	-tools	bin	-build	-dry	projects/basic.txt
+build-dry-release	-internal	inform7/Internal	-tools	bin	-release	-format=Glulx	-build	-dry	-project	projects/Simple.inform
+project-switch	-internal	inform7/Internal	-project	projects/Meta.inform	-build-needs
+source-switch	-internal	inform7/Internal	-source	projects/plain.txt	-o	out.inf	-build-locate
+copy-to-dry	-internal	inform7/Internal	-dry	-copy-to	newnest	nest/Inter/TinyKit	nest/Extensions/Test Author/Plain Thing.i7x	nest/Languages/Klingon/	nest/Templates/Fancy/	nest/Pipelines/mine.interpipeline	nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd
+copy-to	-internal	inform7/Internal	-copy-to	newnest	nest/Inter/TinyKit	nest/Extensions/Test Author/Plain Thing.i7x	nest/Languages/Klingon/	nest/Templates/Fancy/	nest/Pipelines/mine.interpipeline	nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd
+copy-to-existing	-internal	inform7/Internal	-copy-to	nest	nest/Inter/TinyKit	projects/plain.txt
+sync-to	-internal	inform7/Internal	-sync-to	nest	nest/Extensions/Test Author/Tiny Thing.i7x
+archive-dry	-internal	inform7/Internal	-nest	nest	-dry	-archive-to	newnest	projects/Simple.inform
+repair	-internal	inform7/Internal	-repair	-inspect	nest/Extensions/Test Author/No Json-v1.i7xd	nest/Extensions/Test Author/Wrongly Versioned-v3.i7xd
+modernise-bundle	-internal	inform7/Internal	-modernise	nest/Extensions/Test Author/Bundled Thing-v1_2.i7xd

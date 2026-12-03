@@ -77,3 +77,14 @@ tests/Quiddity.Pipeline.Tests/Data/** -text diff
 tests/Quiddity.Pipeline.Tests/Data/**/*.gz binary
 tests/Quiddity.Pipeline.Tests/Data/**/*.interb binary
 tests/Quiddity.Pipeline.Tests/Data/**/*.br binary
+
+# The supervisor tests' data: command-line transcripts recorded from the reference
+# build and the probe's inputs and transcripts, compared byte for byte.
+tests/Quiddity.Supervisor.Tests/Data/** -text diff
+tests/Quiddity.Supervisor.Tests/Data/**/*.gz binary
+tests/Quiddity.Supervisor.Tests/Data/documentation/sets/**/Images/* binary
+
+# The syntax tests' data: the probe's transcripts, compared byte for byte, and the
+# archive of corpus inputs with their reference outputs.
+tests/Quiddity.Syntax.Tests/Data/** -text diff
+tests/Quiddity.Syntax.Tests/Data/*.zip binary

@@ -1,0 +1,7 @@
+--- stdout
+'bin/inter' -architecture 16 -build-kit 'inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit' 
+'bin/inter' -architecture 16d -build-kit 'inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit' 
+'bin/inter' -architecture 32 -build-kit 'inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit' 
+'bin/inter' -architecture 32d -build-kit 'inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Inter/EnglishLanguageKit' 
+--- stderr
+exit 0

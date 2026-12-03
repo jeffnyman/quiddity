@@ -1,0 +1,3 @@
+# Gamma page
+
+Gamma text.

@@ -1,0 +1,13 @@
+contents: sideways to "index.html"
+examples: alphabetical to "eg#.html"
+volume contents: "Main" to "index.html"
+volume contents: "Nonexistent" to "home.html"
+pages: "Main" to "page.htm"
+pages: "Main" by paragraphs to "p#.html"
+pages: "Missing" by sections to "m#.html"
+pages: all to "x#.html"
+pages: all by sections to "nohash.html"
+pages: all by chapters to "two##.html"
+pages: all to "sub/dir.html"
+pages: all by chapters to "*star*#.html"
+utter nonsense
