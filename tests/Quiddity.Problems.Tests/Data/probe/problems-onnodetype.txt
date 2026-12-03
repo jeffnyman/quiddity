@@ -1,0 +1,13 @@
+Read 110 words
+Internal nodal error at:
+SENTENCE_NT'the kitchen is a room'
+
+  >--> An internal error has occurred: Unexpectedly found node of type
+    SENTENCE_NT. The error was detected at line 204 of "probe.w". This should
+    never happen, and I am now halting in abject failure.
+
+  >--> An internal error has occurred: Unexpectedly found node of type
+    SENTENCE_NT. The error was detected at line 204 of "probe.w". This should
+    never happen, and I am now halting in abject failure.
+
+exit=1

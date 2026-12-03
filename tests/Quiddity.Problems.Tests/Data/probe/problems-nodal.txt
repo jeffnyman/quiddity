@@ -1,0 +1,13 @@
+Read 110 words
+Internal nodal error at:
+SENTENCE_NT'a melon is here'
+
+  >--> An internal error has occurred: Node of type SENTENCE_NT found where
+    type HEADING_NT expected. The error was detected at line 202 of "probe.w".
+    This should never happen, and I am now halting in abject failure.
+
+  >--> An internal error has occurred: Node of type SENTENCE_NT found where
+    type HEADING_NT expected. The error was detected at line 202 of "probe.w".
+    This should never happen, and I am now halting in abject failure.
+
+exit=1

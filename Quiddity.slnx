@@ -11,6 +11,8 @@
     <Project Path="src/Quiddity.Supervisor/Quiddity.Supervisor.csproj" />
     <Project Path="src/Quiddity.InbuildTool/Quiddity.InbuildTool.csproj" />
     <Project Path="src/Quiddity.Syntax/Quiddity.Syntax.csproj" />
+    <Project Path="src/Quiddity.Inflections/Quiddity.Inflections.csproj" />
+    <Project Path="src/Quiddity.Problems/Quiddity.Problems.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />
@@ -22,5 +24,7 @@
     <Project Path="tests/Quiddity.Pipeline.Tests/Quiddity.Pipeline.Tests.csproj" />
     <Project Path="tests/Quiddity.Supervisor.Tests/Quiddity.Supervisor.Tests.csproj" />
     <Project Path="tests/Quiddity.Syntax.Tests/Quiddity.Syntax.Tests.csproj" />
+    <Project Path="tests/Quiddity.Inflections.Tests/Quiddity.Inflections.Tests.csproj" />
+    <Project Path="tests/Quiddity.Problems.Tests/Quiddity.Problems.Tests.csproj" />
   </Folder>
 </Solution>
