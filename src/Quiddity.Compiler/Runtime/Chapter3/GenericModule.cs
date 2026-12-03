@@ -4,8 +4,17 @@
 
 namespace Quiddity.Compiler.Runtime;
 
+/// <summary>The generic module of the Inter hierarchy (upstream's <c>GenericModule::</c>).</summary>
 public static partial class GenericModule
 {
-    public static void Compile(CompilerModule cm) =>
-        throw Seam.NotPorted("GenericModule__compile");
+    public static void Compile(CompilerModule cm)
+    {
+        var VM = Task.Vm(cm);
+        if (VM is null) InternalErrorException.Raise("target VM not set yet");
+        LargeScale.MakeArchitecturalDefinitions(Emit.Tree(cm), TargetVMs.GetArchitecture(VM));
+        RTVerbs.CompileGenericConstants(cm);
+        RTCommandGrammars.CompileGenericConstants(cm);
+        RTPlayer.CompileGenericConstants(cm);
+        RTRelations.CompileGenericConstants(cm);
+    }
 }

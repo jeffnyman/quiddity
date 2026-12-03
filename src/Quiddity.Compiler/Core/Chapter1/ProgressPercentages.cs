@@ -14,18 +14,41 @@ public sealed partial class CoreModule
 
 public static partial class ProgressBar
 {
-    public static void EnableOrDisable(CompilerModule cm, int which) =>
-        throw Seam.NotPorted("ProgressBar__enable_or_disable");
+    public static void EnableOrDisable(CompilerModule cm, int which) => cm.Core.ShowProgressIndicator = which;
 
-    public static void Update(CompilerModule cm, int stage, double proportion) =>
-        throw Seam.NotPorted("ProgressBar__update");
+    public static void Update(CompilerModule cm, int stage, double proportion)
+    {
+        var core = cm.Core;
+        int r1 = core.ProgressStageFrom[stage], r2 = core.ProgressStageFrom[stage + 1];
+        // Upstream's proportion is a C float.
+        var pc = r1 + (int)((float)proportion * (r2 - r1));
+        if (core.ShowProgressIndicator == 0) return;
+        if (pc - core.LastProgressPc < 3) return;
+        cm.Foundation.WriteTo(cm.Foundation.StdErr, "++ %d%% (%s)\n", pc, core.ProgressStageName[stage]);
+        Streams.Flush(cm.Foundation.StdErr);
+        core.LastProgressPc = pc;
+    }
 
-    public static void FinalStateOfProgressBar(CompilerModule cm) =>
-        throw Seam.NotPorted("ProgressBar__final_state_of_progress_bar");
+    public static void FinalStateOfProgressBar(CompilerModule cm)
+    {
+        if (cm.Core.ShowProgressIndicator != 0)
+        {
+            cm.Foundation.WriteTo(cm.Foundation.StdErr, "++ 100%% (Finishing work)\n");
+            Streams.Flush(cm.Foundation.StdErr);
+        }
+    }
 
-    public static TextStream? BeginOutcome(CompilerModule cm) =>
-        throw Seam.NotPorted("ProgressBar__begin_outcome");
+    public static TextStream? BeginOutcome(CompilerModule cm)
+    {
+        if (cm.Core.ShowProgressIndicator == 0) return null;
+        cm.Foundation.WriteTo(cm.Foundation.StdErr, "++ Ended: ");
+        return cm.Foundation.StdErr;
+    }
 
-    public static void EndOutcome(CompilerModule cm) =>
-        throw Seam.NotPorted("ProgressBar__end_outcome");
+    public static void EndOutcome(CompilerModule cm)
+    {
+        if (cm.Core.ShowProgressIndicator == 0) return;
+        cm.Foundation.WriteTo(cm.Foundation.StdErr, "\n");
+        Streams.Flush(cm.Foundation.StdErr);
+    }
 }

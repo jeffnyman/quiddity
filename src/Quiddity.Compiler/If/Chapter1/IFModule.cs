@@ -36,12 +36,65 @@ public sealed partial class IFModule
 
 public sealed partial class IFModule
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("IFModule__start");
+    public static void Start(CompilerModule cm)
+    {
+        CreateFeatures(cm);
+        var log = cm.Foundation.DebuggingLog;
+        log.DeclareAspect(ActionCreationsDa, "action creations", false, false);
+        log.DeclareAspect(ActionPatternCompilationDa, "action pattern compilation", false, false);
+        log.DeclareAspect(ActionPatternParsingDa, "action pattern parsing", false, false);
+        log.DeclareAspect(GrammarDa, "grammar", false, false);
+        log.DeclareAspect(GrammarConstructionDa, "grammar construction", false, false);
+        log.DeclareAspect(ObjectTreeDa, "object tree", false, false);
+        AssertionsModule.Logger<ActionPattern>(cm, 'A', ActionPatterns.Log);
+        AssertionsModule.Logger<CgToken>(cm, 'c', CGTokens.Log);
+        AssertionsModule.Logger<CommandGrammar>(cm, 'G', CommandGrammars.Log);
+        AssertionsModule.Logger<CgLine>(cm, 'g', CGLines.Log);
+        AssertionsModule.Logger<ActionNameList>(cm, 'L', ActionNameLists.Log);
+        AssertionsModule.Logger<ActionName>(cm, 'l', ActionNameNames.Log);
+        // Upstream names a memory reason here; Quiddity keeps no memory report.
+        InternalTests.MakeTestAvailable(cm, Str.Literal("pattern"), ParseClauses.PerformPatternInternalTest, 1);
+        IfReleaseInstructions.Start(cm);
+        WherePredicates.Start(cm);
+        SpatialRelations.Start(cm);
+        DialogueRelations.Start(cm);
+        MapRelations.Start(cm);
+    }
 
-    public static void End(CompilerModule cm) =>
-        throw Seam.NotPorted("IFModule__end");
+    public static void End(CompilerModule cm)
+    {
+    }
 
-    public static void CreateFeatures(CompilerModule cm) =>
-        throw Seam.NotPorted("IFModule__create_features");
+    public static void CreateFeatures(CompilerModule cm)
+    {
+        var features = cm.Arch.Features;
+        var m = cm.If;
+        CompilerFeature New(Action<CompilerModule> start, string name, CompilerFeature? set) =>
+            features.New(() => start(cm), Str.Literal(name), set);
+        var ifp = features.New(null, Str.Literal("interactive fiction"), null);
+
+        m.SpatialFeature = New(Spatial.Start, "spatial model", ifp);
+
+        m.BackdropsFeature = New(Backdrops.Start, "backdrops", ifp);
+        m.BibliographicFeature = New(BibliographicData.Start, "bibliographic data", ifp);
+        m.ChronologyFeature = New(Chronology.StartFeature, "chronology", ifp);
+        m.DevicesFeature = New(PLDevices.Start, "devices", ifp);
+        m.MapFeature = New(Map.Start, "mapping", ifp);
+        m.PersonsFeature = New(PLPersons.Start, "persons", ifp);
+        m.PlayerFeature = New(Player.Start, "player", ifp);
+        m.RegionsFeature = New(Regions.Start, "regions", ifp);
+        m.ScenesFeature = New(Scenes.Start, "scenes", ifp);
+        m.ScoringFeature = New(TheScore.Start, "scoring", ifp);
+        m.TimedRulesFeature = New(TimedRules.Start, "timed rules", ifp);
+        m.TimesFeature = New(TimesOfDay.Start, "times of day", ifp);
+
+        m.ActionsFeature = New(ActionsPlugin.Start, "actions", ifp);
+        m.GoingFeature = New(GoingPlugin.Start, "going", m.ActionsFeature);
+
+        m.ParsingFeature = New(ParsingPlugin.Start, "command", ifp);
+        m.ShowmeFeature = New(RTShowmeCommand.Start, "showme", m.ParsingFeature);
+        m.PerformanceStylesFeature = New(PerformanceStyles.Start, "performance styles", features.DialogueFeature);
+    }
+
+
 }

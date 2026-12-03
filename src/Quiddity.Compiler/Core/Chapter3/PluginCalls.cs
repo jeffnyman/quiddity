@@ -64,168 +64,359 @@ public sealed partial class CoreModule
 
 public sealed partial class CoreNonterminals
 {
-    private int LanguageElementR(Wording w, ref int x, ref object? xp) =>
-        throw Seam.NotPorted("language_element_NTMR");
+    private int LanguageElementR(Wording w, ref int x, ref object? xp)
+    {
+        var cm = Module!;
+        var T = Str.New();
+        cm.Foundation.WriteTo(T, "%W", w);
+        var F = cm.Arch.Features.FromName(T);
+        if (F is not null)
+        {
+            x = F.Active ? 1 : 0;
+            xp = F;
+            return 1;
+        }
+        return 0;
+    }
 }
 
+/// <summary>
+/// Upstream's plugin calls: functions which compiler features can intercept. A
+/// feature plugs a function into a call with <see cref="Plug"/>; its parameters are
+/// the <see cref="CompilerModule"/> followed by the call's own, and it returns an
+/// <c>int</c>, nonzero to stop the call there.
+/// </summary>
 public static partial class PluginCalls
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("PluginCalls__start");
+    public static void Start(CompilerModule cm)
+    {
+        for (var i = 0; i <= CoreModule.NoDefinedPlugValues; i++)
+            cm.Core.PluginRulebooks[i] = [];
+    }
 
-    public static void Plug(CompilerModule cm, int code, Delegate? R) =>
-        throw Seam.NotPorted("PluginCalls__plug");
+    public static void Plug(CompilerModule cm, int code, Delegate? R)
+    {
+        if (code > CoreModule.NoDefinedPlugValues) InternalErrorException.Raise("not a plugin call");
+        cm.Core.PluginRulebooks[code]!.Add(R!);
+    }
 
-    public static int ProductionLine(CompilerModule cm, int stage, int debugging, StopwatchTimer? timer) =>
-        throw Seam.NotPorted("PluginCalls__production_line");
+    /// <summary>
+    /// Upstream's <c>PLUGINS_CALL</c>: tries each plugged function in turn, returning the
+    /// first nonzero result, or 0. Arguments passed by reference are updated in
+    /// <paramref name="args"/> after each function.
+    /// </summary>
+    private static int CallWith(CompilerModule cm, int code, object?[] args)
+    {
+        foreach (var R in cm.Core.PluginRulebooks[code]!)
+        {
+            var rv = (int)((Delegate)R).DynamicInvoke(args)!;
+            if (rv != 0) return rv;
+        }
+        return 0;
+    }
 
-    public static int ActOnSpecialNPs(CompilerModule cm, ParseNode? p) =>
-        throw Seam.NotPorted("PluginCalls__act_on_special_NPs");
+    public static int ProductionLine(CompilerModule cm, int stage, int debugging, StopwatchTimer? timer)
+    {
+        return CallWith(cm, CoreModule.ProductionLinePlug, [cm, stage, debugging, timer]);
+    }
 
-    public static int DetectBodysnatching(CompilerModule cm, InferenceSubject? body, ref int snatcher, ref InferenceSubject? counterpart) =>
-        throw Seam.NotPorted("PluginCalls__detect_bodysnatching");
+    public static int ActOnSpecialNPs(CompilerModule cm, ParseNode? p)
+    {
+        return CallWith(cm, CoreModule.ActOnSpecialNpsPlug, [cm, p]);
+    }
 
-    public static int InterveneInAssertion(CompilerModule cm, ParseNode? px, ParseNode? py) =>
-        throw Seam.NotPorted("PluginCalls__intervene_in_assertion");
+    public static int DetectBodysnatching(CompilerModule cm, InferenceSubject? body, ref int snatcher, ref InferenceSubject? counterpart)
+    {
+        object?[] args = [cm, body, snatcher, counterpart];
+        var result = CallWith(cm, CoreModule.DetectBodysnatchingPlug, args);
+        snatcher = (int)args[2]!;
+        counterpart = (InferenceSubject?)args[3];
+        return result;
+    }
 
-    public static int Creation(CompilerModule cm, ParseNode? px, ParseNode? py) =>
-        throw Seam.NotPorted("PluginCalls__creation");
+    public static int InterveneInAssertion(CompilerModule cm, ParseNode? px, ParseNode? py)
+    {
+        return CallWith(cm, CoreModule.InterveneInAssertionPlug, [cm, px, py]);
+    }
 
-    public static int UnusualPropertyValue(CompilerModule cm, ParseNode? py) =>
-        throw Seam.NotPorted("PluginCalls__unusual_property_value");
+    public static int Creation(CompilerModule cm, ParseNode? px, ParseNode? py)
+    {
+        return CallWith(cm, CoreModule.CreationPlug, [cm, px, py]);
+    }
 
-    public static int IrregularGenitive(CompilerModule cm, InferenceSubject? owner, TextStream? genitive, ref int propriety) =>
-        throw Seam.NotPorted("PluginCalls__irregular_genitive");
+    public static int UnusualPropertyValue(CompilerModule cm, ParseNode? py)
+    {
+        return CallWith(cm, CoreModule.UnusualPropertyValuePlug, [cm, py]);
+    }
 
-    public static int MakeSpecialMeanings(CompilerModule cm) =>
-        throw Seam.NotPorted("PluginCalls__make_special_meanings");
+    public static int IrregularGenitive(CompilerModule cm, InferenceSubject? owner, TextStream? genitive, ref int propriety)
+    {
+        object?[] args = [cm, owner, genitive, propriety];
+        var result = CallWith(cm, CoreModule.IrregularGenitiveInAssemblyPlug, args);
+        propriety = (int)args[3]!;
+        return result;
+    }
 
-    public static int OfferedProperty(CompilerModule cm, Kind? K, ParseNode? owner, ParseNode? what) =>
-        throw Seam.NotPorted("PluginCalls__offered_property");
+    public static int MakeSpecialMeanings(CompilerModule cm)
+    {
+        return CallWith(cm, CoreModule.MakeSpecialMeaningsPlug, [cm]);
+    }
 
-    public static int OfferedSpecification(CompilerModule cm, ParseNode? owner, Wording W) =>
-        throw Seam.NotPorted("PluginCalls__offered_specification");
+    public static int OfferedProperty(CompilerModule cm, Kind? K, ParseNode? owner, ParseNode? what)
+    {
+        return CallWith(cm, CoreModule.OfferedPropertyPlug, [cm, K, owner, what]);
+    }
 
-    public static int RefineImplicitNoun(CompilerModule cm, ParseNode? p) =>
-        throw Seam.NotPorted("PluginCalls__refine_implicit_noun");
+    public static int OfferedSpecification(CompilerModule cm, ParseNode? owner, Wording W)
+    {
+        return CallWith(cm, CoreModule.OfferedSpecificationPlug, [cm, owner, W]);
+    }
 
-    public static int NewAssertionNotify(CompilerModule cm, ParseNode? p) =>
-        throw Seam.NotPorted("PluginCalls__new_assertion_notify");
+    public static int RefineImplicitNoun(CompilerModule cm, ParseNode? p)
+    {
+        return CallWith(cm, CoreModule.RefineImplicitNounPlug, [cm, p]);
+    }
 
-    public static int TypecheckEquality(CompilerModule cm, Kind? K1, Kind? K2) =>
-        throw Seam.NotPorted("PluginCalls__typecheck_equality");
+    public static int NewAssertionNotify(CompilerModule cm, ParseNode? p)
+    {
+        return CallWith(cm, CoreModule.NewAssertionNotifyPlug, [cm, p]);
+    }
 
-    public static int VariableSetWarning(CompilerModule cm, NonlocalVariable? q, ParseNode? val) =>
-        throw Seam.NotPorted("PluginCalls__variable_set_warning");
+    public static int TypecheckEquality(CompilerModule cm, Kind? K1, Kind? K2)
+    {
+        return CallWith(cm, CoreModule.TypecheckEqualityPlug, [cm, K1, K2]);
+    }
 
-    public static int NewRuleDefnNotify(CompilerModule cm, ImperativeDefn? id, RuleFamilyData? rfd) =>
-        throw Seam.NotPorted("PluginCalls__new_rule_defn_notify");
+    public static int VariableSetWarning(CompilerModule cm, NonlocalVariable? q, ParseNode? val)
+    {
+        return CallWith(cm, CoreModule.VariableValueNotifyPlug, [cm, q, val]);
+    }
 
-    public static int NewRcdNotify(CompilerModule cm, IdRuntimeContextData? rcd) =>
-        throw Seam.NotPorted("PluginCalls__new_rcd_notify");
+    public static int NewRuleDefnNotify(CompilerModule cm, ImperativeDefn? id, RuleFamilyData? rfd)
+    {
+        return CallWith(cm, CoreModule.NewRuleDefnNotifyPlug, [cm, id, rfd]);
+    }
 
-    public static int CompareConstant(CompilerModule cm, ParseNode? c1, ParseNode? c2, ref int rv) =>
-        throw Seam.NotPorted("PluginCalls__compare_constant");
+    public static int NewRcdNotify(CompilerModule cm, IdRuntimeContextData? rcd)
+    {
+        return CallWith(cm, CoreModule.NewRcdNotifyPlug, [cm, rcd]);
+    }
 
-    public static int CompileConstant(CompilerModule cm, ValueHolster? VH, Kind? K, ParseNode? spec) =>
-        throw Seam.NotPorted("PluginCalls__compile_constant");
+    public static int CompareConstant(CompilerModule cm, ParseNode? c1, ParseNode? c2, ref int rv)
+    {
+        object?[] args = [cm, c1, c2, rv];
+        var result = CallWith(cm, CoreModule.CompareConstantPlug, args);
+        rv = (int)args[3]!;
+        return result;
+    }
 
-    public static int CompileCondition(CompilerModule cm, ValueHolster? VH, ParseNode? spec) =>
-        throw Seam.NotPorted("PluginCalls__compile_condition");
+    public static int CompileConstant(CompilerModule cm, ValueHolster? VH, Kind? K, ParseNode? spec)
+    {
+        return CallWith(cm, CoreModule.CompileConstantPlug, [cm, VH, K, spec]);
+    }
 
-    public static int MoreSpecific(CompilerModule cm, Instance? I1, Instance? I2) =>
-        throw Seam.NotPorted("PluginCalls__more_specific");
+    public static int CompileCondition(CompilerModule cm, ValueHolster? VH, ParseNode? spec)
+    {
+        return CallWith(cm, CoreModule.CompileConditionPlug, [cm, VH, spec]);
+    }
 
-    public static int ParseCompositeNQs(CompilerModule cm, ref Wording W, ref Wording DW, ref Quantifier? quantifierUsed, ref Kind? someKind) =>
-        throw Seam.NotPorted("PluginCalls__parse_composite_NQs");
+    public static int MoreSpecific(CompilerModule cm, Instance? I1, Instance? I2)
+    {
+        return CallWith(cm, CoreModule.MoreSpecificPlug, [cm, I1, I2]);
+    }
 
-    public static int CompleteModel(CompilerModule cm, int stage) =>
-        throw Seam.NotPorted("PluginCalls__complete_model");
+    public static int ParseCompositeNQs(CompilerModule cm, ref Wording W, ref Wording DW, ref Quantifier? quantifierUsed, ref Kind? someKind)
+    {
+        object?[] args = [cm, W, DW, quantifierUsed, someKind];
+        var result = CallWith(cm, CoreModule.ParseCompositeNqsPlug, args);
+        W = (Wording)args[1]!;
+        DW = (Wording)args[2]!;
+        quantifierUsed = (Quantifier?)args[3];
+        someKind = (Kind?)args[4];
+        return result;
+    }
 
-    public static int CreateInferenceSubjects(CompilerModule cm) =>
-        throw Seam.NotPorted("PluginCalls__create_inference_subjects");
+    public static int CompleteModel(CompilerModule cm, int stage)
+    {
+        return CallWith(cm, CoreModule.CompleteModelPlug, [cm, stage]);
+    }
 
-    public static int DefaultAppearance(CompilerModule cm, InferenceSubject? infs, ParseNode? txt) =>
-        throw Seam.NotPorted("PluginCalls__default_appearance");
+    public static int CreateInferenceSubjects(CompilerModule cm)
+    {
+        return CallWith(cm, CoreModule.CreateInferenceSubjectsPlug, [cm]);
+    }
 
-    public static int InferenceDrawn(CompilerModule cm, Inference? I, InferenceSubject? subj) =>
-        throw Seam.NotPorted("PluginCalls__inference_drawn");
+    public static int DefaultAppearance(CompilerModule cm, InferenceSubject? infs, ParseNode? txt)
+    {
+        return CallWith(cm, CoreModule.DefaultAppearancePlug, [cm, infs, txt]);
+    }
 
-    public static int NameToEarlyInfs(CompilerModule cm, Wording W, ref InferenceSubject? infs) =>
-        throw Seam.NotPorted("PluginCalls__name_to_early_infs");
+    public static int InferenceDrawn(CompilerModule cm, Inference? I, InferenceSubject? subj)
+    {
+        return CallWith(cm, CoreModule.InferenceDrawnNotifyPlug, [cm, I, subj]);
+    }
 
-    public static int NewBaseKindNotify(CompilerModule cm, Kind? K, Kind? super, TextStream? d, Wording W) =>
-        throw Seam.NotPorted("PluginCalls__new_base_kind_notify");
+    public static int NameToEarlyInfs(CompilerModule cm, Wording W, ref InferenceSubject? infs)
+    {
+        object?[] args = [cm, W, infs];
+        var result = CallWith(cm, CoreModule.NameToEarlyInfsPlug, args);
+        infs = (InferenceSubject?)args[2];
+        return result;
+    }
 
-    public static int NewNamedInstanceNotify(CompilerModule cm, Instance? nc) =>
-        throw Seam.NotPorted("PluginCalls__new_named_instance_notify");
+    public static int NewBaseKindNotify(CompilerModule cm, Kind? K, Kind? super, TextStream? d, Wording W)
+    {
+        return CallWith(cm, CoreModule.NewBaseKindNotifyPlug, [cm, K, d, W]);
+    }
 
-    public static int NewPermissionNotify(CompilerModule cm, PropertyPermission? pp) =>
-        throw Seam.NotPorted("PluginCalls__new_permission_notify");
+    public static int NewNamedInstanceNotify(CompilerModule cm, Instance? nc)
+    {
+        return CallWith(cm, CoreModule.NewInstanceNotifyPlug, [cm, nc]);
+    }
 
-    public static int NewActivityNotify(CompilerModule cm, Activity? act) =>
-        throw Seam.NotPorted("PluginCalls__new_activity_notify");
+    public static int NewPermissionNotify(CompilerModule cm, PropertyPermission? pp)
+    {
+        return CallWith(cm, CoreModule.NewPermissionNotifyPlug, [cm, pp]);
+    }
 
-    public static int NewPropertyNotify(CompilerModule cm, Property? prn) =>
-        throw Seam.NotPorted("PluginCalls__new_property_notify");
+    public static int NewActivityNotify(CompilerModule cm, Activity? act)
+    {
+        return CallWith(cm, CoreModule.NewActivityNotifyPlug, [cm, act]);
+    }
 
-    public static int NewSubjectNotify(CompilerModule cm, InferenceSubject? subj) =>
-        throw Seam.NotPorted("PluginCalls__new_subject_notify");
+    public static int NewPropertyNotify(CompilerModule cm, Property? prn)
+    {
+        return CallWith(cm, CoreModule.NewPropertyNotifyPlug, [cm, prn]);
+    }
 
-    public static int NewVariableNotify(CompilerModule cm, NonlocalVariable? q) =>
-        throw Seam.NotPorted("PluginCalls__new_variable_notify");
+    public static int NewSubjectNotify(CompilerModule cm, InferenceSubject? subj)
+    {
+        return CallWith(cm, CoreModule.NewSubjectNotifyPlug, [cm, subj]);
+    }
 
-    public static int SetKindNotify(CompilerModule cm, Instance? I, Kind? k) =>
-        throw Seam.NotPorted("PluginCalls__set_kind_notify");
+    public static int NewVariableNotify(CompilerModule cm, NonlocalVariable? q)
+    {
+        return CallWith(cm, CoreModule.NewVariableNotifyPlug, [cm, q]);
+    }
 
-    public static int SetSubkindNotify(CompilerModule cm, Kind? sub, Kind? super) =>
-        throw Seam.NotPorted("PluginCalls__set_subkind_notify");
+    public static int SetKindNotify(CompilerModule cm, Instance? I, Kind? k)
+    {
+        return CallWith(cm, CoreModule.SetKindNotifyPlug, [cm, I, k]);
+    }
 
-    public static int PlaceRule(CompilerModule cm, Rule? R, Rulebook? originalOwner, ref Rulebook? newOwner) =>
-        throw Seam.NotPorted("PluginCalls__place_rule");
+    public static int SetSubkindNotify(CompilerModule cm, Kind? sub, Kind? super)
+    {
+        return CallWith(cm, CoreModule.SetSubkindNotifyPlug, [cm, sub, super]);
+    }
 
-    public static int RulePlacementNotify(CompilerModule cm, Rule? R, Rulebook? originalOwner, int side, Rule? refRule) =>
-        throw Seam.NotPorted("PluginCalls__rule_placement_notify");
+    public static int PlaceRule(CompilerModule cm, Rule? R, Rulebook? originalOwner, ref Rulebook? newOwner)
+    {
+        object?[] args = [cm, R, originalOwner, newOwner];
+        var result = CallWith(cm, CoreModule.PlaceRulePlug, args);
+        newOwner = (Rulebook?)args[3];
+        return result;
+    }
 
-    public static int CompileTestHead(CompilerModule cm, IdBody? idb, Rule? R, ref int tests) =>
-        throw Seam.NotPorted("PluginCalls__compile_test_head");
+    public static int RulePlacementNotify(CompilerModule cm, Rule? R, Rulebook? originalOwner, int side, Rule? refRule)
+    {
+        return CallWith(cm, CoreModule.RulePlacementNotifyPlug, [cm, R, originalOwner, side, refRule]);
+    }
 
-    public static int CompileTestTail(CompilerModule cm, IdBody? idb, Rule? R) =>
-        throw Seam.NotPorted("PluginCalls__compile_test_tail");
+    public static int CompileTestHead(CompilerModule cm, IdBody? idb, Rule? R, ref int tests)
+    {
+        object?[] args = [cm, idb, R, tests];
+        var result = CallWith(cm, CoreModule.CompileTestHeadPlug, args);
+        tests = (int)args[3]!;
+        return result;
+    }
 
-    public static int NonstandardInlineAnnotation(CompilerModule cm, int annot, ParseNode? supplied) =>
-        throw Seam.NotPorted("PluginCalls__nonstandard_inline_annotation");
+    public static int CompileTestTail(CompilerModule cm, IdBody? idb, Rule? R)
+    {
+        return CallWith(cm, CoreModule.CompileTestTailPlug, [cm, idb, R]);
+    }
 
-    public static int NewActionNotify(CompilerModule cm, ActionName? an) =>
-        throw Seam.NotPorted("PluginCalls__new_action_notify");
+    public static int NonstandardInlineAnnotation(CompilerModule cm, int annot, ParseNode? supplied)
+    {
+        return CallWith(cm, CoreModule.InlineAnnotationPlug, [cm, annot, supplied]);
+    }
 
-    public static int DivertAPClauseID(CompilerModule cm, SharedVariable? stv, ref int id) =>
-        throw Seam.NotPorted("PluginCalls__divert_AP_clause_ID");
+    public static int NewActionNotify(CompilerModule cm, ActionName? an)
+    {
+        return CallWith(cm, CoreModule.NewActionNotifyPlug, [cm, an]);
+    }
 
-    public static int WriteAPClauseID(CompilerModule cm, TextStream? OUT, int C) =>
-        throw Seam.NotPorted("PluginCalls__write_AP_clause_ID");
+    public static int DivertAPClauseID(CompilerModule cm, SharedVariable? stv, ref int id)
+    {
+        id = -1;
+        object?[] args = [cm, stv, id];
+        var result = CallWith(cm, CoreModule.DivertApClausePlug, args);
+        id = (int)args[2]!;
+        return result;
+    }
 
-    public static int AspectOfAPClauseID(CompilerModule cm, int C, ref int A) =>
-        throw Seam.NotPorted("PluginCalls__aspect_of_AP_clause_ID");
+    public static int WriteAPClauseID(CompilerModule cm, TextStream? OUT, int C)
+    {
+        return CallWith(cm, CoreModule.WriteApClauseIdPlug, [cm, OUT, C]);
+    }
 
-    public static int CompareAPSpecificity(CompilerModule cm, ActionPattern? ap1, ActionPattern? ap2, ref int rv, ref int ignoreIn) =>
-        throw Seam.NotPorted("PluginCalls__compare_AP_specificity");
+    public static int AspectOfAPClauseID(CompilerModule cm, int C, ref int A)
+    {
+        object?[] args = [cm, C, A];
+        var result = CallWith(cm, CoreModule.AspectOfApClauseIdPlug, args);
+        A = (int)args[2]!;
+        return result;
+    }
 
-    public static int NewActionVariableClause(CompilerModule cm, ActionPattern? ap, ApClause? apoc) =>
-        throw Seam.NotPorted("PluginCalls__new_action_variable_clause");
+    public static int CompareAPSpecificity(CompilerModule cm, ActionPattern? ap1, ActionPattern? ap2, ref int rv, ref int ignoreIn)
+    {
+        object?[] args = [cm, ap1, ap2, rv, ignoreIn];
+        var result = CallWith(cm, CoreModule.CompareApSpecificityPlug, args);
+        rv = (int)args[3]!;
+        ignoreIn = (int)args[4]!;
+        return result;
+    }
 
-    public static int ParseAPClause(CompilerModule cm, ActionName? an, AnlClause? c, ref int bits) =>
-        throw Seam.NotPorted("PluginCalls__parse_AP_clause");
+    public static int NewActionVariableClause(CompilerModule cm, ActionPattern? ap, ApClause? apoc)
+    {
+        return CallWith(cm, CoreModule.NewApClausePlug, [cm, ap, apoc]);
+    }
 
-    public static int ValidateAPClause(CompilerModule cm, ActionName? an, AnlClause? c, ref int outcome) =>
-        throw Seam.NotPorted("PluginCalls__validate_AP_clause");
+    public static int ParseAPClause(CompilerModule cm, ActionName? an, AnlClause? c, ref int bits)
+    {
+        object?[] args = [cm, an, c, bits];
+        var result = CallWith(cm, CoreModule.ParseApClausePlug, args);
+        bits = (int)args[3]!;
+        return result;
+    }
 
-    public static int ActOnANLEntryOptions(CompilerModule cm, AnlEntry? entry, int entryOptions, ref int fail) =>
-        throw Seam.NotPorted("PluginCalls__act_on_ANL_entry_options");
+    public static int ValidateAPClause(CompilerModule cm, ActionName? an, AnlClause? c, ref int outcome)
+    {
+        object?[] args = [cm, an, c, outcome];
+        var result = CallWith(cm, CoreModule.ValidateApClausePlug, args);
+        outcome = (int)args[3]!;
+        return result;
+    }
 
-    public static int SetPatternMatchRequirements(CompilerModule cm, ActionPattern? ap, ref int cpm, ref int needed, ref ApClause? neededApoc) =>
-        throw Seam.NotPorted("PluginCalls__set_pattern_match_requirements");
+    public static int ActOnANLEntryOptions(CompilerModule cm, AnlEntry? entry, int entryOptions, ref int fail)
+    {
+        object?[] args = [cm, entry, entryOptions, fail];
+        var result = CallWith(cm, CoreModule.ActOnAnlEntryOptionsPlug, args);
+        fail = (int)args[3]!;
+        return result;
+    }
 
-    public static int CompilePatternMatchClause(CompilerModule cm, ActionPattern? ap, int cpmc) =>
-        throw Seam.NotPorted("PluginCalls__compile_pattern_match_clause");
+    public static int SetPatternMatchRequirements(CompilerModule cm, ActionPattern? ap, ref int cpm, ref int needed, ref ApClause? neededApoc)
+    {
+        object?[] args = [cm, ap, cpm, needed, neededApoc];
+        var result = CallWith(cm, CoreModule.SetPatternMatchRequirementsPlug, args);
+        cpm = (int)args[2]!;
+        needed = (int)args[3]!;
+        neededApoc = (ApClause?)args[4];
+        return result;
+    }
+
+    public static int CompilePatternMatchClause(CompilerModule cm, ActionPattern? ap, int cpmc)
+    {
+        return CallWith(cm, CoreModule.CompilePatternMatchClausePlug, [cm, ap, cpmc]);
+    }
 }

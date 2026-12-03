@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 28 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_NamedInline
+  >--> The declaration 'To decide which number is the bitwise or of (I - a
+    number) and (J - a number) (this is bitwise oring)' (source text, line 2)
+    tries to give a name to a phrase which is defined using inline Inform 6
+    code in (- markers -). Such phrases can't be named and used as constants
+    because they have no independent existence, being instead made fresh each
+    time they are used.
+--- exit 1
+--- last phase
+Phase XII ... Generating inter (2)

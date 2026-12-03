@@ -15,9 +15,17 @@ public sealed partial class RuntimeModule
 
 public sealed partial class RuntimeModule
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("RuntimeModule__start");
+    public static void Start(CompilerModule cm)
+    {
+        // Upstream names three memory reasons here; Quiddity keeps no memory report.
+        var log = cm.Foundation.DebuggingLog;
+        log.DeclareAspect(HierarchyDa, "inter hierarchy", false, false);
+        log.DeclareAspect(UseOptionsDa, "use options", false, false);
+    }
 
-    public static void End(CompilerModule cm) =>
-        throw Seam.NotPorted("RuntimeModule__end");
+    public static void End(CompilerModule cm)
+    {
+    }
+
+
 }

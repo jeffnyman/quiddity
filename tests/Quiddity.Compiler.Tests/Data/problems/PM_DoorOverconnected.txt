@@ -1,0 +1,19 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 38 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_DoorOverconnected
+  >--> Great Gate seems to be a door with three ways out (specified 'The Great
+    Gate is south of the Taj Mahal' (source text, line 2), 'The Great Gate is
+    west of the Temple' (source text, line 4) and 'The Great Gate is east of
+    the Grassy Slope' (source text, line 3)), but you can only have one or two
+    sides to a door in Inform: a one-sided door means a door which is only
+    touchable and usable from one side, and an example might be a window
+    through which one falls to the ground below. If you really need a
+    three-sided cavity, best to make it a room in its own right.
+--- exit 1
+--- last phase
+Phase VII ... Completing the model world

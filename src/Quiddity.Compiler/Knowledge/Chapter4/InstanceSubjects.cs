@@ -11,27 +11,51 @@ public sealed partial class KnowledgeModule
 
 public static partial class InstanceSubjects
 {
-    public static InferenceSubjectFamily? Family(CompilerModule cm) =>
-        throw Seam.NotPorted("InstanceSubjects__family");
+    public static InferenceSubjectFamily? Family(CompilerModule cm)
+    {
+        if (cm.Knowledge.InstancesFamily is null)
+        {
+            var f = InferenceSubjects.NewFamily(cm)!;
+            cm.Knowledge.InstancesFamily = f;
+            f.Methods!.Add(KnowledgeModule.GetDefaultCertaintyInfsMtid, (InfsGetDefaultCertaintyMethod)Certainty);
+            f.Methods.Add(KnowledgeModule.GetNameTextInfsMtid, (InfsGetNameTextMethod)GetName);
+            f.Methods.Add(KnowledgeModule.MakeAdjConstDomainInfsMtid, (InfsMakeAdjConstDomainMethod)MakeAdjConstDomain);
+            f.Methods.Add(KnowledgeModule.NewPermissionGrantedInfsMtid, (InfsNewPermissionGrantedMethod)NewPermissionGranted);
+            f.Methods.Add(KnowledgeModule.EmitAllInfsMtid, (InfsEmitAllMethod)RTInstances.CompileAll);
+            f.Methods.Add(KnowledgeModule.EmitElementInfsMtid, (InfsEmitElementMethod)RTInstances.EmitElementOfCondition);
+        }
+        return cm.Knowledge.InstancesFamily;
+    }
 
     public static int Certainty(CompilerModule cm, InferenceSubjectFamily? f, InferenceSubject? infs) =>
-        throw Seam.NotPorted("InstanceSubjects__certainty");
+        Linguistics.Certainty.CertainCe;
 
     public static InferenceSubject? New(CompilerModule cm, Instance? I, Kind? K) =>
-        throw Seam.NotPorted("InstanceSubjects__new");
+        InferenceSubjects.New(cm, KindSubjects.FromKind(cm, K), Family(cm), I, null);
 
-    public static Instance? ToInstance(CompilerModule cm, InferenceSubject? infs) =>
-        throw Seam.NotPorted("InstanceSubjects__to_instance");
+    public static Instance? ToInstance(CompilerModule cm, InferenceSubject? infs)
+    {
+        if (infs is not null && infs.InfsFamily == cm.Knowledge.InstancesFamily)
+            return (Instance?)infs.Represents;
+        return null;
+    }
 
-    public static Instance? ToObjectInstance(CompilerModule cm, InferenceSubject? infs) =>
-        throw Seam.NotPorted("InstanceSubjects__to_object_instance");
+    public static Instance? ToObjectInstance(CompilerModule cm, InferenceSubject? infs)
+    {
+        var I = ToInstance(cm, infs);
+        if (I is not null && KindsBehaviour.IsObject(cm.Kinds, Instances.ToKind(cm, I))) return I;
+        return null;
+    }
 
-    public static void GetName(CompilerModule cm, InferenceSubjectFamily? family, InferenceSubject? from, ref Wording W) =>
-        throw Seam.NotPorted("InstanceSubjects__get_name");
+    public static void GetName(CompilerModule cm, InferenceSubjectFamily? family, InferenceSubject? from, ref Wording W)
+    {
+        var I = ToInstance(cm, from);
+        W = Instances.GetName(cm, I, 0);
+    }
 
     public static void NewPermissionGranted(CompilerModule cm, InferenceSubjectFamily? f, InferenceSubject? from, PropertyPermission? pp) =>
-        throw Seam.NotPorted("InstanceSubjects__new_permission_granted");
+        RTPropertyPermissions.NewStorage(cm, pp);
 
     public static void MakeAdjConstDomain(CompilerModule cm, InferenceSubjectFamily? family, InferenceSubject? S, Instance? I, Property? P) =>
-        throw Seam.NotPorted("InstanceSubjects__make_adj_const_domain");
+        InstanceAdjectives.MakeAdjectival(cm, I, P, null, ToInstance(cm, S));
 }

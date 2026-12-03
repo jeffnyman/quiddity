@@ -1,0 +1,14 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 13 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_FilenameNotTextual
+  >--> You wrote 'The File of Glaciers is called My Chilly File' (source text, line 3):
+    but a file can only be called with a single quoted piece of text, as in:
+    'The File of Wisdom is called "wisdom".'
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

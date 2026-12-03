@@ -1,0 +1,20 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 30 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_ChoiceBlankRedundant
+In Section 1 - Meeting:
+  >--> You wrote '-> another choice' (source text, line 9): but this use of '->
+    another choice' looks redundant, occurring at the start or end of a set of
+    options. '-> another choice' should be used only where there's a need to
+    mark a division point between two sets of options running on from one to
+    the other.
+Problem__ PM_ChoiceBlankRedundant
+  >--> You wrote '-> another choice' (source text, line 13): again, this use of
+    '-> another choice' looks redundant.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

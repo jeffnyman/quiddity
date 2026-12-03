@@ -21,9 +21,38 @@ public sealed partial class KnowledgeModule
 
 public sealed partial class KnowledgeModule
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("KnowledgeModule__start");
+    public static void Start(CompilerModule cm)
+    {
+        PropertyInferences.Start(cm);
+        RelationInferences.Start(cm);
+        InstanceAdjectives.Start(cm);
+        EitherOrPropertyAdjectives.Start(cm);
+        MeasurementAdjectives.Start(cm);
+        SameAsRelations.Start(cm);
+        SettingPropertyRelations.Start(cm);
+        ComparativeRelations.Start(cm);
+        ProvisionRelation.Start(cm);
+        AssertionsModule.Logger<Booking>(cm, 'b', RuleBookings.Log);
+        AssertionsModule.Logger<Inference>(cm, 'I', Inferences.Log);
+        AssertionsModule.Logger<InferenceSubject>(cm, 'j', InferenceSubjects.Log);
+        AssertionsModule.Logger<Rulebook>(cm, 'K', Rulebooks.Log);
+        AssertionsModule.Logger<InferenceFamily>(cm, 'n', Inferences.LogFamily);
+        AssertionsModule.Logger<Property>(cm, 'Y', Properties.Log);
+        var log = cm.Foundation.DebuggingLog;
+        log.DeclareAspect(ActivityCreationsDa, "activity creations", false, false);
+        log.DeclareAspect(InferencesDa, "inferences", false, true);
+        log.DeclareAspect(ObjectCompilationDa, "object compilation", false, false);
+        log.DeclareAspect(PropertyCreationsDa, "property creations", false, false);
+        log.DeclareAspect(PropertyProvisionDa, "property provision", false, false);
+        log.DeclareAspect(PropertyTranslationsDa, "property translations", false, false);
+        log.DeclareAspect(RuleAttachmentsDa, "rule attachments", false, false);
+        log.DeclareAspect(RulebookCompilationDa, "rulebook compilation", false, false);
+        // Upstream names three memory reasons here; Quiddity keeps no memory report.
+    }
 
-    public static void End(CompilerModule cm) =>
-        throw Seam.NotPorted("KnowledgeModule__end");
+    public static void End(CompilerModule cm)
+    {
+    }
+
+
 }

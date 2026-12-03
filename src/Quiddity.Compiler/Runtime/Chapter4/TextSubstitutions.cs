@@ -61,6 +61,24 @@ public static partial class TextSubstitutions
     public static void ItIsNotWorthAdding(CompilerModule cm) =>
         throw Seam.NotPorted("TextSubstitutions__it_is_not_worth_adding");
 
-    public static void AppendTextSubstitutionProviso(CompilerModule cm) =>
-        throw Seam.NotPorted("TextSubstitutions__append_text_substitution_proviso");
+    public static void AppendTextSubstitutionProviso(CompilerModule cm)
+    {
+        var rm = cm.Runtime;
+        if (rm.ItIsNotWorthAdding != 0) return;
+        if (rm.CompilingTextRoutinesMode == 0) return;
+        if (rm.CurrentTsBeingCompiled is not null && rm.CurrentTsBeingCompiled.LocalNamesExistedAtUsageTime != 0)
+        {
+            Frames.Log(cm, Frames.CurrentStackFrame(cm));
+            Quiddity.Problems.Problems.QuoteWording(cm.Problems, 9, rm.CurrentTsBeingCompiled.UnsubstitutedText);
+            Quiddity.Problems.Problems.IssueProblemSegment(cm.Problems,
+                " %PIt may be worth adding that this problem arose in text " +
+                "which both contains substitutions and is also being used as " +
+                "a value - being put into a variable, or used as one of the " +
+                "ingredients in a phrase other than 'say'. Because that means " +
+                "it needs to be used in places outside its immediate context, " +
+                "it is not allowed to refer to any 'let' values or phrase " +
+                "options - those are temporary things, long gone by the time it " +
+                "would need to be printed.");
+        }
+    }
 }

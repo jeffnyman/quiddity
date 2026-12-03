@@ -1,0 +1,32 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 22 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_EquationOperatorUnrecognised
+  >--> In 'let F be given by F = 10 % 4, where F is a number' (source text, line 4),
+    you define an equation 'F = 10 % 4': but the symbol '%' is one that I don't
+    recognise. I was expecting an arithmetic sign, '+', '-', '*','/', or '^',
+    or else '=' or a bracket '(' or ')'.
+    I was trying to match one of these phrases:
+    1.  let (f - a new name) be given by (f = 10 % 4 , where f is a number -
+    equation name) 
+    2.  let (f - a temporary named value) be given by (f = 10 % 4 , where f is a
+    number - equation name) 
+    3.  let (f - a new name) be (given by f = 10 % 4 , where f is a number -
+    description of relations of Ks to Ls) 
+    4.  let (f - a new name) be (given by f = 10 % 4 , where f is a number -
+    name of kind) 
+    5.  let (f - a new name) be (given by f = 10 % 4 , where f is a number -
+    value) 
+    6.  let (f - a temporary named value) be (given by f = 10 % 4 , where f is a
+    number - value) 
+    I recognised:
+    f = 10 % 4 , where f is a number = an equation name
+    But I didn't recognise 'given by f = 10 % 4 , where f is a number'.
+    The name 'f' doesn't yet exist.
+--- exit 1
+--- last phase
+Phase XIII ... Generating inter (3)

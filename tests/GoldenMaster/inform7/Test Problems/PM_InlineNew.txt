@@ -1,0 +1,10 @@
+Problem: PM_InlineNew
+
+Inline Arena is a room.
+
+To go awry: (-
+		{-new:bogus kind};
+	-).
+
+When play begins:
+	go awry.

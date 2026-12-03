@@ -8,36 +8,36 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 
 | Module | Section | C# file | Functions | Nonterminals | Status |
 |---|---|---|---|---|---|
-| core | `inform7/core-module/Chapter 1/Core Module.w` | `Core/Chapter1/CoreModule.cs` | 3 | 0 | stub (3 left) |
-| core | `inform7/core-module/Chapter 1/What To Compile.w` | `Core/Chapter1/WhatToCompile.cs` | 52 | 0 | stub (52 left) |
-| core | `inform7/core-module/Chapter 1/How To Compile.w` | `Core/Chapter1/HowToCompile.cs` | 11 | 0 | stub (11 left) |
-| core | `inform7/core-module/Chapter 1/Core Preform.w` | `Core/Chapter1/CorePreform.cs` | 6 | 0 | stub (6 left) |
-| core | `inform7/core-module/Chapter 1/Compilation Settings.w` | `Core/Chapter1/CompilationSettings.cs` | 3 | 1 | stub (4 left) |
-| core | `inform7/core-module/Chapter 1/Inform-Only Nodes and Annotations.w` | `Core/Chapter1/InformOnlyNodesAndAnnotations.cs` | 115 | 0 | stub (115 left) |
-| core | `inform7/core-module/Chapter 1/Internal Test Cases.w` | `Core/Chapter1/InternalTestCases.cs` | 15 | 0 | stub (15 left) |
-| core | `inform7/core-module/Chapter 2/Using Problems.w` | `Core/Chapter2/UsingProblems.cs` | 9 | 0 | stub (9 left) |
-| core | `inform7/core-module/Chapter 2/Calculus Problems.w` | `Core/Chapter2/CalculusProblems.cs` | 1 | 0 | stub (1 left) |
-| core | `inform7/core-module/Chapter 2/Kinds Problems.w` | `Core/Chapter2/KindsProblems.cs` | 1 | 0 | stub (1 left) |
-| core | `inform7/core-module/Chapter 3/Plugin Calls.w` | `Core/Chapter3/PluginCalls.cs` | 53 | 1 | stub (54 left) |
-| assertions | `inform7/assertions-module/Chapter 1/Assertions Module.w` | `Assertions/Chapter1/AssertionsModule.cs` | 2 | 0 | stub (2 left) |
-| assertions | `inform7/assertions-module/Chapter 2/Booting Verbs.w` | `Assertions/Chapter2/BootingVerbs.cs` | 1 | 2 | stub (3 left) |
-| assertions | `inform7/assertions-module/Chapter 2/Passes through Major Nodes.w` | `Assertions/Chapter2/PassesThroughMajorNodes.cs` | 8 | 0 | stub (8 left) |
-| assertions | `inform7/assertions-module/Chapter 2/Classifying Sentences.w` | `Assertions/Chapter2/ClassifyingSentences.cs` | 4 | 4 | stub (8 left) |
-| assertions | `inform7/assertions-module/Chapter 3/Debugging Log Requests.w` | `Assertions/Chapter3/DebuggingLogRequests.cs` | 5 | 3 | stub (8 left) |
-| assertions | `inform7/assertions-module/Chapter 3/Translation Requests.w` | `Assertions/Chapter3/TranslationRequests.cs` | 8 | 9 | stub (17 left) |
-| assertions | `inform7/assertions-module/Chapter 3/New Use Option Requests.w` | `Assertions/Chapter3/NewUseOptionRequests.cs` | 6 | 3 | stub (9 left) |
-| assertions | `inform7/assertions-module/Chapter 3/Test Requests.w` | `Assertions/Chapter3/TestRequests.cs` | 1 | 5 | stub (6 left) |
-| assertions | `inform7/assertions-module/Chapter 3/Rule Placement Requests.w` | `Assertions/Chapter3/RulePlacementRequests.cs` | 8 | 12 | stub (20 left) |
-| assertions | `inform7/assertions-module/Chapter 3/New Literal Pattern Requests.w` | `Assertions/Chapter3/NewLiteralPatternRequests.cs` | 5 | 15 | stub (20 left) |
-| assertions | `inform7/assertions-module/Chapter 3/New Relation Requests.w` | `Assertions/Chapter3/NewRelationRequests.cs` | 5 | 9 | stub (14 left) |
-| assertions | `inform7/assertions-module/Chapter 3/New Verb Requests.w` | `Assertions/Chapter3/NewVerbRequests.cs` | 3 | 10 | stub (13 left) |
-| assertions | `inform7/assertions-module/Chapter 3/Intervention Requests.w` | `Assertions/Chapter3/InterventionRequests.cs` | 4 | 2 | stub (6 left) |
-| assertions | `inform7/assertions-module/Chapter 3/Licence Declaration Requests.w` | `Assertions/Chapter3/LicenceDeclarationRequests.cs` | 7 | 3 | stub (10 left) |
-| assertions | `inform7/assertions-module/Chapter 4/Name Resolution.w` | `Assertions/Chapter4/NameResolution.cs` | 15 | 0 | stub (15 left) |
-| assertions | `inform7/assertions-module/Chapter 4/Refine Parse Tree.w` | `Assertions/Chapter4/RefineParseTree.cs` | 14 | 1 | stub (15 left) |
-| assertions | `inform7/assertions-module/Chapter 4/The Creator.w` | `Assertions/Chapter4/TheCreator.cs` | 10 | 9 | stub (19 left) |
-| assertions | `inform7/assertions-module/Chapter 4/Assertions.w` | `Assertions/Chapter4/Assertions.cs` | 10 | 1 | stub (11 left) |
-| assertions | `inform7/assertions-module/Chapter 4/Assemblies.w` | `Assertions/Chapter4/Assemblies.cs` | 9 | 0 | stub (9 left) |
+| core | `inform7/core-module/Chapter 1/Core Module.w` | `Core/Chapter1/CoreModule.cs` | 3 | 0 | ported |
+| core | `inform7/core-module/Chapter 1/What To Compile.w` | `Core/Chapter1/WhatToCompile.cs` | 52 | 0 | ported |
+| core | `inform7/core-module/Chapter 1/How To Compile.w` | `Core/Chapter1/HowToCompile.cs` | 11 | 0 | ported |
+| core | `inform7/core-module/Chapter 1/Core Preform.w` | `Core/Chapter1/CorePreform.cs` | 6 | 0 | ported |
+| core | `inform7/core-module/Chapter 1/Compilation Settings.w` | `Core/Chapter1/CompilationSettings.cs` | 3 | 1 | ported |
+| core | `inform7/core-module/Chapter 1/Inform-Only Nodes and Annotations.w` | `Core/Chapter1/InformOnlyNodesAndAnnotations.cs` | 115 | 0 | ported |
+| core | `inform7/core-module/Chapter 1/Internal Test Cases.w` | `Core/Chapter1/InternalTestCases.cs` | 15 | 0 | ported |
+| core | `inform7/core-module/Chapter 2/Using Problems.w` | `Core/Chapter2/UsingProblems.cs` | 9 | 0 | ported |
+| core | `inform7/core-module/Chapter 2/Calculus Problems.w` | `Core/Chapter2/CalculusProblems.cs` | 1 | 0 | ported |
+| core | `inform7/core-module/Chapter 2/Kinds Problems.w` | `Core/Chapter2/KindsProblems.cs` | 1 | 0 | ported |
+| core | `inform7/core-module/Chapter 3/Plugin Calls.w` | `Core/Chapter3/PluginCalls.cs` | 53 | 1 | ported |
+| assertions | `inform7/assertions-module/Chapter 1/Assertions Module.w` | `Assertions/Chapter1/AssertionsModule.cs` | 2 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 2/Booting Verbs.w` | `Assertions/Chapter2/BootingVerbs.cs` | 1 | 2 | ported |
+| assertions | `inform7/assertions-module/Chapter 2/Passes through Major Nodes.w` | `Assertions/Chapter2/PassesThroughMajorNodes.cs` | 8 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 2/Classifying Sentences.w` | `Assertions/Chapter2/ClassifyingSentences.cs` | 4 | 4 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/Debugging Log Requests.w` | `Assertions/Chapter3/DebuggingLogRequests.cs` | 5 | 3 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/Translation Requests.w` | `Assertions/Chapter3/TranslationRequests.cs` | 8 | 9 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/New Use Option Requests.w` | `Assertions/Chapter3/NewUseOptionRequests.cs` | 6 | 3 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/Test Requests.w` | `Assertions/Chapter3/TestRequests.cs` | 1 | 5 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/Rule Placement Requests.w` | `Assertions/Chapter3/RulePlacementRequests.cs` | 8 | 12 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/New Literal Pattern Requests.w` | `Assertions/Chapter3/NewLiteralPatternRequests.cs` | 5 | 15 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/New Relation Requests.w` | `Assertions/Chapter3/NewRelationRequests.cs` | 5 | 9 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/New Verb Requests.w` | `Assertions/Chapter3/NewVerbRequests.cs` | 3 | 10 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/Intervention Requests.w` | `Assertions/Chapter3/InterventionRequests.cs` | 4 | 2 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/Licence Declaration Requests.w` | `Assertions/Chapter3/LicenceDeclarationRequests.cs` | 7 | 3 | ported |
+| assertions | `inform7/assertions-module/Chapter 4/Name Resolution.w` | `Assertions/Chapter4/NameResolution.cs` | 15 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 4/Refine Parse Tree.w` | `Assertions/Chapter4/RefineParseTree.cs` | 14 | 1 | ported |
+| assertions | `inform7/assertions-module/Chapter 4/The Creator.w` | `Assertions/Chapter4/TheCreator.cs` | 10 | 9 | ported |
+| assertions | `inform7/assertions-module/Chapter 4/Assertions.w` | `Assertions/Chapter4/Assertions.cs` | 10 | 1 | ported |
+| assertions | `inform7/assertions-module/Chapter 4/Assemblies.w` | `Assertions/Chapter4/Assemblies.cs` | 9 | 0 | ported |
 | assertions | `inform7/assertions-module/Chapter 5/Imperative Definitions.w` | `Assertions/Chapter5/ImperativeDefinitions.cs` | 11 | 1 | stub (12 left) |
 | assertions | `inform7/assertions-module/Chapter 5/Imperative Definition Families.w` | `Assertions/Chapter5/ImperativeDefinitionFamilies.cs` | 13 | 0 | stub (13 left) |
 | assertions | `inform7/assertions-module/Chapter 5/Adjectival Definition Family.w` | `Assertions/Chapter5/AdjectivalDefinitionFamily.cs` | 8 | 5 | stub (13 left) |
@@ -53,34 +53,34 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 | assertions | `inform7/assertions-module/Chapter 7/Table Columns.w` | `Assertions/Chapter7/TableColumns.cs` | 12 | 3 | stub (15 left) |
 | assertions | `inform7/assertions-module/Chapter 7/Tables.w` | `Assertions/Chapter7/Tables.cs` | 20 | 8 | stub (28 left) |
 | assertions | `inform7/assertions-module/Chapter 7/Equations.w` | `Assertions/Chapter7/Equations.cs` | 44 | 10 | stub (54 left) |
-| assertions | `inform7/assertions-module/Chapter 8/The Universal Relation.w` | `Assertions/Chapter8/TheUniversalRelation.cs` | 6 | 0 | stub (6 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Explicit Relations.w` | `Assertions/Chapter8/ExplicitRelations.cs` | 17 | 0 | stub (17 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Adjective Ambiguity.w` | `Assertions/Chapter8/AdjectiveAmbiguity.cs` | 11 | 0 | stub (11 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Adjective Meanings.w` | `Assertions/Chapter8/AdjectiveMeanings.cs` | 18 | 0 | stub (18 left) |
-| values | `inform7/values-module/Chapter 1/Values Module.w` | `Values/Chapter1/ValuesModule.cs` | 2 | 0 | stub (2 left) |
-| values | `inform7/values-module/Chapter 1/Meaning Codes.w` | `Values/Chapter1/MeaningCodes.cs` | 5 | 0 | stub (5 left) |
-| values | `inform7/values-module/Chapter 2/Specifications.w` | `Values/Chapter2/Specifications.cs` | 24 | 0 | stub (24 left) |
-| values | `inform7/values-module/Chapter 2/Rvalues.w` | `Values/Chapter2/Rvalues.cs` | 63 | 0 | stub (63 left) |
-| values | `inform7/values-module/Chapter 2/Descriptions.w` | `Values/Chapter2/Descriptions.cs` | 30 | 0 | stub (30 left) |
-| values | `inform7/values-module/Chapter 3/Literal Patterns.w` | `Values/Chapter3/LiteralPatterns.cs` | 36 | 2 | stub (38 left) |
-| values | `inform7/values-module/Chapter 3/Literal Real Numbers.w` | `Values/Chapter3/LiteralRealNumbers.cs` | 6 | 2 | stub (8 left) |
-| values | `inform7/values-module/Chapter 3/Unicode Literals.w` | `Values/Chapter3/UnicodeLiterals.cs` | 10 | 2 | stub (12 left) |
-| values | `inform7/values-module/Chapter 3/Transcoding Text.w` | `Values/Chapter3/TranscodingText.cs` | 9 | 0 | stub (9 left) |
-| values | `inform7/values-module/Chapter 4/Constants and Descriptions.w` | `Values/Chapter4/ConstantsAndDescriptions.cs` | 7 | 32 | stub (39 left) |
-| values | `inform7/values-module/Chapter 4/Invocation Lists.w` | `Values/Chapter4/InvocationLists.cs` | 10 | 0 | stub (10 left) |
-| values | `inform7/values-module/Chapter 5/Dash.w` | `Values/Chapter5/Dash.cs` | 34 | 10 | stub (44 left) |
-| knowledge | `inform7/knowledge-module/Chapter 1/Knowledge Module.w` | `Knowledge/Chapter1/KnowledgeModule.cs` | 2 | 0 | stub (2 left) |
-| knowledge | `inform7/knowledge-module/Chapter 1/Assert Propositions.w` | `Knowledge/Chapter1/AssertPropositions.cs` | 10 | 0 | stub (10 left) |
-| knowledge | `inform7/knowledge-module/Chapter 2/Instances.w` | `Knowledge/Chapter2/Instances.cs` | 26 | 0 | stub (26 left) |
-| knowledge | `inform7/knowledge-module/Chapter 2/Ordering Instances.w` | `Knowledge/Chapter2/OrderingInstances.cs` | 3 | 0 | stub (3 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/Measurements.w` | `Knowledge/Chapter3/Measurements.cs` | 10 | 1 | stub (11 left) |
-| knowledge | `inform7/knowledge-module/Chapter 4/Inference Subjects.w` | `Knowledge/Chapter4/InferenceSubjects.cs` | 35 | 0 | stub (35 left) |
-| knowledge | `inform7/knowledge-module/Chapter 4/Kind Subjects.w` | `Knowledge/Chapter4/KindSubjects.cs` | 16 | 0 | stub (16 left) |
-| knowledge | `inform7/knowledge-module/Chapter 4/Property Permissions.w` | `Knowledge/Chapter4/PropertyPermissions.cs` | 7 | 0 | stub (7 left) |
-| knowledge | `inform7/knowledge-module/Chapter 5/Inferences.w` | `Knowledge/Chapter5/Inferences.cs` | 20 | 0 | stub (20 left) |
-| knowledge | `inform7/knowledge-module/Chapter 5/The Model World.w` | `Knowledge/Chapter5/TheModelWorld.cs` | 6 | 0 | stub (6 left) |
-| knowledge | `inform7/knowledge-module/Chapter 5/The Naming Thicket.w` | `Knowledge/Chapter5/TheNamingThicket.cs` | 16 | 1 | stub (17 left) |
-| imperative | `inform7/imperative-module/Chapter 1/Imperative Module.w` | `Imperative/Chapter1/ImperativeModule.cs` | 2 | 0 | stub (2 left) |
+| assertions | `inform7/assertions-module/Chapter 8/The Universal Relation.w` | `Assertions/Chapter8/TheUniversalRelation.cs` | 6 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Explicit Relations.w` | `Assertions/Chapter8/ExplicitRelations.cs` | 17 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Adjective Ambiguity.w` | `Assertions/Chapter8/AdjectiveAmbiguity.cs` | 11 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Adjective Meanings.w` | `Assertions/Chapter8/AdjectiveMeanings.cs` | 18 | 0 | ported |
+| values | `inform7/values-module/Chapter 1/Values Module.w` | `Values/Chapter1/ValuesModule.cs` | 2 | 0 | ported |
+| values | `inform7/values-module/Chapter 1/Meaning Codes.w` | `Values/Chapter1/MeaningCodes.cs` | 5 | 0 | ported |
+| values | `inform7/values-module/Chapter 2/Specifications.w` | `Values/Chapter2/Specifications.cs` | 24 | 0 | ported |
+| values | `inform7/values-module/Chapter 2/Rvalues.w` | `Values/Chapter2/Rvalues.cs` | 63 | 0 | ported |
+| values | `inform7/values-module/Chapter 2/Descriptions.w` | `Values/Chapter2/Descriptions.cs` | 30 | 0 | ported |
+| values | `inform7/values-module/Chapter 3/Literal Patterns.w` | `Values/Chapter3/LiteralPatterns.cs` | 36 | 2 | ported |
+| values | `inform7/values-module/Chapter 3/Literal Real Numbers.w` | `Values/Chapter3/LiteralRealNumbers.cs` | 6 | 2 | ported |
+| values | `inform7/values-module/Chapter 3/Unicode Literals.w` | `Values/Chapter3/UnicodeLiterals.cs` | 10 | 2 | ported |
+| values | `inform7/values-module/Chapter 3/Transcoding Text.w` | `Values/Chapter3/TranscodingText.cs` | 9 | 0 | ported |
+| values | `inform7/values-module/Chapter 4/Constants and Descriptions.w` | `Values/Chapter4/ConstantsAndDescriptions.cs` | 7 | 32 | ported |
+| values | `inform7/values-module/Chapter 4/Invocation Lists.w` | `Values/Chapter4/InvocationLists.cs` | 10 | 0 | ported |
+| values | `inform7/values-module/Chapter 5/Dash.w` | `Values/Chapter5/Dash.cs` | 34 | 10 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 1/Knowledge Module.w` | `Knowledge/Chapter1/KnowledgeModule.cs` | 2 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 1/Assert Propositions.w` | `Knowledge/Chapter1/AssertPropositions.cs` | 10 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 2/Instances.w` | `Knowledge/Chapter2/Instances.cs` | 26 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 2/Ordering Instances.w` | `Knowledge/Chapter2/OrderingInstances.cs` | 3 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 3/Measurements.w` | `Knowledge/Chapter3/Measurements.cs` | 10 | 1 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 4/Inference Subjects.w` | `Knowledge/Chapter4/InferenceSubjects.cs` | 35 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 4/Kind Subjects.w` | `Knowledge/Chapter4/KindSubjects.cs` | 16 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 4/Property Permissions.w` | `Knowledge/Chapter4/PropertyPermissions.cs` | 7 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 5/Inferences.w` | `Knowledge/Chapter5/Inferences.cs` | 20 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 5/The Model World.w` | `Knowledge/Chapter5/TheModelWorld.cs` | 6 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 5/The Naming Thicket.w` | `Knowledge/Chapter5/TheNamingThicket.cs` | 16 | 1 | ported |
+| imperative | `inform7/imperative-module/Chapter 1/Imperative Module.w` | `Imperative/Chapter1/ImperativeModule.cs` | 2 | 0 | ported |
 | imperative | `inform7/imperative-module/Chapter 2/Compile Values.w` | `Imperative/Chapter2/CompileValues.cs` | 15 | 0 | stub (15 left) |
 | imperative | `inform7/imperative-module/Chapter 2/Compile Lvalues.w` | `Imperative/Chapter2/CompileLvalues.cs` | 5 | 0 | stub (5 left) |
 | imperative | `inform7/imperative-module/Chapter 2/Compile Conditions.w` | `Imperative/Chapter2/CompileConditions.cs` | 4 | 0 | stub (4 left) |
@@ -95,14 +95,14 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 | imperative | `inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w` | `Imperative/Chapter4/CompileDeferredPropositions.cs` | 4 | 0 | stub (4 left) |
 | imperative | `inform7/imperative-module/Chapter 5/Compile Blocks and Lines.w` | `Imperative/Chapter5/CompileBlocksAndLines.cs` | 9 | 0 | stub (9 left) |
 | imperative | `inform7/imperative-module/Chapter 5/Compile Invocations Inline.w` | `Imperative/Chapter5/CompileInvocationsInline.cs` | 12 | 2 | stub (14 left) |
-| runtime | `inform7/runtime-module/Chapter 1/Runtime Module.w` | `Runtime/Chapter1/RuntimeModule.cs` | 2 | 0 | stub (2 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Hierarchy.w` | `Runtime/Chapter2/Hierarchy.cs` | 29 | 0 | stub (29 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Noun Identifiers.w` | `Runtime/Chapter2/NounIdentifiers.cs` | 6 | 0 | stub (6 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Emit.w` | `Runtime/Chapter2/Emit.cs` | 37 | 0 | stub (37 left) |
-| runtime | `inform7/runtime-module/Chapter 2/The Heap.w` | `Runtime/Chapter2/TheHeap.cs` | 6 | 0 | stub (6 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Instance Counting.w` | `Runtime/Chapter2/InstanceCounting.cs` | 12 | 0 | stub (12 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Kind Declarations.w` | `Runtime/Chapter2/KindDeclarations.cs` | 7 | 0 | stub (7 left) |
-| runtime | `inform7/runtime-module/Chapter 4/Text Substitutions.w` | `Runtime/Chapter4/TextSubstitutions.cs` | 12 | 0 | stub (12 left) |
+| runtime | `inform7/runtime-module/Chapter 1/Runtime Module.w` | `Runtime/Chapter1/RuntimeModule.cs` | 2 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Hierarchy.w` | `Runtime/Chapter2/Hierarchy.cs` | 29 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Noun Identifiers.w` | `Runtime/Chapter2/NounIdentifiers.cs` | 6 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Emit.w` | `Runtime/Chapter2/Emit.cs` | 37 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/The Heap.w` | `Runtime/Chapter2/TheHeap.cs` | 6 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Instance Counting.w` | `Runtime/Chapter2/InstanceCounting.cs` | 12 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Kind Declarations.w` | `Runtime/Chapter2/KindDeclarations.cs` | 7 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 4/Text Substitutions.w` | `Runtime/Chapter4/TextSubstitutions.cs` | 12 | 0 | stub (11 left) |
 | runtime | `inform7/runtime-module/Chapter 5/Adjectives.w` | `Runtime/Chapter5/Adjectives.cs` | 17 | 0 | stub (17 left) |
 | runtime | `inform7/runtime-module/Chapter 5/Conjugations.w` | `Runtime/Chapter5/Conjugations.cs` | 21 | 0 | stub (21 left) |
 | runtime | `inform7/runtime-module/Chapter 5/Instances.w` | `Runtime/Chapter5/Instances.cs` | 12 | 1 | stub (13 left) |
@@ -110,7 +110,7 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 | runtime | `inform7/runtime-module/Chapter 5/Literal Patterns.w` | `Runtime/Chapter5/LiteralPatterns.cs` | 15 | 0 | stub (15 left) |
 | runtime | `inform7/runtime-module/Chapter 5/Kind Constructors.w` | `Runtime/Chapter5/KindConstructors.cs` | 64 | 1 | stub (65 left) |
 | runtime | `inform7/runtime-module/Chapter 7/Noun Filter Tokens.w` | `Runtime/Chapter7/NounFilterTokens.cs` | 7 | 0 | stub (7 left) |
-| if | `inform7/if-module/Chapter 1/IF Module.w` | `If/Chapter1/IFModule.cs` | 3 | 0 | stub (3 left) |
+| if | `inform7/if-module/Chapter 1/IF Module.w` | `If/Chapter1/IFModule.cs` | 3 | 0 | ported |
 | if | `inform7/if-module/Chapter 2/Bibliographic Data.w` | `If/Chapter2/BibliographicData.cs` | 13 | 3 | stub (16 left) |
 | if | `inform7/if-module/Chapter 2/Release Instructions.w` | `If/Chapter2/ReleaseInstructions.cs` | 9 | 3 | stub (12 left) |
 | if | `inform7/if-module/Chapter 2/The Blurb File.w` | `If/Chapter2/TheBlurbFile.cs` | 4 | 0 | stub (4 left) |
@@ -143,15 +143,15 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 | if | `inform7/if-module/Chapter 6/Dialogue Choices.w` | `If/Chapter6/DialogueChoices.cs` | 7 | 2 | stub (9 left) |
 | if | `inform7/if-module/Chapter 6/Dialogue Nodes.w` | `If/Chapter6/DialogueNodes.cs` | 9 | 0 | stub (9 left) |
 | if | `inform7/if-module/Chapter 6/Performance Styles.w` | `If/Chapter6/PerformanceStyles.cs` | 13 | 2 | stub (15 left) |
-| multimedia | `inform7/multimedia-module/Chapter 1/Multimedia Module.w` | `Multimedia/Chapter1/MultimediaModule.cs` | 2 | 0 | stub (2 left) |
+| multimedia | `inform7/multimedia-module/Chapter 1/Multimedia Module.w` | `Multimedia/Chapter1/MultimediaModule.cs` | 2 | 0 | ported |
 | multimedia | `inform7/multimedia-module/Chapter 2/External Files.w` | `Multimedia/Chapter2/ExternalFiles.cs` | 8 | 7 | stub (15 left) |
-| main | `inform7/Chapter 1/Main.w` | `Main/Chapter1/Main.cs` | 10 | 0 | stub (10 left) |
+| main | `inform7/Chapter 1/Main.w` | `Main/Chapter1/Main.cs` | 10 | 0 | ported |
 | runtime | `inform7/runtime-module/Chapter 5/Relations.w` | `Runtime/Chapter5/Relations.cs` | 32 | 0 | stub (32 left) |
-| runtime | `inform7/runtime-module/Chapter 3/Completion Module.w` | `Runtime/Chapter3/CompletionModule.cs` | 6 | 0 | stub (6 left) |
-| core | `inform7/core-module/Chapter 1/Gitignoring.w` | `Core/Chapter1/Gitignoring.cs` | 5 | 0 | stub (5 left) |
-| runtime | `inform7/runtime-module/Chapter 3/Use Options.w` | `Runtime/Chapter3/UseOptions.cs` | 9 | 0 | stub (9 left) |
-| assertions | `inform7/assertions-module/Chapter 3/Use Option Requests.w` | `Assertions/Chapter3/UseOptionRequests.cs` | 5 | 4 | stub (9 left) |
-| assertions | `inform7/assertions-module/Chapter 4/Implications.w` | `Assertions/Chapter4/Implications.cs` | 4 | 0 | stub (4 left) |
+| runtime | `inform7/runtime-module/Chapter 3/Completion Module.w` | `Runtime/Chapter3/CompletionModule.cs` | 6 | 0 | ported |
+| core | `inform7/core-module/Chapter 1/Gitignoring.w` | `Core/Chapter1/Gitignoring.cs` | 5 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 3/Use Options.w` | `Runtime/Chapter3/UseOptions.cs` | 9 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/Use Option Requests.w` | `Assertions/Chapter3/UseOptionRequests.cs` | 5 | 4 | ported |
+| assertions | `inform7/assertions-module/Chapter 4/Implications.w` | `Assertions/Chapter4/Implications.cs` | 4 | 0 | ported |
 | imperative | `inform7/imperative-module/Chapter 3/Compile Imperative Definitions.w` | `Imperative/Chapter3/CompileImperativeDefinitions.cs` | 16 | 0 | stub (16 left) |
 | assertions | `inform7/assertions-module/Chapter 6/Rules.w` | `Assertions/Chapter6/Rules.cs` | 32 | 2 | stub (34 left) |
 | runtime | `inform7/runtime-module/Chapter 5/Rules.w` | `Runtime/Chapter5/Rules.cs` | 20 | 0 | stub (20 left) |
@@ -162,21 +162,21 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 | assertions | `inform7/assertions-module/Chapter 6/Shared Variables.w` | `Assertions/Chapter6/SharedVariables.cs` | 19 | 0 | stub (19 left) |
 | runtime | `inform7/runtime-module/Chapter 5/Table Columns.w` | `Runtime/Chapter5/TableColumns.cs` | 6 | 0 | stub (6 left) |
 | runtime | `inform7/runtime-module/Chapter 5/Equations.w` | `Runtime/Chapter5/Equations.cs` | 4 | 0 | stub (4 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Adjective Meaning Domains.w` | `Assertions/Chapter8/AdjectiveMeaningDomains.cs` | 17 | 0 | stub (17 left) |
-| values | `inform7/values-module/Chapter 3/Literal Lists.w` | `Values/Chapter3/LiteralLists.cs` | 9 | 3 | stub (12 left) |
-| values | `inform7/values-module/Chapter 4/Invocations.w` | `Values/Chapter4/Invocations.cs` | 30 | 0 | stub (30 left) |
+| assertions | `inform7/assertions-module/Chapter 8/Adjective Meaning Domains.w` | `Assertions/Chapter8/AdjectiveMeaningDomains.cs` | 17 | 0 | ported |
+| values | `inform7/values-module/Chapter 3/Literal Lists.w` | `Values/Chapter3/LiteralLists.cs` | 9 | 3 | ported |
+| values | `inform7/values-module/Chapter 4/Invocations.w` | `Values/Chapter4/Invocations.cs` | 30 | 0 | ported |
 | runtime | `inform7/runtime-module/Chapter 5/Variables.w` | `Runtime/Chapter5/Variables.cs` | 26 | 1 | stub (27 left) |
-| knowledge | `inform7/knowledge-module/Chapter 2/Nonlocal Variables.w` | `Knowledge/Chapter2/NonlocalVariables.cs` | 24 | 1 | stub (25 left) |
+| knowledge | `inform7/knowledge-module/Chapter 2/Nonlocal Variables.w` | `Knowledge/Chapter2/NonlocalVariables.cs` | 24 | 1 | ported |
 | runtime | `inform7/runtime-module/Chapter 5/Properties.w` | `Runtime/Chapter5/Properties.cs` | 25 | 0 | stub (25 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/Properties.w` | `Knowledge/Chapter3/Properties.cs` | 21 | 8 | stub (29 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/Either-Or Properties.w` | `Knowledge/Chapter3/EitherOrProperties.cs` | 10 | 0 | stub (10 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/Valued Properties.w` | `Knowledge/Chapter3/ValuedProperties.cs` | 14 | 0 | stub (14 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/Setting Property Relation.w` | `Knowledge/Chapter3/SettingPropertyRelation.cs` | 11 | 1 | stub (12 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/Comparative Relations.w` | `Knowledge/Chapter3/ComparativeRelations.cs` | 5 | 0 | stub (5 left) |
+| knowledge | `inform7/knowledge-module/Chapter 3/Properties.w` | `Knowledge/Chapter3/Properties.cs` | 21 | 8 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 3/Either-Or Properties.w` | `Knowledge/Chapter3/EitherOrProperties.cs` | 10 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 3/Valued Properties.w` | `Knowledge/Chapter3/ValuedProperties.cs` | 14 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 3/Setting Property Relation.w` | `Knowledge/Chapter3/SettingPropertyRelation.cs` | 11 | 1 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 3/Comparative Relations.w` | `Knowledge/Chapter3/ComparativeRelations.cs` | 5 | 0 | ported |
 | runtime | `inform7/runtime-module/Chapter 6/Property Permissions.w` | `Runtime/Chapter6/PropertyPermissions.cs` | 9 | 0 | stub (9 left) |
-| knowledge | `inform7/knowledge-module/Chapter 4/Conditions of Subjects.w` | `Knowledge/Chapter4/ConditionsOfSubjects.cs` | 3 | 0 | stub (3 left) |
-| knowledge | `inform7/knowledge-module/Chapter 5/Property Inferences.w` | `Knowledge/Chapter5/PropertyInferences.cs` | 19 | 0 | stub (19 left) |
-| knowledge | `inform7/knowledge-module/Chapter 5/Relation Inferences.w` | `Knowledge/Chapter5/RelationInferences.cs` | 8 | 0 | stub (8 left) |
+| knowledge | `inform7/knowledge-module/Chapter 4/Conditions of Subjects.w` | `Knowledge/Chapter4/ConditionsOfSubjects.cs` | 3 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 5/Property Inferences.w` | `Knowledge/Chapter5/PropertyInferences.cs` | 19 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 5/Relation Inferences.w` | `Knowledge/Chapter5/RelationInferences.cs` | 8 | 0 | ported |
 | imperative | `inform7/imperative-module/Chapter 2/Compile Rvalues.w` | `Imperative/Chapter2/CompileRvalues.cs` | 6 | 0 | stub (6 left) |
 | imperative | `inform7/imperative-module/Chapter 3/Local Parking.w` | `Imperative/Chapter3/LocalParking.cs` | 7 | 0 | stub (7 left) |
 | imperative | `inform7/imperative-module/Chapter 3/Functions.w` | `Imperative/Chapter3/Functions.cs` | 10 | 0 | stub (10 left) |
@@ -185,10 +185,10 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 | imperative | `inform7/imperative-module/Chapter 4/Compile Schemas.w` | `Imperative/Chapter4/CompileSchemas.cs` | 10 | 0 | stub (10 left) |
 | imperative | `inform7/imperative-module/Chapter 5/Compile Invocations.w` | `Imperative/Chapter5/CompileInvocations.cs` | 3 | 0 | stub (3 left) |
 | imperative | `inform7/imperative-module/Chapter 5/Compile Arithmetic.w` | `Imperative/Chapter5/CompileArithmetic.cs` | 5 | 0 | stub (5 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Compilation Units.w` | `Runtime/Chapter2/CompilationUnits.cs` | 10 | 0 | stub (10 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Emit Arrays.w` | `Runtime/Chapter2/EmitArrays.cs` | 23 | 0 | stub (23 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Short Names.w` | `Runtime/Chapter2/ShortNames.cs` | 4 | 0 | stub (4 left) |
-| runtime | `inform7/runtime-module/Chapter 2/General Parsing Routines.w` | `Runtime/Chapter2/GeneralParsingRoutines.cs` | 8 | 0 | stub (8 left) |
+| runtime | `inform7/runtime-module/Chapter 2/Compilation Units.w` | `Runtime/Chapter2/CompilationUnits.cs` | 10 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Emit Arrays.w` | `Runtime/Chapter2/EmitArrays.cs` | 23 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Short Names.w` | `Runtime/Chapter2/ShortNames.cs` | 4 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/General Parsing Routines.w` | `Runtime/Chapter2/GeneralParsingRoutines.cs` | 8 | 0 | ported |
 | runtime | `inform7/runtime-module/Chapter 4/Responses.w` | `Runtime/Chapter4/Responses.cs` | 12 | 0 | stub (12 left) |
 | runtime | `inform7/runtime-module/Chapter 4/Box Quotations.w` | `Runtime/Chapter4/BoxQuotations.cs` | 2 | 0 | stub (2 left) |
 | runtime | `inform7/runtime-module/Chapter 4/Group Together.w` | `Runtime/Chapter4/GroupTogether.cs` | 2 | 0 | stub (2 left) |
@@ -215,50 +215,50 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 | multimedia | `inform7/multimedia-module/Chapter 2/Figures.w` | `Multimedia/Chapter2/Figures.cs` | 14 | 6 | stub (20 left) |
 | multimedia | `inform7/multimedia-module/Chapter 2/Sound Effects.w` | `Multimedia/Chapter2/SoundEffects.cs` | 11 | 5 | stub (16 left) |
 | multimedia | `inform7/multimedia-module/Chapter 2/Internal Files.w` | `Multimedia/Chapter2/InternalFiles.cs` | 7 | 0 | stub (7 left) |
-| core | `inform7/core-module/Chapter 1/Progress Percentages.w` | `Core/Chapter1/ProgressPercentages.cs` | 5 | 0 | stub (5 left) |
-| core | `inform7/core-module/Chapter 2/Supplementary Quotes.w` | `Core/Chapter2/SupplementaryQuotes.cs` | 24 | 0 | stub (24 left) |
-| core | `inform7/core-module/Chapter 2/Supplementary Issues.w` | `Core/Chapter2/SupplementaryIssues.cs` | 21 | 0 | stub (21 left) |
-| core | `inform7/core-module/Chapter 2/Problems With Source Text.w` | `Core/Chapter2/ProblemsWithSourceText.cs` | 5 | 0 | stub (5 left) |
-| assertions | `inform7/assertions-module/Chapter 2/Anaphoric References.w` | `Assertions/Chapter2/AnaphoricReferences.cs` | 8 | 0 | stub (8 left) |
-| assertions | `inform7/assertions-module/Chapter 2/Property Sentences.w` | `Assertions/Chapter2/PropertySentences.cs` | 1 | 7 | stub (8 left) |
-| assertions | `inform7/assertions-module/Chapter 2/Imperative Subtrees.w` | `Assertions/Chapter2/ImperativeSubtrees.cs` | 13 | 1 | stub (14 left) |
-| assertions | `inform7/assertions-module/Chapter 3/Pluralisation Requests.w` | `Assertions/Chapter3/PluralisationRequests.cs` | 1 | 1 | stub (2 left) |
-| assertions | `inform7/assertions-module/Chapter 3/Define by Table Requests.w` | `Assertions/Chapter3/DefineByTableRequests.cs` | 2 | 4 | stub (6 left) |
-| assertions | `inform7/assertions-module/Chapter 3/New Activity Requests.w` | `Assertions/Chapter3/NewActivityRequests.cs` | 1 | 1 | stub (2 left) |
-| assertions | `inform7/assertions-module/Chapter 3/New Property Requests.w` | `Assertions/Chapter3/NewPropertyRequests.cs` | 4 | 6 | stub (10 left) |
-| assertions | `inform7/assertions-module/Chapter 3/New Adjective Requests.w` | `Assertions/Chapter3/NewAdjectiveRequests.cs` | 1 | 3 | stub (4 left) |
-| assertions | `inform7/assertions-module/Chapter 4/New Property Assertions.w` | `Assertions/Chapter4/NewPropertyAssertions.cs` | 2 | 0 | stub (2 left) |
-| assertions | `inform7/assertions-module/Chapter 4/Property Knowledge.w` | `Assertions/Chapter4/PropertyKnowledge.cs` | 4 | 0 | stub (4 left) |
-| assertions | `inform7/assertions-module/Chapter 4/Relation Knowledge.w` | `Assertions/Chapter4/RelationKnowledge.cs` | 3 | 0 | stub (3 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Kind Predicates Revisited.w` | `Assertions/Chapter8/KindPredicatesRevisited.cs` | 4 | 0 | stub (4 left) |
-| assertions | `inform7/assertions-module/Chapter 8/The Adjectival Predicates.w` | `Assertions/Chapter8/TheAdjectivalPredicates.cs` | 14 | 0 | stub (14 left) |
-| assertions | `inform7/assertions-module/Chapter 8/The Creation Predicates.w` | `Assertions/Chapter8/TheCreationPredicates.cs` | 21 | 0 | stub (21 left) |
-| assertions | `inform7/assertions-module/Chapter 8/The Equality Relation Revisited.w` | `Assertions/Chapter8/TheEqualityRelationRevisited.cs` | 8 | 0 | stub (8 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Quasinumeric Relations.w` | `Assertions/Chapter8/QuasinumericRelations.cs` | 7 | 0 | stub (7 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Listed-In Relations.w` | `Assertions/Chapter8/ListedInRelations.cs` | 7 | 0 | stub (7 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Adjectives by Phrase.w` | `Assertions/Chapter8/AdjectivesByPhrase.cs` | 4 | 0 | stub (4 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Adjectives by Condition.w` | `Assertions/Chapter8/AdjectivesByCondition.cs` | 2 | 0 | stub (2 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Adjectives by Inter Function.w` | `Assertions/Chapter8/AdjectivesByInterFunction.cs` | 3 | 1 | stub (4 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Adjectives by Inter Condition.w` | `Assertions/Chapter8/AdjectivesByInterCondition.cs` | 2 | 1 | stub (3 left) |
-| assertions | `inform7/assertions-module/Chapter 8/Calculus Utilities.w` | `Assertions/Chapter8/CalculusUtilities.cs` | 17 | 0 | stub (17 left) |
-| values | `inform7/values-module/Chapter 2/Lvalues.w` | `Values/Chapter2/Lvalues.cs` | 15 | 0 | stub (15 left) |
-| values | `inform7/values-module/Chapter 2/Conditions.w` | `Values/Chapter2/Conditions.cs` | 11 | 0 | stub (11 left) |
-| values | `inform7/values-module/Chapter 3/Times of Day.w` | `Values/Chapter3/TimesOfDay.cs` | 5 | 6 | stub (11 left) |
-| values | `inform7/values-module/Chapter 4/Enter the S-Parser.w` | `Values/Chapter4/EnterTheSParser.cs` | 3 | 11 | stub (14 left) |
-| values | `inform7/values-module/Chapter 4/Type Expressions and Values.w` | `Values/Chapter4/TypeExpressionsAndValues.cs` | 3 | 22 | stub (25 left) |
-| values | `inform7/values-module/Chapter 4/Verbal and Relative Clauses.w` | `Values/Chapter4/VerbalAndRelativeClauses.cs` | 7 | 12 | stub (19 left) |
-| values | `inform7/values-module/Chapter 4/Conditions and Phrases.w` | `Values/Chapter4/ConditionsAndPhrases.cs` | 3 | 15 | stub (18 left) |
-| values | `inform7/values-module/Chapter 4/Parse Invocations.w` | `Values/Chapter4/ParseInvocations.cs` | 4 | 0 | stub (4 left) |
-| knowledge | `inform7/knowledge-module/Chapter 2/Instances as Adjectives.w` | `Knowledge/Chapter2/InstancesAsAdjectives.cs` | 4 | 0 | stub (4 left) |
-| knowledge | `inform7/knowledge-module/Chapter 2/Preform for Instances.w` | `Knowledge/Chapter2/PreformForInstances.cs` | 1 | 6 | stub (7 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/Either-Or Property Adjectives.w` | `Knowledge/Chapter3/EitherOrPropertyAdjectives.cs` | 6 | 0 | stub (6 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/The Provision Relation.w` | `Knowledge/Chapter3/TheProvisionRelation.cs` | 6 | 0 | stub (6 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/Same Property Relation.w` | `Knowledge/Chapter3/SamePropertyRelation.cs` | 5 | 1 | stub (6 left) |
-| knowledge | `inform7/knowledge-module/Chapter 3/Measurement Adjectives.w` | `Knowledge/Chapter3/MeasurementAdjectives.cs` | 4 | 2 | stub (6 left) |
-| knowledge | `inform7/knowledge-module/Chapter 4/Variable Subjects.w` | `Knowledge/Chapter4/VariableSubjects.cs` | 11 | 0 | stub (11 left) |
-| knowledge | `inform7/knowledge-module/Chapter 4/Instance Subjects.w` | `Knowledge/Chapter4/InstanceSubjects.cs` | 8 | 0 | stub (8 left) |
-| knowledge | `inform7/knowledge-module/Chapter 4/Relation Subjects.w` | `Knowledge/Chapter4/RelationSubjects.cs` | 10 | 0 | stub (10 left) |
-| knowledge | `inform7/knowledge-module/Chapter 5/Indefinite Appearance.w` | `Knowledge/Chapter5/IndefiniteAppearance.cs` | 2 | 0 | stub (2 left) |
+| core | `inform7/core-module/Chapter 1/Progress Percentages.w` | `Core/Chapter1/ProgressPercentages.cs` | 5 | 0 | ported |
+| core | `inform7/core-module/Chapter 2/Supplementary Quotes.w` | `Core/Chapter2/SupplementaryQuotes.cs` | 24 | 0 | ported |
+| core | `inform7/core-module/Chapter 2/Supplementary Issues.w` | `Core/Chapter2/SupplementaryIssues.cs` | 21 | 0 | ported |
+| core | `inform7/core-module/Chapter 2/Problems With Source Text.w` | `Core/Chapter2/ProblemsWithSourceText.cs` | 5 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 2/Anaphoric References.w` | `Assertions/Chapter2/AnaphoricReferences.cs` | 8 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 2/Property Sentences.w` | `Assertions/Chapter2/PropertySentences.cs` | 1 | 7 | ported |
+| assertions | `inform7/assertions-module/Chapter 2/Imperative Subtrees.w` | `Assertions/Chapter2/ImperativeSubtrees.cs` | 13 | 1 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/Pluralisation Requests.w` | `Assertions/Chapter3/PluralisationRequests.cs` | 1 | 1 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/Define by Table Requests.w` | `Assertions/Chapter3/DefineByTableRequests.cs` | 2 | 4 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/New Activity Requests.w` | `Assertions/Chapter3/NewActivityRequests.cs` | 1 | 1 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/New Property Requests.w` | `Assertions/Chapter3/NewPropertyRequests.cs` | 4 | 6 | ported |
+| assertions | `inform7/assertions-module/Chapter 3/New Adjective Requests.w` | `Assertions/Chapter3/NewAdjectiveRequests.cs` | 1 | 3 | ported |
+| assertions | `inform7/assertions-module/Chapter 4/New Property Assertions.w` | `Assertions/Chapter4/NewPropertyAssertions.cs` | 2 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 4/Property Knowledge.w` | `Assertions/Chapter4/PropertyKnowledge.cs` | 4 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 4/Relation Knowledge.w` | `Assertions/Chapter4/RelationKnowledge.cs` | 3 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Kind Predicates Revisited.w` | `Assertions/Chapter8/KindPredicatesRevisited.cs` | 4 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/The Adjectival Predicates.w` | `Assertions/Chapter8/TheAdjectivalPredicates.cs` | 14 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/The Creation Predicates.w` | `Assertions/Chapter8/TheCreationPredicates.cs` | 21 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/The Equality Relation Revisited.w` | `Assertions/Chapter8/TheEqualityRelationRevisited.cs` | 8 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Quasinumeric Relations.w` | `Assertions/Chapter8/QuasinumericRelations.cs` | 7 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Listed-In Relations.w` | `Assertions/Chapter8/ListedInRelations.cs` | 7 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Adjectives by Phrase.w` | `Assertions/Chapter8/AdjectivesByPhrase.cs` | 4 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Adjectives by Condition.w` | `Assertions/Chapter8/AdjectivesByCondition.cs` | 2 | 0 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Adjectives by Inter Function.w` | `Assertions/Chapter8/AdjectivesByInterFunction.cs` | 3 | 1 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Adjectives by Inter Condition.w` | `Assertions/Chapter8/AdjectivesByInterCondition.cs` | 2 | 1 | ported |
+| assertions | `inform7/assertions-module/Chapter 8/Calculus Utilities.w` | `Assertions/Chapter8/CalculusUtilities.cs` | 17 | 0 | ported |
+| values | `inform7/values-module/Chapter 2/Lvalues.w` | `Values/Chapter2/Lvalues.cs` | 15 | 0 | ported |
+| values | `inform7/values-module/Chapter 2/Conditions.w` | `Values/Chapter2/Conditions.cs` | 11 | 0 | ported |
+| values | `inform7/values-module/Chapter 3/Times of Day.w` | `Values/Chapter3/TimesOfDay.cs` | 5 | 6 | ported |
+| values | `inform7/values-module/Chapter 4/Enter the S-Parser.w` | `Values/Chapter4/EnterTheSParser.cs` | 3 | 11 | ported |
+| values | `inform7/values-module/Chapter 4/Type Expressions and Values.w` | `Values/Chapter4/TypeExpressionsAndValues.cs` | 3 | 22 | ported |
+| values | `inform7/values-module/Chapter 4/Verbal and Relative Clauses.w` | `Values/Chapter4/VerbalAndRelativeClauses.cs` | 7 | 12 | ported |
+| values | `inform7/values-module/Chapter 4/Conditions and Phrases.w` | `Values/Chapter4/ConditionsAndPhrases.cs` | 3 | 15 | ported |
+| values | `inform7/values-module/Chapter 4/Parse Invocations.w` | `Values/Chapter4/ParseInvocations.cs` | 4 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 2/Instances as Adjectives.w` | `Knowledge/Chapter2/InstancesAsAdjectives.cs` | 4 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 2/Preform for Instances.w` | `Knowledge/Chapter2/PreformForInstances.cs` | 1 | 6 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 3/Either-Or Property Adjectives.w` | `Knowledge/Chapter3/EitherOrPropertyAdjectives.cs` | 6 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 3/The Provision Relation.w` | `Knowledge/Chapter3/TheProvisionRelation.cs` | 6 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 3/Same Property Relation.w` | `Knowledge/Chapter3/SamePropertyRelation.cs` | 5 | 1 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 3/Measurement Adjectives.w` | `Knowledge/Chapter3/MeasurementAdjectives.cs` | 4 | 2 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 4/Variable Subjects.w` | `Knowledge/Chapter4/VariableSubjects.cs` | 11 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 4/Instance Subjects.w` | `Knowledge/Chapter4/InstanceSubjects.cs` | 8 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 4/Relation Subjects.w` | `Knowledge/Chapter4/RelationSubjects.cs` | 10 | 0 | ported |
+| knowledge | `inform7/knowledge-module/Chapter 5/Indefinite Appearance.w` | `Knowledge/Chapter5/IndefiniteAppearance.cs` | 2 | 0 | ported |
 | imperative | `inform7/imperative-module/Chapter 3/Local Variables.w` | `Imperative/Chapter3/LocalVariables.cs` | 36 | 3 | stub (39 left) |
 | imperative | `inform7/imperative-module/Chapter 3/Temporary Variables.w` | `Imperative/Chapter3/TemporaryVariables.cs` | 8 | 0 | stub (8 left) |
 | imperative | `inform7/imperative-module/Chapter 4/Compile Atoms.w` | `Imperative/Chapter4/CompileAtoms.cs` | 3 | 0 | stub (3 left) |
@@ -266,15 +266,15 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 | imperative | `inform7/imperative-module/Chapter 4/Cinders and Deferrals.w` | `Imperative/Chapter4/CindersAndDeferrals.cs` | 9 | 0 | stub (9 left) |
 | imperative | `inform7/imperative-module/Chapter 5/Compile Invocations As Calls.w` | `Imperative/Chapter5/CompileInvocationsAsCalls.cs` | 3 | 0 | stub (3 left) |
 | imperative | `inform7/imperative-module/Chapter 5/Compile Solutions to Equations.w` | `Imperative/Chapter5/CompileSolutionsToEquations.cs` | 5 | 0 | stub (5 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Emit Code.w` | `Runtime/Chapter2/EmitCode.cs` | 34 | 0 | stub (34 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Interventions.w` | `Runtime/Chapter2/Interventions.cs` | 3 | 0 | stub (3 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Shared Variables.w` | `Runtime/Chapter2/SharedVariables.cs` | 1 | 0 | stub (1 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Default Values.w` | `Runtime/Chapter2/DefaultValues.cs` | 6 | 0 | stub (6 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Equality Schemas.w` | `Runtime/Chapter2/EqualitySchemas.cs` | 1 | 0 | stub (1 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Showme Command.w` | `Runtime/Chapter2/ShowmeCommand.cs` | 9 | 0 | stub (9 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Here, Nowhere and Everywhere.w` | `Runtime/Chapter2/HereNowhereAndEverywhere.cs` | 3 | 0 | stub (3 left) |
-| runtime | `inform7/runtime-module/Chapter 2/Index Extensions.w` | `Runtime/Chapter2/IndexExtensions.cs` | 2 | 0 | stub (2 left) |
-| runtime | `inform7/runtime-module/Chapter 3/Generic Module.w` | `Runtime/Chapter3/GenericModule.cs` | 1 | 0 | stub (1 left) |
+| runtime | `inform7/runtime-module/Chapter 2/Emit Code.w` | `Runtime/Chapter2/EmitCode.cs` | 34 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Interventions.w` | `Runtime/Chapter2/Interventions.cs` | 3 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Shared Variables.w` | `Runtime/Chapter2/SharedVariables.cs` | 1 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Default Values.w` | `Runtime/Chapter2/DefaultValues.cs` | 6 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Equality Schemas.w` | `Runtime/Chapter2/EqualitySchemas.cs` | 1 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Showme Command.w` | `Runtime/Chapter2/ShowmeCommand.cs` | 9 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Here, Nowhere and Everywhere.w` | `Runtime/Chapter2/HereNowhereAndEverywhere.cs` | 3 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 2/Index Extensions.w` | `Runtime/Chapter2/IndexExtensions.cs` | 2 | 0 | ported |
+| runtime | `inform7/runtime-module/Chapter 3/Generic Module.w` | `Runtime/Chapter3/GenericModule.cs` | 1 | 0 | ported |
 | runtime | `inform7/runtime-module/Chapter 4/Enclosures.w` | `Runtime/Chapter4/Enclosures.cs` | 2 | 0 | stub (2 left) |
 | runtime | `inform7/runtime-module/Chapter 4/List Literals.w` | `Runtime/Chapter4/ListLiterals.cs` | 9 | 0 | stub (9 left) |
 | runtime | `inform7/runtime-module/Chapter 4/Text Literals.w` | `Runtime/Chapter4/TextLiterals.cs` | 9 | 0 | stub (9 left) |
@@ -309,8 +309,8 @@ The Status column counts the stubs left in each file. Recompute it with `dotnet 
 | if | `inform7/if-module/Chapter 4/Parse Clauses.w` | `If/Chapter4/ParseClauses.cs` | 4 | 5 | stub (9 left) |
 | if | `inform7/if-module/Chapter 6/Dialogue Relations.w` | `If/Chapter6/DialogueRelations.cs` | 5 | 0 | stub (5 left) |
 | multimedia | `inform7/multimedia-module/Chapter 2/Resource Finder.w` | `Multimedia/Chapter2/ResourceFinder.cs` | 3 | 0 | stub (3 left) |
-| values | `inform7/values-module/Chapter 3/Parsing Literals.w` | `Values/Chapter3/ParsingLiterals.cs` | 0 | 6 | stub (6 left) |
-| values | `inform7/values-module/Chapter 3/Literal Version Numbers.w` | `Values/Chapter3/LiteralVersionNumbers.cs` | 0 | 1 | stub (1 left) |
+| values | `inform7/values-module/Chapter 3/Parsing Literals.w` | `Values/Chapter3/ParsingLiterals.cs` | 0 | 6 | ported |
+| values | `inform7/values-module/Chapter 3/Literal Version Numbers.w` | `Values/Chapter3/LiteralVersionNumbers.cs` | 0 | 1 | ported |
 
 ## Callbacks
 

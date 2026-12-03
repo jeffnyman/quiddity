@@ -31,19 +31,105 @@ public sealed partial class AssertionsModule
     public const int EnclosureRelationName = 22; // ENCLOSURE_RELATION_NAME
     public const int RoomContainmentRelationName = 23; // ROOM_CONTAINMENT_RELATION_NAME
     public const int DialogueContainmentRelationName = 24; // DIALOGUE_CONTAINMENT_RELATION_NAME
+
+    /// <summary>The special meaning functions handed to the linguistics module, one per method.</summary>
+    internal Dictionary<System.Reflection.MethodInfo, SpecialMeaningFn> SmfDelegates { get; } = [];
 }
+
+/// <summary>The shape of the compiler's special meaning functions (upstream's <c>*_SMF</c>).</summary>
+public delegate int CompilerSmf(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs);
 
 public sealed partial class AssertionsNonterminals
 {
-    private int BootstrapVerbC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w) =>
-        throw Seam.NotPorted("bootstrap_verb_NTMC");
+    private int BootstrapVerbC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)
+    {
+        x = r[0];
+        return 1;
+    }
 
-    private int RelationNamesC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w) =>
-        throw Seam.NotPorted("relation_names_NTMC");
+    private int RelationNamesC(ref int x, ref object? xp, int[] r, object?[] rp, Wording[] fw, Wording w)
+    {
+        x = r[0];
+        return 1;
+    }
 }
 
 public static partial class BootVerbs
 {
-    public static void MakeBuiltIn(CompilerModule cm) =>
-        throw Seam.NotPorted("BootVerbs__make_built_in");
+    /// <summary>
+    /// The linguistics module's form of a special meaning function. Upstream compares
+    /// these by address (<c>SpecialMeanings::is</c>), so each function of the compiler
+    /// is given exactly one delegate, made the first time it is asked for.
+    /// </summary>
+    public static SpecialMeaningFn Smf(CompilerModule cm, CompilerSmf f)
+    {
+        var d = cm.Assertions.SmfDelegates;
+        if (!d.TryGetValue(f.Method, out var fn))
+        {
+            fn = (task, v, nps) => f(cm, task, v, nps);
+            d[f.Method] = fn;
+        }
+        return fn;
+    }
+
+    /// <summary>Upstream's <c>SpecialMeanings::declare</c> with a function of the compiler.</summary>
+    public static SpecialMeaningHolder Declare(CompilerModule cm, CompilerSmf f, string name, int p) =>
+        SpecialMeanings.Declare(cm.Linguistics, Smf(cm, f), Str.Literal(name), p);
+
+    public static void MakeBuiltIn(CompilerModule cm)
+    {
+        Verb toMean;
+        SpecialMeaningHolder meaningOfMean;
+        // Declare the special meanings
+        Declare(cm, RelationRequests.NewRelationSMF, "new-relation", 1);
+        Declare(cm, RulePlacement.SubstitutesForSMF, "rule-substitutes-for", 1);
+        Declare(cm, RulePlacement.DoesNothingSMF, "rule-does-nothing", 1);
+        Declare(cm, RulePlacement.DoesNothingIfSMF, "rule-does-nothing-if", 1);
+        Declare(cm, RulePlacement.DoesNothingUnlessSMF, "rule-does-nothing-unless", 1);
+        Declare(cm, Translations.TranslatesIntoUnicodeAsSMF, "translates-into-unicode", 1);
+        Declare(cm, Translations.TranslatesIntoInterAsSMF, "translates-into-i6", 1);
+        Declare(cm, Translations.DefinedByInterAsSMF, "defined-by-inter", 1);
+        Declare(cm, Translations.AccessibleToInterAsSMF, "accessible-to-inter", 1);
+        Declare(cm, Translations.TranslatesIntoLanguageAsSMF, "translates-into-language", 1);
+
+        Declare(cm, TestRequests.TestWithSMF, "test-with", 1);
+
+        Declare(cm, NewVerbRequests.NewVerbSMF, "new-verb", 2);
+        Declare(cm, Plurals.PluralSMF, "new-plural", 2);
+        Declare(cm, ActivityRequests.NewActivitySMF, "new-activity", 2);
+        Declare(cm, NewAdjectiveRequests.NewAdjectiveSMF, "new-adjective", 2);
+        Declare(cm, NewPropertyRequests.EitherSMF, "new-either-or", 2);
+        Declare(cm, DefineByTable.DefinedBySMF, "defined-by-table", 2);
+        Declare(cm, RulePlacement.ListedInSMF, "rule-listed-in", 2);
+        Declare(cm, NewPropertyRequests.OptionalEitherSMF, "can-be", 2);
+
+        meaningOfMean = Declare(cm, NewVerbRequests.VerbMeansSMF, "verb-means", 3);
+
+        Declare(cm, LPRequests.SpecifiesSMF, "specifies-notation", 4);
+        Declare(cm, NewUseOptions.UseTranslatesAsSMF, "use-translates", 4);
+        Declare(cm, UseOptions.UseSMF, "use", 4);
+        Declare(cm, SentencesDLRs.IncludeInSMF, "include-in", 4);
+        Declare(cm, SentencesDLRs.OmitFromSMF, "omit-from", 4);
+        Declare(cm, LicenceDeclaration.LicenceSMF, "declares-licence", 4);
+
+        PluginCalls.MakeSpecialMeanings(cm);
+
+        // Create the verbs to be and to mean
+        var nt = cm.Assertions.Nonterminals.BootstrapVerb;
+        var infinitive = PreformUtilities.WordingOf(nt, 0);
+        var vc = Conjugation.Conjugate(cm.Inflections, infinitive, DefaultLanguage.Get(cm.Inflections, null));
+        var toBe = Verbs.NewVerb(cm.Linguistics, vc, true);
+        vc.VcConjugates = toBe;
+        VerbUsages.RegisterAllUsagesOfVerb(cm.Linguistics, toBe, false, 2, null);
+
+        infinitive = PreformUtilities.WordingOf(nt, 1);
+        vc = Conjugation.Conjugate(cm.Inflections, infinitive, DefaultLanguage.Get(cm.Inflections, null));
+        toMean = Verbs.NewVerb(cm.Linguistics, vc, false);
+        vc.VcConjugates = toMean;
+        VerbUsages.RegisterAllUsagesOfVerb(cm.Linguistics, toMean, false, 3, null);
+
+        // Give the verb to mean its special meaning
+        if (toMean is null || meaningOfMean is null) InternalErrorException.Raise("could not make to mean");
+        Verbs.AddForm(cm.Linguistics, toMean, null, null, VerbMeanings.Special(cm.Linguistics, meaningOfMean), Verbs.SvoFsBit);
+    }
 }

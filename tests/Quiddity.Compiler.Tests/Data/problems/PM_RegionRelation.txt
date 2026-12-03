@@ -1,0 +1,19 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 15 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_KindsIncompatible
+  >--> You wrote 'The Prairie is carrying the Great Outdoors' (source text, line 3),
+    but that seems to contradict 'The Great Outdoors and the Prairie are
+    regions' (source text, line 1), as a person and a region are incompatible.
+    (If a person were a kind of a region or vice versa there'd be no problem,
+    but they aren't.)
+Problem__ PM_RegionRelation
+  >--> You wrote 'The Prairie is carrying the Great Outdoors' (source text, line 3):
+    but regions can only contain rooms, and have no other relationships.
+--- exit 1
+--- last phase
+Phase V ... Second pass through major nodes

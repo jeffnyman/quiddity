@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 9 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_MisplacedRulebookOutcome2
+  >--> You wrote 'it is unlikely' (source text, line 4), but this is a rulebook
+    outcome which can only be used within rulebooks which recognise it. You've
+    used it in a definition which isn't for use in rulebooks at all, so it must
+    be wrong here.
+--- exit 1
+--- last phase
+Phase XIII ... Generating inter (3)

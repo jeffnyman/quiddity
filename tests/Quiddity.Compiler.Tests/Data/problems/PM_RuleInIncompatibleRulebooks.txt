@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 77 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_RuleInIncompatibleRulebooks
+  >--> You've asked to put the rule 'foo rule' into the rulebook 'dramatic' (source
+    text, line 9), which is based on a number and produces a time; but it was
+    originally written to go into a rulebook of a different kind, 'carry out
+    dropping' (source text, line 1), which is based on an action name and
+    produces nothing. Because those kinds are different, 'foo rule' can't go
+    into 'dramatic' (source text, line 9).
+--- exit 1
+--- last phase
+Phase X ... Phrases and rules

@@ -76,7 +76,7 @@ public static partial class BibliographicData
     public static WideText SeriesName(CompilerModule cm) =>
         throw Seam.NotPorted("BibliographicData__series_name");
 
-    public static int EpisodeSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int EpisodeSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("BibliographicData__episode_SMF");
 
     public static int BibliographicNewVariableNotify(CompilerModule cm, NonlocalVariable? q) =>

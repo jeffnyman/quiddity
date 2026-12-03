@@ -18,9 +18,28 @@ public sealed partial class ImperativeModule
 
 public sealed partial class ImperativeModule
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("ImperativeModule__start");
+    public static void Start(CompilerModule cm)
+    {
+        cm.Foundation.Writers.RegisterWriter('L', (stream, format, data) => LocalVariables.Writer(cm, stream, format, data));
+        AssertionsModule.Logger<ParseNode>(cm, 'E', InvocationLists.Log);
+        AssertionsModule.Logger<ParseNode>(cm, 'e', Invocations.Log);
+        AssertionsModule.Logger<IdTypeData>(cm, 'h', IDTypeData.Log);
+        AssertionsModule.Logger<LocalVariable>(cm, 'k', LocalVariables.Log);
+        AssertionsModule.Logger<IdBody>(cm, 'R', ImperativeDefinitions.LogBody);
+        // Upstream names a memory reason here; Quiddity keeps no memory report.
+        var log = cm.Foundation.DebuggingLog;
+        log.DeclareAspect(DescriptionCompilationDa, "description compilation", false, false);
+        log.DeclareAspect(ExpressionsDa, "expressions", false, false);
+        log.DeclareAspect(LocalVariablesDa, "local variables", false, false);
+        log.DeclareAspect(PhraseComparisonsDa, "phrase comparisons", false, false);
+        log.DeclareAspect(PhraseCompilationDa, "phrase compilation", false, false);
+        log.DeclareAspect(PhraseCreationsDa, "phrase creations", false, false);
+        log.DeclareAspect(PhraseRegistrationDa, "phrase registration", false, false);
+    }
 
-    public static void End(CompilerModule cm) =>
-        throw Seam.NotPorted("ImperativeModule__end");
+    public static void End(CompilerModule cm)
+    {
+    }
+
+
 }

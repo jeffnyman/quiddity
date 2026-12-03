@@ -98,7 +98,7 @@ public static partial class ActionsPlugin
     public static int MakeSpecialMeanings(CompilerModule cm) =>
         throw Seam.NotPorted("ActionsPlugin__make_special_meanings");
 
-    public static int NewActionSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int NewActionSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("ActionsPlugin__new_action_SMF");
 
     public static void ClearClauses(CompilerModule cm) =>

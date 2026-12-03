@@ -1,0 +1,9 @@
+Problem: PM_WrongEnd
+
+The NI School for Typing is a room. The typewriter is in the School.
+
+When play begins:
+	if in darkness
+	begin;
+		say "It's very dark.";
+	end while.

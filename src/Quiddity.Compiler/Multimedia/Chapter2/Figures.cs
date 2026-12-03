@@ -53,7 +53,7 @@ public static partial class Figures
     public static int MakeSpecialMeanings(CompilerModule cm) =>
         throw Seam.NotPorted("Figures__make_special_meanings");
 
-    public static int NewFigureSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int NewFigureSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("Figures__new_figure_SMF");
 
     public static void RegisterFigure(CompilerModule cm, Wording W, Wording FN) =>

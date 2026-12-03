@@ -109,7 +109,7 @@ public static partial class Understand
     public static void Visit(CompilerModule cm, ParseNode? p) =>
         throw Seam.NotPorted("Understand__visit");
 
-    public static int UnderstandAsSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int UnderstandAsSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("Understand__understand_as_SMF");
 
     public static UnderstandingItem? TextItem(CompilerModule cm, Wording W) =>

@@ -1,0 +1,15 @@
+Inform 7 v10.1.0 has started.
+I've now read your source text, which is 12 words long.
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+I've also read English Language by Graham Nelson, which is 2328 words long.
+I've also read Standard Rules by Graham Nelson, which is 32113 words long.
+Problem__ PM_IncompatibleConstantListEntry
+  >--> The constant list '"fish", 21' (source text, line 13) contains an entry
+    '21' whose kind is 'a number', but that's not compatible with the kind I
+    had established from looking at earlier entries ('a text').
+    I was trying to match this phrase:
+      let (l - a new name) be ({ "fish" , 21 } - value) 
+    I recognised:
+    { "fish" , 21 } = a list of nothing
+    The name 'l' doesn't yet exist.
+Inform 7 has finished.

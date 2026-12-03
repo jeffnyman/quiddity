@@ -13,12 +13,44 @@ public sealed partial class KnowledgeModule
 
 public static partial class OrderingInstances
 {
-    public static void Begin(CompilerModule cm) =>
-        throw Seam.NotPorted("OrderingInstances__begin");
+    /// <summary>Upstream's <c>FIRST_IN_INSTANCE_ORDERING</c>.</summary>
+    public static Instance? FirstInInstanceOrdering(CompilerModule cm) => cm.Knowledge.FirstInstanceInList;
 
-    public static void PlaceNext(CompilerModule cm, Instance? I) =>
-        throw Seam.NotPorted("OrderingInstances__place_next");
+    /// <summary>Upstream's <c>NEXT_IN_INSTANCE_ORDERING(I)</c>.</summary>
+    public static Instance? NextInInstanceOrdering(CompilerModule cm, Instance I) =>
+        cm.Knowledge.NextInstanceInCurrentList![I.AllocationId];
 
-    public static void ObjectsInDefinitionSequence(CompilerModule cm) =>
-        throw Seam.NotPorted("OrderingInstances__objects_in_definition_sequence");
+    /// <summary>Upstream's <c>LOOP_THROUGH_INSTANCE_ORDERING(I)</c>.</summary>
+    public static IEnumerable<Instance> LoopThroughInstanceOrdering(CompilerModule cm)
+    {
+        for (var I = FirstInInstanceOrdering(cm); I is not null; I = NextInInstanceOrdering(cm, I))
+            yield return I;
+    }
+
+    public static void Begin(CompilerModule cm)
+    {
+        var k = cm.Knowledge;
+        var nc = cm.Foundation.Memory.NumberCreated<Instance>();
+        k.NextInstanceInCurrentList ??= new Instance?[nc];
+        for (var i = 0; i < nc; i++) k.NextInstanceInCurrentList[i] = null;
+        k.FirstInstanceInList = null;
+        k.LastInstanceInList = null;
+    }
+
+    public static void PlaceNext(CompilerModule cm, Instance? I)
+    {
+        var k = cm.Knowledge;
+        if (k.LastInstanceInList is null)
+            k.FirstInstanceInList = I;
+        else
+            k.NextInstanceInCurrentList![k.LastInstanceInList.AllocationId] = I;
+        k.LastInstanceInList = I;
+    }
+
+    public static void ObjectsInDefinitionSequence(CompilerModule cm)
+    {
+        Begin(cm);
+        foreach (var I in Instances.LoopOverInstances(cm, cm.Kinds.KObject))
+            PlaceNext(cm, I);
+    }
 }

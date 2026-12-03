@@ -2,6 +2,9 @@
 // Copyright (c) Graham Nelson. Licensed under the Artistic License 2.0.
 // Modified for Quiddity; see CHANGES-FROM-UPSTREAM.md.
 
+using KindsK = Quiddity.Kinds.Kinds;
+using PM = Quiddity.Problems.Problems;
+
 namespace Quiddity.Compiler.Knowledge;
 
 /// <summary>Upstream's <c>value_property_data</c>.</summary>
@@ -16,45 +19,177 @@ public sealed class ValuePropertyData : Allocated
 
 public static partial class ValueProperties
 {
-    public static ValuePropertyData? NewValueData(CompilerModule cm, Property? prn) =>
-        throw Seam.NotPorted("ValueProperties__new_value_data");
+    private const string Section = "Chapter 3/Valued Properties.w";
 
-    public static Property? Obtain(CompilerModule cm, Wording W) =>
-        throw Seam.NotPorted("ValueProperties__obtain");
+    public static ValuePropertyData? NewValueData(CompilerModule cm, Property? prn)
+    {
+        var vod = cm.Foundation.Memory.Create<ValuePropertyData>();
+        vod.PropertyValueKind = null;
+        vod.SettingBp = null;
+        vod.NameCoincidesWithKind = 0;
+        vod.AsConditionOfSubject = null;
+        vod.RelationWhoseStateThisStores = null;
+        return vod;
+    }
 
-    public static Property? ObtainWithinKind(CompilerModule cm, Wording W, Kind? K) =>
-        throw Seam.NotPorted("ValueProperties__obtain_within_kind");
+    public static Property? Obtain(CompilerModule cm, Wording W) => Properties.Obtain(cm, W, 1);
 
-    public static Property? NewNameless(CompilerModule cm, TextStream? interIdentifier, Kind? K) =>
-        throw Seam.NotPorted("ValueProperties__new_nameless");
+    private static void BadKovProblem(CompilerModule cm) =>
+        StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
+            KnowledgeSigils.P("PM_BadKOVForRelationProperty", Section, 69),
+            "that property already exists and contains a kind of value incompatible " +
+            "with what we need here",
+            "so you will need to give it a different name.");
 
-    public static Property? NewNamelessUsing(CompilerModule cm, Kind? K, PackageRequest? R, InterName? @using) =>
-        throw Seam.NotPorted("ValueProperties__new_nameless_using");
+    public static Property? ObtainWithinKind(CompilerModule cm, Wording W, Kind? K)
+    {
+        Property? prn;
+        if (K is null) K = cm.Kinds.KObject;
+        K = KindsK.Weaken(cm.Kinds, K, cm.Kinds.KObject);
+        if (cm.Words.Preform.ParseNtAgainstWordRange(cm.Knowledge.Nonterminals.PropertyName, W) != 0)
+        {
+            prn = (Property?)cm.Words.Nonterminals.MostRecentResultP;
+            if (prn!.ValueData is null) { BadKovProblem(cm); return null; }
+            var existingKind = prn.ValueData.PropertyValueKind;
+            switch (KindsK.Compatible(cm.Kinds, K, existingKind))
+            {
+                case KindsK.SometimesMatch:
+                    if (KindsK.Compatible(cm.Kinds, existingKind, K) != KindsK.AlwaysMatch)
+                    {
+                        BadKovProblem(cm);
+                        return null;
+                    }
+                    prn.ValueData.PropertyValueKind = K;
+                    break;
+                case KindsK.NeverMatch:
+                    BadKovProblem(cm);
+                    return null;
+            }
+        }
+        else
+        {
+            prn = Properties.Obtain(cm, W, 1);
+            prn!.ValueData!.PropertyValueKind = K;
+        }
+        return prn;
+    }
 
-    public static void MakeSettingBp(CompilerModule cm, Property? prn, Wording W) =>
-        throw Seam.NotPorted("ValueProperties__make_setting_bp");
+    private static void MakeNamelessIntoInterLevelOnly(CompilerModule cm, Property? prn, Kind? K)
+    {
+        RTProperties.DontShowInIndex(cm, prn);
+        prn!.ValueData!.PropertyValueKind = K;
+        prn.ValueData.SettingBp = SettingPropertyRelations.MakeSetNamelessPropertyBP(cm, prn);
+        prn.InterLevelOnly = 1;
+    }
 
-    public static BinaryPredicate? GetSettingBp(CompilerModule cm, Property? prn) =>
-        throw Seam.NotPorted("ValueProperties__get_setting_bp");
+    public static Property? NewNameless(CompilerModule cm, TextStream? interIdentifier, Kind? K)
+    {
+        if (K is null) InternalErrorException.Raise("new nameless property without kind");
+        var prn = Properties.Create(cm, Wordings.EmptyWording,
+            Hierarchy.CompletionPackage(cm, RuntimeModule.PropertiesHap), null, 0, interIdentifier);
+        RTProperties.DontShowInIndex(cm, prn);
+        MakeNamelessIntoInterLevelOnly(cm, prn, K);
+        return prn;
+    }
 
-    public static Kind? Kind(CompilerModule cm, Property? prn) =>
-        throw Seam.NotPorted("ValueProperties__kind");
+    public static Property? NewNamelessUsing(CompilerModule cm, Kind? K, PackageRequest? R, InterName? @using)
+    {
+        if (K is null) InternalErrorException.Raise("new nameless property without kind");
+        var PR = Hierarchy.PackageWithin(cm, RuntimeModule.KindPropertiesHap, R);
+        var prn = Properties.Create(cm, Wordings.EmptyWording, PR, @using, 0, InterNames.ToText(@using));
+        MakeNamelessIntoInterLevelOnly(cm, prn, K);
+        return prn;
+    }
 
-    public static void SetKind(CompilerModule cm, Property? prn, Kind? K) =>
-        throw Seam.NotPorted("ValueProperties__set_kind");
+    public static void MakeSettingBp(CompilerModule cm, Property? prn, Wording W)
+    {
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        var bp = SettingPropertyRelations.FindSetPropertyBP(cm, W);
+        if (bp is null) bp = SettingPropertyRelations.MakeSetPropertyBP(cm, W);
+        SettingPropertyRelations.FixPropertyBp(cm, bp);
+        SettingPropertyRelations.FixPropertyBp(cm, BinaryPredicates.GetReversal(cm.Calculus, bp));
+        prn!.ValueData!.SettingBp = bp;
+    }
 
-    public static void MakeCoincideWithKind(CompilerModule cm, Property? prn, Kind? K) =>
-        throw Seam.NotPorted("ValueProperties__make_coincide_with_kind");
+    public static BinaryPredicate? GetSettingBp(CompilerModule cm, Property? prn)
+    {
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        return prn!.ValueData!.SettingBp;
+    }
 
-    public static int CoincidesWithKind(CompilerModule cm, Property? prn) =>
-        throw Seam.NotPorted("ValueProperties__coincides_with_kind");
+    public static Kind? Kind(CompilerModule cm, Property? prn)
+    {
+        if (prn is null || prn.EitherOrData is not null) return null;
+        return prn.ValueData!.PropertyValueKind;
+    }
 
-    public static void SetStoredRelation(CompilerModule cm, Property? prn, BinaryPredicate? bp) =>
-        throw Seam.NotPorted("ValueProperties__set_stored_relation");
+    public static void SetKind(CompilerModule cm, Property? prn, Kind? K)
+    {
+        if (K is null) InternalErrorException.Raise("tried to set null kind");
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        if (!KindsBehaviour.Definite(cm.Kinds, K) && RTProperties.CanBeCompiled(cm, prn) != 0)
+        {
+            PM.QuoteWording(cm.Problems, 1, prn!.Name);
+            CoreProblems.QuoteKind(cm, 2, K);
+            StandardProblems.HandmadeProblem(cm.Problems, Task.SyntaxTree(cm),
+                KnowledgeSigils.P("PM_PropertyIndefinite", Section, 150));
+            if (cm.Syntax.CurrentSentence is not null)
+            {
+                PM.QuoteSource(cm.Problems, 3, cm.Syntax.CurrentSentence);
+                PM.IssueProblemSegment(cm.Problems,
+                    "In the sentence %3, I am unable to create the property '%1', because " +
+                    "it has too vague a kind ('%2'). I need to know exactly what kind of " +
+                    "value goes into each property: for instance, it's not enough to say " +
+                    "'A door has a list of values called the access list', because I don't " +
+                    "know what the entries in this list would have to be - 'A door has a " +
+                    "list of people called the access list' would be better.");
+            }
+            else
+            {
+                PM.IssueProblemSegment(cm.Problems,
+                    "I am unable to create the property '%1', because it has too vague " +
+                    "a kind ('%2'). I need to know exactly what kind of value goes into each " +
+                    "property: for instance, it's not enough to say 'A door has a list of " +
+                    "values called the access list', because I don't know what the entries " +
+                    "in this list would have to be - 'A door has a list of people called the " +
+                    "access list' would be better.");
+            }
+            PM.IssueProblemEnd(cm.Problems);
+        }
+        prn!.ValueData!.PropertyValueKind = K;
+    }
 
-    public static BinaryPredicate? GetStoredRelation(CompilerModule cm, Property? prn) =>
-        throw Seam.NotPorted("ValueProperties__get_stored_relation");
+    public static void MakeCoincideWithKind(CompilerModule cm, Property? prn, Kind? K)
+    {
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        SetKind(cm, prn, K);
+        if (KindsK.Eq(K, cm.Kinds.KGrammaticalGender)) cm.Knowledge.PGrammaticalGender = prn;
+        prn!.ValueData!.NameCoincidesWithKind = 1;
+        if (Properties.CanNameCoincideWithKind(cm, K) != 0)
+            Instances.MakeKindCoincident(cm, K, prn);
+    }
 
-    public static void Assert(CompilerModule cm, Property? prn, InferenceSubject? owner, ParseNode? val, int certainty) =>
-        throw Seam.NotPorted("ValueProperties__assert");
+    public static int CoincidesWithKind(CompilerModule cm, Property? prn)
+    {
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        return prn!.ValueData!.NameCoincidesWithKind;
+    }
+
+    public static void SetStoredRelation(CompilerModule cm, Property? prn, BinaryPredicate? bp)
+    {
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        prn!.ValueData!.RelationWhoseStateThisStores = bp;
+    }
+
+    public static BinaryPredicate? GetStoredRelation(CompilerModule cm, Property? prn)
+    {
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        return prn!.ValueData!.RelationWhoseStateThisStores;
+    }
+
+    public static void Assert(CompilerModule cm, Property? prn, InferenceSubject? owner, ParseNode? val, int certainty)
+    {
+        var prop = PropositionsAbstract.ToSetProperty(cm, prn, val);
+        Knowledge.Assert.TrueAbout(cm, prop, owner, certainty);
+    }
 }

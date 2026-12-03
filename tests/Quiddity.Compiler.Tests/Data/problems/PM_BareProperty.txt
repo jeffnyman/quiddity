@@ -1,0 +1,16 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 23 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_BareProperty
+  >--> You wrote 'A foo has a number' (source text, line 3): but this would
+    create a property called 'number' or 'text', and although bare names of
+    kinds are usually allowed as properties, these aren't. Instead, try '...
+    has a number called position.' or something like that, to give the property
+    a name.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

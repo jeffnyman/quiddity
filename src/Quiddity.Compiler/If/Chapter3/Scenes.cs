@@ -141,10 +141,10 @@ public static partial class Scenes
     public static int MakeSpecialMeanings(CompilerModule cm) =>
         throw Seam.NotPorted("Scenes__make_special_meanings");
 
-    public static int BeginsWhenSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int BeginsWhenSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("Scenes__begins_when_SMF");
 
-    public static int EndsWhenSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int EndsWhenSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("Scenes__ends_when_SMF");
 
     public static void NewSceneAnchor(CompilerModule cm, ParseNode? p, int phase, int givenEnd) =>

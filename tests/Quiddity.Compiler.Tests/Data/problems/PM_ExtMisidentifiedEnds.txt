@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 10 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+I've also read Extmisidentifiedends Extension by Araminta Intest, which is 15 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_ExtMisidentifiedEnds
+  >--> The extension Extmisidentifiedends Extension by Araminta Intest, which
+    your source text makes use of, seems to be malformed: its 'begins here'
+    sentence correctly identifies it, but then the 'ends here' sentence calls
+    it 'Soggy Dishcloths' instead. (They need to be a matching pair except that
+    the end does not name the author: for instance, 'Hocus Pocus by Jan
+    Ackerman begins here.' would match with 'Hocus Pocus ends here.')
+--- exit 1
+--- last phase

@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 29 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_Unknown
+  >--> In the sentence 'award arfle barfle gloop points' (source text, line 9),
+    I was expecting to read a number, but instead found some text that I
+    couldn't understand - 'arfle barfle gloop'.
+    I was trying to match this phrase:
+      award (arfle barfle gloop - number) points 
+    But I didn't recognise 'arfle barfle gloop'.
+--- exit 1
+--- last phase
+Phase XIII ... Generating inter (3)

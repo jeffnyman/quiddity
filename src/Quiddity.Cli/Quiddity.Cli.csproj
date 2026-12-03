@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>quiddity</AssemblyName>
+    <RootNamespace>Quiddity.Cli</RootNamespace>
+    <Description>Port of the inform7 compiler: from Inform source text to Inter, Inform 6 and C.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Compiler\Quiddity.Compiler.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,1341 @@
+== hierarchy locations
+HL 0: AdjustParagraphPoint fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 1: IssueTypecheckingRTP fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 2: AUXF_MAGIC_VALUE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 3: AUXF_STATUS_IS_CLOSED fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 4: CheckKindReturned fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 5: ClearParagraphing fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 6: CONSTANT_PACKED_TEXT_STORAGE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 7: CONSTANT_UNPACKED_TEXT_STORAGE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 8: CONSTANT_PERISHABLE_TEXT_STORAGE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 9: CopyPV fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 10: CopyPVIfExists fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 11: CreatePV fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 12: CreatePVOnStack fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 13: CubeRoot fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 14: DB_Rule fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 15: debug_rules fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 16: DebugProperty fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 17: DecimalNumber fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 18: DestroyPV fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 19: DestroyPVFromStack fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 20: DigitToValue fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 21: DivideParagraphPoint fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 22: DoNothing fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 23: DoubleHashSetRelationHandler fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 24: EMPTY_RULEBOOK fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 25: TheEmptyTable fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 26: EMPTY_TEXT_PACKED fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 27: EMPTY_TEXT_VALUE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 28: EmptyRelationHandler fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 29: ExistsTableLookUpCorr fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 30: ExistsTableLookUpEntry fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 31: ExistsTableRowCorr fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 32: FLOAT_NAN fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 33: FloatParse fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 34: FollowRulebook fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 35: formal_par0 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 36: formal_par1 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 37: formal_par2 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 38: formal_par3 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 39: formal_par4 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 40: formal_par5 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 41: formal_par6 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 42: formal_par7 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 43: formal_rv fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 44: GenerateRandomNumber fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 45: GProperty fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 46: HashListRelationHandler fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 47: I7SFRAME fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 48: IndexOfEnumVal fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 49: IntegerDivide fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 50: IntegerRemainder fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 51: IssueChangedRelationRTP fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 52: IssueAbstractRelationRTP fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 53: KindDefaultValue fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 54: latest_rule_result fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 55: LIST_ITEM_BASE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 56: LIST_ITEM_KOV_F fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 57: LIST_OF_TY_Desc fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 58: LIST_OF_TY_GetItem fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 59: LIST_OF_TY_GetLength fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 60: LIST_OF_TY_InsertItem fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 61: LIST_OF_TY_Say fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 62: LIST_OF_TY_SetLength fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 63: MStack fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 64: MstVO fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 65: MstVON fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 66: name fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 67: NextEnumVal fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 68: nothing fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 69: NUMBER_TY_Abs fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 70: NUMBER_TY_to_REAL_NUMBER_TY fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 71: OtoVRelRouteTo fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 72: PACKED_TEXT_STORAGE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 73: ParaContent fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 74: parameter_value fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 75: PrevEnumVal fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 76: PrintInBase fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 77: PrintOrRun fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 78: prior_named_list_gender fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 79: prior_named_list fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 80: prior_named_noun fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 81: property_loop_sign fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 82: property_to_be_totalled fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 83: RandomEnumVal fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 84: REAL_NUMBER_TY_Abs fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 85: REAL_NUMBER_TY_Approximate fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 86: REAL_NUMBER_TY_Compare fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 87: REAL_NUMBER_TY_Cube_Root fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 88: REAL_NUMBER_TY_Divide fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 89: REAL_NUMBER_TY_Minus fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 90: REAL_NUMBER_TY_Nan fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 91: REAL_NUMBER_TY_Negate fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 92: REAL_NUMBER_TY_Plus fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 93: REAL_NUMBER_TY_Pow fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 94: REAL_NUMBER_TY_Remainder fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 95: REAL_NUMBER_TY_Root fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 96: REAL_NUMBER_TY_Say fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 97: REAL_NUMBER_TY_Times fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 98: REAL_NUMBER_TY_to_NUMBER_TY fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 99: Relation_EmptyEquiv fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 100: Relation_EmptyOtoO fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 101: Relation_EmptyVtoV fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 102: Relation_RShowOtoO fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 103: Relation_ShowEquiv fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 104: Relation_ShowOtoO fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 105: Relation_ShowVtoV fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 106: RELATION_TY_EquivalenceAdjective fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 107: RELATION_TY_Name fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 108: RELATION_TY_OToOAdjective fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 109: RELATION_TY_OToVAdjective fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 110: RELATION_TY_SymmetricAdjective fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 111: RELATION_TY_VToOAdjective fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 112: RelationTest fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 113: RelFollowVector fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 114: RELS_EMPTY fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 115: RLANY_CAN_GET_X fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 116: RLANY_CAN_GET_Y fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 117: RLANY_GET_X fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 118: RLIST_ALL_X fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 119: RLIST_ALL_Y fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 120: RlnGetF fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 121: RoundOffValue fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 122: RR_STORAGE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 123: RulebookFails fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 124: RulebookParBreak fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 125: RulebookSucceeds fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 126: say__n fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 127: say__p fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 128: say__pc fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 129: SignedCompare fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 130: SquareRoot fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 131: StackFrameCreate fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 132: suppress_text_substitution fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 133: TABLE_NOVALUE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 134: TableLookUpCorr fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 135: TableLookUpEntry fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 136: TEXT_TY_Compare fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 137: TEXT_TY_ExpandIfPerishable fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 138: TEXT_TY_Say fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 139: TheEmptyTable fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 140: unicode_temp fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 141: VtoORelRouteTo fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 142: VtoVRelRouteTo fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 143: WritePVField fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 144: ArticleDescriptors fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 145: etype fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 146: nextbest_etype fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 147: NextWordStopped fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 148: NOTINCONTEXT_PE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 149: ParseTokenStopped fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 150: TryGivenObject fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 151: WordAddress fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 152: WordInProperty fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 153: WordLength fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 154: act_requester fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 155: action fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 156: ActionCurrentlyHappeningFlag fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 157: actor fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 158: actor_location fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 159: AllowInShowme fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 160: animate fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 161: c_style fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 162: component_child fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 163: component_parent fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 164: component_sibling fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 165: consult_from fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 166: consult_words fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 167: container fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 168: DA_Name fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 169: deadflag fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 170: debug_scenes fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 171: DetectPluralWord fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 172: DuringSceneMatching fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 173: ELEMENTARY_TT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 174: ENGLISH_BIT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 175: FoundEverywhere fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 176: GenericVerbSub fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 177: GetGNAOfObject fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 178: GPR_FAIL fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 179: GPR_NUMBER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 180: GPR_PREPOSITION fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 181: GPR_TT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 182: INDENT_BIT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 183: inp1 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 184: inp2 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 185: inventory_stage fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 186: keep_silent fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 187: location fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 188: LocationOf fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 189: LoopOverScope fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 190: los_rv fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 191: NEWLINE_BIT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 192: NOARTICLE_BIT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 193: noun fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 194: NUMBER_TY_to_TIME_TY fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 195: parsed_number fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 196: parser_action fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 197: parser_one fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 198: parser_trace fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 199: parser_two fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 200: ParserError fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 201: past_chronological_record fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 202: PlaceInScope fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 203: player fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 204: ##PluralFound fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 205: present_chronological_record fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 206: real_location fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 207: reason_the_action_failed fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 208: ResponseViaActivity fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 209: ROUTINE_FILTER_TT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 210: scene_ended fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 211: scene_endings fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 212: scene_latest_ending fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 213: scene_started fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 214: scene_status fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 215: scope_stage fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 216: SCOPE_TT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 217: second fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 218: short_name fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 219: special_word fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 220: STORED_ACTION_TY_Current fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 221: STORED_ACTION_TY_Try fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 222: story_complete fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 223: story_tense fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 224: supporter fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 225: suppress_scope_loops fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 226: TestActionBitmap fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 227: TestActivity fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 228: TestRegionalContainment fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 229: TestScope fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 230: TestStart fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 231: the_time fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 232: thedark fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 233: ##TheSame fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 234: TimesActionHasBeenHappening fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 235: TimesActionHasHappened fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 236: TryAction fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 237: TurnsActionHasBeenHappening fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 238: understand_as_mistake_number fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 239: WHEN_SCENE_BEGINS_RB fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 240: WHEN_SCENE_ENDS_RB fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 241: wn fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 242: PNToVP fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 243: PrintShortName fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 244: THEN1__WD fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 245: DirectorAddLiveSubjectList fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 246: DirectorAfterAction fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 247: DirectorBeatBeingPerformed fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 248: DirectorPerformBeatIfUnperformed fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=0 plug=1}
+HL 249: ActionCoding fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 250: ActionData fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 251: ActionHappened fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 252: AD_RECORDS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 253: CCOUNT_ACTION_NAME fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 254: DB_Action_Details fn=DB_Action_Details_fn datum= ptype= trans{to=DB_Action_Details uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 255: Activity_after_rulebooks fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 256: Activity_before_rulebooks fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 257: Activity_for_rulebooks fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 258: Activity_flags fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 259: activity_var_creators fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 260: TimedEventsTable fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 261: TimedEventTimesTable fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 262: PastActionsI6Routines fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 263: NO_PAST_TENSE_CONDS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 264: NO_PAST_TENSE_ACTIONS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 265: TestSinglePastState fn=test_fn datum= ptype= trans{to=TestSinglePastState uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 266: TableOfVerbs fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 267: TableOfDialogueBeats fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 268: TableOfDialogueLines fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 269: TableOfDialogueChoices fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 270: NO_DIALOGUE_BEATS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 271: NO_DIALOGUE_LINES fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 272: NO_DIALOGUE_CHOICES fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 273: ShowExtensionVersions fn=showextensionversions_fn datum= ptype= trans{to=ShowExtensionVersions uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 274: ShowFullExtensionVersions fn=showfullextensionversions_fn datum= ptype= trans{to=ShowFullExtensionVersions uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 275: ShowOneExtension fn=showoneextension_fn datum= ptype= trans{to=ShowOneExtension uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 276: ShowMeInstanceDetails fn=showmeinstancedetails_fn datum= ptype= trans{to=ShowMeInstanceDetails uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 277: DefaultValueFinder fn=defaultvaluefinder_fn datum= ptype= trans{to=DefaultValueFinder uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 278: I7_Kind_Name fn=printkindname_fn datum= ptype= trans{to=I7_Kind_Name uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 279: ShowMeKindDetails fn=showmekinddetails_fn datum= ptype= trans{to=ShowMeKindDetails uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 280: BASE_KIND_HWM fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 281: RUCKSACK_CLASS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 282: KindHierarchy fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 283: KindMetadata fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 284: ResourceIDsOfFigures fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 285: ResourceIDsOfSounds fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 286: NO_EXTERNAL_FILES fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 287: NO_INTERNAL_FILES fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 288: TableOfExternalFiles fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 289: TableOfInternalFiles fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 290: CCOUNT_PROPERTY fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 291: CreateDynamicRelations fn=creator_fn datum= ptype= trans{to=CreateDynamicRelations uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 292: CCOUNT_BINARY_PREDICATE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 293: IterateRelations fn=iterator_fn datum= ptype= trans{to=IterateRelations uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 294: RProperty fn=property_fn datum= ptype= trans{to=RProperty uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 295: NUMBER_RULEBOOKS_CREATED fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 296: rulebook_var_creators fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 297: MStack_GetRBVarCreator fn=slow_lookup_fn datum= ptype= trans{to=MStack_GetRBVarCreator uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 298: rulebooks_array fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 299: RulebookNames fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 300: RulePrintingRule fn=print_fn datum= ptype= trans{to=RulePrintingRule uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 301: ResponseTexts fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 302: NO_RESPONSES fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 303: ResponseDivisions fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 304: PrintResponse fn=print_fn datum= ptype= trans{to=PrintResponse uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 305: ShowSceneStatus fn=show_scene_status_fn datum= ptype= trans{to=ShowSceneStatus uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 306: DetectSceneChange fn=detect_scene_change_fn datum= ptype= trans{to=DetectSceneChange uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 307: PrintTableName fn=print_fn datum= ptype= trans{to=PrintTableName uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 308: TableOfTables fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 309: TB_Blanks fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 310: RANKING_TABLE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 311: TC_KOV fn=weak_kind_ID_of_column_entry_fn datum= ptype= trans{to=TC_KOV uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 312: TestScriptSub fn=TestScriptSub_fn datum= ptype= trans{to=TestScriptSub uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 313: NO_USE_OPTIONS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 314: TestUseOption fn=test_fn datum= ptype= trans{to=TestUseOption uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 315: PrintUseOption fn=print_fn datum= ptype= trans{to=PrintUseOption uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 316: USE_OPTION_VALUES fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 317: I7_VERSION_NUMBER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 318: I7_FULL_VERSION_NUMBER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 319: ^virtual_machine fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 320: ^virtual_machine_icon fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 321: ^language_elements_used fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 322: ^language_elements_not_used fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 323: ^memory_economy fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 324: ^max_indexed_figures fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 325: COPYRIGHT_LICENCE_TEXT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 326: undeclared
+HL 327: MEMORY_HEAP_SIZE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 328: LocalParking fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 329: RNG_SEED_AT_START_OF_PLAY fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 330: MAX_FRAME_SIZE_NEEDED fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 331: Submain fn=Submain_fn datum= ptype= trans{to=Submain uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 332: AfterActionHook fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 333: ^indexable fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 334: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 335: ^parts fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 336: ^part1 fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 337: ^part2 fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 338: ^part3 fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 339: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 340: ^level fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 341: ^indentation fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 342: ^word_count fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 343: ^summary fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 344: id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_heading encl=0 plug=0}
+HL 345: location fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rtp_source encl=0 plug=0}
+HL 346: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_debugging_aspect encl=0 plug=0}
+HL 347: ^used fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_debugging_aspect encl=0 plug=0}
+HL 348: ^category fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 349: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 350: ^title fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 351: ^author fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 352: ^version fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 353: ^credit fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 354: ^extra_credit fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 355: ^modesty fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 356: ^word_count fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 357: ^included_at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 358: ^included_by fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 359: ^auto_included fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 360: ^standard fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 361: extension_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_module encl=0 plug=0}
+HL 362: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 363: ^display_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 364: ^past_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 365: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 366: ^var_creator fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 367: ^debug_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 368: ^double_sharp fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 369: ^no_coding fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 370: ^out_of_world fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 371: ^requires_light fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 372: ^can_have_noun fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 373: ^can_have_second fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 374: ^noun_access fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 375: ^second_access fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 376: ^noun_kind fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 377: ^second_kind fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 378: ^check_rulebook fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 379: ^carry_out_rulebook fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 380: ^report_rulebook fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 381: ^index_heading fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 382: ^index_subheading fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 383: ^specification fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 384: ^description fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 385: action_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 386:  fn= datum= ptype= trans{to= uniq=0 gen=2/A// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 387: Wait fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 388:  fn= datum= ptype= trans{to= uniq=0 derive=0 impose=1} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 389:  fn= datum= ptype= trans{to= uniq=0 gen=3//##/ derive=1 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 390:  fn=perform_fn datum= ptype= trans{to= uniq=0 gen=3///Sub derive=1 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 391:  fn=debug_fn datum= ptype= trans{to= uniq=0 gen=3///Dbg derive=1 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 392: check_rb fn= datum= ptype=_rulebook trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 393: carry_out_rb fn= datum= ptype=_rulebook trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 394: report_rb fn= datum= ptype=_rulebook trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 395: var_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 396:  fn=stv_creator_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HL 397: ^line fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_cg_line encl=0 plug=0}
+HL 398: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_shared_variable encl=0 plug=0}
+HL 399: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_shared_variable encl=0 plug=0}
+HL 400: ^documentation fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_shared_variable encl=0 plug=0}
+HL 401: ^kind fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_shared_variable encl=0 plug=0}
+HL 402:  fn=nap_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_named_action_pattern encl=0 plug=0}
+HL 403: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_named_action_pattern encl=0 plug=0}
+HL 404: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_named_action_pattern encl=0 plug=0}
+HL 405: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_named_action_pattern_entry encl=0 plug=0}
+HL 406: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_named_action_pattern_entry encl=0 plug=0}
+HL 407: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 408: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 409: ^var_creator fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 410: ^before_rulebook fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 411: ^for_rulebook fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 412: ^after_rulebook fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 413: ^used_by_future fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 414: ^hide_in_debugging fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 415: ^index_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 416: ^documentation fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 417: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity_xref encl=0 plug=0}
+HL 418: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity_xref encl=0 plug=0}
+HL 419: activity_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 420:  fn= datum= ptype= trans{to= uniq=0 gen=2/V// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 421: before_rb fn= datum= ptype=_rulebook trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 422: for_rb fn= datum= ptype=_rulebook trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 423: after_rb fn= datum= ptype=_rulebook trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 424: ^empty fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 425: var_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 426:  fn=stv_creator_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HL 427: adjective fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_adjective encl=0 plug=0}
+HL 428: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_adjective encl=0 plug=0}
+HL 429: ^index_entry fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_adjective encl=0 plug=0}
+HL 430:  fn=measurement_fn datum= ptype= trans{to= uniq=0 gen=2/MADJ_Test// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_measurement encl=0 plug=0}
+HL 431:  fn=measurement_fn datum= ptype= trans{to= uniq=0 gen=2/ADJDEFN// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_adjective_phrase encl=0 plug=0}
+HL 432:  fn=task_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_adjective_task encl=0 plug=0}
+HL 433: UUID_ARRAY fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 434: Story fn= datum=Story_datum ptype= trans{to=Story uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 435: Headline fn= datum=Headline_datum ptype= trans{to=Headline uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 436: Story_Author fn= datum=Author_datum ptype= trans{to=Story_Author uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 437: Release fn= datum=Release_datum ptype= trans{to=Release uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 438: Serial fn= datum=Serial_datum ptype= trans{to=Serial uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 439: ^IFID fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 440: ^title fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 441: ^headline fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 442: ^genre fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 443: ^author fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 444: ^release fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 445: ^version fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 446: ^serial fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 447: ^language fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 448: ^description fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 449: ^licence fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 450: ^copyright fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 451: ^origin fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 452: ^rights fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 453: ^episode fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 454: ^series fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 455: ^year fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 456: ptc_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_past_condition encl=0 plug=0}
+HL 457: ^value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_past_condition encl=0 plug=0}
+HL 458:  fn=pcon_fn datum= ptype= trans{to= uniq=0 gen=2/PCONR// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_past_condition encl=0 plug=0}
+HL 459: ahc_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action_history_condition encl=0 plug=0}
+HL 460: ^value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action_history_condition encl=0 plug=0}
+HL 461:  fn=pap_fn datum= ptype= trans{to= uniq=0 gen=2/PAPR// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_action_history_condition encl=0 plug=0}
+HL 462: CV_MEANING fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 463: CV_MODAL fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 464: CV_NEG fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 465: CV_POS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 466: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_modal_verb encl=0 plug=0}
+HL 467: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_modal_verb encl=0 plug=0}
+HL 468: ^infinitive fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_modal_verb encl=0 plug=0}
+HL 469:  fn=conjugation_fn datum= ptype= trans{to= uniq=0 gen=2/ConjugateModalVerb// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_modal_verb encl=0 plug=0}
+HL 470: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 471: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 472: ^infinitive fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 473: ^meaning fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 474: ^meaningless fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 475: ^present fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 476: ^past fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 477: ^present_perfect fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 478: ^past_perfect fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 479:  fn=conjugation_fn datum= ptype= trans{to= uniq=0 gen=2/ConjugateVerb// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HL 480: ^verb_value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb_form encl=0 plug=0}
+HL 481: ^verb_sorting fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb_form encl=0 plug=0}
+HL 482:  fn=form_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_verb_form encl=0 plug=0}
+HL 483: undeclared
+HL 484: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_preposition encl=0 plug=0}
+HL 485: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_preposition encl=0 plug=0}
+HL 486:  fn=identifier_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_equation encl=0 plug=0}
+HL 487: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_equation encl=0 plug=0}
+HL 488: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_equation encl=0 plug=0}
+HL 489: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_equation encl=0 plug=0}
+HL 490: file fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_external_file encl=0 plug=0}
+HL 491: ifid fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_external_file encl=0 plug=0}
+HL 492:  fn=conditional_token_fn datum= ptype= trans{to= uniq=0 gen=2/Cond_Token// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_conditional_token encl=0 plug=0}
+HL 493: script fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_test encl=0 plug=0}
+HL 494: undeclared
+HL 495: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_test encl=0 plug=0}
+HL 496: ^length fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_test encl=0 plug=0}
+HL 497: requirements fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_test encl=0 plug=0}
+HL 498:  fn=mistake_fn datum= ptype= trans{to= uniq=0 gen=2/Mistake_Token// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mistake encl=0 plug=0}
+HL 499:  fn=filter_fn datum= ptype= trans{to= uniq=0 gen=2/Noun_Filter// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_noun_filter encl=0 plug=0}
+HL 500:  fn=parse_name_fn datum= ptype= trans{to= uniq=0 gen=2/parse_name// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_object_noun encl=0 plug=0}
+HL 501:  fn=filter_fn datum= ptype= trans{to= uniq=0 gen=2/Scope_Filter// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_scope_filter encl=0 plug=0}
+HL 502:  fn=slash_fn datum= ptype= trans{to= uniq=0 gen=2/SlashGPR// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_slash_token encl=0 plug=0}
+HL 503: REPARSE_CODE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 504: DICT_ENTRY_BYTES fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 505: DICT_WORD_SIZE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 506: VERB_DIRECTIVE_META fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 507: VERB_DIRECTIVE_NOUN_FILTER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 508: VERB_DIRECTIVE_SCOPE_FILTER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 509: VERB_DIRECTIVE_CREATURE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 510: VERB_DIRECTIVE_DIVIDER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 511: VERB_DIRECTIVE_HELD fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 512: VERB_DIRECTIVE_MULTI fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 513: VERB_DIRECTIVE_MULTIEXCEPT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 514: VERB_DIRECTIVE_MULTIHELD fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 515: VERB_DIRECTIVE_MULTIINSIDE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 516: VERB_DIRECTIVE_NOUN fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 517: VERB_DIRECTIVE_NUMBER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 518: VERB_DIRECTIVE_RESULT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 519: VERB_DIRECTIVE_REVERSE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 520: VERB_DIRECTIVE_SLASH fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 521: VERB_DIRECTIVE_SPECIAL fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 522: VERB_DIRECTIVE_TOPIC fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 523:  fn=name_array datum= ptype= trans{to= uniq=0 gen=2/name_array// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_object_noun encl=0 plug=0}
+HL 524:  fn= datum= ptype= trans{to= uniq=0 gen=2/GV_Grammar// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command encl=0 plug=0}
+HL 525: ##MistakeAction fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 526: MistakeActionSub fn=MistakeActionSub_fn datum= ptype= trans{to=MistakeActionSub uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 527: ^is_command fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 528: ^is_token fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 529: ^is_subject fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 530: ^is_value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 531: ^is_consult fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 532: ^is_property_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 533: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 534: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 535: ^command fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 536:  fn=either_or_GPR_fn datum= ptype= trans{to= uniq=0 gen=2/PRN_PN// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 537:  fn=parse_line_fn datum= ptype= trans{to= uniq=0 gen=2/GPR_Line// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 538:  fn=consult_fn datum= ptype= trans{to= uniq=0 gen=2/Consult_Grammar// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HL 539: NO_VERB_VERB_DEFINED fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_command encl=0 plug=0}
+HL 540: ^alias fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_cg_alias encl=0 plug=0}
+HL 541: line_ref fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_cg_line encl=0 plug=0}
+HL 542: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_cg_line encl=0 plug=0}
+HL 543: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_cg_line encl=0 plug=0}
+HL 544: ^action fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_cg_line encl=0 plug=0}
+HL 545: ^reversed fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_cg_line encl=0 plug=0}
+HL 546: ^true_verb fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_cg_line encl=0 plug=0}
+HL 547: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 548: ^declaration_order fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 549: ^printed_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 550: ^abbreviation fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 551: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 552: ^kind_set_at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 553: ^progenitor_set_at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 554: ^region_set_at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 555: ^value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 556: ^kind fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 557: ^kind_xref fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 558: ^index_kind fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 559: ^index_kind_chain fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 560: ^is_object fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 561: ^is_scene fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 562: ^is_entire_game fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 563: ^starts fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 564: ^starts_on_condition fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 565: ^starts_on_beat fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 566: ^ends_on_beat fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 567: ^recurs fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 568: ^never_ends fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 569: ^is_file fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 570: ^is_internal_file fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 571: ^file_value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 572: ^internal_file_format fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 573: ^resource_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 574: ^is_binary fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 575: ^file_owned fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 576: ^file_owned_by_other fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 577: ^file_owner fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 578: ^leafname fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 579: ^is_figure fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 580: ^resource_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 581: ^filename fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 582: ^is_sound fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 583: ^filename fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 584: ^resource_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 585: ^scene_status_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 586: ^scene_change_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 587: ^is_worn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 588: ^is_everywhere fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 589: ^is_a_part fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 590: ^is_yourself fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 591: ^is_benchmark_room fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 592: ^is_start_room fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 593: ^is_thing fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 594: ^is_supporter fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 595: ^is_person fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 596: ^is_room fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 597: ^is_door fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 598: ^spatial_depth fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 599: ^other_side fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 600: ^side_a fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 601: ^side_b fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 602: ^is_region fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 603: ^is_direction fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 604: ^opposite_direction fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 605: ^is_backdrop fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 606: ^backdrop_presences fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 607: ^region_enclosing fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 608: ^sibling fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 609: ^child fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 610: ^progenitor fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 611: ^incorp_sibling fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 612: ^incorp_child fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 613: ^map fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 614: ^usages fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 615: ^brief_inferences fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 616: ^specific_inferences fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 617: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_scene_end encl=0 plug=0}
+HL 618: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_scene_end encl=0 plug=0}
+HL 619: ^condition fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_scene_end encl=0 plug=0}
+HL 620: ^rulebook fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_scene_end encl=0 plug=0}
+HL 621: ^to fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_scene_connector encl=0 plug=0}
+HL 622: ^end fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_scene_connector encl=0 plug=0}
+HL 623: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_scene_connector encl=0 plug=0}
+HL 624: ^showme_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 625:  fn=showme_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 626: I fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 627: instance_alias fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 628:  fn=scene_status_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 629:  fn=scene_change_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 630:  fn=backdrop_found_in_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 631:  fn=region_found_in_fn datum= ptype= trans{to= uniq=0 gen=2/RFI_for_I// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 632:  fn=short_name_fn datum= ptype= trans{to= uniq=0 gen=2/SN_R// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 633:  fn=short_name_property_fn datum= ptype= trans{to= uniq=0 gen=2/SN_R_A// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 634:  fn=tsd_door_dir_fn datum= ptype= trans{to= uniq=0 gen=2/TSD_door_dir_value// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 635:  fn=tsd_door_to_fn datum= ptype= trans{to= uniq=0 gen=2/TSD_door_to_value// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 636: inline fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_inline_property encl=0 plug=0}
+HL 637:  fn= datum= ptype= trans{to= uniq=0 gen=2/DirectionObject// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 638: ^is_dialogue_beat fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 639: ^is_dialogue_line fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 640: ^is_dialogue_choice fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 641: ^beat_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 642: beat_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 643:  fn=available_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 644:  fn=relevant_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 645: structure fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 646: speakers fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 647: ^line_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 648: line_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 649:  fn=available_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 650:  fn=speaker_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 651:  fn=interlocutor_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 652:  fn=mentioning_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 653:  fn=action_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 654: ^choice_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 655: choice_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 656:  fn=available_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 657:  fn=action_match_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 658:  fn=performance_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HL 659: PLAYER_OBJECT_INIS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 660: START_OBJECT_INIS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 661: START_ROOM_INIS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 662: START_TIME_INIS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 663: START_BEAT_INIS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 664: DONE_INIS fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 665: No_Directions fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 666: Map_Storage fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 667: InitialSituation fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 668: file fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_internal_file encl=0 plug=0}
+HL 669: K_unchecked fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 670: K_unchecked_function fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 671: K_unchecked_list fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 672: K_int32 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 673: K_int2 fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 674: K_string fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 675: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 676: ^source_order fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 677: ^declaration_order fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 678: ^specification fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 679: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 680: ^object_class fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 681: ^printed_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 682: ^variance fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 683: ^index_singular fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 684: ^index_plural fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 685: ^showme_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 686: ^is_base fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 687: ^is_proper fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 688: ^is_quasinumerical fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 689: ^is_definite fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 690: ^is_object fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 691: ^index_superkind fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 692: ^is_subkind_of_object fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 693: ^has_block_values fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 694: ^weak_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 695: ^strong_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 696: ^print_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 697: ^cmp_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 698: ^create_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 699: ^cast_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 700: ^copy_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 701: ^copy_short_block_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 702: ^quick_copy_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 703: ^destroy_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 704: ^make_mutable_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 705: ^hash_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 706: ^short_block_size fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 707: ^long_block_size fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 708: ^long_block_size_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 709: ^serialise_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 710: ^unserialise_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 711: ^mkdef_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 712: ^domain_size fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 713: ^documentation fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 714: ^index_priority fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 715: ^superkind fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 716: ^rucksack_class fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 717: ^min_value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 718: ^max_value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 719: ^notation fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 720: ^dimensions fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 721: ^shaded_in_index fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 722: ^finite_domain fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 723: ^has_properties fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 724: ^understandable fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 725: ^index_default fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 726: ^instance_count fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 727: ^inferences fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 728: ^brief_inferences fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 729:  fn= datum= ptype= trans{to= uniq=0 derive=0 impose=1} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 730:  fn= datum= ptype= trans{to= uniq=0 derive=0 impose=1} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 731:  fn= datum= ptype= trans{to= uniq=0 derive=0 impose=1} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 732: FWMATRIX_SIZE fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 733: NUM_DOORS fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 734: NUM_ROOMS fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 735: ^enumeration_array fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 736: kind_ref fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 737:  fn=decrement_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 738:  fn=increment_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 739:  fn=print_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 740:  fn=print_fn datum= ptype= trans{to= uniq=0 gen=2/E// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 741:  fn=mkdef_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 742:  fn=ranger_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 743:  fn=indexing_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 744:  fn=default_closure_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 745:  fn=gpr_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 746:  fn=showme_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 747:  fn=instance_gpr_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 748: instance_list fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 749:  fn= datum= ptype= trans{to= uniq=0 gen=3///_First derive=1 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 750:  fn= datum= ptype= trans{to= uniq=0 gen=3///_Array derive=1 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 751:  fn= datum= ptype= trans{to= uniq=0 gen=3///_Next derive=1 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 752: IK1_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 753: IK2_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 754: IK3_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 755: IK4_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 756: IK5_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 757: IK6_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 758: IK7_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 759: IK8_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 760: IK9_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 761: IK10_Count fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 762:  fn= datum= ptype= trans{to= uniq=0 gen=3///_Count derive=1 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 763: inline fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_inline_property encl=0 plug=0}
+HL 764: ^conformed_to fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_conformance encl=0 plug=0}
+HL 765: ^default_value_needed fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_derived_kind encl=0 plug=0}
+HL 766: strong_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_derived_kind encl=0 plug=0}
+HL 767:  fn= datum= ptype= trans{to= uniq=0 gen=2/DK// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_derived_kind encl=0 plug=0}
+HL 768: default_value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_derived_kind encl=0 plug=0}
+HL 769:  fn= datum= ptype= trans{to= uniq=0 gen=2/K// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HL 770: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_multiplication_rule encl=0 plug=0}
+HL 771: ^left_operand fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_multiplication_rule encl=0 plug=0}
+HL 772: ^right_operand fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_multiplication_rule encl=0 plug=0}
+HL 773: ^result fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_multiplication_rule encl=0 plug=0}
+HL 774: ^left_operand_benchmark fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_multiplication_rule encl=0 plug=0}
+HL 775: ^right_operand_benchmark fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_multiplication_rule encl=0 plug=0}
+HL 776: ^result_benchmark fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_multiplication_rule encl=0 plug=0}
+HL 777:  fn=print_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_literal_pattern encl=0 plug=0}
+HL 778:  fn=parse_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_literal_pattern encl=0 plug=0}
+HL 779: ^from fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 780: ^to fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 781: ^dir fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 782: ^as_dir fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 783: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 784: ^scope_level fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 785: ^scope_instance fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 786: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 787: ^number fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 788: ^is_number fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 789: ^annotation fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 790: ^point_size fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 791: ^font fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 792: ^colour fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 793: ^offset fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 794: ^offset_from fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_mapping_hint encl=0 plug=0}
+HL 795: closure_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_closure encl=0 plug=0}
+HL 796: ^phrase_syntax fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_request encl=0 plug=0}
+HL 797: phrase_alias fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_closure encl=0 plug=0}
+HL 798:  fn=phrase_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_request encl=0 plug=0}
+HL 799: label_associated_storage fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_label_storage encl=0 plug=0}
+HL 800: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_phrasebook_super_heading encl=0 plug=0}
+HL 801: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_phrasebook_heading encl=0 plug=0}
+HL 802: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_phrasebook_entry encl=0 plug=0}
+HL 803: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_property encl=0 plug=0}
+HL 804: ^source_order fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_property encl=0 plug=0}
+HL 805: property_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_property encl=0 plug=0}
+HL 806:  fn= datum= ptype= trans{to= uniq=0 gen=2/P// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_property encl=0 plug=0}
+HL 807: RELS_ASSERT_FALSE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 808: RELS_ASSERT_TRUE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 809: RELS_EQUIVALENCE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 810: RELS_LIST fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 811: RELS_LOOKUP_ALL_X fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 812: RELS_LOOKUP_ALL_Y fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 813: RELS_LOOKUP_ANY fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 814: RELS_ROUTE_FIND_COUNT fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 815: RELS_ROUTE_FIND fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 816: RELS_SHOW fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 817: RELS_SYMMETRIC fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 818: RELS_TEST fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 819: RELS_X_UNIQUE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 820: RELS_Y_UNIQUE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 821: REL_BLOCK_HEADER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 822: TTF_sum fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 823: MEANINGLESS_RR fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 824: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 825: ^description fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 826: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 827: ^term0 fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 828: ^term1 fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 829: ^value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 830: ^creator fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 831: relation_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 832:  fn= datum= ptype= trans{to= uniq=0 gen=2/Rel_Record// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 833: as_constant fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 834: abilities fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 835: route_cache fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 836:  fn=handler_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 837:  fn=relation_initialiser_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 838:  fn=guard_f0_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 839:  fn=guard_f1_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 840:  fn=guard_test_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 841:  fn=guard_make_true_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 842:  fn=guard_make_false_iname datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 843:  fn=relation_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 844:  fn=creator_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relation encl=0 plug=0}
+HL 845: RBNO4_OUTCOME fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_outcome encl=0 plug=0}
+HL 846: RBNO3_OUTCOME fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_outcome encl=0 plug=0}
+HL 847: RBNO2_OUTCOME fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_outcome encl=0 plug=0}
+HL 848: RBNO1_OUTCOME fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_outcome encl=0 plug=0}
+HL 849: RBNO0_OUTCOME fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_outcome encl=0 plug=0}
+HL 850: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_outcome encl=0 plug=0}
+HL 851: outcome fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_outcome encl=0 plug=0}
+HL 852: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 853: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 854: ^printed_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 855: ^var_creator fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 856: ^index_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 857: ^run_fn fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 858: rulebook_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 859: translated_rulebook_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 860: ^focus fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 861:  fn=run_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 862:  fn=stv_creator_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 863: ^rule fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 864: ^tooltip fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 865: ^specificity fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 866: ^law fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 867: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 868: ^index_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 869: ^first_line fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 870: ^index_number fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 871: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 872: ^during fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 873: ^during_text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HL 874: ^action fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_relevant_action encl=0 plug=0}
+HL 875: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_placement encl=0 plug=0}
+HL 876: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_placement encl=0 plug=0}
+HL 877: ^automatically_generated fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 878: ^default_succeeds fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 879: ^default_fails fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HL 880: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_outcome encl=0 plug=0}
+HL 881: ^succeeds fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_outcome encl=0 plug=0}
+HL 882: ^fails fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_outcome encl=0 plug=0}
+HL 883: ^is_default fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rulebook_outcome encl=0 plug=0}
+HL 884: anchor fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 885: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 886: ^preamble fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 887: ^printed_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 888: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 889: ^value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 890: ^timed fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 891: ^timed_for fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 892: ^used_at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_timed_rule_trigger encl=0 plug=0}
+HL 893:  fn=shell_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 894:  fn=rule_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 895: exterior_rule fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 896:  fn=responder_fn datum= ptype= trans{to= uniq=0 gen=3///M derive=1 impose=0} req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HL 897: response_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_response encl=0 plug=0}
+HL 898: as_block_constant fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_response encl=0 plug=0}
+HL 899: response_local_parking fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_response encl=0 plug=0}
+HL 900:  fn=launcher datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_response encl=0 plug=0}
+HL 901: ^value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_response encl=0 plug=0}
+HL 902: ^rule fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_response encl=0 plug=0}
+HL 903: ^marker fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_response encl=0 plug=0}
+HL 904: ^index_text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_response encl=0 plug=0}
+HL 905: ^group fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_response encl=0 plug=0}
+HL 906: deferred_response_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_deferred_response encl=0 plug=0}
+HL 907: ^text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_applicability_condition encl=0 plug=0}
+HL 908: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_applicability_condition encl=0 plug=0}
+HL 909: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 910: ^printed_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 911: ^value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 912: ^ranking_table fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 913: ^rows fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 914: ^blank_rows fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 915: ^blank_rows_for_each fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 916: ^defines fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 917: ^defines_text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 918: ^defines_at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 919: table_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 920: table_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HL 921: column_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_column_usage encl=0 plug=0}
+HL 922: column_identity fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_column_usage encl=0 plug=0}
+HL 923: column_bits fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_column_usage encl=0 plug=0}
+HL 924: column_blanks fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_column_usage encl=0 plug=0}
+HL 925: ^column_blank_data fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_column_usage encl=0 plug=0}
+HL 926: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_contribution encl=0 plug=0}
+HL 927: table_column_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_column encl=0 plug=0}
+HL 928: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_column encl=0 plug=0}
+HL 929: ^contents fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_column encl=0 plug=0}
+HL 930: ^column_kind fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_table_column encl=0 plug=0}
+HL 931: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 932: ^printed_name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 933: ^active fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 934: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 935: ^source_file_scoped fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 936: ^used_in_source_text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 937: ^used_in_options fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 938: ^used_in_extension fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 939: ^configured_value fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 940: use_option_id fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_use_option encl=0 plug=0}
+HL 941: ^name fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 942: ^at fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 943: ^heading fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 944: ^indexable fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 945: ^understood fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 946: ^contents fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 947: ^documentation fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 948: ^counterpart fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 949:  fn= datum= ptype= trans{to= uniq=0 gen=2/V// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 950: CommandPromptText fn=command_prompt_text_fn datum= ptype= trans{to=CommandPromptText uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 951: INITIAL_MAX_SCORE fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_variable encl=0 plug=0}
+HL 952: text fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_literal encl=0 plug=0}
+HL 953: utext fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_literal encl=0 plug=0}
+HL 954: list fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_literal encl=0 plug=0}
+HL 955: ts_array fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_literal encl=0 plug=0}
+HL 956:  fn=ts_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_literal encl=0 plug=0}
+HL 957:  fn=prop datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_proposition encl=0 plug=0}
+HL 958: rtp fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type= encl=1 plug=0}
+HL 959: bc fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_block_constant encl=0 plug=0}
+HL 960: quotation_flag fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_box_quotation encl=0 plug=0}
+HL 961:  fn=quotation_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_box_quotation encl=0 plug=0}
+HL 962:  fn=group_together_fn datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_group_together encl=0 plug=0}
+HL 963:  fn=loop_over_scope_fn datum= ptype= trans{to= uniq=0 gen=2/LOS// derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_loop_over_scope encl=0 plug=0}
+HL 964: dm fn= datum= ptype= trans{to= uniq=1 derive=0 impose=0} req{sid= exact=0 notyet=-1 type=_digit_manager encl=0 plug=0}
+HL 965: cap_short_name fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=0 type= encl=0 plug=0}
+HL 966: DECIMAL_TOKEN_INNER fn=gpr_fn datum= ptype= trans{to=DECIMAL_TOKEN_INNER uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=1 type= encl=0 plug=0}
+HL 967: TIME_TOKEN_INNER fn=gpr_fn datum= ptype= trans{to=TIME_TOKEN_INNER uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=2 type= encl=0 plug=0}
+HL 968: TRUTH_STATE_TOKEN_INNER fn=gpr_fn datum= ptype= trans{to=TRUTH_STATE_TOKEN_INNER uniq=0 derive=0 impose=0} req{sid= exact=0 notyet=3 type= encl=0 plug=0}
+HL 969: self fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 970: NULL fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 971: MAX_POSITIVE_NUMBER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 972: MIN_NEGATIVE_NUMBER fn= datum= ptype= trans{to= uniq=0 derive=0 impose=0} req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HL 973: undeclared
+HL 974: undeclared
+HL 975: undeclared
+HL 976: undeclared
+HL 977: undeclared
+HL 978: undeclared
+HL 979: undeclared
+HL 980: undeclared
+HL 981: undeclared
+HL 982: undeclared
+HL 983: undeclared
+HL 984: undeclared
+HL 985: undeclared
+HL 986: undeclared
+HL 987: undeclared
+HL 988: undeclared
+== attachment points
+HAP 0: undeclared
+HAP 1: heading type=_heading req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 2: rtp_source type=_rtp_source req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 3: debugging_aspect type=_debugging_aspect req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 4: action type=_action req{sid=actions exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 5: cg_line type=_cg_line req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HAP 6: action_variable type=_shared_variable req{sid= exact=0 notyet=-1 type=_action encl=0 plug=0}
+HAP 7: named_action_pattern type=_named_action_pattern req{sid=named_action_patterns exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 8: named_action_pattern_entry type=_named_action_pattern_entry req{sid= exact=0 notyet=-1 type=_named_action_pattern encl=0 plug=0}
+HAP 9: activity type=_activity req{sid=activities exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 10: activity_xref type=_activity_xref req{sid= exact=0 notyet=-1 type=_activity encl=0 plug=0}
+HAP 11: adjective type=_adjective req{sid=adjectives exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 12: measurement type=_measurement req{sid=adjectives exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 13: adjective_phrase type=_adjective_phrase req{sid=adjectives exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 14: adjective_task type=_adjective_task req{sid= exact=0 notyet=-1 type=_adjective encl=0 plug=0}
+HAP 15: past_condition type=_past_condition req{sid=chronology exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 16: action_history_condition type=_action_history_condition req{sid=chronology exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 17: modal_verb type=_modal_verb req{sid=conjugations exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 18: verb type=_verb req{sid=conjugations exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 19: form type=_verb_form req{sid= exact=0 notyet=-1 type=_verb encl=0 plug=0}
+HAP 20: preposition type=_preposition req{sid=conjugations exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 21: equation type=_equation req{sid=equations exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 22: external_file type=_external_file req{sid=external_files exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 23: conditional_token type=_conditional_token req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 24: test type=_test req{sid=grammar exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 25: mistake type=_mistake req{sid=grammar exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 26: noun_filter type=_noun_filter req{sid=grammar exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 27: parse_name type=_parse_name req{sid=grammar exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 28: scope_filter type=_scope_filter req{sid=grammar exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 29: slash_token type=_slash_token req{sid=grammar exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 30: object_noun type=_object_noun req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 31: command type=_command req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 32: command_grammar type=_command_grammar req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 33: cg_alias type=_cg_alias req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HAP 34: cg_line type=_cg_line req{sid= exact=0 notyet=-1 type=_command_grammar encl=0 plug=0}
+HAP 35: instance type=_instance req{sid=instances exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 36: scene_end type=_scene_end req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HAP 37: scene_connector type=_scene_connector req{sid= exact=0 notyet=-1 type=_scene_end encl=0 plug=0}
+HAP 38: inline_property type=_inline_property req{sid= exact=0 notyet=-1 type=_instance encl=0 plug=0}
+HAP 39: internal_file type=_internal_file req{sid=internal_files exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 40: kind type=_kind req{sid=kinds exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 41: inline_property type=_inline_property req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HAP 42: property type=_property req{sid=kinds exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 43: conformance type=_conformance req{sid= exact=0 notyet=-1 type=_kind encl=0 plug=0}
+HAP 44: derived_kind type=_derived_kind req{sid=kinds exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 45: multiplication_rule type=_multiplication_rule req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 46: literal_pattern type=_literal_pattern req{sid=literal_patterns exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 47: mapping_hint type=_mapping_hint req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 48: closure type=_closure req{sid= exact=0 notyet=-1 type=_to_phrase encl=0 plug=0}
+HAP 49: phrase type=_to_phrase req{sid=phrases exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 50: request type=_request req{sid= exact=0 notyet=-1 type=_to_phrase encl=0 plug=0}
+HAP 51: label_storage type=_label_storage req{sid= exact=0 notyet=-1 type= encl=1 plug=0}
+HAP 52: phrasebook_super_heading type=_phrasebook_super_heading req{sid= exact=1 notyet=-1 type= encl=0 plug=0}
+HAP 53: phrasebook_heading type=_phrasebook_heading req{sid= exact=0 notyet=-1 type=_phrasebook_super_heading encl=0 plug=0}
+HAP 54: phrasebook_entry type=_phrasebook_entry req{sid= exact=0 notyet=-1 type=_phrasebook_heading encl=0 plug=0}
+HAP 55: property type=_property req{sid=properties exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 56: relation type=_relation req{sid=relations exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 57: rulebook_outcome type=_outcome req{sid=rulebooks exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 58: rulebook type=_rulebook req{sid=rulebooks exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 59: entry type=_rulebook_entry req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HAP 60: relevant_action type=_relevant_action req{sid= exact=0 notyet=-1 type=_rulebook_entry encl=0 plug=0}
+HAP 61: placement type=_rulebook_placement req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HAP 62: outcome type=_rulebook_outcome req{sid= exact=0 notyet=-1 type=_rulebook encl=0 plug=0}
+HAP 63: rule type=_rule req{sid=rules exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 64: timed_rule_trigger type=_timed_rule_trigger req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HAP 65: response type=_response req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HAP 66: deferred_response type=_deferred_response req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HAP 67: applicability_condition type=_applicability_condition req{sid= exact=0 notyet=-1 type=_rule encl=0 plug=0}
+HAP 68: table type=_table req{sid=tables exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 69: column type=_table_column_usage req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HAP 70: contribution type=_table_contribution req{sid= exact=0 notyet=-1 type=_table encl=0 plug=0}
+HAP 71: table_column type=_table_column req{sid=table_columns exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 72: use_option type=_use_option req{sid=use_options exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 73: variable type=_variable req{sid=variables exact=0 notyet=-1 type= encl=0 plug=0}
+HAP 74: literal type=_literal req{sid= exact=0 notyet=-1 type= encl=1 plug=0}
+HAP 75: proposition type=_proposition req{sid= exact=0 notyet=-1 type= encl=1 plug=0}
+HAP 76: block_constant type=_block_constant req{sid= exact=0 notyet=-1 type= encl=1 plug=0}
+HAP 77: block_constant type=_box_quotation req{sid= exact=0 notyet=-1 type= encl=1 plug=0}
+HAP 78: group_together type=_group_together req{sid= exact=0 notyet=-1 type= encl=1 plug=0}
+HAP 79: loop_over_scope type=_loop_over_scope req{sid= exact=0 notyet=-1 type= encl=1 plug=0}
+HAP 80: digit_manager type=_digit_manager req{sid= exact=0 notyet=-1 type= encl=1 plug=0}
+== inames
+find 317: I7_VERSION_NUMBER
+find 331: call
+find 327: MEMORY_HEAP_SIZE
+find 969: self
+find 970: NULL
+find 971: MAX_POSITIVE_NUMBER
+find 68: nothing
+find 45: GProperty
+heading id: id
+== arrays and configuration
+array: ProbeArray (submain call)
+uo identifier: BasicInformKit`MAX_ARRAY_CFGV
+deprecated: 1
+deprecated: 1
+deprecated: 0
+expanded: [ Fn x; x = (y+1) + {z}; return x; ];
+== tree
+#Package types:
+packagetype _plain
+packagetype _code
+packagetype _linkage
+packagetype _module
+packagetype _submodule
+packagetype _function
+packagetype _heading
+packagetype _debugging_aspect
+#Origins:
+#Pragmas:
+#Primitives:
+primitive !plus val val -> val
+primitive !minus val val -> val
+primitive !unaryminus val -> val
+primitive !times val val -> val
+primitive !divide val val -> val
+primitive !modulo val val -> val
+primitive !bitwiseand val val -> val
+primitive !bitwiseor val val -> val
+primitive !bitwisenot val -> val
+primitive !sequential val val -> val
+primitive !ternarysequential val val val -> val
+primitive !random val -> val
+primitive !store ref val -> val
+primitive !preincrement ref -> val
+primitive !postincrement ref -> val
+primitive !predecrement ref -> val
+primitive !postdecrement ref -> val
+primitive !setbit ref val -> void
+primitive !clearbit ref val -> void
+primitive !push val -> void
+primitive !pull ref -> void
+primitive !lookup val val -> val
+primitive !lookupbyte val val -> val
+primitive !propertyarray val val val -> val
+primitive !propertylength val val val -> val
+primitive !propertyexists val val val -> val
+primitive !propertyvalue val val val -> val
+primitive !move val val -> void
+primitive !remove val -> void
+primitive !child val -> val
+primitive !children val -> val
+primitive !sibling val -> val
+primitive !parent val -> val
+primitive !metaclass val -> val
+primitive !not val -> val
+primitive !and val val -> val
+primitive !or val val -> val
+primitive !eq val val -> val
+primitive !ne val val -> val
+primitive !gt val val -> val
+primitive !ge val val -> val
+primitive !lt val val -> val
+primitive !le val val -> val
+primitive !ofclass val val -> val
+primitive !in val val -> val
+primitive !notin val val -> val
+primitive !alternative val val -> val
+primitive !enableprinting void -> void
+primitive !font val -> void
+primitive !style val -> void
+primitive !print val -> void
+primitive !printnl void -> void
+primitive !printchar val -> void
+primitive !printobj val -> void
+primitive !printnumber val -> void
+primitive !printdword val -> void
+primitive !printstring val -> void
+primitive !box val -> void
+primitive !spaces val -> void
+primitive !if val code -> void
+primitive !ifdebug code -> void
+primitive !ifstrict code -> void
+primitive !ifelse val code code -> void
+primitive !while val code -> void
+primitive !do val code -> void
+primitive !for val val val code -> void
+primitive !objectloop ref val val code -> void
+primitive !objectloopx ref val code -> void
+primitive !break void -> void
+primitive !continue void -> void
+primitive !switch val code -> void
+primitive !case val code -> void
+primitive !alternativecase val val -> val
+primitive !default code -> void
+primitive !return val -> void
+primitive !jump lab -> void
+primitive !quit void -> void
+primitive !restore lab -> void
+primitive !indirect0v val -> void
+primitive !indirect1v val val -> void
+primitive !indirect2v val val val -> void
+primitive !indirect3v val val val val -> void
+primitive !indirect4v val val val val val -> void
+primitive !indirect5v val val val val val val -> void
+primitive !indirect6v val val val val val val val -> void
+primitive !indirect0 val -> val
+primitive !indirect1 val val -> val
+primitive !indirect2 val val val -> val
+primitive !indirect3 val val val val -> val
+primitive !indirect4 val val val val val -> val
+primitive !indirect5 val val val val val val -> val
+primitive !indirect6 val val val val val val val -> val
+primitive !message0 val val -> val
+primitive !message1 val val val -> val
+primitive !message2 val val val val -> val
+primitive !message3 val val val val val -> val
+primitive !externalcall val val -> val
+package main _plain
+	package generic _module
+	package synoptic _module
+		package actions _submodule
+			package DB_Action_Details_fn _function
+		package activities _submodule
+		package chronology _submodule
+			package test_fn _function
+		package conjugations _submodule
+		package dialogue _submodule
+		package extensions _submodule
+			package showextensionversions_fn _function
+			package showfullextensionversions_fn _function
+			package showoneextension_fn _function
+		package instances _submodule
+			package showmeinstancedetails_fn _function
+		package kinds _submodule
+			package defaultvaluefinder_fn _function
+			package printkindname_fn _function
+			package showmekinddetails_fn _function
+		package multimedia _submodule
+		package properties _submodule
+		package relations _submodule
+			package creator_fn _function
+			package iterator_fn _function
+			package property_fn _function
+		package rulebooks _submodule
+			package slow_lookup_fn _function
+		package rules _submodule
+			package print_fn _function
+		package responses _submodule
+			package print_fn _function
+		package scenes _submodule
+			package show_scene_status_fn _function
+			package detect_scene_change_fn _function
+		package tables _submodule
+			package print_fn _function
+		package table_columns _submodule
+			package weak_kind_ID_of_column_entry_fn _function
+		package tests _submodule
+			package TestScriptSub_fn _function
+		package use_options _submodule
+			package test_fn _function
+			package print_fn _function
+	package connectors _linkage
+		plug _plug_nothing ~~> "nothing"
+		plug _plug_GProperty ~~> "GProperty"
+		socket ActionCoding ~~> /main/synoptic/actions/ActionCoding
+		socket ActionData ~~> /main/synoptic/actions/ActionData
+		socket ActionHappened ~~> /main/synoptic/actions/ActionHappened
+		socket AD_RECORDS ~~> /main/synoptic/actions/AD_RECORDS
+		socket CCOUNT_ACTION_NAME ~~> /main/synoptic/actions/CCOUNT_ACTION_NAME
+		socket DB_Action_Details ~~> /main/synoptic/actions/DB_Action_Details_fn/call
+		socket Activity_after_rulebooks ~~> /main/synoptic/activities/Activity_after_rulebooks
+		socket Activity_before_rulebooks ~~> /main/synoptic/activities/Activity_before_rulebooks
+		socket Activity_for_rulebooks ~~> /main/synoptic/activities/Activity_for_rulebooks
+		socket activity_var_creators ~~> /main/synoptic/activities/activity_var_creators
+		socket Activity_flags ~~> /main/synoptic/activities/Activity_flags
+		socket TimedEventsTable ~~> /main/synoptic/chronology/TimedEventsTable
+		socket TimedEventTimesTable ~~> /main/synoptic/chronology/TimedEventTimesTable
+		socket PastActionsI6Routines ~~> /main/synoptic/chronology/PastActionsI6Routines
+		socket NO_PAST_TENSE_CONDS ~~> /main/synoptic/chronology/NO_PAST_TENSE_CONDS
+		socket NO_PAST_TENSE_ACTIONS ~~> /main/synoptic/chronology/NO_PAST_TENSE_ACTIONS
+		socket TestSinglePastState ~~> /main/synoptic/chronology/test_fn/call
+		socket TableOfVerbs ~~> /main/synoptic/conjugations/TableOfVerbs
+		socket TableOfDialogueBeats ~~> /main/synoptic/dialogue/TableOfDialogueBeats
+		socket TableOfDialogueLines ~~> /main/synoptic/dialogue/TableOfDialogueLines
+		socket TableOfDialogueChoices ~~> /main/synoptic/dialogue/TableOfDialogueChoices
+		socket NO_DIALOGUE_BEATS ~~> /main/synoptic/dialogue/NO_DIALOGUE_BEATS
+		socket NO_DIALOGUE_LINES ~~> /main/synoptic/dialogue/NO_DIALOGUE_LINES
+		socket NO_DIALOGUE_CHOICES ~~> /main/synoptic/dialogue/NO_DIALOGUE_CHOICES
+		socket ShowExtensionVersions ~~> /main/synoptic/extensions/showextensionversions_fn/call
+		socket ShowFullExtensionVersions ~~> /main/synoptic/extensions/showfullextensionversions_fn/call
+		socket ShowOneExtension ~~> /main/synoptic/extensions/showoneextension_fn/call
+		socket ShowMeInstanceDetails ~~> /main/synoptic/instances/showmeinstancedetails_fn/call
+		socket BASE_KIND_HWM ~~> /main/synoptic/kinds/BASE_KIND_HWM
+		socket DefaultValueFinder ~~> /main/synoptic/kinds/defaultvaluefinder_fn/call
+		socket I7_Kind_Name ~~> /main/synoptic/kinds/printkindname_fn/call
+		socket ShowMeKindDetails ~~> /main/synoptic/kinds/showmekinddetails_fn/call
+		socket RUCKSACK_CLASS ~~> /main/synoptic/kinds/RUCKSACK_CLASS
+		socket KindHierarchy ~~> /main/synoptic/kinds/KindHierarchy
+		socket KindMetadata ~~> /main/synoptic/kinds/KindMetadata
+		socket ResourceIDsOfFigures ~~> /main/synoptic/multimedia/ResourceIDsOfFigures
+		socket ResourceIDsOfSounds ~~> /main/synoptic/multimedia/ResourceIDsOfSounds
+		socket NO_EXTERNAL_FILES ~~> /main/synoptic/multimedia/NO_EXTERNAL_FILES
+		socket NO_INTERNAL_FILES ~~> /main/synoptic/multimedia/NO_INTERNAL_FILES
+		socket TableOfExternalFiles ~~> /main/synoptic/multimedia/TableOfExternalFiles
+		socket TableOfInternalFiles ~~> /main/synoptic/multimedia/TableOfInternalFiles
+		socket CCOUNT_PROPERTY ~~> /main/synoptic/properties/CCOUNT_PROPERTY
+		socket CreateDynamicRelations ~~> /main/synoptic/relations/creator_fn/call
+		socket CCOUNT_BINARY_PREDICATE ~~> /main/synoptic/relations/CCOUNT_BINARY_PREDICATE
+		socket IterateRelations ~~> /main/synoptic/relations/iterator_fn/call
+		socket RProperty ~~> /main/synoptic/relations/property_fn/call
+		socket NUMBER_RULEBOOKS_CREATED ~~> /main/synoptic/rulebooks/NUMBER_RULEBOOKS_CREATED
+		socket rulebook_var_creators ~~> /main/synoptic/rulebooks/rulebook_var_creators
+		socket MStack_GetRBVarCreator ~~> /main/synoptic/rulebooks/slow_lookup_fn/call
+		socket rulebooks_array ~~> /main/synoptic/rulebooks/rulebooks_array
+		socket RulebookNames ~~> /main/synoptic/rulebooks/RulebookNames
+		socket RulePrintingRule ~~> /main/synoptic/rules/print_fn/call
+		socket ResponseDivisions ~~> /main/synoptic/responses/ResponseDivisions
+		socket ResponseTexts ~~> /main/synoptic/responses/ResponseTexts
+		socket NO_RESPONSES ~~> /main/synoptic/responses/NO_RESPONSES
+		socket PrintResponse ~~> /main/synoptic/responses/print_fn/call
+		socket ShowSceneStatus ~~> /main/synoptic/scenes/show_scene_status_fn/call
+		socket DetectSceneChange ~~> /main/synoptic/scenes/detect_scene_change_fn/call
+		socket PrintTableName ~~> /main/synoptic/tables/print_fn/call
+		socket TableOfTables ~~> /main/synoptic/tables/TableOfTables
+		socket TB_Blanks ~~> /main/synoptic/tables/TB_Blanks
+		socket RANKING_TABLE ~~> /main/synoptic/tables/RANKING_TABLE
+		socket TC_KOV ~~> /main/synoptic/table_columns/weak_kind_ID_of_column_entry_fn/call
+		socket TestScriptSub ~~> /main/synoptic/tests/TestScriptSub_fn/call
+		socket NO_USE_OPTIONS ~~> /main/synoptic/use_options/NO_USE_OPTIONS
+		socket TestUseOption ~~> /main/synoptic/use_options/test_fn/call
+		socket PrintUseOption ~~> /main/synoptic/use_options/print_fn/call
+		socket USE_OPTION_VALUES ~~> /main/synoptic/use_options/USE_OPTION_VALUES
+		socket I7_VERSION_NUMBER ~~> /main/completion/basics/I7_VERSION_NUMBER
+		socket MEMORY_HEAP_SIZE ~~> /main/completion/basics/MEMORY_HEAP_SIZE
+		socket MAX_FRAME_SIZE_NEEDED ~~> /main/completion/basics/MAX_FRAME_SIZE_NEEDED
+		socket BasicInformKit`MAX_ARRAY_CFGV ~~> /main/completion/configuration/BasicInformKit`MAX_ARRAY_CFGV
+		socket FROB ~~> /main/completion/configuration/FROB
+		socket GLOB=12 ~~> /main/completion/configuration/GLOB=12
+	package architectural _linkage
+		constant self = 0
+	package completion _module
+		package basics _submodule
+			package Submain_fn _function
+			package heading1 _heading
+				constant (int32) id = 561
+				constant (text) ^text = "Source text"
+				constant (int32) ^level = 0
+			package debugging_aspect1 _debugging_aspect
+				constant (text) ^name = "memory usage"
+				constant (int32) ^used = 1
+			constant (text) I7_VERSION_NUMBER = "10.2.0"
+			constant (int32) MEMORY_HEAP_SIZE = 4096
+			constant (int32) MAX_FRAME_SIZE_NEEDED = 0x1234
+			package heading2 _heading
+				constant ProbeArray = { 17, /main/connectors/_plug_nothing, /main/architectural/NULL, "hello", dw"xyzzy", dwp"frobs", 0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400, 441, 484, 529, 576, 625, 676, 729, 784, 841, 900, 961, 1024, 1089, 1156, 1225, 1296, 1369, 1444, 1521 }
+		package configuration _submodule
+			constant (int32) BasicInformKit`MAX_ARRAY_CFGV = 1000
+			constant (int32) FROB = 21
+			constant (int32) GLOB=12 = 0

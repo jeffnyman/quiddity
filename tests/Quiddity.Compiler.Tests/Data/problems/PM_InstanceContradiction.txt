@@ -1,0 +1,20 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 49 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_InstanceContradiction
+  >--> You wrote 'The Closet is cramped' (source text, line 5), but in another
+    sentence 'A room is always roomy' (source text, line 3): Closet therefore
+    has to have two contradictory states of the same property at once, which is
+    impossible. When a kind's definition says that something is 'always' true,
+    there is no way to override that for particular things of the kind.
+Problem__ PM_InstanceContradiction
+  >--> You wrote 'Green is drab' (source text, line 8), but in another sentence
+    'A colour is always vivid' (source text, line 8): again, green therefore
+    has to have two contradictory states of the same property at once.
+--- exit 1
+--- last phase
+Phase VII ... Completing the model world

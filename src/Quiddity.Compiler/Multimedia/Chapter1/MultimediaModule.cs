@@ -17,9 +17,24 @@ public sealed partial class MultimediaModule
 
 public sealed partial class MultimediaModule
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("MultimediaModule__start");
+    public static void Start(CompilerModule cm)
+    {
+        var features = cm.Arch.Features;
+        var m = cm.Multimedia;
+        m.MultimediaFeature = features.New(null, Str.Literal("multimedia"), null);
+        m.FiguresFeature = features.New(() => Figures.Start(cm), Str.Literal("figures"), m.MultimediaFeature);
+        m.SoundsFeature = features.New(() => Sounds.Start(cm), Str.Literal("sounds"), m.MultimediaFeature);
+        m.FilesFeature = features.New(() => ExternalFiles.Start(cm), Str.Literal("glulx external files"),
+            m.MultimediaFeature);
+        m.InternalFilesFeature = features.New(() => InternalFiles.Start(cm), Str.Literal("glulx internal files"),
+            m.MultimediaFeature);
 
-    public static void End(CompilerModule cm) =>
-        throw Seam.NotPorted("MultimediaModule__end");
+        cm.Foundation.DebuggingLog.DeclareAspect(MultimediaCreationsDa, "figure creations", false, false);
+    }
+
+    public static void End(CompilerModule cm)
+    {
+    }
+
+
 }

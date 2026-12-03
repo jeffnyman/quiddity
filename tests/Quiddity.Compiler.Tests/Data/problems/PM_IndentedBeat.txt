@@ -1,0 +1,16 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 39 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_IndentedBeat
+In Section 1 - Meeting:
+  >--> You wrote '(About the paranormal .)' (source text, line 5): but this
+    dialogue beat seems to be indented, which in dialogue would mean that it is
+    part of something above it. But all beats (unlike lines) are free-standing,
+    and should not be indented.
+--- exit 1
+--- last phase
+Phase III ... Pre-pass through major nodes

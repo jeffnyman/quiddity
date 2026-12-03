@@ -93,7 +93,7 @@ public static partial class MappingHints
     public static void LookForMapParameters(CompilerModule cm, ParseNode? p) =>
         throw Seam.NotPorted("MappingHints__look_for_map_parameters");
 
-    public static int IndexMapWithSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int IndexMapWithSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("MappingHints__index_map_with_SMF");
 
     public static int Setting(CompilerModule cm, int N) =>

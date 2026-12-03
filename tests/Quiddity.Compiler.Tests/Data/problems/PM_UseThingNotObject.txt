@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 11 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_UseThingNotObject
+  >--> The grammar token 'object' in the sentence 'Understand "take [object]"
+    as taking' (source text, line 1) would in some ways be the right logical
+    way to suggest 'any object at all here', but Inform uses the special syntax
+    '[thing]' for that. (Or '[things]' if multiple objects are allowed.)
+--- exit 1
+--- last phase
+Phase XII ... Generating inter (2)

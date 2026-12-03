@@ -62,7 +62,7 @@ public static partial class ExternalFiles
     public static int MakeSpecialMeanings(CompilerModule cm) =>
         throw Seam.NotPorted("ExternalFiles__make_special_meanings");
 
-    public static int NewFileSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int NewFileSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("ExternalFiles__new_file_SMF");
 
     public static void RegisterFile(CompilerModule cm, Wording W, Wording FN) =>

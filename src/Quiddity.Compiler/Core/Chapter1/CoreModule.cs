@@ -16,12 +16,53 @@ public sealed partial class CoreModule
 
 public sealed partial class CoreModule
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreModule__start");
+    public static void Start(CompilerModule cm)
+    {
+        var features = cm.Arch.Features;
+        features.ActivateCore();
+        cm.Core.NamingFeature = features.New(() => Naming.Start(cm), Str.Literal("naming"), features.CoreFeature);
+        cm.Core.CountingFeature = features.New(() => InstanceCounting.Start(cm), Str.Literal("instance counting"),
+            features.CoreFeature);
 
-    public static void End(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreModule__end");
+        var log = cm.Foundation.DebuggingLog;
+        log.DeclareAspect(TaskQueueDa, "task queue", false, false);
+        log.DeclareAspect(InterDa, "inter", false, false);
+        log.DeclareAspect(InformInterDa, "inform inter", false, false);
 
-    public static void Writer(CompilerModule cm, TextStream? OUT, string? formatString, int wn) =>
-        throw Seam.NotPorted("CoreModule__writer");
+        cm.Foundation.Writers.RegisterWriter('B', (stream, format, data) => Writer(cm, stream, format, (int)data!));
+        CorePreform.SetCoreInternalNTIs(cm);
+        CoreSyntax.DeclareAnnotations(cm);
+        InternalTests.Begin(cm);
+    }
+
+    public static void End(CompilerModule cm)
+    {
+    }
+
+    /// <summary>
+    /// Writes the compiler's version, as the <c>%B</c> escape: its build number if
+    /// <paramref name="wn"/> is set, and otherwise its full name.
+    /// </summary>
+    public static void Writer(CompilerModule cm, TextStream? OUT, string? formatString, int wn)
+    {
+        if (cm.Foundation.Time.Fixed)
+        {
+            if (wn != 0) Writers.WriteLiteral(OUT, "9Z99");
+            else Writers.WriteLiteral(OUT, "Inform 7.99.99");
+        }
+        else
+        {
+            if (wn != 0) Writers.WriteLiteral(OUT, "6Y13");
+            else Writers.WriteLiteral(OUT, "Inform 10.2.0");
+        }
+    }
+}
+
+/// <summary>
+/// Upstream's <c>_p_(X)</c> in the core module: a problem's sigil, with the <c>.w</c>
+/// file and line where upstream writes it.
+/// </summary>
+internal static class CoreSigil
+{
+    public static Sigil P(string name, string section, int line) => new(name, "inform7/core-module/" + section, line);
 }

@@ -2,6 +2,8 @@
 // Copyright (c) Graham Nelson. Licensed under the Artistic License 2.0.
 // Modified for Quiddity; see CHANGES-FROM-UPSTREAM.md.
 
+using static Quiddity.Compiler.Runtime.RuntimeModule;
+
 namespace Quiddity.Compiler.Runtime;
 
 public sealed partial class RuntimeModule
@@ -772,93 +774,1178 @@ public sealed partial class RuntimeModule
     public int NoKindDefaultsUsed; // no_kind_defaults_used
     public KindConstructor?[] KindDefaultsUsed = new KindConstructor?[16]; // kind_defaults_used
 }
-
+/// <summary>
+/// The layout of the Inter hierarchy which the compiler builds: where each resource
+/// lives, and what it is called (upstream's <c>Hierarchy::</c>).
+/// </summary>
 public static partial class Hierarchy
 {
-    public static void Log(CompilerModule cm) =>
-        throw Seam.NotPorted("Hierarchy__log");
+    public static void Log(CompilerModule cm)
+    {
+        var f = cm.Foundation;
+        if (f.DebuggingLog.AspectSwitchedOn(RuntimeModule.HierarchyDa))
+        {
+            f.Log("+==============================================================+\n");
+            f.Log("Inventory of current Inter tree:\n");
+            f.Log("+--------------------------------------------------------------+\n");
+            Streams.Indent(f.DebugLog);
+            InvTarget.InvTo(f.DebugLog!, Emit.Tree(cm));
+            Streams.Outdent(f.DebugLog);
+            f.Log("+==============================================================+\n\n");
+        }
+    }
 
-    public static void Establish(CompilerModule cm) =>
-        throw Seam.NotPorted("Hierarchy__establish");
+    /// <summary>
+    /// Upstream's <c>H_BEGIN_DECLARATIONS</c> and the macros used with it: a stack of
+    /// location requirements, the innermost being the one the declarations use.
+    /// </summary>
+    private sealed class HDeclarations(InterTree I)
+    {
+        private readonly LocationRequirement[] requirements = new LocationRequirement[RuntimeModule.MaxHRequirementsDepth];
+        private int reqSp;
 
-    public static int KindDefault(CompilerModule cm, KindConstructor? con, TextStream? interConstantName) =>
-        throw Seam.NotPorted("Hierarchy__kind_default");
+        private LocationRequirement Current => requirements[reqSp - 1];
 
-    public static PackageRequest? ExoticPackage(CompilerModule cm, int x) =>
-        throw Seam.NotPorted("Hierarchy__exotic_package");
+        public void Begin(LocationRequirement r)
+        {
+            if (reqSp >= RuntimeModule.MaxHRequirementsDepth) InternalErrorException.Raise("too deep for me");
+            requirements[reqSp++] = r;
+        }
 
-    public static InterName? Find(CompilerModule cm, int id) =>
-        throw Seam.NotPorted("Hierarchy__find");
+        public void BeginAP(int a, TextStream? b, TextStream? c)
+        {
+            HierarchyLocations.Att(I, a, b, c, Current);
+            Begin(LocationRequirements.AnyPackageOfType(c));
+        }
+
+        public void End()
+        {
+            if (reqSp == 0) InternalErrorException.Raise("too many H-exits");
+            reqSp--;
+        }
+
+        public void EndDeclarations()
+        {
+            if (reqSp != 0) InternalErrorException.Raise("hierarchy misaligned");
+        }
+
+        public void Pkg(int id, TextStream? name, TextStream? type) => HierarchyLocations.Pkg(I, id, name, type, Current);
+
+        public void CT(int id, TextStream? n) => HierarchyLocations.Con(I, id, n, Current);
+
+        public void CG(int id, TextStream? n) => HierarchyLocations.Ctr(I, id, null, Translation.Generate(n), Current);
+
+        public void CS(int id, TextStream? n) => HierarchyLocations.Ctr(I, id, null, Translation.Suffix(n), Current);
+
+        public void CP(int id, TextStream? n) => HierarchyLocations.Ctr(I, id, null, Translation.Prefix(n), Current);
+
+        public void CU(int id, TextStream? n) => HierarchyLocations.Ctr(I, id, n, Translation.Uniqued(), Current);
+
+        public void CI(int id) => HierarchyLocations.Ctr(I, id, null, Translation.Imposed(), Current);
+
+        public void FT(int id, TextStream? n, TextStream? t) => HierarchyLocations.Fun(I, id, n, Translation.To(t), Current);
+
+        public void FG(int id, TextStream? n, TextStream? t) => HierarchyLocations.Fun(I, id, n, Translation.Generate(t), Current);
+
+        public void FS(int id, TextStream? n, TextStream? t) => HierarchyLocations.Fun(I, id, n, Translation.Suffix(t), Current);
+
+        public void FP(int id, TextStream? n, TextStream? t) => HierarchyLocations.Fun(I, id, n, Translation.Prefix(t), Current);
+
+        public void FU(int id, TextStream? n) => HierarchyLocations.Fun(I, id, n, Translation.Uniqued(), Current);
+
+        public void DT(int id, TextStream? ident, TextStream? final) => HierarchyLocations.Dat(I, id, ident, Translation.To(final), Current);
+    }
+
+    public static void Establish(CompilerModule cm)
+    {
+        Packaging.Incarnate(LargeScale.ModuleRequest(Emit.Tree(cm), Str.Literal("generic")).WhereFound);
+        SynopticHierarchy.Establish(cm.Building, Emit.Tree(cm));
+        KitHierarchy.Establish(Emit.Tree(cm));
+        var I = Emit.Tree(cm);
+        EstablishLocations(cm, I);
+    }
+
+    private static void EstablishLocations(CompilerModule cm, InterTree I)
+    {
+        var h = new HDeclarations(I);
+        var basics = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("basics"));
+        h.Begin(LocationRequirements.CompletionSubmodule(I, basics));
+        h.CT(I7VersionNumberHl, Str.Literal("I7_VERSION_NUMBER"));
+        h.CT(I7FullVersionNumberHl, Str.Literal("I7_FULL_VERSION_NUMBER"));
+        h.CT(VmMdHl, Str.Literal("^virtual_machine"));
+        h.CT(VmIconMdHl, Str.Literal("^virtual_machine_icon"));
+        h.CT(LanguageElementsUsedMdHl, Str.Literal("^language_elements_used"));
+        h.CT(LanguageElementsNotUsedMdHl, Str.Literal("^language_elements_not_used"));
+        h.CT(MemoryEconomyMdHl, Str.Literal("^memory_economy"));
+        h.CT(MemoryHeapSizeHl, Str.Literal("MEMORY_HEAP_SIZE"));
+        h.CT(LocalparkingHl, Str.Literal("LocalParking"));
+        h.CT(RngSeedAtStartOfPlayHl, Str.Literal("RNG_SEED_AT_START_OF_PLAY"));
+        h.CT(MaxIndexedFiguresHl, Str.Literal("^max_indexed_figures"));
+        h.CT(CopyrightLicencesHl, Str.Literal("COPYRIGHT_LICENCE_TEXT"));
+        h.CT(MaxFrameSizeNeededHl, Str.Literal("MAX_FRAME_SIZE_NEEDED"));
+        h.FT(SubmainHl, Str.Literal("Submain_fn"), Str.Literal("Submain"));
+        h.CT(AfterActionHookHl, Str.Literal("AfterActionHook"));
+        h.BeginAP(HeadingsHap, Str.Literal("heading"), Str.Literal("_heading"));
+        h.CU(HeadingIndexableMdHl, Str.Literal("^indexable"));
+        h.CU(HeadingTextMdHl, Str.Literal("^text"));
+        h.CU(HeadingPartsMdHl, Str.Literal("^parts"));
+        h.CU(HeadingPart1MdHl, Str.Literal("^part1"));
+        h.CU(HeadingPart2MdHl, Str.Literal("^part2"));
+        h.CU(HeadingPart3MdHl, Str.Literal("^part3"));
+        h.CU(HeadingAtMdHl, Str.Literal("^at"));
+        h.CU(HeadingLevelMdHl, Str.Literal("^level"));
+        h.CU(HeadingIndentationMdHl, Str.Literal("^indentation"));
+        h.CU(HeadingWordCountMdHl, Str.Literal("^word_count"));
+        h.CU(HeadingSummaryMdHl, Str.Literal("^summary"));
+        h.CU(HeadingIdHl, Str.Literal("id"));
+        h.End();
+        h.BeginAP(RtpsHap, Str.Literal("rtp_source"), Str.Literal("_rtp_source"));
+        h.CU(RtpSourceHl, Str.Literal("location"));
+        h.End();
+        h.BeginAP(DebuggingAspectsHap, Str.Literal("debugging_aspect"), Str.Literal("_debugging_aspect"));
+        h.CU(DebuggingAspectNameMdHl, Str.Literal("^name"));
+        h.CU(DebuggingAspectUsedMdHl, Str.Literal("^used"));
+        h.End();
+        h.End();
+        h.Begin(LocationRequirements.AnyPackageOfType(Str.Literal("_module")));
+        h.CU(ExtCategoryMdHl, Str.Literal("^category"));
+        h.CU(ExtAtMdHl, Str.Literal("^at"));
+        h.CU(ExtTitleMdHl, Str.Literal("^title"));
+        h.CU(ExtAuthorMdHl, Str.Literal("^author"));
+        h.CU(ExtVersionMdHl, Str.Literal("^version"));
+        h.CU(ExtCreditMdHl, Str.Literal("^credit"));
+        h.CU(ExtExtraCreditMdHl, Str.Literal("^extra_credit"));
+        h.CU(ExtModestyMdHl, Str.Literal("^modesty"));
+        h.CU(ExtWordCountMdHl, Str.Literal("^word_count"));
+        h.CU(ExtIncludedAtMdHl, Str.Literal("^included_at"));
+        h.CU(ExtIncludedByMdHl, Str.Literal("^included_by"));
+        h.CU(ExtAutoIncludedMdHl, Str.Literal("^auto_included"));
+        h.CU(ExtStandardMdHl, Str.Literal("^standard"));
+        h.CU(ExtensionIdHl, Str.Literal("extension_id"));
+        h.End();
+        var actions = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("actions"));
+        h.Begin(LocationRequirements.LocalSubmodule(actions));
+        h.BeginAP(ActionsHap, Str.Literal("action"), Str.Literal("_action"));
+        h.CU(ActionNameMdHl, Str.Literal("^name"));
+        h.CU(ActionDisplayNameMdHl, Str.Literal("^display_name"));
+        h.CU(ActionPastNameMdHl, Str.Literal("^past_name"));
+        h.CU(ActionAtMdHl, Str.Literal("^at"));
+        h.CU(ActionVarcMdHl, Str.Literal("^var_creator"));
+        h.CU(DebugActionMdHl, Str.Literal("^debug_fn"));
+        h.CU(ActionDsharpMdHl, Str.Literal("^double_sharp"));
+        h.CU(NoCodingMdHl, Str.Literal("^no_coding"));
+        h.CU(OutOfWorldMdHl, Str.Literal("^out_of_world"));
+        h.CU(RequiresLightMdHl, Str.Literal("^requires_light"));
+        h.CU(CanHaveNounMdHl, Str.Literal("^can_have_noun"));
+        h.CU(CanHaveSecondMdHl, Str.Literal("^can_have_second"));
+        h.CU(NounAccessMdHl, Str.Literal("^noun_access"));
+        h.CU(SecondAccessMdHl, Str.Literal("^second_access"));
+        h.CU(NounKindMdHl, Str.Literal("^noun_kind"));
+        h.CU(SecondKindMdHl, Str.Literal("^second_kind"));
+        h.CU(ActionCheckMdHl, Str.Literal("^check_rulebook"));
+        h.CU(ActionCarryOutMdHl, Str.Literal("^carry_out_rulebook"));
+        h.CU(ActionReportMdHl, Str.Literal("^report_rulebook"));
+        h.CU(ActionIndexHeadingMdHl, Str.Literal("^index_heading"));
+        h.CU(ActionIndexSubheadingMdHl, Str.Literal("^index_subheading"));
+        h.CU(ActionSpecificationMdHl, Str.Literal("^specification"));
+        h.CU(ActionDescriptionMdHl, Str.Literal("^description"));
+        h.CU(ActionIdHl, Str.Literal("action_id"));
+        h.CG(ActionBaseNameHl, Str.Literal("A"));
+        h.CT(WaitHl, Str.Literal("Wait"));
+        h.CI(TranslatedBaseNameHl);
+        h.CP(DoubleSharpNameHl, Str.Literal("##"));
+        h.FS(PerformFnHl, Str.Literal("perform_fn"), Str.Literal("Sub"));
+        h.FS(DebugActionFnHl, Str.Literal("debug_fn"), Str.Literal("Dbg"));
+        h.Pkg(CheckRbHl, Str.Literal("check_rb"), Str.Literal("_rulebook"));
+        h.Pkg(CarryOutRbHl, Str.Literal("carry_out_rb"), Str.Literal("_rulebook"));
+        h.Pkg(ReportRbHl, Str.Literal("report_rb"), Str.Literal("_rulebook"));
+        h.CU(ActionShvIdHl, Str.Literal("var_id"));
+        h.FU(ActionStvCreatorFnHl, Str.Literal("stv_creator_fn"));
+        h.BeginAP(CgLinesProducingHap, Str.Literal("cg_line"), Str.Literal("_cg_line"));
+        h.CU(CgLineProducingMdHl, Str.Literal("^line"));
+        h.End();
+        h.BeginAP(ActionVariablesHap, Str.Literal("action_variable"), Str.Literal("_shared_variable"));
+        h.CU(ActionVarNameMdHl, Str.Literal("^name"));
+        h.CU(ActionVarAtMdHl, Str.Literal("^at"));
+        h.CU(ActionVarDocumentationMdHl, Str.Literal("^documentation"));
+        h.CU(ActionVarKindMdHl, Str.Literal("^kind"));
+        h.End();
+        h.End();
+        h.End();
+        var naps = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("named_action_patterns"));
+        h.Begin(LocationRequirements.LocalSubmodule(naps));
+        h.BeginAP(NamedActionPatternsHap, Str.Literal("named_action_pattern"), Str.Literal("_named_action_pattern"));
+        h.FU(NapFnHl, Str.Literal("nap_fn"));
+        h.CU(NapNameMdHl, Str.Literal("^name"));
+        h.CU(NapAtMdHl, Str.Literal("^at"));
+        h.BeginAP(NamedActionEntriesHap, Str.Literal("named_action_pattern_entry"), Str.Literal("_named_action_pattern_entry"));
+        h.CU(NapeTextMdHl, Str.Literal("^text"));
+        h.CU(NapeAtMdHl, Str.Literal("^at"));
+        h.End();
+        h.End();
+        h.End();
+        var activities = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("activities"));
+        h.Begin(LocationRequirements.LocalSubmodule(activities));
+        h.BeginAP(ActivitiesHap, Str.Literal("activity"), Str.Literal("_activity"));
+        h.CU(ActivityNameMdHl, Str.Literal("^name"));
+        h.CU(ActivityAtMdHl, Str.Literal("^at"));
+        h.CU(ActivityBeforeMdHl, Str.Literal("^before_rulebook"));
+        h.CU(ActivityForMdHl, Str.Literal("^for_rulebook"));
+        h.CU(ActivityAfterMdHl, Str.Literal("^after_rulebook"));
+        h.CU(ActivityEmptyMdHl, Str.Literal("^empty"));
+        h.CU(ActivityUfaMdHl, Str.Literal("^used_by_future"));
+        h.CU(ActivityHidMdHl, Str.Literal("^hide_in_debugging"));
+        h.CU(ActivityVarCreatorMdHl, Str.Literal("^var_creator"));
+        h.CU(ActivityDocumentationMdHl, Str.Literal("^documentation"));
+        h.CU(ActivityIndexIdMdHl, Str.Literal("^index_id"));
+        h.BeginAP(ActivityXrefsHap, Str.Literal("activity_xref"), Str.Literal("_activity_xref"));
+        h.CU(XrefTextMdHl, Str.Literal("^text"));
+        h.CU(XrefAtMdHl, Str.Literal("^at"));
+        h.End();
+        h.CU(ActivityIdHl, Str.Literal("activity_id"));
+        h.CG(ActivityValueHl, Str.Literal("V"));
+        h.Pkg(ActivityBeforeRbHl, Str.Literal("before_rb"), Str.Literal("_rulebook"));
+        h.Pkg(ActivityForRbHl, Str.Literal("for_rb"), Str.Literal("_rulebook"));
+        h.Pkg(ActivityAfterRbHl, Str.Literal("after_rb"), Str.Literal("_rulebook"));
+        h.CU(ActivityShvIdHl, Str.Literal("var_id"));
+        h.FU(ActivityVarcFnHl, Str.Literal("stv_creator_fn"));
+        h.End();
+        h.End();
+        var adjectives = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("adjectives"));
+        h.Begin(LocationRequirements.LocalSubmodule(adjectives));
+        h.BeginAP(AdjectivesHap, Str.Literal("adjective"), Str.Literal("_adjective"));
+        h.CU(AdjectiveHl, Str.Literal("adjective"));
+        h.CU(AdjectiveTextMdHl, Str.Literal("^text"));
+        h.CU(AdjectiveIndexMdHl, Str.Literal("^index_entry"));
+        h.BeginAP(AdjectiveTasksHap, Str.Literal("adjective_task"), Str.Literal("_adjective_task"));
+        h.FU(TaskFnHl, Str.Literal("task_fn"));
+        h.End();
+        h.End();
+        h.BeginAP(MeasurementsHap, Str.Literal("measurement"), Str.Literal("_measurement"));
+        h.FG(MeasurementFnHl, Str.Literal("measurement_fn"), Str.Literal("MADJ_Test"));
+        h.End();
+        h.BeginAP(AdjectivePhrasesHap, Str.Literal("adjective_phrase"), Str.Literal("_adjective_phrase"));
+        h.FG(DefinitionFnHl, Str.Literal("measurement_fn"), Str.Literal("ADJDEFN"));
+        h.End();
+        h.End();
+        var bibliographic = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("bibliographic"));
+        h.Begin(LocationRequirements.CompletionSubmodule(I, bibliographic));
+        h.CT(UuidArrayHl, Str.Literal("UUID_ARRAY"));
+        h.DT(StoryHl, Str.Literal("Story_datum"), Str.Literal("Story"));
+        h.DT(HeadlineHl, Str.Literal("Headline_datum"), Str.Literal("Headline"));
+        h.DT(StoryAuthorHl, Str.Literal("Author_datum"), Str.Literal("Story_Author"));
+        h.DT(ReleaseHl, Str.Literal("Release_datum"), Str.Literal("Release"));
+        h.DT(SerialHl, Str.Literal("Serial_datum"), Str.Literal("Serial"));
+        h.CT(IfidMdHl, Str.Literal("^IFID"));
+        h.CT(StoryMdHl, Str.Literal("^title"));
+        h.CT(HeadlineMdHl, Str.Literal("^headline"));
+        h.CT(GenreMdHl, Str.Literal("^genre"));
+        h.CT(AuthorMdHl, Str.Literal("^author"));
+        h.CT(ReleaseMdHl, Str.Literal("^release"));
+        h.CT(StoryVersionMdHl, Str.Literal("^version"));
+        h.CT(SerialMdHl, Str.Literal("^serial"));
+        h.CT(LanguageMdHl, Str.Literal("^language"));
+        h.CT(DescriptionMdHl, Str.Literal("^description"));
+        h.CT(LicenceMdHl, Str.Literal("^licence"));
+        h.CT(CopyrightMdHl, Str.Literal("^copyright"));
+        h.CT(OriginUrlMdHl, Str.Literal("^origin"));
+        h.CT(RightsHistoryMdHl, Str.Literal("^rights"));
+        h.CT(EpisodeNumberMdHl, Str.Literal("^episode"));
+        h.CT(SeriesNameMdHl, Str.Literal("^series"));
+        h.CT(YearMdHl, Str.Literal("^year"));
+        h.End();
+        var chronology = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("chronology"));
+        h.Begin(LocationRequirements.LocalSubmodule(chronology));
+        h.BeginAP(PastTenseCondsHap, Str.Literal("past_condition"), Str.Literal("_past_condition"));
+        h.CU(PtcIdHl, Str.Literal("ptc_id"));
+        h.CU(PtcValueMdHl, Str.Literal("^value"));
+        h.FG(PtcFnHl, Str.Literal("pcon_fn"), Str.Literal("PCONR"));
+        h.End();
+        h.BeginAP(ActionHistoryCondsHap, Str.Literal("action_history_condition"), Str.Literal("_action_history_condition"));
+        h.CU(AhcIdHl, Str.Literal("ahc_id"));
+        h.CU(AhcValueMdHl, Str.Literal("^value"));
+        h.FG(AhcFnHl, Str.Literal("pap_fn"), Str.Literal("PAPR"));
+        h.End();
+        h.End();
+        var conjugations = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("conjugations"));
+        h.Begin(LocationRequirements.GenericSubmodule(I, conjugations));
+        h.CT(CvMeaningHl, Str.Literal("CV_MEANING"));
+        h.CT(CvModalHl, Str.Literal("CV_MODAL"));
+        h.CT(CvNegHl, Str.Literal("CV_NEG"));
+        h.CT(CvPosHl, Str.Literal("CV_POS"));
+        h.End();
+        h.Begin(LocationRequirements.LocalSubmodule(conjugations));
+        h.BeginAP(MverbsHap, Str.Literal("modal_verb"), Str.Literal("_modal_verb"));
+        h.CU(MverbNameMdHl, Str.Literal("^name"));
+        h.CU(MverbAtMdHl, Str.Literal("^at"));
+        h.CU(MverbInfinitiveMdHl, Str.Literal("^infinitive"));
+        h.FG(ModalConjugationFnHl, Str.Literal("conjugation_fn"), Str.Literal("ConjugateModalVerb"));
+        h.End();
+        h.BeginAP(VerbsHap, Str.Literal("verb"), Str.Literal("_verb"));
+        h.CU(VerbNameMdHl, Str.Literal("^name"));
+        h.CU(VerbAtMdHl, Str.Literal("^at"));
+        h.CU(VerbInfinitiveMdHl, Str.Literal("^infinitive"));
+        h.CU(VerbMeaningMdHl, Str.Literal("^meaning"));
+        h.CU(VerbMeaninglessMdHl, Str.Literal("^meaningless"));
+        h.CU(VerbPresentMdHl, Str.Literal("^present"));
+        h.CU(VerbPastMdHl, Str.Literal("^past"));
+        h.CU(VerbPresentPerfectMdHl, Str.Literal("^present_perfect"));
+        h.CU(VerbPastPerfectMdHl, Str.Literal("^past_perfect"));
+        h.FG(NonmodalConjugationFnHl, Str.Literal("conjugation_fn"), Str.Literal("ConjugateVerb"));
+        h.BeginAP(VerbFormsHap, Str.Literal("form"), Str.Literal("_verb_form"));
+        h.CU(FormValueMdHl, Str.Literal("^verb_value"));
+        h.CU(FormSortingMdHl, Str.Literal("^verb_sorting"));
+        h.FU(FormFnHl, Str.Literal("form_fn"));
+        h.End();
+        h.End();
+        h.BeginAP(PrepositionsHap, Str.Literal("preposition"), Str.Literal("_preposition"));
+        h.CU(PrepositionNameMdHl, Str.Literal("^text"));
+        h.CU(PrepositionAtMdHl, Str.Literal("^at"));
+        h.End();
+        h.End();
+        var equations = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("equations"));
+        h.Begin(LocationRequirements.LocalSubmodule(equations));
+        h.BeginAP(EquationsHap, Str.Literal("equation"), Str.Literal("_equation"));
+        h.CU(EquationNameMdHl, Str.Literal("^name"));
+        h.CU(EquationTextMdHl, Str.Literal("^text"));
+        h.CU(EquationAtMdHl, Str.Literal("^at"));
+        h.FU(IdentifierFnHl, Str.Literal("identifier_fn"));
+        h.End();
+        h.End();
+        var externalFiles = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("external_files"));
+        h.Begin(LocationRequirements.LocalSubmodule(externalFiles));
+        h.BeginAP(ExternalFilesHap, Str.Literal("external_file"), Str.Literal("_external_file"));
+        h.CU(FileHl, Str.Literal("file"));
+        h.CU(IfidHl, Str.Literal("ifid"));
+        h.End();
+        h.End();
+        var grammar = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("grammar"));
+        h.Begin(LocationRequirements.GenericSubmodule(I, grammar));
+        h.CT(ReparseCodeHl, Str.Literal("REPARSE_CODE"));
+        h.CT(DictEntryBytesHl, Str.Literal("DICT_ENTRY_BYTES"));
+        h.CT(DictWordSizeHl, Str.Literal("DICT_WORD_SIZE"));
+        h.CT(VerbDirectiveMetaHl, Str.Literal("VERB_DIRECTIVE_META"));
+        h.CT(VerbDirectiveNounFilterHl, Str.Literal("VERB_DIRECTIVE_NOUN_FILTER"));
+        h.CT(VerbDirectiveScopeFilterHl, Str.Literal("VERB_DIRECTIVE_SCOPE_FILTER"));
+        h.CT(VerbDirectiveCreatureHl, Str.Literal("VERB_DIRECTIVE_CREATURE"));
+        h.CT(VerbDirectiveDividerHl, Str.Literal("VERB_DIRECTIVE_DIVIDER"));
+        h.CT(VerbDirectiveHeldHl, Str.Literal("VERB_DIRECTIVE_HELD"));
+        h.CT(VerbDirectiveMultiHl, Str.Literal("VERB_DIRECTIVE_MULTI"));
+        h.CT(VerbDirectiveMultiexceptHl, Str.Literal("VERB_DIRECTIVE_MULTIEXCEPT"));
+        h.CT(VerbDirectiveMultiheldHl, Str.Literal("VERB_DIRECTIVE_MULTIHELD"));
+        h.CT(VerbDirectiveMultiinsideHl, Str.Literal("VERB_DIRECTIVE_MULTIINSIDE"));
+        h.CT(VerbDirectiveNounHl, Str.Literal("VERB_DIRECTIVE_NOUN"));
+        h.CT(VerbDirectiveNumberHl, Str.Literal("VERB_DIRECTIVE_NUMBER"));
+        h.CT(VerbDirectiveResultHl, Str.Literal("VERB_DIRECTIVE_RESULT"));
+        h.CT(VerbDirectiveReverseHl, Str.Literal("VERB_DIRECTIVE_REVERSE"));
+        h.CT(VerbDirectiveSlashHl, Str.Literal("VERB_DIRECTIVE_SLASH"));
+        h.CT(VerbDirectiveSpecialHl, Str.Literal("VERB_DIRECTIVE_SPECIAL"));
+        h.CT(VerbDirectiveTopicHl, Str.Literal("VERB_DIRECTIVE_TOPIC"));
+        h.CT(MistakeactionHl, Str.Literal("##MistakeAction"));
+        h.End();
+        h.Begin(LocationRequirements.LocalSubmodule(grammar));
+        h.BeginAP(TestsHap, Str.Literal("test"), Str.Literal("_test"));
+        h.CU(TestNameMdHl, Str.Literal("^name"));
+        h.CU(TestLengthMdHl, Str.Literal("^length"));
+        h.CU(ScriptHl, Str.Literal("script"));
+        h.CU(RequirementsHl, Str.Literal("requirements"));
+        h.End();
+        h.BeginAP(MistakesHap, Str.Literal("mistake"), Str.Literal("_mistake"));
+        h.FG(MistakeFnHl, Str.Literal("mistake_fn"), Str.Literal("Mistake_Token"));
+        h.End();
+        h.BeginAP(NounFiltersHap, Str.Literal("noun_filter"), Str.Literal("_noun_filter"));
+        h.FG(NounFilterFnHl, Str.Literal("filter_fn"), Str.Literal("Noun_Filter"));
+        h.End();
+        h.BeginAP(ScopeFiltersHap, Str.Literal("scope_filter"), Str.Literal("_scope_filter"));
+        h.FG(ScopeFilterFnHl, Str.Literal("filter_fn"), Str.Literal("Scope_Filter"));
+        h.End();
+        h.BeginAP(ParseNamesHap, Str.Literal("parse_name"), Str.Literal("_parse_name"));
+        h.End();
+        h.BeginAP(SlashTokensHap, Str.Literal("slash_token"), Str.Literal("_slash_token"));
+        h.FG(SlashFnHl, Str.Literal("slash_fn"), Str.Literal("SlashGPR"));
+        h.End();
+        h.End();
+        h.Begin(LocationRequirements.CompletionSubmodule(I, grammar));
+        h.BeginAP(ObjectNounsHap, Str.Literal("object_noun"), Str.Literal("_object_noun"));
+        h.FG(NameArrayHl, Str.Literal("name_array"), Str.Literal("name_array"));
+        h.FG(ParseNameFnHl, Str.Literal("parse_name_fn"), Str.Literal("parse_name"));
+        h.End();
+        h.BeginAP(CommandsHap, Str.Literal("command"), Str.Literal("_command"));
+        h.FG(VerbDeclarationArrayHl, null, Str.Literal("GV_Grammar"));
+        h.CT(NoVerbVerbDefinedHl, Str.Literal("NO_VERB_VERB_DEFINED"));
+        h.End();
+        h.BeginAP(CommandGrammarsHap, Str.Literal("command_grammar"), Str.Literal("_command_grammar"));
+        h.CU(CgIsCommandMdHl, Str.Literal("^is_command"));
+        h.CU(CgIsTokenMdHl, Str.Literal("^is_token"));
+        h.CU(CgIsSubjectMdHl, Str.Literal("^is_subject"));
+        h.CU(CgIsValueMdHl, Str.Literal("^is_value"));
+        h.CU(CgIsConsultMdHl, Str.Literal("^is_consult"));
+        h.CU(CgIsPropertyNameMdHl, Str.Literal("^is_property_name"));
+        h.CU(CgAtMdHl, Str.Literal("^at"));
+        h.CU(CgNameMdHl, Str.Literal("^name"));
+        h.CU(CgCommandMdHl, Str.Literal("^command"));
+        h.FG(PropertyGprFnHl, Str.Literal("either_or_GPR_fn"), Str.Literal("PRN_PN"));
+        h.FG(ParseLineFnHl, Str.Literal("parse_line_fn"), Str.Literal("GPR_Line"));
+        h.FG(ConsultFnHl, Str.Literal("consult_fn"), Str.Literal("Consult_Grammar"));
+        h.BeginAP(CgCommandAliasesHap, Str.Literal("cg_alias"), Str.Literal("_cg_alias"));
+        h.CU(CgAliasMdHl, Str.Literal("^alias"));
+        h.End();
+        h.BeginAP(CgLinesHap, Str.Literal("cg_line"), Str.Literal("_cg_line"));
+        h.CU(CgXrefSymbolHl, Str.Literal("line_ref"));
+        h.CU(CgLineTextMdHl, Str.Literal("^text"));
+        h.CU(CgLineAtMdHl, Str.Literal("^at"));
+        h.CU(CgActionMdHl, Str.Literal("^action"));
+        h.CU(CgTrueVerbMdHl, Str.Literal("^true_verb"));
+        h.CU(CgLineReversedMdHl, Str.Literal("^reversed"));
+        h.End();
+        h.End();
+        h.BeginAP(CondTokensHap, Str.Literal("conditional_token"), Str.Literal("_conditional_token"));
+        h.FG(ConditionalTokenFnHl, Str.Literal("conditional_token_fn"), Str.Literal("Cond_Token"));
+        h.End();
+        h.FT(MistakeactionsubHl, Str.Literal("MistakeActionSub_fn"), Str.Literal("MistakeActionSub"));
+        h.End();
+        var instances = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("instances"));
+        h.Begin(LocationRequirements.LocalSubmodule(instances));
+        h.BeginAP(InstancesHap, Str.Literal("instance"), Str.Literal("_instance"));
+        h.CU(InstanceNameMdHl, Str.Literal("^name"));
+        h.CU(InstanceDeclarationOrderMdHl, Str.Literal("^declaration_order"));
+        h.CU(InstancePrintedNameMdHl, Str.Literal("^printed_name"));
+        h.CU(InstanceAbbreviationMdHl, Str.Literal("^abbreviation"));
+        h.CU(InstanceAtMdHl, Str.Literal("^at"));
+        h.CU(InstanceKindSetAtMdHl, Str.Literal("^kind_set_at"));
+        h.CU(InstanceProgenitorSetAtMdHl, Str.Literal("^progenitor_set_at"));
+        h.CU(InstanceRegionSetAtMdHl, Str.Literal("^region_set_at"));
+        h.CU(InstanceValueMdHl, Str.Literal("^value"));
+        h.CU(InstanceKindMdHl, Str.Literal("^kind"));
+        h.CU(InstanceKindXrefMdHl, Str.Literal("^kind_xref"));
+        h.CU(InstanceIndexKindMdHl, Str.Literal("^index_kind"));
+        h.CU(InstanceIndexKindChainMdHl, Str.Literal("^index_kind_chain"));
+        h.CU(InstanceIsObjectMdHl, Str.Literal("^is_object"));
+        h.CU(InstanceIsSceneMdHl, Str.Literal("^is_scene"));
+        h.CU(InstanceIsWornMdHl, Str.Literal("^is_worn"));
+        h.CU(InstanceIsEverywhereMdHl, Str.Literal("^is_everywhere"));
+        h.CU(InstanceIsAPartMdHl, Str.Literal("^is_a_part"));
+        h.CU(InstanceIsYourselfMdHl, Str.Literal("^is_yourself"));
+        h.CU(InstanceIsBenchmarkRoomMdHl, Str.Literal("^is_benchmark_room"));
+        h.CU(InstanceIsStartRoomMdHl, Str.Literal("^is_start_room"));
+        h.CU(InstanceIsEntireGameMdHl, Str.Literal("^is_entire_game"));
+        h.CU(InstanceSceneStartsMdHl, Str.Literal("^starts"));
+        h.CU(InstanceSceneStartsOnConditionMdHl, Str.Literal("^starts_on_condition"));
+        h.CU(InstanceSceneStartsOnBeatMdHl, Str.Literal("^starts_on_beat"));
+        h.CU(InstanceSceneEndsOnBeatMdHl, Str.Literal("^ends_on_beat"));
+        h.CU(InstanceSceneRecursMdHl, Str.Literal("^recurs"));
+        h.CU(InstanceSceneNeverEndsMdHl, Str.Literal("^never_ends"));
+        h.CU(InstanceSsfMdHl, Str.Literal("^scene_status_fn"));
+        h.CU(InstanceScfMdHl, Str.Literal("^scene_change_fn"));
+        h.BeginAP(SceneEndsHap, Str.Literal("scene_end"), Str.Literal("_scene_end"));
+        h.CU(SceneEndNameMdHl, Str.Literal("^name"));
+        h.CU(SceneEndAtMdHl, Str.Literal("^at"));
+        h.CU(SceneEndConditionMdHl, Str.Literal("^condition"));
+        h.CU(SceneEndRulebookMdHl, Str.Literal("^rulebook"));
+        h.BeginAP(SceneConnectorsHap, Str.Literal("scene_connector"), Str.Literal("_scene_connector"));
+        h.CU(SceneConnectorToMdHl, Str.Literal("^to"));
+        h.CU(SceneConnectorEndMdHl, Str.Literal("^end"));
+        h.CU(SceneConnectorAtMdHl, Str.Literal("^at"));
+        h.End();
+        h.End();
+        h.CU(InstanceIsExfMdHl, Str.Literal("^is_file"));
+        h.CU(InstanceIsInfMdHl, Str.Literal("^is_internal_file"));
+        h.CU(InstanceFileValueMdHl, Str.Literal("^file_value"));
+        h.CU(InstanceFileOwnedMdHl, Str.Literal("^file_owned"));
+        h.CU(InstanceFileOwnedByOtherMdHl, Str.Literal("^file_owned_by_other"));
+        h.CU(InstanceFileOwnerMdHl, Str.Literal("^file_owner"));
+        h.CU(InstanceInternalFileFormatMdHl, Str.Literal("^internal_file_format"));
+        h.CU(InstanceInternalFileIdMdHl, Str.Literal("^resource_id"));
+        h.CU(InstanceFileIsBinaryMdHl, Str.Literal("^is_binary"));
+        h.CU(InstanceLeafnameMdHl, Str.Literal("^leafname"));
+        h.CU(InstanceIsFigureMdHl, Str.Literal("^is_figure"));
+        h.CU(InstanceFigureFilenameMdHl, Str.Literal("^filename"));
+        h.CU(InstanceFigureIdMdHl, Str.Literal("^resource_id"));
+        h.CU(InstanceIsSoundMdHl, Str.Literal("^is_sound"));
+        h.CU(InstanceSoundFilenameMdHl, Str.Literal("^filename"));
+        h.CU(InstanceSoundIdMdHl, Str.Literal("^resource_id"));
+        h.CU(InstShowmeMdHl, Str.Literal("^showme_fn"));
+        h.CU(InstanceIsThingMdHl, Str.Literal("^is_thing"));
+        h.CU(InstanceIsSupporterMdHl, Str.Literal("^is_supporter"));
+        h.CU(InstanceIsPersonMdHl, Str.Literal("^is_person"));
+        h.CU(InstanceIsRoomMdHl, Str.Literal("^is_room"));
+        h.CU(InstanceIsDoorMdHl, Str.Literal("^is_door"));
+        h.CU(InstanceSpatialDepthMdHl, Str.Literal("^spatial_depth"));
+        h.CU(InstanceDoorOtherSideMdHl, Str.Literal("^other_side"));
+        h.CU(InstanceDoorSideAMdHl, Str.Literal("^side_a"));
+        h.CU(InstanceDoorSideBMdHl, Str.Literal("^side_b"));
+        h.CU(InstanceIsRegionMdHl, Str.Literal("^is_region"));
+        h.CU(InstanceIsDirectionMdHl, Str.Literal("^is_direction"));
+        h.CU(InstanceOppositeDirectionMdHl, Str.Literal("^opposite_direction"));
+        h.CU(InstanceIsBackdropMdHl, Str.Literal("^is_backdrop"));
+        h.CU(InstanceBackdropPresencesMdHl, Str.Literal("^backdrop_presences"));
+        h.CU(InstanceRegionEnclosingMdHl, Str.Literal("^region_enclosing"));
+        h.CU(InstanceSiblingMdHl, Str.Literal("^sibling"));
+        h.CU(InstanceChildMdHl, Str.Literal("^child"));
+        h.CU(InstanceProgenitorMdHl, Str.Literal("^progenitor"));
+        h.CU(InstanceIncorpSiblingMdHl, Str.Literal("^incorp_sibling"));
+        h.CU(InstanceIncorpChildMdHl, Str.Literal("^incorp_child"));
+        h.CU(InstanceMapMdHl, Str.Literal("^map"));
+        h.CU(InstanceUsagesMdHl, Str.Literal("^usages"));
+        h.CU(InstanceBriefInferencesMdHl, Str.Literal("^brief_inferences"));
+        h.CU(InstanceSpecificInferencesMdHl, Str.Literal("^specific_inferences"));
+        h.CU(InstanceHl, Str.Literal("I"));
+        h.CU(InstanceAliasHl, Str.Literal("instance_alias"));
+        h.FU(SceneStatusFnHl, Str.Literal("scene_status_fn"));
+        h.FU(SceneChangeFnHl, Str.Literal("scene_change_fn"));
+        h.FU(BackdropFoundInFnHl, Str.Literal("backdrop_found_in_fn"));
+        h.FG(ShortNameFnHl, Str.Literal("short_name_fn"), Str.Literal("SN_R"));
+        h.FG(ShortNamePropertyFnHl, Str.Literal("short_name_property_fn"), Str.Literal("SN_R_A"));
+        h.FG(RegionFoundInFnHl, Str.Literal("region_found_in_fn"), Str.Literal("RFI_for_I"));
+        h.FG(TsdDoorDirFnHl, Str.Literal("tsd_door_dir_fn"), Str.Literal("TSD_door_dir_value"));
+        h.FG(TsdDoorToFnHl, Str.Literal("tsd_door_to_fn"), Str.Literal("TSD_door_to_value"));
+        h.CU(InstanceIsDbMdHl, Str.Literal("^is_dialogue_beat"));
+        h.CU(InstanceIsDlMdHl, Str.Literal("^is_dialogue_line"));
+        h.CU(InstanceIsDcMdHl, Str.Literal("^is_dialogue_choice"));
+        h.CU(BeatArrayMdHl, Str.Literal("^beat_data"));
+        h.CU(BeatArrayHl, Str.Literal("beat_data"));
+        h.FU(BeatAvailableFnHl, Str.Literal("available_fn"));
+        h.FU(BeatRelevantFnHl, Str.Literal("relevant_fn"));
+        h.CU(BeatStructureHl, Str.Literal("structure"));
+        h.CU(BeatSpeakersHl, Str.Literal("speakers"));
+        h.CU(LineArrayMdHl, Str.Literal("^line_data"));
+        h.CU(LineArrayHl, Str.Literal("line_data"));
+        h.FU(LineAvailableFnHl, Str.Literal("available_fn"));
+        h.FU(LineSpeakerFnHl, Str.Literal("speaker_fn"));
+        h.FU(LineInterlocutorFnHl, Str.Literal("interlocutor_fn"));
+        h.FU(LineMentioningFnHl, Str.Literal("mentioning_fn"));
+        h.FU(LineActionFnHl, Str.Literal("action_fn"));
+        h.CU(ChoiceArrayMdHl, Str.Literal("^choice_data"));
+        h.CU(ChoiceArrayHl, Str.Literal("choice_data"));
+        h.FU(ChoiceAvailableFnHl, Str.Literal("available_fn"));
+        h.FU(ChoiceActionMatchFnHl, Str.Literal("action_match_fn"));
+        h.FU(ChoicePerformanceFnHl, Str.Literal("performance_fn"));
+        h.FU(InstShowmeFnHl, Str.Literal("showme_fn"));
+        h.BeginAP(InlinePropertiesHap, Str.Literal("inline_property"), Str.Literal("_inline_property"));
+        h.CU(InlinePropertyHl, Str.Literal("inline"));
+        h.End();
+        h.CG(DirectionHl, Str.Literal("DirectionObject"));
+        h.End();
+        h.End();
+        var interactiveFiction = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("interactive_fiction"));
+        h.Begin(LocationRequirements.GenericSubmodule(I, interactiveFiction));
+        h.CT(PlayerObjectInisHl, Str.Literal("PLAYER_OBJECT_INIS"));
+        h.CT(StartObjectInisHl, Str.Literal("START_OBJECT_INIS"));
+        h.CT(StartRoomInisHl, Str.Literal("START_ROOM_INIS"));
+        h.CT(StartTimeInisHl, Str.Literal("START_TIME_INIS"));
+        h.CT(StartBeatInisHl, Str.Literal("START_BEAT_INIS"));
+        h.CT(DoneInisHl, Str.Literal("DONE_INIS"));
+        h.End();
+        h.Begin(LocationRequirements.CompletionSubmodule(I, interactiveFiction));
+        h.CT(NoDirectionsHl, Str.Literal("No_Directions"));
+        h.CT(MapStorageHl, Str.Literal("Map_Storage"));
+        h.CT(InitialsituationHl, Str.Literal("InitialSituation"));
+        h.End();
+        var internalFiles = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("internal_files"));
+        h.Begin(LocationRequirements.LocalSubmodule(internalFiles));
+        h.BeginAP(InternalFilesHap, Str.Literal("internal_file"), Str.Literal("_internal_file"));
+        h.CU(InternalFileHl, Str.Literal("file"));
+        h.End();
+        h.End();
+        var kinds = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("kinds"));
+        h.Begin(LocationRequirements.GenericSubmodule(I, kinds));
+        h.CT(KUncheckedHl, Str.Literal("K_unchecked"));
+        h.CT(KUncheckedFunctionHl, Str.Literal("K_unchecked_function"));
+        h.CT(KUncheckedListHl, Str.Literal("K_unchecked_list"));
+        h.CT(KInt32Hl, Str.Literal("K_int32"));
+        h.CT(KInt2Hl, Str.Literal("K_int2"));
+        h.CT(KStringHl, Str.Literal("K_string"));
+        h.End();
+        h.Begin(LocationRequirements.LocalSubmodule(kinds));
+        h.BeginAP(KindHap, Str.Literal("kind"), Str.Literal("_kind"));
+        h.CU(KindNameMdHl, Str.Literal("^name"));
+        h.CU(KindSourceOrderMdHl, Str.Literal("^source_order"));
+        h.CU(KindDeclarationOrderMdHl, Str.Literal("^declaration_order"));
+        h.CU(KindSpecificationMdHl, Str.Literal("^specification"));
+        h.CU(KindAtMdHl, Str.Literal("^at"));
+        h.CU(KindClassMdHl, Str.Literal("^object_class"));
+        h.CU(KindPnameMdHl, Str.Literal("^printed_name"));
+        h.CU(KindIndexSingularMdHl, Str.Literal("^index_singular"));
+        h.CU(KindIndexPluralMdHl, Str.Literal("^index_plural"));
+        h.CU(KindIndexVarianceMdHl, Str.Literal("^variance"));
+        h.CU(KindShowmeMdHl, Str.Literal("^showme_fn"));
+        h.CU(KindIsBaseMdHl, Str.Literal("^is_base"));
+        h.CU(KindIsProperMdHl, Str.Literal("^is_proper"));
+        h.CU(KindIsQuasinumericalMdHl, Str.Literal("^is_quasinumerical"));
+        h.CU(KindIsDefMdHl, Str.Literal("^is_definite"));
+        h.CU(KindIsObjectMdHl, Str.Literal("^is_object"));
+        h.CU(KindIsSkooMdHl, Str.Literal("^is_subkind_of_object"));
+        h.CU(IndexSuperkindMdHl, Str.Literal("^index_superkind"));
+        h.CU(KindHasBvMdHl, Str.Literal("^has_block_values"));
+        h.CU(KindWeakIdMdHl, Str.Literal("^weak_id"));
+        h.CU(KindStrongIdMdHl, Str.Literal("^strong_id"));
+        h.CU(KindCmpFnMdHl, Str.Literal("^cmp_fn"));
+        h.CU(KindPrintFnMdHl, Str.Literal("^print_fn"));
+        h.CU(KindCreateFnMdHl, Str.Literal("^create_fn"));
+        h.CU(KindCastFnMdHl, Str.Literal("^cast_fn"));
+        h.CU(KindCopyFnMdHl, Str.Literal("^copy_fn"));
+        h.CU(KindCopyShortBlockFnMdHl, Str.Literal("^copy_short_block_fn"));
+        h.CU(KindQuickCopyFnMdHl, Str.Literal("^quick_copy_fn"));
+        h.CU(KindDestroyFnMdHl, Str.Literal("^destroy_fn"));
+        h.CU(KindMakeMutableFnMdHl, Str.Literal("^make_mutable_fn"));
+        h.CU(KindHashFnMdHl, Str.Literal("^hash_fn"));
+        h.CU(KindShortBlockSizeMdHl, Str.Literal("^short_block_size"));
+        h.CU(KindLongBlockSizeMdHl, Str.Literal("^long_block_size"));
+        h.CU(KindLongBlockSizeFnMdHl, Str.Literal("^long_block_size_fn"));
+        h.CU(KindSerialiseFnMdHl, Str.Literal("^serialise_fn"));
+        h.CU(KindUnserialiseFnMdHl, Str.Literal("^unserialise_fn"));
+        h.CU(KindMkdefFnMdHl, Str.Literal("^mkdef_fn"));
+        h.CU(KindDsizeMdHl, Str.Literal("^domain_size"));
+        h.CU(RucksackClassMdHl, Str.Literal("^rucksack_class"));
+        h.CU(MinValIndexMdHl, Str.Literal("^min_value"));
+        h.CU(MaxValIndexMdHl, Str.Literal("^max_value"));
+        h.CU(KindIndexNotationMdHl, Str.Literal("^notation"));
+        h.CU(DimensionsIndexMdHl, Str.Literal("^dimensions"));
+        h.CU(KindDocumentationMdHl, Str.Literal("^documentation"));
+        h.CU(KindIndexPriorityMdHl, Str.Literal("^index_priority"));
+        h.CU(SuperkindMdHl, Str.Literal("^superkind"));
+        h.CU(KindShadedMdHl, Str.Literal("^shaded_in_index"));
+        h.CU(KindFiniteDomainMdHl, Str.Literal("^finite_domain"));
+        h.CU(KindHasPropertiesMdHl, Str.Literal("^has_properties"));
+        h.CU(KindUnderstandableMdHl, Str.Literal("^understandable"));
+        h.CU(KindIndexDefaultMdHl, Str.Literal("^index_default"));
+        h.CU(KindInstanceCountMdHl, Str.Literal("^instance_count"));
+        h.CU(KindBriefInferencesMdHl, Str.Literal("^brief_inferences"));
+        h.CU(KindInferencesMdHl, Str.Literal("^inferences"));
+        h.CI(WeakIdHl);
+        h.CI(WeakIdAliasHl);
+        h.CI(IcountHl);
+        h.CU(EnumerationArrayMdHl, Str.Literal("^enumeration_array"));
+        h.CU(FwmatrixSizeHl, Str.Literal("FWMATRIX_SIZE"));
+        h.CU(NumDoorsHl, Str.Literal("NUM_DOORS"));
+        h.CU(NumRoomsHl, Str.Literal("NUM_ROOMS"));
+        h.CU(KindXrefSymbolHl, Str.Literal("kind_ref"));
+        h.FU(MkdefFnHl, Str.Literal("mkdef_fn"));
+        h.FU(DecrementFnHl, Str.Literal("decrement_fn"));
+        h.FU(IncrementFnHl, Str.Literal("increment_fn"));
+        h.FU(PrintFnHl, Str.Literal("print_fn"));
+        h.FG(PrintDashFnHl, Str.Literal("print_fn"), Str.Literal("E"));
+        h.FU(RangerFnHl, Str.Literal("ranger_fn"));
+        h.FU(IndexingFnHl, Str.Literal("indexing_fn"));
+        h.FU(DefaultClosureFnHl, Str.Literal("default_closure_fn"));
+        h.FU(GprFnHl, Str.Literal("gpr_fn"));
+        h.FU(InstanceGprFnHl, Str.Literal("instance_gpr_fn"));
+        h.CU(InstanceListHl, Str.Literal("instance_list"));
+        h.FU(ShowmeFnHl, Str.Literal("showme_fn"));
+        h.CS(FirstInstanceHl, Str.Literal("_First"));
+        h.CS(NextInstanceHl, Str.Literal("_Next"));
+        h.CS(InstancesArrayHl, Str.Literal("_Array"));
+        h.CT(BaseIk1Hl, Str.Literal("IK1_Count"));
+        h.CT(BaseIk2Hl, Str.Literal("IK2_Count"));
+        h.CT(BaseIk3Hl, Str.Literal("IK3_Count"));
+        h.CT(BaseIk4Hl, Str.Literal("IK4_Count"));
+        h.CT(BaseIk5Hl, Str.Literal("IK5_Count"));
+        h.CT(BaseIk6Hl, Str.Literal("IK6_Count"));
+        h.CT(BaseIk7Hl, Str.Literal("IK7_Count"));
+        h.CT(BaseIk8Hl, Str.Literal("IK8_Count"));
+        h.CT(BaseIk9Hl, Str.Literal("IK9_Count"));
+        h.CT(BaseIk10Hl, Str.Literal("IK10_Count"));
+        h.CS(BaseIkHl, Str.Literal("_Count"));
+        h.CG(KindClassHl, Str.Literal("K"));
+        h.BeginAP(KindInlinePropertiesHap, Str.Literal("inline_property"), Str.Literal("_inline_property"));
+        h.CU(KindInlinePropertyHl, Str.Literal("inline"));
+        h.End();
+        h.BeginAP(KindConformanceHap, Str.Literal("conformance"), Str.Literal("_conformance"));
+        h.CU(ConformedToMdHl, Str.Literal("^conformed_to"));
+        h.End();
+        h.End();
+        h.BeginAP(DerivedKindHap, Str.Literal("derived_kind"), Str.Literal("_derived_kind"));
+        h.CU(DkNeededMdHl, Str.Literal("^default_value_needed"));
+        h.CU(DkStrongIdHl, Str.Literal("strong_id"));
+        h.CG(DkKindHl, Str.Literal("DK"));
+        h.CU(DkDefaultValueHl, Str.Literal("default_value"));
+        h.End();
+        h.BeginAP(KindPropertiesHap, Str.Literal("property"), Str.Literal("_property"));
+        h.End();
+        h.End();
+        h.Begin(LocationRequirements.CompletionSubmodule(I, kinds));
+        h.BeginAP(MultiplicationRuleHap, Str.Literal("multiplication_rule"), Str.Literal("_multiplication_rule"));
+        h.CU(SetAtMdHl, Str.Literal("^at"));
+        h.CU(LeftOperandMdHl, Str.Literal("^left_operand"));
+        h.CU(RightOperandMdHl, Str.Literal("^right_operand"));
+        h.CU(ResultMdHl, Str.Literal("^result"));
+        h.CU(LeftOperandBmMdHl, Str.Literal("^left_operand_benchmark"));
+        h.CU(RightOperandBmMdHl, Str.Literal("^right_operand_benchmark"));
+        h.CU(ResultBmMdHl, Str.Literal("^result_benchmark"));
+        h.End();
+        h.End();
+        var literals = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("literal_patterns"));
+        h.Begin(LocationRequirements.LocalSubmodule(literals));
+        h.BeginAP(LiteralPatternsHap, Str.Literal("literal_pattern"), Str.Literal("_literal_pattern"));
+        h.FU(LpPrintFnHl, Str.Literal("print_fn"));
+        h.FU(LpParseFnHl, Str.Literal("parse_fn"));
+        h.End();
+        h.End();
+        var hints = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("mapping_hints"));
+        h.Begin(LocationRequirements.CompletionSubmodule(I, hints));
+        h.BeginAP(MappingHintsHap, Str.Literal("mapping_hint"), Str.Literal("_mapping_hint"));
+        h.CU(MhFromHl, Str.Literal("^from"));
+        h.CU(MhToHl, Str.Literal("^to"));
+        h.CU(MhDirHl, Str.Literal("^dir"));
+        h.CU(MhAsDirHl, Str.Literal("^as_dir"));
+        h.CU(MhNameHl, Str.Literal("^name"));
+        h.CU(MhScopeLevelHl, Str.Literal("^scope_level"));
+        h.CU(MhScopeInstanceHl, Str.Literal("^scope_instance"));
+        h.CU(MhTextHl, Str.Literal("^text"));
+        h.CU(MhNumberHl, Str.Literal("^number"));
+        h.CU(MhIsNumberHl, Str.Literal("^is_number"));
+        h.CU(MhAnnotationHl, Str.Literal("^annotation"));
+        h.CU(MhPointSizeHl, Str.Literal("^point_size"));
+        h.CU(MhFontHl, Str.Literal("^font"));
+        h.CU(MhColourHl, Str.Literal("^colour"));
+        h.CU(MhOffsetHl, Str.Literal("^offset"));
+        h.CU(MhOffsetFromHl, Str.Literal("^offset_from"));
+        h.End();
+        h.End();
+        var phrases = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("phrases"));
+        h.Begin(LocationRequirements.LocalSubmodule(phrases));
+        h.BeginAP(PhrasesHap, Str.Literal("phrase"), Str.Literal("_to_phrase"));
+        h.BeginAP(ClosuresHap, Str.Literal("closure"), Str.Literal("_closure"));
+        h.CU(ClosureDataHl, Str.Literal("closure_data"));
+        h.CU(PhraseAliasHl, Str.Literal("phrase_alias"));
+        h.End();
+        h.BeginAP(RequestsHap, Str.Literal("request"), Str.Literal("_request"));
+        h.CU(PhraseSyntaxMdHl, Str.Literal("^phrase_syntax"));
+        h.FU(PhraseFnHl, Str.Literal("phrase_fn"));
+        h.End();
+        h.End();
+        h.End();
+        h.Begin(LocationRequirements.AnyEnclosure());
+        h.BeginAP(LabelStoragesHap, Str.Literal("label_storage"), Str.Literal("_label_storage"));
+        h.CU(LabelAssociatedStorageHl, Str.Literal("label_associated_storage"));
+        h.End();
+        h.End();
+        h.Begin(LocationRequirements.CompletionSubmodule(I, phrases));
+        h.BeginAP(PhrasebookSuperHeadingHap, Str.Literal("phrasebook_super_heading"), Str.Literal("_phrasebook_super_heading"));
+        h.CU(PhrasebookSuperHeadingTextMdHl, Str.Literal("^text"));
+        h.BeginAP(PhrasebookHeadingHap, Str.Literal("phrasebook_heading"), Str.Literal("_phrasebook_heading"));
+        h.CU(PhrasebookHeadingTextMdHl, Str.Literal("^text"));
+        h.BeginAP(PhrasebookEntryHap, Str.Literal("phrasebook_entry"), Str.Literal("_phrasebook_entry"));
+        h.CU(PhrasebookEntryTextMdHl, Str.Literal("^text"));
+        h.End();
+        h.End();
+        h.End();
+        h.End();
+        var properties = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("properties"));
+        h.Begin(LocationRequirements.LocalSubmodule(properties));
+        h.BeginAP(PropertiesHap, Str.Literal("property"), Str.Literal("_property"));
+        h.CU(PropertyNameMdHl, Str.Literal("^name"));
+        h.CU(PropertyOrderMdHl, Str.Literal("^source_order"));
+        h.CU(PropertyIdHl, Str.Literal("property_id"));
+        h.CG(PropertyHl, Str.Literal("P"));
+        h.End();
+        h.End();
+        var relations = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("relations"));
+        h.Begin(LocationRequirements.GenericSubmodule(I, relations));
+        h.CT(RelsAssertFalseHl, Str.Literal("RELS_ASSERT_FALSE"));
+        h.CT(RelsAssertTrueHl, Str.Literal("RELS_ASSERT_TRUE"));
+        h.CT(RelsEquivalenceHl, Str.Literal("RELS_EQUIVALENCE"));
+        h.CT(RelsListHl, Str.Literal("RELS_LIST"));
+        h.CT(RelsLookupAllXHl, Str.Literal("RELS_LOOKUP_ALL_X"));
+        h.CT(RelsLookupAllYHl, Str.Literal("RELS_LOOKUP_ALL_Y"));
+        h.CT(RelsLookupAnyHl, Str.Literal("RELS_LOOKUP_ANY"));
+        h.CT(RelsRouteFindCountHl, Str.Literal("RELS_ROUTE_FIND_COUNT"));
+        h.CT(RelsRouteFindHl, Str.Literal("RELS_ROUTE_FIND"));
+        h.CT(RelsShowHl, Str.Literal("RELS_SHOW"));
+        h.CT(RelsSymmetricHl, Str.Literal("RELS_SYMMETRIC"));
+        h.CT(RelsTestHl, Str.Literal("RELS_TEST"));
+        h.CT(RelsXUniqueHl, Str.Literal("RELS_X_UNIQUE"));
+        h.CT(RelsYUniqueHl, Str.Literal("RELS_Y_UNIQUE"));
+        h.CT(RelBlockHeaderHl, Str.Literal("REL_BLOCK_HEADER"));
+        h.CT(TtfSumHl, Str.Literal("TTF_sum"));
+        h.CT(MeaninglessRrHl, Str.Literal("MEANINGLESS_RR"));
+        h.End();
+        h.Begin(LocationRequirements.LocalSubmodule(relations));
+        h.BeginAP(RelationsHap, Str.Literal("relation"), Str.Literal("_relation"));
+        h.CU(RelationNameMdHl, Str.Literal("^name"));
+        h.CU(RelationAtMdHl, Str.Literal("^at"));
+        h.CU(RelationDescriptionMdHl, Str.Literal("^description"));
+        h.CU(RelationTerm0MdHl, Str.Literal("^term0"));
+        h.CU(RelationTerm1MdHl, Str.Literal("^term1"));
+        h.CU(RelationValueMdHl, Str.Literal("^value"));
+        h.CU(RelationCreatorMdHl, Str.Literal("^creator"));
+        h.CU(RelationIdHl, Str.Literal("relation_id"));
+        h.CG(RelationRecordHl, Str.Literal("Rel_Record"));
+        h.CU(BitmapHl, Str.Literal("as_constant"));
+        h.CU(AbilitiesHl, Str.Literal("abilities"));
+        h.CU(RouteCacheHl, Str.Literal("route_cache"));
+        h.FU(HandlerFnHl, Str.Literal("handler_fn"));
+        h.FU(RelationInitialiserFnHl, Str.Literal("relation_initialiser_fn"));
+        h.FU(GuardF0FnHl, Str.Literal("guard_f0_fn"));
+        h.FU(GuardF1FnHl, Str.Literal("guard_f1_fn"));
+        h.FU(GuardTestFnHl, Str.Literal("guard_test_fn"));
+        h.FU(GuardMakeTrueFnHl, Str.Literal("guard_make_true_fn"));
+        h.FU(GuardMakeFalseInameHl, Str.Literal("guard_make_false_iname"));
+        h.FU(RelationFnHl, Str.Literal("relation_fn"));
+        h.FU(RelationCreatorFnHl, Str.Literal("creator_fn"));
+        h.End();
+        h.End();
+        var rulebooks = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("rulebooks"));
+        h.Begin(LocationRequirements.LocalSubmodule(rulebooks));
+        h.BeginAP(OutcomesHap, Str.Literal("rulebook_outcome"), Str.Literal("_outcome"));
+        h.CU(OutcomeNameMdHl, Str.Literal("^name"));
+        h.CU(OutcomeHl, Str.Literal("outcome"));
+        h.CU(Rbno4InameHl, Str.Literal("RBNO4_OUTCOME"));
+        h.CU(Rbno3InameHl, Str.Literal("RBNO3_OUTCOME"));
+        h.CU(Rbno2InameHl, Str.Literal("RBNO2_OUTCOME"));
+        h.CU(Rbno1InameHl, Str.Literal("RBNO1_OUTCOME"));
+        h.CU(Rbno0InameHl, Str.Literal("RBNO0_OUTCOME"));
+        h.End();
+        h.BeginAP(RulebooksHap, Str.Literal("rulebook"), Str.Literal("_rulebook"));
+        h.CU(RulebookAtMdHl, Str.Literal("^at"));
+        h.CU(RulebookNameMdHl, Str.Literal("^name"));
+        h.CU(RulebookPnameMdHl, Str.Literal("^printed_name"));
+        h.CU(RulebookRunFnMdHl, Str.Literal("^run_fn"));
+        h.CU(RulebookVarcMdHl, Str.Literal("^var_creator"));
+        h.CU(RulebookIndexIdMdHl, Str.Literal("^index_id"));
+        h.CU(RulebookFocusMdHl, Str.Literal("^focus"));
+        h.CU(RulebookIdHl, Str.Literal("rulebook_id"));
+        h.CU(RulebookTransIdHl, Str.Literal("translated_rulebook_id"));
+        h.FU(RunFnHl, Str.Literal("run_fn"));
+        h.FU(RulebookStvCreatorFnHl, Str.Literal("stv_creator_fn"));
+        h.BeginAP(RulebookEntriesHap, Str.Literal("entry"), Str.Literal("_rulebook_entry"));
+        h.CU(RuleEntryMdHl, Str.Literal("^rule"));
+        h.CU(TooltipTextMdHl, Str.Literal("^tooltip"));
+        h.CU(NextRuleSpecificityMdHl, Str.Literal("^specificity"));
+        h.CU(LawAppliedMdHl, Str.Literal("^law"));
+        h.CU(BruleNameMdHl, Str.Literal("^name"));
+        h.CU(RuleIndexNameMdHl, Str.Literal("^index_name"));
+        h.CU(RuleFirstLineMdHl, Str.Literal("^first_line"));
+        h.CU(RuleIndexNumberMdHl, Str.Literal("^index_number"));
+        h.CU(BruleAtMdHl, Str.Literal("^at"));
+        h.CU(RuleDuringMdHl, Str.Literal("^during"));
+        h.CU(RuleDuringTextMdHl, Str.Literal("^during_text"));
+        h.BeginAP(RuleActionRelevancesHap, Str.Literal("relevant_action"), Str.Literal("_relevant_action"));
+        h.CU(RuleActionRelevanceMdHl, Str.Literal("^action"));
+        h.End();
+        h.End();
+        h.BeginAP(RulebookPlacementsHap, Str.Literal("placement"), Str.Literal("_rulebook_placement"));
+        h.CU(PlacementTextMdHl, Str.Literal("^text"));
+        h.CU(PlacementAtMdHl, Str.Literal("^at"));
+        h.End();
+        h.CU(RulebookAutomaticMdHl, Str.Literal("^automatically_generated"));
+        h.CU(RulebookDefaultSucceedsMdHl, Str.Literal("^default_succeeds"));
+        h.CU(RulebookDefaultFailsMdHl, Str.Literal("^default_fails"));
+        h.BeginAP(RulebookOutcomesHap, Str.Literal("outcome"), Str.Literal("_rulebook_outcome"));
+        h.CU(OutcomeTextMdHl, Str.Literal("^text"));
+        h.CU(OutcomeSucceedsMdHl, Str.Literal("^succeeds"));
+        h.CU(OutcomeFailsMdHl, Str.Literal("^fails"));
+        h.CU(OutcomeIsDefaultMdHl, Str.Literal("^is_default"));
+        h.End();
+        h.End();
+        h.End();
+        var rules = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("rules"));
+        h.Begin(LocationRequirements.LocalSubmodule(rules));
+        h.BeginAP(RulesHap, Str.Literal("rule"), Str.Literal("_rule"));
+        h.CU(RuleAnchorHl, Str.Literal("anchor"));
+        h.CU(RuleNameMdHl, Str.Literal("^name"));
+        h.CU(RulePreambleMdHl, Str.Literal("^preamble"));
+        h.CU(RulePnameMdHl, Str.Literal("^printed_name"));
+        h.CU(RuleAtMdHl, Str.Literal("^at"));
+        h.CU(RuleValueMdHl, Str.Literal("^value"));
+        h.CU(RuleTimedMdHl, Str.Literal("^timed"));
+        h.CU(RuleTimedForMdHl, Str.Literal("^timed_for"));
+        h.BeginAP(TimedRuleTriggerHap, Str.Literal("timed_rule_trigger"), Str.Literal("_timed_rule_trigger"));
+        h.CU(RuleUsedAtMdHl, Str.Literal("^used_at"));
+        h.End();
+        h.FU(ShellFnHl, Str.Literal("shell_fn"));
+        h.FU(RuleFnHl, Str.Literal("rule_fn"));
+        h.CU(ExteriorRuleHl, Str.Literal("exterior_rule"));
+        h.FS(ResponderFnHl, Str.Literal("responder_fn"), Str.Literal("M"));
+        h.BeginAP(ResponsesHap, Str.Literal("response"), Str.Literal("_response"));
+        h.CU(RespValueMdHl, Str.Literal("^value"));
+        h.CU(RuleMdHl, Str.Literal("^rule"));
+        h.CU(MarkerMdHl, Str.Literal("^marker"));
+        h.CU(IndexTextMdHl, Str.Literal("^index_text"));
+        h.CU(GroupHl, Str.Literal("^group"));
+        h.CU(AsConstantHl, Str.Literal("response_id"));
+        h.CU(AsBlockConstantHl, Str.Literal("as_block_constant"));
+        h.CU(ParkingArrayHl, Str.Literal("response_local_parking"));
+        h.FU(LauncherHl, Str.Literal("launcher"));
+        h.End();
+        h.BeginAP(DeferredResponsesHap, Str.Literal("deferred_response"), Str.Literal("_deferred_response"));
+        h.CU(DefResponseIdHl, Str.Literal("deferred_response_id"));
+        h.End();
+        h.BeginAP(RuleApplicabilityConditionsHap, Str.Literal("applicability_condition"), Str.Literal("_applicability_condition"));
+        h.CU(AcTextMdHl, Str.Literal("^text"));
+        h.CU(AcAtMdHl, Str.Literal("^at"));
+        h.End();
+        h.End();
+        h.End();
+        var tables = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("tables"));
+        h.Begin(LocationRequirements.LocalSubmodule(tables));
+        h.BeginAP(TablesHap, Str.Literal("table"), Str.Literal("_table"));
+        h.CU(TableNameMdHl, Str.Literal("^name"));
+        h.CU(TablePnameMdHl, Str.Literal("^printed_name"));
+        h.CU(TableValueMdHl, Str.Literal("^value"));
+        h.CU(RankingTableMdHl, Str.Literal("^ranking_table"));
+        h.CU(TableRowsMdHl, Str.Literal("^rows"));
+        h.CU(TableBlankRowsMdHl, Str.Literal("^blank_rows"));
+        h.CU(TableBlankRowsForMdHl, Str.Literal("^blank_rows_for_each"));
+        h.CU(TableDefinesMdHl, Str.Literal("^defines"));
+        h.CU(TableDefinesTextMdHl, Str.Literal("^defines_text"));
+        h.CU(TableDefinesAtMdHl, Str.Literal("^defines_at"));
+        h.CU(TableIdHl, Str.Literal("table_id"));
+        h.CU(TableDataHl, Str.Literal("table_data"));
+        h.BeginAP(TableColumnUsagesHap, Str.Literal("column"), Str.Literal("_table_column_usage"));
+        h.CU(ColumnDataHl, Str.Literal("column_data"));
+        h.CU(ColumnIdentityHl, Str.Literal("column_identity"));
+        h.CU(ColumnBitsHl, Str.Literal("column_bits"));
+        h.CU(ColumnBlanksHl, Str.Literal("column_blanks"));
+        h.CU(ColumnBlankDataHl, Str.Literal("^column_blank_data"));
+        h.End();
+        h.BeginAP(TableContributionHap, Str.Literal("contribution"), Str.Literal("_table_contribution"));
+        h.CU(TableContributionAtMdHl, Str.Literal("^at"));
+        h.End();
+        h.End();
+        h.End();
+        var tableColumns = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("table_columns"));
+        h.Begin(LocationRequirements.LocalSubmodule(tableColumns));
+        h.BeginAP(TableColumnsHap, Str.Literal("table_column"), Str.Literal("_table_column"));
+        h.CU(TableColumnIdHl, Str.Literal("table_column_id"));
+        h.CU(TableColumnNameMdHl, Str.Literal("^name"));
+        h.CU(TableColumnContentsMdHl, Str.Literal("^contents"));
+        h.CU(TableColumnKindMdHl, Str.Literal("^column_kind"));
+        h.End();
+        h.End();
+        var useOptions = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("use_options"));
+        h.Begin(LocationRequirements.LocalSubmodule(useOptions));
+        h.BeginAP(UseOptionsHap, Str.Literal("use_option"), Str.Literal("_use_option"));
+        h.CU(UseOptionMdHl, Str.Literal("^name"));
+        h.CU(UseOptionUsedAtMdHl, Str.Literal("^at"));
+        h.CU(UseOptionPnameMdHl, Str.Literal("^printed_name"));
+        h.CU(UseOptionOnMdHl, Str.Literal("^active"));
+        h.CU(SourceFileScopedMdHl, Str.Literal("^source_file_scoped"));
+        h.CU(UsedInSourceTextMdHl, Str.Literal("^used_in_source_text"));
+        h.CU(UsedInOptionsMdHl, Str.Literal("^used_in_options"));
+        h.CU(UsedInExtensionMdHl, Str.Literal("^used_in_extension"));
+        h.CU(UseOptionCvMdHl, Str.Literal("^configured_value"));
+        h.CU(UseOptionIdHl, Str.Literal("use_option_id"));
+        h.End();
+        h.End();
+        var variables = LargeScale.RegisterSubmoduleIdentity(cm.Building, Str.Literal("variables"));
+        h.Begin(LocationRequirements.LocalSubmodule(variables));
+        h.BeginAP(VariablesHap, Str.Literal("variable"), Str.Literal("_variable"));
+        h.CU(VariableNameMdHl, Str.Literal("^name"));
+        h.CU(VariableAtMdHl, Str.Literal("^at"));
+        h.CU(VariableHeadingMdHl, Str.Literal("^heading"));
+        h.CU(VariableIndexableMdHl, Str.Literal("^indexable"));
+        h.CU(VariableUnderstoodMdHl, Str.Literal("^understood"));
+        h.CU(VariableContentsMdHl, Str.Literal("^contents"));
+        h.CU(VariableDocumentationMdHl, Str.Literal("^documentation"));
+        h.CU(VariableCounterpartMdHl, Str.Literal("^counterpart"));
+        h.CG(VariableHl, Str.Literal("V"));
+        h.FT(CommandprompttextHl, Str.Literal("command_prompt_text_fn"), Str.Literal("CommandPromptText"));
+        h.CT(InitialMaxScoreHl, Str.Literal("INITIAL_MAX_SCORE"));
+        h.End();
+        h.End();
+        h.Begin(LocationRequirements.AnyEnclosure());
+        h.BeginAP(LiteralsHap, Str.Literal("literal"), Str.Literal("_literal"));
+        h.CU(TextLiteralHl, Str.Literal("text"));
+        h.CU(UtextLiteralHl, Str.Literal("utext"));
+        h.CU(ListLiteralHl, Str.Literal("list"));
+        h.CU(TextSubstitutionHl, Str.Literal("ts_array"));
+        h.FU(TextSubstitutionFnHl, Str.Literal("ts_fn"));
+        h.End();
+        h.BeginAP(PropositionsHap, Str.Literal("proposition"), Str.Literal("_proposition"));
+        h.FU(PropositionHl, Str.Literal("prop"));
+        h.End();
+        h.BeginAP(BlockConstantsHap, Str.Literal("block_constant"), Str.Literal("_block_constant"));
+        h.CU(BlockConstantHl, Str.Literal("bc"));
+        h.End();
+        h.BeginAP(BoxQuotationsHap, Str.Literal("block_constant"), Str.Literal("_box_quotation"));
+        h.CU(BoxFlagHl, Str.Literal("quotation_flag"));
+        h.FU(BoxQuotationFnHl, Str.Literal("quotation_fn"));
+        h.End();
+        h.BeginAP(GroupsTogetherHap, Str.Literal("group_together"), Str.Literal("_group_together"));
+        h.FU(GroupTogetherFnHl, Str.Literal("group_together_fn"));
+        h.End();
+        h.BeginAP(LoopsOverScopeHap, Str.Literal("loop_over_scope"), Str.Literal("_loop_over_scope"));
+        h.FG(LoopOverScopeFnHl, Str.Literal("loop_over_scope_fn"), Str.Literal("LOS"));
+        h.End();
+        h.CU(RtpHl, Str.Literal("rtp"));
+        h.BeginAP(DigitManagersHap, Str.Literal("digit_manager"), Str.Literal("_digit_manager"));
+        h.CU(DigitManagerHl, Str.Literal("dm"));
+        h.End();
+        h.End();
+        h.Begin(LocationRequirements.ThisExoticPackage(KObjectXpackage));
+        h.CT(CapshortnameHl, Str.Literal("cap_short_name"));
+        h.End();
+        h.Begin(LocationRequirements.ThisExoticPackage(KNumberXpackage));
+        h.FT(DecimalTokenInnerHl, Str.Literal("gpr_fn"), Str.Literal("DECIMAL_TOKEN_INNER"));
+        h.End();
+        h.Begin(LocationRequirements.ThisExoticPackage(KTimeXpackage));
+        h.FT(TimeTokenInnerHl, Str.Literal("gpr_fn"), Str.Literal("TIME_TOKEN_INNER"));
+        h.End();
+        h.Begin(LocationRequirements.ThisExoticPackage(KTruthStateXpackage));
+        h.FT(TruthStateTokenInnerHl, Str.Literal("gpr_fn"), Str.Literal("TRUTH_STATE_TOKEN_INNER"));
+        h.End();
+        h.Begin(LocationRequirements.ArchitecturalPackage(I));
+        h.CT(SelfHl, Str.Literal("self"));
+        h.CT(NullHl, Str.Literal("NULL"));
+        h.CT(MaxPositiveNumberHl, Str.Literal("MAX_POSITIVE_NUMBER"));
+        h.CT(MinNegativeNumberHl, Str.Literal("MIN_NEGATIVE_NUMBER"));
+        h.End();
+        var selfIname = Find(cm, SelfHl)!;
+        selfIname.Symbol = LargeScale.FindArchitecturalSymbol(I, Str.Literal("self"));
+        InterNames.ToSymbol(Find(cm, MaxPositiveNumberHl)!);
+        InterNames.ToSymbol(Find(cm, MinNegativeNumberHl)!);
+        InterNames.ToSymbol(Find(cm, NullHl)!);
+        h.EndDeclarations();
+    }
+
+    // ------------------------------------------------------------------------
+    // Kind defaults
+
+    public static int KindDefault(CompilerModule cm, KindConstructor? con, TextStream? interConstantName)
+    {
+        var rt = cm.Runtime;
+        for (var i = 0; i < rt.NoKindDefaultsUsed; i++)
+            if (con == rt.KindDefaultsUsed[i])
+                return KindDefault1Hl + i;
+        if (rt.NoKindDefaultsUsed >= MaxKindDefaults)
+            InternalErrorException.Raise("too many Neptune file-defined kinds have default values");
+        var plug = LocationRequirements.Plug();
+        var hl = KindDefault1Hl + rt.NoKindDefaultsUsed;
+        rt.KindDefaultsUsed[rt.NoKindDefaultsUsed++] = con;
+        HierarchyLocations.Con(Emit.Tree(cm), hl, interConstantName, plug);
+        return hl;
+    }
+
+    public static PackageRequest? ExoticPackage(CompilerModule cm, int x)
+    {
+        switch (x)
+        {
+            case KObjectXpackage: return RTKindConstructors.KindPackage(cm, cm.Kinds.KObject);
+            case KNumberXpackage: return RTKindConstructors.KindPackage(cm, cm.Kinds.KNumber);
+            case KTimeXpackage: return RTKindConstructors.KindPackage(cm, cm.Values.KTime);
+            case KTruthStateXpackage: return RTKindConstructors.KindPackage(cm, cm.Kinds.KTruthState);
+        }
+        InternalErrorException.Raise("unknown exotic package");
+        return null;
+    }
+
+    // ------------------------------------------------------------------------
+    // Finding and making inames
+
+    public static InterName? Find(CompilerModule cm, int id) => HierarchyLocations.Iname(Emit.Tree(cm), id);
 
     public static InterName? MakeInameIn(CompilerModule cm, int id, PackageRequest? P) =>
-        throw Seam.NotPorted("Hierarchy__make_iname_in");
+        HierarchyLocations.MakeInameIn(Emit.Tree(cm), id, P);
 
     public static InterName? MakeInameWithMemo(CompilerModule cm, int id, PackageRequest? P, Wording W) =>
-        throw Seam.NotPorted("Hierarchy__make_iname_with_memo");
+        HierarchyLocations.MakeInameWithMemo(Emit.Tree(cm), id, P, W);
 
     public static InterName? MakeInameWithShorterMemo(CompilerModule cm, int id, PackageRequest? P, Wording W) =>
-        throw Seam.NotPorted("Hierarchy__make_iname_with_shorter_memo");
+        HierarchyLocations.MakeInameWithShorterMemo(Emit.Tree(cm), id, P, W);
 
     public static InterName? MakeInameWithMemoAndValue(CompilerModule cm, int id, PackageRequest? P, Wording W, int x) =>
-        throw Seam.NotPorted("Hierarchy__make_iname_with_memo_and_value");
+        HierarchyLocations.MakeInameWithMemoAndValue(Emit.Tree(cm), id, P, W, x);
 
     public static InterName? MakeInameWithShorterMemoAndValue(CompilerModule cm, int id, PackageRequest? P, Wording W, int x) =>
-        throw Seam.NotPorted("Hierarchy__make_iname_with_shorter_memo_and_value");
+        HierarchyLocations.MakeInameWithShorterMemoAndValue(Emit.Tree(cm), id, P, W, x);
 
     public static InterName? DeriveInameIn(CompilerModule cm, int id, InterName? from, PackageRequest? P) =>
-        throw Seam.NotPorted("Hierarchy__derive_iname_in");
+        HierarchyLocations.DeriveInameIn(Emit.Tree(cm), id, from, P);
 
     public static InterName? DeriveInameInTranslating(CompilerModule cm, int id, InterName? from, PackageRequest? P) =>
-        throw Seam.NotPorted("Hierarchy__derive_iname_in_translating");
+        HierarchyLocations.DeriveInameInTranslating(Emit.Tree(cm), id, from!, P);
 
     public static InterName? MakeInameWithSpecificTranslation(CompilerModule cm, int id, TextStream? name, PackageRequest? P) =>
-        throw Seam.NotPorted("Hierarchy__make_iname_with_specific_translation");
+        HierarchyLocations.MakeInameWithSpecificTranslation(Emit.Tree(cm), id, name, P);
 
-    public static void MakeAvailable(CompilerModule cm, InterName? iname) =>
-        throw Seam.NotPorted("Hierarchy__make_available");
+    public static void MakeAvailable(CompilerModule cm, InterName? iname)
+    {
+        var maAs = InterNames.GetTranslation(iname!);
+        if (Str.Len(maAs) == 0) maAs = InterNames.ToText(iname);
+        LargeScale.PackageType(Emit.Tree(cm), Str.Literal("_linkage"));
+        var S = InterNames.ToSymbol(iname!);
+        Wiring.Socket(Emit.Tree(cm), maAs, S);
+    }
 
-    public static void MakeAvailableOnePerNameOnly(CompilerModule cm, InterName? iname) =>
-        throw Seam.NotPorted("Hierarchy__make_available_one_per_name_only");
+    public static void MakeAvailableOnePerNameOnly(CompilerModule cm, InterName? iname)
+    {
+        var maAs = InterNames.GetTranslation(iname!);
+        if (Str.Len(maAs) == 0) maAs = InterNames.ToText(iname);
+        LargeScale.PackageType(Emit.Tree(cm), Str.Literal("_linkage"));
+        var S = InterNames.ToSymbol(iname!);
+        Wiring.SocketOnePerNameOnly(Emit.Tree(cm), maAs, S);
+    }
 
-    public static PackageRequest? Package(CompilerModule cm, CompilationUnit? C, int hapId) =>
-        throw Seam.NotPorted("Hierarchy__package");
+    // ------------------------------------------------------------------------
+    // Packages
+
+    public static PackageRequest? Package(CompilerModule cm, CompilationUnit? C, int hapId)
+    {
+        var M = C is not null ? CompilationUnits.ToModulePackage(cm, C) : null;
+        return HierarchyLocations.AttachNewPackage(Emit.Tree(cm), M, null, hapId);
+    }
 
     public static PackageRequest? LocalPackage(CompilerModule cm, int hapId) =>
-        throw Seam.NotPorted("Hierarchy__local_package");
+        LocalPackageTo(cm, hapId, cm.Syntax.CurrentSentence);
 
     public static PackageRequest? LocalPackageTo(CompilerModule cm, int hapId, ParseNode? at) =>
-        throw Seam.NotPorted("Hierarchy__local_package_to");
+        Package(cm, CompilationUnits.Find(cm, at), hapId);
 
     public static PackageRequest? SynopticPackage(CompilerModule cm, int hapId) =>
-        throw Seam.NotPorted("Hierarchy__synoptic_package");
+        HierarchyLocations.AttachNewPackage(Emit.Tree(cm), null, null, hapId);
 
     public static PackageRequest? CompletionPackage(CompilerModule cm, int hapId) =>
-        throw Seam.NotPorted("Hierarchy__completion_package");
+        HierarchyLocations.AttachNewPackage(Emit.Tree(cm), null, null, hapId);
 
     public static PackageRequest? PackageWithin(CompilerModule cm, int hapId, PackageRequest? super) =>
-        throw Seam.NotPorted("Hierarchy__package_within");
+        HierarchyLocations.AttachNewPackage(Emit.Tree(cm), null, super, hapId);
 
     public static PackageRequest? MakePackageIn(CompilerModule cm, int id, PackageRequest? P) =>
-        throw Seam.NotPorted("Hierarchy__make_package_in");
+        HierarchyLocations.Subpackage(Emit.Tree(cm), id, P);
 
-    public static void ApplyMetadata(CompilerModule cm, PackageRequest? P, int id, TextStream? value) =>
-        throw Seam.NotPorted("Hierarchy__apply_metadata");
+    // ------------------------------------------------------------------------
+    // Metadata
 
-    public static void ApplyMetadataFromNumber(CompilerModule cm, PackageRequest? P, int id, uint N) =>
-        throw Seam.NotPorted("Hierarchy__apply_metadata_from_number");
+    public static void ApplyMetadata(CompilerModule cm, PackageRequest? P, int id, TextStream? value)
+    {
+        var iname = MakeInameIn(cm, id, P);
+        Emit.TextConstant(cm, iname, value);
+    }
 
-    public static void ApplyMetadataFromIname(CompilerModule cm, PackageRequest? P, int id, InterName? val) =>
-        throw Seam.NotPorted("Hierarchy__apply_metadata_from_iname");
+    public static void ApplyMetadataFromNumber(CompilerModule cm, PackageRequest? P, int id, uint N)
+    {
+        var iname = MakeInameIn(cm, id, P);
+        Emit.NumericConstant(cm, iname, N);
+    }
 
-    public static void ApplyMetadataFromWording(CompilerModule cm, PackageRequest? P, int id, Wording W) =>
-        throw Seam.NotPorted("Hierarchy__apply_metadata_from_wording");
+    public static void ApplyMetadataFromIname(CompilerModule cm, PackageRequest? P, int id, InterName? val)
+    {
+        var iname = MakeInameIn(cm, id, P);
+        Emit.InameConstant(cm, iname, cm.Kinds.KValue, val);
+    }
 
-    public static void ApplyMetadataFromRawWording(CompilerModule cm, PackageRequest? P, int id, Wording W) =>
-        throw Seam.NotPorted("Hierarchy__apply_metadata_from_raw_wording");
+    public static void ApplyMetadataFromWording(CompilerModule cm, PackageRequest? P, int id, Wording W)
+    {
+        var ANT = Str.New();
+        cm.Foundation.WriteTo(ANT, "%W", W);
+        ApplyMetadata(cm, P, id, ANT);
+    }
 
-    public static void ApplyMetadataFromFilename(CompilerModule cm, PackageRequest? P, int id, Filename? F) =>
-        throw Seam.NotPorted("Hierarchy__apply_metadata_from_filename");
+    public static void ApplyMetadataFromRawWording(CompilerModule cm, PackageRequest? P, int id, Wording W)
+    {
+        var ANT = Str.New();
+        cm.Foundation.WriteTo(ANT, "%+W", W);
+        ApplyMetadata(cm, P, id, ANT);
+    }
+
+    public static void ApplyMetadataFromFilename(CompilerModule cm, PackageRequest? P, int id, Filename? F)
+    {
+        var asText = Str.New();
+        cm.Foundation.WriteTo(asText, "%f", F);
+        ApplyMetadata(cm, P, id, asText);
+    }
 
     public static void ApplyMetadataFromHeading(CompilerModule cm, PackageRequest? P, int id, Heading? h) =>
-        throw Seam.NotPorted("Hierarchy__apply_metadata_from_heading");
+        ApplyMetadataFromIname(cm, P, id, CompletionModule.HeadingId(cm, h));
 }

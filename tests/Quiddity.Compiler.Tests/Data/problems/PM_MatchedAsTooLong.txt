@@ -1,0 +1,18 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 81 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_MatchedAsTooLong
+  >--> You wrote 'The asking it about action has an object called the active
+    node (matched as "located near")' (source text, line 1), which I am reading
+    as a request to make a new named variable for an action - a value
+    associated with a action and which has a name. You say that it should be
+    '(matched as "located near")', but I can only recognise such matches when a
+    single keyword is used to introduce the clause, and this is more than one
+    word.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

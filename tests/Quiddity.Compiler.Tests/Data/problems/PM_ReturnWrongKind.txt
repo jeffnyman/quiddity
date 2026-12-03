@@ -1,0 +1,34 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 60 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_ReturnWrongKind
+  >--> You wrote 'decide on Bob' (source text, line 5) as the outcome of a
+    phrase to decide a value, but this was the wrong kind of value: a man
+    rather than a room.
+Problem__ PM_ReturnWrongKind
+  >--> You wrote 'decide on "kettle"' (source text, line 6) as the outcome of a
+    phrase to decide a value, but this was the wrong kind of value: a text
+    rather than a room.
+Problem__ PM_ReturnWrongKind
+  >--> You wrote 'decide on 11' (source text, line 7) as the outcome of a
+    phrase to decide a value, but this was the wrong kind of value: a number
+    rather than a room.
+Problem__ PM_ReturnWrongKind
+  >--> You wrote 'decide on the Arena' (source text, line 10) as the outcome of
+    a phrase to decide a value, but this was the wrong kind of value: a room
+    rather than a number.
+Problem__ PM_ReturnWrongKind
+  >--> You wrote 'decide on Bob' (source text, line 11) as the outcome of a
+    phrase to decide a value, but this was the wrong kind of value: a man
+    rather than a number.
+Problem__ PM_ReturnWrongKind
+  >--> You wrote 'decide on "fridge"' (source text, line 12) as the outcome of
+    a phrase to decide a value, but this was the wrong kind of value: a text
+    rather than a number.
+--- exit 1
+--- last phase
+Phase XIII ... Generating inter (3)

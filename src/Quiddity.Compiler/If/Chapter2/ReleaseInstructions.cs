@@ -89,7 +89,7 @@ public static partial class IfReleaseInstructions
     public static void AddAuxFile(CompilerModule cm, ReleaseInstructions? rel, Filename? name, Pathname? fold, WideText desc, int payload) =>
         throw Seam.NotPorted("ReleaseInstructions__add_aux_file");
 
-    public static int ReleaseAlongWithSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int ReleaseAlongWithSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("ReleaseInstructions__release_along_with_SMF");
 
     public static void HandleReleaseDeclarationInner(CompilerModule cm, ParseNode? p) =>

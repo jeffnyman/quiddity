@@ -19,9 +19,33 @@ public sealed partial class ValuesModule
 
 public sealed partial class ValuesModule
 {
-    public static void Start(CompilerModule cm) =>
-        throw Seam.NotPorted("ValuesModule__start");
+    public static void Start(CompilerModule cm)
+    {
+        TablesRelations.Start(cm);
+        cm.Foundation.Writers.RegisterWriter('I', (stream, format, data) => Instances.Writer(cm, stream, format, data));
+        var log = cm.Foundation.DebuggingLog;
+        log.DeclareAspect(LiteralNotationsDa, "literal notations", false, false);
+        log.DeclareAspect(ObjectCreationsDa, "object creations", false, false);
+        log.DeclareAspect(PhraseUsageDa, "phrase usage", false, false);
+        log.DeclareAspect(SpecificitiesDa, "specificities", false, false);
+        log.DeclareAspect(TextSubstitutionsDa, "text substitutions", false, false);
+        log.DeclareAspect(VariableCreationsDa, "variable creations", false, false);
+        log.DeclareAspect(TablesDa, "table construction", false, false);
+        // Upstream names two memory reasons here; Quiddity keeps no memory report.
+        AssertionsModule.Logger<Instance>(cm, 'O', Instances.Log);
+        AssertionsModule.Logger<Equation>(cm, 'q', Equations.Log);
+        AssertionsModule.Logger<NonlocalVariable>(cm, 'Z', NonlocalVariables.Log);
 
-    public static void End(CompilerModule cm) =>
-        throw Seam.NotPorted("ValuesModule__end");
+        InternalTests.MakeTestAvailable(cm, Str.Literal("evaluation"), Specifications.PerformEvaluationInternalTest, 0);
+        InternalTests.MakeTestAvailable(cm, Str.Literal("dash"), Dash.PerformDashInternalTest, 1);
+        InternalTests.MakeTestAvailable(cm, Str.Literal("dashlog"), Dash.PerformDashlogInternalTest, 0);
+        InternalTests.MakeTestAvailable(cm, Str.Literal("sentence"), SPVerb.PerformSentenceInternalTest, 1);
+        InternalTests.MakeTestAvailable(cm, Str.Literal("description"), SPVerb.PerformDescriptionInternalTest, 1);
+    }
+
+    public static void End(CompilerModule cm)
+    {
+    }
+
+
 }

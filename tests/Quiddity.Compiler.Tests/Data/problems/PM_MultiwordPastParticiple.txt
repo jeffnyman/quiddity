@@ -1,0 +1,17 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 34 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_MultiwordPastParticiple
+  >--> You wrote 'Hanging around until is an action with past participle hung
+    around until, applying to one time' (source text, line 3): but a past
+    participle must be given as a single word, even if the action name itself
+    is longer than that. (For instance, the action name 'hanging around until'
+    should have past participle given just as 'hung'; I can already deduce the
+    rest.)
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

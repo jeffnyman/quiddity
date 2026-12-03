@@ -1,0 +1,18 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 5 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_IntangibleRelated
+  >--> You wrote 'In the box is closed' (source text, line 1): but this seems
+    to give a worldly relationship to something intangible, like saying that
+    'in the box is a text'. Perhaps it came to this because you gave something
+    physical a name which was accidentally something meaningful to me in
+    another context? If so, you may be able to get around it by rewording ('In
+    the box is a medieval text') or in extremis by using 'called' ('In the box
+    is a thing called text').
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

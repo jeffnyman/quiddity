@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 18 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_UnderstandMismatch
+  >--> You wrote 'Understand "look [frog" as the statue' (source text, line 3):
+    but 'understand' should be followed by text in which brackets '[' and ']'
+    match, so for instance 'understand "take [something]" as taking the noun'
+    is fine, but 'understand "take]" as taking' is not.
+--- exit 1
+--- last phase
+Phase VIII ... Tables and grammar

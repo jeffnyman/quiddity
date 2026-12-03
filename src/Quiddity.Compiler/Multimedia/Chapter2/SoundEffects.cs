@@ -49,7 +49,7 @@ public static partial class Sounds
     public static int MakeSpecialMeanings(CompilerModule cm) =>
         throw Seam.NotPorted("Sounds__make_special_meanings");
 
-    public static int NewSoundSMF(CompilerModule cm, int task, ParseNode? V, ref Wording NPs) =>
+    public static int NewSoundSMF(CompilerModule cm, int task, ParseNode? V, Wording[]? NPs) =>
         throw Seam.NotPorted("Sounds__new_sound_SMF");
 
     public static void RegisterSound(CompilerModule cm, Wording W, Wording FN) =>

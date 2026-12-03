@@ -1,0 +1,20 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 26 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_ElementOverflow
+  >--> In the sentence 'X is 16:10' (source text, line 5), you use the notation
+    '16:10' to write a constant value. But the notation was specified as
+    '16:9', which means that the second numerical part should range between 0
+    and 9.
+Problem__ PM_ElementOverflow
+  >--> In the sentence 'X is 16:10' (source text, line 5), you use the notation
+    '16:10' to write a constant value. But the notation was specified as
+    '16:9', which means that the second numerical part should range between 0
+    and 9.
+--- exit 1
+--- last phase
+Phase IV ... First pass through major nodes

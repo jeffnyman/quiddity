@@ -1,0 +1,15 @@
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 19 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+Inform 7 has finished.
+--- stderr
+Problem__ PM_UnopenedSubstitution
+  >--> You wrote 'say "foo the player] bar"' (source text, line 5): but the
+    text here uses a close square bracket ']', which closes a substitution in
+    the text, but never actually opened it, with a matching '['. (If you just
+    wanted a literal close square bracket, use '[close bracket]'.)
+--- exit 1
+--- last phase
+Phase III ... Pre-pass through major nodes

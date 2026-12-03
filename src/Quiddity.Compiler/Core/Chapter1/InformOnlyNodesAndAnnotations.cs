@@ -139,354 +139,992 @@ public sealed partial class CoreModule
     public const int SelfObjectAnnot = 118; // self_object_ANNOT
     public const int TenseMarkerAnnot = 119; // tense_marker_ANNOT
     public const int TextUnescapedAnnot = 120; // text_unescaped_ANNOT
-    public const long ActionNt = 2147483648; // ACTION_NT
+    public const long ActionNt = 2147483717; // ACTION_NT
     public const int NoDefinedNcatValues = 9; // NO_DEFINED_NCAT_VALUES
 }
 
 public static partial class CoreSyntax
 {
-    public static void CreateNodeTypes(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__create_node_types");
+    private static SyntaxModule Sx(CompilerModule cm) => cm.Syntax;
 
-    public static void GrantParentagePermissions(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__grant_parentage_permissions");
+    private static T? Get<T>(ParseNode? p, int id) where T : class => Annotations.ReadObject(p, id) as T;
 
-    public static int ParentageExceptions(CompilerModule cm, uint tParent, int catParent, uint tChild, int catChild) =>
-        throw Seam.NotPorted("CoreSyntax__parentage_exceptions");
+    private static void W(CompilerModule cm, TextStream? OUT, string format, params ReadOnlySpan<object?> args) =>
+        cm.Foundation.WriteTo(OUT, format, args);
 
-    public static int Immutable(CompilerModule cm, uint t) =>
-        throw Seam.NotPorted("CoreSyntax__immutable");
+    private static void NewType(CompilerModule cm, long t, string name, int min, int max, int cat, int flags) =>
+        NodeType.New(Sx(cm), (uint)t, Str.Literal(name), min, max, cat, flags);
 
-    public static int SecondLevel(CompilerModule cm, uint t) =>
-        throw Seam.NotPorted("CoreSyntax__second_level");
+    public static void CreateNodeTypes(CompilerModule cm)
+    {
+        const int Inf = NodeType.Infty;
+        // Create the assertion nodes
+        NewType(cm, CoreModule.DefnContNt, "DEFN_CONT_NT", 0, Inf, NodeType.L2Ncat, NodeType.AssertNflag);
+        NewType(cm, CoreModule.AllowedNt, "ALLOWED_NT", 1, 1, Diagrams.L3Ncat, NodeType.AssertNflag);
+        NewType(cm, CoreModule.EveryNt, "EVERY_NT", 0, Inf, Diagrams.L3Ncat, NodeType.AssertNflag);
+        NewType(cm, CoreModule.AdjectiveNt, "ADJECTIVE_NT", 0, Inf, Diagrams.L3Ncat, NodeType.AssertNflag);
+        NewType(cm, CoreModule.PropertycalledNt, "PROPERTYCALLED_NT", 2, 2, Diagrams.L3Ncat, 0);
+        NewType(cm, CoreModule.CreatedNt, "CREATED_NT", 0, 0, Diagrams.L3Ncat, 0);
+        // Create the code nodes
+        NewType(cm, CoreModule.InvocationListNt, "INVOCATION_LIST_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.CodeBlockNt, "CODE_BLOCK_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.InvocationListNt, "INVOCATION_LIST_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.InvocationListSayNt, "INVOCATION_LIST_SAY_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.InvocationNt, "INVOCATION_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.VoidContextNt, "VOID_CONTEXT_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.RvalueContextNt, "RVALUE_CONTEXT_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.LvalueContextNt, "LVALUE_CONTEXT_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.LvalueTrContextNt, "LVALUE_TR_CONTEXT_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.SpecificRvalueContextNt, "SPECIFIC_RVALUE_CONTEXT_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.MatchingRvalueContextNt, "MATCHING_RVALUE_CONTEXT_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.NewLocalContextNt, "NEW_LOCAL_CONTEXT_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.LvalueLocalContextNt, "LVALUE_LOCAL_CONTEXT_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        NewType(cm, CoreModule.ConditionContextNt, "CONDITION_CONTEXT_NT", 0, Inf, CoreModule.CodeNcat, 0);
+        // Create the specification nodes for rvalues
+        NewType(cm, CoreModule.ConstantNt, "CONSTANT_NT", 0, 0, CoreModule.RvalueNcat, 0);
+        NewType(cm, CoreModule.PhraseToDecideValueNt, "PHRASE_TO_DECIDE_VALUE_NT", 1, 1, CoreModule.RvalueNcat,
+            NodeType.PhrasalNflag);
+        // Create the specification nodes for lvalues
+        NewType(cm, CoreModule.LocalVariableNt, "LOCAL_VARIABLE_NT", 0, 0, CoreModule.LvalueNcat, 0);
+        NewType(cm, CoreModule.NonlocalVariableNt, "NONLOCAL_VARIABLE_NT", 0, 0, CoreModule.LvalueNcat, 0);
+        NewType(cm, CoreModule.PropertyValueNt, "PROPERTY_VALUE_NT", 2, 2, CoreModule.LvalueNcat, 0);
+        NewType(cm, CoreModule.TableEntryNt, "TABLE_ENTRY_NT", 1, 4, CoreModule.LvalueNcat, 0);
+        NewType(cm, CoreModule.ListEntryNt, "LIST_ENTRY_NT", 2, 2, CoreModule.LvalueNcat, 0);
+        // Create the specification nodes for conditions
+        NewType(cm, CoreModule.LogicalNotNt, "LOGICAL_NOT_NT", 1, 1, CoreModule.CondNcat, 0);
+        NewType(cm, CoreModule.LogicalTenseNt, "LOGICAL_TENSE_NT", 1, 1, CoreModule.CondNcat, 0);
+        NewType(cm, CoreModule.LogicalAndNt, "LOGICAL_AND_NT", 2, 2, CoreModule.CondNcat, 0);
+        NewType(cm, CoreModule.LogicalOrNt, "LOGICAL_OR_NT", 2, 2, CoreModule.CondNcat, 0);
+        NewType(cm, CoreModule.TestPropositionNt, "TEST_PROPOSITION_NT", 0, 0, CoreModule.CondNcat, 0);
+        NewType(cm, CoreModule.TestPhraseOptionNt, "TEST_PHRASE_OPTION_NT", 0, 0, CoreModule.CondNcat, 0);
+        NewType(cm, CoreModule.TestValueNt, "TEST_VALUE_NT", 1, 1, CoreModule.CondNcat, 0);
+    }
 
-    public static void DeclareAnnotations(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__declare_annotations");
+    public static void GrantParentagePermissions(CompilerModule cm)
+    {
+        var m = Sx(cm);
+        NodeType.AllowParentageForCategories(m, NodeType.L2Ncat, CoreModule.CodeNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.CodeNcat, CoreModule.CodeNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.CodeNcat, CoreModule.LvalueNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.CodeNcat, CoreModule.RvalueNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.CodeNcat, CoreModule.CondNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.CodeNcat, NodeType.UnknownNcat);
 
-    public static void GrantAnnotationPermissions(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__grant_annotation_permissions");
+        NodeType.AllowParentageForCategories(m, CoreModule.CondNcat, CoreModule.CondNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.CondNcat, CoreModule.LvalueNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.CondNcat, CoreModule.RvalueNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.CondNcat, NodeType.UnknownNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.LvalueNcat, CoreModule.CondNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.LvalueNcat, CoreModule.LvalueNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.LvalueNcat, CoreModule.RvalueNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.LvalueNcat, NodeType.UnknownNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.RvalueNcat, CoreModule.CondNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.RvalueNcat, CoreModule.LvalueNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.RvalueNcat, CoreModule.RvalueNcat);
+        NodeType.AllowParentageForCategories(m, CoreModule.RvalueNcat, NodeType.UnknownNcat);
+    }
 
-    public static void DeclareUnit(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__declare_unit");
+    public static int ParentageExceptions(CompilerModule cm, uint tParent, int catParent, uint tChild, int catChild)
+    {
+        if (tParent == (uint)CoreModule.PhraseToDecideValueNt && tChild == (uint)CoreModule.InvocationListNt) return 1;
+        return 0;
+    }
 
-    public static void WriteUnitANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_unit_ANNOT");
+    public static int Immutable(CompilerModule cm, uint t)
+    {
+        if (t == NodeType.UnknownNt) return 0;
+        var metadata = NodeType.GetMetadata(Sx(cm), t);
+        if (metadata is not null &&
+            (metadata.Category == CoreModule.RvalueNcat ||
+             metadata.Category == CoreModule.LvalueNcat ||
+             metadata.Category == CoreModule.CondNcat)) return 1;
+        return 0;
+    }
 
-    public static void GrantUnitPermissions(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__grant_unit_permissions");
+    public static int SecondLevel(CompilerModule cm, uint t)
+    {
+        var metadata = NodeType.GetMetadata(Sx(cm), t);
+        if (metadata is not null && metadata.Category == NodeType.L2Ncat) return 1;
+        return 0;
+    }
 
-    public static void DeclareL2Annotations(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__declare_L2_annotations");
+    public static void DeclareAnnotations(CompilerModule cm)
+    {
+        DeclareUnit(cm);
+        DeclareL2Annotations(cm);
+        DeclareL3Annotations(cm);
+        DeclareCodeAnnotations(cm);
+        DeclareSpecAnnotations(cm);
+    }
 
-    public static void WriteBeatDefinedHereANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_beat_defined_here_ANNOT");
+    public static void GrantAnnotationPermissions(CompilerModule cm)
+    {
+        GrantUnitPermissions(cm);
+        GrantL2Permissions(cm);
+        GrantL3Permissions(cm);
+        GrantCodePermissions(cm);
+        GrantSpecPermissions(cm);
+    }
+
+    private static void Declare(CompilerModule cm, int id, Action<CompilerModule, TextStream?, ParseNode?> writer) =>
+        Annotations.DeclareType(Sx(cm), id, (output, p) => writer(cm, output, p));
+
+    private static void Allow(CompilerModule cm, long t, int annot) => Annotations.Allow(Sx(cm), (uint)t, annot);
+
+    private static void AllowCat(CompilerModule cm, int cat, int annot) => Annotations.AllowForCategory(Sx(cm), cat, annot);
+
+    private static void Flag(CompilerModule cm, TextStream? OUT, ParseNode? p, int annot, string text)
+    {
+        if (Annotations.ReadInt(p, annot) != 0) W(cm, OUT, text);
+    }
+
+    private static void Positive(CompilerModule cm, TextStream? OUT, ParseNode? p, int annot, string text)
+    {
+        if (Annotations.ReadInt(p, annot) > 0) W(cm, OUT, text);
+    }
+
+    public static void DeclareUnit(CompilerModule cm) => Declare(cm, CoreModule.UnitAnnot, WriteUnitANNOT);
+
+    public static void WriteUnitANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var u = Get<CompilationUnit>(p, CoreModule.UnitAnnot);
+        if (u is not null) W(cm, OUT, " {unit: %d}", u.AllocationId);
+    }
+
+    public static void GrantUnitPermissions(CompilerModule cm)
+    {
+        AllowCat(cm, NodeType.L1Ncat, CoreModule.UnitAnnot);
+        AllowCat(cm, NodeType.L2Ncat, CoreModule.UnitAnnot);
+        AllowCat(cm, Diagrams.L3Ncat, CoreModule.UnitAnnot);
+    }
+
+    public static void DeclareL2Annotations(CompilerModule cm)
+    {
+        Declare(cm, CoreModule.BeatDefinedHereAnnot, WriteBeatDefinedHereANNOT);
+        Declare(cm, CoreModule.ClassifiedAnnot, WriteClassifiedANNOT);
+        Declare(cm, CoreModule.ClearsPronounsAnnot, WriteClearsPronounsANNOT);
+        Declare(cm, CoreModule.DialogueBeatClauseAnnot, WriteDialogueBeatClauseANNOT);
+        Declare(cm, CoreModule.DialogueLineClauseAnnot, WriteDialogueLineClauseANNOT);
+        Declare(cm, CoreModule.DialogueChoiceClauseAnnot, WriteDialogueChoiceClauseANNOT);
+        Declare(cm, CoreModule.ImpdefAnnot, WriteImpdefANNOT);
+        Declare(cm, CoreModule.ImplicitInCreationOfAnnot, WriteImplicitInCreationOfANNOT);
+        Declare(cm, CoreModule.ImplicitnessCountAnnot, WriteImplicitnessCountANNOT);
+        Declare(cm, CoreModule.InterpretationOfSubjectAnnot, WriteInterpretationOfSubjectANNOT);
+        Declare(cm, CoreModule.VerbProblemIssuedAnnot, WriteVerbProblemIssuedANNOT);
+        Declare(cm, CoreModule.YouCanIgnoreAnnot, WriteYouCanIgnoreANNOT);
+    }
+
+    public static void WriteBeatDefinedHereANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var db = Get<DialogueBeat>(p, CoreModule.BeatDefinedHereAnnot);
+        if (db is not null) W(cm, OUT, " {defines beat: %d}", db.AllocationId);
+    }
 
     public static void WriteClassifiedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_classified_ANNOT");
+        Flag(cm, OUT, p, CoreModule.ClassifiedAnnot, " {classified}");
 
     public static void WriteClearsPronounsANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_clears_pronouns_ANNOT");
+        Flag(cm, OUT, p, CoreModule.ClearsPronounsAnnot, " {clears pronouns}");
 
-    public static void WriteDialogueBeatClauseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_dialogue_beat_clause_ANNOT");
+    public static void WriteDialogueBeatClauseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        if (Annotations.ReadInt(p, CoreModule.DialogueBeatClauseAnnot) > 0)
+        {
+            W(cm, OUT, " {beat clause: ");
+            DialogueBeats.WriteDbc(cm, OUT, Annotations.ReadInt(p, CoreModule.DialogueBeatClauseAnnot));
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteDialogueLineClauseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_dialogue_line_clause_ANNOT");
+    public static void WriteDialogueLineClauseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        if (Annotations.ReadInt(p, CoreModule.DialogueLineClauseAnnot) > 0)
+        {
+            W(cm, OUT, " {line clause: ");
+            DialogueLines.WriteDlc(cm, OUT, Annotations.ReadInt(p, CoreModule.DialogueLineClauseAnnot));
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteDialogueChoiceClauseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_dialogue_choice_clause_ANNOT");
+    public static void WriteDialogueChoiceClauseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        if (Annotations.ReadInt(p, CoreModule.DialogueChoiceClauseAnnot) > 0)
+        {
+            W(cm, OUT, " {choice clause: ");
+            DialogueChoices.WriteDcc(cm, OUT, Annotations.ReadInt(p, CoreModule.DialogueChoiceClauseAnnot));
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteImpdefANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_impdef_ANNOT");
+    public static void WriteImpdefANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var id = Get<ImperativeDefn>(p, CoreModule.ImpdefAnnot);
+        if (id is not null) W(cm, OUT, " {imperative definition: %d}", id.AllocationId);
+    }
 
-    public static void WriteImplicitInCreationOfANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_implicit_in_creation_of_ANNOT");
+    public static void WriteImplicitInCreationOfANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var infs = Get<InferenceSubject>(p, CoreModule.ImplicitInCreationOfAnnot);
+        if (infs is not null) W(cm, OUT, " {implicit in creation of: $j}", infs);
+    }
 
-    public static void WriteImplicitnessCountANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_implicitness_count_ANNOT");
+    public static void WriteImplicitnessCountANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        if (Annotations.ReadInt(p, CoreModule.ImplicitnessCountAnnot) > 0)
+            W(cm, OUT, " {implicitness: %d}", Annotations.ReadInt(p, CoreModule.ImplicitnessCountAnnot));
+    }
 
-    public static void WriteInterpretationOfSubjectANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_interpretation_of_subject_ANNOT");
+    public static void WriteInterpretationOfSubjectANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var infs = Get<InferenceSubject>(p, CoreModule.InterpretationOfSubjectAnnot);
+        if (infs is not null) W(cm, OUT, " {interpretation of subject: $j}", infs);
+    }
 
     public static void WriteVerbProblemIssuedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_verb_problem_issued_ANNOT");
+        Flag(cm, OUT, p, CoreModule.VerbProblemIssuedAnnot, " {verb problem issued}");
 
     public static void WriteYouCanIgnoreANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_you_can_ignore_ANNOT");
+        Flag(cm, OUT, p, CoreModule.YouCanIgnoreAnnot, " {you can ignore}");
 
-    public static void GrantL2Permissions(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__grant_L2_permissions");
+    public static void GrantL2Permissions(CompilerModule cm)
+    {
+        AllowCat(cm, NodeType.L2Ncat, CoreModule.ClearsPronounsAnnot);
+        AllowCat(cm, NodeType.L2Ncat, CoreModule.InterpretationOfSubjectAnnot);
+        AllowCat(cm, NodeType.L2Ncat, CoreModule.VerbProblemIssuedAnnot);
+        Allow(cm, NodeType.DialogueCueNt, CoreModule.BeatDefinedHereAnnot);
+        Allow(cm, Startup.ImperativeNt, CoreModule.ImpdefAnnot);
+        Allow(cm, Startup.ImperativeNt, CoreModule.IndentationLevelAnnot);
+        Allow(cm, NodeType.SentenceNt, CoreModule.ImplicitInCreationOfAnnot);
+        Allow(cm, NodeType.SentenceNt, CoreModule.ImplicitnessCountAnnot);
+        Allow(cm, NodeType.SentenceNt, CoreModule.YouCanIgnoreAnnot);
+        Allow(cm, NodeType.SentenceNt, CoreModule.ClassifiedAnnot);
+        Allow(cm, NodeType.DialogueClauseNt, CoreModule.DialogueBeatClauseAnnot);
+        Allow(cm, NodeType.DialogueClauseNt, CoreModule.DialogueLineClauseAnnot);
+        Allow(cm, NodeType.DialogueClauseNt, CoreModule.DialogueChoiceClauseAnnot);
+    }
 
-    public static void DeclareL3Annotations(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__declare_L3_annotations");
+    public static void DeclareL3Annotations(CompilerModule cm)
+    {
+        Declare(cm, CoreModule.CategoryOfI6TranslationAnnot, WriteCategoryOfI6TranslationANNOT);
+        Declare(cm, CoreModule.CreationPropositionAnnot, WriteCreationPropositionANNOT);
+        Declare(cm, CoreModule.CreationSiteAnnot, WriteCreationSiteANNOT);
+        Declare(cm, CoreModule.DefnLanguageAnnot, WriteDefnLanguageANNOT);
+        Declare(cm, CoreModule.EvaluationAnnot, WriteEvaluationANNOT);
+        Declare(cm, CoreModule.ExplicitGenderMarkerAnnot, WriteExplicitGenderMarkerANNOT);
+        Declare(cm, CoreModule.LpeOptionsAnnot, WriteLpeOptionsANNOT);
+        Declare(cm, CoreModule.LpeMaxAnnot, WriteLpeMaxANNOT);
+        Declare(cm, CoreModule.LpeMinAnnot, WriteLpeMinANNOT);
+        Declare(cm, CoreModule.LpeDigitsAnnot, WriteLpeDigitsANNOT);
+        Declare(cm, CoreModule.LpeValuesAnnot, WriteLpeValuesANNOT);
+        Declare(cm, CoreModule.CorrespondingKindAnnot, WriteCorrespondingKindANNOT);
+        Declare(cm, CoreModule.MultiplicityAnnot, WriteMultiplicityANNOT);
+        Declare(cm, CoreModule.NewRelationHereAnnot, WriteNewRelationHereANNOT);
+        Declare(cm, CoreModule.NowhereAnnot, WriteNowhereANNOT);
+        Declare(cm, CoreModule.PredicateAnnot, WritePredicateANNOT);
+        Declare(cm, CoreModule.QuantAnnot, WriteQuantANNOT);
+        Declare(cm, CoreModule.QuantificationParameterAnnot, WriteQuantificationParameterANNOT);
+        Declare(cm, CoreModule.RefinedAnnot, WriteRefinedANNOT);
+        Declare(cm, CoreModule.RowAmendableAnnot, WriteRowAmendableANNOT);
+        Declare(cm, CoreModule.RulePlacementSenseAnnot, WriteRulePlacementSenseANNOT);
+        Declare(cm, CoreModule.SubjectAnnot, WriteSubjectANNOT);
+        Declare(cm, CoreModule.TableCellUnspecifiedAnnot, WriteTableCellUnspecifiedANNOT);
+        Declare(cm, CoreModule.TurnedAlreadyAnnot, WriteTurnedAlreadyANNOT);
+    }
 
     public static void WriteCategoryOfI6TranslationANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_category_of_I6_translation_ANNOT");
+        W(cm, OUT, " {category: %d}", Annotations.ReadInt(p, CoreModule.CategoryOfI6TranslationAnnot));
 
-    public static void WriteCreationPropositionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_creation_proposition_ANNOT");
+    public static void WriteCreationPropositionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var prop = Get<PcalcProp>(p, CoreModule.CreationPropositionAnnot);
+        if (prop is not null) W(cm, OUT, " {creation: $D}", prop);
+    }
 
     public static void WriteCreationSiteANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_creation_site_ANNOT");
+        Flag(cm, OUT, p, CoreModule.CreationSiteAnnot, " {created here}");
 
-    public static void WriteDefnLanguageANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_defn_language_ANNOT");
+    public static void WriteDefnLanguageANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var L = Get<InformLanguage>(p, CoreModule.DefnLanguageAnnot);
+        if (L is not null) W(cm, OUT, " {language: %J}", L);
+    }
 
-    public static void WriteEvaluationANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_evaluation_ANNOT");
+    public static void WriteEvaluationANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var e = Get<ParseNode>(p, CoreModule.EvaluationAnnot);
+        if (e is not null) W(cm, OUT, " {eval: $P}", e);
+    }
 
-    public static void WriteExplicitGenderMarkerANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_explicit_gender_marker_ANNOT");
+    public static void WriteExplicitGenderMarkerANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        W(cm, OUT, " {explicit gender marker: ");
+        Lcon.WriteGender(cm.Foundation, OUT, Annotations.ReadInt(p, CoreModule.ExplicitGenderMarkerAnnot));
+        W(cm, OUT, "}");
+    }
 
     public static void WriteLpeOptionsANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_lpe_options_ANNOT");
+        W(cm, OUT, " {lpe options: %04x}", Annotations.ReadInt(p, CoreModule.LpeOptionsAnnot));
 
     public static void WriteLpeMaxANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_lpe_max_ANNOT");
+        W(cm, OUT, " {lpe max: %d}", Annotations.ReadInt(p, CoreModule.LpeMaxAnnot));
 
     public static void WriteLpeMinANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_lpe_min_ANNOT");
+        W(cm, OUT, " {lpe offset: %d}", Annotations.ReadInt(p, CoreModule.LpeMinAnnot));
 
     public static void WriteLpeDigitsANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_lpe_digits_ANNOT");
+        W(cm, OUT, " {lpe digits: %W}", Wordings.OneWord(Annotations.ReadInt(p, CoreModule.LpeDigitsAnnot)));
 
     public static void WriteLpeValuesANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_lpe_values_ANNOT");
+        W(cm, OUT, " {lpe values: %W}", Wordings.OneWord(Annotations.ReadInt(p, CoreModule.LpeValuesAnnot)));
 
-    public static void WriteCorrespondingKindANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_corresponding_kind_ANNOT");
+    public static void WriteCorrespondingKindANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var K = Get<Kind>(p, CoreModule.CorrespondingKindAnnot);
+        if (K is not null) W(cm, OUT, " {corresponding to: %u}", K);
+    }
 
-    public static void WriteMultiplicityANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_multiplicity_ANNOT");
+    public static void WriteMultiplicityANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        if (Annotations.ReadInt(p, CoreModule.MultiplicityAnnot) != 0)
+            W(cm, OUT, " {multiplicity %d}", Annotations.ReadInt(p, CoreModule.MultiplicityAnnot));
+    }
 
-    public static void WriteNewRelationHereANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_new_relation_here_ANNOT");
+    public static void WriteNewRelationHereANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var bp = Get<BinaryPredicate>(p, CoreModule.NewRelationHereAnnot);
+        if (bp is not null) W(cm, OUT, " {new relation: %S}", bp.DebuggingLogName);
+    }
 
     public static void WriteNowhereANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_nowhere_ANNOT");
+        Flag(cm, OUT, p, CoreModule.NowhereAnnot, " {nowhere}");
 
-    public static void WritePredicateANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_predicate_ANNOT");
+    public static void WritePredicateANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var up = Get<UnaryPredicate>(p, CoreModule.PredicateAnnot);
+        if (up is not null)
+        {
+            W(cm, OUT, " {predicate: ");
+            UnaryPredicateFamilies.Log(cm.Calculus, OUT, up);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteQuantANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_quant_ANNOT");
+    public static void WriteQuantANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var q = Get<Quantifier>(p, CoreModule.QuantAnnot);
+        if (q is not null) W(cm, OUT, " {quantifier: %s}", q.LogText);
+    }
 
-    public static void WriteQuantificationParameterANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_quantification_parameter_ANNOT");
+    public static void WriteQuantificationParameterANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        if (Annotations.ReadInt(p, CoreModule.QuantificationParameterAnnot) > 0)
+            W(cm, OUT, " {quantification parameter: %d}",
+                Annotations.ReadInt(p, CoreModule.QuantificationParameterAnnot));
+    }
 
     public static void WriteRefinedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_refined_ANNOT");
+        Flag(cm, OUT, p, CoreModule.RefinedAnnot, " {refined}");
 
     public static void WriteRowAmendableANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_row_amendable_ANNOT");
+        Flag(cm, OUT, p, CoreModule.RowAmendableAnnot, " {row amendable}");
 
-    public static void WriteRulePlacementSenseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_rule_placement_sense_ANNOT");
+    public static void WriteRulePlacementSenseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        if (Annotations.ReadInt(p, CoreModule.RulePlacementSenseAnnot) != 0)
+            W(cm, OUT, " {rule placement sense: positive}");
+        else
+            W(cm, OUT, " {rule placement sense: negative}");
+    }
 
-    public static void WriteSubjectANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_subject_ANNOT");
+    public static void WriteSubjectANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var infs = Get<InferenceSubject>(p, CoreModule.SubjectAnnot);
+        if (infs is not null) W(cm, OUT, " {refers: $j}", infs);
+    }
 
     public static void WriteTableCellUnspecifiedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_table_cell_unspecified_ANNOT");
+        Flag(cm, OUT, p, CoreModule.TableCellUnspecifiedAnnot, " {table cell unspecified}");
 
     public static void WriteTurnedAlreadyANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_turned_already_ANNOT");
+        Flag(cm, OUT, p, CoreModule.TurnedAlreadyAnnot, " {turned already}");
 
-    public static void GrantL3Permissions(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__grant_L3_permissions");
+    public static void GrantL3Permissions(CompilerModule cm)
+    {
+        AllowCat(cm, Diagrams.L3Ncat, CoreModule.RefinedAnnot);
+        AllowCat(cm, Diagrams.L3Ncat, CoreModule.CreationPropositionAnnot);
+        AllowCat(cm, Diagrams.L3Ncat, CoreModule.EvaluationAnnot);
+        AllowCat(cm, Diagrams.L3Ncat, CoreModule.SubjectAnnot);
+        AllowCat(cm, Diagrams.L3Ncat, CoreModule.ExplicitGenderMarkerAnnot);
+        Allow(cm, CoreModule.AdjectiveNt, CoreModule.PredicateAnnot);
+        Allow(cm, CoreModule.AdjectiveNt, CoreModule.MultiplicityAnnot);
+        Allow(cm, Diagrams.VerbNt, CoreModule.CategoryOfI6TranslationAnnot);
+        Allow(cm, Diagrams.VerbNt, CoreModule.RulePlacementSenseAnnot);
+        Allow(cm, Diagrams.CommonNounNt, CoreModule.CreationSiteAnnot);
+        Allow(cm, Diagrams.CommonNounNt, CoreModule.MultiplicityAnnot);
+        Allow(cm, Diagrams.CommonNounNt, CoreModule.QuantAnnot);
+        Allow(cm, Diagrams.CommonNounNt, CoreModule.QuantificationParameterAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.PredicateAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.CreationSiteAnnot);
+        Allow(cm, Diagrams.UnparsedNounNt, CoreModule.DefnLanguageAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.DefnLanguageAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.LpeOptionsAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.LpeMaxAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.LpeMinAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.LpeDigitsAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.LpeValuesAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.CorrespondingKindAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.MultiplicityAnnot);
+        Allow(cm, Diagrams.UnparsedNounNt, CoreModule.NewRelationHereAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.NewRelationHereAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.NowhereAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.QuantAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.QuantificationParameterAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.RowAmendableAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.TableCellUnspecifiedAnnot);
+        Allow(cm, Diagrams.ProperNounNt, CoreModule.TurnedAlreadyAnnot);
+    }
 
-    public static void DeclareCodeAnnotations(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__declare_code_annotations");
+    public static void DeclareCodeAnnotations(CompilerModule cm)
+    {
+        Declare(cm, CoreModule.ColonBlockCommandAnnot, WriteColonBlockCommandANNOT);
+        Declare(cm, CoreModule.ControlStructureUsedAnnot, WriteControlStructureUsedANNOT);
+        Declare(cm, CoreModule.EndControlStructureUsedAnnot, WriteEndControlStructureUsedANNOT);
+        Declare(cm, CoreModule.EpistemologicalStatusAnnot, WriteEpistemologicalStatusANNOT);
+        Declare(cm, CoreModule.FromTextSubstitutionAnnot, WriteFromTextSubstitutionANNOT);
+        Declare(cm, CoreModule.IndentationLevelAnnot, WriteIndentationLevelANNOT);
+        Declare(cm, CoreModule.KindOfNewVariableAnnot, WriteKindOfNewVariableANNOT);
+        Declare(cm, CoreModule.KindRequiredByContextAnnot, WriteKindRequiredByContextANNOT);
+        Declare(cm, CoreModule.KindResultingAnnot, WriteKindResultingANNOT);
+        Declare(cm, CoreModule.KindVariableDeclarationsAnnot, WriteKindVariableDeclarationsANNOT);
+        Declare(cm, CoreModule.ModalVerbAnnot, WriteModalVerbANNOT);
+        Declare(cm, CoreModule.PhraseInvokedAnnot, WritePhraseInvokedANNOT);
+        Declare(cm, CoreModule.PhraseOptionsInvokedAnnot, WritePhraseOptionsInvokedANNOT);
+        Declare(cm, CoreModule.ResultsFromSplittingAnnot, WriteResultsFromSplittingANNOT);
+        Declare(cm, CoreModule.SayAdjectiveAnnot, WriteSayAdjectiveANNOT);
+        Declare(cm, CoreModule.SayVerbAnnot, WriteSayVerbANNOT);
+        // Upstream declares this one with the writer for say_verb_ANNOT.
+        Declare(cm, CoreModule.SayVerbNegatedAnnot, WriteSayVerbANNOT);
+        Declare(cm, CoreModule.SspClosingSegmentWnAnnot, WriteSspClosingSegmentWnANNOT);
+        Declare(cm, CoreModule.SspSegmentCountAnnot, WriteSspSegmentCountANNOT);
+        Declare(cm, CoreModule.SuppressNewlinesAnnot, WriteSuppressNewlinesANNOT);
+        Declare(cm, CoreModule.TokenAsParsedAnnot, WriteTokenAsParsedANNOT);
+        Declare(cm, CoreModule.TokenCheckToDoAnnot, WriteTokenCheckToDoANNOT);
+        Declare(cm, CoreModule.TokenToBeParsedAgainstAnnot, WriteTokenToBeParsedAgainstANNOT);
+        Declare(cm, CoreModule.UnprovenAnnot, WriteUnprovenANNOT);
+    }
 
     public static void WriteColonBlockCommandANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_colon_block_command_ANNOT");
+        Positive(cm, OUT, p, CoreModule.ColonBlockCommandAnnot, " {colon_block_command}");
 
-    public static void WriteControlStructureUsedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_control_structure_used_ANNOT");
+    public static void WriteControlStructureUsedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var csp = Get<ControlStructurePhrase>(p, CoreModule.ControlStructureUsedAnnot);
+        if (csp is not null)
+        {
+            W(cm, OUT, " {control structure: ");
+            ControlStructures.Log(cm.Foundation, OUT, csp);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteEndControlStructureUsedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_end_control_structure_used_ANNOT");
+    public static void WriteEndControlStructureUsedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var csp = Get<ControlStructurePhrase>(p, CoreModule.EndControlStructureUsedAnnot);
+        if (csp is not null)
+        {
+            W(cm, OUT, " {end control structure: ");
+            ControlStructures.Log(cm.Foundation, OUT, csp);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteEpistemologicalStatusANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_epistemological_status_ANNOT");
+    public static void WriteEpistemologicalStatusANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        // Upstream reads from_text_substitution_ANNOT here, not epistemological_status_ANNOT.
+        var n = Annotations.ReadInt(p, CoreModule.FromTextSubstitutionAnnot);
+        if (n != 0)
+        {
+            W(cm, OUT, " {epistemological_status: ");
+            if ((n & ValuesModule.TestedDashflag) != 0) W(cm, OUT, "t");
+            if ((n & ValuesModule.InterestinglyFailedDashflag) != 0) W(cm, OUT, "i");
+            if ((n & ValuesModule.GrosslyFailedDashflag) != 0) W(cm, OUT, "g");
+            if ((n & ValuesModule.PassedDashflag) != 0) W(cm, OUT, "p");
+            if ((n & ValuesModule.UnprovenDashflag) != 0) W(cm, OUT, "u");
+            W(cm, OUT, "}");
+        }
+    }
 
     public static void WriteFromTextSubstitutionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_from_text_substitution_ANNOT");
+        Positive(cm, OUT, p, CoreModule.FromTextSubstitutionAnnot, " {from text substitution}");
 
-    public static void WriteIndentationLevelANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_indentation_level_ANNOT");
+    public static void WriteIndentationLevelANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        if (Annotations.ReadInt(p, CoreModule.IndentationLevelAnnot) > 0)
+            W(cm, OUT, " {indent: %d}", Annotations.ReadInt(p, CoreModule.IndentationLevelAnnot));
+    }
 
-    public static void WriteKindOfNewVariableANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_kind_of_new_variable_ANNOT");
+    public static void WriteKindOfNewVariableANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var K = Get<Kind>(p, CoreModule.KindOfNewVariableAnnot);
+        if (K is not null) W(cm, OUT, " {new var: %u}", K);
+    }
 
-    public static void WriteKindRequiredByContextANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_kind_required_by_context_ANNOT");
+    public static void WriteKindRequiredByContextANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var K = Get<Kind>(p, CoreModule.KindRequiredByContextAnnot);
+        if (K is not null) W(cm, OUT, " {required: %u}", K);
+    }
 
-    public static void WriteKindResultingANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_kind_resulting_ANNOT");
+    public static void WriteKindResultingANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var K = Get<Kind>(p, CoreModule.KindResultingAnnot);
+        if (K is not null) W(cm, OUT, " {resulting: %u}", K);
+    }
 
-    public static void WriteKindVariableDeclarationsANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_kind_variable_declarations_ANNOT");
+    public static void WriteKindVariableDeclarationsANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var kvd = Get<KindVariableDeclaration>(p, CoreModule.KindVariableDeclarationsAnnot);
+        if (kvd is not null)
+        {
+            W(cm, OUT, " {kind variable declarations:");
+            while (kvd is not null)
+            {
+                W(cm, OUT, " %c=%u", 'A' + kvd.KvNumber - 1, kvd.KvValue);
+                kvd = kvd.Next;
+            }
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteModalVerbANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_modal_verb_ANNOT");
+    public static void WriteModalVerbANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var vc = Get<VerbConjugation>(p, CoreModule.ModalVerbAnnot);
+        if (vc is not null) W(cm, OUT, " {modal verb: %A}", vc.Infinitive);
+    }
 
-    public static void WritePhraseInvokedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_phrase_invoked_ANNOT");
+    public static void WritePhraseInvokedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var idb = Get<IdBody>(p, CoreModule.PhraseInvokedAnnot);
+        if (idb is not null) W(cm, OUT, " {phrase invoked: %n}", CompileImperativeDefn.Iname(cm, idb));
+    }
 
-    public static void WritePhraseOptionsInvokedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_phrase_options_invoked_ANNOT");
+    public static void WritePhraseOptionsInvokedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var io = Get<InvocationOptions>(p, CoreModule.PhraseOptionsInvokedAnnot);
+        if (io is not null) W(cm, OUT, " {phrase options invoked: %W}", io.OptionsInvokedText);
+    }
 
     public static void WriteResultsFromSplittingANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_results_from_splitting_ANNOT");
+        Positive(cm, OUT, p, CoreModule.ResultsFromSplittingAnnot, " {results_from_splitting}");
 
-    public static void WriteSayAdjectiveANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_say_adjective_ANNOT");
+    public static void WriteSayAdjectiveANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var adj = Get<Adjective>(p, CoreModule.SayAdjectiveAnnot);
+        if (adj is not null)
+        {
+            W(cm, OUT, " {say adjective: ");
+            // Upstream logs the adjective to the debugging log, not to OUT.
+            Adjectives.Log(cm.Linguistics, adj);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteSayVerbANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_say_verb_ANNOT");
+    public static void WriteSayVerbANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var vc = Get<VerbConjugation>(p, CoreModule.SayVerbAnnot);
+        if (vc is not null) W(cm, OUT, " {say verb: %A}", vc.Infinitive);
+    }
 
     public static void WriteSayVerbNegatedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_say_verb_negated_ANNOT");
+        Positive(cm, OUT, p, CoreModule.SayVerbNegatedAnnot, " {say verb negated}");
 
-    public static void WriteSspClosingSegmentWnANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_ssp_closing_segment_wn_ANNOT");
+    public static void WriteSspClosingSegmentWnANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var wn = Annotations.ReadInt(p, CoreModule.SspClosingSegmentWnAnnot);
+        if (wn > 0) W(cm, OUT, " {ssp closing segment: %W}", Wordings.OneWord(wn));
+    }
 
     public static void WriteSspSegmentCountANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_ssp_segment_count_ANNOT");
+        W(cm, OUT, " {ssp_segment_count: %d}", Annotations.ReadInt(p, CoreModule.SspSegmentCountAnnot));
 
     public static void WriteSuppressNewlinesANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_suppress_newlines_ANNOT");
+        Positive(cm, OUT, p, CoreModule.SuppressNewlinesAnnot, " {suppress_newlines}");
 
-    public static void WriteTokenAsParsedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_token_as_parsed_ANNOT");
+    public static void WriteTokenAsParsedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var q = Get<ParseNode>(p, CoreModule.TokenAsParsedAnnot);
+        if (q is not null) W(cm, OUT, " {token as parsed: $P}", q);
+    }
 
-    public static void WriteTokenCheckToDoANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_token_check_to_do_ANNOT");
+    public static void WriteTokenCheckToDoANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var q = Get<ParseNode>(p, CoreModule.TokenCheckToDoAnnot);
+        if (q is not null) W(cm, OUT, " {token check to do: $P}", q);
+    }
 
-    public static void WriteTokenToBeParsedAgainstANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_token_to_be_parsed_against_ANNOT");
+    public static void WriteTokenToBeParsedAgainstANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var q = Get<ParseNode>(p, CoreModule.TokenToBeParsedAgainstAnnot);
+        if (q is not null) W(cm, OUT, " {token to be parsed against: $P}", q);
+    }
 
     public static void WriteUnprovenANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_unproven_ANNOT");
+        Positive(cm, OUT, p, CoreModule.UnprovenAnnot, " {unproven}");
 
-    public static void GrantCodePermissions(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__grant_code_permissions");
+    public static void GrantCodePermissions(CompilerModule cm)
+    {
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.ColonBlockCommandAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.ControlStructureUsedAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.EndControlStructureUsedAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.EvaluationAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.IndentationLevelAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.KindOfNewVariableAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.KindRequiredByContextAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.ResultsFromSplittingAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.TokenAsParsedAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.TokenCheckToDoAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.TokenToBeParsedAgainstAnnot);
+        AllowCat(cm, CoreModule.CodeNcat, CoreModule.VerbProblemIssuedAnnot);
+        Allow(cm, CoreModule.InvocationListNt, CoreModule.UnitAnnot);
+        Allow(cm, CoreModule.InvocationListNt, CoreModule.FromTextSubstitutionAnnot);
+        Allow(cm, CoreModule.InvocationListSayNt, CoreModule.SuppressNewlinesAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.EpistemologicalStatusAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.KindResultingAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.KindVariableDeclarationsAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.ModalVerbAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.PhraseInvokedAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.PhraseOptionsInvokedAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.SayAdjectiveAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.SayVerbAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.SayVerbNegatedAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.SspClosingSegmentWnAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.SspSegmentCountAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.SuppressNewlinesAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.SaveSelfAnnot);
+        Allow(cm, CoreModule.InvocationNt, CoreModule.UnprovenAnnot);
 
-    public static void DeclareSpecAnnotations(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__declare_spec_annotations");
+        AllowCat(cm, CoreModule.CodeNcat, Startup.ProblemFallsUnderAnnot);
+    }
 
-    public static void WriteConstantActivityANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_activity_ANNOT");
+    public static void DeclareSpecAnnotations(CompilerModule cm)
+    {
+        Declare(cm, CoreModule.ConstantActivityAnnot, WriteConstantActivityANNOT);
+        Declare(cm, CoreModule.ConstantBinaryPredicateAnnot, WriteConstantBinaryPredicateANNOT);
+        Declare(cm, CoreModule.ConstantConstantPhraseAnnot, WriteConstantConstantPhraseANNOT);
+        Declare(cm, CoreModule.ConstantEquationAnnot, WriteConstantEquationANNOT);
+        Declare(cm, CoreModule.ConstantInstanceAnnot, WriteConstantInstanceANNOT);
+        Declare(cm, CoreModule.ConstantLocalVariableAnnot, WriteConstantLocalVariableANNOT);
+        Declare(cm, CoreModule.ConstantNamedRulebookOutcomeAnnot, WriteConstantNamedRulebookOutcomeANNOT);
+        Declare(cm, CoreModule.ConstantNonlocalVariableAnnot, WriteConstantNonlocalVariableANNOT);
+        Declare(cm, CoreModule.ConstantPropertyAnnot, WriteConstantPropertyANNOT);
+        Declare(cm, CoreModule.ConstantRuleAnnot, WriteConstantRuleANNOT);
+        Declare(cm, CoreModule.ConstantRulebookAnnot, WriteConstantRulebookANNOT);
+        Declare(cm, CoreModule.ConstantTableAnnot, WriteConstantTableANNOT);
+        Declare(cm, CoreModule.ConstantTableColumnAnnot, WriteConstantTableColumnANNOT);
+        Declare(cm, CoreModule.ConstantTextAnnot, WriteConstantTextANNOT);
+        Declare(cm, CoreModule.ConstantUseOptionAnnot, WriteConstantUseOptionANNOT);
+        Declare(cm, CoreModule.ConstantVerbFormAnnot, WriteConstantVerbFormANNOT);
+        Declare(cm, CoreModule.ConstantVersionNumberAnnot, WriteConstantVersionNumberANNOT);
+        Declare(cm, CoreModule.ConditionTenseAnnot, WriteConditionTenseANNOT);
+        Declare(cm, CoreModule.ConstantEnumerationAnnot, WriteConstantEnumerationANNOT);
+        Declare(cm, CoreModule.ConstantNumberAnnot, WriteConstantNumberANNOT);
+        Declare(cm, CoreModule.ConvertedSnAnnot, WriteConvertedSNANNOT);
+        Declare(cm, CoreModule.ExplicitInameAnnot, WriteExplicitInameANNOT);
+        Declare(cm, CoreModule.ExplicitLiteralAnnot, WriteExplicitLiteralANNOT);
+        Declare(cm, CoreModule.IsPhraseOptionAnnot, WriteIsPhraseOptionANNOT);
+        Declare(cm, CoreModule.KindOfValueAnnot, WriteKindOfValueANNOT);
+        Declare(cm, CoreModule.NothingObjectAnnot, WriteNothingObjectANNOT);
+        Declare(cm, CoreModule.PhraseOptionAnnot, WritePhraseOptionANNOT);
+        Declare(cm, CoreModule.PropertyNameUsedAsNounAnnot, WritePropertyNameUsedAsNounANNOT);
+        Declare(cm, CoreModule.PropositionAnnot, WritePropositionANNOT);
+        Declare(cm, CoreModule.RecordAsSelfAnnot, WriteRecordAsSelfANNOT);
+        Declare(cm, CoreModule.ResponseCodeAnnot, WriteResponseCodeANNOT);
+        Declare(cm, CoreModule.SaveSelfAnnot, WriteSaveSelfANNOT);
+        Declare(cm, CoreModule.SelfObjectAnnot, WriteSelfObjectANNOT);
+        Declare(cm, CoreModule.TenseMarkerAnnot, WriteTenseMarkerANNOT);
+        Declare(cm, CoreModule.TextUnescapedAnnot, WriteTextUnescapedANNOT);
+    }
 
-    public static void WriteConstantBinaryPredicateANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_binary_predicate_ANNOT");
+    public static void WriteConstantActivityANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var act = Get<Activity>(p, CoreModule.ConstantActivityAnnot);
+        if (act is not null) W(cm, OUT, " {activity: %W}", act.Name);
+    }
 
-    public static void WriteConstantConstantPhraseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_constant_phrase_ANNOT");
+    public static void WriteConstantBinaryPredicateANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var bp = Get<BinaryPredicate>(p, CoreModule.ConstantBinaryPredicateAnnot);
+        if (bp is not null) W(cm, OUT, " {binary_predicate: %S}", bp.DebuggingLogName);
+    }
 
-    public static void WriteConstantEquationANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_equation_ANNOT");
+    public static void WriteConstantConstantPhraseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var cphr = Get<ConstantPhrase>(p, CoreModule.ConstantConstantPhraseAnnot);
+        if (cphr is not null)
+        {
+            W(cm, OUT, " {constant phrase:");
+            Nouns.Write(cm.Linguistics, OUT, cphr.Name);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteConstantInstanceANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_instance_ANNOT");
+    public static void WriteConstantEquationANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var eqn = Get<Equation>(p, CoreModule.ConstantEquationAnnot);
+        if (eqn is not null) W(cm, OUT, " {equation: %W}", eqn.EquationText);
+    }
 
-    public static void WriteConstantLocalVariableANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_local_variable_ANNOT");
+    public static void WriteConstantInstanceANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var I = Get<Instance>(p, CoreModule.ConstantInstanceAnnot);
+        if (I is not null)
+        {
+            W(cm, OUT, " {instance: ");
+            Instances.Write(cm, OUT, I);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteConstantNamedRulebookOutcomeANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_named_rulebook_outcome_ANNOT");
+    public static void WriteConstantLocalVariableANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var lvar = Get<LocalVariable>(p, CoreModule.ConstantLocalVariableAnnot);
+        if (lvar is not null)
+        {
+            W(cm, OUT, " {local: ");
+            LocalVariables.Write(cm, OUT, lvar);
+            W(cm, OUT, " ");
+            KindsTextual.Write(cm.Kinds, OUT, LocalVariables.Kind(cm, lvar));
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteConstantNonlocalVariableANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_nonlocal_variable_ANNOT");
+    public static void WriteConstantNamedRulebookOutcomeANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var nro = Get<NamedRulebookOutcome>(p, CoreModule.ConstantNamedRulebookOutcomeAnnot);
+        if (nro is not null)
+        {
+            W(cm, OUT, " {named rulebook outcome: ");
+            Nouns.Write(cm.Linguistics, OUT, nro.Name);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteConstantPropertyANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_property_ANNOT");
+    public static void WriteConstantNonlocalVariableANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var q = Get<NonlocalVariable>(p, CoreModule.ConstantNonlocalVariableAnnot);
+        if (q is not null)
+        {
+            W(cm, OUT, " {nonlocal: ");
+            NonlocalVariables.Write(cm, OUT, q);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteConstantRuleANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_rule_ANNOT");
+    public static void WriteConstantPropertyANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var prn = Get<Property>(p, CoreModule.ConstantPropertyAnnot);
+        if (prn is not null) W(cm, OUT, " {property: $Y}", prn);
+    }
 
-    public static void WriteConstantRulebookANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_rulebook_ANNOT");
+    public static void WriteConstantRuleANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var R = Get<Rule>(p, CoreModule.ConstantRuleAnnot);
+        if (R is not null) W(cm, OUT, " {rule: %W}", R.Name);
+    }
 
-    public static void WriteConstantTableANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_table_ANNOT");
+    public static void WriteConstantRulebookANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var rb = Get<Rulebook>(p, CoreModule.ConstantRulebookAnnot);
+        if (rb is not null) W(cm, OUT, " {rulebook: %W}", rb.PrimaryName);
+    }
 
-    public static void WriteConstantTableColumnANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_table_column_ANNOT");
+    public static void WriteConstantTableANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var t = Get<Table>(p, CoreModule.ConstantTableAnnot);
+        if (t is not null) W(cm, OUT, " {table: %n}", RTTables.Identifier(cm, t));
+    }
 
-    public static void WriteConstantTextANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_text_ANNOT");
+    public static void WriteConstantTableColumnANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var tc = Get<TableColumn>(p, CoreModule.ConstantTableColumnAnnot);
+        if (tc is not null)
+        {
+            W(cm, OUT, " {table column: ");
+            Nouns.Write(cm.Linguistics, OUT, tc.Name);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteConstantUseOptionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_use_option_ANNOT");
+    public static void WriteConstantTextANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var text = Get<TextStream>(p, CoreModule.ConstantTextAnnot);
+        if (text is not null) W(cm, OUT, " {text: '%S'}", text);
+    }
 
-    public static void WriteConstantVerbFormANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_verb_form_ANNOT");
+    public static void WriteConstantUseOptionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var uo = Get<UseOption>(p, CoreModule.ConstantUseOptionAnnot);
+        if (uo is not null) W(cm, OUT, " {use option: %W}", uo.Name);
+    }
 
-    public static void WriteConstantVersionNumberANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_version_number_ANNOT");
+    public static void WriteConstantVerbFormANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var vf = Get<VerbForm>(p, CoreModule.ConstantVerbFormAnnot);
+        if (vf is not null)
+        {
+            W(cm, OUT, " {verb form: ");
+            // Upstream logs the verb form to the debugging log, not to OUT.
+            Verbs.LogForm(cm.Linguistics, vf);
+            W(cm, OUT, "}");
+        }
+    }
 
-    public static void WriteConditionTenseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_condition_tense_ANNOT");
+    public static void WriteConstantVersionNumberANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var H = Get<SemanticVersionNumberHolder>(p, CoreModule.ConstantVersionNumberAnnot);
+        if (H is not null) W(cm, OUT, " {version: %v}", H.Version);
+    }
+
+    public static void WriteConditionTenseANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var tp = Get<TimePeriod>(p, CoreModule.ConditionTenseAnnot);
+        if (tp is not null)
+        {
+            W(cm, OUT, " {condition tense: ");
+            Occurrence.Log(cm.Linguistics, OUT, tp);
+            W(cm, OUT, "}");
+        }
+    }
 
     public static void WriteConstantEnumerationANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_enumeration_ANNOT");
+        W(cm, OUT, " {enumeration: %d}", Annotations.ReadInt(p, CoreModule.ConstantEnumerationAnnot));
 
     public static void WriteConstantNumberANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_constant_number_ANNOT");
+        W(cm, OUT, " {number: %d}", Annotations.ReadInt(p, CoreModule.ConstantNumberAnnot));
 
     public static void WriteConvertedSNANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_converted_SN_ANNOT");
+        Flag(cm, OUT, p, CoreModule.ConvertedSnAnnot, " {converted SN}");
 
     public static void WriteExplicitInameANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_explicit_iname_ANNOT");
+        W(cm, OUT, " {explicit iname: %n}", Get<InterName>(p, CoreModule.ExplicitInameAnnot));
 
     public static void WriteExplicitLiteralANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_explicit_literal_ANNOT");
+        Flag(cm, OUT, p, CoreModule.ExplicitLiteralAnnot, " {explicit literal}");
 
     public static void WriteIsPhraseOptionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_is_phrase_option_ANNOT");
+        Flag(cm, OUT, p, CoreModule.IsPhraseOptionAnnot, " {is phrase option}");
 
-    public static void WriteKindOfValueANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_kind_of_value_ANNOT");
+    public static void WriteKindOfValueANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var K = Get<Kind>(p, CoreModule.KindOfValueAnnot);
+        if (K is not null) W(cm, OUT, " {kind: %u}", K);
+    }
 
     public static void WriteNothingObjectANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_nothing_object_ANNOT");
+        Flag(cm, OUT, p, CoreModule.NothingObjectAnnot, " {nothing}");
 
-    public static void WritePhraseOptionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_phrase_option_ANNOT");
+    public static void WritePhraseOptionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        if (Annotations.ReadInt(p, CoreModule.PhraseOptionAnnot) != 0)
+            W(cm, OUT, " {phrase option: %08x}", Annotations.ReadInt(p, CoreModule.PhraseOptionAnnot));
+    }
 
     public static void WritePropertyNameUsedAsNounANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_property_name_used_as_noun_ANNOT");
+        Flag(cm, OUT, p, CoreModule.PropertyNameUsedAsNounAnnot, " {property name used as noun}");
 
-    public static void WritePropositionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_proposition_ANNOT");
+    public static void WritePropositionANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var prop = Get<PcalcProp>(p, CoreModule.PropositionAnnot);
+        if (prop is not null)
+        {
+            W(cm, OUT, " {proposition: ");
+            Propositions.Write(cm.Calculus, OUT, prop);
+            W(cm, OUT, "}");
+        }
+    }
 
     public static void WriteRecordAsSelfANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_record_as_self_ANNOT");
+        Flag(cm, OUT, p, CoreModule.RecordAsSelfAnnot, " {record as self}");
 
     public static void WriteResponseCodeANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_response_code_ANNOT");
+        W(cm, OUT, " {response code: %c}", 'A' + Annotations.ReadInt(p, CoreModule.ResponseCodeAnnot));
 
     public static void WriteSaveSelfANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_save_self_ANNOT");
+        Flag(cm, OUT, p, CoreModule.SaveSelfAnnot, " {save self}");
 
     public static void WriteSelfObjectANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_self_object_ANNOT");
+        Flag(cm, OUT, p, CoreModule.SelfObjectAnnot, " {self}");
 
-    public static void WriteTenseMarkerANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_tense_marker_ANNOT");
+    public static void WriteTenseMarkerANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p)
+    {
+        var gu = Get<GrammaticalUsage>(p, CoreModule.TenseMarkerAnnot);
+        if (gu is not null)
+        {
+            W(cm, OUT, " {tense marker: ");
+            Stock.WriteUsage(cm.Linguistics, OUT, gu,
+                Lcon.SenseLcw + Lcon.VoiceLcw + Lcon.TenseLcw + Lcon.PersonLcw + Lcon.NumberLcw);
+            W(cm, OUT, "}");
+        }
+    }
 
     public static void WriteTextUnescapedANNOT(CompilerModule cm, TextStream? OUT, ParseNode? p) =>
-        throw Seam.NotPorted("CoreSyntax__write_text_unescaped_ANNOT");
+        Flag(cm, OUT, p, CoreModule.TextUnescapedAnnot, " {text unescaped}");
 
-    public static void GrantSpecPermissions(CompilerModule cm) =>
-        throw Seam.NotPorted("CoreSyntax__grant_spec_permissions");
+    public static void GrantSpecPermissions(CompilerModule cm)
+    {
+        AllowAnnotationToSpecification(cm, Startup.MeaningAnnot);
+        AllowAnnotationToSpecification(cm, CoreModule.ConvertedSnAnnot);
+        AllowAnnotationToSpecification(cm, Startup.SubjectTermAnnot);
+        AllowAnnotationToSpecification(cm, CoreModule.EpistemologicalStatusAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantActivityAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantBinaryPredicateAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantConstantPhraseAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantEnumerationAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantEquationAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantInstanceAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantNamedRulebookOutcomeAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantNumberAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantPropertyAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantRuleAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantRulebookAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantTableAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantTableColumnAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantTextAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantUseOptionAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantVerbFormAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ConstantVersionNumberAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ExplicitLiteralAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.KindOfValueAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.NothingObjectAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.PropertyNameUsedAsNounAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.PropositionAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.ResponseCodeAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.SelfObjectAnnot);
+        Allow(cm, CoreModule.ConstantNt, CoreModule.TextUnescapedAnnot);
+        Allow(cm, CoreModule.LocalVariableNt, CoreModule.ConstantLocalVariableAnnot);
+        Allow(cm, CoreModule.LocalVariableNt, CoreModule.KindOfValueAnnot);
+        Allow(cm, CoreModule.LogicalTenseNt, CoreModule.ConditionTenseAnnot);
+        Allow(cm, CoreModule.LogicalTenseNt, CoreModule.TenseMarkerAnnot);
+        Allow(cm, CoreModule.NonlocalVariableNt, CoreModule.ConstantNonlocalVariableAnnot);
+        Allow(cm, CoreModule.NonlocalVariableNt, CoreModule.KindOfValueAnnot);
+        Allow(cm, CoreModule.PropertyValueNt, CoreModule.RecordAsSelfAnnot);
+        Allow(cm, CoreModule.TestPhraseOptionNt, CoreModule.PhraseOptionAnnot);
+        Allow(cm, CoreModule.TestPropositionNt, CoreModule.PropositionAnnot);
+        Allow(cm, NodeType.UnknownNt, Startup.PrepositionAnnot);
+        Allow(cm, NodeType.UnknownNt, Startup.VerbAnnot);
+    }
 
-    public static void AllowAnnotationToSpecification(CompilerModule cm, int annot) =>
-        throw Seam.NotPorted("CoreSyntax__allow_annotation_to_specification");
+    public static void AllowAnnotationToSpecification(CompilerModule cm, int annot)
+    {
+        Allow(cm, NodeType.UnknownNt, annot);
+        AllowCat(cm, CoreModule.LvalueNcat, annot);
+        AllowCat(cm, CoreModule.RvalueNcat, annot);
+        AllowCat(cm, CoreModule.CondNcat, annot);
+    }
 
-    public static void CopyAnnotations(CompilerModule cm, ParseNodeAnnotation? to, ParseNodeAnnotation? from) =>
-        throw Seam.NotPorted("CoreSyntax__copy_annotations");
+    public static void CopyAnnotations(CompilerModule cm, ParseNodeAnnotation? to, ParseNodeAnnotation? from)
+    {
+        if (from!.AnnotationId == CoreModule.PropositionAnnot)
+            to!.AnnotationPointer = Propositions.Copy(cm.Calculus, from.AnnotationPointer as PcalcProp);
+    }
 }

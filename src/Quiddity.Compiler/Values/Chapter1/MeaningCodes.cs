@@ -29,18 +29,86 @@ public sealed partial class ValuesModule
 
 public static partial class MeaningCodes
 {
-    public static int CaseSensitivity(CompilerModule cm, uint mc) =>
-        throw Seam.NotPorted("MeaningCodes__case_sensitivity");
+    private const string SourceFile = "inform7/values-module/Chapter 1/Meaning Codes.w";
 
-    public static int AllowBlank(CompilerModule cm, uint mc) =>
-        throw Seam.NotPorted("MeaningCodes__allow_blank");
+    public static int CaseSensitivity(CompilerModule cm, uint mc)
+    {
+        if (mc == ValuesModule.SayPhraseMc) return 1;
+        return 0;
+    }
 
-    public static int IgnoreDefiniteArticle(CompilerModule cm, uint mc) =>
-        throw Seam.NotPorted("MeaningCodes__ignore_definite_article");
+    public static int AllowBlank(CompilerModule cm, uint mc)
+    {
+        if (mc == ValuesModule.SayPhraseMc) return 1;
+        return 0;
+    }
 
-    public static void LinguisticsProblemHandler(CompilerModule cm, int errNo, Wording W, object? @ref, int k) =>
-        throw Seam.NotPorted("MeaningCodes__linguistics_problem_handler");
+    public static int IgnoreDefiniteArticle(CompilerModule cm, uint mc)
+    {
+        if ((mc & ValuesModule.SayPhraseMc) == 0) return 1;
+        return 0;
+    }
 
-    public static void LogMeaningCode(CompilerModule cm, TextStream? OUT, uint mc) =>
-        throw Seam.NotPorted("MeaningCodes__log_meaning_code");
+    public static void LinguisticsProblemHandler(CompilerModule cm, int errNo, Wording W, object? @ref, int k)
+    {
+        switch (errNo)
+        {
+            case LexiconModule.TooLongNameLexiconError:
+                StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm), new Sigil("PM_TooLongName", SourceFile, 74),
+                    "that seems to involve far too long a name",
+                    "since in general names are limited to a maximum of 32 words.");
+                break;
+            default:
+                InternalErrorException.Raise("unimplemented problem message");
+                break;
+        }
+    }
+
+    public static void LogMeaningCode(CompilerModule cm, TextStream? OUT, uint mc)
+    {
+        var f = cm.Foundation;
+        var first = false;
+        uint j = 1;
+        for (var i = 0; i < 31; i++, j *= 2)
+        {
+            if ((mc & j) == 0) continue;
+            // Upstream writes the separator to the debugging log, not to OUT.
+            if (first) f.Log(" + ");
+            first = true;
+            var name = j switch
+            {
+                ValuesModule.ActionParticipleMc => "ACTION_PARTICIPLE_MC",
+                ValuesModule.ActivityMc => "ACTIVITY_MC",
+                LexiconModule.AdjectiveMC => "ADJECTIVE_MC",
+                ValuesModule.CondPhraseMc => "COND_PHRASE_MC",
+                ValuesModule.EquationMc => "EQUATION_MC",
+                Vocabulary.I6MC => "I6_MC",
+                Vocabulary.IngMC => "ING_MC",
+                KindsModule.KindFastMC => "KIND_FAST_MC",
+                KindsModule.KindSlowMC => "KIND_SLOW_MC",
+                LexiconModule.MiscellaneousMC => "MISCELLANEOUS_MC",
+                ValuesModule.NamedApMc => "NAMED_AP_MC",
+                ValuesModule.NamedConstantMc => "NAMED_CONSTANT_MC",
+                LexiconModule.NounMC => "NOUN_MC",
+                LexiconModule.ExactNounMC => "EXACT_NOUN_MC",
+                Vocabulary.NumberMC => "NUMBER_MC",
+                Vocabulary.OrdinalMC => "ORDINAL_MC",
+                ValuesModule.PhraseConstantMc => "PHRASE_CONSTANT_MC",
+                LinguisticsModule.PrepositionMC => "PREPOSITION_MC",
+                ValuesModule.PropertyMc => "PROPERTY_MC",
+                ValuesModule.RuleMc => "RULE_MC",
+                ValuesModule.RulebookMc => "RULEBOOK_MC",
+                ValuesModule.SayPhraseMc => "SAY_PHRASE_MC",
+                ValuesModule.TableColumnMc => "TABLE_COLUMN_MC",
+                ValuesModule.TableMc => "TABLE_MC",
+                Vocabulary.TextMC => "TEXT_MC",
+                Vocabulary.TextWithSubsMC => "TEXTWITHSUBS_MC",
+                ValuesModule.ValuePhraseMc => "VALUE_PHRASE_MC",
+                ValuesModule.VariableMc => "VARIABLE_MC",
+                ValuesModule.VoidPhraseMc => "VOID_PHRASE_MC",
+                _ => "<unknown-mc>",
+            };
+            f.WriteTo(OUT, "%s", name);
+        }
+    }
 }
