@@ -1,0 +1,1357 @@
+-- load BasicInformKit/Macros.neptune
+-- load BasicInformKit/Protocols.neptune
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 0/
+Macro #PROTOCOL ended
+apply: singular (2/0//) to 0/VALUE_TY
+apply: plural (2/0//) to 0/VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 1/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//VALUE_TY) to 1/STORED_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 2/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 2/SAYABLE_VALUE_TY
+apply: singular (2/0//) to 2/SAYABLE_VALUE_TY
+apply: plural (2/0//) to 2/SAYABLE_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 3/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 3/UNDERSTANDABLE_VALUE_TY
+apply: singular (2/0//) to 3/UNDERSTANDABLE_VALUE_TY
+apply: plural (2/0//) to 3/UNDERSTANDABLE_VALUE_TY
+apply: invent-source-text (2/0//) to 3/UNDERSTANDABLE_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 4/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//UNDERSTANDABLE_VALUE_TY) to 4/ARITHMETIC_VALUE_TY
+apply: singular (2/0//) to 4/ARITHMETIC_VALUE_TY
+apply: plural (2/0//) to 4/ARITHMETIC_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 5/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//ARITHMETIC_VALUE_TY) to 5/REAL_ARITHMETIC_VALUE_TY
+apply: singular (2/0//) to 5/REAL_ARITHMETIC_VALUE_TY
+apply: plural (2/0//) to 5/REAL_ARITHMETIC_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 6/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//UNDERSTANDABLE_VALUE_TY) to 6/ENUMERATED_VALUE_TY
+apply: singular (2/0//) to 6/ENUMERATED_VALUE_TY
+apply: plural (2/0//) to 6/ENUMERATED_VALUE_TY
+Macro #PROTOCOL on  (1 lines)
+    apply: index-priority (2/0//) to 7/
+Macro #PROTOCOL ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 7/POINTER_VALUE_TY
+-- load BasicInformKit/Core.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 8/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 8/OBJECT_TY
+apply: singular (2/0//) to 8/OBJECT_TY
+apply: plural (2/0//) to 8/OBJECT_TY
+apply: default-value (2/0/0/) to 8/OBJECT_TY
+apply: constant-compilation-method (2/0//) to 8/OBJECT_TY
+apply: say-function (2/0/PrintShortName/) to 8/OBJECT_TY
+apply: index-priority (2/1//) to 8/OBJECT_TY
+apply: index-default-value (2/0/nothing/) to 8/OBJECT_TY
+apply: specification-text (2/0/Objects are values intended to simulate physical things: places, people, things, and so on. They come in many kinds. The special value 'nothing' is also allowed, and can be used to mean 'no object at all'./) to 8/OBJECT_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 9/
+Macro #BASE ended
+apply: conforms-to (2/0//ARITHMETIC_VALUE_TY) to 9/NUMBER_TY
+apply: singular (2/0//) to 9/NUMBER_TY
+apply: plural (2/0//) to 9/NUMBER_TY
+apply: default-value (2/0/0/) to 9/NUMBER_TY
+apply: can-exchange (1/0//) to 9/NUMBER_TY
+apply: constant-compilation-method (2/0//) to 9/NUMBER_TY
+apply: compare-function (2/0/signed/) to 9/NUMBER_TY
+apply: understand-function (2/0/DECIMAL_TOKEN/) to 9/NUMBER_TY
+apply: say-function (2/0/DecimalNumber/) to 9/NUMBER_TY
+apply: plus-schema (2/0/*1 + *2/) to 9/NUMBER_TY
+apply: minus-schema (2/0/*1 - *2/) to 9/NUMBER_TY
+apply: times-schema (2/0/*1 ** *2/) to 9/NUMBER_TY
+apply: divide-schema (2/0/IntegerDivide(*1, *2)/) to 9/NUMBER_TY
+apply: remainder-schema (2/0/IntegerRemainder(*1, *2)/) to 9/NUMBER_TY
+apply: approximate-schema (2/0/RoundOffValue(*1, *2)/) to 9/NUMBER_TY
+apply: negate-schema (2/0/(-(*1))/) to 9/NUMBER_TY
+apply: root-schema (2/0/SquareRoot(*1)/) to 9/NUMBER_TY
+apply: cuberoot-schema (2/0/CubeRoot(*1)/) to 9/NUMBER_TY
+apply: documentation-reference (2/0/kind_number/) to 9/NUMBER_TY
+apply: index-priority (2/2//) to 9/NUMBER_TY
+apply: index-default-value (2/0/0/) to 9/NUMBER_TY
+apply: specification-text (2/0/Whole number in the range -32768, -32767, ..., -2, -1, 0, 1, 2, 3, ..., 32767: small numbers can be written textually as 'one', 'two', 'three', ..., 'ten', 'eleven', 'twelve'. (A much larger number range is allowed if we compile the source to Glulx rather than the Z-machine: see the Settings panel.)/) to 9/NUMBER_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 10/
+Macro #BASE ended
+apply: conforms-to (2/0//REAL_ARITHMETIC_VALUE_TY) to 10/REAL_NUMBER_TY
+apply: compatible-with (2/0//NUMBER_TY) to 10/REAL_NUMBER_TY
+apply: singular (2/0//) to 10/REAL_NUMBER_TY
+apply: plural (2/0//) to 10/REAL_NUMBER_TY
+apply: default-value (2/0/0/) to 10/REAL_NUMBER_TY
+apply: can-exchange (1/0//) to 10/REAL_NUMBER_TY
+apply: constant-compilation-method (2/0//) to 10/REAL_NUMBER_TY
+apply: compare-function (2/0/REAL_NUMBER_TY_Compare/) to 10/REAL_NUMBER_TY
+apply: understand-function (2/0/FLOAT_TOKEN/) to 10/REAL_NUMBER_TY
+apply: say-function (2/0/REAL_NUMBER_TY_Say/) to 10/REAL_NUMBER_TY
+apply: plus-schema (2/0/REAL_NUMBER_TY_Plus(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: minus-schema (2/0/REAL_NUMBER_TY_Minus(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: times-schema (2/0/REAL_NUMBER_TY_Times(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: divide-schema (2/0/REAL_NUMBER_TY_Divide(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: remainder-schema (2/0/REAL_NUMBER_TY_Remainder(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: approximate-schema (2/0/REAL_NUMBER_TY_Approximate(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: negate-schema (2/0/REAL_NUMBER_TY_Negate(*1)/) to 10/REAL_NUMBER_TY
+apply: root-schema (2/0/REAL_NUMBER_TY_Root(*1)/) to 10/REAL_NUMBER_TY
+apply: cuberoot-schema (2/0/REAL_NUMBER_TY_CubeRoot(*1)/) to 10/REAL_NUMBER_TY
+apply: power-schema (2/0/REAL_NUMBER_TY_Pow(*1, *2)/) to 10/REAL_NUMBER_TY
+apply: documentation-reference (2/0/kind_real_number/) to 10/REAL_NUMBER_TY
+apply: index-priority (2/2//) to 10/REAL_NUMBER_TY
+apply: index-default-value (2/0/0/) to 10/REAL_NUMBER_TY
+apply: specification-text (2/0/A real, or 'floating-point' number: the difference between this and ordinary "number" is that real numbers can hold values like 3.141, which aren't whole numbers, and can also hold very large or very small quantities in an approximate way. (Use of real numbers is only allowed if we compile the source to Glulx rather than the Z-machine: see the Settings panel.)/) to 10/REAL_NUMBER_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 11/
+Macro #BASE ended
+apply: conforms-to (2/0//UNDERSTANDABLE_VALUE_TY) to 11/TRUTH_STATE_TY
+apply: singular (2/0//) to 11/TRUTH_STATE_TY
+apply: plural (2/0//) to 11/TRUTH_STATE_TY
+apply: default-value (2/0/false/) to 11/TRUTH_STATE_TY
+apply: can-exchange (1/0//) to 11/TRUTH_STATE_TY
+apply: loop-domain-schema (2/0/for (*1=0: *1<=1: *1++)/) to 11/TRUTH_STATE_TY
+apply: constant-compilation-method (2/0//) to 11/TRUTH_STATE_TY
+apply: understand-function (2/0/TRUTH_STATE_TOKEN/) to 11/TRUTH_STATE_TY
+apply: say-function (2/0/DA_TruthState/) to 11/TRUTH_STATE_TY
+apply: documentation-reference (2/0/kind_truthstate/) to 11/TRUTH_STATE_TY
+apply: index-default-value (2/0/false/) to 11/TRUTH_STATE_TY
+apply: specification-text (2/0/The state of whether something is 'true' or 'false'. (In other computing languages, this might be called 'boolean', after the 19th-century logician George Boole, who first realised this was a kind of value.)/) to 11/TRUTH_STATE_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 12/
+Macro #BASE ended
+apply: conforms-to (2/0//POINTER_VALUE_TY) to 12/TEXT_TY
+apply: compatible-with (2/0//SNIPPET_TY) to 12/TEXT_TY
+apply: singular (2/0//) to 12/TEXT_TY
+apply: plural (2/0//) to 12/TEXT_TY
+apply: default-value (2/0/0/) to 12/TEXT_TY
+apply: flexible-long-block-size (2/200//) to 12/TEXT_TY
+apply: long-block-size-function (2/0/TEXT_TY_LongBlockSize/) to 12/TEXT_TY
+apply: short-block-size (2/2//) to 12/TEXT_TY
+apply: can-exchange (1/0//) to 12/TEXT_TY
+apply: constant-compilation-method (2/0//) to 12/TEXT_TY
+apply: compare-function (2/0/TEXT_TY_Compare/) to 12/TEXT_TY
+apply: distinguish-function (2/0/TEXT_TY_Distinguish/) to 12/TEXT_TY
+apply: say-function (2/0/TEXT_TY_Say/) to 12/TEXT_TY
+apply: recognise-function (2/0/TEXT_TY_ROGPR/) to 12/TEXT_TY
+apply: create-function (2/0/TEXT_TY_Create/) to 12/TEXT_TY
+apply: make-mutable-function (2/0/TEXT_TY_Mutable/) to 12/TEXT_TY
+apply: hash-function (2/0/TEXT_TY_Hash/) to 12/TEXT_TY
+apply: cast-function (2/0/TEXT_TY_Cast/) to 12/TEXT_TY
+apply: serialise-function (2/0/TEXT_TY_Serialise/) to 12/TEXT_TY
+apply: unserialise-function (2/0/TEXT_TY_Unserialise/) to 12/TEXT_TY
+apply: copy-function (2/0/TEXT_TY_Copy/) to 12/TEXT_TY
+apply: copy-short-block-function (2/0/TEXT_TY_CopyShortBlock/) to 12/TEXT_TY
+apply: index-default-value (2/0/""/) to 12/TEXT_TY
+apply: specification-text (2/0/Some text in double quotation marks, perhaps with substitutions written in square brackets./) to 12/TEXT_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 13/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 13/SNIPPET_TY
+apply: singular (2/0//) to 13/SNIPPET_TY
+apply: plural (2/0//) to 13/SNIPPET_TY
+apply: default-value (2/0/101/) to 13/SNIPPET_TY
+apply: constant-compilation-method (2/0//) to 13/SNIPPET_TY
+apply: say-function (2/0/PrintSnippet/) to 13/SNIPPET_TY
+apply: documentation-reference (2/0/kind_snippet/) to 13/SNIPPET_TY
+apply: index-default-value (2/0/<i>word 1 of command</i>/) to 13/SNIPPET_TY
+apply: specification-text (2/0/A fragment of the player's most recent typed command, taking in a run of consecutive words./) to 13/SNIPPET_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 14/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 14/UNICODE_CHARACTER_TY
+apply: singular (2/0//) to 14/UNICODE_CHARACTER_TY
+apply: plural (2/0//) to 14/UNICODE_CHARACTER_TY
+apply: default-value (2/0/32/) to 14/UNICODE_CHARACTER_TY
+apply: constant-compilation-method (2/0//) to 14/UNICODE_CHARACTER_TY
+apply: say-function (2/0/UNICODE_CHARACTER_TY_Say/) to 14/UNICODE_CHARACTER_TY
+apply: index-default-value (2/0/unicode 32 (<i>a space</i>)/) to 14/UNICODE_CHARACTER_TY
+apply: specification-text (2/0/A single character - a letter or item of punctuation./) to 14/UNICODE_CHARACTER_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 15/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 15/USE_OPTION_TY
+apply: singular (2/0//) to 15/USE_OPTION_TY
+apply: plural (2/0//) to 15/USE_OPTION_TY
+apply: default-value (2/0/0/) to 15/USE_OPTION_TY
+apply: loop-domain-schema (2/0/for (*1=0: *1<NO_USE_OPTIONS: *1++)/) to 15/USE_OPTION_TY
+apply: constant-compilation-method (2/0//) to 15/USE_OPTION_TY
+apply: say-function (2/0/PrintUseOption/) to 15/USE_OPTION_TY
+apply: index-priority (2/6//) to 15/USE_OPTION_TY
+apply: index-default-value (2/0/the ineffectual option/) to 15/USE_OPTION_TY
+apply: specification-text (2/0/One of the optional ways to configure Inform, such as the 'authorial modesty option'./) to 15/USE_OPTION_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 16/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 16/RESPONSE_TY
+apply: singular (2/0//) to 16/RESPONSE_TY
+apply: plural (2/0//) to 16/RESPONSE_TY
+apply: default-value (2/0/0/) to 16/RESPONSE_TY
+apply: loop-domain-schema (2/0/for (*1=1: *1<=NO_RESPONSES: *1++)/) to 16/RESPONSE_TY
+apply: constant-compilation-method (2/0//) to 16/RESPONSE_TY
+apply: say-function (2/0/PrintResponse/) to 16/RESPONSE_TY
+apply: index-priority (2/6//) to 16/RESPONSE_TY
+apply: index-default-value (2/0/?/) to 16/RESPONSE_TY
+apply: specification-text (2/0/One of the standard responses issued by the Standard Rules or other extensions./) to 16/RESPONSE_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 17/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 17/VERB_TY
+apply: singular (2/0//) to 17/VERB_TY
+apply: plural (2/0//) to 17/VERB_TY
+apply: default-value (2/0/0/) to 17/VERB_TY
+apply: loop-domain-schema (2/0/for (*2=0, *1=TableOfVerbs-->*2: *1: *2++, *1=TableOfVerbs-->*2)/) to 17/VERB_TY
+apply: constant-compilation-method (2/0//) to 17/VERB_TY
+apply: say-function (2/0/PrintVerbAsValue/) to 17/VERB_TY
+apply: documentation-reference (2/0/kind_verb/) to 17/VERB_TY
+apply: index-priority (2/6//) to 17/VERB_TY
+apply: index-default-value (2/0/verb be/) to 17/VERB_TY
+apply: specification-text (2/0/One of the verbs which Inform knows how to conjugate./) to 17/VERB_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 18/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 18/TABLE_TY
+apply: singular (2/0//) to 18/TABLE_TY
+apply: plural (2/0//) to 18/TABLE_TY
+apply: default-value (2/0/TheEmptyTable/) to 18/TABLE_TY
+apply: loop-domain-schema (2/0/for (*2=0, *1=TableOfTables-->*2: *1: *2++, *1=TableOfTables-->*2)/) to 18/TABLE_TY
+apply: constant-compilation-method (2/0//) to 18/TABLE_TY
+apply: say-function (2/0/PrintTableName/) to 18/TABLE_TY
+apply: documentation-reference (2/0/kind_tablename/) to 18/TABLE_TY
+apply: index-priority (2/6//) to 18/TABLE_TY
+apply: index-default-value (2/0/<i>a table with no rows or columns</i>/) to 18/TABLE_TY
+apply: indexed-grey-if-empty (0/0//) to 18/TABLE_TY
+apply: specification-text (2/0/Like tables of information in a book or newspaper, tables in Inform hold values which have been organised into rows and columns. A table name is just a single value, identifying which table is meant - say, 'Table of US Presidents' might be a table name value./) to 18/TABLE_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 19/
+Macro #BASE ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 19/EQUATION_TY
+apply: singular (2/0//) to 19/EQUATION_TY
+apply: plural (2/0//) to 19/EQUATION_TY
+apply: default-value (2/0/0/) to 19/EQUATION_TY
+apply: constant-compilation-method (2/0//) to 19/EQUATION_TY
+apply: say-function (2/0/DA_Number/) to 19/EQUATION_TY
+apply: index-priority (2/6//) to 19/EQUATION_TY
+apply: index-default-value (2/0/<i>an equation doing nothing</i>/) to 19/EQUATION_TY
+apply: indexed-grey-if-empty (1/0//) to 19/EQUATION_TY
+apply: specification-text (2/0/Like formulae in a textbook or a scientific paper, equations in Inform are written out in displayed form and given names./) to 19/EQUATION_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 20/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 20/RULEBOOK_OUTCOME_TY
+apply: singular (2/0//) to 20/RULEBOOK_OUTCOME_TY
+apply: plural (2/0//) to 20/RULEBOOK_OUTCOME_TY
+apply: constant-compilation-method (2/0//) to 20/RULEBOOK_OUTCOME_TY
+apply: say-function (2/0/RulebookOutcomePrintingRule/) to 20/RULEBOOK_OUTCOME_TY
+apply: index-default-value (2/0/allow access/) to 20/RULEBOOK_OUTCOME_TY
+apply: index-priority (2/6//) to 20/RULEBOOK_OUTCOME_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 21/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 21/PHRASE_TY
+apply: singular (2/0//) to 21/PHRASE_TY
+apply: plural (2/0//) to 21/PHRASE_TY
+apply: terms (2/0/contravariant list, covariant optional/) to 21/PHRASE_TY
+apply: constant-compilation-method (2/0//) to 21/PHRASE_TY
+apply: say-function (2/0/SayPhraseName/) to 21/PHRASE_TY
+apply: index-default-value (2/0/<i>always the default value of L</i>/) to 21/PHRASE_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 22/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 22/VARIABLE_TY
+apply: singular (2/0//) to 22/VARIABLE_TY
+apply: plural (2/0//) to 22/VARIABLE_TY
+apply: terms (2/0/covariant/) to 22/VARIABLE_TY
+apply: index-priority (2/0//) to 22/VARIABLE_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 23/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//POINTER_VALUE_TY) to 23/RELATION_TY
+apply: singular (2/0//) to 23/RELATION_TY
+apply: plural (2/0//) to 23/RELATION_TY
+apply: terms (2/0/covariant, covariant/) to 23/RELATION_TY
+apply: default-value (2/0/0/) to 23/RELATION_TY
+apply: flexible-long-block-size (2/8//) to 23/RELATION_TY
+apply: long-block-size-function (2/0/RELATION_TY_LongBlockSize/) to 23/RELATION_TY
+apply: can-exchange (1/0//) to 23/RELATION_TY
+apply: constant-compilation-method (2/0//) to 23/RELATION_TY
+apply: compare-function (2/0/RELATION_TY_Compare/) to 23/RELATION_TY
+apply: distinguish-function (2/0/RELATION_TY_Distinguish/) to 23/RELATION_TY
+apply: say-function (2/0/RELATION_TY_Say/) to 23/RELATION_TY
+apply: create-function (2/0/RELATION_TY_Create/) to 23/RELATION_TY
+apply: copy-function (2/0/RELATION_TY_Copy/) to 23/RELATION_TY
+apply: destroy-function (2/0/RELATION_TY_Destroy/) to 23/RELATION_TY
+apply: index-default-value (2/0/<i>a relation never holding</i>/) to 23/RELATION_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 24/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 24/RULE_TY
+apply: compatible-with (2/0//RULEBOOK_TY) to 24/RULE_TY
+apply: singular (2/0//) to 24/RULE_TY
+apply: plural (2/0//) to 24/RULE_TY
+apply: terms (2/0/contravariant optional, covariant optional/) to 24/RULE_TY
+apply: default-value (2/0/LITTLE_USED_DO_NOTHING_R/) to 24/RULE_TY
+apply: constant-compilation-method (2/0//) to 24/RULE_TY
+apply: say-function (2/0/RulePrintingRule/) to 24/RULE_TY
+apply: documentation-reference (2/0/kind_rule/) to 24/RULE_TY
+apply: index-default-value (2/0/the little-used do nothing rule/) to 24/RULE_TY
+apply: indexed-grey-if-empty (0/0//) to 24/RULE_TY
+apply: specification-text (2/0/One of many, many rules which determine what happens during play. Rules can be triggered by scenes beginning or ending, by certain actions, at certain times, or in the course of carrying out certain activities./) to 24/RULE_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 25/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 25/RULEBOOK_TY
+apply: singular (2/0//) to 25/RULEBOOK_TY
+apply: plural (2/0//) to 25/RULEBOOK_TY
+apply: terms (2/0/contravariant optional, covariant optional/) to 25/RULEBOOK_TY
+apply: default-value (2/0/0/) to 25/RULEBOOK_TY
+apply: constant-compilation-method (2/0//) to 25/RULEBOOK_TY
+apply: say-function (2/0/RulePrintingRule/) to 25/RULEBOOK_TY
+apply: documentation-reference (2/0/kind_rulebook/) to 25/RULEBOOK_TY
+apply: index-default-value (2/0/the action-processing rules/) to 25/RULEBOOK_TY
+apply: specification-text (2/0/A list of rules to follow, in sequence, to get something done. A rulebook is like a ring-binder, with the individual rules as sheets of paper. Inform normally sorts these into their 'natural' order, with the most specific rules first, but it's easy to shuffle the pages if you need to. When some task is carried out during play, Inform is normally working through a rulebook, turning the pages one by one./) to 25/RULEBOOK_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 26/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 26/ACTIVITY_TY
+apply: singular (2/0//) to 26/ACTIVITY_TY
+apply: plural (2/0//) to 26/ACTIVITY_TY
+apply: terms (2/0/contravariant optional/) to 26/ACTIVITY_TY
+apply: default-value (2/0/PRINTING_THE_NAME_ACT/) to 26/ACTIVITY_TY
+apply: constant-compilation-method (2/0//) to 26/ACTIVITY_TY
+apply: documentation-reference (2/0/kind_activity/) to 26/ACTIVITY_TY
+apply: index-default-value (2/0/printing the name/) to 26/ACTIVITY_TY
+apply: specification-text (2/0/An activity is something which Inform does as part of the mechanics of play - for instance, printing the name of an object, which Inform often has to do. An activity can happen by itself ('printing the banner text', for instance) or can be applied to an object ('printing the name of something', say)./) to 26/ACTIVITY_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 27/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//POINTER_VALUE_TY) to 27/LIST_OF_TY
+apply: singular (2/0//) to 27/LIST_OF_TY
+apply: plural (2/0//) to 27/LIST_OF_TY
+apply: terms (2/0/covariant/) to 27/LIST_OF_TY
+apply: default-value (2/0/0/) to 27/LIST_OF_TY
+apply: flexible-long-block-size (2/200//) to 27/LIST_OF_TY
+apply: long-block-size-function (2/0/LIST_OF_TY_LongBlockSize/) to 27/LIST_OF_TY
+apply: can-exchange (1/0//) to 27/LIST_OF_TY
+apply: constant-compilation-method (2/0//) to 27/LIST_OF_TY
+apply: compare-function (2/0/LIST_OF_TY_Compare/) to 27/LIST_OF_TY
+apply: distinguish-function (2/0/LIST_OF_TY_Distinguish/) to 27/LIST_OF_TY
+apply: say-function (2/0/LIST_OF_TY_Say/) to 27/LIST_OF_TY
+apply: create-function (2/0/LIST_OF_TY_Create/) to 27/LIST_OF_TY
+apply: copy-function (2/0/LIST_OF_TY_Copy/) to 27/LIST_OF_TY
+apply: quick-copy-function (2/0/LIST_OF_TY_QuickCopy/) to 27/LIST_OF_TY
+apply: destroy-function (2/0/LIST_OF_TY_Destroy/) to 27/LIST_OF_TY
+apply: hash-function (2/0/LIST_OF_TY_Hash/) to 27/LIST_OF_TY
+apply: documentation-reference (2/0/kind_listof/) to 27/LIST_OF_TY
+apply: index-default-value (2/0/{ }/) to 27/LIST_OF_TY
+apply: specification-text (2/0/A flexible-length list of values, where all of the items have to have the same kind of value as each other - for instance, a list of rooms, or a list of lists of numbers. The empty list, with no items yet, is written { }, and a list with items in is written with commas dividing them - say {2, 5, 9}./) to 27/LIST_OF_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 28/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 28/DESCRIPTION_OF_TY
+apply: singular (2/0//) to 28/DESCRIPTION_OF_TY
+apply: plural (2/0//) to 28/DESCRIPTION_OF_TY
+apply: terms (2/0/covariant/) to 28/DESCRIPTION_OF_TY
+apply: default-value (2/0/Prop_Falsity/) to 28/DESCRIPTION_OF_TY
+apply: constant-compilation-method (2/0//) to 28/DESCRIPTION_OF_TY
+apply: documentation-reference (2/0/kind_description/) to 28/DESCRIPTION_OF_TY
+apply: index-default-value (2/0/<i>matching nothing</i>/) to 28/DESCRIPTION_OF_TY
+apply: specification-text (2/0/A description of a set of values, where all of the items have to have the same kind of value as each other - for instance, 'even numbers' or 'open doors which are in lighted rooms'./) to 28/DESCRIPTION_OF_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 29/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 29/PROPERTY_TY
+apply: singular (2/0//) to 29/PROPERTY_TY
+apply: plural (2/0//) to 29/PROPERTY_TY
+apply: terms (2/0/covariant/) to 29/PROPERTY_TY
+apply: constant-compilation-method (2/0//) to 29/PROPERTY_TY
+apply: say-function (2/0/PROPERTY_TY_Say/) to 29/PROPERTY_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 30/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 30/TABLE_COLUMN_TY
+apply: singular (2/0//) to 30/TABLE_COLUMN_TY
+apply: plural (2/0//) to 30/TABLE_COLUMN_TY
+apply: terms (2/0/covariant/) to 30/TABLE_COLUMN_TY
+apply: constant-compilation-method (2/0//) to 30/TABLE_COLUMN_TY
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 31/
+Macro #CONSTRUCTOR ended
+apply: conforms-to (2/0//POINTER_VALUE_TY) to 31/COMBINATION_TY
+apply: singular (2/0//) to 31/COMBINATION_TY
+apply: plural (2/0//) to 31/COMBINATION_TY
+apply: terms (2/0/covariant list, covariant list/) to 31/COMBINATION_TY
+apply: default-value (2/0/0/) to 31/COMBINATION_TY
+apply: flexible-long-block-size (2/8//) to 31/COMBINATION_TY
+apply: can-exchange (1/0//) to 31/COMBINATION_TY
+apply: constant-compilation-method (2/0//) to 31/COMBINATION_TY
+apply: compare-function (2/0/COMBINATION_TY_Compare/) to 31/COMBINATION_TY
+apply: distinguish-function (2/0/COMBINATION_TY_Distinguish/) to 31/COMBINATION_TY
+apply: say-function (2/0/COMBINATION_TY_Say/) to 31/COMBINATION_TY
+apply: create-function (2/0/COMBINATION_TY_Create/) to 31/COMBINATION_TY
+apply: copy-function (2/0/COMBINATION_TY_Copy/) to 31/COMBINATION_TY
+apply: destroy-function (2/0/COMBINATION_TY_Destroy/) to 31/COMBINATION_TY
+apply: hash-function (2/0/COMBINATION_TY_Hash/) to 31/COMBINATION_TY
+apply: documentation-reference (2/0/kind_listof/) to 31/COMBINATION_TY
+apply: index-priority (2/0//) to 31/COMBINATION_TY
+apply: index-default-value (2/0/{ }/) to 31/COMBINATION_TY
+apply: specification-text (2/0/A way to combine a fixed small number of values, of possibly different kinds, together./) to 31/COMBINATION_TY
+-- load BasicInformKit/Punctuation.neptune
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 32/
+Macro #PUNCTUATION ended
+apply: conforms-to (2/0//ARITHMETIC_VALUE_TY) to 32/INTERMEDIATE_TY
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 33/
+Macro #PUNCTUATION ended
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 34/
+Macro #PUNCTUATION ended
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 35/
+Macro #PUNCTUATION ended
+Macro #PUNCTUATION on  (1 lines)
+    apply: index-priority (2/0//) to 36/
+Macro #PUNCTUATION ended
+Macro #CONSTRUCTOR on  (1 lines)
+    apply: index-priority (2/8//) to 37/
+Macro #CONSTRUCTOR ended
+apply: terms (2/0/covariant, covariant/) to 37/TUPLE_ENTRY_TY
+apply: index-priority (2/0//) to 37/TUPLE_ENTRY_TY
+-- load BasicInformKit/Files.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 38/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 38/EXTERNAL_FILE_TY
+apply: singular (2/0//) to 38/EXTERNAL_FILE_TY
+apply: plural (2/0//) to 38/EXTERNAL_FILE_TY
+apply: default-value (2/0/0/) to 38/EXTERNAL_FILE_TY
+apply: constant-compilation-method (2/0//) to 38/EXTERNAL_FILE_TY
+apply: say-function (2/0/PrintExternalFileName/) to 38/EXTERNAL_FILE_TY
+apply: documentation-reference (2/0/kind_externalfile/) to 38/EXTERNAL_FILE_TY
+apply: index-priority (2/6//) to 38/EXTERNAL_FILE_TY
+apply: index-default-value (2/0/<i>a non-file</i>/) to 38/EXTERNAL_FILE_TY
+apply: indexed-grey-if-empty (1/0//) to 38/EXTERNAL_FILE_TY
+apply: specification-text (2/0/When made with the Glulx setting, an Inform project can make limited use of files stored on the computer which is operating the story at run-time. An external-file is just the name of one of these files (not the filename in the usual sense, but a name given to it in the Inform source text)./) to 38/EXTERNAL_FILE_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 39/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 39/INTERNAL_FILE_TY
+apply: singular (2/0//) to 39/INTERNAL_FILE_TY
+apply: plural (2/0//) to 39/INTERNAL_FILE_TY
+apply: default-value (2/0/0/) to 39/INTERNAL_FILE_TY
+apply: constant-compilation-method (2/0//) to 39/INTERNAL_FILE_TY
+apply: say-function (2/0/PrintInternalFileName/) to 39/INTERNAL_FILE_TY
+apply: index-priority (2/6//) to 39/INTERNAL_FILE_TY
+apply: index-default-value (2/0/<i>a non-file</i>/) to 39/INTERNAL_FILE_TY
+apply: indexed-grey-if-empty (1/0//) to 39/INTERNAL_FILE_TY
+apply: specification-text (2/0/When made with the Glulx setting, an Inform project can make limited use of files held internally within the 'blorb' which makes up the story./) to 39/INTERNAL_FILE_TY
+-- load Architecture16Kit/BasicIO.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 40/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 40/BASIC_COLOUR_TY
+apply: singular (2/0//) to 40/BASIC_COLOUR_TY
+apply: plural (2/0//) to 40/BASIC_COLOUR_TY
+apply: specification-text (2/0/A basic text colour./) to 40/BASIC_COLOUR_TY
+apply: instance (2/0/basic black   = BASIC_COLOUR_BLACK   = 2/) to 40/BASIC_COLOUR_TY
+apply: instance (2/0/basic red     = BASIC_COLOUR_RED     = 3/) to 40/BASIC_COLOUR_TY
+apply: instance (2/0/basic green   = BASIC_COLOUR_GREEN   = 4/) to 40/BASIC_COLOUR_TY
+apply: instance (2/0/basic yellow  = BASIC_COLOUR_YELLOW  = 5/) to 40/BASIC_COLOUR_TY
+apply: instance (2/0/basic blue    = BASIC_COLOUR_BLUE    = 6/) to 40/BASIC_COLOUR_TY
+apply: instance (2/0/basic magenta = BASIC_COLOUR_MAGENTA = 7/) to 40/BASIC_COLOUR_TY
+apply: instance (2/0/basic cyan    = BASIC_COLOUR_CYAN    = 8/) to 40/BASIC_COLOUR_TY
+apply: instance (2/0/basic white   = BASIC_COLOUR_WHITE   = 9/) to 40/BASIC_COLOUR_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 41/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 41/ZMACHINE_WINDOW_TY
+apply: singular (2/0//) to 41/ZMACHINE_WINDOW_TY
+apply: plural (2/0//) to 41/ZMACHINE_WINDOW_TY
+apply: specification-text (2/0/Represents one of the Z-Machine windows./) to 41/ZMACHINE_WINDOW_TY
+apply: instance (2/0/main window   = Main_Window   = 0/) to 41/ZMACHINE_WINDOW_TY
+apply: instance (2/0/status window = Status_Window = 1/) to 41/ZMACHINE_WINDOW_TY
+-- load WorldModelKit/Actions.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 42/
+Macro #BASE ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 42/DESCRIPTION_OF_ACTION_TY
+apply: singular (2/0//) to 42/DESCRIPTION_OF_ACTION_TY
+apply: plural (2/0//) to 42/DESCRIPTION_OF_ACTION_TY
+apply: constant-compilation-method (2/0//) to 42/DESCRIPTION_OF_ACTION_TY
+apply: index-priority (2/0//) to 42/DESCRIPTION_OF_ACTION_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 43/
+Macro #BASE ended
+apply: conforms-to (2/0//POINTER_VALUE_TY) to 43/STORED_ACTION_TY
+apply: singular (2/0//) to 43/STORED_ACTION_TY
+apply: plural (2/0//) to 43/STORED_ACTION_TY
+apply: comparison-schema (2/0/*=-((STORED_ACTION_TY_Adopt(*1), (SAT_Tmp-->0=(*2)), STORED_ACTION_TY_Unadopt()))/DESCRIPTION_OF_ACTION_TY) to 43/STORED_ACTION_TY
+apply: long-block-size (2/6//) to 43/STORED_ACTION_TY
+apply: can-exchange (1/0//) to 43/STORED_ACTION_TY
+apply: constant-compilation-method (2/0//) to 43/STORED_ACTION_TY
+apply: distinguish-function (2/0/STORED_ACTION_TY_Distinguish/) to 43/STORED_ACTION_TY
+apply: say-function (2/0/STORED_ACTION_TY_Say/) to 43/STORED_ACTION_TY
+apply: compare-function (2/0/STORED_ACTION_TY_Compare/) to 43/STORED_ACTION_TY
+apply: create-function (2/0/STORED_ACTION_TY_Create/) to 43/STORED_ACTION_TY
+apply: copy-function (2/0/STORED_ACTION_TY_Copy/) to 43/STORED_ACTION_TY
+apply: destroy-function (2/0/STORED_ACTION_TY_Destroy/) to 43/STORED_ACTION_TY
+apply: hash-function (2/0/STORED_ACTION_TY_Hash/) to 43/STORED_ACTION_TY
+apply: documentation-reference (2/0/kind_storedaction/) to 43/STORED_ACTION_TY
+apply: index-default-value (2/0/waiting/) to 43/STORED_ACTION_TY
+apply: specification-text (2/0/A stored action, which can later be tried./) to 43/STORED_ACTION_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 44/
+Macro #BASE ended
+apply: conforms-to (2/0//SAYABLE_VALUE_TY) to 44/ACTION_NAME_TY
+apply: singular (2/0//) to 44/ACTION_NAME_TY
+apply: plural (2/0//) to 44/ACTION_NAME_TY
+apply: default-value (2/0/##Wait/) to 44/ACTION_NAME_TY
+apply: loop-domain-schema (2/0/for (*2=0,*1=ActionNumberIndexed(*2): *2<AD_RECORDS: *2++,*1=ActionNumberIndexed(*2))/) to 44/ACTION_NAME_TY
+apply: constant-compilation-method (2/0//) to 44/ACTION_NAME_TY
+apply: say-function (2/0/SayActionName/) to 44/ACTION_NAME_TY
+apply: documentation-reference (2/0/kind_actionname/) to 44/ACTION_NAME_TY
+apply: index-priority (2/6//) to 44/ACTION_NAME_TY
+apply: index-default-value (2/0/waiting action/) to 44/ACTION_NAME_TY
+apply: specification-text (2/0/An action is what happens when one of the people in the simulated world decides to do something. A full action would be something like 'dropping the box', but an action name is just the choice of which sort of thing is being done: here, it's 'the dropping action'. (Action names are always written with the word 'action' at the end, to make sure they aren't mistaken for full actions.)/) to 44/ACTION_NAME_TY
+-- load WorldModelKit/Figures.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 45/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 45/FIGURE_NAME_TY
+apply: singular (2/0//) to 45/FIGURE_NAME_TY
+apply: plural (2/0//) to 45/FIGURE_NAME_TY
+apply: default-value (2/0/1/) to 45/FIGURE_NAME_TY
+apply: constant-compilation-method (2/0//) to 45/FIGURE_NAME_TY
+apply: say-function (2/0/PrintFigureName/) to 45/FIGURE_NAME_TY
+apply: documentation-reference (2/0/kind_figurename/) to 45/FIGURE_NAME_TY
+apply: index-priority (2/6//) to 45/FIGURE_NAME_TY
+apply: index-default-value (2/0/figure of cover/) to 45/FIGURE_NAME_TY
+apply: indexed-grey-if-empty (1/0//) to 45/FIGURE_NAME_TY
+apply: specification-text (2/0/When made with the Glulx setting, an Inform project can include images as well as words, and these are called figures. A figure name is just the name of one of the figures in the current project./) to 45/FIGURE_NAME_TY
+-- load WorldModelKit/Scenes.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 46/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 46/SCENE_TY
+apply: singular (2/0//) to 46/SCENE_TY
+apply: plural (2/0//) to 46/SCENE_TY
+apply: default-value (2/0/0/) to 46/SCENE_TY
+apply: loop-domain-schema (2/0/for (*1=1: *1<=NUMBER_SCENES_CREATED: *1++)/) to 46/SCENE_TY
+apply: constant-compilation-method (2/0//) to 46/SCENE_TY
+apply: say-function (2/0/PrintSceneName/) to 46/SCENE_TY
+apply: documentation-reference (2/0/kind_scene/) to 46/SCENE_TY
+apply: index-priority (2/4//) to 46/SCENE_TY
+apply: index-default-value (2/0/the Entire Game/) to 46/SCENE_TY
+apply: indexed-grey-if-empty (1/0//) to 46/SCENE_TY
+apply: specification-text (2/0/Like a scene in a play: a period of time which is usually tied to events in the plot. Scenes are created by sentences like 'Midnight Arrival is a scene.'/) to 46/SCENE_TY
+-- load WorldModelKit/Sounds.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 47/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 47/SOUND_NAME_TY
+apply: singular (2/0//) to 47/SOUND_NAME_TY
+apply: plural (2/0//) to 47/SOUND_NAME_TY
+apply: default-value (2/0/0/) to 47/SOUND_NAME_TY
+apply: constant-compilation-method (2/0//) to 47/SOUND_NAME_TY
+apply: say-function (2/0/PrintSoundName/) to 47/SOUND_NAME_TY
+apply: documentation-reference (2/0/kind_soundname/) to 47/SOUND_NAME_TY
+apply: index-priority (2/6//) to 47/SOUND_NAME_TY
+apply: index-default-value (2/0/<i>a silent non-sound</i>/) to 47/SOUND_NAME_TY
+apply: indexed-grey-if-empty (1/0//) to 47/SOUND_NAME_TY
+apply: specification-text (2/0/When made with the Glulx setting, an Inform project can include sound effects or pieces of music. A sound name is just the name of one of these sounds in the current project./) to 47/SOUND_NAME_TY
+-- load WorldModelKit/Times.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 48/
+Macro #BASE ended
+apply: conforms-to (2/0//ARITHMETIC_VALUE_TY) to 48/TIME_TY
+apply: singular (2/0//) to 48/TIME_TY
+apply: plural (2/0//) to 48/TIME_TY
+apply: default-value (2/0/540/) to 48/TIME_TY
+apply: compare-function (2/0/signed/) to 48/TIME_TY
+apply: can-exchange (1/0//) to 48/TIME_TY
+apply: loop-domain-schema (2/0/for (*1=0: *1<TWENTY_FOUR_HOURS: *1++)/) to 48/TIME_TY
+apply: constant-compilation-method (2/0//) to 48/TIME_TY
+apply: understand-function (2/0/TIME_TOKEN/) to 48/TIME_TY
+apply: say-function (2/0/PrintTimeOfDay/) to 48/TIME_TY
+apply: arithmetic-modulus (2/1440//) to 48/TIME_TY
+apply: documentation-reference (2/0/kind_time/) to 48/TIME_TY
+apply: index-default-value (2/0/9:00 AM/) to 48/TIME_TY
+apply: index-minimum-value (2/0/1 minute/) to 48/TIME_TY
+apply: index-maximum-value (2/0/23 hours 59 minutes/) to 48/TIME_TY
+apply: index-priority (2/2//) to 48/TIME_TY
+apply: specification-text (2/0/A time of day, written in the form '2:34 AM' or '12:51 PM', or a length of time such as '10 minutes' or '3 hours 31 minutes', which must be between 0 minutes and 23 hours 59 minutes inclusive./) to 48/TIME_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 49/
+Macro #BASE ended
+apply: conforms-to (2/0//ARITHMETIC_VALUE_TY) to 49/TIME_PERIOD_TY
+apply: singular (2/0//) to 49/TIME_PERIOD_TY
+apply: plural (2/0//) to 49/TIME_PERIOD_TY
+apply: default-value (2/0/0/) to 49/TIME_PERIOD_TY
+apply: compare-function (2/0/signed/) to 49/TIME_PERIOD_TY
+apply: can-exchange (1/0//) to 49/TIME_PERIOD_TY
+apply: constant-compilation-method (2/0//) to 49/TIME_PERIOD_TY
+apply: understand-function (2/0/RELATIVE_TIME_TOKEN/) to 49/TIME_PERIOD_TY
+apply: say-function (2/0/PrintDuration/) to 49/TIME_PERIOD_TY
+apply: dimensionless (0/0//) to 49/TIME_PERIOD_TY
+apply: documentation-reference (2/0/kind_time/) to 49/TIME_PERIOD_TY
+apply: index-default-value (2/0/0 minutes/) to 49/TIME_PERIOD_TY
+apply: index-minimum-value (2/0/1 minute/) to 49/TIME_PERIOD_TY
+apply: index-maximum-value (2/0/23 hours 59 minutes/) to 49/TIME_PERIOD_TY
+apply: index-priority (2/2//) to 49/TIME_PERIOD_TY
+apply: specification-text (2/0/A length of time such as '10 minutes' or '3 hours 31 minutes'./) to 49/TIME_PERIOD_TY
+-- load CommandParserKit/Parsing.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 50/
+Macro #BASE ended
+apply: conforms-to (2/0//STORED_VALUE_TY) to 50/UNDERSTANDING_TY
+apply: compatible-with (2/0//TEXT_TY) to 50/UNDERSTANDING_TY
+apply: singular (2/0//) to 50/UNDERSTANDING_TY
+apply: plural (2/0//) to 50/UNDERSTANDING_TY
+apply: default-value (2/0/DefaultTopic/) to 50/UNDERSTANDING_TY
+apply: constant-compilation-method (2/0//) to 50/UNDERSTANDING_TY
+apply: say-function (2/0/UNDERSTANDING_TY_Say/) to 50/UNDERSTANDING_TY
+apply: index-priority (2/0//) to 50/UNDERSTANDING_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 51/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 51/COMMAND_PARSER_ERROR_TY
+apply: singular (2/0//) to 51/COMMAND_PARSER_ERROR_TY
+apply: plural (2/0//) to 51/COMMAND_PARSER_ERROR_TY
+apply: specification-text (2/0/errors the parser might throw (and the possible values of `latest parser error`)/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/absence of parser error = NULL_PE = 0/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/didn't understand error = STUCK_PE         = 1/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/only understood as far as error = UPTO_PE          = 2/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/didn't understand that number error = NUMBER_PE        = 3/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/can only do that to something animate error = ANIMA_PE         = 4/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/can't see any such thing error = CANTSEE_PE       = 5/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/can't use multiple objects error = MULTI_PE         = 8/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/not sure what it refers to error = VAGUE_PE         = 10/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/not a verb I recognise error = VERB_PE          = 12/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/can't see it at the moment error = ITGONE_PE        = 14/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/not enough of those available error = TOOFEW_PE        = 16/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/nothing to do error = NOTHING_PE       = 17/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/referred to a determination of scope error = ASKSCOPE_PE      = 18/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/noun did not make sense in that context error = NOTINCONTEXT_PE  = 19/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/I beg your pardon error = BLANKLINE_PE     = 20/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/can't again the addressee error = ANIMAAGAIN_PE    = 21/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/comma can't begin error = COMMABEGIN_PE    = 22/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/can't see whom to talk to error = MISSINGPERSON_PE = 23/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/can't talk to inanimate things error = ANIMALISTEN_PE   = 24/) to 51/COMMAND_PARSER_ERROR_TY
+apply: instance (2/0/didn't understand addressee's last name error = TOTALK_PE        = 25/) to 51/COMMAND_PARSER_ERROR_TY
+-- load DialogueKit/Dialogue.neptune
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 52/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 52/DIALOGUE_BEAT_TY
+apply: singular (2/0//) to 52/DIALOGUE_BEAT_TY
+apply: plural (2/0//) to 52/DIALOGUE_BEAT_TY
+apply: default-value (2/0/1/) to 52/DIALOGUE_BEAT_TY
+apply: constant-compilation-method (2/0//) to 52/DIALOGUE_BEAT_TY
+apply: forbid-assertion-creation (1/0//) to 52/DIALOGUE_BEAT_TY
+apply: say-function (2/0/PrintDialogueBeatName/) to 52/DIALOGUE_BEAT_TY
+apply: specification-text (2/0/A beat of dialogue occurring in a section of dialogue./) to 52/DIALOGUE_BEAT_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 53/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 53/DIALOGUE_LINE_TY
+apply: singular (2/0//) to 53/DIALOGUE_LINE_TY
+apply: plural (2/0//) to 53/DIALOGUE_LINE_TY
+apply: default-value (2/0/1/) to 53/DIALOGUE_LINE_TY
+apply: constant-compilation-method (2/0//) to 53/DIALOGUE_LINE_TY
+apply: forbid-assertion-creation (1/0//) to 53/DIALOGUE_LINE_TY
+apply: say-function (2/0/PrintDialogueLineName/) to 53/DIALOGUE_LINE_TY
+apply: specification-text (2/0/A line of dialogue occurring in a section of dialogue./) to 53/DIALOGUE_LINE_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 54/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 54/DIALOGUE_CHOICE_TY
+apply: singular (2/0//) to 54/DIALOGUE_CHOICE_TY
+apply: plural (2/0//) to 54/DIALOGUE_CHOICE_TY
+apply: default-value (2/0/1/) to 54/DIALOGUE_CHOICE_TY
+apply: constant-compilation-method (2/0//) to 54/DIALOGUE_CHOICE_TY
+apply: forbid-assertion-creation (1/0//) to 54/DIALOGUE_CHOICE_TY
+apply: say-function (2/0/PrintDialogueChoiceName/) to 54/DIALOGUE_CHOICE_TY
+apply: specification-text (2/0/A line of dialogue occurring in a section of dialogue./) to 54/DIALOGUE_CHOICE_TY
+Macro #BASE on  (1 lines)
+    apply: index-priority (2/3//) to 55/
+Macro #BASE ended
+apply: conforms-to (2/0//ENUMERATED_VALUE_TY) to 55/PERFORMANCE_STYLE_TY
+apply: singular (2/0//) to 55/PERFORMANCE_STYLE_TY
+apply: plural (2/0//) to 55/PERFORMANCE_STYLE_TY
+apply: default-value (2/0/1/) to 55/PERFORMANCE_STYLE_TY
+apply: constant-compilation-method (2/0//) to 55/PERFORMANCE_STYLE_TY
+apply: say-function (2/0/PrintPerformanceStyleName/) to 55/PERFORMANCE_STYLE_TY
+apply: specification-text (2/0/A way to perform a given dialogue line./) to 55/PERFORMANCE_STYLE_TY
+
+== constructors
+con 0 VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <value> <values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 1 STORED_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (stored value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'VALUE_TY' -
+con 2 SAYABLE_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <sayable value> <sayable values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (sayable value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 3 UNDERSTANDABLE_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <understandable value> <understandable values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (understandable value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 4 ARITHMETIC_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <arithmetic value> <arithmetic values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (arithmetic value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'UNDERSTANDABLE_VALUE_TY' -
+con 5 REAL_ARITHMETIC_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <real arithmetic value> <real arithmetic values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (real arithmetic value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'ARITHMETIC_VALUE_TY' -
+con 6 ENUMERATED_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <enumerated value> <enumerated values> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (enumerated value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'UNDERSTANDABLE_VALUE_TY' -
+con 7 POINTER_VALUE_TY: group 2 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (pointer value) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 8 OBJECT_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <object> <objects> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (object) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintShortName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'Objects are values intended to simulate physical things: places, people, things, and so on. They come in many kinds. The special value 'nothing' is also allowed, and can be used to mean 'no object at all'.' index 'nothing' '--' '--' priority 1 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 9 NUMBER_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <number> <numbers> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default '0' coincide 0
+  compare 'signed' dimensionless 1 form dimensionless fixed 0 relative - class 0
+  blocks 1/0/0 exchange 1 distinguish '-' loop '-'
+  say 'DecimalNumber' actions '' understand 'DECIMAL_TOKEN' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  schema 0: '-' '-' '*1 + *2'
+  schema 1: '-' '-' '*1 - *2'
+  schema 2: '-' '-' '*1 ** *2'
+  schema 3: '-' '-' 'IntegerDivide(*1, *2)'
+  schema 4: '-' '-' 'IntegerRemainder(*1, *2)'
+  schema 5: '-' '-' 'RoundOffValue(*1, *2)'
+  schema 6: '-' '-' 'SquareRoot(*1)'
+  schema 8: '-' '-' 'CubeRoot(*1)'
+  schema 11: '-' '-' '(-(*1))'
+  modulus 0 spec 'Whole number in the range -32768, -32767, ..., -2, -1, 0, 1, 2, 3, ..., 32767: small numbers can be written textually as 'one', 'two', 'three', ..., 'ten', 'eleven', 'twelve'. (A much larger number range is allowed if we compile the source to Glulx rather than the Z-machine: see the Settings panel.)' index '0' '--' '--' priority 2 linguistic 0 grey 0 doc 'kind_number'
+  instance of 'ARITHMETIC_VALUE_TY' -
+con 10 REAL_NUMBER_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <real number> <real numbers> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default '0' coincide 0
+  compare 'REAL_NUMBER_TY_Compare' dimensionless 1 form dimensionless fixed 0 relative - class 0
+  blocks 1/0/0 exchange 1 distinguish '-' loop '-'
+  say 'REAL_NUMBER_TY_Say' actions '' understand 'FLOAT_TOKEN' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  schema 0: '-' '-' 'REAL_NUMBER_TY_Plus(*1, *2)'
+  schema 1: '-' '-' 'REAL_NUMBER_TY_Minus(*1, *2)'
+  schema 2: '-' '-' 'REAL_NUMBER_TY_Times(*1, *2)'
+  schema 3: '-' '-' 'REAL_NUMBER_TY_Divide(*1, *2)'
+  schema 4: '-' '-' 'REAL_NUMBER_TY_Remainder(*1, *2)'
+  schema 5: '-' '-' 'REAL_NUMBER_TY_Approximate(*1, *2)'
+  schema 6: '-' '-' 'REAL_NUMBER_TY_Root(*1)'
+  schema 8: '-' '-' 'REAL_NUMBER_TY_CubeRoot(*1)'
+  schema 10: '-' '-' 'REAL_NUMBER_TY_Pow(*1, *2)'
+  schema 11: '-' '-' 'REAL_NUMBER_TY_Negate(*1)'
+  modulus 0 spec 'A real, or 'floating-point' number: the difference between this and ordinary "number" is that real numbers can hold values like 3.141, which aren't whole numbers, and can also hold very large or very small quantities in an approximate way. (Use of real numbers is only allowed if we compile the source to Glulx rather than the Z-machine: see the Settings panel.)' index '0' '--' '--' priority 2 linguistic 0 grey 0 doc 'kind_real_number'
+  cast from 'NUMBER_TY' -
+  instance of 'REAL_ARITHMETIC_VALUE_TY' -
+con 11 TRUTH_STATE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <truth state> <truth states> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default 'false' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (truth state) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 1 distinguish '-' loop 'for (*1=0: *1<=1: *1++)'
+  say 'DA_TruthState' actions '' understand 'TRUTH_STATE_TOKEN' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'The state of whether something is 'true' or 'false'. (In other computing languages, this might be called 'boolean', after the 19th-century logician George Boole, who first realised this was a kind of value.)' index 'false' '--' '--' priority 3 linguistic 0 grey 0 doc 'kind_truthstate'
+  instance of 'UNDERSTANDABLE_VALUE_TY' -
+con 12 TEXT_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <text> <texts> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'TEXT_TY_Compare' dimensionless 1 form (text) fixed 0 relative - class 0
+  blocks 2/0/200 exchange 1 distinguish 'TEXT_TY_Distinguish' loop '-'
+  say 'TEXT_TY_Say' actions '' understand '-' recognise 'TEXT_TY_ROGPR'
+  functions 'TEXT_TY_Create' 'TEXT_TY_Cast' 'TEXT_TY_Copy' 'TEXT_TY_CopyShortBlock' '-' '-' 'TEXT_TY_Mutable' 'TEXT_TY_Hash' 'TEXT_TY_LongBlockSize' 'TEXT_TY_Serialise' 'TEXT_TY_Unserialise'
+  modulus 0 spec 'Some text in double quotation marks, perhaps with substitutions written in square brackets.' index '""' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  cast from 'SNIPPET_TY' -
+  instance of 'POINTER_VALUE_TY' -
+con 13 SNIPPET_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <snippet> <snippets> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '101' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (snippet) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintSnippet' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A fragment of the player's most recent typed command, taking in a run of consecutive words.' index '<i>word 1 of command</i>' '--' '--' priority 3 linguistic 0 grey 0 doc 'kind_snippet'
+  instance of 'SAYABLE_VALUE_TY' -
+con 14 UNICODE_CHARACTER_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <unicode character> <unicode characters> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default '32' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (unicode character) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'UNICODE_CHARACTER_TY_Say' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A single character - a letter or item of punctuation.' index 'unicode 32 (<i>a space</i>)' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 15 USE_OPTION_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <use option> <use options> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (use option) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*1=0: *1<NO_USE_OPTIONS: *1++)'
+  say 'PrintUseOption' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'One of the optional ways to configure Inform, such as the 'authorial modesty option'.' index 'the ineffectual option' '--' '--' priority 6 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 16 RESPONSE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <response> <responses> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (response) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*1=1: *1<=NO_RESPONSES: *1++)'
+  say 'PrintResponse' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'One of the standard responses issued by the Standard Rules or other extensions.' index '?' '--' '--' priority 6 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 17 VERB_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <verb> <verbs> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (verb) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*2=0, *1=TableOfVerbs-->*2: *1: *2++, *1=TableOfVerbs-->*2)'
+  say 'PrintVerbAsValue' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'One of the verbs which Inform knows how to conjugate.' index 'verb be' '--' '--' priority 6 linguistic 0 grey 0 doc 'kind_verb'
+  instance of 'SAYABLE_VALUE_TY' -
+con 18 TABLE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <table name> <table names> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default 'TheEmptyTable' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (table name) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*2=0, *1=TableOfTables-->*2: *1: *2++, *1=TableOfTables-->*2)'
+  say 'PrintTableName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'Like tables of information in a book or newspaper, tables in Inform hold values which have been organised into rows and columns. A table name is just a single value, identifying which table is meant - say, 'Table of US Presidents' might be a table name value.' index '<i>a table with no rows or columns</i>' '--' '--' priority 6 linguistic 0 grey 0 doc 'kind_tablename'
+  instance of 'SAYABLE_VALUE_TY' -
+con 19 EQUATION_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <equation name> <equation names> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (equation name) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'DA_Number' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'Like formulae in a textbook or a scientific paper, equations in Inform are written out in displayed form and given names.' index '<i>an equation doing nothing</i>' '--' '--' priority 6 linguistic 0 grey 1 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 20 RULEBOOK_OUTCOME_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <rulebook outcome> <rulebook outcomes> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (rulebook outcome) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'RulebookOutcomePrintingRule' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index 'allow access' '--' '--' priority 6 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 21 PHRASE_TY: group 4 arity 2 variance -1/1 tupling 10000/1
+  names <phrase k -> l> <phrases k -> l> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (phrase nothing -> nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'SayPhraseName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '<i>always the default value of L</i>' '--' '--' priority 8 linguistic 0 grey 0 doc '-'
+  instance of 'SAYABLE_VALUE_TY' -
+con 22 VARIABLE_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <variable-pointer | k variable-pointer> <variable-pointers | k variable-pointers> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing variable-pointer) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 23 RELATION_TY: group 4 arity 2 variance 1/1 tupling 0/0
+  names <relation | relation of k to l | relation of k> <relations | relations of k to l | relations of k> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'RELATION_TY_Compare' dimensionless 1 form (relation of nothing) fixed 0 relative - class 0
+  blocks 1/0/8 exchange 1 distinguish 'RELATION_TY_Distinguish' loop '-'
+  say 'RELATION_TY_Say' actions '' understand '-' recognise '-'
+  functions 'RELATION_TY_Create' '-' 'RELATION_TY_Copy' '-' '-' 'RELATION_TY_Destroy' '-' '-' 'RELATION_TY_LongBlockSize' '-' '-'
+  modulus 0 spec '-' index '<i>a relation never holding</i>' '--' '--' priority 8 linguistic 0 grey 0 doc '-'
+  instance of 'POINTER_VALUE_TY' -
+con 24 RULE_TY: group 4 arity 2 variance -1/1 tupling 1/1
+  names <rule | k based rule | rule producing l | k based rule producing l> <rules | k based rules | rules producing l | k based rules producing l> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default 'LITTLE_USED_DO_NOTHING_R' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing based rule producing nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'RulePrintingRule' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'One of many, many rules which determine what happens during play. Rules can be triggered by scenes beginning or ending, by certain actions, at certain times, or in the course of carrying out certain activities.' index 'the little-used do nothing rule' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_rule'
+  cast from 'RULEBOOK_TY' -
+  instance of 'SAYABLE_VALUE_TY' -
+con 25 RULEBOOK_TY: group 4 arity 2 variance -1/1 tupling 1/1
+  names <rulebook | k based rulebook | rulebook producing l | k based rulebook producing l> <rulebooks | k based rulebooks | rulebooks producing l | k based rulebooks producing l> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing based rulebook producing nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'RulePrintingRule' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A list of rules to follow, in sequence, to get something done. A rulebook is like a ring-binder, with the individual rules as sheets of paper. Inform normally sorts these into their 'natural' order, with the most specific rules first, but it's easy to shuffle the pages if you need to. When some task is carried out during play, Inform is normally working through a rulebook, turning the pages one by one.' index 'the action-processing rules' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_rulebook'
+  instance of 'SAYABLE_VALUE_TY' -
+con 26 ACTIVITY_TY: group 4 arity 1 variance -1/1 tupling 1/0
+  names <activity | activity on k> <activities | activities on k> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default 'PRINTING_THE_NAME_ACT' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (activity on nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'An activity is something which Inform does as part of the mechanics of play - for instance, printing the name of an object, which Inform often has to do. An activity can happen by itself ('printing the banner text', for instance) or can be applied to an object ('printing the name of something', say).' index 'printing the name' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_activity'
+  instance of 'STORED_VALUE_TY' -
+con 27 LIST_OF_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <list of k> <lists of k> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'LIST_OF_TY_Compare' dimensionless 1 form (list of nothing) fixed 0 relative - class 0
+  blocks 1/0/200 exchange 1 distinguish 'LIST_OF_TY_Distinguish' loop '-'
+  say 'LIST_OF_TY_Say' actions '' understand '-' recognise '-'
+  functions 'LIST_OF_TY_Create' '-' 'LIST_OF_TY_Copy' '-' 'LIST_OF_TY_QuickCopy' 'LIST_OF_TY_Destroy' '-' 'LIST_OF_TY_Hash' 'LIST_OF_TY_LongBlockSize' '-' '-'
+  modulus 0 spec 'A flexible-length list of values, where all of the items have to have the same kind of value as each other - for instance, a list of rooms, or a list of lists of numbers. The empty list, with no items yet, is written { }, and a list with items in is written with commas dividing them - say {2, 5, 9}.' index '{ }' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_listof'
+  instance of 'POINTER_VALUE_TY' -
+con 28 DESCRIPTION_OF_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <description of k> <descriptions of k> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default 'Prop_Falsity' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (description of nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A description of a set of values, where all of the items have to have the same kind of value as each other - for instance, 'even numbers' or 'open doors which are in lighted rooms'.' index '<i>matching nothing</i>' '--' '--' priority 8 linguistic 0 grey 0 doc 'kind_description'
+  instance of 'STORED_VALUE_TY' -
+con 29 PROPERTY_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <property | k valued property> <properties | k valued properties> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing valued property) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PROPERTY_TY_Say' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 8 linguistic 0 grey 0 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 30 TABLE_COLUMN_TY: group 4 arity 1 variance 1/1 tupling 0/0
+  names <table column | k valued table column> <table columns | k valued table columns> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing valued table column) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 8 linguistic 0 grey 0 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 31 COMBINATION_TY: group 4 arity 2 variance 1/1 tupling 10000/10000
+  names <combination | combination k | combination k and l> <combinations | combinations k | combinations k and l> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '0' coincide 0
+  compare 'COMBINATION_TY_Compare' dimensionless 1 form (combination nothing and nothing) fixed 0 relative - class 0
+  blocks 1/0/8 exchange 1 distinguish 'COMBINATION_TY_Distinguish' loop '-'
+  say 'COMBINATION_TY_Say' actions '' understand '-' recognise '-'
+  functions 'COMBINATION_TY_Create' '-' 'COMBINATION_TY_Copy' '-' '-' 'COMBINATION_TY_Destroy' '-' 'COMBINATION_TY_Hash' '-' '-' '-'
+  modulus 0 spec 'A way to combine a fixed small number of values, of possibly different kinds, together.' index '{ }' '--' '--' priority 0 linguistic 0 grey 0 doc 'kind_listof'
+  instance of 'POINTER_VALUE_TY' -
+con 32 INTERMEDIATE_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 0 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form dimensionless fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'ARITHMETIC_VALUE_TY' -
+con 33 NIL_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 34 UNKNOWN_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form () fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 35 VOID_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 36 KIND_VARIABLE_TY: group 1 arity 0 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 0 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form dimensionless fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 37 TUPLE_ENTRY_TY: group 4 arity 2 variance 1/1 tupling 0/0
+  names <> <> noun 0 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (nothing, nothing) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+con 38 EXTERNAL_FILE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <external file> <external files> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (external file) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintExternalFileName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'When made with the Glulx setting, an Inform project can make limited use of files stored on the computer which is operating the story at run-time. An external-file is just the name of one of these files (not the filename in the usual sense, but a name given to it in the Inform source text).' index '<i>a non-file</i>' '--' '--' priority 6 linguistic 0 grey 1 doc 'kind_externalfile'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 39 INTERNAL_FILE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <internal file> <internal files> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (internal file) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintInternalFileName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'When made with the Glulx setting, an Inform project can make limited use of files held internally within the 'blorb' which makes up the story.' index '<i>a non-file</i>' '--' '--' priority 6 linguistic 0 grey 1 doc '-'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 40 BASIC_COLOUR_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <basic colour> <basic colours> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (basic colour) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  instance 'basic black' = 'BASIC_COLOUR_BLACK' = 2 (1)
+  instance 'basic red' = 'BASIC_COLOUR_RED' = 3 (1)
+  instance 'basic green' = 'BASIC_COLOUR_GREEN' = 4 (1)
+  instance 'basic yellow' = 'BASIC_COLOUR_YELLOW' = 5 (1)
+  instance 'basic blue' = 'BASIC_COLOUR_BLUE' = 6 (1)
+  instance 'basic magenta' = 'BASIC_COLOUR_MAGENTA' = 7 (1)
+  instance 'basic cyan' = 'BASIC_COLOUR_CYAN' = 8 (1)
+  instance 'basic white' = 'BASIC_COLOUR_WHITE' = 9 (1)
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A basic text colour.' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 41 ZMACHINE_WINDOW_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <io window> <io windows> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (io window) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  instance 'main window' = 'Main_Window' = 0 (1)
+  instance 'status window' = 'Status_Window' = 1 (1)
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'Represents one of the Z-Machine windows.' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 42 DESCRIPTION_OF_ACTION_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <described action> <described actions> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (described action) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  instance of 'STORED_VALUE_TY' -
+con 43 STORED_ACTION_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <action> <actions> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '' coincide 0
+  compare 'STORED_ACTION_TY_Compare' dimensionless 1 form (action) fixed 0 relative - class 0
+  blocks 1/6/0 exchange 1 distinguish 'STORED_ACTION_TY_Distinguish' loop '-'
+  say 'STORED_ACTION_TY_Say' actions '' understand '-' recognise '-'
+  functions 'STORED_ACTION_TY_Create' '-' 'STORED_ACTION_TY_Copy' '-' '-' 'STORED_ACTION_TY_Destroy' '-' 'STORED_ACTION_TY_Hash' '-' '-' '-'
+  modulus 0 spec 'A stored action, which can later be tried.' index 'waiting' '--' '--' priority 3 linguistic 0 grey 0 doc 'kind_storedaction'
+  instance of 'POINTER_VALUE_TY' -
+  comparison 'DESCRIPTION_OF_ACTION_TY' '*=-((STORED_ACTION_TY_Adopt(*1), (SAT_Tmp-->0=(*2)), STORED_ACTION_TY_Unadopt()))'
+con 44 ACTION_NAME_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <action name> <action names> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default '##Wait' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (action name) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*2=0,*1=ActionNumberIndexed(*2): *2<AD_RECORDS: *2++,*1=ActionNumberIndexed(*2))'
+  say 'SayActionName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'An action is what happens when one of the people in the simulated world decides to do something. A full action would be something like 'dropping the box', but an action name is just the choice of which sort of thing is being done: here, it's 'the dropping action'. (Action names are always written with the word 'action' at the end, to make sure they aren't mistaken for full actions.)' index 'waiting action' '--' '--' priority 6 linguistic 0 grey 0 doc 'kind_actionname'
+  instance of 'SAYABLE_VALUE_TY' -
+con 45 FIGURE_NAME_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <figure name> <figure names> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 0 default '1' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (figure name) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintFigureName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'When made with the Glulx setting, an Inform project can include images as well as words, and these are called figures. A figure name is just the name of one of the figures in the current project.' index 'figure of cover' '--' '--' priority 6 linguistic 0 grey 1 doc 'kind_figurename'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 46 SCENE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <scene> <scenes> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (scene) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop 'for (*1=1: *1<=NUMBER_SCENES_CREATED: *1++)'
+  say 'PrintSceneName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'Like a scene in a play: a period of time which is usually tied to events in the plot. Scenes are created by sentences like 'Midnight Arrival is a scene.'' index 'the Entire Game' '--' '--' priority 4 linguistic 0 grey 1 doc 'kind_scene'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 47 SOUND_NAME_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <sound name> <sound names> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 0 default '0' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (sound name) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintSoundName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'When made with the Glulx setting, an Inform project can include sound effects or pieces of music. A sound name is just the name of one of these sounds in the current project.' index '<i>a silent non-sound</i>' '--' '--' priority 6 linguistic 0 grey 1 doc 'kind_soundname'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 48 TIME_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <time> <times> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default '540' coincide 0
+  compare 'signed' dimensionless 1 form (time) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 1 distinguish '-' loop 'for (*1=0: *1<TWENTY_FOUR_HOURS: *1++)'
+  say 'PrintTimeOfDay' actions '' understand 'TIME_TOKEN' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 1440 spec 'A time of day, written in the form '2:34 AM' or '12:51 PM', or a length of time such as '10 minutes' or '3 hours 31 minutes', which must be between 0 minutes and 23 hours 59 minutes inclusive.' index '9:00 AM' '1 minute' '23 hours 59 minutes' priority 2 linguistic 0 grey 0 doc 'kind_time'
+  instance of 'ARITHMETIC_VALUE_TY' -
+con 49 TIME_PERIOD_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <time period> <time periods> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 2 forbid 0 default '0' coincide 0
+  compare 'signed' dimensionless 0 form (time period) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 1 distinguish '-' loop '-'
+  say 'PrintDuration' actions '' understand 'RELATIVE_TIME_TOKEN' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A length of time such as '10 minutes' or '3 hours 31 minutes'.' index '0 minutes' '1 minute' '23 hours 59 minutes' priority 2 linguistic 0 grey 0 doc 'kind_time'
+  instance of 'ARITHMETIC_VALUE_TY' -
+con 50 UNDERSTANDING_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <topic> <topics> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 4 forbid 0 default 'DefaultTopic' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (topic) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'UNDERSTANDING_TY_Say' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec '-' index '--' '--' '--' priority 0 linguistic 0 grey 0 doc '-'
+  cast from 'TEXT_TY' -
+  instance of 'STORED_VALUE_TY' -
+con 51 COMMAND_PARSER_ERROR_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <command parser error> <command parser errors> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 1 forbid 0 default '' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (command parser error) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  instance 'absence of parser error' = 'NULL_PE' = 0 (1)
+  instance 'didn't understand error' = 'STUCK_PE' = 1 (1)
+  instance 'only understood as far as error' = 'UPTO_PE' = 2 (1)
+  instance 'didn't understand that number error' = 'NUMBER_PE' = 3 (1)
+  instance 'can only do that to something animate error' = 'ANIMA_PE' = 4 (1)
+  instance 'can't see any such thing error' = 'CANTSEE_PE' = 5 (1)
+  instance 'can't use multiple objects error' = 'MULTI_PE' = 8 (1)
+  instance 'not sure what it refers to error' = 'VAGUE_PE' = 10 (1)
+  instance 'not a verb I recognise error' = 'VERB_PE' = 12 (1)
+  instance 'can't see it at the moment error' = 'ITGONE_PE' = 14 (1)
+  instance 'not enough of those available error' = 'TOOFEW_PE' = 16 (1)
+  instance 'nothing to do error' = 'NOTHING_PE' = 17 (1)
+  instance 'referred to a determination of scope error' = 'ASKSCOPE_PE' = 18 (1)
+  instance 'noun did not make sense in that context error' = 'NOTINCONTEXT_PE' = 19 (1)
+  instance 'I beg your pardon error' = 'BLANKLINE_PE' = 20 (1)
+  instance 'can't again the addressee error' = 'ANIMAAGAIN_PE' = 21 (1)
+  instance 'comma can't begin error' = 'COMMABEGIN_PE' = 22 (1)
+  instance 'can't see whom to talk to error' = 'MISSINGPERSON_PE' = 23 (1)
+  instance 'can't talk to inanimate things error' = 'ANIMALISTEN_PE' = 24 (1)
+  instance 'didn't understand addressee's last name error' = 'TOTALK_PE' = 25 (1)
+  say '' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'errors the parser might throw (and the possible values of `latest parser error`)' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 52 DIALOGUE_BEAT_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <dialogue beat> <dialogue beats> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 1 default '1' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (dialogue beat) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintDialogueBeatName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A beat of dialogue occurring in a section of dialogue.' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 53 DIALOGUE_LINE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <dialogue line> <dialogue lines> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 1 default '1' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (dialogue line) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintDialogueLineName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A line of dialogue occurring in a section of dialogue.' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 54 DIALOGUE_CHOICE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <dialogue choice> <dialogue choices> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 1 default '1' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (dialogue choice) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintDialogueChoiceName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A line of dialogue occurring in a section of dialogue.' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  instance of 'ENUMERATED_VALUE_TY' -
+con 55 PERFORMANCE_STYLE_TY: group 3 arity 0 variance 1/1 tupling 0/0
+  names <performance style> <performance styles> noun 1 cached 1 defined 0 superkind-set 0
+  incompletely 0 next-free 1 ccm 3 forbid 0 default '1' coincide 0
+  compare 'UnsignedCompare' dimensionless 1 form (performance style) fixed 0 relative - class 0
+  blocks 1/0/0 exchange 0 distinguish '-' loop '-'
+  say 'PrintPerformanceStyleName' actions '' understand '-' recognise '-'
+  functions '-' '-' '-' '-' '-' '-' '-' '-' '-' '-' '-'
+  modulus 0 spec 'A way to perform a given dialogue line.' index '--' '--' '--' priority 3 linguistic 0 grey 0 doc '-'
+  instance of 'ENUMERATED_VALUE_TY' -
+
+== macros
+macro #BASE: 1 lines
+  index-priority 2 3 '' '' -1
+macro #CONSTRUCTOR: 1 lines
+  index-priority 2 8 '' '' -1
+macro #PUNCTUATION: 1 lines
+  index-priority 2 0 '' '' -1
+macro #PROTOCOL: 1 lines
+  index-priority 2 0 '' '' -1
+macro #NEW: 5 lines
+  conforms-to 2 0 '' 'STORED_VALUE_TY' -1
+  is-incompletely-defined 1 0 '' '' -1
+  can-exchange 1 0 '' '' -1
+  can-coincide-with-property 1 0 '' '' -1
+  compare-function 2 0 'signed' '' -1
+macro #ENUMERATION: 6 lines
+  conforms-to 2 0 '' 'ENUMERATED_VALUE_TY' -1
+  is-incompletely-defined 0 0 '' '' -1
+  default-value 2 0 '1' '' -1
+  index-default-value 2 0 '<first-constant>' '' -1
+  index-priority 2 5 '' '' -1
+  constant-compilation-method 2 0 '' '' 3
+macro #LINGUISTIC: 1 lines
+  index-priority 2 7 '' '' -1
+macro #UNIT: 7 lines
+  conforms-to 2 0 '' 'ARITHMETIC_VALUE_TY' -1
+  is-incompletely-defined 0 0 '' '' -1
+  default-value 2 0 '0' '' -1
+  index-default-value 2 0 '<0-in-literal-pattern>' '' -1
+  index-priority 2 2 '' '' -1
+  constant-compilation-method 2 0 '' '' 2
+  dimensionless 0 0 '' '' -1
+macro #REAL: 1 lines
+  conforms-to 2 0 '' 'REAL_ARITHMETIC_VALUE_TY' -1
+
+== templates
+template *UNDERSTOOD-VARIABLE:
+<kind> understood is a <kind> which varies.
+invention *UNDERSTOOD-VARIABLE for UNDERSTANDABLE_VALUE_TY
+
+== familiar
+0: value
+1: stored value
+2: pointer value
+3: sayable value
+4: understandable value
+5: arithmetic value
+6: real arithmetic value
+7: enumerated value
+8: nothing
+9: nothing
+10: 
+11: equation name
+12: nothing
+13: nothing
+14: number
+15: object
+16: nothing
+17: real number
+18: response
+19: snippet
+20: table name
+21: text
+22: truth state
+23: unicode character
+24: use option
+25: verb
+26: nothing
+27: rulebook outcome
+28: topic
+0: TUPLE_ENTRY_TY
+1: VOID_TY
+2: NIL_TY
+3: UNKNOWN_TY
+4: INTERMEDIATE_TY
+5: KIND_VARIABLE_TY
+6: LIST_OF_TY
+7: DESCRIPTION_OF_TY
+8: RELATION_TY
+9: RULE_TY
+10: RULEBOOK_TY
+11: ACTIVITY_TY
+12: PHRASE_TY
+13: PROPERTY_TY
+14: TABLE_COLUMN_TY
+15: COMBINATION_TY
+16: VARIABLE_TY
+base kinds: value stored value sayable value understandable value arithmetic value real arithmetic value enumerated value pointer value object number real number truth state text snippet unicode character use option response verb table name equation name rulebook outcome phrase value -> value values variable-pointer relation of values values based rule producing values values based rulebook producing values activity on values list of nothing description of values property table column combination value and value nothing  nothing value, value external file internal file basic colour io window described action action action name figure name scene sound name time time period topic command parser error dialogue beat dialogue line dialogue choice performance style
+
+== templates
+ROOT_NT
+    SENTENCE_NT'the cat is here'
+    SENTENCE_NT'section 1 - cats'
+    SENTENCE_NT'number understood is a number which varies'
+    SENTENCE_NT'real number understood is a real number which varies'
+    SENTENCE_NT'truth state understood is a truth state which varies'
+    SENTENCE_NT'external file understood is a external file which varies'
+    SENTENCE_NT'internal file understood is a internal file which varies'
+    SENTENCE_NT'basic colour understood is a basic colour which varies'
+    SENTENCE_NT'io window understood is a io window which varies'
+    SENTENCE_NT'figure name understood is a figure name which varies'
+    SENTENCE_NT'scene understood is a scene which varies'
+    SENTENCE_NT'sound name understood is a sound name which varies'
+    SENTENCE_NT'time understood is a time which varies'
+    SENTENCE_NT'time period understood is a time period which varies'
+    SENTENCE_NT'command parser error understood is a command parser error wh'
+    SENTENCE_NT'dialogue beat understood is a dialogue beat which varies'
+    SENTENCE_NT'dialogue line understood is a dialogue line which varies'
+    SENTENCE_NT'dialogue choice understood is a dialogue choice which varies'
+    SENTENCE_NT'performance style understood is a performance style which va'

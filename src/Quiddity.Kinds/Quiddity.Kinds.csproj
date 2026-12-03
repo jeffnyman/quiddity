@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Kinds</RootNamespace>
+    <Description>Port of the kinds module of Inform 7: kinds and their constructors, the lattice of kinds, dimensions and scaled arithmetic, and Neptune files.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Kinds.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Words\Quiddity.Words.csproj" />
+    <ProjectReference Include="..\Quiddity.Syntax\Quiddity.Syntax.csproj" />
+    <ProjectReference Include="..\Quiddity.Inflections\Quiddity.Inflections.csproj" />
+    <ProjectReference Include="..\Quiddity.Linguistics\Quiddity.Linguistics.csproj" />
+  </ItemGroup>
+
+</Project>
