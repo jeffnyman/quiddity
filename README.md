@@ -27,7 +27,7 @@ quiddity-inbuild -internal inform7/Internal -build -project Story.inform
 quiddity-inbuild -internal inform7/Internal -release -build -project Story.inform
 ```
 
-The first builds any kits that are out of date, compiles the project to Inform 6, and compiles that to `Build/output.ulx` (or `.z8`, with `-format=Inform6/16`). The second also packages a Blorb file, `Build/output.gblorb`, and releases whatever the source asks for into the materials folder. Each tool runs within the one process. As with upstream's `inbuild`, the Blorb file is not copied into the release folder: inblorb leaves that to the Inform application. So a release along with an in-browser interpreter, which needs the Blorb there, fails.
+The first builds any kits that are out of date, compiles the project to Inform 6, and compiles that to `Build/output.ulx` (or `.z8`, with `-format=Inform6/16`). The second also packages a Blorb file, `Build/output.gblorb` (or `.zblorb`), and releases whatever the source asks for into the materials folder. Each tool runs within the one process. The Blorb file is copied into the release folder too, under the story's title, as the Inform application would copy it, so a release along with an in-browser interpreter is complete. Together, the two commands do from the command line what the Inform application does when it compiles and releases.
 
 ## Building
 

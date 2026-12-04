@@ -16,7 +16,10 @@ namespace Quiddity.Compiler.Tests;
 /// and the project at <c>chain/CASE/Story.inform</c>, since paths reach the generated
 /// code; the root's own path, which reaches the commands printed, is written as
 /// <c>&lt;root&gt;</c> in the transcript and in every file but a story file, Blorb or
-/// picture. The clock reads 2025-01-01 00:00:00 UTC throughout.
+/// picture. The clock reads 2025-01-01 00:00:00 UTC throughout. Where Quiddity
+/// deliberately differs from upstream (the Z-machine's Inform 6 switch, and the copy of the
+/// Blorb file into the release folder), the reference was recorded through wrappers which
+/// make upstream's tools do the same: see <c>tools/chain</c>.
 /// </summary>
 public sealed class ChainCases
 {

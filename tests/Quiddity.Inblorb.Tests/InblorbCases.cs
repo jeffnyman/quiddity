@@ -13,7 +13,9 @@ namespace Quiddity.Inblorb.Tests;
 /// separated resources, errors and <c>-verbose</c> (some with hand-written blurb files); <c>Data/capture.sh</c> records them, following upstream's recipe
 /// (<c>inblorb.intest</c>). As in that recipe, the tool runs from the root of a copy of the
 /// Inform repository, where <c>inform7/Internal</c> holds the status page's template and
-/// the website templates.
+/// the website templates. Where inblorb says the Blorb file should be copied, Quiddity's
+/// also copies it (see <c>CHANGES-FROM-UPSTREAM.md</c>), so that file is expected too, as
+/// the Inform application would have left it.
 /// </summary>
 [Collection("Working directory")]
 public sealed class InblorbCases
@@ -76,8 +78,32 @@ public sealed class InblorbCases
         var changed = after.Where(kv => !before.TryGetValue(kv.Key, out var h) || h.Raw != kv.Value.Raw)
             .Select(kv => kv.Value.Normalised + "  " + kv.Key).Order(StringComparer.Ordinal).ToList();
         var expected = ReadText(Path.Combine(caseDir, "outputs.txt"))
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries).Order(StringComparer.Ordinal).ToList();
+            .Split('\n', StringSplitOptions.RemoveEmptyEntries).ToList();
+        expected.AddRange(CopiedBlorb(stdout, w, blorbExtension, before, after));
+        expected.Sort(StringComparer.Ordinal);
         Assert.Equal(expected, changed);
+    }
+
+    /// <summary>
+    /// The Blorb file which Quiddity's inblorb copies where it says it should be copied
+    /// ("Copy blorb to: [[...]]"), as the Inform application would after upstream's run: in
+    /// the form of <c>outputs.txt</c>, unless the same file was already there, or its name is
+    /// not a legal filename here (when the copy is not made).
+    /// </summary>
+    private static IEnumerable<string> CopiedBlorb(string stdout, string w, string blorbExtension,
+        Dictionary<string, (string Raw, string Normalised)> before, Dictionary<string, (string Raw, string Normalised)> after)
+    {
+        const string prefix = "Copy blorb to: [[";
+        foreach (var line in stdout.Split('\n'))
+        {
+            if (!line.StartsWith(prefix, StringComparison.Ordinal) || !line.EndsWith("]]", StringComparison.Ordinal)) continue;
+            var to = "./" + line[prefix.Length..^2][(w.Length + 1)..];
+            // A title such as "Awkward & <Difficult>" makes no legal filename on Windows.
+            if (Path.GetFileName(to).IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) continue;
+            var blorb = after["./Example.inform/Build/output." + blorbExtension].Raw;
+            if (before.TryGetValue(to, out var was) && was.Raw == blorb) continue;
+            yield return blorb + "  " + to;
+        }
     }
 
     /// <summary>
