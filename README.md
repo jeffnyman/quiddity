@@ -22,28 +22,33 @@ Each upstream tool has a Quiddity counterpart under its own name: `quiddity` (fo
 
 ### Trying It Out
 
-These steps use a Bash shell (on Windows, Git Bash works) and the .NET 10 SDK. First build the tools, from the root of this repository:
+With the .NET 10 SDK, build the tools from the root of this repository:
 
 ```sh
 dotnet build -c Release
+```
+
+This puts `quiddity-inbuild` in `src/Quiddity.InbuildTool/bin/Release/net10.0`, with a copy of Inform's built-in resources (the Standard Rules, kits, templates and so on) beside it, so that it can be run from any directory. Give it a short name. In Bash:
+
+```sh
 QI=$PWD/src/Quiddity.InbuildTool/bin/Release/net10.0/quiddity-inbuild
 ```
 
-Upstream's tools expect the compiler's resources at `inform7/Internal`, below the directory they run from. Make a working directory holding them, adding the English grammar (`Syntax.preform`), which upstream's build generates:
+or in PowerShell:
 
-```sh
-mkdir -p ~/try/inform7 && cp -r upstream/Internal ~/try/inform7/Internal
-cp upstream/src/inform7/Syntax.preform \
-  "$HOME/try/inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Languages/English/"
-cd ~/try
+```powershell
+$QI = "$PWD\src\Quiddity.InbuildTool\bin\Release\net10.0\quiddity-inbuild.exe"
 ```
 
-A story is a project folder, `Name.inform`, with its source text in `Source/story.ni` and an identifier in `uuid.txt` (the Inform application makes both; any UUID will do):
+The commands below are written for Bash; in PowerShell, write `& $QI` where they have `$QI`. In a directory of your choice, create a project:
 
 ```sh
-mkdir -p Hello.inform/Source
-echo "B3D0E7A2-5C1F-4E8B-9A6D-2F4C8E1B7A90" > Hello.inform/uuid.txt
-cat > Hello.inform/Source/story.ni <<'EOF'
+$QI -create Hello.inform
+```
+
+This makes the project folder `Hello.inform`, as the Inform application would, with its source text in `Hello.inform/Source/story.ni` and its IFID (the story's unique identifier) in `Hello.inform/uuid.txt`. Edit the source text in any text editor. For example:
+
+```text
 "Hello" by "A. Writer"
 
 The Garden is a room. "A small walled garden, overgrown with roses."
@@ -51,24 +56,25 @@ The Garden is a room. "A small walled garden, overgrown with roses."
 A sundial is in the Garden. The description of the sundial is "It reads: 'I count only the sunny hours.'"
 
 Release along with an interpreter.
-EOF
 ```
 
 Then compile it:
 
 ```sh
-$QI -internal inform7/Internal -build -project Hello.inform
+$QI -build -project Hello.inform
 ```
 
-This compiles the source text to Inform 6 (`Hello.inform/Build/auto.inf`) and that to a Glulx story file, `Hello.inform/Build/output.ulx`, which any Glulx interpreter (such as Lectrote, Gargoyle or glulxe) can play. Add `-format=Inform6/16` for a Z-machine story file (`output.z8`) instead. If the source text has problems, they are reported in the output and in `Hello.inform/Build/Problems.html`.
+This compiles the source text to Inform 6 (`Hello.inform/Build/auto.inf`) and that to a Glulx story file, `Hello.inform/Build/output.ulx`, which any Glulx interpreter (such as Lectrote, Gargoyle or glulxe) can play. Add `-format=Inform6/16` for a Z-machine story file (`output.z8`) instead. If the source text has problems, they are reported in the output and in `Hello.inform/Build/Problems.html`. The first build also compiles the kits, once.
 
 To release it, as the Inform application's Release button does:
 
 ```sh
-$QI -internal inform7/Internal -release -build -project Hello.inform
+$QI -release -build -project Hello.inform
 ```
 
 This also packages a Blorb file and releases what the source asks for into `Hello.materials/Release`: here, `Hello.gblorb` and, because of "Release along with an interpreter", a web page, `play.html`, which plays the story in a browser.
+
+As with upstream's tools, `-internal` gives other resources to use, and a directory holding `inform7/Internal` is used when run from it.
 
 ## Building
 

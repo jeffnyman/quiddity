@@ -1,0 +1,34 @@
+<Project>
+
+  <!--
+    quiddity-inbuild (which sets QuiddityInstallsResources) is installed with a copy of
+    Inform's built-in resources beside its executable, as Internal: upstream's
+    inform7/Internal, with the English grammar (Syntax.preform), which upstream's build
+    generates, in the English Language bundle. Told nothing else, it uses this copy, as do
+    the tools it runs within itself, so it can be run from any directory. The kits are
+    compiled into the copy when first needed. Copied by a target, rather than as items, so
+    that the copy does not flow into the outputs of projects that reference it, such as
+    the tests.
+  -->
+  <ItemGroup Condition="'$(QuiddityInstallsResources)' == 'true'">
+    <QuiddityResource Include="$(MSBuildThisFileDirectory)upstream/Internal/**/*" />
+    <QuiddityGrammar Include="$(MSBuildThisFileDirectory)upstream/src/inform7/Syntax.preform" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <QuiddityEnglishBundle>Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Languages/English</QuiddityEnglishBundle>
+  </PropertyGroup>
+
+  <Target Name="QuiddityInstallResources" AfterTargets="Build" Condition="'$(QuiddityInstallsResources)' == 'true'">
+    <Copy SourceFiles="@(QuiddityResource)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityResource->'$(OutDir)Internal/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(QuiddityGrammar)" SkipUnchangedFiles="true" DestinationFolder="$(OutDir)$(QuiddityEnglishBundle)" />
+  </Target>
+
+  <Target Name="QuiddityPublishResources" AfterTargets="Publish" Condition="'$(QuiddityInstallsResources)' == 'true'">
+    <Copy SourceFiles="@(QuiddityResource)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityResource->'$(PublishDir)Internal/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(QuiddityGrammar)" SkipUnchangedFiles="true" DestinationFolder="$(PublishDir)$(QuiddityEnglishBundle)" />
+  </Target>
+
+</Project>
