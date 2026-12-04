@@ -39,6 +39,27 @@ Licensed under the Artistic License 2.0 (LICENSE); see NOTICE for attribution, a
 CHANGES-FROM-UPSTREAM.md for how Quiddity differs from Inform.
 TEXT
 
+# The executables are not signed, so the system may hold back a downloaded copy
+case "$rid" in
+  osx-*) cat >> "$stage/README.txt" <<'TEXT'
+
+quiddity-inbuild is not signed, so macOS refuses to run a downloaded copy until it is
+released from quarantine. In Terminal, in the folder this file is in:
+
+  xattr -dr com.apple.quarantine .
+TEXT
+  ;;
+  win-*) cat >> "$stage/README.txt" <<'TEXT'
+
+quiddity-inbuild.exe is not signed, so Windows may warn about a downloaded copy
+(SmartScreen's "Windows protected your PC"). To clear the mark of the download, in
+PowerShell, in the folder this file is in:
+
+  Get-ChildItem -Recurse | Unblock-File
+TEXT
+  ;;
+esac
+
 # Compile the kits now, by building a project with the copy's own resources, given by a
 # relative path so that the compiled kits record no path of this machine
 scratch=$(mktemp -d)
