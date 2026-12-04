@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Builds a distributable copy of Quiddity for one platform: quiddity-inbuild compiled
+# ahead of time (NativeAOT) to a single native executable, which needs no .NET
+# installation; beside it, Inform's built-in resources (Internal), with every kit
+# already compiled, and inter's pipelines; and the license, notice, and record of
+# changes from upstream. NativeAOT compiles only for the platform it runs on, so run
+# this once on each.
+#   tools/package.sh <runtime-id> <version> <out-dir>
+# for example: tools/package.sh linux-x64 0.1.0 dist
+# Writes <out-dir>/quiddity-<version>-<runtime-id>/ and an archive of it beside it:
+# .zip for Windows, .tar.gz otherwise.
+set -euo pipefail
+rid=$1; version=$2; out=$3
+root=$(cd "$(dirname "$0")/.." && pwd)
+mkdir -p "$out"
+out=$(cd "$out" && pwd)
+name=quiddity-$version-$rid
+stage=$out/$name
+rm -rf "$stage" "$stage.zip" "$stage.tar.gz"
+
+dotnet publish "$root/src/Quiddity.InbuildTool" -c Release -r "$rid" -p:PublishAot=true \
+  -p:Version="$version" -o "$stage"
+# Only the executable and what it reads: not symbols, nor the configuration files of the
+# other tools, which are compiled into this one
+rm -rf "$stage"/*.pdb "$stage"/*.dbg "$stage"/*.dSYM "$stage"/*.runtimeconfig.json "$stage"/*.deps.json
+cp "$root/LICENSE" "$root/NOTICE" "$root/CHANGES-FROM-UPSTREAM.md" "$stage/"
+cat > "$stage/README.txt" <<TEXT
+Quiddity $version ($rid)
+
+A port of the Inform 7 toolchain to C#: see https://github.com/jeffnyman/quiddity.
+quiddity-inbuild compiles and releases Inform 7 projects as upstream's inbuild does,
+with Inform's built-in resources from the Internal folder beside it. For example:
+
+  quiddity-inbuild -create Hello.inform
+  quiddity-inbuild -build -project Hello.inform
+  quiddity-inbuild -release -build -project Hello.inform
+
+Licensed under the Artistic License 2.0 (LICENSE); see NOTICE for attribution, and
+CHANGES-FROM-UPSTREAM.md for how Quiddity differs from Inform.
+TEXT
+
+# Compile the kits now, by building a project with the copy's own resources, given by a
+# relative path so that the compiled kits record no path of this machine
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
+(cd "$stage" && ./quiddity-inbuild -create "$scratch/Kits.inform" > /dev/null &&
+  ./quiddity-inbuild -internal Internal -build -project "$scratch/Kits.inform" > "$scratch/build.log" 2>&1) || {
+  cat "$scratch/build.log"; echo "package.sh: could not build the kits" >&2; exit 1; }
+echo "package.sh: compiled $(grep -c -- '-build-kit' "$scratch/build.log") kits"
+
+cd "$out"
+case "$rid" in
+  # Windows' own tar (bsdtar), which writes zip files
+  win-*) "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -a -cf "$name.zip" "$name" ;;
+  *) tar -czf "$name.tar.gz" "$name" ;;
+esac
+echo "package.sh: wrote $stage and its archive"

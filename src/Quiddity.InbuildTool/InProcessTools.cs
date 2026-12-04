@@ -88,6 +88,15 @@ public sealed class InProcessTools
 
     private int RunInform6(List<string> args)
     {
+        // Quiddity: Inform 6's debugging information (gameinfo.dbg, written with -k) goes
+        // beside the story file, in the project's Build folder, not the working directory
+        // (if the path is within Inform 6's limit on paths, as it almost always is)
+        if (args.Count >= 2 && Path.GetDirectoryName(args[^1]) is { Length: > 0 } build)
+        {
+            var debugging = build.Replace('\\', '/') + "/gameinfo.dbg";
+            if (Encoding.UTF8.GetByteCount(debugging) < Inform6Compiler.PATHLEN - 1)
+                args.Insert(1, "+debugging_name=" + debugging);
+        }
         var code = 0;
         ExceptionDispatchInfo? failure = null;
         var thread = new Thread(() =>
