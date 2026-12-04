@@ -117,6 +117,8 @@ public static class ProjectBundleManager
                     Pathnames.DirectoryName(P), entry);
             }
         }
+        // Quiddity: when about to build, a project lacking only its IFID is given one
+        if (!uuidFound && sourceFound && s.CreateMissingIfid && WriteNewIfid(s, P)) uuidFound = true;
         if (!uuidFound)
         {
             var errorText = Str.New();
@@ -133,6 +135,33 @@ public static class ProjectBundleManager
                 Pathnames.DirectoryName(P));
             Copies.AttachError(s, C, CopyErrors.NewT(CopyErrors.MetadataMalformedCe, -1, errorText));
         }
+    }
+
+    /// <summary>
+    /// Quiddity's: a new IFID, as the Treaty of Babel recommends for a new work and as the
+    /// Inform application makes one: a version 4 (random) UUID, written in capitals.
+    /// </summary>
+    public static string NewIfid() => Guid.NewGuid().ToString("D").ToUpperInvariant();
+
+    /// <summary>
+    /// Quiddity's: writes a new IFID to the project bundle at <paramref name="P"/>, as its
+    /// <c>uuid.txt</c> file, and says so, returning whether this succeeded.
+    /// </summary>
+    public static bool WriteNewIfid(SupervisorModule s, Pathname P)
+    {
+        var f = s.Foundation;
+        var F = Filenames.In(P, Str.Literal("uuid.txt"));
+        var ifid = NewIfid();
+        try
+        {
+            File.WriteAllText(F.ToString(), ifid + "\n");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+        f.Print("Gave the project '%S' a new IFID, %s, in its 'uuid.txt' file\n", Pathnames.DirectoryName(P), ifid);
+        return true;
     }
 
     private static void PoliceSourceContents(SupervisorModule s, InbuildCopy C, Pathname P, TextStream subdir,

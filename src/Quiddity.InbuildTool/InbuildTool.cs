@@ -92,6 +92,7 @@ public sealed class InbuildTool
     private const int MarkdownToDirClsw = 70;
     private const int MarkdownModelClsw = 71;
     private const int MarkdownVariationClsw = 72;
+    private const int CreateClsw = 73; // Quiddity's
 
     /// <summary>The syntax module's setup in <c>inbuild</c>: its node types, categories and annotations.</summary>
     public static SyntaxSetup SyntaxSetup => new()
@@ -133,6 +134,9 @@ public sealed class InbuildTool
     private Pathname? documentationSet;
     private Filename? documentationSitemap;
     private Pathname? documentationDest;
+
+    /// <summary>Quiddity's: the project bundle which <c>-create</c> makes, if any.</summary>
+    private Pathname? toCreate;
 
     // Markdown settings
     private Filename? markdownFrom;
@@ -202,6 +206,13 @@ public sealed class InbuildTool
 
         ReadTheCommandLine(args);
         f.CommandLine.PlayBackLog();
+        if (toCreate is not null)
+        {
+            NewProjects.Create(s, toCreate);
+            return f.Errors.HaveOccurred ? 1 : 0;
+        }
+        // Quiddity: a project about to be built is given an IFID if it lacks one
+        s.CreateMissingIfid = inbuildTask is BuildTtask or RebuildTtask;
         CompleteTheListOfTargets();
         var P = Nests.GetLocation(Supervisor.Supervisor.Internal(s));
         if (P is null)
@@ -506,6 +517,7 @@ public sealed class InbuildTool
         cl.DeclareBooleanSwitch(VersionsInFilenamesClsw, "versions-in-filenames", 1,
             "append _v number to destination filenames on -copy-to or -sync-to", true);
         cl.DeclareSwitch(BuildClsw, "build", 1, "incrementally build target(s)");
+        cl.DeclareSwitch(CreateClsw, "create", 2, "create a new Inform project X, with source text to begin from");
         cl.DeclareSwitch(RebuildClsw, "rebuild", 1, "completely rebuild target(s)");
         cl.DeclareSwitch(InspectClsw, "inspect", 1, "show target(s) but take no action");
         cl.DeclareSwitch(GraphClsw, "graph", 1, "show dependency graph of target(s) but take no action");
@@ -580,6 +592,12 @@ public sealed class InbuildTool
         cl.Read(args, Option, Bareword);
 
         pathToInbuild = f.InstallationPath("INBUILD_PATH", Str.Literal("inbuild"));
+
+        // Quiddity: without -internal, -tools, or inform7/Internal here, the resources are
+        // those installed beside the executable, exactly as if given with -internal
+        if (!Supervisor.Supervisor.DashInternalWasUsed(s) && pathToTools is null &&
+            InstalledResources.Fallback() is { } installed)
+            Supervisor.Supervisor.Option(s, Supervisor.Supervisor.InternalClsw, 0, Pathnames.ToText(installed));
     }
 
     /// <summary>Handles the options which the supervisor module does not, then passes every option to it.</summary>
@@ -597,6 +615,7 @@ public sealed class InbuildTool
             case BuildLocateClsw: inbuildTask = BuildLocateTtask; break;
             case DocumentClsw: inbuildTask = DocumentTtask; break;
             case ModerniseClsw: inbuildTask = ModerniseTtask; break;
+            case CreateClsw: toCreate = Pathnames.FromText(arg); break;
             case ArchiveToClsw:
                 destinationNest = Nests.New(Pathnames.FromText(arg));
                 inbuildTask = ArchiveToTtask;

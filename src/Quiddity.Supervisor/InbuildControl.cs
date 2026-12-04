@@ -66,6 +66,13 @@ public sealed partial class SupervisorModule
     internal List<InbuildNest>? SharedNestList;
     internal Pathname? SupervisorToolsLocation;
 
+    /// <summary>
+    /// Quiddity's: whether a project bundle with source text but no <c>uuid.txt</c> is given
+    /// one, with a new IFID, when it is claimed (see <see cref="ProjectBundleManager"/>),
+    /// rather than being in error. The parent tool sets this when it is about to build.
+    /// </summary>
+    public bool CreateMissingIfid { get; set; }
+
     // The shared project
     internal Pathname? ProjectBundleRequest;
     internal Filename? ProjectFileRequest;
@@ -482,6 +489,8 @@ public static class Supervisor
     /// <summary>The default location for internal resources, if there is no better indication.</summary>
     public static Pathname DefaultInternalPath(SupervisorModule s)
     {
+        // Quiddity: without -tools or inform7/Internal here, the copy installed beside the executable
+        if (s.SupervisorToolsLocation is null && InstalledResources.Fallback() is { } installed) return installed;
         var P = s.SupervisorToolsLocation;
         P = Pathnames.Down(P, Str.Literal("inform7"));
         P = Pathnames.Down(P, Str.Literal("Internal"));
