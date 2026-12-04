@@ -24,15 +24,16 @@ public sealed class ExampleCases
 
     private static readonly string References = Path.Combine(AppContext.BaseDirectory, "Data", "examples");
 
-    /// <summary>The examples expected to pass, listed in <c>Data/examples-passing.txt</c>.</summary>
+    /// <summary>
+    /// The examples expected to pass, listed in <c>Data/examples-passing.txt</c> (or a share
+    /// of them: see <see cref="Shards"/>).
+    /// </summary>
     public static TheoryData<string> PassingCases()
     {
         var data = new TheoryData<string>();
-        foreach (var line in File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Data", "examples-passing.txt")))
-        {
-            var name = line.Trim();
-            if (name.Length > 0 && !name.StartsWith('#')) data.Add(name);
-        }
+        var names = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Data", "examples-passing.txt"))
+            .Select(line => line.Trim()).Where(name => name.Length > 0 && !name.StartsWith('#'));
+        foreach (var name in Shards.Select(names)) data.Add(name);
         if (data.Count == 0) data.Add("");
         return data;
     }

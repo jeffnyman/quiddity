@@ -89,6 +89,12 @@ dotnet test
 
 The test projects compare Quiddity's output with the reference build's across upstream's test corpus. `tests/Quiddity.Compiler.Tests` is by far the largest and takes about an hour; `dotnet test tests/<project>` runs one project alone. GitHub Actions builds and tests every pull request on Linux and Windows, running the compiler's suite on Linux split across parallel jobs, and runs everything on macOS once a week (see `.github/workflows/ci.yml`).
 
+For a quicker check before each push (a build, the format check, and every test project but the compiler's, in about three minutes), turn on the repository's pre-push hook, once per clone:
+
+```sh
+git config core.hooksPath tools/hooks
+```
+
 The reference toolchain in `upstream/` and `oracle/` builds on Linux (or WSL); see the README in each.
 
 ## Inform 10.2 as Plain C

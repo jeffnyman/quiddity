@@ -31,16 +31,14 @@ public sealed class CompileCases
     /// <summary>
     /// The cases expected to pass, listed in <c>Data/compiles-passing.txt</c> as
     /// <c>SET/NAME</c>, where the set is <c>basic</c>, <c>cases</c>, <c>basic-fmt</c> or
-    /// <c>cases-fmt</c>.
+    /// <c>cases-fmt</c> (or a share of them: see <see cref="Shards"/>).
     /// </summary>
     public static TheoryData<string> PassingCases()
     {
         var data = new TheoryData<string>();
-        foreach (var line in File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Data", "compiles-passing.txt")))
-        {
-            var name = line.Trim();
-            if (name.Length > 0 && !name.StartsWith('#')) data.Add(name);
-        }
+        var names = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Data", "compiles-passing.txt"))
+            .Select(line => line.Trim()).Where(name => name.Length > 0 && !name.StartsWith('#'));
+        foreach (var name in Shards.Select(names)) data.Add(name);
         if (data.Count == 0) data.Add("");
         return data;
     }
