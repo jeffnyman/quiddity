@@ -1,5 +1,7 @@
 # Quiddity
 
+[![CI](https://github.com/jeffnyman/quiddity/actions/workflows/ci.yml/badge.svg)](https://github.com/jeffnyman/quiddity/actions/workflows/ci.yml)
+
 Quiddity is a port of the [Inform 7](https://github.com/ganelson/inform) toolchain to C# on .NET.
 
 The aim is a compiler that produces exactly the same output as Inform 7, built as an ordinary .NET solution: no literate-programming tools, no global state, and an architecture that can be embedded in editors, language servers, and other hosts.
@@ -85,7 +87,7 @@ dotnet build
 dotnet test
 ```
 
-The test projects compare Quiddity's output with the reference build's across upstream's test corpus. `tests/Quiddity.Compiler.Tests` is by far the largest and takes about an hour; `dotnet test tests/<project>` runs one project alone.
+The test projects compare Quiddity's output with the reference build's across upstream's test corpus. `tests/Quiddity.Compiler.Tests` is by far the largest and takes about an hour; `dotnet test tests/<project>` runs one project alone. GitHub Actions builds and tests every pull request on Linux and Windows, running the compiler's suite on Linux split across parallel jobs, and runs everything on macOS once a week (see `.github/workflows/ci.yml`).
 
 The reference toolchain in `upstream/` and `oracle/` builds on Linux (or WSL); see the README in each.
 

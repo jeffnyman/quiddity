@@ -1,0 +1,114 @@
+name: CI
+
+# Builds Quiddity and checks its output against the reference outputs committed under
+# tests/. Every pull request and push to main is built and tested on Linux and Windows
+# (all test projects but Quiddity.Compiler.Tests), and runs the compiler's suite on Linux,
+# the reference build's platform, split across parallel jobs by test class. Once a week,
+# and on request (Actions > CI > Run workflow), everything also runs on macOS, in a single
+# job, where it holds up no pull request while waiting for a runner.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+# A new push supersedes the run for the last one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  build-and-test:
+    name: Build and test (${{ matrix.os }})
+    if: github.event_name != 'schedule'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build -c Release
+      - name: Check formatting
+        if: runner.os == 'Linux'
+        run: dotnet format --verify-no-changes --no-restore
+      - name: Test
+        shell: bash
+        # One project at a time, as the projects are large
+        run: |
+          status=0
+          for project in tests/*.Tests; do
+            case "$project" in */Quiddity.Compiler.Tests) continue ;; esac
+            echo "::group::$project"
+            dotnet test "$project" -c Release --no-build || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+  compiler:
+    name: Compiler suite (${{ matrix.shard }})
+    if: github.event_name != 'schedule'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [CompileCases, ProblemCases, ExampleCases, IndexCases, InternalsCases, Other]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build tests/Quiddity.Compiler.Tests -c Release
+      - name: Test
+        shell: bash
+        run: |
+          classes="CompileCases ProblemCases ExampleCases IndexCases InternalsCases"
+          if [ "${{ matrix.shard }}" = Other ]; then
+            # Every class not given a shard of its own, so that a new class is not missed
+            filter=""
+            for c in $classes; do filter="$filter${filter:+&}FullyQualifiedName!~Quiddity.Compiler.Tests.$c."; done
+          else
+            filter="FullyQualifiedName~Quiddity.Compiler.Tests.${{ matrix.shard }}."
+          fi
+          dotnet test tests/Quiddity.Compiler.Tests -c Release --no-build --filter "$filter"
+
+  macos:
+    name: Everything (macOS)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build -c Release
+      - name: Test
+        # One project at a time, as the projects are large
+        run: |
+          status=0
+          for project in tests/*.Tests; do
+            echo "::group::$project"
+            dotnet test "$project" -c Release --no-build || status=1
+            echo "::endgroup::"
+          done
+          exit $status
