@@ -39,16 +39,42 @@ I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434
 ++ 100% (Finishing work)
 ++ Ended: Translation succeeded: 1 room, 2 things
 Inform 7 has finished.
-'<root>/inform6/Tangled/inform6' -kE2Swz8 'chain/z-release/Story.inform/Build/auto.inf' 'chain/z-release/Story.inform/Build/output.z8' 
+'<root>/inform6/Tangled/inform6' -kE2Swv8 'chain/z-release/Story.inform/Build/auto.inf' 'chain/z-release/Story.inform/Build/output.z8' 
 Inform 6.45 for Linux (in development)
-Switch "-8" unknown (try "inform -h2" for the list)
-File "<constructing output>"; Line 0	# Fatal error: The story file exceeds version-5 limit (256K) by 105308 bytes
-Build failed at ''<root>/inform6/Tangled/inform6' -kE2Swz8 'chain/z-release/Story.inform/Build/auto.inf' 'chain/z-release/Story.inform/Build/output.z8' '
+In:  1 source code files            102310 syntactic lines
+ 85450 textual lines               2781209 characters (UTF-8)
+Allocated:
+ 11317 symbols                    11410934 bytes of memory
+Out:   Version 8 "Extended" story file 1.250101 (369.5K long):
+    22 classes                          41 objects
+   212 global vars (maximum 233)     29931 variable/array space
+    98 verbs                           317 dictionary entries
+   188 grammar lines (version 2)       267 grammar tokens (unlimited)
+   105 actions                          37 attributes (maximum 48)
+    39 common props (maximum 61)        18 individual props (unlimited)
+349488 bytes of Z-code               81288 unused bytes stripped out (23.3%)
+139251 characters used in text      115332 bytes compressed (rate 0.828)
+     0 abbreviations (maximum 64)     3190 routines (unlimited)
+ 77862 instructions of Z-code        45600 sequence points
+ 41112 bytes readable memory used (maximum 65536)
+378024 bytes used in Z-machine      146264 bytes free in Z-machine
+Compiled with 3208 suppressed warnings
+Completed in 0.000 seconds
+'<root>/inblorb/Tangled/inblorb' 'chain/z-release/Story.inform/Release.blurb' 'chain/z-release/Story.inform/Build/output.zblorb' 
+! inblorb 4.1 [executing on Wednesday 1 January 2025 at 00:00.00]
+! The blorb spell (safely protect a small object as though in a strong box).
+! Auxiliary file: <inform7/Internal/Miscellany/IntroductionToIF.pdf> = <Introduction to IF>
+! Release folder: <chain/z-release/Story.materials/Release>
+Copy blorb to: [[chain/z-release/Story.materials/Release/Lantern.zblorb]]
+! Completed: wrote blorb file with 1 picture(s), 0 sound(s), 0 data file(s)
 --- exit 0
 --- files
 Story.inform/.gitignore	c82b09bcb868fac531d42b5d4bc566e6f787e593f687b8f74921b2d85c576627
 Story.inform/Build/Problems.html	7411ec78e4998f5e217ca39f2ceb5b07a88db4e2124ae1fd90352deb162ee44b
+Story.inform/Build/StatusCblorb.html	26ee59a459fbf7de82672a78d1fd25e66076c5ad9a1fd37c77527d6d8daba26a
 Story.inform/Build/auto.inf	202d0566c9467994c706694043d5842de2b35f673f71bc527b052f564a9d5bbc
+Story.inform/Build/output.z8	11ce428d1d3383f4fcf645b75f37ebaf3870a37d046afe55f36c3053bc2534e8
+Story.inform/Build/output.zblorb	340b0c8474e0b48bec901e9f2589e2cfdef4fba948d25646602c63d994940b8e
 Story.inform/Metadata.iFiction	e3e554da9c56aa45c3c32b59875527fba53d32584a374049f5baa42175d38d27
 Story.inform/Release.blurb	f7327eba6393274a2bfece67da14cd1b7f0dbe00b4cb68b3245e2a6938573e77
 Story.inform/Source/story.ni	4c3f41579b3edd8af35eeed7f165a4a103507efe5b49d8fad07323c9e038b170
@@ -68,3 +94,6 @@ Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v
 Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/index.html	a770f5f577f455d55bd6ee053ccaff9cadd948bd9c5a3391bc9a02be26a164cc
 Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/metadata.html	f30ed3a3046a6dfa8c7ef5ab4b57625f9e77fe3375f98a59213a2d0193e4db0f
 Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/testing.html	4be5d1b8a1e975efa6f64c1ec1f60c0dbea2704ddfaf45e303f1356f95085d7c
+Story.materials/Release/IntroductionToIF.pdf	7e6fcb8a4873f8b09070b39888fa144f72480dc44b35be959bf164a3e5ad33fb
+Story.materials/Release/Lantern.zblorb	340b0c8474e0b48bec901e9f2589e2cfdef4fba948d25646602c63d994940b8e
+Story.materials/Release/iFiction.xml	e3e554da9c56aa45c3c32b59875527fba53d32584a374049f5baa42175d38d27

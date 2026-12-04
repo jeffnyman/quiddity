@@ -407,12 +407,20 @@ public sealed partial class InblorbTool
         }
     }
 
-    /// <summary>Tells the Inform application where to copy the Blorb file.</summary>
+    /// <summary>
+    /// Tells the Inform application where to copy the Blorb file. Upstream leaves the copy
+    /// to the application, though the release may need it there straight away (an
+    /// in-browser interpreter encodes it); Quiddity also makes the copy itself, so that a
+    /// release from the command line is complete. If the copy cannot be made (the story's
+    /// title may not make a legal filename on the platform), the run goes on as upstream's.
+    /// </summary>
     private void DeclareWhereBlorbShouldBeCopied(Pathname path)
     {
         var leaf = PlaceholdersRead(Str.Literal("STORYFILE")) ?? Str.Literal("Story");
         var to = Filenames.In(path, leaf);
         f.Print("Copy blorb to: [[%f]]\n", to);
+        Pathnames.CreateInFileSystem(path);
+        BinaryFiles.Copy(f, blorbFilename, to, true);
     }
 
     /// <summary>The HTML listing what was released, for the status page, added to a placeholder.</summary>

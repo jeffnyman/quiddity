@@ -82,6 +82,14 @@ public static class Inform6Skill
         if (TargetVMs.DebugEnabled(S.ForVM)) f.WriteTo(command, "D");
         var ext = TargetVMs.GetUnblorbedExtension(S.ForVM);
         if (Str.Eq(ext, Str.Literal("ulx"))) ext = Str.Literal("G");
+        // Quiddity: upstream writes the Z-machine's extension as it is ("z8"), which
+        // Inform 6 reads as -z and an unknown -8; the switch for the version is -v8.
+        else if (Str.Len(ext) == 2 && Str.GetAt(ext, 0) == 'z')
+        {
+            var version = Str.New();
+            s.Foundation.WriteTo(version, "v%c", (int)Str.GetAt(ext, 1));
+            ext = version;
+        }
         f.WriteTo(command, "w%S ", ext);
 
         Shell.QuoteFile(command, infF, s.Quote);
