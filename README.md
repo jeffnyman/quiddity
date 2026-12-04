@@ -18,16 +18,57 @@ Phases 1 and 2 are complete (`upstream/` and `oracle/`). Phase 3 has ported ever
 
 ## Using the Tools
 
-Each upstream tool has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take upstream's command-line options.
+Each upstream tool has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take upstream's command-line options. `quiddity-inbuild` runs the whole chain, from source text to story file or release, calling the other tools within the one process.
 
-To go from source text to a story file in one step, run `quiddity-inbuild` from a directory holding the compiler's resources at `inform7/Internal`, as upstream's tools expect. Make that directory as `upstream/stage.sh` does: copy `upstream/Internal`, then add the English grammar, `upstream/src/inform7/Syntax.preform`, as `Extensions/Graham Nelson/English Language.i7xd/Materials/Languages/English/Syntax.preform` within it. Then:
+### Trying It Out
+
+These steps use a Bash shell (on Windows, Git Bash works) and the .NET 10 SDK. First build the tools, from the root of this repository:
 
 ```sh
-quiddity-inbuild -internal inform7/Internal -build -project Story.inform
-quiddity-inbuild -internal inform7/Internal -release -build -project Story.inform
+dotnet build -c Release
+QI=$PWD/src/Quiddity.InbuildTool/bin/Release/net10.0/quiddity-inbuild
 ```
 
-The first builds any kits that are out of date, compiles the project to Inform 6, and compiles that to `Build/output.ulx` (or `.z8`, with `-format=Inform6/16`). The second also packages a Blorb file, `Build/output.gblorb` (or `.zblorb`), and releases whatever the source asks for into the materials folder. Each tool runs within the one process. The Blorb file is copied into the release folder too, under the story's title, as the Inform application would copy it, so a release along with an in-browser interpreter is complete. Together, the two commands do from the command line what the Inform application does when it compiles and releases.
+Upstream's tools expect the compiler's resources at `inform7/Internal`, below the directory they run from. Make a working directory holding them, adding the English grammar (`Syntax.preform`), which upstream's build generates:
+
+```sh
+mkdir -p ~/try/inform7 && cp -r upstream/Internal ~/try/inform7/Internal
+cp upstream/src/inform7/Syntax.preform \
+  "$HOME/try/inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Materials/Languages/English/"
+cd ~/try
+```
+
+A story is a project folder, `Name.inform`, with its source text in `Source/story.ni` and an identifier in `uuid.txt` (the Inform application makes both; any UUID will do):
+
+```sh
+mkdir -p Hello.inform/Source
+echo "B3D0E7A2-5C1F-4E8B-9A6D-2F4C8E1B7A90" > Hello.inform/uuid.txt
+cat > Hello.inform/Source/story.ni <<'EOF'
+"Hello" by "A. Writer"
+
+The Garden is a room. "A small walled garden, overgrown with roses."
+
+A sundial is in the Garden. The description of the sundial is "It reads: 'I count only the sunny hours.'"
+
+Release along with an interpreter.
+EOF
+```
+
+Then compile it:
+
+```sh
+$QI -internal inform7/Internal -build -project Hello.inform
+```
+
+This compiles the source text to Inform 6 (`Hello.inform/Build/auto.inf`) and that to a Glulx story file, `Hello.inform/Build/output.ulx`, which any Glulx interpreter (such as Lectrote, Gargoyle or glulxe) can play. Add `-format=Inform6/16` for a Z-machine story file (`output.z8`) instead. If the source text has problems, they are reported in the output and in `Hello.inform/Build/Problems.html`.
+
+To release it, as the Inform application's Release button does:
+
+```sh
+$QI -internal inform7/Internal -release -build -project Hello.inform
+```
+
+This also packages a Blorb file and releases what the source asks for into `Hello.materials/Release`: here, `Hello.gblorb` and, because of "Release along with an interpreter", a web page, `play.html`, which plays the story in a browser.
 
 ## Building
 
@@ -37,6 +78,8 @@ With the .NET 10 SDK:
 dotnet build
 dotnet test
 ```
+
+The test projects compare Quiddity's output with the reference build's across upstream's test corpus. `tests/Quiddity.Compiler.Tests` is by far the largest and takes about an hour; `dotnet test tests/<project>` runs one project alone.
 
 The reference toolchain in `upstream/` and `oracle/` builds on Linux (or WSL); see the README in each.
 
