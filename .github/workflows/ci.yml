@@ -1,32 +1,23 @@
 name: CI
 
 # Builds Quiddity and checks its output against the reference outputs committed under
-# tests/. Every pull request and push to main is built and tested on Linux, Windows and
-# macOS (all test projects but Quiddity.Compiler.Tests), and runs the compiler's suite on
-# Linux, the reference build's platform, split across parallel jobs by test class. The
-# compiler's suite also runs on macOS (Apple Silicon) every week, on a pull request
-# labeled "ci: macos", and on request (Actions > CI > Run workflow).
+# tests/. Every pull request and push to main is built and tested on Linux and Windows
+# (all test projects but Quiddity.Compiler.Tests), and runs the compiler's suite on Linux,
+# the reference build's platform, split across parallel jobs by test class. Once a week,
+# and on request (Actions > CI > Run workflow), everything also runs on macOS, in a single
+# job, where it holds up no pull request while waiting for a runner.
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main]
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
-    inputs:
-      platforms:
-        description: Where to run the compiler's suite
-        type: choice
-        options: [linux, macos, both]
-        default: both
 
-# A new push supersedes the run for the last one; a label's run stands apart from those.
+# A new push supersedes the run for the last one.
 concurrency:
-  group: >-
-    ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}-${{
-    github.event.action == 'labeled' && format('label-{0}', github.event.label.name) || 'changes' }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 permissions:
@@ -40,12 +31,11 @@ env:
 jobs:
   build-and-test:
     name: Build and test (${{ matrix.os }})
-    # Labeling a pull request runs only the compiler's suite on macOS; the schedule likewise.
-    if: github.event_name != 'schedule' && github.event.action != 'labeled'
+    if: github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -72,25 +62,13 @@ jobs:
           exit $status
 
   compiler:
-    name: Compiler suite (${{ matrix.os }}, ${{ matrix.shard }})
-    if: >-
-      (github.event_name == 'pull_request' && github.event.action != 'labeled') ||
-      github.event_name == 'push' ||
-      github.event_name == 'schedule' ||
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.action == 'labeled' && github.event.label.name == 'ci: macos')
+    name: Compiler suite (${{ matrix.shard }})
+    if: github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
-        os: >-
-          ${{ fromJSON(
-            (github.event_name == 'schedule' || github.event.action == 'labeled') && '["macos-latest"]' ||
-            (github.event_name == 'workflow_dispatch' && inputs.platforms == 'macos') && '["macos-latest"]' ||
-            (github.event_name == 'workflow_dispatch' && inputs.platforms == 'both') && '["ubuntu-latest","macos-latest"]' ||
-            (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'ci: macos')) && '["ubuntu-latest","macos-latest"]' ||
-            '["ubuntu-latest"]') }}
         shard: [CompileCases, ProblemCases, ExampleCases, IndexCases, InternalsCases, Other]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
@@ -111,3 +89,26 @@ jobs:
             filter="FullyQualifiedName~Quiddity.Compiler.Tests.${{ matrix.shard }}."
           fi
           dotnet test tests/Quiddity.Compiler.Tests -c Release --no-build --filter "$filter"
+
+  macos:
+    name: Everything (macOS)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build -c Release
+      - name: Test
+        # One project at a time, as the projects are large
+        run: |
+          status=0
+          for project in tests/*.Tests; do
+            echo "::group::$project"
+            dotnet test "$project" -c Release --no-build || status=1
+            echo "::endgroup::"
+          done
+          exit $status
