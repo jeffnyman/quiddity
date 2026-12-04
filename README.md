@@ -22,6 +22,8 @@ Phases 1 and 2 are complete (`upstream/` and `oracle/`). Phase 3 has ported ever
 
 Each upstream tool has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take upstream's command-line options. `quiddity-inbuild` runs the whole chain, from source text to story file or release, calling the other tools within the one process.
 
+Prebuilt copies of `quiddity-inbuild`, for Windows, Linux (x64 and ARM64) and macOS (Apple Silicon), are attached to each [release](https://github.com/jeffnyman/quiddity/releases). Each is a native executable, needing no .NET installation, with Inform's resources and compiled kits beside it: unpack it and run `quiddity-inbuild` as below. `tools/package.sh` makes one for the platform it runs on.
+
 ### Trying It Out
 
 With the .NET 10 SDK, build the tools from the root of this repository:

@@ -8,7 +8,7 @@
 # 2025-01-01 00:00:00 UTC by fixtime.so and every tool's standard output
 # line-buffered, so that the transcript is in the order a terminal shows.
 # inform7 and inter are the reference's own; inform6 and inblorb are the wrappers
-# beside this script, which reproduce the two ways Quiddity deliberately differs
+# beside this script, which reproduce the ways Quiddity deliberately differs there
 # (see each wrapper, and CHANGES-FROM-UPSTREAM.md). The Inform 6 command printed
 # in the transcript is corrected to match, as inform6-wrapper.sh describes.
 #   capture-chain.sh <cases-dir> <out-dir> <reference-inform> <fixtime.so>
