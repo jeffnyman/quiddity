@@ -4,7 +4,7 @@
     <OutputType>Exe</OutputType>
     <AssemblyName>quiddity-inbuild</AssemblyName>
     <RootNamespace>Quiddity.InbuildTool</RootNamespace>
-    <Description>Port of the inbuild tool of Inform 7: inspecting, graphing, building and copying works such as extensions, kits and projects.</Description>
+    <Description>Port of the inbuild tool of Inform 7: inspecting, graphing, building and copying works such as extensions, kits and projects, running the whole chain of tools from source text to Blorb.</Description>
   </PropertyGroup>
 
   <ItemGroup>
@@ -15,6 +15,10 @@
     <ProjectReference Include="..\Quiddity.Syntax\Quiddity.Syntax.csproj" />
     <ProjectReference Include="..\Quiddity.Html\Quiddity.Html.csproj" />
     <ProjectReference Include="..\Quiddity.Supervisor\Quiddity.Supervisor.csproj" />
+    <ProjectReference Include="..\Quiddity.Cli\Quiddity.Cli.csproj" />
+    <ProjectReference Include="..\Quiddity.InterTool\Quiddity.InterTool.csproj" />
+    <ProjectReference Include="..\Quiddity.Inform6\Quiddity.Inform6.csproj" />
+    <ProjectReference Include="..\Quiddity.InblorbTool\Quiddity.InblorbTool.csproj" />
   </ItemGroup>
 
 </Project>

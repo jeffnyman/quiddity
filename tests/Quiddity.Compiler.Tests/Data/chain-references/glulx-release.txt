@@ -1,0 +1,105 @@
+'<root>/inform7/Tangled/inform7' -format=Inform6/32/v3.1.2 -internal 'inform7/Internal' -project 'chain/glulx-release/Story.inform' 
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 66 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+++ 5% (Analysing sentences)
+++ 15% (Drawing inferences)
+++ 20% (Binding rulebooks)
+++ 23% (Binding rulebooks)
+++ 26% (Binding rulebooks)
+++ 29% (Binding rulebooks)
+++ 32% (Binding rulebooks)
+++ 35% (Binding rulebooks)
+++ 38% (Binding rulebooks)
+++ 41% (Generating code)
+++ 44% (Generating code)
+++ 47% (Generating code)
+++ 50% (Generating code)
+++ 53% (Generating code)
+++ 56% (Generating code)
+++ 59% (Generating code)
+++ 62% (Generating code)
+++ 65% (Generating code)
+++ 68% (Generating code)
+++ 71% (Generating code)
+++ 74% (Generating code)
+++ 77% (Generating code)
+++ 80% (Generating code)
+++ 83% (Generating code)
+++ 86% (Generating code)
+++ 89% (Generating code)
+++ 92% (Generating code)
+++ 95% (Generating code)
+++ 98% (Generating code)
+
+  The 66-word source text has successfully been translated. There were 1 room
+    and 2 things.
+++ 100% (Finishing work)
+++ Ended: Translation succeeded: 1 room, 2 things
+Inform 7 has finished.
+'<root>/inform6/Tangled/inform6' -kE2SwG 'chain/glulx-release/Story.inform/Build/auto.inf' 'chain/glulx-release/Story.inform/Build/output.ulx' 
+Inform 6.45 for Linux (in development)
+In:  1 source code files            108681 syntactic lines
+ 90773 textual lines               2989956 characters (UTF-8)
+Allocated:
+ 12401 symbols                    12561040 bytes of memory
+Out:   Glulx story file 3.250101 (620.5K long):
+    26 classes                          48 objects
+   229 global vars                  105576 variable/array space
+    99 verbs                           321 dictionary entries
+   189 grammar lines (version 2)       267 grammar tokens (unlimited)
+   106 actions                          38 attributes (maximum 56)
+    43 common props (maximum 253)       30 individual props (unlimited)
+489960 bytes of code                119200 unused bytes stripped out (24.3%)
+149302 characters used in text      115161 bytes compressed (rate 0.771)
+     0 abbreviations (maximum 64)     3550 routines (unlimited)
+ 85011 instructions of code          48250 sequence points
+148992 bytes writable memory used   486144 bytes read-only memory used
+635136 bytes used in machine    1073106688 bytes free in machine
+Compiled with 3628 suppressed warnings
+Completed in 0.000 seconds
+'<root>/inblorb/Tangled/inblorb' 'chain/glulx-release/Story.inform/Release.blurb' 'chain/glulx-release/Story.inform/Build/output.gblorb' 
+! inblorb 4.1 [executing on Wednesday 1 January 2025 at 00:00.00]
+! The blorb spell (safely protect a small object as though in a strong box).
+! Release folder: <chain/glulx-release/Story.materials/Release>
+Copy blorb to: [[chain/glulx-release/Story.materials/Release/Lantern.gblorb]]
+inblorb: fatal error: unable to read file: chain/glulx-release/Story.materials/Release/Lantern.gblorb
+Build failed at ''<root>/inblorb/Tangled/inblorb' 'chain/glulx-release/Story.inform/Release.blurb' 'chain/glulx-release/Story.inform/Build/output.gblorb' '
+--- exit 0
+--- files
+Story.inform/.gitignore	c82b09bcb868fac531d42b5d4bc566e6f787e593f687b8f74921b2d85c576627
+Story.inform/Build/Problems.html	d78ce9bc64d210619dbb778af1b0e9de14e825c5a43f66196cd60ae754a02e9d
+Story.inform/Build/auto.inf	8d3d5caa843b492742f4859cfd370eae45149439e35cd17c80ce716f42404b5a
+Story.inform/Build/output.gblorb	d78359b153251e0e1c8b3400d78836a06a7c35c8666b08c6078ffc6ee1b38c4a
+Story.inform/Build/output.ulx	daf51ce199fce18f808e04066e25d04f71f35831a67f169a5e4f66f0ffa5869c
+Story.inform/Metadata.iFiction	8434ca4f1d11642c37729b327e632ada1f036b4763b8f47292fd63fc5829679c
+Story.inform/Release.blurb	bae1f3502cc10afadb0c0f263fe1e7631f1fc2fc6c49a83a47e6b42488969ce8
+Story.inform/Source/story.ni	9a1cdeb75023ef3944c31a2623418cc5c204cbdae13ef1dcaa8eb860bab79ba3
+Story.inform/manifest.plist	c8c7b31892a6d9d6030b1dea6d976f932e1565ab373aa68d8d2623ea6c8a0389
+Story.inform/uuid.txt	ff470dcb164ca75b263be8392598accdd92cc14978a613b3e7642dc8540fb9ad
+Story.materials/.gitignore	c353ea8af004f8652bf9145c48680aa59d64cb240f696341f0967ea5149aec1f
+Story.materials/Extensions/Reserved/Documentation/Extensions.html	3f08369cccd99009bda13606023369155092bf7221b77fd15652fd79710f5616
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Basic Inform-v10_2_0/BasicInformKit/index.html	6ec2046e00cde81f243a7ab17fd5e1329c03c98a783fae275cdae440cffbe2b1
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Basic Inform-v10_2_0/index.html	8952232363ae6bfbaddcfaf5a77d72465a532d67cabf70b78eebeeead98f8dae
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Basic Inform-v10_2_0/metadata.html	50559af68c633b037d82ec47461f8a1579add429bb6855793c5edc9b12c833bc
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Basic Inform-v10_2_0/testing.html	413ab8038fcb251e56defde15428ea4a633b021448bc8c86ed8d95cd03b49009
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/English Language-v10_2_0/index.html	d7242255936f0985d8b854facb3f1b23c62129962c098f31777fa9220a5a49b2
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/English Language-v10_2_0/metadata.html	9f6ef8f29adf1f6ad7190101f8cd94b19c3aca19b4e26fd0502e98ca126dcfa7
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/English Language-v10_2_0/testing.html	d792fb8a16a743157b979e390f6386cb3984a95a68417e460c8a1ca40946e473
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/CommandParserKit/index.html	3aaae97be83e8a645fe8819570db2c4e8fcef4f9d69daec6626bc6ce18e46c89
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/WorldModelKit/index.html	3aaae97be83e8a645fe8819570db2c4e8fcef4f9d69daec6626bc6ce18e46c89
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/index.html	a770f5f577f455d55bd6ee053ccaff9cadd948bd9c5a3391bc9a02be26a164cc
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/metadata.html	f30ed3a3046a6dfa8c7ef5ab4b57625f9e77fe3375f98a59213a2d0193e4db0f
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/testing.html	4be5d1b8a1e975efa6f64c1ec1f60c0dbea2704ddfaf45e303f1356f95085d7c
+Story.materials/Release/DefaultCover.jpg	1f10ec3b41826ab7f51cf9392b37effc11f0961a17f83e8f2e0ef360fa0d79dc
+Story.materials/Release/Small Cover.jpg	a0c003a9b167369249d9e2660d517ec049d94a37f961180d7dcbf77abe956c0b
+Story.materials/Release/interpreter/dialog.css	66ed8243f5b535020f4c27f9dcacb4483ef426a4a6d5df990597c628a23d4553
+Story.materials/Release/interpreter/glkote.css	48b457f39ae3a2fc2c856e920b749ff83d3f56b85d5a6163d9e46eea2e72d84c
+Story.materials/Release/interpreter/glkote.min.js	1e2d2d1f3cbc2401d7ad873ae6b7ad00a386576cfb8f854fe9814d7af6443760
+Story.materials/Release/interpreter/jquery-1.12.4.min.js	668b046d12db350ccba6728890476b3efee53b2f42dbb84743e5e9f1ae0cc404
+Story.materials/Release/interpreter/quixe.min.js	c27c4fc3f6ced63e87b6300876b1536438abf061acddd9baaf6fba55cad0c8b5
+Story.materials/Release/interpreter/resourcemap.js	4431c4899e408d6d925698143d640d1e673d99ca04d050b0470c8399d94e2203
+Story.materials/Release/interpreter/waiting.gif	a5f0061830d5ae41d5b2d350d70430939ffc46365d0d1f2bafac844e9b95087c
+Story.materials/Release/source.txt	9a1cdeb75023ef3944c31a2623418cc5c204cbdae13ef1dcaa8eb860bab79ba3

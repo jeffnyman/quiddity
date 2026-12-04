@@ -23,9 +23,15 @@ public sealed class Time
     /// <summary>Whether the time has been fixed by <c>-fixtime</c>.</summary>
     public bool Fixed { get; private set; }
 
-    public void Begin()
+    public void Begin() => Begin(DateTime.Now);
+
+    /// <summary>
+    /// Begins as if the run began at <paramref name="present"/>, local time: so that a run
+    /// can reproduce one made at another time, as the tests do.
+    /// </summary>
+    public void Begin(DateTime present)
     {
-        Present = DateTime.Now;
+        Present = present;
         Fixed = false;
     }
 

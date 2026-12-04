@@ -1,0 +1,28 @@
+'<root>/inform7/Tangled/inform7' -format=Inform6/32d/v3.1.2 -internal 'inform7/Internal' -project 'chain/problem/Story.inform' 
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 31 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+++ 5% (Analysing sentences)
+++ 15% (Drawing inferences)
+  >--> You wrote ''The lantern is a kind of value' (source text, line 6)', but
+    that seems to say that some room or thing already created ('brass lantern',
+    created by ''The brass lantern is in the Attic of the Cellar of the Moon on
+    Tuesday' (source text, line 5)') is now to become a kind. To prevent a
+    variety of possible misunderstandings, this is not allowed: when a kind is
+    created, the name given has to be a name not so far used. (Sometimes this
+    happens due to confusion between names. For instance, if a room called
+    'Marble archway' exists, then Inform reads 'An archway is a kind of thing',
+    Inform will read 'archway' as a reference to the existing room, not as a
+    new name. To solve this, put the sentences the other way round.)
+++ Ended: Translation failed: 1 problem found
+Inform 7 has finished.
+Build failed at ''<root>/inform7/Tangled/inform7' -format=Inform6/32d/v3.1.2 -internal 'inform7/Internal' -project 'chain/problem/Story.inform' '
+--- exit 0
+--- files
+Story.inform/.gitignore	c82b09bcb868fac531d42b5d4bc566e6f787e593f687b8f74921b2d85c576627
+Story.inform/Build/Problems.html	9babd5d6422461bad4f24e512dba1b8f93b300b4ad5b6c28b4bed5b58271c6c1
+Story.inform/Source/story.ni	d1adc1a4eb702c862fda777cd5fae47fc4728f8e99804428252927ed6c232fbf
+Story.inform/uuid.txt	ff470dcb164ca75b263be8392598accdd92cc14978a613b3e7642dc8540fb9ad
+Story.materials/.gitignore	c353ea8af004f8652bf9145c48680aa59d64cb240f696341f0967ea5149aec1f

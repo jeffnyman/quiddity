@@ -1,0 +1,87 @@
+'<root>/inform7/Tangled/inform7' -format=Inform6/32d/v3.1.2 -internal 'inform7/Internal' -project 'chain/glulx-build/Story.inform' 
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 37 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+++ 5% (Analysing sentences)
+++ 15% (Drawing inferences)
+++ 20% (Binding rulebooks)
+++ 23% (Binding rulebooks)
+++ 26% (Binding rulebooks)
+++ 29% (Binding rulebooks)
+++ 32% (Binding rulebooks)
+++ 35% (Binding rulebooks)
+++ 38% (Binding rulebooks)
+++ 41% (Generating code)
+++ 44% (Generating code)
+++ 47% (Generating code)
+++ 50% (Generating code)
+++ 53% (Generating code)
+++ 56% (Generating code)
+++ 59% (Generating code)
+++ 62% (Generating code)
+++ 65% (Generating code)
+++ 68% (Generating code)
+++ 71% (Generating code)
+++ 74% (Generating code)
+++ 77% (Generating code)
+++ 80% (Generating code)
+++ 83% (Generating code)
+++ 86% (Generating code)
+++ 89% (Generating code)
+++ 92% (Generating code)
+++ 95% (Generating code)
+++ 98% (Generating code)
+
+  The 37-word source text has successfully been translated. There were 1 room
+    and 2 things.
+++ 100% (Finishing work)
+++ Ended: Translation succeeded: 1 room, 2 things
+Inform 7 has finished.
+'<root>/inform6/Tangled/inform6' -kE2SDwG 'chain/glulx-build/Story.inform/Build/auto.inf' 'chain/glulx-build/Story.inform/Build/output.ulx' 
+Inform 6.45 for Linux (in development)
+In:  1 source code files            108699 syntactic lines
+ 90789 textual lines               2990192 characters (UTF-8)
+Allocated:
+ 12399 symbols                    12561039 bytes of memory
+Out:   Glulx story file 1.250101 (620K long):
+    26 classes                          48 objects
+   229 global vars                  105488 variable/array space
+    99 verbs                           321 dictionary entries
+   189 grammar lines (version 2)       267 grammar tokens (unlimited)
+   106 actions                          38 attributes (maximum 56)
+    43 common props (maximum 253)       30 individual props (unlimited)
+490019 bytes of code                119621 unused bytes stripped out (24.4%)
+149314 characters used in text      115163 bytes compressed (rate 0.771)
+     0 abbreviations (maximum 64)     3552 routines (unlimited)
+ 85022 instructions of code          48263 sequence points
+148736 bytes writable memory used   485632 bytes read-only memory used
+634368 bytes used in machine    1073107456 bytes free in machine
+Compiled with 3631 suppressed warnings
+Completed in 0.000 seconds
+--- exit 0
+--- files
+Story.inform/.gitignore	c82b09bcb868fac531d42b5d4bc566e6f787e593f687b8f74921b2d85c576627
+Story.inform/Build/Problems.html	f8a0113b9c28bc98296c2b7c6cf0bf0190c66734c464096099d22944c24d89cf
+Story.inform/Build/auto.inf	ba10753535895faf41acfa01299e01c17ee47cc0b5b2063788de95f09df98d9b
+Story.inform/Build/output.ulx	2ff5403ce29c4f7fa1fd5ab7385eb9e931f3116556b4ca49d03db0fc01fb3d38
+Story.inform/Metadata.iFiction	8fd6615b82a19b5f306b01e9cdd0812a33e629e194cdea4666eb2eba454ba746
+Story.inform/Release.blurb	e5bb88493f94396ee1e3b7818dd1f9b7e63565a3d91f99569bf3a6c08122b891
+Story.inform/Source/story.ni	1069aae5e02ffda4d7afa623ea699d8720192cb0d886d87514085af6dc68c2bc
+Story.inform/manifest.plist	c8c7b31892a6d9d6030b1dea6d976f932e1565ab373aa68d8d2623ea6c8a0389
+Story.inform/uuid.txt	ff470dcb164ca75b263be8392598accdd92cc14978a613b3e7642dc8540fb9ad
+Story.materials/.gitignore	c353ea8af004f8652bf9145c48680aa59d64cb240f696341f0967ea5149aec1f
+Story.materials/Extensions/Reserved/Documentation/Extensions.html	ffb30c758fb233f51286be779a9866f8971e67c309047bab99eb7c29d008aeff
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Basic Inform-v10_2_0/BasicInformKit/index.html	6ec2046e00cde81f243a7ab17fd5e1329c03c98a783fae275cdae440cffbe2b1
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Basic Inform-v10_2_0/index.html	8952232363ae6bfbaddcfaf5a77d72465a532d67cabf70b78eebeeead98f8dae
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Basic Inform-v10_2_0/metadata.html	50559af68c633b037d82ec47461f8a1579add429bb6855793c5edc9b12c833bc
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Basic Inform-v10_2_0/testing.html	413ab8038fcb251e56defde15428ea4a633b021448bc8c86ed8d95cd03b49009
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/English Language-v10_2_0/index.html	d7242255936f0985d8b854facb3f1b23c62129962c098f31777fa9220a5a49b2
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/English Language-v10_2_0/metadata.html	9f6ef8f29adf1f6ad7190101f8cd94b19c3aca19b4e26fd0502e98ca126dcfa7
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/English Language-v10_2_0/testing.html	d792fb8a16a743157b979e390f6386cb3984a95a68417e460c8a1ca40946e473
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/CommandParserKit/index.html	3aaae97be83e8a645fe8819570db2c4e8fcef4f9d69daec6626bc6ce18e46c89
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/WorldModelKit/index.html	3aaae97be83e8a645fe8819570db2c4e8fcef4f9d69daec6626bc6ce18e46c89
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/index.html	a770f5f577f455d55bd6ee053ccaff9cadd948bd9c5a3391bc9a02be26a164cc
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/metadata.html	f30ed3a3046a6dfa8c7ef5ab4b57625f9e77fe3375f98a59213a2d0193e4db0f
+Story.materials/Extensions/Reserved/Documentation/Graham Nelson/Standard Rules-v10_2_0/testing.html	4be5d1b8a1e975efa6f64c1ec1f60c0dbea2704ddfaf45e303f1356f95085d7c

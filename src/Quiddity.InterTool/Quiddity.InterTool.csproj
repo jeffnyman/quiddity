@@ -15,4 +15,10 @@
     <ProjectReference Include="..\Quiddity.Pipeline\Quiddity.Pipeline.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The tool's own pipelines, which upstream installs at inter/Pipelines -->
+    <None Include="..\..\upstream\src\inter\Pipelines\*.interpipeline" Link="Pipelines\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
