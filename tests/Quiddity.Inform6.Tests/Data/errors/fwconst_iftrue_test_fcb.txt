@@ -1,0 +1,6 @@
+Inform 6.45 for Linux (in development)
+line 90: Error:  This condition can't be determined
+>  #iftrue FORWARD_CONSTANT_A;
+Compiled with 1 error (no output)
+--- exit 1
+--- story sha256 none

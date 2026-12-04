@@ -1,0 +1,8 @@
+Inform 6.45 for Linux (in development)
+line 2039: Warning:  This statement can never be reached
+>    m=#adjectives_table;
+line 3814: Warning:  This statement can never be reached
+>            if (n==2) {print "That's already "; if (x1==1) "on."; els  ...etc
+Compiled with 2 warnings
+--- exit 0
+--- story sha256 cc094df487f129954b2e9053681e8a8dbcba7716b3de5040932be7634f294741

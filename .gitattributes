@@ -89,6 +89,14 @@ tests/Quiddity.Supervisor.Tests/Data/documentation/sets/**/Images/* binary
 tests/Quiddity.Syntax.Tests/Data/** -text diff
 tests/Quiddity.Syntax.Tests/Data/*.zip binary
 
+# The inblorb tests' data: inputs (zipped projects) and outputs recorded from the
+# reference build's inblorb, compared byte for byte.
+tests/Quiddity.Inblorb.Tests/Data/** -text diff
+tests/Quiddity.Inblorb.Tests/Data/**/*.zip binary
+tests/Quiddity.Inblorb.Tests/Data/extra/**/*.z8 binary
+tests/Quiddity.Inblorb.Tests/Data/extra/**/*.jpg binary
+tests/Quiddity.Inblorb.Tests/Data/extra/**/*.png binary
+
 # The compiler tests' data: transcripts recorded from the reference build's inform7,
 # and the hashes of the kits and generated code, compared byte for byte.
 tests/Quiddity.Compiler.Tests/Data/** -text diff

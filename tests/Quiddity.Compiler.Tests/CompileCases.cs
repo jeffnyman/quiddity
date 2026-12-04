@@ -16,8 +16,11 @@ namespace Quiddity.Compiler.Tests;
 /// <c>For:</c> line, so the cases for the Z-machine (16-bit Inform 6) and for C are
 /// recorded again in that format in <c>Data/compiles/basic-fmt</c> and
 /// <c>Data/compiles/cases-fmt</c>, whose recordings begin with a line
-/// <c>--- format F</c>. Upstream's recipe goes on to compile and run the story, which
-/// needs the Inform 6 compiler, not yet ported.
+/// <c>--- format F</c>. As upstream's recipe does, the <c>auto.inf</c> of each case for
+/// Glulx (the 32-bit sets) or the Z-machine (16-bit) is then compiled by Inform 6, and what
+/// it prints and the hash of the story file are compared with the reference's, recorded in
+/// <c>Data/stories</c> by <c>tools/inform6/capture-auto.sh</c>. Upstream's recipe goes on to
+/// play the story in an interpreter, which Quiddity does not include.
 /// </summary>
 public sealed class CompileCases
 {
@@ -176,6 +179,56 @@ public sealed class CompileCases
         var auto = Path.Combine(project, "Build", "auto.inf");
         var hash = File.Exists(auto) ? Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(auto))) : "none";
         actual += "--- auto.inf sha256 " + hash + "\n";
+        var story = Path.Combine(References, "..", "stories", set, caseName + ".txt");
+        if (File.Exists(auto) && File.Exists(story))
+        {
+            expected += "--- inform6\n" + Staging.ReadText(story);
+            actual += "--- inform6\n" + RunInform6(Path.Combine(project, "Build"), format is null || format.Contains("/32", StringComparison.Ordinal));
+        }
         return (expected, actual, File.Exists(auto) ? auto : null);
+    }
+
+    /// <summary>
+    /// The time the reference's Inform 6 was run with (2025-01-01 00:00:00 UTC), through a
+    /// shim replacing C's <c>time()</c>; it sets the serial number of the story file.
+    /// </summary>
+    private const long Inform6Time = 1735689600;
+
+    /// <summary>
+    /// Runs Inform 6 on the <c>auto.inf</c> in <paramref name="build"/>, as upstream's
+    /// <c>Main.delia</c> recipe does (<c>-E2SDwG</c> for Glulx, <c>-E2SDwv8</c> for the
+    /// Z-machine), and returns what it prints, its exit code and the hash of the story file,
+    /// in the form of the recordings in <c>Data/stories</c>.
+    /// </summary>
+    private static string RunInform6(string build, bool glulx)
+    {
+        var ext = glulx ? "ulx" : "z8";
+        var storyFile = Path.Combine(build, "output." + ext);
+        if (File.Exists(storyFile)) File.Delete(storyFile);
+        var output = new MemoryStream();
+        var code = 0;
+        Exception? failure = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                var compiler = new Quiddity.Inform6.Inform6Compiler(output, output)
+                {
+                    WorkingDirectory = build,
+                    Time = () => Inform6Time,
+                    LocalOffset = _ => 0,
+                };
+                code = compiler.Run([glulx ? "-E2SDwG" : "-E2SDwv8", "auto.inf", "output." + ext]);
+            }
+            catch (Exception e)
+            {
+                failure = e;
+            }
+        }, 256 * 1024 * 1024);
+        thread.Start();
+        thread.Join();
+        if (failure is not null) throw new InvalidOperationException("inform6 failed", failure);
+        var hash = File.Exists(storyFile) ? Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(storyFile))) : "none";
+        return Encoding.Latin1.GetString(output.ToArray()) + "--- exit " + code + "\n--- story sha256 " + hash + "\n";
     }
 }

@@ -1,0 +1,7 @@
+! A hand-written blurb with a fatal mistake: MP3 is not a legal chunk type.
+
+status "inform7/Internal/HTML/CblorbModel.html" "@WORK@/Example.inform/Build/StatusCblorb.html"
+release to "@WORK@/Example.materials/Release"
+storyfile "@WORK@/Example.inform/Build/output.z8" include
+picture 1 "@WORK@/Example.materials/pic.png"
+sound 3 "@WORK@/Example.materials/beep.mp3"

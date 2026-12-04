@@ -10,6 +10,7 @@
     <Project Path="src/Quiddity.InterTool/Quiddity.InterTool.csproj" />
     <Project Path="src/Quiddity.Supervisor/Quiddity.Supervisor.csproj" />
     <Project Path="src/Quiddity.InbuildTool/Quiddity.InbuildTool.csproj" />
+    <Project Path="src/Quiddity.InblorbTool/Quiddity.InblorbTool.csproj" />
     <Project Path="src/Quiddity.Syntax/Quiddity.Syntax.csproj" />
     <Project Path="src/Quiddity.Inflections/Quiddity.Inflections.csproj" />
     <Project Path="src/Quiddity.Problems/Quiddity.Problems.csproj" />
@@ -19,6 +20,7 @@
     <Project Path="src/Quiddity.Compiler/Quiddity.Compiler.csproj" />
     <Project Path="src/Quiddity.Cli/Quiddity.Cli.csproj" />
     <Project Path="src/Quiddity.Inform6/Quiddity.Inform6.csproj" />
+    <Project Path="src/Quiddity.Inform6Tool/Quiddity.Inform6Tool.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />
@@ -29,6 +31,7 @@
     <Project Path="tests/Quiddity.Bytecode.Tests/Quiddity.Bytecode.Tests.csproj" />
     <Project Path="tests/Quiddity.Pipeline.Tests/Quiddity.Pipeline.Tests.csproj" />
     <Project Path="tests/Quiddity.Supervisor.Tests/Quiddity.Supervisor.Tests.csproj" />
+    <Project Path="tests/Quiddity.Inblorb.Tests/Quiddity.Inblorb.Tests.csproj" />
     <Project Path="tests/Quiddity.Syntax.Tests/Quiddity.Syntax.Tests.csproj" />
     <Project Path="tests/Quiddity.Inflections.Tests/Quiddity.Inflections.Tests.csproj" />
     <Project Path="tests/Quiddity.Problems.Tests/Quiddity.Problems.Tests.csproj" />
@@ -36,5 +39,6 @@
     <Project Path="tests/Quiddity.Kinds.Tests/Quiddity.Kinds.Tests.csproj" />
     <Project Path="tests/Quiddity.Calculus.Tests/Quiddity.Calculus.Tests.csproj" />
     <Project Path="tests/Quiddity.Compiler.Tests/Quiddity.Compiler.Tests.csproj" />
+    <Project Path="tests/Quiddity.Inform6.Tests/Quiddity.Inform6.Tests.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,13 @@
+! inblorb 99.99 [executing on Thursday 28 April 2016 at 11:00.00]
+! The blorb spell (safely protect a small object as though in a strong box).
+Constant PICTURE_Flower = 1;
+! Null picture ID, using 2
+Constant SOUND_Bell = 3;
+! Null sound ID, using 4
+Constant DATA_Numbers = 1;
+! Auxiliary file: <@WORK@/Example.materials/notes.txt> = <Notes>
+! Auxiliary file: <@WORK@/Example.materials/mini> = <Mini site>
+! Release folder: <@WORK@/Example.materials/Release>
+Copy blorb to: [[@WORK@/Example.materials/Release/Broken.zblorb]]
+! Completed: 5 error(s)
+! Completed: wrote blorb file with 4 picture(s), 4 sound(s), 2 data file(s)

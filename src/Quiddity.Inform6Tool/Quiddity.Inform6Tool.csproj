@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>quiddity-inform6</AssemblyName>
+    <RootNamespace>Quiddity.Inform6Tool</RootNamespace>
+    <Description>Port of the Inform 6 compiler as a command-line tool: from Inform 6 source to Z-machine and Glulx story files.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Inform6\Quiddity.Inform6.csproj" />
+  </ItemGroup>
+
+</Project>

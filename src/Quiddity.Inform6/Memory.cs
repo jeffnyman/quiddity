@@ -263,7 +263,7 @@ public sealed partial class Inform6Compiler
         }
         else
         {
-            Array.Copy(ML.Data, c, Math.Min(ML.Data.Length, ML.Count));
+            Array.Copy(ML.Data, c, Math.Min(ML.Data.Length, c.Length));
             MallocedBytes += ML.Itemsize * (ML.Count - oldcount);
             if (MemoutSwitch != 0)
                 Printf("Increasing allocation from %ld to %ld bytes: array (%ld entries size %ld) for %s was (%p) now (%p)\n",
@@ -273,28 +273,221 @@ public sealed partial class Inform6Compiler
         ML.Ext?.Invoke(ML.Data);
     }
 
-    /// <summary>C: <c>static add_predefined_symbol</c>: <c>void (char *)</c></summary>
-    internal void AddPredefinedSymbol(CStr command) => throw Seam.NotPorted("memory.c", "add_predefined_symbol");
+    // ---- Memory control from the command line
 
-    /// <summary>C: <c>static set_trace_option</c>: <c>void (char *)</c></summary>
-    internal void SetTraceOption(CStr command) => throw Seam.NotPorted("memory.c", "set_trace_option");
+    /// <summary>C: <c>static add_predefined_symbol</c></summary>
+    internal void AddPredefinedSymbol(CStr command)
+    {
+        int ix;
+        var value = 0;
+        var valpos = CStr.Null;
 
-    /// <summary>C: <c>execute_dollar_command</c>: <c>void (char *, int)</c></summary>
-    internal void ExecuteDollarCommand(CStr command, int optprec) => throw Seam.NotPorted("memory.c", "execute_dollar_command");
+        for (ix = 0; command[ix] != 0; ix++)
+        {
+            if (command[ix] == '=')
+            {
+                valpos = command + (ix + 1);
+                command[ix] = 0;
+                break;
+            }
+        }
 
-    /// <summary>C: <c>print_memory_usage</c>: <c>void (void)</c></summary>
-    internal void PrintMemoryUsage() => throw Seam.NotPorted("memory.c", "print_memory_usage");
+        for (ix = 0; command[ix] != 0; ix++)
+        {
+            if ((ix == 0 && C.Isdigit(command[ix]))
+                || !(C.Isalnum(command[ix]) || command[ix] == '_'))
+            {
+                Printf("Attempt to define invalid symbol: %s\n", command);
+                return;
+            }
+        }
 
-    /// <summary>C: <c>init_memory_vars</c>: <c>void (void)</c></summary>
-    internal void InitMemoryVars() => throw Seam.NotPorted("memory.c", "init_memory_vars");
+        if (!valpos.IsNull)
+        {
+            if (ParseNumericSetting(valpos, command, ref value) == 0) return;
+        }
 
-    /// <summary>C: <c>memory_begin_pass</c>: <c>void (void)</c></summary>
-    internal void MemoryBeginPass() => throw Seam.NotPorted("memory.c", "memory_begin_pass");
+        AddConfigSymbolDefinition(command, value);
+    }
 
-    /// <summary>C: <c>memory_allocate_arrays</c>: <c>void (void)</c></summary>
-    internal void MemoryAllocateArrays() => throw Seam.NotPorted("memory.c", "memory_allocate_arrays");
+    /// <summary>C: <c>static set_trace_option</c></summary>
+    internal void SetTraceOption(CStr command)
+    {
+        CStr cx;
+        int value;
 
-    /// <summary>C: <c>memory_free_arrays</c>: <c>void (void)</c></summary>
-    internal void MemoryFreeArrays() => throw Seam.NotPorted("memory.c", "memory_free_arrays");
+        // Parse options of the form STRING or STRING=NUM. (The $! has already been
+        // eaten.) If the string is null or empty, show help.
+        if (command.IsNull || command[0] == 0)
+        {
+            Printf("The full list of trace options:\n\n");
+            Printf("  ACTIONS: show all actions\n");
+            Printf("    ACTIONS=2: also list them as they are defined\n");
+            Printf("  ASM: trace assembly (same as -a)\n");
+            Printf("    ASM=2: also show hex dumps\n");
+            Printf("    ASM=3: also show branch optimization info\n");
+            Printf("    ASM=4: more verbose branch info\n");
+            Printf("  BPATCH: show backpatch results\n");
+            Printf("    BPATCH=2: also show markers added\n");
+            Printf("  DICT: display the dictionary table\n");
+            Printf("    DICT=2: also the byte encoding of entries\n");
+            Printf("  EXPR: show expression trees\n");
+            Printf("    EXPR=2: more verbose\n");
+            Printf("    EXPR=3: even more verbose\n");
+            Printf("  FILES: show files opened\n");
+            Printf("  FINDABBREVS: show selection decisions during abbreviation optimization\n    (only meaningful with -u)\n");
+            Printf("    FINDABBREVS=2: also show three-letter-block decisions\n");
+            Printf("  FREQ: show how efficient abbreviations were (same as -f)\n    (only meaningful with -e)\n");
+            Printf("  MAP: print memory map of the virtual machine (same as -z)\n");
+            Printf("    MAP=2: also show percentage of VM that each segment occupies\n");
+            Printf("    MAP=3: also show number of bytes that each segment occupies\n");
+            Printf("  MEM: show internal memory allocations\n");
+            Printf("  OBJECTS: display the object table\n");
+            Printf("  PROPS: show attributes and properties defined\n");
+            Printf("  RUNTIME: show game function calls at runtime (same as -g)\n");
+            Printf("    RUNTIME=2: also show library calls (not supported in Glulx)\n");
+            Printf("    RUNTIME=3: also show veneer calls (not supported in Glulx)\n");
+            Printf("  STATS: give compilation statistics (same as -s)\n");
+            Printf("  SYMBOLS: display the symbol table\n");
+            Printf("    SYMBOLS=2: also show compiler-defined symbols\n");
+            Printf("  SYMDEF: show when symbols are noticed and defined\n");
+            Printf("  TOKENS: show token lexing\n");
+            Printf("    TOKENS=2: also show token types\n");
+            Printf("    TOKENS=3: also show lexical context\n");
+            Printf("  VERBS: display the verb grammar table\n");
+            Printf("  UNICODE: display the Z-machine Unicode translation table\n");
+            return;
+        }
 
+        for (cx = command; cx[0] != 0 && cx[0] != '='; cx++)
+        {
+            if (!(cx[0] >= 'A' && cx[0] <= 'Z'))
+            {
+                Printf("Invalid $! trace command \"%s\"\n", command);
+                return;
+            }
+        }
+
+        value = 1;
+        if (cx[0] == '=')
+        {
+            value = unchecked((int)C.Strtol(cx + 1, out var ex, 10));
+            if (ex == cx + 1 || ex[0] != 0 || value < 0)
+            {
+                Printf("Bad numerical setting in $! trace command \"%s\"\n", command);
+                return;
+            }
+            cx[0] = 0;
+        }
+
+        // We accept some reasonable synonyms, including plausible singular/plural confusion.
+        if (C.Strcmp(command, "ASSEMBLY") == 0 || C.Strcmp(command, "ASM") == 0)
+            AsmTraceSetting = value;
+        else if (C.Strcmp(command, "ACTION") == 0 || C.Strcmp(command, "ACTIONS") == 0)
+            PrintactionsSwitch = value;
+        else if (C.Strcmp(command, "BPATCH") == 0 || C.Strcmp(command, "BACKPATCH") == 0)
+            BpatchTraceSetting = value;
+        else if (C.Strcmp(command, "DICTIONARY") == 0 || C.Strcmp(command, "DICT") == 0)
+            ListDictSetting = value;
+        else if (C.Strcmp(command, "EXPR") == 0 || C.Strcmp(command, "EXPRESSION") == 0 || C.Strcmp(command, "EXPRESSIONS") == 0)
+            ExprTraceSetting = value;
+        else if (C.Strcmp(command, "FILE") == 0 || C.Strcmp(command, "FILES") == 0)
+            FilesTraceSetting = value;
+        else if (C.Strcmp(command, "FINDABBREV") == 0 || C.Strcmp(command, "FINDABBREVS") == 0)
+            OptabbrevsTraceSetting = value;
+        else if (C.Strcmp(command, "FREQUENCY") == 0 || C.Strcmp(command, "FREQUENCIES") == 0 || C.Strcmp(command, "FREQ") == 0)
+            FrequenciesSetting = value;
+        else if (C.Strcmp(command, "MAP") == 0)
+            MemoryMapSetting = value;
+        else if (C.Strcmp(command, "MEM") == 0 || C.Strcmp(command, "MEMORY") == 0)
+            MemoutSwitch = value;
+        else if (C.Strcmp(command, "OBJECTS") == 0 || C.Strcmp(command, "OBJECT") == 0 || C.Strcmp(command, "OBJS") == 0 || C.Strcmp(command, "OBJ") == 0)
+            ListObjectsSetting = value;
+        else if (C.Strcmp(command, "PROP") == 0 || C.Strcmp(command, "PROPERTY") == 0 || C.Strcmp(command, "PROPS") == 0 || C.Strcmp(command, "PROPERTIES") == 0)
+            PrintpropsSwitch = value;
+        else if (C.Strcmp(command, "RUNTIME") == 0)
+            TraceFnsSetting = value;
+        else if (C.Strcmp(command, "STATISTICS") == 0 || C.Strcmp(command, "STATS") == 0 || C.Strcmp(command, "STAT") == 0)
+            StatisticsSwitch = value;
+        else if (C.Strcmp(command, "SYMBOLS") == 0 || C.Strcmp(command, "SYMBOL") == 0)
+            ListSymbolsSetting = value;
+        else if (C.Strcmp(command, "SYMDEF") == 0 || C.Strcmp(command, "SYMBOLDEF") == 0)
+            SymdefTraceSetting = value;
+        else if (C.Strcmp(command, "TOKEN") == 0 || C.Strcmp(command, "TOKENS") == 0)
+            TokensTraceSetting = value;
+        else if (C.Strcmp(command, "VERBS") == 0 || C.Strcmp(command, "VERB") == 0)
+            ListVerbsSetting = value;
+        else if (C.Strcmp(command, "UNICODE") == 0)
+            ListUnicodeSetting = value;
+        else
+            Printf("Unrecognized $! trace command \"%s\"\n", command);
+    }
+
+    /// <summary>
+    /// C: <c>execute_dollar_command</c>. Handles a dollar-sign command option: $LIST,
+    /// $FOO=VAL, and so on, from the command line, an ICL file, or a header comment
+    /// (optprec distinguishes HEADCOM_OPTPREC from CMDLINE_OPTPREC).
+    /// </summary>
+    internal void ExecuteDollarCommand(CStr command, int optprec)
+    {
+        int i, k;
+
+        // Upper-case the command, or the part of the command up to the equal sign.
+        for (k = 0; command[k] != 0 && command[k] != '='; k++)
+        {
+            if (C.Islower(command[k]))
+                command[k] = (byte)C.Toupper(command[k]);
+        }
+
+        if (command[0] == '?') { ExplainCompilerOption(command + 1); return; }
+        if (command[0] == '#') { AddPredefinedSymbol(command + 1); return; }
+        if (command[0] == '!') { SetTraceOption(command + 1); return; }
+
+        if (C.Strcmp(command, "HUGE") == 0
+            || C.Strcmp(command, "LARGE") == 0
+            || C.Strcmp(command, "SMALL") == 0)
+        {
+            if (NowarningsSwitch == 0)
+                Printf("The Inform 6 memory size commands (\"SMALL, LARGE, HUGE\") are no longer needed and has been withdrawn.\n");
+            return;
+        }
+
+        if (C.Strcmp(command, "LIST") == 0)
+        {
+            ListCompilerOptions();
+            return;
+        }
+
+        for (i = 0; command[i] != 0; i++)
+        {
+            if (command[i] == '=')
+            {
+                command[i] = 0;
+                SetCompilerOption(command, command + i + 1, optprec);
+                return;
+            }
+        }
+        Printf("No such $ command as \"%s\"\n", command);
+    }
+
+    /// <summary>C: <c>print_memory_usage</c></summary>
+    internal void PrintMemoryUsage()
+    {
+        Printf("Properties table used %d\n", PropertiesTableSize);
+        Printf("Allocated a total of %ld bytes of memory\n", (long)MallocedBytes);
+    }
+
+    // ---- Data structure management routines
+
+    /// <summary>C: <c>init_memory_vars</c></summary>
+    internal void InitMemoryVars() => MallocedBytes = 0;
+
+    /// <summary>C: <c>memory_begin_pass</c></summary>
+    internal void MemoryBeginPass() { }
+
+    /// <summary>C: <c>memory_allocate_arrays</c></summary>
+    internal void MemoryAllocateArrays() { }
+
+    /// <summary>C: <c>memory_free_arrays</c></summary>
+    internal void MemoryFreeArrays() { }
 }

@@ -1,0 +1,22 @@
+Inform 6.45 for Linux (in development)
+In:  1 source code files             94722 syntactic lines
+ 81515 textual lines               2426380 characters (UTF-8)
+Allocated:
+ 11218 symbols                     2791818 bytes of memory
+Out:   Version 8 "Extended" story file 1.160428 (374K long):
+    23 classes                          56 objects
+   212 global vars (maximum 233)     30691 variable/array space
+    98 verbs                           316 dictionary entries
+   188 grammar lines (version 2)       267 grammar tokens (unlimited)
+   105 actions                          38 attributes (maximum 48)
+    39 common props (maximum 61)        22 individual props (unlimited)
+349872 bytes of Z-code               81440 unused bytes stripped out (23.3%)
+140328 characters used in text      116524 bytes compressed (rate 0.830)
+     0 abbreviations (maximum 64)     3198 routines (unlimited)
+ 77952 instructions of Z-code        45636 sequence points
+ 44200 bytes readable memory used (maximum 65536)
+382600 bytes used in Z-machine      141688 bytes free in Z-machine
+Compiled with 3253 suppressed warnings
+Completed in 0.000 seconds
+--- exit 0
+--- story sha256 c056f4cdd33b396649d48578c7eba57ad3947767bfa176b761944b8eeb79b871

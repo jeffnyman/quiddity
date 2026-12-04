@@ -853,6 +853,42 @@ public sealed partial class Inform6Compiler
     public const int window_size_zc = 104;
     public const int window_style_zc = 105;
 
+    // enum optionindex (optionindex_e)
+    public const int OPT_MAX_ABBREVS = 0;
+    public const int OPT_NUM_ATTR_BYTES = 1;
+    public const int OPT_DICT_WORD_SIZE = 2;
+    public const int OPT_DICT_CHAR_SIZE = 3;
+    public const int OPT_GRAMMAR_VERSION = 4;
+    public const int OPT_GRAMMAR_META_FLAG = 5;
+    public const int OPT_MAX_DYNAMIC_STRINGS = 6;
+    public const int OPT_HASH_TAB_SIZE = 7;
+    public const int OPT_ZCODE_HEADER_EXT_WORDS = 8;
+    public const int OPT_ZCODE_HEADER_FLAGS_1 = 9;
+    public const int OPT_ZCODE_HEADER_FLAGS_1_CLR = 10;
+    public const int OPT_ZCODE_HEADER_FLAGS_2 = 11;
+    public const int OPT_ZCODE_HEADER_FLAGS_2_CLR = 12;
+    public const int OPT_ZCODE_HEADER_FLAGS_3 = 13;
+    public const int OPT_ZCODE_FILE_END_PADDING = 14;
+    public const int OPT_ZCODE_LESS_DICT_DATA = 15;
+    public const int OPT_ZCODE_MAX_INLINE_STRING = 16;
+    public const int OPT_ZCODE_COMPACT_GLOBALS = 17;
+    public const int OPT_INDIV_PROP_START = 18;
+    public const int OPT_MEMORY_MAP_EXTENSION = 19;
+    public const int OPT_GLULX_OBJECT_EXT_BYTES = 20;
+    public const int OPT_MAX_STACK_SIZE = 21;
+    public const int OPT_TRANSCRIPT_FORMAT = 22;
+    public const int OPT_WARN_UNUSED_ROUTINES = 23;
+    public const int OPT_OMIT_UNUSED_ROUTINES = 24;
+    public const int OPT_STRIP_UNREACHABLE_LABELS = 25;
+    public const int OPT_OMIT_SYMBOL_TABLE = 26;
+    public const int OPT_DICT_IMPLICIT_SINGULAR = 27;
+    public const int OPT_DICT_TRUNCATE_FLAG = 28;
+    public const int OPT_LONG_DICT_FLAG_BUG = 29;
+    public const int OPT_SERIAL = 30;
+    public const int OPT_ZCHAR_TABLE = 31;
+    public const int OPT_ZALPHABET = 32;
+    public const int OPT_OPTIONS_COUNT = 33;
+
     // Macros not ported as constants:
     // #define ASSERT_GLULX()  (see Inform6Compiler.cs)
     // #define ASSERT_ZCODE()  (see Inform6Compiler.cs)

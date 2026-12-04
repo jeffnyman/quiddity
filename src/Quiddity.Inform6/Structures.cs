@@ -172,14 +172,14 @@ public struct DebugLocation
 public sealed class DebugLocations
 {
     public DebugLocation Location; // debug_location
-    public DebugLocations[] Next = null!; // struct debug_locations_s *
+    public DebugLocations? Next; // struct debug_locations_s *
     public int ReferenceCount; // int
 }
 
 /// <summary>C: <c>debug_location_beginning</c> (header.h).</summary>
 public struct DebugLocationBeginning
 {
-    public DebugLocations[] Head; // debug_locations *
+    public DebugLocations? Head; // debug_locations *
     public int BeginningByteIndex; // int32
     public int BeginningLineNumber; // int32
     public int BeginningCharacterNumber; // int32
@@ -349,7 +349,18 @@ public sealed class Huffentity
 {
     public int Count; // int
     public int Type; // int
-    // C union field u: ported by hand.
+    /// <summary>
+    /// C: the union <c>u</c>, whose members share storage: <c>u.branch</c> is
+    /// <see cref="Branch"/>, <c>u.val</c> is <c>Branch[0]</c>, and <c>u.ch</c> is the low byte of
+    /// <c>Branch[0]</c> (as on the little-endian reference platform).
+    /// </summary>
+    public int[] Branch = new int[2];
+
+    /// <summary>C: <c>u.val</c>.</summary>
+    public int Val { get => Branch[0]; set => Branch[0] = value; }
+
+    /// <summary>C: <c>u.ch</c>.</summary>
+    public byte Ch { get => (byte)Branch[0]; set => Branch[0] = (Branch[0] & ~0xFF) | value; }
     public int Depth; // int
     public int Addr; // int32
     public Huffbitlist Bits = new(); // huffbitlist_t
@@ -434,7 +445,7 @@ public sealed class LexicalBlock
 }
 
 /// <summary>C: <c>Sourcefile</c> (lexer.c).</summary>
-public struct Sourcefile
+public sealed class Sourcefile
 {
     public CStr Buffer; // char *
     public int ReadPos; // int
@@ -443,7 +454,7 @@ public struct Sourcefile
     public int La2; // int
     public int La3; // int
     public int FileNo; // int
-    public LexicalBlock LB; // LexicalBlock
+    public LexicalBlock LB = new(); // LexicalBlock
 }
 
 /// <summary>C: <c>optionlimitt</c> (options.c).</summary>
@@ -496,11 +507,11 @@ public sealed class DfFunction
     public uint Newaddress; // uint32
     public uint Length; // uint32
     public int Usage; // int
-    public DfReference[] Refs = null!; // df_reference_t *
+    public DfReference? Refs; // df_reference_t *
     public int Processed; // int
-    public DfFunction[] Funcnext = null!; // df_function_t *
-    public DfFunction[] Todonext = null!; // df_function_t *
-    public DfFunction[] Next = null!; // df_function_t *
+    public DfFunction? Funcnext; // df_function_t *
+    public DfFunction? Todonext; // df_function_t *
+    public DfFunction? Next; // df_function_t *
 }
 
 /// <summary>C: <c>df_reference_t</c> (symbols.c).</summary>
@@ -508,14 +519,14 @@ public sealed class DfReference
 {
     public uint Address; // uint32
     public int Symbol; // int
-    public DfReference[] Refsnext = null!; // df_reference_t *
-    public DfReference[] Next = null!; // df_reference_t *
+    public DfReference? Refsnext; // df_reference_t *
+    public DfReference? Next; // df_reference_t *
 }
 
 /// <summary>C: <c>tlb</c> (text.c).</summary>
 public sealed class Tlb
 {
-    public sbyte[] Text = new sbyte[4]; // char[4]
+    public byte[] Text = new byte[4]; // char[4]
     public int Intab; // int32
     public int Occurrences; // int32
 }

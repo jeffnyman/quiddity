@@ -1,0 +1,12 @@
+Inform 6.45 for Linux (in development)
+line 259: Warning:  The behavior of (<= or) may be unexpected.
+>  if (val <= arg1 or arg2)
+line 272: Warning:  The behavior of (<= or) may be unexpected.
+>  if (~~(val <= arg1 or arg2))
+line 289: Warning:  The behavior of (>= or) may be unexpected.
+>  if (val >= arg1 or arg2)
+line 302: Warning:  The behavior of (>= or) may be unexpected.
+>  if (~~(val >= arg1 or arg2))
+Compiled with 4 warnings
+--- exit 0
+--- story sha256 0827ce241737434d431d8b9066431e8092a505f71f7c537b8377a2524176812c
