@@ -2,10 +2,13 @@ name: CI
 
 # Builds Quiddity and checks its output against the reference outputs committed under
 # tests/. Every pull request and push to main is built and tested on Linux and Windows
-# (all test projects but Quiddity.Compiler.Tests), and runs the compiler's suite on Linux,
-# the reference build's platform, split across parallel jobs by test class. Once a week,
+# (all test projects but Quiddity.Compiler.Tests). Every pull request also runs the
+# compiler's suite on Linux, the reference build's platform, split across parallel jobs
+# by test class (and the largest classes further, by case); a push to main does not, as
+# the pull request it came from has already run it on the merged result. Once a week,
 # and on request (Actions > CI > Run workflow), everything also runs on macOS, in a single
-# job, where it holds up no pull request while waiting for a runner.
+# job, where it holds up no pull request while waiting for a runner. On request, the
+# compiler's suite runs on Linux too. tools/hooks/pre-push runs a quicker check locally.
 
 on:
   pull_request:
@@ -63,11 +66,22 @@ jobs:
 
   compiler:
     name: Compiler suite (${{ matrix.shard }})
-    if: github.event_name != 'schedule'
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
-        shard: [CompileCases, ProblemCases, ExampleCases, IndexCases, InternalsCases, Other]
+        # The largest classes are divided further (see tests/Quiddity.Compiler.Tests/Shards.cs)
+        include:
+          - { shard: CompileCases 1/4, class: CompileCases, part: 1/4 }
+          - { shard: CompileCases 2/4, class: CompileCases, part: 2/4 }
+          - { shard: CompileCases 3/4, class: CompileCases, part: 3/4 }
+          - { shard: CompileCases 4/4, class: CompileCases, part: 4/4 }
+          - { shard: ExampleCases 1/2, class: ExampleCases, part: 1/2 }
+          - { shard: ExampleCases 2/2, class: ExampleCases, part: 2/2 }
+          - { shard: ProblemCases, class: ProblemCases }
+          - { shard: IndexCases, class: IndexCases }
+          - { shard: InternalsCases, class: InternalsCases }
+          - { shard: Other, class: Other }
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -79,14 +93,16 @@ jobs:
         run: dotnet build tests/Quiddity.Compiler.Tests -c Release
       - name: Test
         shell: bash
+        env:
+          QUIDDITY_TEST_SHARD: ${{ matrix.part }}
         run: |
           classes="CompileCases ProblemCases ExampleCases IndexCases InternalsCases"
-          if [ "${{ matrix.shard }}" = Other ]; then
+          if [ "${{ matrix.class }}" = Other ]; then
             # Every class not given a shard of its own, so that a new class is not missed
             filter=""
             for c in $classes; do filter="$filter${filter:+&}FullyQualifiedName!~Quiddity.Compiler.Tests.$c."; done
           else
-            filter="FullyQualifiedName~Quiddity.Compiler.Tests.${{ matrix.shard }}."
+            filter="FullyQualifiedName~Quiddity.Compiler.Tests.${{ matrix.class }}."
           fi
           dotnet test tests/Quiddity.Compiler.Tests -c Release --no-build --filter "$filter"
 

@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# A quick check before pushing: builds the solution in Release (warnings are errors),
+# checks formatting, and runs every test project but Quiddity.Compiler.Tests, one at a
+# time. The push goes ahead only if all of these pass. Continuous integration runs the
+# rest, the compiler's suite, on every pull request (see .github/workflows/ci.yml).
+#
+# To use it in a clone of the repository, once:
+#   git config core.hooksPath tools/hooks
+#
+# It checks the working tree, so commit (or stash) changes first for it to check what
+# is being pushed.
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Nothing to check when the push only deletes branches
+deleting_only=true
+while read -r _ local_sha _ _; do
+  case "$local_sha" in *[!0]*) deleting_only=false ;; esac
+done
+$deleting_only && exit 0
+
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+step() {
+  local name=$1; shift
+  printf 'pre-push: %s... ' "$name"
+  local start=$SECONDS
+  if "$@" > "$log" 2>&1; then
+    echo "ok ($((SECONDS - start))s)"
+  else
+    echo "FAILED"
+    cat "$log"
+    echo "pre-push: $name failed, so the push was stopped"
+    exit 1
+  fi
+}
+
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  echo "pre-push: note: checking the working tree, which has uncommitted changes"
+fi
+step "build" dotnet build -c Release
+step "format" dotnet format --verify-no-changes --no-restore
+for project in tests/*.Tests; do
+  case "$project" in */Quiddity.Compiler.Tests) continue ;; esac
+  step "test ${project#tests/}" dotnet test "$project" -c Release --no-build
+done
+echo "pre-push: all checks passed"
