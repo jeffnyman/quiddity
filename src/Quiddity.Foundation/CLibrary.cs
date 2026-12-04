@@ -13,7 +13,7 @@ namespace Quiddity.Foundation;
 /// Exact emulations of the C library calls whose results reach output:
 /// <c>atoi</c>, and <c>printf</c>-style formatting of integers and doubles.
 /// </summary>
-internal static class CLibrary
+public static class CLibrary
 {
     /// <summary>
     /// C's <c>atoi</c> as glibc implements it: <c>(int) strtol(s, NULL, 10)</c>, so
