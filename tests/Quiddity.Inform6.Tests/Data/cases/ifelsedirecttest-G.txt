@@ -1,0 +1,12 @@
+Inform 6.45 for Linux (in development)
+line 119: Warning:  This statement can never be reached
+>  print "(BUG, should not get here.)^"
+line 132: Warning:  This statement can never be reached
+>  print "(BUG, should not get here.)^"
+line 144: Warning:  This statement can never be reached
+>  print "(BUG, should not get here.)^"
+line 156: Warning:  This statement can never be reached
+>  print "(BUG, should not get here.)^"
+Compiled with 4 warnings
+--- exit 0
+--- story sha256 d2d83c6aff104f0e8ed758b30ced39a886ce69057c6d7dc13555cd8b4e9333ce

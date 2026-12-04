@@ -1,0 +1,5 @@
+Release.blurb, line 10: Error: image file has unknown file extension (expected e.g. '.png' for PNG, '.jpeg' for JPEG): '@WORK@/Example.materials/pic.gif'
+Release.blurb, line 19: Error: not a valid blurb command: 'this is not a command'
+Release.blurb, line 20: Error: this Blurb syntax is no longer supported: 'palette 16 bit'
+Release.blurb, line 21: Error: not a valid blurb command: 'resolution 640x480'
+You asked to release along with a file called 'missing.pdf', which ought to be in the Materials folder for the project. But I can't find it there.

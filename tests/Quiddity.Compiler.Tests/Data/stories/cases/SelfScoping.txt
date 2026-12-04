@@ -1,0 +1,22 @@
+Inform 6.45 for Linux (in development)
+In:  1 source code files            100110 syntactic lines
+ 86150 textual lines               2590749 characters (UTF-8)
+Allocated:
+ 12228 symbols                     3940847 bytes of memory
+Out:   Glulx story file 1.160428 (628K long):
+    27 classes                          53 objects
+   229 global vars                  107796 variable/array space
+    99 verbs                           327 dictionary entries
+   189 grammar lines (version 2)       267 grammar tokens (unlimited)
+   106 actions                          38 attributes (maximum 56)
+    43 common props (maximum 253)       35 individual props (unlimited)
+491201 bytes of code                119200 unused bytes stripped out (24.3%)
+150893 characters used in text      116597 bytes compressed (rate 0.772)
+     0 abbreviations (maximum 64)     3560 routines (unlimited)
+ 85204 instructions of code          48397 sequence points
+154112 bytes writable memory used   488704 bytes read-only memory used
+642816 bytes used in machine    1073099008 bytes free in machine
+Compiled with 3654 suppressed warnings
+Completed in 0.000 seconds
+--- exit 0
+--- story sha256 b525e0917d447d64c2713dd965e5f48e6ace2ba48149a95e4043c46db6473f92

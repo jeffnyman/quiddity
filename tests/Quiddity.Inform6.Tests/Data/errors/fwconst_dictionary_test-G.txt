@@ -1,0 +1,8 @@
+Inform 6.45 for Linux (in development)
+line 18: Error:  A definite value must be given as a Dictionary flag
+> Dictionary 'xyzzy' FORWARD_CONSTANT_A FORWARD_CONSTANT_B
+line 18: Error:  A definite value must be given as a Dictionary flag
+> Dictionary 'xyzzy' FORWARD_CONSTANT_A FORWARD_CONSTANT_B;
+Compiled with 2 errors (no output)
+--- exit 1
+--- story sha256 none

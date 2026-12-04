@@ -1,0 +1,30 @@
+! A hand-written blurb with mistakes in it, and the less usual commands.
+
+status "inform7/Internal/HTML/CblorbModel.html" "@WORK@/Example.inform/Build/StatusCblorb.html"
+project folder "@WORK@/Example.inform"
+release to "@WORK@/Example.materials/Release"
+storyfile leafname "Broken.zblorb"
+storyfile "@WORK@/Example.inform/Build/output.z8" include
+release "3"
+picture 1 "@WORK@/Example.materials/pic.png" "A picture of nothing much"
+picture 5 "@WORK@/Example.materials/pic.gif"
+picture Flower "@WORK@/Example.materials/pic.png"
+picture "@WORK@/Example.materials/pic.png"
+sound 7 "@WORK@/Example.materials/beep.ogg"
+sound 8 "@WORK@/Example.materials/beep.ogg" "Another beep"
+sound Bell "@WORK@/Example.materials/beep.ogg"
+sound "@WORK@/Example.materials/beep.ogg"
+data 1 "@WORK@/Example.materials/data.txt" type TEXT
+data Numbers "@WORK@/Example.materials/data.txt" type BINA
+this is not a command
+palette 16 bit
+resolution 640x480
+release file "@WORK@/Example.materials/missing.pdf"
+auxiliary "@WORK@/Example.materials/notes.txt" "Notes" "--"
+auxiliary "@WORK@/Example.materials/mini" "Mini site" "--"
+placeholder [IFID] = "ABCDEF01-2345-4678-89AB-CDEF01234567"
+placeholder [TITLE] = "Broken"
+placeholder [AUTHOR] = "Nobody"
+placeholder [COVER] = "cannot be set"
+status instruction ||<a href="source:story.ni#line1">here</a>||
+status alternative ||Something else||

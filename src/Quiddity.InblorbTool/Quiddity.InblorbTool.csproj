@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>quiddity-inblorb</AssemblyName>
+    <RootNamespace>Quiddity.InblorbTool</RootNamespace>
+    <Description>Port of the inblorb tool of Inform 7: packaging a story file as a Blorb, and releasing a website, interpreter and other material along with it.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+  </ItemGroup>
+
+</Project>

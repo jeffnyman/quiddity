@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="knot-root" xmlns="http://www.logicalshift.org.uk/IF/Skein">
+    <generator>Hand-written</generator>
+    <activeNode nodeId="knot-root"/>
+    <item nodeId="knot-root">
+        <command xml:space="preserve">- start -</command>
+        <result xml:space="preserve"></result>
+        <commentary xml:space="preserve"></commentary>
+        <played>YES</played>
+        <changed>NO</changed>
+        <temporary score="0">NO</temporary>
+        <children>
+            <child nodeId="knot-a"/>
+            <child nodeId="knot-b"/>
+            <child nodeId="knot-c"/>
+        </children>
+    </item>
+    <item nodeId="knot-a">
+        <command xml:space="preserve">up</command>
+        <annotation xml:space="preserve">*** Climb &amp; look</annotation>
+        <children>
+            <child nodeId="knot-a1"/>
+            <child nodeId="knot-a2"/>
+        </children>
+    </item>
+    <item nodeId="knot-a1">
+        <command xml:space="preserve">look</command>
+        <annotation xml:space="preserve">***</annotation>
+        <children>
+            <child nodeId="knot-a1x"/>
+        </children>
+    </item>
+    <item nodeId="knot-a1x">
+        <command xml:space="preserve">wait</command>
+        <annotation xml:space="preserve">*** the end &lt;really&gt;</annotation>
+    </item>
+    <item nodeId="knot-a2">
+        <command xml:space="preserve">down</command>
+        <children>
+            <child nodeId="knot-a2x"/>
+            <child nodeId="knot-a2y"/>
+        </children>
+    </item>
+    <item nodeId="knot-a2x">
+        <command xml:space="preserve">x lamp</command>
+        <annotation xml:space="preserve">*** lamp</annotation>
+    </item>
+    <item nodeId="knot-a2y">
+        <command xml:space="preserve">take lamp</command>
+        <annotation xml:space="preserve">*** got it</annotation>
+    </item>
+    <item nodeId="knot-b">
+        <command xml:space="preserve">jump</command>
+    </item>
+    <item nodeId="knot-c">
+        <command xml:space="preserve">x &quot;lamp&quot;</command>
+        <annotation xml:space="preserve">*** quoted</annotation>
+    </item>
+</Skein>
