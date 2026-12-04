@@ -24,6 +24,8 @@ Each upstream tool has a Quiddity counterpart under its own name: `quiddity` (fo
 
 Prebuilt copies of `quiddity-inbuild`, for Windows, Linux (x64 and ARM64) and macOS (Apple Silicon), are attached to each [release](https://github.com/jeffnyman/quiddity/releases). Each is a native executable, needing no .NET installation, with Inform's resources and compiled kits beside it: unpack it and run `quiddity-inbuild` as below. `tools/package.sh` makes one for the platform it runs on.
 
+The executables are not signed, so the system may hold back a downloaded copy. On macOS, run `xattr -dr com.apple.quarantine .` in the unpacked folder before running `quiddity-inbuild`. On Windows, SmartScreen may warn about it; `Get-ChildItem -Recurse | Unblock-File`, in PowerShell in the unpacked folder, clears the mark of the download. The `README.txt` in each copy says the same.
+
 ### Trying It Out
 
 With the .NET 10 SDK, build the tools from the root of this repository:
