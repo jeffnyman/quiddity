@@ -211,7 +211,8 @@ internal static class Staging
         return Utf8(stdout) + "--- stderr\n" + Utf8(stderr) + "--- exit " + code + "\n";
     }
 
-    private static readonly object WorkingDirectoryLock = new();
+    /// <summary>Held by any run which sets the working directory, which belongs to the whole process.</summary>
+    public static readonly object WorkingDirectoryLock = new();
 
     /// <summary>
     /// The options upstream's recipe gives <c>inform7</c>, less the project and any

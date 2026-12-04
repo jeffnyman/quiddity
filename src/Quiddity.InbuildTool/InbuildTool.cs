@@ -111,6 +111,9 @@ public sealed class InbuildTool
     private Pathname? pathToInbuild;
     private int inbuildTask = InspectTtask;
     private Pathname? pathToTools;
+
+    /// <summary>Quiddity's: called on the runner of the other tools, when they run within this process.</summary>
+    private Action<InProcessTools>? configureTools;
     private bool dryRunMode;
     private bool buildTraceMode;
     private bool confirmed;
@@ -160,14 +163,15 @@ public sealed class InbuildTool
     /// <paramref name="f"/>'s streams, and returns the exit code. The tool expects to be
     /// installed at <paramref name="pathToInbuild"/>: by default, as upstream, where the
     /// executable is, or the <c>INBUILD_PATH</c> environment variable, or <c>inbuild</c>.
-    /// It finds its own Preform grammar at <c>Tangled/Syntax.preform</c> there, and the
-    /// other tools beside it, at <c>../inter/Tangled/inter</c> and so on, unless
-    /// <c>-tools</c> is given.
+    /// It finds its own Preform grammar at <c>Tangled/Syntax.preform</c> there. The other
+    /// tools a build needs are run as shell commands from <c>-tools</c> if that is given,
+    /// and otherwise within this process (see <see cref="InProcessTools"/>), which
+    /// <paramref name="configureTools"/> may then adjust.
     /// </summary>
     public static int Run(FoundationModule f, IReadOnlyList<string> args, Pathname? pathToInbuild = null,
-        Action<SupervisorModule>? configure = null)
+        Action<SupervisorModule>? configure = null, Action<InProcessTools>? configureTools = null)
     {
-        var tool = new InbuildTool(f, pathToInbuild);
+        var tool = new InbuildTool(f, pathToInbuild) { configureTools = configureTools };
         int code;
         try
         {
@@ -301,7 +305,13 @@ public sealed class InbuildTool
         var use = Methodology();
         BuildMethodology BM;
         if (pathToTools is not null) BM = BuildMethodologies.New(pathToTools, false, use);
-        else BM = BuildMethodologies.New(Pathnames.Up(pathToInbuild), true, use);
+        else
+        {
+            BM = BuildMethodologies.New(Pathnames.Up(pathToInbuild), true, use);
+            // Quiddity: without -tools, the other tools are run within this process
+            var inProcess = new InProcessTools(f, BM);
+            configureTools?.Invoke(inProcess);
+        }
         if (buildTraceMode) IncrementalBuild.EnableTrace(s);
         JsonValue? obj = null;
         if (jsonFileFormat) obj = Json.NewObject();

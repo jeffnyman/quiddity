@@ -6,7 +6,7 @@ The aim is a compiler that produces exactly the same output as Inform 7, built a
 
 ## Status
 
-Early. The work proceeds in three phases:
+The work proceeds in three phases:
 
 1. **Extraction.** Capture the C source that Inform's literate-programming tools generate, so the reference compiler can be built without them.
 2. **Modular C.** Split that C into per-module files, giving a reference build that can be instrumented and compared against layer by layer.
@@ -14,7 +14,20 @@ Early. The work proceeds in three phases:
 
 The scope covers the full command-line path from source text to a released story file: compiling (`inform7`, `inter`, `inbuild`), assembling (Inform 6), and packaging (`inblorb`).
 
-Phases 1 and 2 are complete (`upstream/` and `oracle/`). Phase 3 has begun with the `foundation` module; the porting order is set out in [docs/architecture/module-graph.md](docs/architecture/module-graph.md).
+Phases 1 and 2 are complete (`upstream/` and `oracle/`). Phase 3 has ported every module and tool, in the order set out in [docs/architecture/module-graph.md](docs/architecture/module-graph.md). Against upstream's own test corpus, the compiler's problem messages, Inter, Inform 6, index and documentation output, Inform 6's story files, and inblorb's Blorb files are all byte-identical to the reference build's.
+
+## Using the Tools
+
+Each upstream tool has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take upstream's command-line options.
+
+To go from source text to a story file in one step, run `quiddity-inbuild` from a directory holding the compiler's resources at `inform7/Internal`, as upstream's tools expect. Make that directory as `upstream/stage.sh` does: copy `upstream/Internal`, then add the English grammar, `upstream/src/inform7/Syntax.preform`, as `Extensions/Graham Nelson/English Language.i7xd/Materials/Languages/English/Syntax.preform` within it. Then:
+
+```sh
+quiddity-inbuild -internal inform7/Internal -build -project Story.inform
+quiddity-inbuild -internal inform7/Internal -release -build -project Story.inform
+```
+
+The first builds any kits that are out of date, compiles the project to Inform 6, and compiles that to `Build/output.ulx` (or `.z8`, with `-format=Inform6/16`). The second also packages a Blorb file, `Build/output.gblorb`, and releases whatever the source asks for into the materials folder. Each tool runs within the one process. As with upstream's `inbuild`, the Blorb file is not copied into the release folder: inblorb leaves that to the Inform application. So a release along with an in-browser interpreter, which needs the Blorb there, fails.
 
 ## Building
 
