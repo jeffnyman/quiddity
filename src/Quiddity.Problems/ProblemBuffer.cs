@@ -271,6 +271,91 @@ public static class ProblemBuffer
         else f.WriteTo(output, "\n");
     }
 
+    /// <summary>
+    /// Quiddity's own: the buffer as plain text, as <see cref="OutputProblemBufferTo"/>
+    /// writes it to the console but without its arrow, indentation or wrapping, and with a
+    /// line break for each paragraph break, which the console drops; and the source
+    /// references in it.
+    /// </summary>
+    public static (string Text, List<ProblemSourceReference> References) PlainText(ProblemsModule m)
+    {
+        var pbuff = m.Pbuff;
+        var len = Str.Len(pbuff);
+        var text = new System.Text.StringBuilder();
+        var references = new List<ProblemSourceReference>();
+        var i = 0;
+        foreach (var arrow in new[] { ">++++>", ">+++>", ">--->", ">-->", ">++>" })
+            if (Str.IncludesWideStringAt(pbuff, arrow, 0))
+            {
+                i = arrow.Length;
+                break;
+            }
+        // Paragraph breaks, which the console drops, are line breaks
+        var pendingSpace = false;
+        var pendingBreak = false;
+        void Put(string s)
+        {
+            if (text.Length > 0)
+            {
+                if (pendingBreak) text.Append('\n');
+                else if (pendingSpace) text.Append(' ');
+            }
+            pendingSpace = pendingBreak = false;
+            text.Append(s);
+        }
+        string Field(ref int j)
+        {
+            var field = new System.Text.StringBuilder();
+            while (++j < len && Str.GetAt(pbuff, j) != Html.SourceRefChar) field.Append(Character(Str.GetAt(pbuff, j)));
+            return field.ToString();
+        }
+        for (; i < len; i++)
+        {
+            var c = Str.GetAt(pbuff, i);
+            // As on the console, protected markup is for the HTML report only
+            if (c == ProtectedLtChar)
+            {
+                while (i < len && Str.GetAt(pbuff, i) != ProtectedGtChar) i++;
+                continue;
+            }
+            if (c == '<' && IsStrippedTag(pbuff, i))
+            {
+                while (i < len && Str.GetAt(pbuff, i) != '>') i++;
+                continue;
+            }
+            if (c == Html.SourceRefChar)
+            {
+                var description = Field(ref i);
+                var file = Field(ref i);
+                var line = Field(ref i);
+                Put("(" + description + ", line " + line + ")");
+                references.Add(new ProblemSourceReference(description, file,
+                    int.TryParse(line, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var n) ? n : 0));
+            }
+            else if (c == Html.ForceNewParaChar)
+            {
+                pendingBreak = true;
+            }
+            else if (Characters.IsWhitespace(c))
+            {
+                pendingSpace = true;
+            }
+            else
+            {
+                Put(Character(c));
+            }
+        }
+        return (text.ToString(), references);
+    }
+
+    private static string Character(uint c) => c switch
+    {
+        ProtectedLtChar => "<",
+        ProtectedGtChar => ">",
+        ProtectedQuotChar => "\"",
+        _ => char.ConvertFromUtf32((int)c),
+    };
+
     private static bool IsStrippedTag(TextStream? pbuff, int i)
     {
         foreach (var tag in StrippedTags)

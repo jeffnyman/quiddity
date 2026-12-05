@@ -17,6 +17,14 @@ public class CompilationResult
     /// </summary>
     public required string Output { get; init; }
 
+    /// <summary>
+    /// The problems and warnings the compiler issued, in order: the same as are printed in
+    /// <see cref="Output"/>, with the places in the source they refer to. Empty if the
+    /// compiler issued none, though a run can still fail for other reasons, such as a
+    /// missing extension reported as an error.
+    /// </summary>
+    public IReadOnlyList<Problem> Problems { get; init; } = [];
+
     /// <summary>The Inform 6 code generated (the project's <c>Build/auto.inf</c>), if the source text was translated.</summary>
     public string? InformSix { get; init; }
 

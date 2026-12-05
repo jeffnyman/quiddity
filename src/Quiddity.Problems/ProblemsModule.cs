@@ -212,6 +212,19 @@ public sealed class ProblemsModule
     /// character is written as it is.
     /// </summary>
     public Action<TextStream?, uint>? HtmlEmitter { get; set; }
+
+    /// <summary>
+    /// Quiddity's own: called with each problem or warning as it is issued, and with each
+    /// part which continues one, unless problems are redirected to a stream. Upstream has
+    /// no equivalent; what is printed is unchanged.
+    /// </summary>
+    public Action<IssuedProblem>? ProblemIssued { get; set; }
+
+    /// <summary>Whether the problem being issued continues the one before (begun with asterisks).</summary>
+    internal bool IssuingContinuation { get; set; }
+
+    /// <summary>The sigil of the problem being issued, for <see cref="ProblemIssued"/>, until it is reported.</summary>
+    internal string? SigilForReport { get; set; }
 }
 
 /// <summary>

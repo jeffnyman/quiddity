@@ -31,8 +31,10 @@ public static class InformTool
     /// <paramref name="f"/>'s streams, and returns the exit code. Without <c>-internal</c>,
     /// the tool looks for its resources at <c>Internal</c> in its installation, which is
     /// <paramref name="pathToInform7"/> if given, and otherwise as upstream finds it.
+    /// <paramref name="configure"/>, if given, is called on the compilation before it starts.
     /// </summary>
-    public static int Run(FoundationModule f, IReadOnlyList<string> args, Pathname? pathToInform7 = null)
+    public static int Run(FoundationModule f, IReadOnlyList<string> args, Pathname? pathToInform7 = null,
+        Action<CompilerModule>? configure = null)
     {
         // Upstream's parsing recurses deeply on long or very ambiguous text (it relies on
         // the C stack of its platform, 8 MB on the reference's), and .NET frames are larger,
@@ -43,7 +45,7 @@ public static class InformTool
         {
             try
             {
-                code = RunOnThisThread(f, args, pathToInform7);
+                code = RunOnThisThread(f, args, pathToInform7, configure);
             }
             catch (Exception e)
             {
@@ -59,10 +61,12 @@ public static class InformTool
     /// <summary>The stack size of the thread a run is made on: 1 GB, reserved but committed only as used.</summary>
     public const int CompilerStackSize = 1 << 30;
 
-    private static int RunOnThisThread(FoundationModule f, IReadOnlyList<string> args, Pathname? pathToInform7)
+    private static int RunOnThisThread(FoundationModule f, IReadOnlyList<string> args, Pathname? pathToInform7,
+        Action<CompilerModule>? configure)
     {
         if (pathToInform7 is not null) f.InstallationPathOverride = pathToInform7;
         var cm = new CompilerModule { Foundation = f };
+        configure?.Invoke(cm);
         int code;
         try
         {

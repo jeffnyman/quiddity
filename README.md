@@ -99,6 +99,13 @@ var built = context.Build(Story.FromProject("Hello.inform"));
 if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
 ```
 
+Each problem in the source text also comes back as a record, with the places it refers to:
+
+```csharp
+foreach (var problem in compiled.Problems)
+    Console.WriteLine($"{problem.Location?.File}:{problem.Location?.Line}: {problem.Code}: {problem.Message}");
+```
+
 A story is a project on disk or source text alone. Inform's resources are found at `Internal` beside the running program, unless `CompilationOptions.InternalDirectory` says otherwise; a project in this repository gets a copy there, as `quiddity-inbuild` does, by setting the MSBuild property `QuiddityInstallsResources` to `true`. A context can be used from several threads at once, and each run can have its own `WorkingDirectory`.
 
 ## Building

@@ -71,7 +71,7 @@ public static class Startup
         cm.Linguistics = new LinguisticsModule(cm.Lexicon, cm.Inflections, linguisticsNts, VerbalCertaintyAnnot);
         cm.Kinds = new KindsModule(cm.Linguistics, kindsNts);
         cm.Calculus = new CalculusModule(cm.Kinds, calculusNts, SubjectTermAnnot, ifModulePresent: true);
-        cm.Problems = new ProblemsModule(cm.Words, cm.Syntax, ProblemFallsUnderAnnot);
+        cm.Problems = new ProblemsModule(cm.Words, cm.Syntax, ProblemFallsUnderAnnot) { ProblemIssued = cm.ProblemIssued };
         // The arch module holds the compiler features, which the core module starts with.
         cm.Arch = new ArchModule(f);
         // Upstream's dialogue feature is activated by Dialogue::start when the if module is present.
