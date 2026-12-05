@@ -214,7 +214,7 @@ public static class BinaryFiles
     /// <summary>The size of a file in bytes, or -1 if it cannot be opened.</summary>
     public static long Size(FoundationModule f, Filename file)
     {
-        var testFile = TryToOpenForReading(file);
+        var testFile = TryToOpenForReading(f, file);
         if (testFile is null) return -1;
         using (testFile)
         {
@@ -225,23 +225,23 @@ public static class BinaryFiles
 
     public static BinaryFile OpenForReading(FoundationModule f, Filename file)
     {
-        var handle = TryToOpenForReading(file);
+        var handle = TryToOpenForReading(f, file);
         if (handle is null) f.Errors.FatalWithFile("unable to read file", file);
         return handle!;
     }
 
-    public static BinaryFile? TryToOpenForReading(Filename file) =>
-        Filenames.OpenForReading(file) is { } stream ? new BinaryFile(stream) : null;
+    public static BinaryFile? TryToOpenForReading(FoundationModule f, Filename file) =>
+        Filenames.OpenForReading(f, file) is { } stream ? new BinaryFile(stream) : null;
 
     public static BinaryFile OpenForWriting(FoundationModule f, Filename file)
     {
-        var handle = TryToOpenForWriting(file);
+        var handle = TryToOpenForWriting(f, file);
         if (handle is null) f.Errors.FatalWithFile("unable to write file", file);
         return handle!;
     }
 
-    public static BinaryFile? TryToOpenForWriting(Filename file) =>
-        Filenames.OpenForWriting(file) is { } stream ? new BinaryFile(stream) : null;
+    public static BinaryFile? TryToOpenForWriting(FoundationModule f, Filename file) =>
+        Filenames.OpenForWriting(f, file) is { } stream ? new BinaryFile(stream) : null;
 
     public static void Close(BinaryFile handle) => handle.Dispose();
 
@@ -253,13 +253,13 @@ public static class BinaryFiles
     {
         if (from is null || to is null) f.Errors.Fatal("files confused in copier");
 
-        var fromFile = TryToOpenForReading(from!);
+        var fromFile = TryToOpenForReading(f, from!);
         if (fromFile is null)
         {
             if (!suppressError) f.Errors.FatalWithFile("unable to read file", from);
             return -1;
         }
-        var toFile = TryToOpenForWriting(to!);
+        var toFile = TryToOpenForWriting(f, to!);
         if (toFile is null)
         {
             fromFile.Dispose();
@@ -282,7 +282,7 @@ public static class BinaryFiles
     }
 
     /// <summary>Deletes a file, returning 0 on success and nonzero on failure, as C's <c>remove</c> does.</summary>
-    public static int Delete(Filename victim) => Platform.DeleteFile(victim.ToString());
+    public static int Delete(FoundationModule f, Filename victim) => Platform.DeleteFile(f.HostPath(victim));
 
     // ------------------------------------------------------------------------
     // MD5 hash computation

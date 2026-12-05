@@ -257,11 +257,11 @@ public static class Filenames
     /// Opens a file for reading, or returns null if it cannot be opened. As with C's
     /// <c>fopen</c>, other handles on the file, for reading or writing, are allowed.
     /// </summary>
-    public static FileStream? OpenForReading(Filename f)
+    public static FileStream? OpenForReading(FoundationModule foundation, Filename f)
     {
         try
         {
-            return new FileStream(f.ToString(), FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            return new FileStream(foundation.HostPath(f), FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
@@ -270,7 +270,7 @@ public static class Filenames
     }
 
     /// <summary>Opens a file for reading, matching the leafname and its directory case-insensitively if need be.</summary>
-    public static FileStream? OpenForReadingCaseless(Filename f) => CIFilingSystem.Open(f.ToString());
+    public static FileStream? OpenForReadingCaseless(FoundationModule foundation, Filename f) => CIFilingSystem.Open(foundation, f.ToString());
 
     /// <summary>
     /// Opens a file for writing (truncating it), or for appending; null if it cannot be
@@ -278,11 +278,11 @@ public static class Filenames
     /// relies on this, for instance when generating binary Inter to a file which the
     /// pipeline has also opened as a text stream.
     /// </summary>
-    public static FileStream? OpenForWriting(Filename f, bool append = false)
+    public static FileStream? OpenForWriting(FoundationModule foundation, Filename f, bool append = false)
     {
         try
         {
-            return new FileStream(f.ToString(), append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
+            return new FileStream(foundation.HostPath(f), append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
@@ -297,21 +297,23 @@ public static class Filenames
         ReferenceEquals(f1, f2) || Str.EqInsensitive(ToText(f1), ToText(f2));
 
     /// <summary>The modification time in seconds since 1970, or <see cref="Platform.NeverTime"/>.</summary>
-    public static long Timestamp(Filename f) => Platform.Timestamp(f.ToString());
+    public static long Timestamp(FoundationModule foundation, Filename f) => Platform.Timestamp(foundation.HostPath(f));
 
-    public static int Size(Filename f) => unchecked((int)Platform.Size(f.ToString()));
+    public static int Size(FoundationModule foundation, Filename f) => unchecked((int)Platform.Size(foundation.HostPath(f)));
 
     /// <summary>Renames a file in place; on success the leafname of <paramref name="f"/> changes to match.</summary>
-    public static bool Rename(Filename f, TextStream newName)
+    public static bool Rename(FoundationModule foundation, Filename f, TextStream newName)
     {
         if (Str.Eq(f.Leafname, newName)) return true;
         var g = In(Up(f), newName);
-        var rv = Platform.RenameFile(f.ToString(), g.ToString());
+        var rv = Platform.RenameFile(foundation.HostPath(f), foundation.HostPath(g));
         if (rv) Str.Copy(f.Leafname, newName);
         return rv;
     }
 
-    public static void CopyFile(Filename from, Filename to) => Platform.CopyFile(from.ToString(), to.ToString());
+    public static void CopyFile(FoundationModule foundation, Filename from, Filename to) =>
+        Platform.CopyFile(foundation.HostPath(from), foundation.HostPath(to));
 
-    public static bool MoveFile(Filename from, Filename to) => Platform.RenameFile(from.ToString(), to.ToString());
+    public static bool MoveFile(FoundationModule foundation, Filename from, Filename to) =>
+        Platform.RenameFile(foundation.HostPath(from), foundation.HostPath(to));
 }

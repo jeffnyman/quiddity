@@ -65,7 +65,7 @@ public static partial class ResourceFinder
 
     public static Filename? IfPresent(CompilerModule cm, Filename? F)
     {
-        using var handle = Filenames.OpenForReading(F!);
+        using var handle = Filenames.OpenForReading(cm.Foundation, F!);
         if (handle is null) return null;
         return F;
     }

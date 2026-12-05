@@ -730,7 +730,7 @@ public sealed class InCSupport(LiterateModule lit)
         {
             var p = lit.WebStructure.TangledFolder(w);
             var syntax = Filenames.In(p, Str.Literal("Syntax.preform"));
-            var output = Streams.OpenToFile(syntax, TextEncoding.IsoLatin1);
+            var output = Streams.OpenToFile(F, syntax, TextEncoding.IsoLatin1);
             if (output is null)
                 F.Errors.FatalWithFile("unable to write Preform file", syntax);
             F.WriteTo(F.StdOut, "Writing Preform syntax to: %/f\n", syntax);

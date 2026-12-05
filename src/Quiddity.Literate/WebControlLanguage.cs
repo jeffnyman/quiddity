@@ -476,7 +476,7 @@ public sealed class Wcl(LiterateModule lit)
     {
         var presumption = MiscellanyType;
         var f = Filenames.In(rp, Str.Literal("resources.inweb"));
-        if (TextFiles.Exists(f)) MergeFile(f, presumption, m, flag);
+        if (TextFiles.Exists(F, f)) MergeFile(f, presumption, m, flag);
         var p = Pathnames.Down(rp, Str.Literal("Inweb"));
         MergeDirectory(p, presumption, m, flag);
         presumption = LanguageType;
@@ -498,7 +498,7 @@ public sealed class Wcl(LiterateModule lit)
 
     private void MergeDirectory(Pathname p, int presumption, WclDeclaration m, bool flag)
     {
-        foreach (var leafname in Directories.Listing(p))
+        foreach (var leafname in Directories.Listing(F, p))
             if (Platform.IsFolderSeparator(Str.GetLastChar(leafname)) == false)
                 MergeFile(Filenames.In(p, leafname), presumption, m, flag);
     }
@@ -575,7 +575,7 @@ public sealed class Wcl(LiterateModule lit)
     {
         Filename? wclFile = null;
         Pathname? webDirectory = null;
-        if ((f is not null) && TextFiles.Exists(f))
+        if ((f is not null) && TextFiles.Exists(F, f))
         {
             if (ContentsPageFile(f))
             {
@@ -587,9 +587,9 @@ public sealed class Wcl(LiterateModule lit)
         {
             webDirectory = p;
             wclFile = Filenames.In(p, Str.Literal("Contents.w"));
-            if (TextFiles.Exists(wclFile) == false)
+            if (TextFiles.Exists(F, wclFile) == false)
                 wclFile = Filenames.In(p, Str.Literal("Contents.inweb"));
-            if (TextFiles.Exists(wclFile) == false)
+            if (TextFiles.Exists(F, wclFile) == false)
                 wclFile = Filenames.In(p, Str.Literal("Contents.inwebc"));
         }
         else

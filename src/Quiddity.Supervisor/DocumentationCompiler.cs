@@ -325,7 +325,7 @@ public static class DocumentationCompiler
     public static void AddImages(CompiledDocumentation cd, Pathname figures, TextStream? prefix)
     {
         var f = cd.Supervisor.Foundation;
-        var L = Directories.Listing(figures);
+        var L = Directories.Listing(cd.Supervisor.Foundation, figures);
         foreach (var entry in L)
         {
             if (!Platform.IsFolderSeparator(Str.GetLastChar(entry)))
@@ -394,7 +394,7 @@ public static class DocumentationCompiler
         {
             CdSourceFile? documentationMdCdsf = null;
             // Find the possible Markdown source files:
-            var L = Directories.Listing(P);
+            var L = Directories.Listing(s.Foundation, P);
             foreach (var entry in L)
             {
                 if (!Platform.IsFolderSeparator(Str.GetLastChar(entry)))
@@ -415,11 +415,11 @@ public static class DocumentationCompiler
             }
             // Read the contents and sitemap files, if they exist:
             var layoutFile = Filenames.In(P, Str.Literal("contents.txt"));
-            if (TextFiles.Exists(layoutFile))
+            if (TextFiles.Exists(s.Foundation, layoutFile))
                 TextFiles.Read(f, layoutFile, false, "can't open contents file", true, ReadContentsHelper, null, cd);
             else if (documentationMdCdsf is not null) documentationMdCdsf.Used = 1;
             sitemap ??= Filenames.In(P, Str.Literal("sitemap.txt"));
-            if (TextFiles.Exists(sitemap))
+            if (TextFiles.Exists(s.Foundation, sitemap))
                 TextFiles.Read(f, sitemap, false, "can't open sitemap file", true, ReadSitemapHelper, null, cd);
             AddImages(cd, Pathnames.Down(P, Str.Literal("Images")), cd.ImagesUrl);
         }
@@ -743,7 +743,7 @@ public static class DocumentationCompiler
         var idealLeafname = Str.New();
         cd.Supervisor.Foundation.WriteTo(idealLeafname, "%S-I.txt", stc.ShortName);
         var IF = Filenames.In(Filenames.Up(F), idealLeafname);
-        if (TextFiles.Exists(IF)) stc.IdealTranscript = IF;
+        if (TextFiles.Exists(cd.Supervisor.Foundation, IF)) stc.IdealTranscript = IF;
         cd.Cases.Add(stc);
         return stc;
     }
@@ -761,7 +761,7 @@ public static class DocumentationCompiler
 
     private static void ScanForExamples(CompiledDocumentation cd, Pathname EP, bool egs)
     {
-        var D = Directories.Open(EP);
+        var D = Directories.Open(cd.Supervisor.Foundation, EP);
         if (D is null) return;
         // Upstream takes the entries in the order the file system lists them, which
         // decides the order of the examples, and so the numbering of those not placed

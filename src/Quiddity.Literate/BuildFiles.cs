@@ -27,7 +27,7 @@ public sealed class BuildFiles(LiterateModule lit)
         else if (ws.Declaration!.AssociatedPath is not null) p = ws.Declaration.AssociatedPath;
         else if (ws.Declaration.AssociatedFile is not null) p = Filenames.Up(ws.Declaration.AssociatedFile);
         var f = Filenames.In(p, Str.Literal("build.txt"));
-        if (TextFiles.Exists(f)) return f;
+        if (TextFiles.Exists(F, f)) return f;
         if (creating) { New(f); return f; }
         return null;
     }
@@ -57,7 +57,7 @@ public sealed class BuildFiles(LiterateModule lit)
 
     public void Write(BuildFileData bfd, Filename f)
     {
-        var output = Streams.OpenToFile(f, TextEncoding.Utf8);
+        var output = Streams.OpenToFile(F, f, TextEncoding.Utf8);
         if (output is null)
         {
             F.Errors.FatalWithFile("can't write build file", f);

@@ -69,11 +69,10 @@ public static class TextFiles
     public static Filename? GetFilename(TextFilePosition? tfp) => tfp?.TextFileFilename;
 
     /// <summary>Whether a file (not a directory) exists at this filename.</summary>
-    public static bool Exists(Filename f)
+    public static bool Exists(FoundationModule foundation, Filename f)
     {
-        var path = f.ToString();
-        if (Platform.DirectoryExists(path)) return false;
-        using var handle = Filenames.OpenForReading(f);
+        if (Platform.DirectoryExists(foundation.HostPath(f))) return false;
+        using var handle = Filenames.OpenForReading(foundation, f);
         return handle is not null;
     }
 
@@ -86,7 +85,7 @@ public static class TextFiles
         Action<TextStream, TextFilePosition, TState> iterator, TextFilePosition? startAt, TState state)
     {
         byte[] contents;
-        using (var handle = Filenames.OpenForReading(file))
+        using (var handle = Filenames.OpenForReading(f, file))
         {
             if (handle is null)
             {

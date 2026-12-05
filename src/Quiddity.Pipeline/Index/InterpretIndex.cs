@@ -117,7 +117,7 @@ public static class InterpretIndex
         int sub, IndexSession session)
     {
         var F = IndexLocations.Filename(session.Module, indexLeaf, sub);
-        var IF = Streams.OpenToFile(F, TextEncoding.Utf8);
+        var IF = Streams.OpenToFile(session.Module.Foundation, F, TextEncoding.Utf8);
         if (IF is null) session.Module.Fatal("Can't open index file", "can't open index file", F);
         session.HtmlModule.InformPages.Header(IF, title, InstalledFiles.JavascriptForStandardPagesIres, page);
         IndexUtilities.ClearPageData(session);

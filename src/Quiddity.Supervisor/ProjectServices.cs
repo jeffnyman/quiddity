@@ -102,7 +102,7 @@ public static class Projects
         proj.PrimarySource = null;
         ScanBibliographicData(proj);
         var F = Filenames.In(M, Str.Literal("project_metadata.json"));
-        if (TextFiles.Exists(F))
+        if (TextFiles.Exists(s.Foundation, F))
         {
             JsonMetadata.ReadMetadataFile(C, F, null, null);
             if (C.MetadataRecord is not null)
@@ -206,9 +206,9 @@ public static class Projects
         if (writeLegal)
             Json.ChangeObject(C.MetadataRecord, Str.Literal("rights"), Licences.ToJson(C.Licence));
         var F = Filenames.In(MaterialsPath(proj), Str.Literal("project_metadata.json"));
-        if (TextFiles.Exists(F))
+        if (TextFiles.Exists(proj.AsCopy.Supervisor.Foundation, F))
         {
-            var OUT = Streams.OpenToFile(F, TextEncoding.Utf8);
+            var OUT = Streams.OpenToFile(proj.AsCopy.Supervisor.Foundation, F, TextEncoding.Utf8);
             if (OUT is null)
             {
                 MetadataError(C, "extension metadata file 'project_metadata.json' was missing " +
@@ -1080,7 +1080,7 @@ public static class Projects
         foreach (var N in L)
         {
             var F = N.AsFile;
-            using var fs = F is null ? null : Filenames.OpenForReadingCaseless(F);
+            using var fs = F is null ? null : Filenames.OpenForReadingCaseless(proj.AsCopy.Supervisor.Foundation, F);
             if (fs is null) break; // no source means no bibliographic data
             using var ms = new MemoryStream();
             fs.CopyTo(ms);

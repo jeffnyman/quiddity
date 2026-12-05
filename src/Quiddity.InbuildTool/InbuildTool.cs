@@ -333,7 +333,7 @@ public sealed class InbuildTool
             ValidateJson(obj);
             if (jsonFileToOutput is not null)
             {
-                var J = Streams.OpenToFile(jsonFileToOutput, TextEncoding.Utf8);
+                var J = Streams.OpenToFile(f, jsonFileToOutput, TextEncoding.Utf8);
                 if (J is null)
                     f.Errors.FatalWithFile("unable to open JSON file for output: %f", jsonFileToOutput);
                 Json.Encode(J, obj);
@@ -445,7 +445,7 @@ public sealed class InbuildTool
 
     private void AddDirectoryContentsTargets(Pathname? P)
     {
-        var L = Directories.Listing(P);
+        var L = Directories.Listing(f, P);
         foreach (var entry in L)
         {
             var FILENAME = Str.New();
@@ -495,7 +495,7 @@ public sealed class InbuildTool
         else if (recursive && isFolder)
         {
             var P = Pathnames.FromText(arg);
-            var L = Directories.Listing(P);
+            var L = Directories.Listing(f, P);
             foreach (var entry in L)
             {
                 var FILENAME = Str.New();
@@ -596,7 +596,7 @@ public sealed class InbuildTool
         // Quiddity: without -internal, -tools, or inform7/Internal here, the resources are
         // those installed beside the executable, exactly as if given with -internal
         if (!Supervisor.Supervisor.DashInternalWasUsed(s) && pathToTools is null &&
-            InstalledResources.Fallback() is { } installed)
+            InstalledResources.Fallback(f) is { } installed)
             Supervisor.Supervisor.Option(s, Supervisor.Supervisor.InternalClsw, 0, Pathnames.ToText(installed));
     }
 

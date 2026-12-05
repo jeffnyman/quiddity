@@ -490,7 +490,7 @@ public static class Supervisor
     public static Pathname DefaultInternalPath(SupervisorModule s)
     {
         // Quiddity: without -tools or inform7/Internal here, the copy installed beside the executable
-        if (s.SupervisorToolsLocation is null && InstalledResources.Fallback() is { } installed) return installed;
+        if (s.SupervisorToolsLocation is null && InstalledResources.Fallback(s.Foundation) is { } installed) return installed;
         var P = s.SupervisorToolsLocation;
         P = Pathnames.Down(P, Str.Literal("inform7"));
         P = Pathnames.Down(P, Str.Literal("Internal"));
@@ -534,7 +534,7 @@ public static class Supervisor
         var leaf = Str.New();
         s.Foundation.WriteTo(leaf, "%s-settings.txt", s.Foundation.ProgramName);
         var expertSettings = Filenames.In(materials, leaf);
-        if (TextFiles.Exists(expertSettings))
+        if (TextFiles.Exists(s.Foundation, expertSettings))
         {
             s.Explain(1, "(reading further command-line settings from: %f)\n", expertSettings);
             s.Foundation.CommandLine.AlsoReadFile(expertSettings);

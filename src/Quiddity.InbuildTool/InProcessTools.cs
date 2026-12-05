@@ -80,7 +80,11 @@ public sealed class InProcessTools
     /// <summary>A foundation for a run of a tool, writing to inbuild's streams.</summary>
     private FoundationModule Foundation(ToolIdentity identity)
     {
-        var g = new FoundationModule(f.StdOut, f.StdErr, identity) { PlatformName = f.PlatformName };
+        var g = new FoundationModule(f.StdOut, f.StdErr, identity)
+        {
+            PlatformName = f.PlatformName,
+            WorkingDirectory = f.WorkingDirectory,
+        };
         g.Shell.CommandQuoteCharacter = f.Shell.CommandQuoteCharacter;
         PrepareFoundation?.Invoke(g);
         return g;
@@ -106,6 +110,7 @@ public sealed class InProcessTools
                 using var stdout = new TextStreamSink(f.StdOut);
                 using var stderr = new TextStreamSink(f.StdErr);
                 var compiler = new Inform6Compiler(stdout, stderr);
+                if (f.WorkingDirectory is not null) compiler.WorkingDirectory = f.WorkingDirectory;
                 PrepareInform6?.Invoke(compiler);
                 code = compiler.Run(args);
             }

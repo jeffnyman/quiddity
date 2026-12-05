@@ -135,6 +135,31 @@ public sealed class FoundationModule
     // ------------------------------------------------------------------------
     // Locations
 
+    /// <summary>
+    /// The directory a relative path is taken from when the file system is used, or null
+    /// (the default) for the process's current directory. Paths keep the form they were
+    /// given in, since that can reach the output, and are resolved against this only when
+    /// a file or directory is used: so runs sharing a process can each have their own.
+    /// </summary>
+    public string? WorkingDirectory { get; set; }
+
+    /// <summary>
+    /// The path to give the host's file system for <paramref name="path"/>: resolved
+    /// against <see cref="WorkingDirectory"/> if it is relative. An empty path stays empty,
+    /// naming nothing, as for C's <c>fopen</c>.
+    /// </summary>
+    public string HostPath(string path)
+    {
+        if (WorkingDirectory is null || path.Length == 0 || Path.IsPathFullyQualified(path)) return path;
+        return Path.IsPathRooted(path) ? Path.GetFullPath(path, WorkingDirectory) : Path.Combine(WorkingDirectory, path);
+    }
+
+    /// <summary>The path to give the host's file system for a file.</summary>
+    public string HostPath(Filename file) => HostPath(file.ToString());
+
+    /// <summary>The path to give the host's file system for a directory.</summary>
+    public string HostPath(Pathname? p) => HostPath(Pathnames.ToText(p).ToString());
+
     /// <summary>The user's home directory, from the <c>HOME</c> environment variable.</summary>
     public Pathname? HomePath { get; }
 

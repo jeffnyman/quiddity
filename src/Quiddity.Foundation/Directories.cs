@@ -31,13 +31,13 @@ public sealed class ScanDirectory
 public static class Directories
 {
     /// <summary>Opens a directory for scanning, or returns null if it cannot be opened.</summary>
-    public static ScanDirectory? OpenFrom(TextStream? name)
+    public static ScanDirectory? OpenFrom(FoundationModule foundation, TextStream? name)
     {
-        var entries = Platform.ReadDirectory(name?.ToString() ?? "");
+        var entries = Platform.ReadDirectory(foundation.HostPath(name?.ToString() ?? ""));
         return entries is null ? null : new ScanDirectory(entries);
     }
 
-    public static ScanDirectory? Open(Pathname? p) => OpenFrom(Pathnames.ToText(p));
+    public static ScanDirectory? Open(FoundationModule foundation, Pathname? p) => OpenFrom(foundation, Pathnames.ToText(p));
 
     /// <summary>Reads the next entry: directory names end in <c>/</c>, and dot-files are skipped.</summary>
     public static bool Next(ScanDirectory d, TextStream leafname) => d.Next(leafname);
@@ -46,7 +46,7 @@ public static class Directories
     {
     }
 
-    public static bool Exists(Pathname? p) => Open(p) is not null;
+    public static bool Exists(FoundationModule foundation, Pathname? p) => Open(foundation, p) is not null;
 
     /// <summary>
     /// The contents of a directory, sorted alphabetically but case-insensitively, so
@@ -57,10 +57,10 @@ public static class Directories
     /// unspecified order; here such names are ordered by code point, so the result is
     /// always deterministic.
     /// </remarks>
-    public static List<TextStream> Listing(Pathname? p)
+    public static List<TextStream> Listing(FoundationModule foundation, Pathname? p)
     {
         var listing = new List<TextStream>();
-        var d = Open(p);
+        var d = Open(foundation, p);
         if (d is not null)
         {
             var entry = Str.New();
@@ -79,31 +79,33 @@ public static class Directories
     }
 
     /// <summary>Renames a directory in place; on success the name of <paramref name="p"/> changes to match.</summary>
-    public static bool Rename(Pathname p, TextStream newName)
+    public static bool Rename(FoundationModule foundation, Pathname p, TextStream newName)
     {
         var oldName = Pathnames.DirectoryName(p);
         if (Str.Eq(oldName, newName)) return true;
         var q = Pathnames.Down(Pathnames.Up(p), newName);
-        var rv = Platform.RenameDirectory(p.ToString(), q.ToString());
+        var rv = Platform.RenameDirectory(foundation.HostPath(p), foundation.HostPath(q));
         if (rv) Str.Copy(p.Intermediate, newName);
         return rv;
     }
 
     /// <summary>Deletes files with the given extension (or, if it is empty, any extension) from a directory.</summary>
-    public static int DeleteContents(Pathname? p, TextStream? extension) => DeleteContentsInner(p, extension, false);
+    public static int DeleteContents(FoundationModule foundation, Pathname? p, TextStream? extension) =>
+        DeleteContentsInner(foundation, p, extension, false);
 
-    public static int DeleteContentsRecursively(Pathname? p, TextStream? extension) => DeleteContentsInner(p, extension, true);
+    public static int DeleteContentsRecursively(FoundationModule foundation, Pathname? p, TextStream? extension) =>
+        DeleteContentsInner(foundation, p, extension, true);
 
-    private static int DeleteContentsInner(Pathname? p, TextStream? extension, bool recurse)
+    private static int DeleteContentsInner(FoundationModule foundation, Pathname? p, TextStream? extension, bool recurse)
     {
-        foreach (var entry in Listing(p))
+        foreach (var entry in Listing(foundation, p))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
                 if (recurse)
                 {
                     Str.DeleteLastCharacter(entry);
-                    DeleteContentsInner(Pathnames.Down(p, entry), extension, recurse);
+                    DeleteContentsInner(foundation, Pathnames.Down(p, entry), extension, recurse);
                 }
             }
             else
@@ -112,7 +114,7 @@ public static class Directories
                 var ext = Streams.NewInMemory();
                 Filenames.WriteExtension(ext, f);
                 if ((Str.Len(extension) == 0 && Str.Len(ext) > 0) || Str.Eq(extension, ext))
-                    Platform.DeleteFile(f.ToString());
+                    Platform.DeleteFile(foundation.HostPath(f));
             }
         }
         return 0;
@@ -133,9 +135,13 @@ public static class Directories
 /// </remarks>
 public static class CIFilingSystem
 {
-    public static FileStream? Open(string path)
+    /// <summary>
+    /// Opens the file at <paramref name="path"/>. The path is divided as given; each part is
+    /// resolved against the run's working directory only when the file system is used.
+    /// </summary>
+    public static FileStream? Open(FoundationModule foundation, string path)
     {
-        var handle = TryOpen(path);
+        var handle = TryOpen(foundation.HostPath(path));
         if (handle is not null) return handle;
         if (path.Length < 1) return null;
 
@@ -161,19 +167,19 @@ public static class CIFilingSystem
         if (dirLength > 0) dirLength--;
         var ciExtDirPath = path.Substring(Math.Min(extDirIndex + 1, path.Length), dirLength);
 
-        if (!Directory.Exists(topDirPath)) return null;
+        if (!Directory.Exists(foundation.HostPath(topDirPath))) return null;
         var extDir = topDirPath + Platform.FolderSeparator + ciExtDirPath;
-        if (!Directory.Exists(extDir))
+        if (!Directory.Exists(foundation.HostPath(extDir)))
         {
-            var match = MatchInDirectory(topDirPath, ciExtDirPath);
+            var match = MatchInDirectory(foundation.HostPath(topDirPath), ciExtDirPath);
             if (match is null) return null;
             extDir = topDirPath + Platform.FolderSeparator + match;
-            if (!Directory.Exists(extDir)) return null;
+            if (!Directory.Exists(foundation.HostPath(extDir))) return null;
         }
-        handle = TryOpen(extDir + Platform.FolderSeparator + ciExtName);
+        handle = TryOpen(foundation.HostPath(extDir + Platform.FolderSeparator + ciExtName));
         if (handle is not null) return handle;
-        var leaf = MatchInDirectory(extDir, ciExtName);
-        return leaf is null ? null : TryOpen(extDir + Platform.FolderSeparator + leaf);
+        var leaf = MatchInDirectory(foundation.HostPath(extDir), ciExtName);
+        return leaf is null ? null : TryOpen(foundation.HostPath(extDir + Platform.FolderSeparator + leaf));
     }
 
     private static int LastSeparator(string s, int length)

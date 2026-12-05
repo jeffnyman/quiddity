@@ -79,7 +79,7 @@ public static class ExtensionIndex
                 }
             }
 
-        var OUT = Streams.OpenToFile(F!, TextEncoding.Utf8);
+        var OUT = Streams.OpenToFile(s.Foundation, F!, TextEncoding.Utf8);
         if (OUT is null) return;
         s.Html.InformPages.Header(OUT, Str.Literal("Extensions"), InstalledFiles.JavascriptForOneExtensionIres, null);
 
@@ -339,7 +339,7 @@ public static class ExtensionIndex
         var link = Str.New();
         var URL = Str.New();
         var F = ExtensionWebsite.PageFilename(proj, res.Copy.Edition, -1);
-        if (TextFiles.Exists(F!))
+        if (TextFiles.Exists(s.Foundation, F!))
         {
             f.WriteTo(URL, "%f", ExtensionWebsite.PageFilenameRelativeToMaterials(res.Copy.Edition, -1));
             f.WriteTo(link, "href='inform:/");

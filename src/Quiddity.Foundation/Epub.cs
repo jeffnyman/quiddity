@@ -221,20 +221,20 @@ public sealed class Epub(FoundationModule f)
     /// </summary>
     public Pathname? BeginConstruction(Ebook b, Pathname p, Filename? coverImage)
     {
-        if (!Pathnames.CreateInFileSystem(p)) return null;
+        if (!Pathnames.CreateInFileSystem(f, p)) return null;
 
         var temp = Str.New();
         f.WriteTo(temp, "%S.epub", GetMetadata(b, "title"));
         b.EventualEpub = Filenames.In(p, temp);
 
         var holder = Pathnames.Down(p, Str.Literal("ePub"));
-        if (!Pathnames.CreateInFileSystem(holder)) return null;
+        if (!Pathnames.CreateInFileSystem(f, holder)) return null;
         b.Holder = holder;
 
         WriteMimetypeFile(holder);
         if (!WriteMetaInfDirectory(holder)) return null;
         var oebps = Pathnames.Down(holder, Str.Literal("OEBPS"));
-        if (!Pathnames.CreateInFileSystem(oebps)) return null;
+        if (!Pathnames.CreateInFileSystem(f, oebps)) return null;
         if (coverImage is not null) MakeCoverImagePage(b, oebps, coverImage);
         b.OebpsPath = oebps;
         return oebps;
@@ -243,7 +243,7 @@ public sealed class Epub(FoundationModule f)
     private void WriteMimetypeFile(Pathname holder)
     {
         var mimetype = Filenames.In(holder, Str.Literal("mimetype"));
-        var output = Streams.OpenToFile(mimetype, TextEncoding.IsoLatin1);
+        var output = Streams.OpenToFile(f, mimetype, TextEncoding.IsoLatin1);
         if (output is null) f.Errors.FatalWithFile("unable to open mimetype file for output: %f", mimetype);
         f.WriteTo(output, "application/epub+zip"); // EPUB requires there be no newline here
         Streams.Close(output);
@@ -252,9 +252,9 @@ public sealed class Epub(FoundationModule f)
     private bool WriteMetaInfDirectory(Pathname holder)
     {
         var metaInf = Pathnames.Down(holder, Str.Literal("META-INF"));
-        if (!Pathnames.CreateInFileSystem(metaInf)) return false;
+        if (!Pathnames.CreateInFileSystem(f, metaInf)) return false;
         var container = Filenames.In(metaInf, Str.Literal("container.xml"));
-        var output = Streams.OpenToFile(container, TextEncoding.IsoLatin1);
+        var output = Streams.OpenToFile(f, container, TextEncoding.IsoLatin1);
         if (output is null) f.Errors.FatalWithFile("unable to open container file for output: %f", container);
         f.WriteTo(output, "<?xml version=\"1.0\"?>\n");
         f.WriteTo(output, "<container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\">\n");
@@ -277,7 +277,7 @@ public sealed class Epub(FoundationModule f)
     private void MakeCoverImagePage(Ebook b, Pathname oebps, Filename coverImage)
     {
         var cover = Filenames.In(oebps, Str.Literal("cover.html"));
-        var output = Streams.OpenToFile(cover, TextEncoding.IsoLatin1);
+        var output = Streams.OpenToFile(f, cover, TextEncoding.IsoLatin1);
         if (output is null) f.Errors.FatalWithFile("unable to open cover file for output: %f", cover);
 
         NotePage(b, cover, Str.Literal("Cover"), Str.Literal("cover"));
@@ -336,7 +336,7 @@ public sealed class Epub(FoundationModule f)
     private void WriteOpfFile(Ebook b)
     {
         var content = Filenames.In(b.OebpsPath, Str.Literal("content.opf"));
-        var output = Streams.OpenToFile(content, TextEncoding.Utf8);
+        var output = Streams.OpenToFile(f, content, TextEncoding.Utf8);
         if (output is null) f.Errors.FatalWithFile("unable to open content file for output: %f", content);
 
         f.WriteTo(output, "<?xml version='1.0' encoding='utf-8'?>\n");
@@ -422,7 +422,7 @@ public sealed class Epub(FoundationModule f)
     private void WriteNcxFile(Ebook b)
     {
         var toc = Filenames.In(b.OebpsPath, Str.Literal("toc.ncx"));
-        var output = Streams.OpenToFile(toc, TextEncoding.Utf8);
+        var output = Streams.OpenToFile(f, toc, TextEncoding.Utf8);
         if (output is null) f.Errors.FatalWithFile("unable to open ncx file for output: %f", toc);
 
         f.WriteTo(output, "<?xml version='1.0' encoding='utf-8'?>\n");

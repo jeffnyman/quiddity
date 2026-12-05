@@ -153,7 +153,7 @@ public static class SourceText
         else
         {
             byte[]? contents = null;
-            using (var handle = Filenames.OpenForReading(F))
+            using (var handle = Filenames.OpenForReading(s.Foundation, F))
             {
                 if (handle is not null)
                 {

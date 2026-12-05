@@ -172,7 +172,7 @@ public sealed partial class InblorbTool
     {
         if (from is null || to is null || ReferenceEquals(from, to))
             BlorbFatal("files confused in website maker");
-        COPYTO = Streams.OpenToFile(to!, TextEncoding.Utf8);
+        COPYTO = Streams.OpenToFile(f, to!, TextEncoding.Utf8);
         if (COPYTO is null)
         {
             BlorbError1F("unable to open file to be written for web site", to);

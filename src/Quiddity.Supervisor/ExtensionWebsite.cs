@@ -58,7 +58,7 @@ public static class ExtensionWebsite
     public static Filename? IndexPageFilename(InformProject? proj)
     {
         if (proj is null) InternalErrorException.Raise("no project");
-        var P = PathToSite(proj, false, false);
+        var P = PathToSite(proj!.AsCopy.Supervisor.Foundation, proj, false, false);
         if (P is null) return null;
         return Filenames.In(P, Str.Literal("Extensions.html"));
     }
@@ -66,7 +66,7 @@ public static class ExtensionWebsite
     public static Filename? CutWayForIndexPage(InformProject? proj)
     {
         if (proj is null) InternalErrorException.Raise("no project");
-        var P = PathToSite(proj, false, true);
+        var P = PathToSite(proj!.AsCopy.Supervisor.Foundation, proj, false, true);
         if (P is null) return null;
         return Filenames.In(P, Str.Literal("Extensions.html"));
     }
@@ -75,7 +75,7 @@ public static class ExtensionWebsite
     /// The folder of the website, either as a full path, or relative to the materials
     /// folder; with <paramref name="useMachete"/>, the folders are created as needed.
     /// </summary>
-    public static Pathname? PathToSite(InformProject? proj, bool relative, bool useMachete)
+    public static Pathname? PathToSite(FoundationModule f, InformProject? proj, bool relative, bool useMachete)
     {
         if (relative) useMachete = false;
         Pathname? P = null;
@@ -86,11 +86,11 @@ public static class ExtensionWebsite
             if (P is null) return null;
         }
         P = Pathnames.Down(P, Str.Literal("Extensions"));
-        if (useMachete && !Pathnames.CreateInFileSystem(P)) return null;
+        if (useMachete && !Pathnames.CreateInFileSystem(f, P)) return null;
         P = Pathnames.Down(P, Str.Literal("Reserved"));
-        if (useMachete && !Pathnames.CreateInFileSystem(P)) return null;
+        if (useMachete && !Pathnames.CreateInFileSystem(f, P)) return null;
         P = Pathnames.Down(P, Str.Literal("Documentation"));
-        if (useMachete && !Pathnames.CreateInFileSystem(P)) return null;
+        if (useMachete && !Pathnames.CreateInFileSystem(f, P)) return null;
         return P;
     }
 
@@ -116,12 +116,12 @@ public static class ExtensionWebsite
         var s = edition.Work.Genre!.Supervisor;
         var leaf = Str.New();
         Editions.WriteCanonicalLeaf(s, leaf, edition);
-        var P = PathToSite(proj, relative, useMachete);
+        var P = PathToSite(s.Foundation, proj, relative, useMachete);
         if (P is null) return null;
         P = Pathnames.Down(P, edition.Work.AuthorName);
-        if (useMachete && !Pathnames.CreateInFileSystem(P)) return null;
+        if (useMachete && !Pathnames.CreateInFileSystem(s.Foundation, P)) return null;
         P = Pathnames.Down(P, leaf);
-        if (useMachete && !Pathnames.CreateInFileSystem(P)) return null;
+        if (useMachete && !Pathnames.CreateInFileSystem(s.Foundation, P)) return null;
         Str.Clear(leaf);
         if (egNumber > 0) s.Foundation.WriteTo(leaf, "eg%d.html", egNumber);
         else s.Foundation.WriteTo(leaf, "index.html");
@@ -148,7 +148,7 @@ public static class ExtensionWebsite
             var F = CutWayForPage(proj, edition, -1);
             if (F is null) return;
             var P = Filenames.Up(F);
-            if (!Pathnames.CreateInFileSystem(P)) return;
+            if (!Pathnames.CreateInFileSystem(s.Foundation, P)) return;
             var doc = Extensions.GetDocumentation(E, null);
             var OUT = Str.New();
             if (s.CoreModulePresent)
@@ -194,7 +194,7 @@ public static class ExtensionWebsite
             if (K is null) continue;
             // Create documentation on K:
             var KP = Pathnames.Down(P, req.Work.RawTitle);
-            if (Pathnames.CreateInFileSystem(KP))
+            if (Pathnames.CreateInFileSystem(s.Foundation, KP))
             {
                 var KD = Pathnames.Down(K.AsCopy.LocationIfPath, Str.Literal("Documentation"));
                 CompiledDocumentation? doc = DocumentationCompiler.CompileFromPath(s, KD, null, null);

@@ -19,7 +19,7 @@ public static class RenderEpsMap
         var OUT = FAlt;
         if (FAlt is null)
         {
-            OUT = Streams.OpenToFile(F!, TextEncoding.IsoLatin1);
+            OUT = Streams.OpenToFile(session.Module.Foundation, F!, TextEncoding.IsoLatin1);
             if (OUT is null) session.Module.Fatal("Can't open index file", "can't open index file", F!);
         }
         var fauxSet = Indexing.GetSetOfInstances(session);

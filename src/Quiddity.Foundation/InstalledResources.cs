@@ -19,9 +19,9 @@ public static class InstalledResources
     /// then uses, as upstream's does), and there is an <c>Internal</c> directory beside the
     /// running executable. Otherwise null, and the tool goes on as upstream's does.
     /// </summary>
-    public static Pathname? Fallback()
+    public static Pathname? Fallback(FoundationModule f)
     {
-        if (Directory.Exists(UpstreamDefault)) return null;
+        if (Directory.Exists(f.HostPath(UpstreamDefault))) return null;
         var executable = Platform.WhereAmI();
         if (string.IsNullOrEmpty(executable)) return null;
         var directory = Path.Combine(Path.GetDirectoryName(executable) ?? "", "Internal");

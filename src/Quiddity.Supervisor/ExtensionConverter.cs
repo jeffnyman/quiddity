@@ -27,7 +27,7 @@ public static class ExtensionConverter
         var PExamples = Pathnames.Down(PDocumentation, Str.Literal("Examples"));
 
         // Create the home directory for the extension:
-        if (Directories.Exists(PHome))
+        if (Directories.Exists(s.Foundation, PHome))
         {
             f.WriteTo(OUT, "can't make this into %S because directory '%p' already exists", dirname, PHome);
             return;
@@ -227,7 +227,7 @@ public static class ExtensionConverter
     /// <summary>Creates a directory, or writes bad news.</summary>
     public static bool Mkdir(FoundationModule f, TextStream? OUT, Pathname P)
     {
-        if (!Pathnames.CreateInFileSystem(P))
+        if (!Pathnames.CreateInFileSystem(f, P))
         {
             f.WriteTo(OUT, "unable to create directory '%p'", P);
             return false;
@@ -238,7 +238,7 @@ public static class ExtensionConverter
     /// <summary>Opens a file to write, or writes bad news and returns null.</summary>
     public static TextStream? Fopen(FoundationModule f, TextStream? OUT, Filename F)
     {
-        var S = Streams.OpenToFile(F, TextEncoding.Utf8);
+        var S = Streams.OpenToFile(f, F, TextEncoding.Utf8);
         if (S is null) f.WriteTo(OUT, "unable to create file '%f'", F);
         return S;
     }

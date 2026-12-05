@@ -42,7 +42,7 @@ public sealed class Localisation(HtmlModule h)
     {
         var f = h.Foundation;
         byte[] contents;
-        using (var handle = Filenames.OpenForReading(localisationFile))
+        using (var handle = Filenames.OpenForReading(h.Foundation, localisationFile))
         {
             if (handle is null)
             {

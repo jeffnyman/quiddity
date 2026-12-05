@@ -136,7 +136,7 @@ public static class Preprocessor
         if (file is null) output = f.StdOut;
         else
         {
-            output = Streams.OpenToFile(file, encoding);
+            output = Streams.OpenToFile(f, file, encoding);
             if (output is null) f.Errors.FatalWithFile("unable to write tangled file", file);
         }
         f.WriteTo(output, "%S", header);

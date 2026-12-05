@@ -346,7 +346,7 @@ public static partial class BibliographicData
         m.UuidRead = 1;
         m.UuidText = Str.New();
         var F = Task.UuidFile(cm);
-        var xf = (F is null) ? null : BinaryFiles.TryToOpenForReading(F);
+        var xf = (F is null) ? null : BinaryFiles.TryToOpenForReading(cm.Foundation, F);
         if (xf is not null)
         {
             int c;

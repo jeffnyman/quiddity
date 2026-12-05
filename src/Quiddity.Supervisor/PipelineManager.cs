@@ -64,7 +64,7 @@ public static class PipelineManager
 
     public static InbuildCopy? ClaimFileAsCopy(SupervisorModule s, Filename F, TextStream? errorText, InbuildNest? N)
     {
-        if (!TextFiles.Exists(F)) return null;
+        if (!TextFiles.Exists(s.Foundation, F)) return null;
         var V = VersionNumbers.Null();
         var unext = Str.New();
         Filenames.WriteUnextendedLeafname(unext, F);
@@ -80,7 +80,7 @@ public static class PipelineManager
         var s = gen.Supervisor;
         if (req.Work.Genre is not null && req.Work.Genre != s.PipelineGenre) return;
         var P = PathWithinNest(N);
-        foreach (var entry in Directories.Listing(P))
+        foreach (var entry in Directories.Listing(s.Foundation, P))
         {
             if (!Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -110,7 +110,7 @@ public static class PipelineManager
         var f = s.Foundation;
         var F = FilenameInNest(s, N, C.Edition);
 
-        if (TextFiles.Exists(F))
+        if (TextFiles.Exists(s.Foundation, F))
         {
             if (!syncing) { Copies.OverwriteError(C, N); return 1; }
         }
@@ -125,8 +125,8 @@ public static class PipelineManager
             }
             else
             {
-                Pathnames.CreateInFileSystem(N.Location);
-                Pathnames.CreateInFileSystem(Filenames.Up(F));
+                Pathnames.CreateInFileSystem(s.Foundation, N.Location);
+                Pathnames.CreateInFileSystem(s.Foundation, Filenames.Up(F));
             }
         }
 
@@ -141,7 +141,7 @@ public static class PipelineManager
         }
         else
         {
-            Filenames.CopyFile(C.LocationIfFile!, F);
+            Filenames.CopyFile(s.Foundation, C.LocationIfFile!, F);
         }
         return rv;
     }

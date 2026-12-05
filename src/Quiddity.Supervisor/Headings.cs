@@ -643,7 +643,7 @@ public static class Headings
     public static void WriteAsXml(SupervisorModule s, ParseNodeTree T, Filename F)
     {
         var f = s.Foundation;
-        var OUT = Streams.OpenToFile(F, TextEncoding.Utf8);
+        var OUT = Streams.OpenToFile(s.Foundation, F, TextEncoding.Utf8);
         if (OUT is null)
         {
             if (s.CoreModulePresent) s.FatalProblemOnFile?.Invoke("Can't open headings file", F);

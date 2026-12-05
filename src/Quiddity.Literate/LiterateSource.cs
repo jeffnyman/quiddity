@@ -329,7 +329,7 @@ public sealed class LiterateSource(LiterateModule lit)
                  (line.Classification.Minor == LineClassification.TextFromAsMinor)))
             {
                 var f = Filenames.FromTextRelative(lsu.ExtractsPath, line.Classification.Operand2);
-                if (TextFiles.Exists(f))
+                if (TextFiles.Exists(F, f))
                 {
                     lsu.SpoolPoint = line;
                     TextFiles.Read(F, f, false, "can't open extract file", true, SpoolLine, null, lsu);

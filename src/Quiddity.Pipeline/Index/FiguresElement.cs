@@ -74,7 +74,7 @@ public static class FiguresElement
                 var formatFound = false;
 
                 // Find image format and dimensions
-                var figureFile = BinaryFiles.TryToOpenForReading(F);
+                var figureFile = BinaryFiles.TryToOpenForReading(session.Module.Foundation, F);
                 if (figureFile is not null)
                 {
                     var realFormat = Str.Literal("JPEG");
@@ -82,7 +82,7 @@ public static class FiguresElement
                     BinaryFiles.Close(figureFile);
                     if (formatFound == false)
                     {
-                        figureFile = BinaryFiles.TryToOpenForReading(F);
+                        figureFile = BinaryFiles.TryToOpenForReading(session.Module.Foundation, F);
                         if (figureFile is not null)
                         {
                             realFormat = Str.Literal("PNG");
@@ -189,7 +189,7 @@ public static class FiguresElement
             var formatFound = false;
 
             // Find sound format and duration
-            var soundFile = BinaryFiles.TryToOpenForReading(F);
+            var soundFile = BinaryFiles.TryToOpenForReading(session.Module.Foundation, F);
             if (soundFile is not null)
             {
                 var realFormat = Str.Literal("AIFF");
@@ -200,7 +200,7 @@ public static class FiguresElement
                 BinaryFiles.Close(soundFile);
                 if (formatFound == false)
                 {
-                    soundFile = BinaryFiles.TryToOpenForReading(F);
+                    soundFile = BinaryFiles.TryToOpenForReading(session.Module.Foundation, F);
                     if (soundFile is not null)
                     {
                         realFormat = Str.Literal("Ogg Vorbis");
@@ -212,7 +212,7 @@ public static class FiguresElement
                 }
                 if (formatFound == false)
                 {
-                    soundFile = BinaryFiles.TryToOpenForReading(F);
+                    soundFile = BinaryFiles.TryToOpenForReading(session.Module.Foundation, F);
                     if (soundFile is not null)
                     {
                         waveformStyle = false;
@@ -357,7 +357,7 @@ public static class FiguresElement
             var preview = Str.New();
 
             // Find internal file preview
-            var internalFile = BinaryFiles.TryToOpenForReading(F);
+            var internalFile = BinaryFiles.TryToOpenForReading(session.Module.Foundation, F);
             if (internalFile is not null)
             {
                 switch (format)

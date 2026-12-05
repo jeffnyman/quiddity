@@ -1290,7 +1290,7 @@ public static partial class CSIInline
                     var P = Pathnames.Down(E.AsCopy.LocationIfPath, Str.Literal("RTPs"));
                     f.WriteTo(pcode, ".md");
                     var F = Filenames.In(P, pcode);
-                    if (!TextFiles.Exists(F))
+                    if (!TextFiles.Exists(cm.Foundation, F))
                     {
                         f.Log("Looked for RTP text at: %f\n", F);
                         UnrecognisedRTPCode();

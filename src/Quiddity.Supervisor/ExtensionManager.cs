@@ -89,7 +89,7 @@ public static class ExtensionManager
 
     public static InbuildCopy? ClaimFileAsCopy(SupervisorModule s, Filename F, InbuildNest? N)
     {
-        if (!TextFiles.Exists(F)) return null;
+        if (!TextFiles.Exists(s.Foundation, F)) return null;
         return NewCopy(s, F, N);
     }
 
@@ -104,7 +104,7 @@ public static class ExtensionManager
         var P = PathWithinNest(N);
         if (Str.Len(req.Work.AuthorName) > 0)
         {
-            foreach (var entry in Directories.Listing(P))
+            foreach (var entry in Directories.Listing(s.Foundation, P))
             {
                 if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
                 {
@@ -126,7 +126,7 @@ public static class ExtensionManager
     private static void SearchNestForR(SupervisorModule s, Pathname P, InbuildNest N, InbuildRequirement req,
         List<InbuildSearchResult> searchResults, bool recurse)
     {
-        foreach (var entry in Directories.Listing(P))
+        foreach (var entry in Directories.Listing(s.Foundation, P))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -182,7 +182,7 @@ public static class ExtensionManager
         var f = s.Foundation;
         var F = FilenameInNest(s, N, C.Edition);
 
-        if (TextFiles.Exists(F))
+        if (TextFiles.Exists(s.Foundation, F))
         {
             if (!syncing) { Copies.OverwriteError(C, N); return 1; }
         }
@@ -197,9 +197,9 @@ public static class ExtensionManager
             }
             else
             {
-                Pathnames.CreateInFileSystem(N.Location);
-                Pathnames.CreateInFileSystem(Pathnames.Down(N.Location, Str.Literal("Extensions")));
-                Pathnames.CreateInFileSystem(Filenames.Up(F));
+                Pathnames.CreateInFileSystem(s.Foundation, N.Location);
+                Pathnames.CreateInFileSystem(s.Foundation, Pathnames.Down(N.Location, Str.Literal("Extensions")));
+                Pathnames.CreateInFileSystem(s.Foundation, Filenames.Up(F));
             }
         }
 
@@ -214,7 +214,7 @@ public static class ExtensionManager
         }
         else
         {
-            Filenames.CopyFile(C.LocationIfFile!, F);
+            Filenames.CopyFile(s.Foundation, C.LocationIfFile!, F);
         }
         return rv;
     }

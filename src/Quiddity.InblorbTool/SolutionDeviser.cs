@@ -265,7 +265,7 @@ public sealed partial class InblorbTool
 
     private void WriteSolutionFile(Filename walkthroughFilename)
     {
-        var SOL = Streams.OpenToFile(walkthroughFilename, TextEncoding.Utf8);
+        var SOL = Streams.OpenToFile(f, walkthroughFilename, TextEncoding.Utf8);
         if (SOL is null)
         {
             BlorbFatalFs("can't open solution text file for output", walkthroughFilename);

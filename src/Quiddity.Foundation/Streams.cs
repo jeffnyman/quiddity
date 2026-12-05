@@ -40,12 +40,12 @@ public static class Streams
     public static TextStream OpenToFile(Stream stream, TextEncoding encoding) => OverStream(stream, encoding, ownsStream: true);
 
     /// <summary>Opens a text file for writing, or returns null if it cannot be opened.</summary>
-    public static TextStream? OpenToFile(Filename name, TextEncoding encoding) =>
-        Filenames.OpenForWriting(name) is { } handle ? OverStream(handle, encoding, ownsStream: true) : null;
+    public static TextStream? OpenToFile(FoundationModule f, Filename name, TextEncoding encoding) =>
+        Filenames.OpenForWriting(f, name) is { } handle ? OverStream(handle, encoding, ownsStream: true) : null;
 
     /// <summary>Opens a text file for appending, or returns null if it cannot be opened.</summary>
-    public static TextStream? OpenToFileAppend(Filename name, TextEncoding encoding) =>
-        Filenames.OpenForWriting(name, append: true) is { } handle ? OverStream(handle, encoding, ownsStream: true) : null;
+    public static TextStream? OpenToFileAppend(FoundationModule f, Filename name, TextEncoding encoding) =>
+        Filenames.OpenForWriting(f, name, append: true) is { } handle ? OverStream(handle, encoding, ownsStream: true) : null;
 
     public static bool UsesUtf8(TextStream? stream) =>
         stream is not null && (stream.flags & TextStream.FileEncodingUtf8) != 0;

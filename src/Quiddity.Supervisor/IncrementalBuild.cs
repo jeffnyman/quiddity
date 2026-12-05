@@ -42,15 +42,15 @@ public static class IncrementalBuild
     /// a copy which is a file, the file's timestamp; for a copy which is a directory, the
     /// latest timestamp of its build dependencies.
     /// </summary>
-    public static long Timestamp(BuildVertex V)
+    public static long Timestamp(FoundationModule f, BuildVertex V)
     {
         switch (V.Type)
         {
             case Graphs.FileVertexType:
-                return Filenames.Timestamp(V.AsFile!);
+                return Filenames.Timestamp(f, V.AsFile!);
             case Graphs.CopyVertexType:
-                if (V.AsCopy!.LocationIfFile is not null) return Filenames.Timestamp(V.AsCopy.LocationIfFile);
-                return TimeOfLatestBuildDependency(V);
+                if (V.AsCopy!.LocationIfFile is not null) return Filenames.Timestamp(f, V.AsCopy.LocationIfFile);
+                return TimeOfLatestBuildDependency(f, V);
             default:
                 return Platform.NeverTime;
         }
@@ -70,23 +70,23 @@ public static class IncrementalBuild
         return -1;
     }
 
-    public static long TimeOfLatestBuildDependency(BuildVertex V)
+    public static long TimeOfLatestBuildDependency(FoundationModule f, BuildVertex V)
     {
         var latest = Platform.NeverTime;
         foreach (var W in V.BuildEdges)
         {
-            var t = Timestamp(W);
+            var t = Timestamp(f, W);
             if (TimeCmp(t, latest) > 0) latest = t;
         }
         return latest;
     }
 
-    public static long TimeOfLatestUseDependency(BuildVertex V)
+    public static long TimeOfLatestUseDependency(FoundationModule f, BuildVertex V)
     {
         var latest = Platform.NeverTime;
         foreach (var W in V.UseEdges)
         {
-            var t = Timestamp(W);
+            var t = Timestamp(f, W);
             if (TimeCmp(t, latest) > 0) latest = t;
         }
         return latest;
@@ -168,7 +168,60 @@ public static class IncrementalBuild
         return rv;
     }
 
+    // Quiddity: runs sharing a process (as in a language server, or the tests) may build
+    // the same node at once, such as a kit which neither finds compiled. Deciding whether
+    // a node needs building, and building it, is therefore done while holding a lock for
+    // the place it is built: a run which waits then finds the node up to date.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, object> NodeLocks =
+        new(OperatingSystem.IsLinux() ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The lock for building a node: one per place in the file system, shared by every run in the process.</summary>
+    private static object NodeLock(FoundationModule f, BuildVertex V)
+    {
+        var place = V.AsFile is not null ? f.HostPath(V.AsFile)
+            : V.AsCopy?.LocationIfPath is { } P ? f.HostPath(P)
+            : V.AsCopy?.LocationIfFile is { } F ? f.HostPath(F)
+            : null;
+        if (place is null) return V;
+        try
+        {
+            place = Path.GetFullPath(place);
+        }
+        catch (Exception e) when (e is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+        }
+        return NodeLocks.GetOrAdd(place, static _ => new object());
+    }
+
+    /// <summary>
+    /// The node locks which this run holds. A run can build a node by running a tool which
+    /// builds the same node again (<c>inbuild -build</c> running the compiler, say), on a
+    /// thread of its own; the locks pass to such threads, so that the tool does not wait
+    /// for the run which is waiting for it.
+    /// </summary>
+    private static readonly AsyncLocal<System.Collections.Immutable.ImmutableHashSet<object>?> HeldNodeLocks = new();
+
     private static bool BuildTheNodeItself(SupervisorModule s, TextStream? T, int gb, BuildVertex V,
+        BuildMethodology BM, ref int changes, List<InbuildNest>? searchList)
+    {
+        var key = NodeLock(s.Foundation, V);
+        var held = HeldNodeLocks.Value ?? System.Collections.Immutable.ImmutableHashSet<object>.Empty;
+        if (held.Contains(key)) return BuildTheNodeItselfLocked(s, T, gb, V, BM, ref changes, searchList);
+        lock (key)
+        {
+            HeldNodeLocks.Value = held.Add(key);
+            try
+            {
+                return BuildTheNodeItselfLocked(s, T, gb, V, BM, ref changes, searchList);
+            }
+            finally
+            {
+                HeldNodeLocks.Value = held;
+            }
+        }
+    }
+
+    private static bool BuildTheNodeItselfLocked(SupervisorModule s, TextStream? T, int gb, BuildVertex V,
         BuildMethodology BM, ref int changes, List<InbuildNest>? searchList)
     {
         var f = s.Foundation;
@@ -190,7 +243,7 @@ public static class IncrementalBuild
             else
             {
                 // Decide based on timestamps: equal timestamps force rebuilding
-                var lastUpToDateAt = Timestamp(V);
+                var lastUpToDateAt = Timestamp(s.Foundation, V);
                 if (lastUpToDateAt == Platform.NeverTime)
                 {
                     needsBuilding = true;
@@ -200,13 +253,13 @@ public static class IncrementalBuild
                     if (T is not null) f.WriteTo(T, "Last built at: %s\n", CTime(lastUpToDateAt));
                     if ((gb & BuildDependenciesMatterGb) != 0)
                     {
-                        var t = TimeOfLatestBuildDependency(V);
+                        var t = TimeOfLatestBuildDependency(s.Foundation, V);
                         if (T is not null) f.WriteTo(T, "Most recent build dependency: %s\n", CTime(t));
                         if (TimeCmp(t, lastUpToDateAt) >= 0) needsBuilding = true;
                     }
                     if ((gb & UseDependenciesMatterGb) != 0)
                     {
-                        var t = TimeOfLatestUseDependency(V);
+                        var t = TimeOfLatestUseDependency(s.Foundation, V);
                         if (T is not null) f.WriteTo(T, "Most recent use dependency: %s\n", CTime(t));
                         if (TimeCmp(t, lastUpToDateAt) >= 0) needsBuilding = true;
                     }

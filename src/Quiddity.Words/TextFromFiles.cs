@@ -191,7 +191,7 @@ public sealed class TextFromFiles(WordsModule w)
     private SourceFile? FeedFile(Filename f, object? reference, bool expanding)
     {
         byte[] contents;
-        using (var handle = Filenames.OpenForReading(f))
+        using (var handle = Filenames.OpenForReading(w.Foundation, f))
         {
             if (handle is null) return null;
             using var buffer = new MemoryStream();

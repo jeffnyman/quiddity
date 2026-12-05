@@ -114,7 +114,7 @@ public sealed class Colonies(LiterateModule lit)
             {
                 var f = Filenames.FromText(cm.Path);
                 Pathname? p = null;
-                if (TextFiles.Exists(f) == false) p = Pathnames.FromText(cm.Path);
+                if (TextFiles.Exists(F, f) == false) p = Pathnames.FromText(cm.Path);
                 var d = lit.Wcl.ReadWeb(p, f);
                 if (d is not null) cm.Loaded = d.ObjectDeclared as LsWeb;
             }
@@ -299,8 +299,8 @@ public sealed class Colonies(LiterateModule lit)
         {
             f = Filenames.FromText(cm.Path);
             p = Pathnames.FromText(cm.Path);
-            if (TextFiles.Exists(f)) p = null;
-            else if (Directories.Exists(p)) f = null;
+            if (TextFiles.Exists(F, f)) p = null;
+            else if (Directories.Exists(F, p)) f = null;
             else F.Errors.WithText("colony member not found at %S", cm.Path);
         }
 

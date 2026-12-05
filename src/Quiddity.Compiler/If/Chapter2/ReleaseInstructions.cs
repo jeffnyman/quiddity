@@ -357,7 +357,7 @@ public static partial class IfReleaseInstructions
 
     private static TextStream OpenFile(CompilerModule cm, Filename? F, string complaint)
     {
-        var xf = (F is null) ? null : Streams.OpenToFile(F, TextEncoding.Utf8);
+        var xf = (F is null) ? null : Streams.OpenToFile(cm.Foundation, F, TextEncoding.Utf8);
         if (xf is null)
             Quiddity.Problems.Problems.FatalOnFile(cm.Problems, complaint, F);
         return xf!;
@@ -408,7 +408,7 @@ public static partial class IfReleaseInstructions
             cm.Syntax.CurrentSentence = rel.CoverFilenameSentence;
             rel.CoverArtFormat = "";
             var coverFilename = Task.LargeCoverArtFile(cm, 1);
-            var COVER_FILE = (coverFilename is null) ? null : BinaryFiles.TryToOpenForReading(coverFilename);
+            var COVER_FILE = (coverFilename is null) ? null : BinaryFiles.TryToOpenForReading(cm.Foundation, coverFilename);
             if (COVER_FILE is not null)
             {
                 rel.CoverArtFormat = "jpg";
@@ -426,7 +426,7 @@ public static partial class IfReleaseInstructions
             else
             {
                 coverFilename = Task.LargeCoverArtFile(cm, 0);
-                COVER_FILE = (coverFilename is null) ? null : BinaryFiles.TryToOpenForReading(coverFilename);
+                COVER_FILE = (coverFilename is null) ? null : BinaryFiles.TryToOpenForReading(cm.Foundation, coverFilename);
                 if (COVER_FILE is not null)
                 {
                     rel.CoverArtFormat = "png";
@@ -491,7 +491,7 @@ public static partial class IfReleaseInstructions
             return 0;
         }
         var F = Task.ExistingStoryfileFile(cm);
-        var STORYF = (F is null) ? null : BinaryFiles.TryToOpenForReading(F);
+        var STORYF = (F is null) ? null : BinaryFiles.TryToOpenForReading(cm.Foundation, F);
         if (STORYF is null)
         {
             StandardProblems.UnlocatedProblemOnFile(cm.Problems, Task.SyntaxTree(cm),
@@ -514,7 +514,7 @@ public static partial class IfReleaseInstructions
 
     public static int EnsureMaterials(CompilerModule cm, ReleaseInstructions? rel)
     {
-        if (!Pathnames.CreateInFileSystem(Projects.MaterialsPath(Task.Project(cm))))
+        if (!Pathnames.CreateInFileSystem(cm.Foundation, Projects.MaterialsPath(Task.Project(cm))))
         {
             CoreStandardProblems.ReleaseProblemPath(cm, P("Untestable", 546),
                 "In order to release the story file along with other " +
@@ -524,7 +524,7 @@ public static partial class IfReleaseInstructions
                 Projects.MaterialsPath(Task.Project(cm)));
             return 0;
         }
-        if (!Pathnames.CreateInFileSystem(Task.ReleasePath(cm)))
+        if (!Pathnames.CreateInFileSystem(cm.Foundation, Task.ReleasePath(cm)))
         {
             CoreStandardProblems.ReleaseProblemPath(cm, P("Untestable", 557),
                 "In order to release the story file along with other " +
@@ -535,7 +535,7 @@ public static partial class IfReleaseInstructions
             return 0;
         }
         foreach (var af in rel!.AuxFiles!)
-            if (!Pathnames.CreateInFileSystem(af.FolderToReleaseTo))
+            if (!Pathnames.CreateInFileSystem(cm.Foundation, af.FolderToReleaseTo))
             {
                 CoreStandardProblems.ReleaseProblemPath(cm, P("Untestable", 568),
                     "In order to release the story file along with other " +
@@ -547,7 +547,7 @@ public static partial class IfReleaseInstructions
             }
         if (rel.ReleaseInterpreter != 0)
         {
-            if (!Pathnames.CreateInFileSystem(Task.ReleasedInterpreterPath(cm)))
+            if (!Pathnames.CreateInFileSystem(cm.Foundation, Task.ReleasedInterpreterPath(cm)))
             {
                 CoreStandardProblems.ReleaseProblemPath(cm, P("Untestable", 579),
                     "In order to release the story file along with an " +

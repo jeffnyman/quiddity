@@ -33,7 +33,7 @@ public static class IndexLocations
     public static Pathname? DetailsPath(IndexModule m)
     {
         var P = Pathnames.Down(Path(m), Str.Literal("Details"));
-        if (Pathnames.CreateInFileSystem(P)) return P;
+        if (Pathnames.CreateInFileSystem(m.Foundation, P)) return P;
         return null;
     }
 }

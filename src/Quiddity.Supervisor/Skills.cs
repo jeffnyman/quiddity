@@ -157,7 +157,7 @@ public static class Inform7Skill
         if (project is null) InternalErrorException.Raise("no project");
 
         if (S.AssociatedCopy!.Edition.Work.Genre == s.ProjectBundleGenre)
-            Pathnames.CreateInFileSystem(Projects.MaterialsPath(project!));
+            Pathnames.CreateInFileSystem(s.Foundation, Projects.MaterialsPath(project!));
         if (s.CarryOutTask is not null) return s.CarryOutTask(S);
         return false;
     }
