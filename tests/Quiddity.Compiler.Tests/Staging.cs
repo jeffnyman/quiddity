@@ -189,7 +189,7 @@ internal static class Staging
     /// Runs the compiler in-process with the given arguments, from the staging root, and
     /// returns the transcript's first part.
     /// </summary>
-    public static string RunCompiler(List<string> args)
+    public static string RunCompiler(List<string> args, Action<CompilerModule>? configure = null)
     {
         var root = Root;
         var stdout = Streams.NewInMemory();
@@ -199,7 +199,7 @@ internal static class Staging
         TestKitsLock.EnterReadLock();
         try
         {
-            code = Cli.InformTool.Run(f, args);
+            code = Cli.InformTool.Run(f, args, configure: configure);
         }
         finally
         {

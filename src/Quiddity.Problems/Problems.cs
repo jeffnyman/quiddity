@@ -283,6 +283,7 @@ public static class Problems
     {
         var f = m.Foundation;
         m.CurrentlyIssuingAWarning = !problematic;
+        m.IssuingContinuation = message is "*" or "**" or "***" or "****";
         ProblemBuffer.Clear(m);
         if (message == "*")
         {
@@ -317,6 +318,7 @@ public static class Problems
     public static void IssueProblemEnd(ProblemsModule m)
     {
         m.EndingMessage?.Invoke();
+        ReportIssuedProblem(m);
         ProblemBuffer.OutputProblemBuffer(m, 1);
         ProblemDocumentationLinks(m, m.ProblemsFile);
         if (m.CrashOnAllProblems) ProblemSigils.ForceCrash(m);
@@ -324,6 +326,19 @@ public static class Problems
     }
 
     public static void IssueWarningEnd(ProblemsModule m) => IssueProblemEnd(m);
+
+    /// <summary>
+    /// Quiddity's own: passes the problem in the buffer to <see cref="ProblemsModule.ProblemIssued"/>,
+    /// with the sigil recorded for it, which a continuation does not repeat.
+    /// </summary>
+    private static void ReportIssuedProblem(ProblemsModule m)
+    {
+        var sigil = m.IssuingContinuation ? null : m.SigilForReport;
+        if (!m.IssuingContinuation) m.SigilForReport = null;
+        if (m.ProblemIssued is null || m.RedirectedProblemText is not null) return;
+        var (text, references) = ProblemBuffer.PlainText(m);
+        m.ProblemIssued(new IssuedProblem(m.CurrentlyIssuingAWarning, m.IssuingContinuation, sigil, text, references));
+    }
 
     /// <summary>Links the latest problem not yet linked to the documentation, if the parent can.</summary>
     public static void ProblemDocumentationLinks(ProblemsModule m, TextStream? output)

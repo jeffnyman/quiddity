@@ -41,9 +41,45 @@ public sealed class ProblemCases
     public void MatchesReference(string name)
     {
         if (name.Length == 0) return;
-        var (expected, actual) = Run(name);
+        var issued = new List<Problems.IssuedProblem>();
+        var (expected, actual) = Run(name, cm => cm.ProblemIssued = issued.Add);
         Assert.Equal(expected, actual);
+        CheckIssued(actual, issued);
     }
+
+    /// <summary>
+    /// The problems reported as they are issued (Quiddity's own: see <c>CHANGES-FROM-UPSTREAM.md</c>)
+    /// agree with what was printed: there is one for each problem printed, each one's text
+    /// is there, apart from its spacing (the console wraps lines, and drops paragraph
+    /// breaks), and their sigils are among those which the run echoes, as
+    /// <c>Problem__ PM_...</c>, in the same order. (A sigil can be echoed and the problem
+    /// then not issued, as a duplicate.)
+    /// </summary>
+    private static void CheckIssued(string printed, List<Problems.IssuedProblem> issued)
+    {
+        var lines = printed.Split('\n');
+        var console = WithoutSpacing(printed);
+        foreach (var problem in issued)
+        {
+            Assert.Contains(WithoutSpacing(problem.Text), console, StringComparison.Ordinal);
+            Assert.All(problem.References, r => Assert.True(r.Line > 0, problem.Text));
+            if (problem.Continues) Assert.Null(problem.Sigil);
+        }
+        var begun = issued.Where(p => !p.Continues).ToList();
+        Assert.Equal(lines.Count(l => l.TrimStart().StartsWith(">--> ", StringComparison.Ordinal)), begun.Count);
+        using var echoed = lines
+            .Where(l => l.StartsWith("Problem__ ", StringComparison.Ordinal) || l.StartsWith("Warning__ ", StringComparison.Ordinal))
+            .Select(l => l[10..])
+            .GetEnumerator();
+        foreach (var problem in begun.Where(p => p.Sigil is not null))
+        {
+            var found = false;
+            while (!found && echoed.MoveNext()) found = echoed.Current == problem.Sigil;
+            Assert.True(found, "sigil not echoed in order: " + problem.Sigil);
+        }
+    }
+
+    private static string WithoutSpacing(string text) => string.Concat(text.Where(c => c is not (' ' or '\n')));
 
     /// <summary>
     /// Runs every case and writes which pass to <c>problems-report.txt</c> in the test
@@ -93,7 +129,7 @@ public sealed class ProblemCases
     }
 
     /// <summary>The expected and actual transcripts of one case, in the recording's format (less the last phase).</summary>
-    private static (string Expected, string Actual) Run(string name)
+    private static (string Expected, string Actual) Run(string name, Action<CompilerModule>? configure = null)
     {
         var reference = ReadText(Path.Combine(ReferenceDirectory, name + ".txt"));
         var expected = reference[..reference.IndexOf("--- last phase\n", StringComparison.Ordinal)];
@@ -104,7 +140,7 @@ public sealed class ProblemCases
         if (basic) args.Add("-basic");
         args.AddRange(Staging.CommonOptions());
         args.AddRange(["-require-problem", name, "-project", Slashed(project)]);
-        var actual = Staging.RunCompiler(args);
+        var actual = Staging.RunCompiler(args, configure);
         return (expected, actual);
     }
 

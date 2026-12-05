@@ -55,13 +55,15 @@ public sealed class CompilationContext
 
         var (f, output) = NewFoundation(InformTool.Identity);
         PrepareFoundation?.Invoke(f);
-        var code = InformTool.Run(f, args);
+        var problems = new Problem.Collector(project.WithinProject);
+        var code = InformTool.Run(f, args, configure: cm => cm.ProblemIssued = problems.Add);
         var succeeded = code == 0;
         return new CompilationResult
         {
             Succeeded = succeeded,
             ExitCode = code,
             Output = Text(output),
+            Problems = problems.Problems,
             InformSix = succeeded ? project.ReadText("Build/auto.inf") : null,
             ProblemsReport = project.ReadText("Build/Problems.html"),
         };
@@ -85,6 +87,7 @@ public sealed class CompilationContext
 
         var (f, output) = NewFoundation(InbuildTool.InbuildTool.Identity);
         PrepareFoundation?.Invoke(f);
+        var problems = new Problem.Collector(project.WithinProject);
         var succeededTools = new HashSet<string>(StringComparer.Ordinal);
         var failed = false;
         var code = InbuildTool.InbuildTool.Run(f, args, PathToInbuild, configureTools: tools =>
@@ -94,6 +97,7 @@ public sealed class CompilationContext
                 if (exit == 0) succeededTools.Add(tool);
                 else failed = true;
             };
+            tools.PrepareCompiler = cm => cm.ProblemIssued = problems.Add;
             ConfigureTools?.Invoke(tools);
         });
 
@@ -111,6 +115,7 @@ public sealed class CompilationContext
             Succeeded = succeeded,
             ExitCode = code,
             Output = Text(output),
+            Problems = problems.Problems,
             InformSix = translated ? project.ReadText("Build/auto.inf") : null,
             ProblemsReport = project.ReadText("Build/Problems.html"),
             StoryFile = storyFile,
@@ -187,6 +192,13 @@ public sealed class CompilationContext
             var bytes = ReadBytes(relative);
             return bytes is null ? null : Encoding.UTF8.GetString(bytes);
         }
+
+        /// <summary>
+        /// A file named in a problem, relative to the project if it is within it: the compiler
+        /// removes the project's path from such names, leaving the slash before the rest.
+        /// </summary>
+        public string WithinProject(string file) =>
+            file.StartsWith('/') && File.Exists(HostPath(file[1..])) ? file[1..] : file;
 
         public byte[]? ReadBytes(string relative)
         {

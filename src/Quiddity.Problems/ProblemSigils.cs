@@ -67,6 +67,7 @@ public static class ProblemSigils
         if (m.SigilOfLatestProblem is null) m.SigilOfLatestProblem = Str.New();
         else Str.Clear(m.SigilOfLatestProblem);
         f.WriteTo(m.SigilOfLatestProblem, "%s", sigil.Name);
+        m.SigilForReport = sigil.Name;
         if (Str.Eq(m.SigilOfRequiredProblem, m.SigilOfLatestProblem))
             m.SigilOfRequiredProblemFound = true;
         if (m.EchoProblemMessageSigils)

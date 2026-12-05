@@ -38,5 +38,11 @@ public sealed partial class CompilerModule
     public RuntimeModule Runtime { get; } = new();
     public IFModule If { get; } = new();
     public MultimediaModule Multimedia { get; } = new();
+
+    /// <summary>
+    /// Quiddity's own: called with each problem or warning as it is issued (see
+    /// <see cref="ProblemsModule.ProblemIssued"/>). Set it before the run starts.
+    /// </summary>
+    public Action<IssuedProblem>? ProblemIssued { get; set; }
     public MainModule Main { get; } = new();
 }

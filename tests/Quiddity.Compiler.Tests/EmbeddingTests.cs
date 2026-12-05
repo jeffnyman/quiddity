@@ -53,10 +53,33 @@ public sealed class EmbeddingTests
         Assert.Null(result.InformSix);
         Assert.NotNull(result.ProblemsReport);
 
+        var problem = Assert.Single(result.Problems);
+        Assert.Equal(ProblemSeverity.Problem, problem.Severity);
+        Assert.NotNull(problem.Code);
+        Assert.StartsWith("PM_", problem.Code, StringComparison.Ordinal);
+        Assert.Equal(new ProblemLocation("source text", "Source/story.ni", 1), problem.Location);
+
         var build = Shared(() => Context().Build(Story.FromSource("The Lab is a room. The Lab is a door.\n")));
         Assert.False(build.Succeeded);
         Assert.Null(build.StoryFile);
         Assert.Null(build.InformSix);
+        Assert.Equal(result.Problems, build.Problems);
+    }
+
+    [Fact]
+    public void LocatesProblemsInTheSource()
+    {
+        const string source = "\"Lantern\" by \"A. Tester\"\n\nThe Cellar is a room.\n\n" +
+            "The brass lantern is in the Attic of the Cellar of the Moon on Tuesday.\nThe lantern is a kind of value.\n";
+        var result = Shared(() => Context().Compile(Story.FromSource(source)));
+        var problem = Assert.Single(result.Problems);
+        Assert.Equal([6, 5], problem.Locations.Select(l => l.Line));
+        Assert.All(problem.Locations, l => Assert.Equal("source text", l.Description));
+        Assert.StartsWith("You wrote ''The lantern is a kind of value' (source text, line 6)', but that seems to say",
+            problem.Message, StringComparison.Ordinal);
+        Assert.Contains("Translation failed: 1 problem found", result.Output, StringComparison.Ordinal);
+
+        Assert.Empty(Shared(() => Context().Compile(Story.FromSource(Lab))).Problems);
     }
 
     [Fact]

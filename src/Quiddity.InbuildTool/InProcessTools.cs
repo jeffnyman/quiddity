@@ -32,6 +32,9 @@ public sealed class InProcessTools
     /// <summary>Called on the foundation of each run of <c>inform7</c>, <c>inter</c> or <c>inblorb</c> before it starts.</summary>
     public Action<FoundationModule>? PrepareFoundation { get; set; }
 
+    /// <summary>Called on each compilation of <c>inform7</c> before it starts.</summary>
+    public Action<Quiddity.Compiler.CompilerModule>? PrepareCompiler { get; set; }
+
     /// <summary>Called on each Inform 6 compiler before it runs.</summary>
     public Action<Inform6Compiler>? PrepareInform6 { get; set; }
 
@@ -74,7 +77,7 @@ public sealed class InProcessTools
         Streams.Flush(f.StdErr);
         int code = tool switch
         {
-            "inform7" => InformTool.Run(Foundation(InformTool.Identity), args),
+            "inform7" => InformTool.Run(Foundation(InformTool.Identity), args, configure: PrepareCompiler),
             "inter" => InterTool.InterTool.Run(Foundation(InterTool.InterTool.Identity), args),
             "inblorb" => InblorbTool.InblorbTool.Run(Foundation(InblorbTool.InblorbTool.Identity), args),
             _ => RunInform6(args),
