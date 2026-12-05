@@ -36,6 +36,13 @@ public sealed class InProcessTools
     public Action<Inform6Compiler>? PrepareInform6 { get; set; }
 
     /// <summary>
+    /// Called after each run of a tool with its name (<c>inform7</c>, <c>inter</c>,
+    /// <c>inform6</c> or <c>inblorb</c>) and exit code. As upstream's, inbuild itself
+    /// reports success even when a tool fails.
+    /// </summary>
+    public Action<string, int>? Completed { get; set; }
+
+    /// <summary>
     /// Takes over <paramref name="f"/>'s shell executor for the tools at the locations in
     /// <paramref name="BM"/>.
     /// </summary>
@@ -74,6 +81,7 @@ public sealed class InProcessTools
         };
         Streams.Flush(f.StdOut);
         Streams.Flush(f.StdErr);
+        Completed?.Invoke(tool, code);
         return code;
     }
 

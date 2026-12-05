@@ -46,50 +46,116 @@ public sealed class ChainCases
         Assert.Equal(expected, Run(name));
     }
 
-    private static string Run(string name)
+    /// <summary>
+    /// The same cases built through <see cref="Embedding.CompilationContext"/>, which must
+    /// print and make exactly what <c>inbuild</c> does, and report success only when the
+    /// build made a story file.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(AllCases))]
+    public void ContextMatchesReference(string name)
     {
-        var root = Staging.Slashed(Staging.Root);
+        var expected = Staging.ReadText(Path.Combine(References, name + ".txt"));
+        var work = MakeProject(name);
+        var options = Options(name);
+        var context = new Embedding.CompilationContext(new Embedding.CompilationOptions
+        {
+            InternalDirectory = "inform7/Internal",
+            WorkingDirectory = Staging.Root,
+            Format = options.Contains("-format=Inform6/16") ? Embedding.StoryFormat.ZMachine : Embedding.StoryFormat.Glulx,
+            Release = options.Contains("-release"),
+        })
+        {
+            PathToInbuild = InbuildPath(),
+            PrepareFoundation = AsTheReference,
+            ConfigureTools = ConfigureTools,
+        };
+        Embedding.BuildResult result;
+        Staging.TestKitsLock.EnterReadLock();
+        try
+        {
+            result = context.Build(Embedding.Story.FromProject("chain/" + name + "/Story.inform"));
+        }
+        finally
+        {
+            Staging.TestKitsLock.ExitReadLock();
+        }
+        Assert.Equal(expected, Transcript(work, result.Output, result.ExitCode));
+
+        var build = Path.Combine(work, "Story.inform", "Build");
+        var story = new[] { "output.ulx", "output.z8" }.Select(n => Path.Combine(build, n)).FirstOrDefault(File.Exists);
+        Assert.Equal(story is not null, result.Succeeded);
+        if (story is null) return;
+        Assert.Equal(File.ReadAllBytes(story), result.StoryFile);
+        Assert.Equal(Staging.ReadText(Path.Combine(build, "auto.inf")), result.InformSix);
+        Assert.Equal(context.Options.Release, result.Blorb is not null);
+    }
+
+    private static List<string> Options(string name) =>
+        [.. File.ReadAllLines(Path.Combine(Cases, name, "options")).Where(l => l.Length > 0)];
+
+    private static Pathname? InbuildPath() => Pathnames.FromText(Str.NewFromWideString(Staging.Slashed(Staging.Root) + "/inbuild"));
+
+    /// <summary>Makes the case's project afresh, returning the directory it is in.</summary>
+    private static string MakeProject(string name)
+    {
         var work = Path.Combine(Staging.Root, "chain", name);
         if (Directory.Exists(work)) Directory.Delete(work, true);
         var project = Path.Combine(work, "Story.inform");
         Directory.CreateDirectory(Path.Combine(project, "Source"));
         File.Copy(Path.Combine(Cases, name, "story.ni"), Path.Combine(project, "Source", "story.ni"));
         File.WriteAllText(Path.Combine(project, "uuid.txt"), Staging.Uuid + "\n");
+        return work;
+    }
 
+    /// <summary>inbuild runs as the reference's did: on Linux, quoting with single quotation marks.</summary>
+    private static void AsTheReference(FoundationModule f)
+    {
+        f.PlatformName = "linux";
+        f.Shell.CommandQuoteCharacter = '\'';
+    }
+
+    /// <summary>The tools run within inbuild read the clock as the reference's did.</summary>
+    private static void ConfigureTools(InbuildTool.InProcessTools tools)
+    {
+        var present = DateTimeOffset.FromUnixTimeSeconds(FixedTime).UtcDateTime;
+        tools.PrepareFoundation = g => g.Time.Begin(DateTime.SpecifyKind(present, DateTimeKind.Unspecified));
+        tools.PrepareInform6 = i6 =>
+        {
+            i6.Time = () => FixedTime;
+            i6.LocalOffset = _ => 0;
+        };
+    }
+
+    private static string Run(string name)
+    {
+        var work = MakeProject(name);
         var args = new List<string> { "-internal", "inform7/Internal" };
-        args.AddRange(File.ReadAllLines(Path.Combine(Cases, name, "options")).Where(l => l.Length > 0));
+        args.AddRange(Options(name));
         args.AddRange(["-build", "-project", "chain/" + name + "/Story.inform"]);
 
         var output = Streams.NewInMemory();
-        var f = new FoundationModule(output, output, InbuildTool.InbuildTool.Identity)
-        {
-            PlatformName = "linux",
-            WorkingDirectory = Staging.Root,
-        };
-        f.Shell.CommandQuoteCharacter = '\'';
-        var present = DateTimeOffset.FromUnixTimeSeconds(FixedTime).UtcDateTime;
+        var f = new FoundationModule(output, output, InbuildTool.InbuildTool.Identity) { WorkingDirectory = Staging.Root };
+        AsTheReference(f);
         int code;
         Staging.TestKitsLock.EnterReadLock();
         try
         {
-            code = InbuildTool.InbuildTool.Run(f, args, Pathnames.FromText(Str.NewFromWideString(root + "/inbuild")),
-                configureTools: tools =>
-                {
-                    tools.PrepareFoundation = g => g.Time.Begin(DateTime.SpecifyKind(present, DateTimeKind.Unspecified));
-                    tools.PrepareInform6 = i6 =>
-                    {
-                        i6.Time = () => FixedTime;
-                        i6.LocalOffset = _ => 0;
-                    };
-                });
+            code = InbuildTool.InbuildTool.Run(f, args, InbuildPath(), configureTools: ConfigureTools);
         }
         finally
         {
             Staging.TestKitsLock.ExitReadLock();
         }
+        return Transcript(work, Staging.Utf8(output), code);
+    }
 
+    /// <summary>What a run printed, its exit code, and a hash of each file it left in the project and its materials.</summary>
+    private static string Transcript(string work, string output, int code)
+    {
+        var root = Staging.Slashed(Staging.Root);
         var transcript = new StringBuilder();
-        transcript.Append(Normalize(Staging.Utf8(output), root));
+        transcript.Append(Normalize(output, root));
         transcript.Append("--- exit ").Append(code).Append('\n');
         transcript.Append("--- files\n");
         var files = new List<string>();
