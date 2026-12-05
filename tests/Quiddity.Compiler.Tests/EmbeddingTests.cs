@@ -1,4 +1,4 @@
-using Quiddity.Embedding;
+using Quiddity;
 
 namespace Quiddity.Compiler.Tests;
 

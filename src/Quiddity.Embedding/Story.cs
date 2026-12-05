@@ -1,6 +1,6 @@
 // Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
 
-namespace Quiddity.Embedding;
+namespace Quiddity;
 
 /// <summary>A story to compile or build: an Inform project on disk, or source text alone.</summary>
 public sealed class Story

@@ -3,6 +3,9 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <AssemblyName>quiddity</AssemblyName>
+    <!-- Not "quiddity", its assembly's name: that is the NuGet package of Quiddity.Embedding -->
+    <PackageId>Quiddity.Cli</PackageId>
+    <IsPackable>false</IsPackable>
     <RootNamespace>Quiddity.Cli</RootNamespace>
     <Description>Port of the inform7 compiler: from Inform source text to Inter, Inform 6 and C.</Description>
   </PropertyGroup>

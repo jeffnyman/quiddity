@@ -1,6 +1,6 @@
 // Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
 
-namespace Quiddity.Embedding;
+namespace Quiddity;
 
 /// <summary>The virtual machine a story is compiled for.</summary>
 public enum StoryFormat

@@ -47,7 +47,7 @@ public sealed class ChainCases
     }
 
     /// <summary>
-    /// The same cases built through <see cref="Embedding.CompilationContext"/>, which must
+    /// The same cases built through <see cref="Quiddity.CompilationContext"/>, which must
     /// print and make exactly what <c>inbuild</c> does, and report success only when the
     /// build made a story file.
     /// </summary>
@@ -58,11 +58,11 @@ public sealed class ChainCases
         var expected = Staging.ReadText(Path.Combine(References, name + ".txt"));
         var work = MakeProject(name);
         var options = Options(name);
-        var context = new Embedding.CompilationContext(new Embedding.CompilationOptions
+        var context = new Quiddity.CompilationContext(new Quiddity.CompilationOptions
         {
             InternalDirectory = "inform7/Internal",
             WorkingDirectory = Staging.Root,
-            Format = options.Contains("-format=Inform6/16") ? Embedding.StoryFormat.ZMachine : Embedding.StoryFormat.Glulx,
+            Format = options.Contains("-format=Inform6/16") ? Quiddity.StoryFormat.ZMachine : Quiddity.StoryFormat.Glulx,
             Release = options.Contains("-release"),
         })
         {
@@ -70,11 +70,11 @@ public sealed class ChainCases
             PrepareFoundation = AsTheReference,
             ConfigureTools = ConfigureTools,
         };
-        Embedding.BuildResult result;
+        Quiddity.BuildResult result;
         Staging.TestKitsLock.EnterReadLock();
         try
         {
-            result = context.Build(Embedding.Story.FromProject("chain/" + name + "/Story.inform"));
+            result = context.Build(Quiddity.Story.FromProject("chain/" + name + "/Story.inform"));
         }
         finally
         {

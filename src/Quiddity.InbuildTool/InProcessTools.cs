@@ -78,7 +78,7 @@ public sealed class InProcessTools
         int code = tool switch
         {
             "inform7" => InformTool.Run(Foundation(InformTool.Identity), args, configure: PrepareCompiler),
-            "inter" => InterTool.InterTool.Run(Foundation(InterTool.InterTool.Identity), args),
+            "inter" => InterTool.InterTool.Run(Foundation(InterTool.InterTool.Identity), args, InterInstallation()),
             "inblorb" => InblorbTool.InblorbTool.Run(Foundation(InblorbTool.InblorbTool.Identity), args),
             _ => RunInform6(args),
         };
@@ -86,6 +86,20 @@ public sealed class InProcessTools
         Streams.Flush(f.StdErr);
         Completed?.Invoke(tool, code);
         return code;
+    }
+
+    /// <summary>
+    /// Where inter, run here, finds its own pipelines (for <c>-build-kit</c>): the
+    /// <c>Pipelines</c> directory installed beside the program, if there is one. That is
+    /// the program's own directory, which upstream's way of finding it, through the running
+    /// executable, misses when the program is a library's host, or is run by <c>dotnet</c>.
+    /// Otherwise null, and inter looks as upstream's does.
+    /// </summary>
+    private static Pathname? InterInstallation()
+    {
+        var directory = Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
+        if (!Directory.Exists(Path.Combine(directory, "Pipelines"))) return null;
+        return Pathnames.FromText(Str.NewFromWideString(directory.Replace('\\', '/')));
     }
 
     /// <summary>A foundation for a run of a tool, writing to inbuild's streams.</summary>
