@@ -21,7 +21,7 @@ public static class SimpleStages
     public static bool RunReadStage(PipelineStep step)
     {
         var F = step.Ephemera.ParsedFilename!;
-        if (BinaryInter.TestFile(F)) BinaryInter.Read(step.Ephemera.Tree!, F);
+        if (BinaryInter.TestFile(step.Pipeline.Module.Foundation, F)) BinaryInter.Read(step.Ephemera.Tree!, F);
         else TextualInter.Read(step.Ephemera.Tree!, F);
         return true;
     }

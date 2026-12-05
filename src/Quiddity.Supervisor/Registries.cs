@@ -51,7 +51,7 @@ public static class Registries
         var f = s.Foundation;
         R.Roster = null;
         var F = Filenames.In(R.Location, Str.Literal("roster.json"));
-        if (!TextFiles.Exists(F))
+        if (!TextFiles.Exists(s.Foundation, F))
         {
             f.WriteTo(f.StdErr, "%f: roster file does not exist\n", F);
             return false;
@@ -136,7 +136,7 @@ public static class Registries
         Preprocessor.NewLoopMacro(f, ML, Str.Literal("if-forum-thread"), Str.Literal("for: ID"), IfForumThreadExpander, null);
 
         var S = Pathnames.Down(R.Location, Str.Literal("source"));
-        var L = Directories.Listing(S);
+        var L = Directories.Listing(R!.Supervisor.Foundation, S);
         foreach (var entry in L)
         {
             if (!Platform.IsFolderSeparator(Str.GetLastChar(entry)))
@@ -572,7 +572,7 @@ public static class Registries
         f.WriteTo(variant, "-%S", platform);
         Filenames.WriteExtension(variant, F);
         var variantF = Filenames.In(Filenames.Up(F), variant);
-        if (TextFiles.Exists(variantF)) F = variantF;
+        if (TextFiles.Exists(s.Foundation, variantF)) F = variantF;
         f.WriteTo(f.StdOut, "%f -> %f\n", F, T);
         Preprocessor.Preprocess(f, F, T, null, ML, platform, '#', TextEncoding.Utf8);
     }

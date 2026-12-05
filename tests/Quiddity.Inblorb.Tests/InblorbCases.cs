@@ -17,7 +17,6 @@ namespace Quiddity.Inblorb.Tests;
 /// also copies it (see <c>CHANGES-FROM-UPSTREAM.md</c>), so that file is expected too, as
 /// the Inform application would have left it.
 /// </summary>
-[Collection("Working directory")]
 public sealed class InblorbCases
 {
     private static readonly string RepositoryRoot = FindRepositoryRoot();
@@ -189,18 +188,12 @@ public sealed class InblorbCases
     {
         var stdout = Streams.NewInMemory();
         var stderr = Streams.NewInMemory();
-        var f = new FoundationModule(stdout, stderr, InblorbTool.InblorbTool.Identity) { PlatformName = "linux" };
-        var saved = Environment.CurrentDirectory;
-        int code;
-        try
+        var f = new FoundationModule(stdout, stderr, InblorbTool.InblorbTool.Identity)
         {
-            Environment.CurrentDirectory = Root.Value;
-            code = InblorbTool.InblorbTool.Run(f, args);
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
-        }
+            PlatformName = "linux",
+            WorkingDirectory = Root.Value,
+        };
+        var code = InblorbTool.InblorbTool.Run(f, args);
         return (code, Encoding.UTF8.GetString(Streams.AsUtf8String(stdout)), Encoding.UTF8.GetString(Streams.AsUtf8String(stderr)));
     }
 

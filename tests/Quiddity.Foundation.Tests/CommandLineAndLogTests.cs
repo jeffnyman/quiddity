@@ -189,6 +189,7 @@ public sealed class DirectoryTests
     [Fact]
     public void ListingIsSortedCaseInsensitivelyAndMarksDirectories()
     {
+        var f = new FoundationModule(Streams.NewInMemory(), Streams.NewInMemory());
         var dir = Directory.CreateTempSubdirectory("quiddity-dir-");
         try
         {
@@ -197,14 +198,14 @@ public sealed class DirectoryTests
             File.WriteAllText(Path.Combine(dir.FullName, ".hidden"), "");
             Directory.CreateDirectory(Path.Combine(dir.FullName, "cherry"));
             var p = Pathnames.FromText(Str.NewFromWideString(dir.FullName.Replace('\\', '/')));
-            Assert.Equal(["Apple.txt", "banana.txt", "cherry/"], Directories.Listing(p).Select(t => t.ToString()));
-            Assert.True(Directories.Exists(p));
-            Assert.True(TextFiles.Exists(Filenames.In(p, Str.NewFromWideString("Apple.txt"))));
-            Assert.False(TextFiles.Exists(Filenames.In(p, Str.NewFromWideString("cherry"))));
-            Assert.False(TextFiles.Exists(Filenames.In(p, Str.NewFromWideString("durian"))));
+            Assert.Equal(["Apple.txt", "banana.txt", "cherry/"], Directories.Listing(f, p).Select(t => t.ToString()));
+            Assert.True(Directories.Exists(f, p));
+            Assert.True(TextFiles.Exists(f, Filenames.In(p, Str.NewFromWideString("Apple.txt"))));
+            Assert.False(TextFiles.Exists(f, Filenames.In(p, Str.NewFromWideString("cherry"))));
+            Assert.False(TextFiles.Exists(f, Filenames.In(p, Str.NewFromWideString("durian"))));
 
-            Assert.Equal(0, Directories.DeleteContents(p, Str.NewFromWideString(".txt")));
-            Assert.Equal(["cherry/"], Directories.Listing(p).Select(t => t.ToString()));
+            Assert.Equal(0, Directories.DeleteContents(f, p, Str.NewFromWideString(".txt")));
+            Assert.Equal(["cherry/"], Directories.Listing(f, p).Select(t => t.ToString()));
         }
         finally
         {

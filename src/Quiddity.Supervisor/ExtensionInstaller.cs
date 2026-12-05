@@ -42,7 +42,7 @@ public static class ExtensionInstaller
     public static TextStream? Begin(SupervisorModule s, TextStream? title, TextStream? subtitle)
     {
         if (s.InbuildReportHtml is null) return null;
-        s.InbuildReportFile = Streams.OpenToFile(s.InbuildReportHtml, TextEncoding.Utf8);
+        s.InbuildReportFile = Streams.OpenToFile(s.Foundation, s.InbuildReportHtml, TextEncoding.Utf8);
         if (s.InbuildReportFile is null) s.Foundation.Errors.Fatal("can't open report file");
         var OUT = s.InbuildReportFile;
         s.Html.InformPages.Header(OUT, title, InstalledFiles.JavascriptForStandardPagesIres, null);
@@ -620,21 +620,21 @@ public static class ExtensionInstaller
                 n++;
                 f.WriteTo(leaf, ".i7x");
                 TF = Filenames.In(trashFolder, leaf);
-            } while (TextFiles.Exists(TF));
+            } while (TextFiles.Exists(s.Foundation, TF));
             if (BM.Methodology == BuildMethodologies.DryRunMethodology)
             {
                 f.WriteTo(OUT, "This is only a dry run, but I now want to create the directory " +
                     "%p as a trash folder and move the file %f to become %f. ",
                     trashFolder, C.LocationIfFile, TF);
             }
-            else if (!Pathnames.CreateInFileSystem(superTrashFolder) || !Pathnames.CreateInFileSystem(trashFolder))
+            else if (!Pathnames.CreateInFileSystem(s.Foundation, superTrashFolder) || !Pathnames.CreateInFileSystem(s.Foundation, trashFolder))
             {
                 f.WriteTo(OUT, "I tried to move the copy installed as '%S' to the trash (%S), " +
                     "but was unable to create this trash directory, perhaps because " +
                     "of some file-system problem? ",
                     Filenames.GetLeafname(C.LocationIfFile), reported);
             }
-            else if (Filenames.MoveFile(C.LocationIfFile, TF))
+            else if (Filenames.MoveFile(s.Foundation, C.LocationIfFile, TF))
             {
                 f.WriteTo(OUT, "I have moved the copy previously installed as '%S' to the " +
                     "project's trash. (If you need it, you can find it in %S.) ",
@@ -663,21 +663,21 @@ public static class ExtensionInstaller
                 n++;
                 f.WriteTo(leaf, ".i7xd");
                 TD = Pathnames.Down(trashFolder, leaf);
-            } while (Directories.Exists(TD));
+            } while (Directories.Exists(s.Foundation, TD));
             if (BM.Methodology == BuildMethodologies.DryRunMethodology)
             {
                 f.WriteTo(OUT, "This is only a dry run, but I now want to create the directory " +
                     "%p as a trash folder and move the directory %p to become %p. ",
                     trashFolder, C.LocationIfPath, TD);
             }
-            else if (!Pathnames.CreateInFileSystem(superTrashFolder) || !Pathnames.CreateInFileSystem(trashFolder))
+            else if (!Pathnames.CreateInFileSystem(s.Foundation, superTrashFolder) || !Pathnames.CreateInFileSystem(s.Foundation, trashFolder))
             {
                 f.WriteTo(OUT, "I tried to move the copy installed as '%S' to the trash (%S), " +
                     "but was unable to create this trash directory, perhaps because " +
                     "of some file-system problem? ",
                     Pathnames.DirectoryName(C.LocationIfPath), reported);
             }
-            else if (Pathnames.MoveDirectory(C.LocationIfPath, TD))
+            else if (Pathnames.MoveDirectory(s.Foundation, C.LocationIfPath, TD))
             {
                 f.WriteTo(OUT, "I have moved the copy previously installed as '%S' to the " +
                     "project's trash. (If you need it, you can find it in %S.) ",

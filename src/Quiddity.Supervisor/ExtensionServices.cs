@@ -169,13 +169,13 @@ public static class Extensions
         var titlingLine = Str.New();
         var versionText = Str.New();
         var F = MainSourceFile(C);
-        var EXTF = OpenCaseless(F);
+        var EXTF = OpenCaseless(s.Foundation, F);
         if (EXTF is null)
         {
             if (C.LocationIfPath is not null)
             {
                 F = Filenames.In(Pathnames.Down(C.LocationIfPath, Str.Literal("Source")), Str.Literal("Contents.w"));
-                EXTF = OpenCaseless(F);
+                EXTF = OpenCaseless(s.Foundation, F);
             }
             if (EXTF is not null)
             {
@@ -186,10 +186,10 @@ public static class Extensions
             }
             else
             {
-                var A = AlternativeSourceFile(C.LocationIfPath);
+                var A = AlternativeSourceFile(s.Foundation, C.LocationIfPath);
                 if (A is not null)
                 {
-                    EXTF = OpenCaseless(A);
+                    EXTF = OpenCaseless(s.Foundation, A);
                     if (EXTF is not null)
                     {
                         extensionSourceFilename = A;
@@ -228,10 +228,10 @@ public static class Extensions
     }
 
     /// <summary>Upstream's <c>Filenames::fopen_caseless</c>: the file's characters, read unfiltered, or null.</summary>
-    private static Utf8CharacterReader? OpenCaseless(Filename? F)
+    private static Utf8CharacterReader? OpenCaseless(FoundationModule f, Filename? F)
     {
         if (F is null) return null;
-        using var fs = Filenames.OpenForReadingCaseless(F);
+        using var fs = Filenames.OpenForReadingCaseless(f, F);
         if (fs is null) return null;
         using var ms = new MemoryStream();
         fs.CopyTo(ms);
@@ -436,7 +436,7 @@ public static class Extensions
     {
         var s = C.Supervisor;
         var F = Filenames.In(C.LocationIfPath, Str.Literal("extension_metadata.json"));
-        if (TextFiles.Exists(F))
+        if (TextFiles.Exists(s.Foundation, F))
         {
             JsonMetadata.ReadMetadataFile(C, F, jsonTitle, jsonAuthorName);
             if (C.MetadataRecord is not null)
@@ -581,10 +581,10 @@ public static class Extensions
         if (!s.RepairMode) return;
         var P = C.LocationIfPath;
         P = Pathnames.Down(P, Str.Literal("Materials"));
-        if (!Directories.Exists(P)) return;
+        if (!Directories.Exists(s.Foundation, P)) return;
         P = Pathnames.Down(P, Str.Literal("Inter"));
-        if (!Directories.Exists(P)) return;
-        foreach (var entry in Directories.Listing(P))
+        if (!Directories.Exists(s.Foundation, P)) return;
+        foreach (var entry in Directories.Listing(s.Foundation, P))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -663,7 +663,7 @@ public static class Extensions
     {
         var f = C.Supervisor.Foundation;
         var F = Filenames.In(C.LocationIfPath, Str.Literal("extension_metadata.json"));
-        var OUT = Streams.OpenToFile(F, TextEncoding.Utf8);
+        var OUT = Streams.OpenToFile(C.Supervisor.Foundation, F, TextEncoding.Utf8);
         if (OUT is null)
         {
             AttachT(C, CopyErrors.MetadataMalformedCe, "extension metadata file 'extension_metadata.json' was missing " +
@@ -714,15 +714,15 @@ public static class Extensions
     /// The source of an extension in a directory, if not where expected: a <c>Contents.w</c>
     /// web, or else the first <c>.i7x</c> file in its <c>Source</c> subdirectory.
     /// </summary>
-    public static Filename? AlternativeSourceFile(Pathname? P)
+    public static Filename? AlternativeSourceFile(FoundationModule f, Pathname? P)
     {
         if (P is not null)
         {
             P = Pathnames.Down(P, Str.Literal("Source"));
             Filename? A = Filenames.In(P, Str.Literal("Contents.w"));
-            if (TextFiles.Exists(A)) return A;
+            if (TextFiles.Exists(f, A)) return A;
             A = null;
-            foreach (var entry in Directories.Listing(P))
+            foreach (var entry in Directories.Listing(f, P))
             {
                 if (!Platform.IsFolderSeparator(Str.GetLastChar(entry)))
                 {
@@ -993,7 +993,7 @@ public static class Extensions
             if (E.AsCopy.LocationIfPath is not null)
             {
                 var D = Pathnames.Down(E.AsCopy.LocationIfPath, Str.Literal("Documentation"));
-                if (Directories.Exists(D))
+                if (Directories.Exists(s.Foundation, D))
                 {
                     if (E.Documentation is not null)
                         AttachT(E.AsCopy, CopyErrors.ExtMiswordedCe,
@@ -1127,7 +1127,7 @@ public static class Extensions
         var f = s.Foundation;
         var task = Str.New();
         f.WriteTo(task, "(Changing directory name '%p' to '%S')\n", P, newName);
-        var rv = Directories.Rename(P, newName);
+        var rv = Directories.Rename(s.Foundation, P, newName);
         if (rv) f.WriteTo(f.StdOut, "%S", task);
         return rv;
     }
@@ -1137,7 +1137,7 @@ public static class Extensions
         var f = s.Foundation;
         var task = Str.New();
         f.WriteTo(task, "(Changing file name '%f' to '%S')\n", F, newName);
-        var rv = Filenames.Rename(F, newName);
+        var rv = Filenames.Rename(s.Foundation, F, newName);
         if (rv) f.WriteTo(f.StdOut, "%S", task);
         return rv;
     }

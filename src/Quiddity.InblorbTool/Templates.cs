@@ -43,7 +43,7 @@ public sealed partial class InblorbTool
     {
         var match = Str.New();
         f.WriteTo(match, "%S%c", name, (uint)Platform.FolderSeparator);
-        var L = Directories.Listing(P);
+        var L = Directories.Listing(f, P);
         TextStream? found = null;
         foreach (var candidate in L)
             if (Str.EqInsensitive(candidate, match))
@@ -66,7 +66,7 @@ public sealed partial class InblorbTool
             if (T is not null)
             {
                 var possible = Filenames.In(T, leafname);
-                if (TextFiles.Exists(possible))
+                if (TextFiles.Exists(f, possible))
                 {
                     at = T;
                     return tp;
@@ -132,7 +132,7 @@ public sealed partial class InblorbTool
         if (t is null) return null;
         t.LatestUse = Filenames.In(t.TemplatePathname, needed);
         if (verboseMode) f.Print("! Trying <%f>\n", t.LatestUse);
-        if (TextFiles.Exists(t.LatestUse)) return t.LatestUse;
+        if (TextFiles.Exists(f, t.LatestUse)) return t.LatestUse;
         return null;
     }
 }

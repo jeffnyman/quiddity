@@ -9,7 +9,6 @@ namespace Quiddity.Supervisor.Tests;
 /// lists reported at each verbosity, requirements given to <c>-matching</c>, and the
 /// tool's errors for its other switches.
 /// </summary>
-[Collection("Working directory")]
 public sealed class CommandLineTests
 {
     public static TheoryData<string> Cases()

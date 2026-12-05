@@ -99,7 +99,7 @@ public sealed partial class Patterns
     {
         var m = Wcl.New(Wcl.MiscellanyType);
         m.AssociatedPath = p;
-        foreach (var leafname in Directories.Listing(p))
+        foreach (var leafname in Directories.Listing(F, p))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(leafname)))
             {
@@ -112,15 +112,15 @@ public sealed partial class Patterns
                 Str.DeleteLastCharacter(inner);
                 F.WriteTo(inner, ".inweb");
                 var patternFile = Filenames.In(q, inner);
-                if (TextFiles.Exists(patternFile) == false)
+                if (TextFiles.Exists(F, patternFile) == false)
                 {
                     // Upstream declares a second, inner variable here, so a pattern.inweb
                     // file found below is not the one read: the read is of the missing file.
                     var innerPatternFile = Filenames.In(q, Str.Literal("pattern.inweb"));
-                    if (TextFiles.Exists(innerPatternFile) == false)
+                    if (TextFiles.Exists(F, innerPatternFile) == false)
                     {
                         innerPatternFile = Filenames.In(q, Str.Literal("pattern.txt"));
-                        if (TextFiles.Exists(innerPatternFile))
+                        if (TextFiles.Exists(F, innerPatternFile))
                             F.WriteTo(F.StdErr,
                                 "Warning: pattern at %p out of date: still has a pattern.txt file\n", q);
                         continue;
@@ -340,7 +340,7 @@ public sealed partial class Patterns
         {
             var p = Pathnames.Down(wp.PatternLocation, dirname);
             var f = Filenames.In(p, leafname);
-            if (TextFiles.Exists(f)) return f;
+            if (TextFiles.Exists(F, f)) return f;
         }
         return null;
     }

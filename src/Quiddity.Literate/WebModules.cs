@@ -60,7 +60,7 @@ public sealed class WebModules(LiterateModule lit)
         for (var i = 0; i < n; i++)
         {
             var p = Pathnames.FromTextRelative(tries[i], t);
-            if ((p is not null) && Exists(p))
+            if ((p is not null) && Exists(F, p))
             {
                 var q = Pathnames.FromText(name);
                 var m = New(Pathnames.DirectoryName(q), p, LsModule.ReadingWebOrigin);
@@ -71,7 +71,7 @@ public sealed class WebModules(LiterateModule lit)
         return null;
     }
 
-    public static bool Exists(Pathname p) => WebStructure.DirectoryLooksLikeAWeb(p);
+    public static bool Exists(FoundationModule f, Pathname p) => WebStructure.DirectoryLooksLikeAWeb(f, p);
 
     /// <summary>
     /// Upstream's <c>WebModules::named_reference</c>: looks for a module, chapter or section

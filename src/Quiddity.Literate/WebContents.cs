@@ -362,13 +362,13 @@ public sealed class WebContents(LiterateModule lit)
                 Filenames.WriteUnextendedLeafname(s.SectTitle, f);
             }
 
-            if (TextFiles.Exists(f) == false)
+            if (TextFiles.Exists(F, f) == false)
             {
                 var unextended = Str.New();
                 Filenames.WriteUnextendedLeafname(unextended, f);
-                f = FindFile(Filenames.Up(f), unextended);
+                f = FindFile(F, Filenames.Up(f), unextended);
                 if ((f is null) && (Str.Len(rs.ChapterDirName) > 0))
-                    f = FindFile(Pathnames.Down(p, rs.ChapterDirName), unextended);
+                    f = FindFile(F, Pathnames.Down(p, rs.ChapterDirName), unextended);
             }
             s.SourceFileForSection = f;
             if (f is null)
@@ -380,25 +380,25 @@ public sealed class WebContents(LiterateModule lit)
         }
     }
 
-    public static Filename? FindFile(Pathname? p, TextStream? unextended)
+    public static Filename? FindFile(FoundationModule foundation, Pathname? p, TextStream? unextended)
     {
         var leaf = Str.New();
         Str.Concatenate(leaf, unextended);
         Str.Concatenate(leaf, Str.Literal(".w"));
         Filename? f = Filenames.In(p, leaf);
-        if (TextFiles.Exists(f) == false)
+        if (TextFiles.Exists(foundation, f) == false)
         {
             Str.Clear(leaf);
             Str.Concatenate(leaf, unextended);
             Str.Concatenate(leaf, Str.Literal(".i6t"));
             f = Filenames.In(p, leaf);
-            if (TextFiles.Exists(f) == false)
+            if (TextFiles.Exists(foundation, f) == false)
             {
                 Str.Clear(leaf);
                 Str.Concatenate(leaf, unextended);
                 Str.Concatenate(leaf, Str.Literal(".md"));
                 f = Filenames.In(p, leaf);
-                if (TextFiles.Exists(f) == false) f = null;
+                if (TextFiles.Exists(foundation, f) == false) f = null;
             }
         }
         return f;

@@ -89,11 +89,11 @@ public static class Languages
         for (var i = 0; i < MaxLsupports; i++) L.Supports[i] = false;
 
         var aboutFile = Filenames.In(PathToBundle(L), Str.Literal("about.txt"));
-        if (TextFiles.Exists(aboutFile))
+        if (TextFiles.Exists(s.Foundation, aboutFile))
             MetadataError(C, "a language bundle should no longer use an 'about.txt' file");
 
         var F = Filenames.In(C.LocationIfPath, Str.Literal("language_metadata.json"));
-        if (TextFiles.Exists(F))
+        if (TextFiles.Exists(s.Foundation, F))
         {
             JsonMetadata.ReadMetadataFile(C, F, null, null);
             if (C.MetadataRecord is not null)

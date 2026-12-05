@@ -80,7 +80,7 @@ public static partial class InternalTests
         TextStream? OUT = null;
         if (cm.Core.InternalTestOutputFile is not null)
         {
-            OUT = Streams.OpenToFile(cm.Core.InternalTestOutputFile, TextEncoding.Utf8);
+            OUT = Streams.OpenToFile(cm.Foundation, cm.Core.InternalTestOutputFile, TextEncoding.Utf8);
             if (OUT is null)
                 Quiddity.Problems.Problems.FatalOnFile(cm.Problems, "Can't open file to write internal test results to",
                     cm.Core.InternalTestOutputFile);

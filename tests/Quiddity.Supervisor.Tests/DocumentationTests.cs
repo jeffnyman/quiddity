@@ -14,7 +14,6 @@ namespace Quiddity.Supervisor.Tests;
 /// <c>Ext</c> (upstream's test extensions), <c>Legacy/Extensions</c> (another copy of
 /// them, as a legacy external area) and <c>Zoo</c> (<c>inbuild</c>'s test nest).
 /// </summary>
-[Collection("Working directory")]
 public sealed class DocumentationTests
 {
     private static readonly string Documentation = Path.Combine(InbuildRunner.DataDirectory, "documentation");
@@ -162,17 +161,8 @@ public sealed class DocumentationTests
 
     private static string RunIn(string directory, string[] args)
     {
-        var saved = Environment.CurrentDirectory;
-        try
-        {
-            Environment.CurrentDirectory = directory;
-            var (exit, output) = InbuildRunner.Run(args);
-            return output + "exit " + exit + "\n";
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
-        }
+        var (exit, output) = InbuildRunner.RunIn(directory, args);
+        return output + "exit " + exit + "\n";
     }
 
     private static void Compare(string what, string output, string manifest, string stem)

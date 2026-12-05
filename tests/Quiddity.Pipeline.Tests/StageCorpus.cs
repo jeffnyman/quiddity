@@ -14,7 +14,6 @@ namespace Quiddity.Pipeline.Tests;
 /// which writes textual Inter; the console output and the Inter must match the
 /// reference build's <c>inter</c> run the same way (recorded in <c>Data/stages/expected</c>).
 /// </summary>
-[Collection("Working directory")]
 public sealed class StageCorpus
 {
     private static readonly string Stages = Path.Combine(InterRunner.DataDirectory, "stages");
@@ -43,22 +42,15 @@ public sealed class StageCorpus
             Path.Combine(scratch, "inform7", "Internal", "Inweb"));
         CopyDirectory(Path.Combine(Stages, kit), Path.Combine(scratch, "kits", kit));
 
-        var saved = Environment.CurrentDirectory;
-        int exit;
-        string output;
-        try
+        var console = Streams.NewInMemory();
+        var f = new FoundationModule(console, console, InterTool.InterTool.Identity)
         {
-            Environment.CurrentDirectory = scratch;
-            var console = Streams.NewInMemory();
-            var f = new FoundationModule(console, console, InterTool.InterTool.Identity) { PlatformName = "linux" };
-            exit = InterTool.InterTool.Run(f, ["-architecture", arch, "-build-kit", "kits/" + kit],
-                Pathnames.FromText(Str.NewFromWideString(InterRunner.Slashed(Path.Combine(Stages, "pipelines", variant)))));
-            output = Encoding.UTF8.GetString(Streams.AsUtf8String(console));
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
-        }
+            PlatformName = "linux",
+            WorkingDirectory = scratch,
+        };
+        var exit = InterTool.InterTool.Run(f, ["-architecture", arch, "-build-kit", "kits/" + kit],
+            Pathnames.FromText(Str.NewFromWideString(InterRunner.Slashed(Path.Combine(Stages, "pipelines", variant)))));
+        var output = Encoding.UTF8.GetString(Streams.AsUtf8String(console));
         var stem = Path.Combine(Stages, "expected", variant + "-" + kit + "-" + arch);
         Assert.Equal(InterRunner.ReadText(stem + ".console.txt"), output + "exit " + exit + "\n");
         var produced = Path.Combine(scratch, "kits", kit, "arch-" + arch + ".interb");

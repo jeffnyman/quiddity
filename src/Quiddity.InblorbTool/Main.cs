@@ -321,13 +321,13 @@ public sealed partial class InblorbTool
         var platformVariation = Str.New();
         f.WriteTo(platformVariation, "%s-%S.css", f.PlatformName, leaf);
         var cssFilename = Filenames.In(cssPath, platformVariation);
-        if (!TextFiles.Exists(cssFilename))
+        if (!TextFiles.Exists(f, cssFilename))
         {
             Str.Clear(platformVariation);
             f.WriteTo(platformVariation, "%S.css", leaf);
             cssFilename = Filenames.In(cssPath, platformVariation);
         }
-        if (TextFiles.Exists(cssFilename))
+        if (TextFiles.Exists(f, cssFilename))
         {
             var css = Str.New();
             TextFiles.Read(f, cssFilename, false, "can't open css file", true,

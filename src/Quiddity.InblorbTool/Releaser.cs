@@ -173,7 +173,7 @@ public sealed partial class InblorbTool
                 case JsResourceMapReq:
                     {
                         var mapFilename = Filenames.FromText(req.Details1);
-                        var RM = Streams.OpenToFile(mapFilename, TextEncoding.Utf8);
+                        var RM = Streams.OpenToFile(f, mapFilename, TextEncoding.Utf8);
                         if (RM is null)
                         {
                             BlorbFatalFs("can't open JS-wrapped resource map for output", mapFilename);
@@ -419,7 +419,7 @@ public sealed partial class InblorbTool
         var leaf = PlaceholdersRead(Str.Literal("STORYFILE")) ?? Str.Literal("Story");
         var to = Filenames.In(path, leaf);
         f.Print("Copy blorb to: [[%f]]\n", to);
-        Pathnames.CreateInFileSystem(path);
+        Pathnames.CreateInFileSystem(f, path);
         BinaryFiles.Copy(f, blorbFilename, to, true);
     }
 

@@ -38,7 +38,7 @@ public static partial class UsingProblems
     /// <summary>The problems module's <c>StartProblemFile</c> hook: opens the file, then writes its header.</summary>
     public static TextStream? OpenProblemsReport(CompilerModule cm, Filename F)
     {
-        var P = Streams.OpenToFile(F, TextEncoding.Utf8);
+        var P = Streams.OpenToFile(cm.Foundation, F, TextEncoding.Utf8);
         if (P is null)
             Quiddity.Problems.Problems.FatalOnFile(cm.Problems, "Can't open problem log", F);
         StartProblemsReport(cm, F, P);

@@ -65,7 +65,7 @@ public static class TemplateManager
     {
         var canary1 = Filenames.In(P, Str.Literal("(manifest).txt"));
         var canary2 = Filenames.In(P, Str.Literal("index.html"));
-        if (TextFiles.Exists(canary1) || TextFiles.Exists(canary2))
+        if (TextFiles.Exists(s.Foundation, canary1) || TextFiles.Exists(s.Foundation, canary2))
             return NewCopy(s, Pathnames.DirectoryName(P), P, N);
         return null;
     }
@@ -79,7 +79,7 @@ public static class TemplateManager
         var s = gen.Supervisor;
         if (req.Work.Genre is not null && req.Work.Genre != s.TemplateGenre) return;
         var P = PathWithinNest(N);
-        foreach (var entry in Directories.Listing(P))
+        foreach (var entry in Directories.Listing(s.Foundation, P))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -110,7 +110,7 @@ public static class TemplateManager
         var P = PathnameInNest(s, N, C.Edition);
         var canary1 = Filenames.In(P, Str.Literal("(manifest).txt"));
         var canary2 = Filenames.In(P, Str.Literal("index.html"));
-        if (TextFiles.Exists(canary1) || TextFiles.Exists(canary2))
+        if (TextFiles.Exists(s.Foundation, canary1) || TextFiles.Exists(s.Foundation, canary2))
         {
             if (!syncing) { Copies.OverwriteError(C, N); return 1; }
         }
@@ -125,9 +125,9 @@ public static class TemplateManager
             }
             else
             {
-                Pathnames.CreateInFileSystem(N.Location);
-                Pathnames.CreateInFileSystem(PathWithinNest(N));
-                Pathnames.CreateInFileSystem(P);
+                Pathnames.CreateInFileSystem(s.Foundation, N.Location);
+                Pathnames.CreateInFileSystem(s.Foundation, PathWithinNest(N));
+                Pathnames.CreateInFileSystem(s.Foundation, P);
             }
         }
         var rv = 0;
@@ -141,7 +141,7 @@ public static class TemplateManager
         }
         else
         {
-            rv = Pathnames.Rsync(C.LocationIfPath, P);
+            rv = Pathnames.Rsync(s.Foundation, C.LocationIfPath, P);
         }
         return rv;
     }

@@ -254,7 +254,7 @@ public static class CTarget
     {
         var f = gen.Module.Foundation;
         var G = Filenames.In(Filenames.Up(F), Str.Literal("inform7_symbols.h"));
-        var HF = Streams.OpenToFile(G, TextEncoding.IsoLatin1);
+        var HF = Streams.OpenToFile(f, G, TextEncoding.IsoLatin1);
         if (HF is null)
         {
             if (gen.Module.FatalProblemOnFile is { } fatal) fatal("Can't open output file", G);

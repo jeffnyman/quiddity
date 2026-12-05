@@ -274,7 +274,7 @@ public sealed class DocReferences(HtmlModule h)
     {
         var file = h.InstalledFiles.Filename(InstalledFiles.DocumentationSnippetsIres);
         byte[] contents;
-        using (var handle = Filenames.OpenForReading(file))
+        using (var handle = Filenames.OpenForReading(h.Foundation, file))
         {
             if (handle is null) return;
             using var buffer = new MemoryStream();

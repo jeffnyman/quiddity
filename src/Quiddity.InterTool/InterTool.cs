@@ -105,7 +105,7 @@ public sealed class InterTool
         // Begin with an empty file list and variables dictionary
         pipelineVars = ParsingPipelines.BasicDictionary(Str.Literal("output.i6"));
         // Quiddity: without inform7/Internal here, the copy installed beside the executable
-        internalPath = InstalledResources.Fallback() ?? Pathnames.FromText(Str.Literal("inform7/Internal"));
+        internalPath = InstalledResources.Fallback(f) ?? Pathnames.FromText(Str.Literal("inform7/Internal"));
 
         ReadTheCommandLine(args);
         f.SetPathToLPResources(internalPath);

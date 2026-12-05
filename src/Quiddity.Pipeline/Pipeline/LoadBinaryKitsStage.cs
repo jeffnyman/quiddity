@@ -48,8 +48,8 @@ public static class LoadBinaryKitsStage
             var A = m.GetArchitecture();
             if (A is null) f.Errors.Fatal("no -architecture given");
             var archFile = Architectures.CanonicalBinary(f, req.Location, A);
-            if (!TextFiles.Exists(archFile)) continue;
-            if (BinaryInter.TestFile(archFile)) BinaryInter.Read(sidecar, archFile);
+            if (!TextFiles.Exists(m.Foundation, archFile)) continue;
+            if (BinaryInter.TestFile(m.Foundation, archFile)) BinaryInter.Read(sidecar, archFile);
             else TextualInter.Read(sidecar, archFile);
 
             // Look for duplicate definitions

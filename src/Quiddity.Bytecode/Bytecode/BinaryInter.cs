@@ -13,10 +13,10 @@ public static class BinaryInter
     /// <summary>Upstream's <c>INTER_SHIBBOLETH</c>: the first word of every binary Inter file.</summary>
     public const uint InterShibboleth = 0x696E7472;
 
-    public static bool TestFile(Filename F)
+    public static bool TestFile(FoundationModule f, Filename F)
     {
         var verdict = true;
-        var fh = BinaryFiles.TryToOpenForReading(F);
+        var fh = BinaryFiles.TryToOpenForReading(f, F);
         if (fh is null) return false;
         if (!BinaryFiles.ReadInt32(fh, out var X) || X != InterShibboleth) verdict = false;
         if (!BinaryFiles.ReadInt32(fh, out X) || X != 0) verdict = false;
@@ -26,7 +26,7 @@ public static class BinaryInter
 
     public static SemanticVersionNumber TestFileVersion(FoundationModule f, Filename F)
     {
-        var fh = BinaryFiles.TryToOpenForReading(F);
+        var fh = BinaryFiles.TryToOpenForReading(f, F);
         if (fh is null) return VersionNumbers.Null();
         if (!BinaryFiles.ReadInt32(fh, out var X) || X != InterShibboleth ||
             !BinaryFiles.ReadInt32(fh, out X) || X != 0)

@@ -100,7 +100,7 @@ public static class KitManager
     public static InbuildCopy? ClaimFolderAsCopy(SupervisorModule s, Pathname? P, InbuildNest? N)
     {
         var canary = Filenames.In(P, Str.Literal("kit_metadata.json"));
-        if (TextFiles.Exists(canary))
+        if (TextFiles.Exists(s.Foundation, canary))
         {
             var name = Str.Duplicate(Pathnames.DirectoryName(P));
             var L = NameLen(name);
@@ -119,7 +119,7 @@ public static class KitManager
         var s = gen.Supervisor;
         if (req.Work.Genre is not null && req.Work.Genre != s.KitGenre) return;
         var P = PathWithinNest(N);
-        foreach (var entry in Directories.Listing(P))
+        foreach (var entry in Directories.Listing(s.Foundation, P))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -149,7 +149,7 @@ public static class KitManager
         var f = s.Foundation;
         var destKit = PathnameInNest(s, N, C.Edition);
         var destKitMetadata = Filenames.In(destKit, Str.Literal("kit_metadata.json"));
-        if (TextFiles.Exists(destKitMetadata))
+        if (TextFiles.Exists(s.Foundation, destKitMetadata))
         {
             if (!syncing) { Copies.OverwriteError(C, N); return 1; }
         }
@@ -164,9 +164,9 @@ public static class KitManager
             }
             else
             {
-                Pathnames.CreateInFileSystem(N.Location);
-                Pathnames.CreateInFileSystem(PathWithinNest(N));
-                Pathnames.CreateInFileSystem(destKit);
+                Pathnames.CreateInFileSystem(s.Foundation, N.Location);
+                Pathnames.CreateInFileSystem(s.Foundation, PathWithinNest(N));
+                Pathnames.CreateInFileSystem(s.Foundation, destKit);
             }
         }
         var rv = 0;
@@ -180,7 +180,7 @@ public static class KitManager
         }
         else
         {
-            rv = Pathnames.Rsync(C.LocationIfPath, destKit);
+            rv = Pathnames.Rsync(s.Foundation, C.LocationIfPath, destKit);
         }
         return rv;
     }

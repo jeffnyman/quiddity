@@ -36,7 +36,7 @@ public static class DocumentationRenderer
         if (s.Docf is not null) InternalErrorException.Raise("nested DC writes");
         var F = Filenames.In(P, leaf);
         s.Explain(2, "(writing documentation to file %f)\n", F);
-        s.Docf = Streams.OpenToFile(F, TextEncoding.Utf8);
+        s.Docf = Streams.OpenToFile(s.Foundation, F, TextEncoding.Utf8);
         if (s.Docf is null)
         {
             s.Explain(1, "(note: unable to write file %f)\n", F);
@@ -219,7 +219,7 @@ public static class DocumentationRenderer
         if (Str.Len(cd.XrefsFilePattern) > 0)
         {
             var XF = Filenames.In(P, cd.XrefsFilePattern);
-            var XR = Streams.OpenToFile(XF, TextEncoding.Utf8);
+            var XR = Streams.OpenToFile(s.Foundation, XF, TextEncoding.Utf8);
             if (XR is not null)
             {
                 MarkdownItem? latestFile = null;
@@ -230,7 +230,7 @@ public static class DocumentationRenderer
         if (Str.Len(cd.ManifestFilePattern) > 0)
         {
             var MF = Filenames.In(P, cd.ManifestFilePattern);
-            var M = Streams.OpenToFile(MF, TextEncoding.Utf8);
+            var M = Streams.OpenToFile(s.Foundation, MF, TextEncoding.Utf8);
             if (M is not null)
             {
                 foreach (var item in manifest)
@@ -243,7 +243,7 @@ public static class DocumentationRenderer
             {
                 var Q = P;
                 if (Str.Len(cdim.Prefix) > 0) Q = Pathnames.Down(Q, cdim.Prefix);
-                Pathnames.CreateInFileSystem(Q);
+                Pathnames.CreateInFileSystem(s.Foundation, Q);
                 var T = Filenames.In(Q, cdim.FinalLeafname);
                 BinaryFiles.Copy(f, cdim.Source, T, true);
             }

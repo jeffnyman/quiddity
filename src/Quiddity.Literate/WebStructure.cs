@@ -244,7 +244,7 @@ public sealed class WebStructure(LiterateModule lit)
     public Pathname WovenFolder(LsWeb w, int n)
     {
         var p = Pathnames.Down(w.PathToWeb, Str.Literal("Woven"));
-        if (Pathnames.CreateInFileSystem(p) == false)
+        if (Pathnames.CreateInFileSystem(F, p) == false)
             F.Errors.FatalWithPath("unable to create Woven subdirectory", p);
         return p;
     }
@@ -252,16 +252,16 @@ public sealed class WebStructure(LiterateModule lit)
     public Pathname TangledFolder(LsWeb w)
     {
         var p = Pathnames.Down(w.PathToWeb, Str.Literal("Tangled"));
-        if (Pathnames.CreateInFileSystem(p) == false)
+        if (Pathnames.CreateInFileSystem(F, p) == false)
             F.Errors.FatalWithPath("unable to create Tangled subdirectory", p);
         return p;
     }
 
-    public static bool DirectoryLooksLikeAWeb(Pathname? p)
+    public static bool DirectoryLooksLikeAWeb(FoundationModule f, Pathname? p)
     {
-        if (TextFiles.Exists(Filenames.In(p, Str.Literal("Contents.w")))) return true;
-        if (TextFiles.Exists(Filenames.In(p, Str.Literal("Contents.inweb")))) return true;
-        if (TextFiles.Exists(Filenames.In(p, Str.Literal("Contents.inwebc")))) return true;
+        if (TextFiles.Exists(f, Filenames.In(p, Str.Literal("Contents.w")))) return true;
+        if (TextFiles.Exists(f, Filenames.In(p, Str.Literal("Contents.inweb")))) return true;
+        if (TextFiles.Exists(f, Filenames.In(p, Str.Literal("Contents.inwebc")))) return true;
         return false;
     }
 
@@ -399,7 +399,7 @@ public sealed class WebStructure(LiterateModule lit)
         if (lst.Classification.Major == LineClassification.IncludeFileMajor)
         {
             var f = Filenames.FromTextRelative(Filenames.Up(tfp.TextFileFilename), lst.Classification.Operand1);
-            if (TextFiles.Exists(f))
+            if (TextFiles.Exists(F, f))
                 TextFiles.Read(F, f, false, "can't open included file", true, ScanSourceLine, null, s);
             else
                 F.Errors.FatalWithFile("include file not found", f);

@@ -93,10 +93,10 @@ public static class LanguageManager
     public static InbuildCopy? ClaimFolderAsCopy(SupervisorModule s, Pathname? P, InbuildNest? N)
     {
         var canary = Filenames.In(P, Str.Literal("about.txt"));
-        if (TextFiles.Exists(canary))
+        if (TextFiles.Exists(s.Foundation, canary))
             return NewCopy(s, Pathnames.DirectoryName(P), P, N);
         canary = Filenames.In(P, Str.Literal("language_metadata.json"));
-        if (TextFiles.Exists(canary))
+        if (TextFiles.Exists(s.Foundation, canary))
             return NewCopy(s, Pathnames.DirectoryName(P), P, N);
         return null;
     }
@@ -109,7 +109,7 @@ public static class LanguageManager
     {
         var s = gen.Supervisor;
         var P = PathWithinNest(N);
-        foreach (var entry in Directories.Listing(P))
+        foreach (var entry in Directories.Listing(s.Foundation, P))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -139,7 +139,7 @@ public static class LanguageManager
         var f = s.Foundation;
         var destLanguage = PathnameInNest(s, N, C.Edition);
         var destLanguageMetadata = Filenames.In(destLanguage, Str.Literal("about.txt"));
-        if (TextFiles.Exists(destLanguageMetadata))
+        if (TextFiles.Exists(s.Foundation, destLanguageMetadata))
         {
             if (!syncing) { Copies.OverwriteError(C, N); return 1; }
         }
@@ -154,9 +154,9 @@ public static class LanguageManager
             }
             else
             {
-                Pathnames.CreateInFileSystem(N.Location);
-                Pathnames.CreateInFileSystem(PathWithinNest(N));
-                Pathnames.CreateInFileSystem(destLanguage);
+                Pathnames.CreateInFileSystem(s.Foundation, N.Location);
+                Pathnames.CreateInFileSystem(s.Foundation, PathWithinNest(N));
+                Pathnames.CreateInFileSystem(s.Foundation, destLanguage);
             }
         }
         var rv = 0;
@@ -170,7 +170,7 @@ public static class LanguageManager
         }
         else
         {
-            rv = Pathnames.Rsync(C.LocationIfPath, destLanguage);
+            rv = Pathnames.Rsync(s.Foundation, C.LocationIfPath, destLanguage);
         }
         return rv;
     }

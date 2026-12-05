@@ -60,7 +60,7 @@ public static class ProjectBundleManager
 
     public static InbuildCopy? ClaimFolderAsCopy(SupervisorModule s, Pathname? P)
     {
-        if (!Directories.Exists(P)) return null;
+        if (!Directories.Exists(s.Foundation, P)) return null;
         var C = NewCopy(s, Pathnames.DirectoryName(P), P);
         PoliceExtraneousContents(s, C, P!);
         return C;
@@ -77,7 +77,7 @@ public static class ProjectBundleManager
     {
         var f = s.Foundation;
         bool uuidFound = false, sourceFound = false;
-        foreach (var entry in Directories.Listing(P))
+        foreach (var entry in Directories.Listing(s.Foundation, P))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -154,7 +154,7 @@ public static class ProjectBundleManager
         var ifid = NewIfid();
         try
         {
-            File.WriteAllText(F.ToString(), ifid + "\n");
+            File.WriteAllText(s.Foundation.HostPath(F), ifid + "\n");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
@@ -168,7 +168,7 @@ public static class ProjectBundleManager
         ref bool sourceFound)
     {
         var Q = Pathnames.Down(P, subdir);
-        foreach (var entry in Directories.Listing(Q))
+        foreach (var entry in Directories.Listing(s.Foundation, Q))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -194,7 +194,7 @@ public static class ProjectBundleManager
     private static void PoliceBuildContents(SupervisorModule s, InbuildCopy C, Pathname P, TextStream subdir)
     {
         var Q = Pathnames.Down(P, subdir);
-        foreach (var entry in Directories.Listing(Q))
+        foreach (var entry in Directories.Listing(s.Foundation, Q))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -213,7 +213,7 @@ public static class ProjectBundleManager
     private static void PoliceIndexContents(SupervisorModule s, InbuildCopy C, Pathname P, TextStream subdir)
     {
         var Q = Pathnames.Down(P, subdir);
-        foreach (var entry in Directories.Listing(Q))
+        foreach (var entry in Directories.Listing(s.Foundation, Q))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -240,7 +240,7 @@ public static class ProjectBundleManager
 
     private static void CheckForNonHtmlFiles(SupervisorModule s, InbuildCopy C, Pathname P, Pathname Q)
     {
-        foreach (var entry in Directories.Listing(Q))
+        foreach (var entry in Directories.Listing(s.Foundation, Q))
         {
             if (!Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {

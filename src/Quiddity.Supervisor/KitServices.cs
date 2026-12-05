@@ -107,7 +107,7 @@ public static class Kits
         K.SupportsNl = false;
 
         var F = Filenames.In(C.LocationIfPath, Str.Literal("kit_metadata.json"));
-        if (!TextFiles.Exists(F))
+        if (!TextFiles.Exists(s.Foundation, F))
             s.Explain(2, "(no JSON metadata file found at %f)\n", F);
         JsonMetadata.ReadMetadataFile(C, F, null, null);
 
@@ -309,7 +309,7 @@ public static class Kits
         int lc = 0;
         if (neptuneFile is not null)
         {
-            using var fs = Filenames.OpenForReading(neptuneFile);
+            using var fs = Filenames.OpenForReading(s.Foundation, neptuneFile);
             if (fs is null)
             {
                 f.Log("Filename was %f\n", neptuneFile);

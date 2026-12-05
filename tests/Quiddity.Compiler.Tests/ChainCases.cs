@@ -61,31 +61,31 @@ public sealed class ChainCases
         args.AddRange(["-build", "-project", "chain/" + name + "/Story.inform"]);
 
         var output = Streams.NewInMemory();
-        var f = new FoundationModule(output, output, InbuildTool.InbuildTool.Identity) { PlatformName = "linux" };
+        var f = new FoundationModule(output, output, InbuildTool.InbuildTool.Identity)
+        {
+            PlatformName = "linux",
+            WorkingDirectory = Staging.Root,
+        };
         f.Shell.CommandQuoteCharacter = '\'';
         var present = DateTimeOffset.FromUnixTimeSeconds(FixedTime).UtcDateTime;
         int code;
-        lock (Staging.WorkingDirectoryLock)
+        Staging.TestKitsLock.EnterReadLock();
+        try
         {
-            var saved = Environment.CurrentDirectory;
-            try
-            {
-                Environment.CurrentDirectory = Staging.Root;
-                code = InbuildTool.InbuildTool.Run(f, args, Pathnames.FromText(Str.NewFromWideString(root + "/inbuild")),
-                    configureTools: tools =>
+            code = InbuildTool.InbuildTool.Run(f, args, Pathnames.FromText(Str.NewFromWideString(root + "/inbuild")),
+                configureTools: tools =>
+                {
+                    tools.PrepareFoundation = g => g.Time.Begin(DateTime.SpecifyKind(present, DateTimeKind.Unspecified));
+                    tools.PrepareInform6 = i6 =>
                     {
-                        tools.PrepareFoundation = g => g.Time.Begin(DateTime.SpecifyKind(present, DateTimeKind.Unspecified));
-                        tools.PrepareInform6 = i6 =>
-                        {
-                            i6.Time = () => FixedTime;
-                            i6.LocalOffset = _ => 0;
-                        };
-                    });
-            }
-            finally
-            {
-                Environment.CurrentDirectory = saved;
-            }
+                        i6.Time = () => FixedTime;
+                        i6.LocalOffset = _ => 0;
+                    };
+                });
+        }
+        finally
+        {
+            Staging.TestKitsLock.ExitReadLock();
         }
 
         var transcript = new StringBuilder();

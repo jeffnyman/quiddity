@@ -313,7 +313,7 @@ public static partial class BlurbFile
         void DeclareFor(InbuildNest M)
         {
             var TP = TemplateManager.PathWithinNest(M);
-            if (Directories.Exists(TP))
+            if (Directories.Exists(cm.Foundation, TP))
             {
                 var declaration = Str.New();
                 f.WriteTo(declaration, "template path \"%p\"\n", TP);

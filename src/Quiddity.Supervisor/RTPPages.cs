@@ -75,7 +75,7 @@ public static class RTPPages
         if (TextFiles.WriteFileContents(f, content, from!) == 0)
             f.Errors.FatalWithFile("no Markdown source", from);
         Str.TrimWhiteSpace(content);
-        var OUT = Streams.OpenToFile(to, TextEncoding.Utf8);
+        var OUT = Streams.OpenToFile(s.Foundation, to, TextEncoding.Utf8);
         if (OUT is null) f.Errors.FatalWithFile("unable to write RTP page file", to);
         var state = new MakerState
         {
@@ -162,14 +162,14 @@ public static class RTPPages
         if (fromFolder is null) InternalErrorException.Raise("no directory given to read from");
         toFolder ??= fromFolder;
         var roster = Filenames.In(fromFolder, Str.Literal("roster.txt"));
-        if (TextFiles.Exists(roster))
+        if (TextFiles.Exists(s.Foundation, roster))
         {
             WorkThroughRoster(s, roster, null, fromFolder, toFolder, variation);
         }
         else
         {
             var counter = 0;
-            var L = Directories.Listing(fromFolder);
+            var L = Directories.Listing(s.Foundation, fromFolder);
             foreach (var entry in L)
             {
                 if (!Platform.IsFolderSeparator(Str.GetLastChar(entry)))

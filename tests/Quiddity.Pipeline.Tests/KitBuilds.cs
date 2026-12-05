@@ -10,7 +10,6 @@ namespace Quiddity.Pipeline.Tests;
 /// directory where the kit is at <c>inform7/Internal/Extensions/...</c>, named by a
 /// relative path, as upstream's makefile names it.
 /// </summary>
-[Collection("Working directory")]
 public sealed class KitBuilds
 {
     private static readonly string Extensions = Path.Combine(InterRunner.RepositoryRoot, "upstream", "Internal", "Extensions", "Graham Nelson");
@@ -59,18 +58,7 @@ public sealed class KitBuilds
         var kitDir = Path.Combine(scratch, relative);
         CopyDirectory(Path.Combine(Extensions, ExtensionOf(kit) + ".i7xd", "Materials", "Inter", kit), kitDir);
 
-        var saved = Environment.CurrentDirectory;
-        int exit;
-        string output;
-        try
-        {
-            Environment.CurrentDirectory = scratch;
-            (exit, output) = InterRunner.Run("-architecture", arch, "-build-kit", relative);
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
-        }
+        var (exit, output) = InterRunner.RunIn(scratch, "-architecture", arch, "-build-kit", relative);
         Assert.Equal("", output);
         Assert.Equal(0, exit);
         var built = File.ReadAllBytes(Path.Combine(kitDir, "arch-" + arch + ".interb"));
@@ -95,18 +83,7 @@ public sealed class KitBuilds
         var corpus = Path.Combine(InterRunner.GoldenMaster, "inter", "Kits");
         CopyDirectory(Path.Combine(corpus, "_kits", name), Path.Combine(scratch, "inter", "Tests", "Kits", "_kits", name));
 
-        var saved = Environment.CurrentDirectory;
-        int exit;
-        string output;
-        try
-        {
-            Environment.CurrentDirectory = scratch;
-            (exit, output) = InterRunner.Run("-architecture", "16", "-build-kit", "inter/Tests/Kits/_kits/" + name);
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
-        }
+        var (exit, output) = InterRunner.RunIn(scratch, "-architecture", "16", "-build-kit", "inter/Tests/Kits/_kits/" + name);
         Assert.NotEqual(0, exit);
         Assert.Equal(InterRunner.ReadText(Path.Combine(corpus, "_Results_Ideal", name + ".txt")), output);
     }

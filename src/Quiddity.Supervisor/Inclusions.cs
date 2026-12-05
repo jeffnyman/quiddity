@@ -138,7 +138,7 @@ public static class Inclusions
         else
         {
             var F = Filenames.In(P, leaf);
-            if (!TextFiles.Exists(F))
+            if (!TextFiles.Exists(s.Foundation, F))
             {
                 var CE = CopyErrors.NewT(CopyErrors.SyntaxCe, CopyErrors.MissingSourceFileSynerror, leaf);
                 CopyErrors.SupplyNode(CE, pn);

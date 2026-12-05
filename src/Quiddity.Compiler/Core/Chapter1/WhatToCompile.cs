@@ -97,7 +97,7 @@ public static partial class Task
     {
         var build = cm.Core.Inform7Task!.Build;
         if (build is not null)
-            if (!Pathnames.CreateInFileSystem(build))
+            if (!Pathnames.CreateInFileSystem(cm.Foundation, build))
                 return null;
         return build;
     }
@@ -240,7 +240,7 @@ public static partial class Task
     public static Pathname? IndexPath(CompilerModule cm)
     {
         var P = Pathnames.Down(CurrentTask(cm).Path, Str.Literal("Index"));
-        if (Pathnames.CreateInFileSystem(P)) return P;
+        if (Pathnames.CreateInFileSystem(cm.Foundation, P)) return P;
         return null;
     }
 

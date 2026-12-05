@@ -59,41 +59,36 @@ internal static class Staging
 
     private static void BuildKits(string root)
     {
-        var saved = Environment.CurrentDirectory;
-        try
+        foreach (var ext in new[] { "Standard Rules", "Basic Inform", "English Language" })
         {
-            Environment.CurrentDirectory = root;
-            foreach (var ext in new[] { "Standard Rules", "Basic Inform", "English Language" })
+            var stdout = Streams.NewInMemory();
+            var stderr = Streams.NewInMemory();
+            var f = new FoundationModule(stdout, stderr, InbuildTool.InbuildTool.Identity)
             {
-                var stdout = Streams.NewInMemory();
-                var stderr = Streams.NewInMemory();
-                var f = new FoundationModule(stdout, stderr, InbuildTool.InbuildTool.Identity) { PlatformName = "linux" };
-                f.Shell.CommandQuoteCharacter = '\'';
-                f.Shell.Executor = command => RunInter(command, stdout, stderr);
-                var code = InbuildTool.InbuildTool.Run(f,
-                    ["-tools", "bin", "-internal", "inform7/Internal", "-build", "-contents-of",
-                        "inform7/Internal/Extensions/Graham Nelson/" + ext + ".i7xd/Materials/Inter"],
-                    Pathnames.FromText(Str.Literal("inbuild")));
-                if (code != 0)
-                    throw new InvalidOperationException("building the kits of " + ext + " failed:\n" + Utf8(stdout) +
-                        Utf8(stderr));
-            }
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
+                PlatformName = "linux",
+                WorkingDirectory = root,
+            };
+            f.Shell.CommandQuoteCharacter = '\'';
+            f.Shell.Executor = command => RunInter(command, root, stdout, stderr);
+            var code = InbuildTool.InbuildTool.Run(f,
+                ["-tools", "bin", "-internal", "inform7/Internal", "-build", "-contents-of",
+                    "inform7/Internal/Extensions/Graham Nelson/" + ext + ".i7xd/Materials/Inter"],
+                Pathnames.FromText(Str.Literal("inbuild")));
+            if (code != 0)
+                throw new InvalidOperationException("building the kits of " + ext + " failed:\n" + Utf8(stdout) +
+                    Utf8(stderr));
         }
     }
 
     /// <summary>A command <c>inbuild</c> runs, <c>bin/inter</c>: run here in-process, afresh.</summary>
-    private static int RunInter(string command, TextStream stdout, TextStream stderr)
+    private static int RunInter(string command, string root, TextStream stdout, TextStream stderr)
     {
         var words = ShellWords(command);
         if (words.Count == 0 || words[0] != "bin/inter")
             throw new InvalidOperationException("unexpected shell command: " + command);
         var o = Streams.NewInMemory();
         var e = Streams.NewInMemory();
-        var f = new FoundationModule(o, e, InterTool.InterTool.Identity) { PlatformName = "linux" };
+        var f = new FoundationModule(o, e, InterTool.InterTool.Identity) { PlatformName = "linux", WorkingDirectory = root };
         var pathToInter = Pathnames.FromText(Str.NewFromWideString(
             Slashed(Path.Combine(RepositoryRoot, "upstream", "src", "inter"))));
         var code = InterTool.InterTool.Run(f, words.Skip(1).ToList(), pathToInter);
@@ -171,6 +166,13 @@ internal static class Staging
         return (body.ToString(), basic);
     }
 
+    /// <summary>
+    /// Runs share the staging, and may be made at once, each with its own working
+    /// directory. A run which removes the binaries of the test corpus's kits, so as to see
+    /// them built, holds this exclusively; every other run holds it shared.
+    /// </summary>
+    public static readonly ReaderWriterLockSlim TestKitsLock = new(LockRecursionPolicy.SupportsRecursion);
+
     /// <summary>Makes a project laid out as the reference's, returning its path.</summary>
     public static string MakeProject(string work, string source)
     {
@@ -192,27 +194,19 @@ internal static class Staging
         var root = Root;
         var stdout = Streams.NewInMemory();
         var stderr = Streams.NewInMemory();
-        var f = new FoundationModule(stdout, stderr, Cli.InformTool.Identity) { PlatformName = "linux" };
+        var f = new FoundationModule(stdout, stderr, Cli.InformTool.Identity) { PlatformName = "linux", WorkingDirectory = root };
         int code;
-        // The working directory belongs to the whole process, so runs are made one at a time.
-        lock (WorkingDirectoryLock)
+        TestKitsLock.EnterReadLock();
+        try
         {
-            var saved = Environment.CurrentDirectory;
-            try
-            {
-                Environment.CurrentDirectory = root;
-                code = Cli.InformTool.Run(f, args);
-            }
-            finally
-            {
-                Environment.CurrentDirectory = saved;
-            }
+            code = Cli.InformTool.Run(f, args);
+        }
+        finally
+        {
+            TestKitsLock.ExitReadLock();
         }
         return Utf8(stdout) + "--- stderr\n" + Utf8(stderr) + "--- exit " + code + "\n";
     }
-
-    /// <summary>Held by any run which sets the working directory, which belongs to the whole process.</summary>
-    public static readonly object WorkingDirectoryLock = new();
 
     /// <summary>
     /// The options upstream's recipe gives <c>inform7</c>, less the project and any

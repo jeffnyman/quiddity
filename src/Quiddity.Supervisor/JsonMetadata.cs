@@ -257,7 +257,7 @@ public static class JsonMetadata
         if (s.JsonResourceMetadataRequirements is null)
         {
             var F = s.Html.InstalledFiles.Filename(InstalledFiles.ResourceJsonReqsIres);
-            if (!TextFiles.Exists(F)) return null;
+            if (!TextFiles.Exists(s.Foundation, F)) return null;
             s.JsonResourceMetadataRequirements = Json.ReadRequirementsFile(s.Foundation, null, F);
         }
         var req = Json.LookUpRequirements(s.JsonResourceMetadataRequirements, Str.Literal("resource-metadata"));

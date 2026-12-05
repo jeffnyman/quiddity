@@ -34,9 +34,10 @@ public sealed class Shell(FoundationModule f)
 
     /// <summary>
     /// Runs a command and returns its exit code, or -1 if it could not be started. By
-    /// default this is the host's <see cref="System(string)"/>; tests can replace it.
+    /// default this is the host's <see cref="System(string, string?)"/>, run in the
+    /// foundation's working directory; tests can replace it.
     /// </summary>
-    public Func<string, int> Executor { get; set; } = System;
+    public Func<string, int> Executor { get; set; } = command => System(command, f.WorkingDirectory);
 
     // ------------------------------------------------------------------------
     // Building commands
@@ -161,7 +162,7 @@ public sealed class Shell(FoundationModule f)
     /// contains no folder separator is taken to be a Unix command and given to
     /// <c>sh -c</c> (from MSYS2 or Cygwin), and any other goes to <c>cmd /s /c</c>.
     /// </summary>
-    public static int System(string command)
+    public static int System(string command, string? workingDirectory = null)
     {
         ProcessStartInfo start;
         bool unix = true;
@@ -192,6 +193,7 @@ public sealed class Shell(FoundationModule f)
         }
         start.UseShellExecute = false;
         start.CreateNoWindow = true;
+        if (workingDirectory is not null) start.WorkingDirectory = workingDirectory;
         try
         {
             using var process = Process.Start(start);

@@ -15,7 +15,6 @@ namespace Quiddity.Supervisor.Tests;
 /// say about them, with the debugging log on standard output. The transcripts must
 /// match (<c>Data/services-probe.txt</c>, recorded by <c>Data/services-probe.sh</c>).
 /// </summary>
-[Collection("Working directory")]
 public sealed class ServicesProbeTests
 {
     private FoundationModule f = null!;
@@ -32,21 +31,15 @@ public sealed class ServicesProbeTests
         GenreCases.CopyDirectory(Path.Combine(genres, "projects"), Path.Combine(root, "projects"));
         GenreCases.CopyDirectory(Path.Combine(genres, "nest"), Path.Combine(root, "nest"));
         var output = Streams.NewInMemory();
-        var saved = Environment.CurrentDirectory;
         try
         {
-            Environment.CurrentDirectory = root;
-            f = new FoundationModule(output, output, InbuildTool.InbuildTool.Identity) { PlatformName = "linux" };
+            f = new FoundationModule(output, output, InbuildTool.InbuildTool.Identity) { PlatformName = "linux", WorkingDirectory = root };
             f.Shell.CommandQuoteCharacter = '\'';
             Run();
         }
         catch (Exception e) when (e is FatalErrorException or InternalErrorException)
         {
             f.ExitCodeFor(e);
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
         }
         Directory.Delete(root, true);
         var expected = InbuildRunner.ReadText(Path.Combine(InbuildRunner.DataDirectory, "services-probe.txt"));

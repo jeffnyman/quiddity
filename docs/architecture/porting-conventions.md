@@ -21,9 +21,14 @@ Upstream keeps each module's state in C globals. In Quiddity, each module has on
 
 - `Writers`: the table of format escapes;
 - `Memory`: the object registry;
-- `StdOut`, `StdErr` and `DebugLog`: upstream's `STDOUT`, `STDERR` and `DL`.
+- `StdOut`, `StdErr` and `DebugLog`: upstream's `STDOUT`, `STDERR` and `DL`;
+- `WorkingDirectory`: the directory the run's relative paths are taken from (null for the process's).
 
-Functions that need module state take the state object, or are instance methods on a class holding it. Functions that need none stay static. There are no mutable static fields, with one documented exception: the intern pool behind `Str.Literal`. Its entries are immutable and identical in every compilation, so sharing them cannot affect output.
+Functions that need module state take the state object, or are instance methods on a class holding it. Functions that need none stay static. There are no mutable static fields, with two documented exceptions: the intern pool behind `Str.Literal`, whose entries are immutable and identical in every compilation, so sharing them cannot affect output; and the locks under which the supervisor builds a node of the build graph, which coordinate runs over the one file system they share.
+
+## The File System
+
+Runs sharing a process must not depend on the process's working directory. Paths (`Pathname`, `Filename`) keep the text they were given, since that can reach the output, and every function that touches the file system takes the run's `FoundationModule` and resolves the path with `FoundationModule.HostPath` at that moment. Code outside foundation never passes a path's text to `System.IO` directly; where it must (writing a whole file at once, say), it passes `HostPath` of it.
 
 ## Text
 

@@ -189,7 +189,7 @@ public static class RunningPipelines
             else
             {
                 WorkOutTheFilename(P, step);
-                var T = Streams.OpenToFile(step.Ephemera.ParsedFilename!, TextEncoding.Utf8);
+                var T = Streams.OpenToFile(m.Foundation, step.Ephemera.ParsedFilename!, TextEncoding.Utf8);
                 if (T is null)
                 {
                     PipelineErrors.Error(m, step, "unable to open file named in pipeline step");

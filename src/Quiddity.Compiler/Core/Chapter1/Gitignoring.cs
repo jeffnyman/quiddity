@@ -48,13 +48,13 @@ public static partial class Gitignoring
             G = Str.New(),
             A = Str.New(),
         };
-        if (TextFiles.Exists(F!))
+        if (TextFiles.Exists(cm.Foundation, F!))
             TextFiles.Read(f, F!, true, null, false, (line, tfp, state) => ReadHelper(cm, line, tfp, state), null, H);
 
         if (H.Ignore != 0) return;
         if (Str.Eq(stanzaWanted, H.G)) return;
 
-        var OUT = Streams.OpenToFile(F!, TextEncoding.IsoLatin1);
+        var OUT = Streams.OpenToFile(cm.Foundation, F!, TextEncoding.IsoLatin1);
         if (OUT is null) f.Errors.FatalWithFile("unable to open .gitignore file for output: %f", F);
         f.WriteTo(OUT, "%S", H.B);
         f.WriteTo(OUT, "# This stanza written automatically by inform7\n");

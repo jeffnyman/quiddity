@@ -178,16 +178,16 @@ public static class ExtensionBundleManager
     {
         var f = s.Foundation;
         InbuildCopy? C = null;
-        if (Directories.Exists(P))
+        if (Directories.Exists(s.Foundation, P))
         {
             var canary = Filenames.In(P, Str.Literal("extension_metadata.json"));
             var ext = Str.New();
             var title = Str.New();
             var V = VersionNumbers.Null();
             DismantleName(Pathnames.DirectoryName(P), title, ext, ref V);
-            if (Str.EqInsensitive(ext, Str.Literal("i7xd")) || TextFiles.Exists(canary))
+            if (Str.EqInsensitive(ext, Str.Literal("i7xd")) || TextFiles.Exists(s.Foundation, canary))
             {
-                if (Extensions.AlternativeSourceFile(P) is null)
+                if (Extensions.AlternativeSourceFile(s.Foundation, P) is null)
                 {
                     var errorText = Str.New();
                     f.WriteTo(errorText,
@@ -235,7 +235,7 @@ public static class ExtensionBundleManager
 
     private static void PoliceExtraneousContents(SupervisorModule s, InbuildCopy C, Pathname P)
     {
-        foreach (var entry in Directories.Listing(P))
+        foreach (var entry in Directories.Listing(s.Foundation, P))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -273,7 +273,7 @@ public static class ExtensionBundleManager
     {
         var canonical = Extensions.MainSourceFile(C);
         var Q = Pathnames.Down(P, subdir);
-        foreach (var entry in Directories.Listing(Q))
+        foreach (var entry in Directories.Listing(s.Foundation, Q))
         {
             if (!Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -290,7 +290,7 @@ public static class ExtensionBundleManager
     private static void PoliceMaterialsContents(SupervisorModule s, InbuildCopy C, Pathname P, TextStream subdir)
     {
         var Q = Pathnames.Down(P, subdir);
-        foreach (var entry in Directories.Listing(Q))
+        foreach (var entry in Directories.Listing(s.Foundation, Q))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -326,7 +326,7 @@ public static class ExtensionBundleManager
     {
         var docFound = false;
         var Q = Pathnames.Down(P, subdir);
-        foreach (var entry in Directories.Listing(Q))
+        foreach (var entry in Directories.Listing(s.Foundation, Q))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -381,7 +381,7 @@ public static class ExtensionBundleManager
         var P = ExtensionManager.PathWithinNest(N);
         if (Str.Len(req.Work.AuthorName) > 0)
         {
-            foreach (var entry in Directories.Listing(P))
+            foreach (var entry in Directories.Listing(s.Foundation, P))
             {
                 if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
                 {
@@ -403,7 +403,7 @@ public static class ExtensionBundleManager
     private static void SearchNestForR(SupervisorModule s, Pathname P, InbuildNest N, InbuildRequirement req,
         List<InbuildSearchResult> searchResults, bool recurse)
     {
-        foreach (var entry in Directories.Listing(P))
+        foreach (var entry in Directories.Listing(s.Foundation, P))
         {
             if (Platform.IsFolderSeparator(Str.GetLastChar(entry)))
             {
@@ -436,7 +436,7 @@ public static class ExtensionBundleManager
         var f = s.Foundation;
         var destEb = PathnameInNest(s, N, C.Edition);
         var destEbMetadata = Filenames.In(destEb, Str.Literal("extension_metadata.json"));
-        if (TextFiles.Exists(destEbMetadata))
+        if (TextFiles.Exists(s.Foundation, destEbMetadata))
         {
             if (!syncing) { Copies.OverwriteError(C, N); return 1; }
         }
@@ -451,10 +451,10 @@ public static class ExtensionBundleManager
             }
             else
             {
-                Pathnames.CreateInFileSystem(N.Location);
-                Pathnames.CreateInFileSystem(PathWithinNest(N));
-                Pathnames.CreateInFileSystem(Pathnames.Up(destEb));
-                Pathnames.CreateInFileSystem(destEb);
+                Pathnames.CreateInFileSystem(s.Foundation, N.Location);
+                Pathnames.CreateInFileSystem(s.Foundation, PathWithinNest(N));
+                Pathnames.CreateInFileSystem(s.Foundation, Pathnames.Up(destEb));
+                Pathnames.CreateInFileSystem(s.Foundation, destEb);
             }
         }
         var rv = 0;
@@ -468,7 +468,7 @@ public static class ExtensionBundleManager
         }
         else
         {
-            rv = Pathnames.Rsync(C.LocationIfPath, destEb);
+            rv = Pathnames.Rsync(s.Foundation, C.LocationIfPath, destEb);
         }
         return rv;
     }

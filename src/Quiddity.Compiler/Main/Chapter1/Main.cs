@@ -79,7 +79,7 @@ public static partial class MainMain
                 if (proj is not null)
                 {
                     var buildFolder = Projects.BuildPath(proj);
-                    if (!Pathnames.CreateInFileSystem(buildFolder))
+                    if (!Pathnames.CreateInFileSystem(cm.Foundation, buildFolder))
                         Quiddity.Problems.Problems.Fatal(cm.Problems,
                             "Unable to create Build folder for project: is it read-only?");
                     f.DebuggingLog.DebugLogFilename = Filenames.In(buildFolder, Str.Literal("Debug log.txt"));
@@ -149,7 +149,7 @@ public static partial class MainMain
     {
         var f = cm.Foundation;
         var F = Filenames.In(cm.Main.DiagnosticsPath, leafname);
-        var diagnosticsFile = Streams.OpenToFile(F, TextEncoding.IsoLatin1);
+        var diagnosticsFile = Streams.OpenToFile(cm.Foundation, F, TextEncoding.IsoLatin1);
         if (diagnosticsFile is null) InternalErrorException.Raise("can't open diagnostics file");
         var saveDL = f.DebugLog;
         f.DebugLog = diagnosticsFile;

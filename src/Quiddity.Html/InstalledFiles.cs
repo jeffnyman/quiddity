@@ -94,7 +94,7 @@ public sealed class InstalledFiles(HtmlModule h)
         var variation = Str.New();
         h.Foundation.WriteTo(variation, "%S-%S", platform, leafname);
         var f = Filenames.In(models, variation);
-        if (!TextFiles.Exists(f)) f = Filenames.In(models, leafname);
+        if (!TextFiles.Exists(h.Foundation, f)) f = Filenames.In(models, leafname);
         return f;
     }
 

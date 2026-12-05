@@ -61,7 +61,7 @@ public static class ProjectFileManager
 
     public static InbuildCopy? ClaimFileAsCopy(SupervisorModule s, Filename? F)
     {
-        if (F is null || !TextFiles.Exists(F)) return null;
+        if (F is null || !TextFiles.Exists(s.Foundation, F)) return null;
         var C = NewCopy(s, Filenames.GetLeafname(F), F);
         var proj = FromCopy(C)!;
         proj.StandAlone = true;

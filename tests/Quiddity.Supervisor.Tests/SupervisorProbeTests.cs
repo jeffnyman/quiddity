@@ -8,9 +8,6 @@ using Quiddity.Words;
 
 namespace Quiddity.Supervisor.Tests;
 
-[CollectionDefinition("Working directory", DisableParallelization = true)]
-public sealed class WorkingDirectoryCollection;
-
 /// <summary>
 /// The supervisor module's Chapters 1-3, checked against <c>Data/supervisor-probe.c</c>:
 /// this repeats every step of the probe, in the same order, and compares what it
@@ -19,7 +16,6 @@ public sealed class WorkingDirectoryCollection;
 /// the probe, it works in a copy of <c>Data/probe</c>, since it writes the registry's
 /// pages there.
 /// </summary>
-[Collection("Working directory")]
 public sealed class SupervisorProbeTests
 {
     private FoundationModule f = null!;
@@ -33,18 +29,9 @@ public sealed class SupervisorProbeTests
     {
         var scratch = Path.Combine(Path.GetTempPath(), "quiddity-supervisor-tests", Guid.NewGuid().ToString("N"));
         CopyDirectory(Path.Combine(InbuildRunner.DataDirectory, "probe"), scratch);
-        var saved = Environment.CurrentDirectory;
         var stdout = Streams.NewInMemory();
         var stderr = Streams.NewInMemory();
-        try
-        {
-            Environment.CurrentDirectory = scratch;
-            Run(stdout, stderr);
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
-        }
+        Run(scratch, stdout, stderr);
         var expected = InbuildRunner.ReadText(Path.Combine(InbuildRunner.DataDirectory, "supervisor-probe.txt"));
         var actual = Encoding.UTF8.GetString(Streams.AsUtf8String(stdout));
         AssertSameLines(expected, actual);
@@ -71,9 +58,13 @@ public sealed class SupervisorProbeTests
 
     private static TextStream T(string s) => Str.NewFromWideString(s);
 
-    private void Run(TextStream stdout, TextStream stderr)
+    private void Run(string workingDirectory, TextStream stdout, TextStream stderr)
     {
-        f = new FoundationModule(stdout, stderr, InbuildTool.InbuildTool.Identity) { PlatformName = "linux" };
+        f = new FoundationModule(stdout, stderr, InbuildTool.InbuildTool.Identity)
+        {
+            PlatformName = "linux",
+            WorkingDirectory = workingDirectory,
+        };
         f.Shell.CommandQuoteCharacter = '\'';
         f.Shell.Executor = command => command.StartsWith("false", StringComparison.Ordinal) ? 256 : 0;
         OUT = f.StdOut;

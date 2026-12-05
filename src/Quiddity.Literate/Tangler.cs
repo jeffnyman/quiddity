@@ -82,7 +82,7 @@ public sealed class Tangler(LiterateModule lit)
             if (Filenames.Eq(f, existing.Fn))
                 return existing.Stream!;
         var tef = new TangleExternalFile { Fn = f };
-        tef.Stream = Streams.OpenToFile(f, TextEncoding.Utf8);
+        tef.Stream = Streams.OpenToFile(F, f, TextEncoding.Utf8);
         if (tef.Stream is null) F.Errors.FatalWithFile("unable to write tangle file", f);
         docket.ExternalFiles.Add(tef);
         return tef.Stream!;
@@ -214,7 +214,7 @@ public sealed class Tangler(LiterateModule lit)
                         if (j == MaxExtractFiles) F.Errors.Fatal("too many extract files in tangle");
                         extractNames[j] = Str.Duplicate(chunk.ExtractTo);
                         var f = Filenames.In(extractsPath, chunk.ExtractTo);
-                        extractFiles[j] = Streams.OpenToFile(f, TextEncoding.Utf8);
+                        extractFiles[j] = Streams.OpenToFile(F, f, TextEncoding.Utf8);
                         if (extractFiles[j] is null) F.Errors.FatalWithFile("unable to write extract file", f);
                         noExtractFiles++;
                     }

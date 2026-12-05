@@ -69,7 +69,7 @@ public sealed class DebuggingLog(FoundationModule f)
     {
         if (DebugLogFilename is not null && f.DebugLog is null)
         {
-            var stream = Streams.OpenToFile(DebugLogFilename, TextEncoding.IsoLatin1);
+            var stream = Streams.OpenToFile(f, DebugLogFilename, TextEncoding.IsoLatin1);
             if (stream is null) return false;
             Begin(stream);
             return true;
@@ -80,7 +80,7 @@ public sealed class DebuggingLog(FoundationModule f)
     /// <summary>Opens a log at a filename other than the usual one.</summary>
     public bool OpenAlternative(Filename file)
     {
-        var stream = Streams.OpenToFile(file, TextEncoding.IsoLatin1);
+        var stream = Streams.OpenToFile(f, file, TextEncoding.IsoLatin1);
         if (stream is null) return false;
         Begin(stream);
         return true;

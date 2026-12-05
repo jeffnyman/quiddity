@@ -32,16 +32,16 @@ public static class NewProjects
             f.Errors.WithText("a project's name cannot contain a double quotation mark: '%S'", Pathnames.ToText(P));
             return;
         }
-        if (Directory.Exists(P.ToString()) || File.Exists(P.ToString()))
+        if (Directory.Exists(s.Foundation.HostPath(P)) || File.Exists(s.Foundation.HostPath(P)))
         {
             f.Errors.WithText("there is already something at '%S'", Pathnames.ToText(P));
             return;
         }
 
         var source = Pathnames.Down(P, Str.Literal("Source"));
-        Pathnames.CreateInFileSystemRecursively(source);
+        Pathnames.CreateInFileSystemRecursively(s.Foundation, source);
         var story = Filenames.In(source, Str.Literal("story.ni"));
-        File.WriteAllText(story.ToString(), $"\"{title}\" by \"Anonymous\"\n\nThe Example Location is a room.\n");
+        File.WriteAllText(s.Foundation.HostPath(story), $"\"{title}\" by \"Anonymous\"\n\nThe Example Location is a room.\n");
         if (!ProjectBundleManager.WriteNewIfid(s, P)) f.Errors.WithText("could not write '%S/uuid.txt'", Pathnames.ToText(P));
         f.Print("Created the project '%S': its source text is in '%f'\n", Pathnames.ToText(P), story);
     }

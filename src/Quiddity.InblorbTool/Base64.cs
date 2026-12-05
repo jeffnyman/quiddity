@@ -17,7 +17,7 @@ public sealed partial class InblorbTool
     private void Base64Encode(Filename inFilename, Filename outFilename, TextStream? top, TextStream? tail)
     {
         var IN = BinaryFiles.OpenForReading(f, inFilename);
-        var TO = Streams.OpenToFile(outFilename, TextEncoding.Utf8);
+        var TO = Streams.OpenToFile(f, outFilename, TextEncoding.Utf8);
         if (TO is null)
         {
             BinaryFiles.Close(IN);

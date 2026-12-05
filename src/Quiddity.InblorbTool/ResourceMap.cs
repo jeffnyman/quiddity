@@ -47,7 +47,7 @@ public sealed partial class InblorbTool
             {
                 if (!ensured)
                 {
-                    if (!Pathnames.CreateInFileSystem(destination))
+                    if (!Pathnames.CreateInFileSystem(f, destination))
                     {
                         BlorbError1P("You asked to copy resources to a directory which does not exist",
                             destination);
@@ -100,14 +100,14 @@ public sealed partial class InblorbTool
             if (entry.IsPicture)
             {
                 uint width = 0, height = 0;
-                var figureFile = BinaryFiles.TryToOpenForReading(F);
+                var figureFile = BinaryFiles.TryToOpenForReading(f, F);
                 if (figureFile is not null)
                 {
                     realFormat = Str.Literal("JPEG");
                     using (figureFile) formatFound = ImageFiles.GetJpegDimensions(figureFile, out width, out height);
                     if (!formatFound)
                     {
-                        figureFile = BinaryFiles.TryToOpenForReading(F);
+                        figureFile = BinaryFiles.TryToOpenForReading(f, F);
                         if (figureFile is not null)
                         {
                             realFormat = Str.Literal("PNG");
@@ -122,7 +122,7 @@ public sealed partial class InblorbTool
             else
             {
                 uint duration = 0, bitsPerSecond = 0, channels = 0, sampleRate = 0, midiVersion = 0, noTracks = 0;
-                var soundFile = BinaryFiles.TryToOpenForReading(F);
+                var soundFile = BinaryFiles.TryToOpenForReading(f, F);
                 if (soundFile is not null)
                 {
                     realFormat = Str.Literal("AIFF");
@@ -131,7 +131,7 @@ public sealed partial class InblorbTool
                             out channels, out sampleRate);
                     if (!formatFound)
                     {
-                        soundFile = BinaryFiles.TryToOpenForReading(F);
+                        soundFile = BinaryFiles.TryToOpenForReading(f, F);
                         if (soundFile is not null)
                         {
                             realFormat = Str.Literal("Ogg Vorbis");
@@ -142,7 +142,7 @@ public sealed partial class InblorbTool
                     }
                     if (!formatFound)
                     {
-                        soundFile = BinaryFiles.TryToOpenForReading(F);
+                        soundFile = BinaryFiles.TryToOpenForReading(f, F);
                         if (soundFile is not null)
                         {
                             realFormat = Str.Literal("MIDI");
@@ -170,7 +170,7 @@ public sealed partial class InblorbTool
             }
             Json.AddToArray(map, je);
         }
-        var RM = Streams.OpenToFile(mapFilename, TextEncoding.Utf8);
+        var RM = Streams.OpenToFile(f, mapFilename, TextEncoding.Utf8);
         if (RM is null)
         {
             BlorbFatalFs("can't open resource map for output", mapFilename);

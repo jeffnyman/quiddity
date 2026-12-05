@@ -174,23 +174,24 @@ public static class Pathnames
     }
 
     /// <summary>Creates the directory (but not its parents) if need be; true if it now exists.</summary>
-    public static bool CreateInFileSystem(Pathname? p)
+    public static bool CreateInFileSystem(FoundationModule foundation, Pathname? p)
     {
         if (p is null) return true;
         if (p.KnownToExist) return true;
-        p.KnownToExist = Platform.Mkdir(p.ToString());
+        p.KnownToExist = Platform.Mkdir(foundation.HostPath(p));
         return p.KnownToExist;
     }
 
-    public static bool CreateInFileSystemRecursively(Pathname? p)
+    public static bool CreateInFileSystemRecursively(FoundationModule foundation, Pathname? p)
     {
-        if (p?.PathnameOfParent is not null && !CreateInFileSystemRecursively(p.PathnameOfParent)) return false;
-        return CreateInFileSystem(p);
+        if (p?.PathnameOfParent is not null && !CreateInFileSystemRecursively(foundation, p.PathnameOfParent)) return false;
+        return CreateInFileSystem(foundation, p);
     }
 
     /// <summary>Makes <paramref name="dest"/> an exact copy of <paramref name="source"/>; 0 on success.</summary>
-    public static int Rsync(Pathname? source, Pathname? dest) => Platform.Rsync(ToText(source).ToString(), ToText(dest).ToString());
+    public static int Rsync(FoundationModule foundation, Pathname? source, Pathname? dest) =>
+        Platform.Rsync(foundation.HostPath(source), foundation.HostPath(dest));
 
-    public static bool MoveDirectory(Pathname? from, Pathname? to) =>
-        Platform.RenameDirectory(ToText(from).ToString(), ToText(to).ToString());
+    public static bool MoveDirectory(FoundationModule foundation, Pathname? from, Pathname? to) =>
+        Platform.RenameDirectory(foundation.HostPath(from), foundation.HostPath(to));
 }

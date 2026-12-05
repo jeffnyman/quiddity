@@ -170,7 +170,7 @@ public sealed class BinaryFilesTests
             var missing = Filenames.FromText(T("/nonexistent/x"))!;
             Assert.Equal(int.Parse(Tagged("copy-missing").Single()[1]), BinaryFiles.Copy(f, missing, w2, true));
             Assert.Equal(long.Parse(Tagged("size-missing").Single()[1]), BinaryFiles.Size(f, missing));
-            Assert.Equal(0, BinaryFiles.Delete(w));
+            Assert.Equal(0, BinaryFiles.Delete(f, w));
             Assert.False(File.Exists(w.ToString()));
         }
         finally
