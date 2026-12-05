@@ -1,0 +1,37 @@
+<Project>
+
+  <!--
+    From the NuGet package Quiddity: Inform's built-in resources, with their kits compiled,
+    and inter's own pipelines, copied beside the program as Internal and Pipelines when it
+    is built or published, where Quiddity.CompilationContext and the tools it runs look
+    for them by default.
+  -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../resources/**/*"
+          Link="%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Visible="false" />
+  </ItemGroup>
+
+  <!--
+    A kit is compiled again if any of its sources is newer than its compiled files, and
+    NuGet gives the files it unpacks the time it unpacks them, in no particular order. So
+    the compiled kits are made the newest files once copied, lest a program compile them
+    again, into a folder it may not be able to write to.
+  -->
+  <Target Name="QuiddityMarkKitsCompiled" AfterTargets="CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <_QuiddityCompiledKit Include="$(OutDir)Internal/**/*.interb" />
+    </ItemGroup>
+    <Touch Files="@(_QuiddityCompiledKit)" ForceTouch="true" />
+  </Target>
+
+  <Target Name="QuiddityMarkPublishedKitsCompiled" AfterTargets="Publish">
+    <ItemGroup>
+      <_QuiddityPublishedKit Include="$(PublishDir)Internal/**/*.interb" />
+    </ItemGroup>
+    <Touch Files="@(_QuiddityPublishedKit)" ForceTouch="true" />
+  </Target>
+
+</Project>

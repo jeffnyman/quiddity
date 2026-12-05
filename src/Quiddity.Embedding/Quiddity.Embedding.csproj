@@ -1,8 +1,29 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <RootNamespace>Quiddity.Embedding</RootNamespace>
-    <Description>Quiddity's public API for running the Inform 7 toolchain within a program: compiling a story to Inform 6, or building it all the way to a story file or Blorb.</Description>
+    <RootNamespace>Quiddity</RootNamespace>
+    <Description>A port of the Inform 7 toolchain to C#, for running it within a program: compile a story's source text to Inform 6, with its problems as records, or build it to a Glulx or Z-machine story file and Blorb. Inform's built-in resources, with their kits compiled, come with the package.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!--
+    The NuGet package "Quiddity" (made by tools/pack-nuget.sh): this library, with every
+    Quiddity assembly it uses inside it rather than as packages of their own, and Inform's
+    built-in resources and inter's own pipelines, which buildTransitive/Quiddity.targets
+    copies beside the program that uses the package, as Internal and Pipelines, where
+    CompilationContext and the tools it runs look for them.
+  -->
+  <PropertyGroup>
+    <PackageId>Quiddity</PackageId>
+    <Title>Quiddity</Title>
+    <PackageTags>inform;inform7;interactive-fiction;compiler;glulx;z-machine</PackageTags>
+    <PackageProjectUrl>https://github.com/jeffnyman/quiddity</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/jeffnyman/quiddity</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);QuiddityPackReferencedAssemblies</TargetsForTfmSpecificBuildOutput>
+    <!-- The tools' assemblies are executables, which NuGet would otherwise warn about -->
+    <NoWarn>$(NoWarn);NU5100</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -10,10 +31,40 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
-    <ProjectReference Include="..\Quiddity.Supervisor\Quiddity.Supervisor.csproj" />
-    <ProjectReference Include="..\Quiddity.Cli\Quiddity.Cli.csproj" />
-    <ProjectReference Include="..\Quiddity.InbuildTool\Quiddity.InbuildTool.csproj" />
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Quiddity.Supervisor\Quiddity.Supervisor.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Quiddity.Cli\Quiddity.Cli.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Quiddity.InbuildTool\Quiddity.InbuildTool.csproj" PrivateAssets="all" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include="PACKAGE.md" Pack="true" PackagePath="README.md" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="" />
+    <None Include="..\..\NOTICE" Pack="true" PackagePath="" />
+    <None Include="..\..\CHANGES-FROM-UPSTREAM.md" Pack="true" PackagePath="" />
+    <None Include="buildTransitive\Quiddity.targets" Pack="true" PackagePath="buildTransitive\Quiddity.targets" />
+  </ItemGroup>
+
+  <!-- The assemblies of the projects this one uses, which go into the package beside it -->
+  <Target Name="QuiddityPackReferencedAssemblies" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)"
+          Condition="'%(ReferenceCopyLocalPaths.ReferenceSourceTarget)' == 'ProjectReference' and ('%(Extension)' == '.dll' or '%(Extension)' == '.xml')" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    Inform's built-in resources, with their kits compiled, and inter's pipelines, staged
+    by tools/pack-nuget.sh in the directory QuiddityPackageResources (as Internal and
+    Pipelines): without them, the package would be of no use.
+  -->
+  <Target Name="QuiddityPackResources" BeforeTargets="GenerateNuspec">
+    <Error Condition="'$(QuiddityPackageResources)' == '' or !Exists('$(QuiddityPackageResources)/Internal') or !Exists('$(QuiddityPackageResources)/Pipelines')"
+        Text="Make the package with tools/pack-nuget.sh, which stages Inform's resources with their kits compiled." />
+    <ItemGroup>
+      <_QuiddityResource Include="$(QuiddityPackageResources)/**/*" />
+      <_PackageFiles Include="@(_QuiddityResource)" PackagePath="resources/" />
+    </ItemGroup>
+  </Target>
 
 </Project>

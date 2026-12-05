@@ -6,7 +6,7 @@ using Quiddity.Foundation;
 using Quiddity.InbuildTool;
 using Quiddity.Supervisor;
 
-namespace Quiddity.Embedding;
+namespace Quiddity;
 
 /// <summary>
 /// Runs the Inform 7 toolchain within a program, as a language server or a game engine

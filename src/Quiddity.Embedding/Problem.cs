@@ -2,7 +2,7 @@
 
 using Quiddity.Problems;
 
-namespace Quiddity.Embedding;
+namespace Quiddity;
 
 /// <summary>Whether a <see cref="Problem"/> stops the story from being translated.</summary>
 public enum ProblemSeverity
@@ -50,6 +50,14 @@ public sealed record Problem(ProblemSeverity Severity, string? Code, string Mess
 
     /// <inheritdoc/>
     public override int GetHashCode() => HashCode.Combine(Severity, Code, Message, Locations.Count);
+
+    /// <summary>The problem as compilers commonly write one: <c>Source/story.ni:6: problem PM_KindAsName: You wrote ...</c>.</summary>
+    public override string ToString()
+    {
+        var place = Location is { } l ? $"{l.File}:{l.Line}: " : "";
+        var kind = Severity == ProblemSeverity.Warning ? "warning" : "problem";
+        return Code is null ? $"{place}{kind}: {Message}" : $"{place}{kind} {Code}: {Message}";
+    }
 
     /// <summary>Gathers the problems of a run as the compiler issues them, joining each to the parts which continue it.</summary>
     internal sealed class Collector(Func<string, string> file)

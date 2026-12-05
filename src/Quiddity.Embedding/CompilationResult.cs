@@ -1,6 +1,6 @@
 // Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
 
-namespace Quiddity.Embedding;
+namespace Quiddity;
 
 /// <summary>What a run of the compiler made: see <see cref="CompilationContext.Compile"/>.</summary>
 public class CompilationResult

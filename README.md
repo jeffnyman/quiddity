@@ -84,10 +84,10 @@ As with upstream's tools, `-internal` gives other resources to use, and a direct
 
 ### Within a Program
 
-`src/Quiddity.Embedding` runs the same toolchain from .NET code, as a language server or a game engine might, without starting a process:
+The NuGet package [Quiddity](https://www.nuget.org/packages/Quiddity) (`src/Quiddity.Embedding`) runs the same toolchain from .NET code, as a language server or a game engine might, without starting a process. While upstream's Inform 10.2 is in beta, its versions are prereleases: `dotnet add package Quiddity --prerelease`.
 
 ```csharp
-using Quiddity.Embedding;
+using Quiddity;
 
 var context = new CompilationContext(new CompilationOptions { Format = StoryFormat.Glulx });
 
@@ -103,10 +103,12 @@ Each problem in the source text also comes back as a record, with the places it 
 
 ```csharp
 foreach (var problem in compiled.Problems)
-    Console.WriteLine($"{problem.Location?.File}:{problem.Location?.Line}: {problem.Code}: {problem.Message}");
+    Console.WriteLine(problem);   // Source/story.ni:1: problem PM_KindsIncompatible: You wrote ...
 ```
 
-A story is a project on disk or source text alone. Inform's resources are found at `Internal` beside the running program, unless `CompilationOptions.InternalDirectory` says otherwise; a project in this repository gets a copy there, as `quiddity-inbuild` does, by setting the MSBuild property `QuiddityInstallsResources` to `true`. A context can be used from several threads at once, and each run can have its own `WorkingDirectory`.
+A story is a project on disk or source text alone. The package brings Inform's resources, with the kits compiled for both virtual machines, and copies them beside the program as `Internal` when it is built or published; `CompilationOptions.InternalDirectory` can name another copy. (A project in this repository gets the resources by setting the MSBuild property `QuiddityInstallsResources` to `true`, as `quiddity-inbuild` does.) A context can be used from several threads at once, and each run can have its own `WorkingDirectory`.
+
+`tools/pack-nuget.sh` makes the package, and `tools/test-nuget.sh` tests it as a program using it would. The release workflow does both, and on a version tag publishes the package to nuget.org.
 
 ## Building
 
