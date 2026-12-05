@@ -15,7 +15,6 @@ namespace Quiddity.Supervisor.Tests;
 /// exit code) are compared with what the probe wrote, in <c>Data/sourcetext/expected</c>
 /// (compressed with gzip).
 /// </summary>
-[Collection("Working directory")]
 public sealed class SourceTextProbeTests
 {
     private static readonly string Data = Path.Combine(InbuildRunner.DataDirectory, "sourcetext");
@@ -69,11 +68,9 @@ public sealed class SourceTextProbeTests
 
         var stdout = Streams.NewInMemory();
         var stderr = Streams.NewInMemory();
-        var saved = Environment.CurrentDirectory;
         try
         {
-            Environment.CurrentDirectory = work;
-            var f = new FoundationModule(stdout, stderr, InbuildTool.InbuildTool.Identity) { PlatformName = "linux" };
+            var f = new FoundationModule(stdout, stderr, InbuildTool.InbuildTool.Identity) { PlatformName = "linux", WorkingDirectory = work };
             f.Shell.CommandQuoteCharacter = '\'';
             SupervisorModule? s = null;
             var code = InbuildTool.InbuildTool.Run(f, args,
@@ -84,7 +81,6 @@ public sealed class SourceTextProbeTests
         }
         finally
         {
-            Environment.CurrentDirectory = saved;
             try { Directory.Delete(scratch, true); } catch (IOException) { }
         }
 

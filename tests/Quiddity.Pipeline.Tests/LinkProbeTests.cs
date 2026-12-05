@@ -16,7 +16,6 @@ namespace Quiddity.Pipeline.Tests;
 /// were compiled from the sources in <c>Data/link/src</c> by the reference build's
 /// <c>inter</c>; the transcripts are in <c>Data/link/expected</c>.
 /// </summary>
-[Collection("Working directory")]
 public sealed class LinkProbeTests
 {
     private static readonly string LinkData = Path.Combine(InterRunner.DataDirectory, "link");
@@ -34,17 +33,7 @@ public sealed class LinkProbeTests
     [MemberData(nameof(Scenarios))]
     public void MatchesOracle(string name, string[] args)
     {
-        var saved = Environment.CurrentDirectory;
-        string actual;
-        try
-        {
-            Environment.CurrentDirectory = LinkData;
-            actual = Run(args);
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
-        }
+        var actual = Run(args);
         var expected = InterRunner.ReadText(Path.Combine(LinkData, "expected", name + ".txt"));
         if (expected != actual)
         {
@@ -60,7 +49,11 @@ public sealed class LinkProbeTests
     private static string Run(string[] args)
     {
         var output = Streams.NewInMemory();
-        var f = new FoundationModule(output, output, InterTool.InterTool.Identity) { PlatformName = "linux" };
+        var f = new FoundationModule(output, output, InterTool.InterTool.Identity)
+        {
+            PlatformName = "linux",
+            WorkingDirectory = LinkData,
+        };
         int exit = 0;
         try
         {

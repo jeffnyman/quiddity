@@ -18,10 +18,17 @@ internal static class InterRunner
     /// <summary>Where the tool's own pipelines are (upstream's <c>inter/Pipelines</c>, beside its executable).</summary>
     public static readonly string PathToInter = Path.Combine(RepositoryRoot, "upstream", "src", "inter");
 
-    public static (int Exit, string Output) Run(params string[] args)
+    public static (int Exit, string Output) Run(params string[] args) => RunIn(null, args);
+
+    /// <summary>Runs the tool as <see cref="Run"/> does, with relative paths taken from <paramref name="workingDirectory"/>.</summary>
+    public static (int Exit, string Output) RunIn(string? workingDirectory, params string[] args)
     {
         var output = Streams.NewInMemory();
-        var f = new FoundationModule(output, output, InterTool.InterTool.Identity) { PlatformName = "linux" };
+        var f = new FoundationModule(output, output, InterTool.InterTool.Identity)
+        {
+            PlatformName = "linux",
+            WorkingDirectory = workingDirectory,
+        };
         var code = InterTool.InterTool.Run(f, args, Pathnames.FromText(Str.NewFromWideString(Slashed(PathToInter))));
         return (code, Encoding.UTF8.GetString(Streams.AsUtf8String(output)));
     }

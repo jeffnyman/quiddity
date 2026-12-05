@@ -19,10 +19,17 @@ internal static class InbuildRunner
     /// Runs the tool, as if installed at <c>inbuild</c> (relative to the working
     /// directory), with shell commands quoted as on the reference platform.
     /// </summary>
-    public static (int Exit, string Output) Run(params string[] args)
+    public static (int Exit, string Output) Run(params string[] args) => RunIn(null, args);
+
+    /// <summary>Runs the tool as <see cref="Run"/> does, with relative paths taken from <paramref name="workingDirectory"/>.</summary>
+    public static (int Exit, string Output) RunIn(string? workingDirectory, params string[] args)
     {
         var output = Streams.NewInMemory();
-        var f = new FoundationModule(output, output, InbuildTool.InbuildTool.Identity) { PlatformName = "linux" };
+        var f = new FoundationModule(output, output, InbuildTool.InbuildTool.Identity)
+        {
+            PlatformName = "linux",
+            WorkingDirectory = workingDirectory,
+        };
         f.Shell.CommandQuoteCharacter = '\'';
         var code = InbuildTool.InbuildTool.Run(f, args, Pathnames.FromText(Str.Literal("inbuild")));
         return (code, Encoding.UTF8.GetString(Streams.AsUtf8String(output)));

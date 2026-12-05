@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -36,12 +37,14 @@ public sealed class CompileCases
     public static TheoryData<string> PassingCases()
     {
         var data = new TheoryData<string>();
-        var names = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Data", "compiles-passing.txt"))
-            .Select(line => line.Trim()).Where(name => name.Length > 0 && !name.StartsWith('#'));
-        foreach (var name in Shards.Select(names)) data.Add(name);
+        foreach (var name in Shards.Select(PassingNames())) data.Add(name);
         if (data.Count == 0) data.Add("");
         return data;
     }
+
+    private static IEnumerable<string> PassingNames() =>
+        File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Data", "compiles-passing.txt"))
+            .Select(line => line.Trim()).Where(name => name.Length > 0 && !name.StartsWith('#'));
 
     [Theory]
     [MemberData(nameof(PassingCases))]
@@ -50,6 +53,30 @@ public sealed class CompileCases
         if (name.Length == 0) return;
         var (expected, actual, _) = Run(name);
         Assert.Equal(expected, actual);
+    }
+
+    /// <summary>
+    /// Runs sharing a process may be made at once, each with its own working directory, as
+    /// a language server or a program embedding the compiler makes them. Here a spread of
+    /// the passing cases (every 40th, less any which builds a test kit) is run all at once,
+    /// and each run is compared with its recording. With <c>QUIDDITY_TEST_SHARD</c> set, only
+    /// the first shard does this.
+    /// </summary>
+    [Fact]
+    public void ConcurrentRunsMatchReference()
+    {
+        var shard = Environment.GetEnvironmentVariable(Shards.Variable);
+        if (!string.IsNullOrEmpty(shard) && !shard.StartsWith("1/", StringComparison.Ordinal)) return;
+        var names = PassingNames().Where((_, i) => i % 40 == 0).Where(name => !TouchesTestKits(name)).ToList();
+        var failures = new ConcurrentBag<string>();
+        Parallel.ForEach(names, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(2, Environment.ProcessorCount / 2) },
+            name =>
+            {
+                var (expected, actual, _) = RunCase(name);
+                if (expected != actual) failures.Add(name + Staging.FirstDifference(expected, actual));
+            });
+        Assert.True(names.Count > 20, "too few cases: " + names.Count);
+        Assert.Empty(failures);
     }
 
     /// <summary>
@@ -119,10 +146,15 @@ public sealed class CompileCases
     private static void PrepareTestKits(string set, string caseName, string expected)
     {
         foreach (var kit in KitsBuiltIn(expected)) RemoveTestKitBinaries(kit);
-        if (!set.EndsWith("-fmt", StringComparison.Ordinal)) return;
-        var firstSet = set[..^"-fmt".Length];
-        var first = Path.Combine(References, firstSet, caseName + ".txt");
-        if (File.Exists(first) && KitsBuiltIn(Staging.ReadText(first)).Count > 0) Run(firstSet + "/" + caseName);
+        if (FirstPassBuiltKits(set, caseName)) Run(set[..^"-fmt".Length] + "/" + caseName);
+    }
+
+    /// <summary>Whether a case of a <c>-fmt</c> set has a first-pass counterpart which built kits.</summary>
+    private static bool FirstPassBuiltKits(string set, string caseName)
+    {
+        if (!set.EndsWith("-fmt", StringComparison.Ordinal)) return false;
+        var first = Path.Combine(References, set[..^"-fmt".Length], caseName + ".txt");
+        return File.Exists(first) && KitsBuiltIn(Staging.ReadText(first)).Count > 0;
     }
 
     private static List<string> KitsBuiltIn(string transcript)
@@ -150,6 +182,29 @@ public sealed class CompileCases
     /// of the <c>auto.inf</c> made; and that file, if one was made.
     /// </summary>
     private static (string Expected, string Actual, string? Auto) Run(string name)
+    {
+        // A case which removes test kits' binaries runs alone (see Staging.TestKitsLock)
+        if (!TouchesTestKits(name)) return RunCase(name);
+        Staging.TestKitsLock.EnterWriteLock();
+        try
+        {
+            return RunCase(name);
+        }
+        finally
+        {
+            Staging.TestKitsLock.ExitWriteLock();
+        }
+    }
+
+    /// <summary>Whether a case removes test kits' binaries, so as to see them built (see <see cref="PrepareTestKits"/>).</summary>
+    private static bool TouchesTestKits(string name)
+    {
+        var cut = name.IndexOf('/', StringComparison.Ordinal);
+        var transcript = Staging.ReadText(Path.Combine(References, name[..cut], name[(cut + 1)..] + ".txt"));
+        return KitsBuiltIn(transcript).Count > 0 || FirstPassBuiltKits(name[..cut], name[(cut + 1)..]);
+    }
+
+    private static (string Expected, string Actual, string? Auto) RunCase(string name)
     {
         var cut = name.IndexOf('/', StringComparison.Ordinal);
         var set = name[..cut];

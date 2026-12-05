@@ -13,7 +13,6 @@ namespace Quiddity.Supervisor.Tests;
 /// the fixture's projects and nests. Kits are built by running <c>quiddity-inter</c>
 /// in-process where the reference ran its <c>inter</c>.
 /// </summary>
-[Collection("Working directory")]
 public sealed class GenreCases
 {
     private static readonly string Genres = Path.Combine(InbuildRunner.DataDirectory, "genres");
@@ -39,16 +38,13 @@ public sealed class GenreCases
         ResetWorkingFiles(fix);
 
         string actual;
-        var saved = Environment.CurrentDirectory;
         try
         {
-            Environment.CurrentDirectory = fix;
-            var (exit, stdout, stderr) = Run(args);
+            var (exit, stdout, stderr) = Run(fix, args);
             actual = "--- stdout\n" + stdout + "--- stderr\n" + stderr + $"exit {exit}\n--- files\n" + Files(fix);
         }
         finally
         {
-            Environment.CurrentDirectory = saved;
             if (args.Contains("-repair")) CopyInternal(fix);
         }
         var expected = InbuildRunner.ReadText(Path.Combine(Genres, "expected", name + ".txt"));
@@ -67,27 +63,31 @@ public sealed class GenreCases
     /// <c>quiddity-inter</c> in-process instead, writing to the same streams, as a child
     /// process of the reference's <c>inbuild</c> does.
     /// </summary>
-    internal static (int Exit, string Stdout, string Stderr) Run(string[] args)
+    internal static (int Exit, string Stdout, string Stderr) Run(string workingDirectory, string[] args)
     {
         var stdout = Streams.NewInMemory();
         var stderr = Streams.NewInMemory();
-        var f = new FoundationModule(stdout, stderr, InbuildTool.InbuildTool.Identity) { PlatformName = "linux" };
+        var f = new FoundationModule(stdout, stderr, InbuildTool.InbuildTool.Identity)
+        {
+            PlatformName = "linux",
+            WorkingDirectory = workingDirectory,
+        };
         f.Shell.CommandQuoteCharacter = '\'';
-        f.Shell.Executor = command => RunInter(command, stdout, stderr);
+        f.Shell.Executor = command => RunInter(command, workingDirectory, stdout, stderr);
         var code = InbuildTool.InbuildTool.Run(f, args, Pathnames.FromText(Str.Literal("inbuild")));
         return (code, Text(stdout), Text(stderr));
     }
 
     private static string Text(TextStream s) => Encoding.UTF8.GetString(Streams.AsUtf8String(s));
 
-    private static int RunInter(string command, TextStream stdout, TextStream stderr)
+    private static int RunInter(string command, string workingDirectory, TextStream stdout, TextStream stderr)
     {
         var words = ShellWords(command);
         if (words.Count == 0 || words[0] != "bin/inter")
             throw new InvalidOperationException("unexpected shell command: " + command);
         var o = Streams.NewInMemory();
         var e = Streams.NewInMemory();
-        var f = new FoundationModule(o, e, InterTool.InterTool.Identity) { PlatformName = "linux" };
+        var f = new FoundationModule(o, e, InterTool.InterTool.Identity) { PlatformName = "linux", WorkingDirectory = workingDirectory };
         var pathToInter = Pathnames.FromText(Str.NewFromWideString(
             InbuildRunner.Slashed(Path.Combine(InbuildRunner.RepositoryRoot, "upstream", "src", "inter"))));
         var code = InterTool.InterTool.Run(f, words.Skip(1).ToList(), pathToInter);

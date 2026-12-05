@@ -519,7 +519,7 @@ public sealed class LiterateProbeTests
         {
             Filename? file = Filenames.FromText(t);
             Pathname? p = null;
-            if (TextFiles.Exists(file) == false)
+            if (TextFiles.Exists(lit.Foundation, file) == false)
             {
                 p = Pathnames.FromText(t);
                 file = null;

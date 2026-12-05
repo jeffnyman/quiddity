@@ -146,7 +146,7 @@ public sealed class BytecodeProbeTests : IDisposable
             foreach (var w in headers[i]) BinaryFiles.WriteInt32(fh, w);
             BinaryFiles.Close(fh);
             var V = BinaryInter.TestFileVersion(f, F);
-            P("header %d: test %d version %v null %d\n", i, BinaryInter.TestFile(F), V, VersionNumbers.IsNull(V));
+            P("header %d: test %d version %v null %d\n", i, BinaryInter.TestFile(f, F), V, VersionNumbers.IsNull(V));
         }
         {
             var F = ScratchFile("short.interb");
@@ -156,8 +156,8 @@ public sealed class BytecodeProbeTests : IDisposable
             BinaryFiles.WriteInt32(fh, 8);
             BinaryFiles.Close(fh);
             var V = BinaryInter.TestFileVersion(f, F);
-            P("short: test %d null %d\n", BinaryInter.TestFile(F), VersionNumbers.IsNull(V));
-            P("absent: test %d\n", BinaryInter.TestFile(ScratchFile("absent.interb")));
+            P("short: test %d null %d\n", BinaryInter.TestFile(f, F), VersionNumbers.IsNull(V));
+            P("absent: test %d\n", BinaryInter.TestFile(f, ScratchFile("absent.interb")));
         }
     }
 

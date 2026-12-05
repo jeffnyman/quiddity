@@ -1,9 +1,5 @@
 namespace Quiddity.Pipeline.Tests;
 
-/// <summary>Test collections which change the process's working directory, and so must run alone.</summary>
-[CollectionDefinition("Working directory", DisableParallelization = true)]
-public sealed class WorkingDirectoryCollection;
-
 /// <summary>
 /// The binary Inter written by upstream's <c>[Duplex]</c> cases which write it, compared
 /// byte for byte with the reference build's (recorded in <c>Data/duplex</c>). Binary
@@ -11,7 +7,6 @@ public sealed class WorkingDirectoryCollection;
 /// command line, so these run as the reference did: from a directory where the cases
 /// are at <c>inter/Tests/Duplex</c>, named by relative paths.
 /// </summary>
-[Collection("Working directory")]
 public sealed class DuplexBinaries
 {
     [Theory]
@@ -29,25 +24,14 @@ public sealed class DuplexBinaries
         File.Copy(Path.Combine(corpus, name + ".interpipeline"),
             Path.Combine(scratch, "inter", "Tests", "Duplex", name + ".interpipeline"));
 
-        var saved = Environment.CurrentDirectory;
-        int exit;
-        string output;
-        try
-        {
-            Environment.CurrentDirectory = scratch;
-            (exit, output) = InterRunner.Run(
-                "-variable", "*inA=inter/Tests/Duplex/_Pairs/" + name + "+A.intert",
-                "-variable", "*inB=inter/Tests/Duplex/_Pairs/" + name + "+B.intert",
-                "-variable", "*binA=" + name + "+A.interb",
-                "-variable", "*binB=" + name + "+B.interb",
-                "-variable", "*outA=" + name + "+A.txt",
-                "-variable", "*outB=" + name + "+B.txt",
-                "-pipeline-file", "inter/Tests/Duplex/" + name + ".interpipeline");
-        }
-        finally
-        {
-            Environment.CurrentDirectory = saved;
-        }
+        var (exit, output) = InterRunner.RunIn(scratch,
+            "-variable", "*inA=inter/Tests/Duplex/_Pairs/" + name + "+A.intert",
+            "-variable", "*inB=inter/Tests/Duplex/_Pairs/" + name + "+B.intert",
+            "-variable", "*binA=" + name + "+A.interb",
+            "-variable", "*binB=" + name + "+B.interb",
+            "-variable", "*outA=" + name + "+A.txt",
+            "-variable", "*outB=" + name + "+B.txt",
+            "-pipeline-file", "inter/Tests/Duplex/" + name + ".interpipeline");
         Assert.Equal("", output);
         Assert.Equal(0, exit);
         foreach (var side in new[] { "A", "B" })
