@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Quiddity.Embedding</RootNamespace>
+    <Description>Quiddity's public API for running the Inform 7 toolchain within a program: compiling a story to Inform 6, or building it all the way to a story file or Blorb.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Compiler.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Supervisor\Quiddity.Supervisor.csproj" />
+    <ProjectReference Include="..\Quiddity.Cli\Quiddity.Cli.csproj" />
+    <ProjectReference Include="..\Quiddity.InbuildTool\Quiddity.InbuildTool.csproj" />
+  </ItemGroup>
+
+</Project>

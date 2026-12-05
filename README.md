@@ -82,6 +82,25 @@ This also packages a Blorb file and releases what the source asks for into `Hell
 
 As with upstream's tools, `-internal` gives other resources to use, and a directory holding `inform7/Internal` is used when run from it.
 
+### Within a Program
+
+`src/Quiddity.Embedding` runs the same toolchain from .NET code, as a language server or a game engine might, without starting a process:
+
+```csharp
+using Quiddity.Embedding;
+
+var context = new CompilationContext(new CompilationOptions { Format = StoryFormat.Glulx });
+
+var compiled = context.Compile(Story.FromSource("The Lab is a room."));
+Console.Write(compiled.Output);       // progress, and any problems, as the tool prints them
+var inform6 = compiled.InformSix;     // the generated Inform 6, if translation succeeded
+
+var built = context.Build(Story.FromProject("Hello.inform"));
+if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
+```
+
+A story is a project on disk or source text alone. Inform's resources are found at `Internal` beside the running program, unless `CompilationOptions.InternalDirectory` says otherwise; a project in this repository gets a copy there, as `quiddity-inbuild` does, by setting the MSBuild property `QuiddityInstallsResources` to `true`. A context can be used from several threads at once, and each run can have its own `WorkingDirectory`.
+
 ## Building
 
 With the .NET 10 SDK:
@@ -91,7 +110,7 @@ dotnet build
 dotnet test
 ```
 
-The test projects compare Quiddity's output with the reference build's across upstream's test corpus. `tests/Quiddity.Compiler.Tests` is by far the largest and takes about an hour; `dotnet test tests/<project>` runs one project alone. GitHub Actions builds and tests every pull request on Linux and Windows, running the compiler's suite on Linux split across parallel jobs, and runs everything on macOS once a week (see `.github/workflows/ci.yml`).
+The test projects compare Quiddity's output with the reference build's across upstream's test corpus. `tests/Quiddity.Compiler.Tests` is by far the largest and takes about 45 minutes; `dotnet test tests/<project>` runs one project alone. GitHub Actions builds and tests every pull request on Linux and Windows, running the compiler's suite on Linux split across parallel jobs, and runs everything on macOS once a week (see `.github/workflows/ci.yml`).
 
 For a quicker check before each push (a build, the format check, and every test project but the compiler's, in about three minutes), turn on the repository's pre-push hook, once per clone:
 

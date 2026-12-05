@@ -21,6 +21,7 @@
     <Project Path="src/Quiddity.Cli/Quiddity.Cli.csproj" />
     <Project Path="src/Quiddity.Inform6/Quiddity.Inform6.csproj" />
     <Project Path="src/Quiddity.Inform6Tool/Quiddity.Inform6Tool.csproj" />
+    <Project Path="src/Quiddity.Embedding/Quiddity.Embedding.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />
