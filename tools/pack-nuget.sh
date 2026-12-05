@@ -4,7 +4,7 @@
 # both Glulx and the Z-machine (so that a program using the package need not compile
 # them, and can run from a folder it cannot write to), and inter's own pipelines.
 #
-#   tools/pack-nuget.sh VERSION OUT       for example: tools/pack-nuget.sh 0.2.0-beta dist
+#   tools/pack-nuget.sh VERSION OUT       for example: tools/pack-nuget.sh 0.2.0 dist
 #
 # Writes OUT/Quiddity.VERSION.nupkg. Runs on Linux, macOS and Windows (Git Bash).
 set -euo pipefail

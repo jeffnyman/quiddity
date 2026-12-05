@@ -2,7 +2,7 @@
 
 Quiddity is a port of the [Inform 7](https://ganelson.github.io/inform-website/) toolchain to C#: the compiler, Inform 6, and the tools which build a story into a Glulx or Z-machine story file and a Blorb. It matches Inform 10.2 byte for byte. This package runs the toolchain within a .NET program, as a language server, an editor or a game engine might, without starting a process.
 
-While upstream's Inform 10.2 is in beta, Quiddity's versions are prereleases: `dotnet add package Quiddity --prerelease`.
+To use it: `dotnet add package Quiddity`.
 
 ```csharp
 using Quiddity;

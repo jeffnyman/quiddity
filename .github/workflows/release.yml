@@ -5,7 +5,7 @@ name: Release
 # the NuGet package Quiddity with tools/pack-nuget.sh, tested by tools/test-nuget.sh.
 # Pushing a version tag (v1.2.3) attaches the archives and the package to a draft GitHub
 # Release, to be reviewed and published by hand, and publishes the package to nuget.org
-# as 1.2.3-beta (see "Publish to NuGet" below). Run on request (Actions > Release > Run
+# as 1.2.3 (see "Publish to NuGet" below). Run on request (Actions > Release > Run
 # workflow), or on a pull request that changes packaging, it only builds and tests the
 # archives and the package, which the run keeps for download; a pull request leaves out
 # macOS, whose runners can be slow to come.
@@ -31,9 +31,6 @@ env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
-  # The suffix of NuGet versions: they are prereleases while upstream's Inform 10.2 is
-  # in beta. Set it empty for a stable release.
-  NUGET_PRERELEASE: beta
 
 jobs:
   package:
@@ -98,7 +95,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
       - name: Choose the version
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then version=${GITHUB_REF#refs/tags/v}${NUGET_PRERELEASE:+-$NUGET_PRERELEASE}
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then version=${GITHUB_REF#refs/tags/v}
           else version=0.0.0-dev.${GITHUB_SHA::7}; fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - name: Package

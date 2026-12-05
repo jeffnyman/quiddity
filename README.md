@@ -84,7 +84,7 @@ As with upstream's tools, `-internal` gives other resources to use, and a direct
 
 ### Within a Program
 
-The NuGet package [Quiddity](https://www.nuget.org/packages/Quiddity) (`src/Quiddity.Embedding`) runs the same toolchain from .NET code, as a language server or a game engine might, without starting a process. While upstream's Inform 10.2 is in beta, its versions are prereleases: `dotnet add package Quiddity --prerelease`.
+The NuGet package [Quiddity](https://www.nuget.org/packages/Quiddity) (`src/Quiddity.Embedding`) runs the same toolchain from .NET code, as a language server or a game engine might, without starting a process. To use it: `dotnet add package Quiddity`.
 
 ```csharp
 using Quiddity;
