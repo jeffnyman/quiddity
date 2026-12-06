@@ -33,10 +33,9 @@ public sealed class IndexCases
     public static TheoryData<string> AllCases()
     {
         var data = new TheoryData<string>();
-        foreach (var set in new[] { "basic", "cases" })
-            foreach (var file in Directory.GetFiles(Path.Combine(References, set), "*.txt")
-                         .Select(Path.GetFileNameWithoutExtension).Order(StringComparer.Ordinal))
-                data.Add(set + "/" + file);
+        var names = new[] { "basic", "cases" }.SelectMany(set => Directory.GetFiles(Path.Combine(References, set), "*.txt")
+            .Select(Path.GetFileNameWithoutExtension).Order(StringComparer.Ordinal).Select(file => set + "/" + file));
+        foreach (var name in Shards.Select(names)) data.Add(name);
         return data;
     }
 

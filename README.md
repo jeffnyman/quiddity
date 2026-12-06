@@ -121,7 +121,7 @@ dotnet build
 dotnet test
 ```
 
-The test projects compare Quiddity's output with the reference build's across upstream's test corpus. `tests/Quiddity.Compiler.Tests` is by far the largest and takes about 45 minutes; `dotnet test tests/<project>` runs one project alone. GitHub Actions builds and tests every pull request on Linux and Windows, running the compiler's suite on Linux split across parallel jobs, and runs everything on macOS once a week (see `.github/workflows/ci.yml`).
+The test projects compare Quiddity's output with the reference build's across upstream's test corpus. `tests/Quiddity.Compiler.Tests` is by far the largest and takes about 45 minutes; `dotnet test tests/<project>` runs one project alone. For a quick check of the compiler, `tools/test-compiler-sample.sh` runs one case in every ten of each of its corpora, a different tenth for each commit, in about five minutes (`tools/test-compiler-sample.sh 20` runs one in twenty). GitHub Actions builds and tests every pull request on Linux and Windows, running the compiler's suite on Linux split across parallel jobs, and runs everything on macOS once a week (see `.github/workflows/ci.yml`).
 
 For a quicker check before each push (a build, the format check, and every test project but the compiler's, in about three minutes), turn on the repository's pre-push hook, once per clone:
 

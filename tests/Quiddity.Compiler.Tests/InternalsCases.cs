@@ -22,9 +22,9 @@ public sealed class InternalsCases
     public static TheoryData<string> AllCases()
     {
         var data = new TheoryData<string>();
-        foreach (var file in Directory.GetFiles(References, "*.txt").Select(Path.GetFileNameWithoutExtension)
-                     .Order(StringComparer.Ordinal))
-            data.Add(file!);
+        foreach (var file in Shards.Select(Directory.GetFiles(References, "*.txt").Select(Path.GetFileNameWithoutExtension)
+                     .Order(StringComparer.Ordinal)!))
+            data.Add(file);
         return data;
     }
 

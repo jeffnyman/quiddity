@@ -26,11 +26,10 @@ public sealed class ProblemCases
     public static TheoryData<string> PassingCases()
     {
         var data = new TheoryData<string>();
-        foreach (var line in File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Data", "problems-passing.txt")))
-        {
-            var name = line.Trim();
-            if (name.Length > 0 && !name.StartsWith('#')) data.Add(name);
-        }
+        var names = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Data", "problems-passing.txt"))
+            .Select(line => line.Trim())
+            .Where(name => name.Length > 0 && !name.StartsWith('#'));
+        foreach (var name in Shards.Select(names)) data.Add(name);
         // A theory must have data: while no case passes, it has one which does nothing.
         if (data.Count == 0) data.Add("");
         return data;
