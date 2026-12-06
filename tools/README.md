@@ -18,6 +18,10 @@ python3 tools/gen-characters-unicode.py "../inweb/foundation-module/Chapter 4/Ch
 
 The analysis tool for the module graph is `oracle/modgraph.cs`; see `docs/architecture/module-graph.md`.
 
+`upstream-changes.cs` lists what has changed upstream since the snapshot, and which of Quiddity's files port each changed section, as the first step of an update (see [docs/upstream-updates.md](../docs/upstream-updates.md)): `dotnet run tools/upstream-changes.cs -- --inform ../inform --inweb ../inweb --inform6 ../Inform6 --out changes.md`.
+
+`compiler/capture.sh` records the reference build's outputs for the compiler's test corpora (problems, compiles, documentation examples, index, internals) in the layout of `tests/Quiddity.Compiler.Tests/Data`; run on the current reference build, it reproduces the committed recordings exactly.
+
 `pack-index-probe.cs` packs the records of the index probe into the archives its tests read (`tests/Quiddity.Pipeline.Tests/Data/index/*.br`), as described in `index-probe.c` there: `dotnet run tools/pack-index-probe.cs -- STAGE OUTFILE`.
 
 `compiler-skeleton.cs` generated the skeleton of `src/Quiddity.Compiler` from the modular C oracle (`oracle/inform7`): a class for every upstream structure, a field for every global, a constant for every numeric definition, and a stub for every function, which the port then fills in section by section (`dotnet run tools/compiler-skeleton.cs -- generate`). It never overwrites an existing file unless given `--force`, so it is safe to rerun only to add files. `dotnet run tools/compiler-skeleton.cs -- status` recounts the stubs left in each section and updates `src/Quiddity.Compiler/PORTING.md`. The C types it could not map are listed in `compiler-skeleton-unmapped.txt` (none at present).

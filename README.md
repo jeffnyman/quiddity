@@ -131,6 +131,8 @@ git config core.hooksPath tools/hooks
 
 The reference toolchain in `upstream/` and `oracle/` builds on Linux (or WSL); see the README in each.
 
+Quiddity follows upstream by moving to new reference commits and re-recording every reference output, as [docs/upstream-updates.md](docs/upstream-updates.md) describes.
+
 ## Inform 10.2 as Plain C
 
 A side benefit of the extraction: `oracle/` builds a complete Inform 10.2 toolchain (`inform7`, `inter`, `inbuild`, `inblorb`, and `inform6`) from ordinary modular C with CMake, without inweb, intest, or any other literate-programming tool:
