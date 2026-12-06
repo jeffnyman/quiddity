@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Regenerate the upstream snapshot (src/, Internal/, PROVENANCE) from a
+# Regenerate the upstream snapshot (src/, Internal/, resources/, PROVENANCE) from a
 # built reference tree.
 #
 # Usage: upstream/extract.sh <reference-tree> <inform6-repo>
@@ -30,7 +30,7 @@ for f in inform7/Tangled/inform7.c inter/Tangled/inter.c inbuild/Tangled/inbuild
   [ -f "$INFORM/$f" ] || { echo "missing $INFORM/$f: build the reference tree first" >&2; exit 1; }
 done
 
-rm -rf "$HERE/src" "$HERE/Internal"
+rm -rf "$HERE/src" "$HERE/Internal" "$HERE/resources"
 mkdir -p "$HERE/src"/{inform7,inter,inbuild,inblorb,inform6}
 
 # Copy a tangled C file. The #line paths matter: they set __FILE__, which
@@ -77,10 +77,16 @@ git -C "$INFORM" ls-files -z inform7/Internal \
   | (cd "$INFORM" && tar --null -T - -cf -) \
   | tar -x -C "$HERE" --strip-components=1
 
+# The resources the Inform apps are built from (resources/): the manuals Writing with
+# Inform and The Recipe Book, the Advice pages, the Outcome Pages shown when a build
+# fails, the images used by the manuals and the index, the sample projects and the
+# change logs. Tracked files only.
+git -C "$INFORM" ls-files -z resources   | (cd "$INFORM" && tar --null -T - -cf -)   | tar -x -C "$HERE"
+
 # Nothing machine-specific may survive.
-if grep -rIl -e "$REF" -e "$HOME" "$HERE/src" "$HERE/Internal" >/dev/null; then
+if grep -rIl -e "$REF" -e "$HOME" "$HERE/src" "$HERE/Internal" "$HERE/resources" >/dev/null; then
   echo "machine-specific paths remain in the snapshot:" >&2
-  grep -rIl -e "$REF" -e "$HOME" "$HERE/src" "$HERE/Internal" >&2
+  grep -rIl -e "$REF" -e "$HOME" "$HERE/src" "$HERE/Internal" "$HERE/resources" >&2
   exit 1
 fi
 

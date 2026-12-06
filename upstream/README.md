@@ -17,6 +17,7 @@ It is the baseline every later phase is measured against. Nothing here is edited
 | `src/inblorb/inblorb.c` | Tangled C for `inblorb`. |
 | `src/inform6/` | The Inform 6 compiler: plain C, copied as is, with its `licence.txt`. |
 | `Internal/` | The compiler's run-time resources: built-in extensions, kit sources, HTML templates, pipelines, and other files (tracked upstream files only). |
+| `resources/` | What upstream builds the Inform apps from (tracked upstream files only): the manuals Writing with Inform and The Recipe Book with their examples, the Advice pages, the Outcome Pages shown when a build fails, images for the manuals and the index, two sample projects, and the change logs. `inbuild` turns the manuals, Outcome Pages and Advice pages into HTML; the tests check that Quiddity's `quiddity-inbuild` does so byte for byte. |
 | `PROVENANCE` | The exact upstream commits the snapshot was taken from. |
 
 The `#line` directives in the tangled C point back to the literate source (`.w` files) each line came from. Paths inside the Inform repository are kept exactly as tangled (for example `inter/final-module/...`), because they set `__FILE__`, which upstream writes into generated code. Paths into inweb are recorded as `inweb/...`.

@@ -5,7 +5,7 @@ Inputs and expected outputs for `DocumentationTests`, which checks supervisor Ch
 - `cases.txt` lists documentation-set and Markdown cases, run on the hand-made inputs in `sets/`. `record-cases.sh` records their expected outputs.
 - `extensions.txt` lists the extensions documented with `-document`, and `installer-steps.txt` the installer, uninstaller and moderniser steps run in order on one project. `record-extensions.sh` records both.
 - `Ext/` is a byte-for-byte copy of Inform's `inform7/Tests/Extensions` at the Inform reference commit (copyright of their authors, as upstream distributes them). The tests also use it as a legacy external area, and use `inbuild`'s Zoo from `tests/GoldenMaster/inbuild`.
-- `expected/manual.*` is for the opt-in test of Inform's own manuals, run when `QUIDDITY_INFORM` names an Inform repository; `record-manual.sh` records it.
+- `resources.txt` lists the runs which make the Inform apps' own pages from the snapshot's `upstream/resources`, as upstream's makefile makes them: the manuals, the Outcome Pages, and the Advice pages for each platform. `record-resources.sh` records them in `expected/resources/`.
 
 Expected outputs are the transcript of each run (`NAME.txt`, standard output and standard error, then the exit code) and a SHA-256 manifest of the files it writes (`NAME.sha256`). When a test fails, the actual outputs are written to `quiddity-documentation-actual` in the temporary folder.
 
