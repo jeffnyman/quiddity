@@ -16,6 +16,7 @@ It is the baseline every later phase is measured against. Nothing here is edited
 | `src/inbuild/inbuild.c`, `src/inbuild/Syntax.preform` | Tangled C for `inbuild`, and its Preform grammar. |
 | `src/inblorb/inblorb.c` | Tangled C for `inblorb`. |
 | `src/inform6/` | The Inform 6 compiler: plain C, copied as is, with its `licence.txt`. |
+| `src/glulxe/`, `src/cheapglk/` | The Glulx interpreter and the Glk library that upstream's tests play Glulx stories with (`inform6/Tests/Assistants/dumb-glulx`), copied as is with their MIT licenses: the sources that Ephemeris ports. Only the files ported are copied. |
 | `Internal/` | The compiler's run-time resources: built-in extensions, kit sources, HTML templates, pipelines, and other files (tracked upstream files only). |
 | `resources/` | What upstream builds the Inform apps from (tracked upstream files only): the manuals Writing with Inform and The Recipe Book with their examples, the Advice pages, the Outcome Pages shown when a build fails, images for the manuals and the index, two sample projects, and the change logs. `inbuild` turns the manuals, Outcome Pages and Advice pages into HTML; the tests check that Quiddity's `quiddity-inbuild` does so byte for byte. |
 | `PROVENANCE` | The exact upstream commits the snapshot was taken from. |

@@ -1,0 +1,32 @@
+--- vm Z
+--- script ZT.sol
+   Home
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Home
+  You can see John, James and a flask (in which is a parchment) here.
+  
+> >   Home
+  (Testing.)
+  
+  >[1] tell james about when
+  Only speak to John.
+  
+  >[2] tell john about when
+  This provokes no reaction.
+  
+  >[3] push parchment
+  Your hand passes through the glass as if it were not there, chilling you to the bone.
+  
+  Nothing obvious happens.
+  
+  >[4] remove glove
+  You take off the magic glove.
+  
+  >[5] push parchment
+  Nothing obvious happens.
+  
+> >
+--- exit 0

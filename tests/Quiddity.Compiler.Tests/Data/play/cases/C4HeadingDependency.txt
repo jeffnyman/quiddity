@@ -1,0 +1,21 @@
+--- vm Z
+--- script ZT.sol
+   Schoolhouse
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Schoolhouse
+  You can see a lime, a peach and a banana here.
+  
+> >   Schoolhouse
+  (Testing.)
+  
+  >[1] take peach
+  Taken.
+  
+  >[2] inv
+  That's not a verb I recognise.
+  
+> >
+--- exit 0

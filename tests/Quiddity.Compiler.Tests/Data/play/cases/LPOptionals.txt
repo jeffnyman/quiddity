@@ -1,0 +1,23 @@
+--- vm Z
+--- script ZT.sol
+   Game Room
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Game Room
+  
+> >   Game Room
+  (Testing.)
+  
+  >[1] dice 2d20+1
+  For your own amusement, you roll 2d20+1: 6,3+1=10, making ten.
+  
+  >[2] dice 2d20+
+  I didn't understand that sentence.
+  
+  >[3] dice 2d20
+  For your own amusement, you roll 2d20: 13,4=17, making seventeen.
+  
+> >
+--- exit 0

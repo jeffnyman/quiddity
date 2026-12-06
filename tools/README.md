@@ -7,6 +7,7 @@ Scripts used to generate parts of the C# source mechanically from upstream table
 | `gen-characters-unicode.py` | inweb `foundation-module/Chapter 4/Characters.w` | `src/Quiddity.Foundation/CharactersUnicode.cs` |
 | `gen-html-entities.py` | inweb `foundation-module/Chapter 5/HTML Entities.w` | `src/Quiddity.Foundation/HtmlEntities.cs` |
 | `gen-spdx-licences.py` | inweb `foundation-module/Chapter 7/SPDX Licences.w` | `src/Quiddity.Foundation/SpdxLicences.cs` |
+| `gen-cheapglk-unicode.py` | `upstream/src/cheapglk/cgunigen.c` | `src/Quiddity.Ephemeris/CheapGlk/CgUnigen.cs` |
 
 Each takes the input and output paths as arguments. Run `dotnet format Quiddity.slnx` afterwards; the result is then identical to the committed file. For example:
 
@@ -15,6 +16,8 @@ python3 tools/gen-characters-unicode.py "../inweb/foundation-module/Chapter 4/Ch
 ```
 
 `literate-scope.py` is an analysis, not a generator: it lists the functions of the literate module that the Inform tools can reach, as `docs/architecture/literate-scope.md` (`python3 tools/literate-scope.py > docs/architecture/literate-scope.md`).
+
+`ephemeris/capture-play.sh` records what the reference interpreters print when they play the stories of the compiler's test corpus, for `tests/Quiddity.Compiler.Tests/PlayCases.cs` (see the script for its arguments).
 
 The analysis tool for the module graph is `oracle/modgraph.cs`; see `docs/architecture/module-graph.md`.
 

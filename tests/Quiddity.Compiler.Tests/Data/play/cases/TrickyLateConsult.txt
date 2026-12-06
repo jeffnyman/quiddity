@@ -1,0 +1,34 @@
+--- vm Z
+--- script ZT.sol
+   Frog
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Frog
+  
+> >   Frog
+  (Testing.)
+  
+  >[1] x he
+  "masculine" triggered.
+  "if includes" triggered.
+  You can't see any such thing.
+  
+  >[2] x guy
+  "masculine" triggered.
+  "if includes" triggered.
+  You can't see any such thing.
+  
+  >[3] guy
+  "masculine" triggered.
+  "if includes" triggered.
+  That's not a verb I recognise.
+  
+  >[4] male
+  "masculine" triggered.
+  "if includes" triggered.
+  That's not a verb I recognise.
+  
+> >
+--- exit 0

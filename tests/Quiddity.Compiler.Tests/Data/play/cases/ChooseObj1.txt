@@ -1,0 +1,20 @@
+--- vm Z
+--- script ZT.sol
+   dome
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  dome
+  You can see a chap, a fruit and a fruit scone here.
+  
+> >   dome
+  (Testing.)
+  
+  >[1] notify fruit of chap
+  (the fruit scone of the chap)
+  (first taking the fruit scone)
+  The chap doesn't seem interested.
+  
+> >
+--- exit 0

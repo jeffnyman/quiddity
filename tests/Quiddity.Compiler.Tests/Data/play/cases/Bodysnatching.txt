@@ -1,0 +1,24 @@
+--- vm Z
+--- script ZT.sol
+   Cell
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Cell
+  You can see Julian here.
+  
+> >   Cell
+  (Testing.)
+  
+  >[1] showme
+  Cell - room
+      yourself - man
+          your tattoo (part of yourself) - tattoo
+          your nose (part of yourself) - nose
+      Julian - man
+          Julian's tattoo (part of Julian) - tattoo
+          Julian's nose (part of Julian) - nose
+  
+> >
+--- exit 0

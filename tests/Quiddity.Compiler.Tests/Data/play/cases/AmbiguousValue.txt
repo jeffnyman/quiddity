@@ -1,0 +1,24 @@
+--- vm Z
+--- script ZT.sol
+   Study
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Study
+  You can see a black box (empty) and a record here.
+  
+> >   Study
+  (Testing.)
+  
+  >[1] take record
+  Taken.
+  
+  >[2] put it in black box
+  You put the record into the black box.
+  
+  >[3] push button
+  The black box plays God Save the Queen.
+  
+> >
+--- exit 0

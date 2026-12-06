@@ -72,6 +72,17 @@ done
 I6COMMIT=$(git -C "$I6REPO" rev-parse HEAD)
 cp "$I6TMP/licence.txt" "$HERE/src/inform6/licence.txt"
 
+# The Glulx interpreter and Glk library upstream's tests play Glulx stories with, which
+# Ephemeris ports: the files ported, with their licenses, copied as is.
+GLULX="$INFORM/inform6/Tests/Assistants/dumb-glulx"
+mkdir -p "$HERE/src/glulxe" "$HERE/src/cheapglk"
+(cd "$GLULX/glulxe" && cp LICENSE README.md glulxe.h opcodes.h gestalt.h unixstrt.h main.c files.c vm.c exec.c \
+  funcs.c operand.c string.c glkop.c heap.c serial.c search.c accel.c float.c gestalt.c osdepend.c unixstrt.c \
+  "$HERE/src/glulxe/")
+(cd "$GLULX/cheapglk" && cp LICENSE README.txt glk.h glkstart.h cheapglk.h gi_dispa.h gi_dispa.c gi_blorb.h \
+  gi_blorb.c gi_debug.h gi_debug.c main.c glkstart.c cgblorb.c cgdate.c cgfref.c cggestal.c cgmisc.c cgschan.c \
+  cgstream.c cgstyle.c cgunicod.c cgunigen.c cgwindow.c "$HERE/src/cheapglk/")
+
 # Internal resources: tracked files only (no built kits or copied generated files).
 git -C "$INFORM" ls-files -z inform7/Internal \
   | (cd "$INFORM" && tar --null -T - -cf -) \
