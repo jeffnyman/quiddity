@@ -17,6 +17,7 @@
     <ProjectReference Include="..\..\src\Quiddity.InbuildTool\Quiddity.InbuildTool.csproj" />
     <ProjectReference Include="..\..\src\Quiddity.InterTool\Quiddity.InterTool.csproj" />
     <ProjectReference Include="..\..\src\Quiddity.Inform6\Quiddity.Inform6.csproj" />
+    <ProjectReference Include="..\..\src\Quiddity.Ephemeris\Quiddity.Ephemeris.csproj" />
     <ProjectReference Include="..\..\src\Quiddity.Embedding\Quiddity.Embedding.csproj" />
   </ItemGroup>
 

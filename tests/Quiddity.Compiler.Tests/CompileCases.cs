@@ -21,7 +21,7 @@ namespace Quiddity.Compiler.Tests;
 /// Glulx (the 32-bit sets) or the Z-machine (16-bit) is then compiled by Inform 6, and what
 /// it prints and the hash of the story file are compared with the reference's, recorded in
 /// <c>Data/stories</c> by <c>tools/inform6/capture-auto.sh</c>. Upstream's recipe goes on to
-/// play the story in an interpreter, which Quiddity does not include.
+/// play the story in an interpreter: see <see cref="PlayCases"/>.
 /// </summary>
 public sealed class CompileCases
 {
@@ -181,7 +181,7 @@ public sealed class CompileCases
     /// The expected and actual transcripts of one case, the actual one ending with the hash
     /// of the <c>auto.inf</c> made; and that file, if one was made.
     /// </summary>
-    private static (string Expected, string Actual, string? Auto) Run(string name)
+    internal static (string Expected, string Actual, string? Auto) Run(string name)
     {
         // A case which removes test kits' binaries runs alone (see Staging.TestKitsLock)
         if (!TouchesTestKits(name)) return RunCase(name);
