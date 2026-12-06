@@ -1,0 +1,26 @@
+--- vm Z
+--- script ZT.sol
+   spotlight
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  spotlight
+  You can see Clark here.
+  
+> >   spotlight
+  (Testing.)
+  
+  >[1] look
+  spotlight
+  You can see Clark here.
+  
+  >[2] wait
+  >[3] jump
+  Clark vanishes with a surprised expression.
+  
+  >[4] wait
+  After the thrill of the spotlight, life seems not to exist.
+  
+> >
+--- exit 0

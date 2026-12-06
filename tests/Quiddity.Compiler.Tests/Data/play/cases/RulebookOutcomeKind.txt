@@ -1,0 +1,16 @@
+--- vm Z
+--- script ZQ.sol
+   room
+  rulebook outcome: there is sufficient light
+  "Fred" = rulebook outcome: allow startup
+  "blob of the bag" = rulebook outcome: allow startup
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  room
+  You can see a bag (in which is a marble) here.
+  
+> >   room
+> Are you sure you want to quit? 
+--- exit 0

@@ -1,0 +1,22 @@
+--- vm Z
+--- script ZQ.sol
+   TARDIS
+  -45.
+  -45.
+  
+  "time of day" = time: 12:00 am
+  "whether or not the time of day is 12:00 am" = truth state: true
+  "whether or not the time of day is 12:00 pm" = truth state: false
+  "time of day" = time: 12:00 am
+  "whether or not the time of day is 12:00 am" = truth state: true
+  "whether or not the time of day is 12:00 pm" = truth state: false
+  "time of day" = time: 11:59 pm
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  TARDIS
+  
+> >   TARDIS
+> Are you sure you want to quit? 
+--- exit 0

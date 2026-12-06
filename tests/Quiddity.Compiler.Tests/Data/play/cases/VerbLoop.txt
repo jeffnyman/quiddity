@@ -1,0 +1,21 @@
+--- vm Z
+--- script ZT.sol
+   Foo
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Foo
+  You can see a ball and a bar here.
+  
+> >   Foo
+  (Testing.)
+  
+  >[1] get ball
+  Yeah, yourself.
+  Yeah, bar.
+  1: verb take.
+  2: verb snatch.
+  
+> >
+--- exit 0

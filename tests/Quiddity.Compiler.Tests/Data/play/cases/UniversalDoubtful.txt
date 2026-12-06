@@ -1,0 +1,27 @@
+--- vm Z
+--- script ZT.sol
+   Home
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Home
+  You can see Susan, Elizabeth and a pot plant here.
+  
+> >   Home
+  (Testing.)
+  
+  >[1] x susan
+  An acquaintance of yours.
+  
+  >[2] x elizabeth
+  You see nothing special about Elizabeth.
+  
+  >[3] x me
+  As good-looking as ever.
+  
+  >[4] x plant
+  You see nothing special about the pot plant.
+  
+> >
+--- exit 0

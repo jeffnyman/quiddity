@@ -1,0 +1,44 @@
+--- vm Z
+--- script ZT.sol
+   Lab
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Lab
+  
+> >   Lab
+  (Testing.)
+  
+  >[1] actions
+  Actions listing on.
+  
+  >[2] bar foo
+  [barring Foo]
+  Foo barred.
+  [barring Foo - failed]
+  
+  >[3] s
+  [going south]
+  Going from Foo now.
+  
+  Going in Foo now.
+  
+  Going to Corridor now.
+  
+  Corridor
+  [going south - succeeded]
+  
+  >[4] n
+  [going north]
+  Going from Corridor now.
+  
+  Going in Corridor now.
+  
+  Going to Foo now.
+  
+  Lab
+  [going north - succeeded]
+  
+> >
+--- exit 0

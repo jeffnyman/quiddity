@@ -1,0 +1,38 @@
+--- vm Z
+--- script ZT.sol
+   Mysterious Void
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Mysterious Void
+  
+> >   Mysterious Void
+  (Testing.)
+  
+  >[1] n
+  Red does not scratch green.
+  
+  >[2] relations
+  Affinity relates one colour to another:
+    red  ==  blue
+  >[3] z
+  >[4] n
+  Red scratches green.
+  
+  >[5] relations
+  Affinity relates one colour to another:
+    red  ==  green
+  Disaffinity relates one thing to another:
+    You  ==  fish
+  
+  >[6] jump
+  >[7] n
+  Red does not scratch green.
+  
+  >[8] relations
+  Disaffinity relates one thing to another:
+    You  ==  fish
+  
+> >
+--- exit 0

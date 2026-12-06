@@ -1,0 +1,965 @@
+--- vm Z
+--- script ZT.sol
+   Barn
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Barn
+  You can see Larry, Curly, Moe, George, Mike, Bob, Jayson, Crito and Pheidippides here.
+  
+> >   Barn
+  (Testing.)
+  
+  >[1] go to plateau
+  (heading east)
+  
+  Farm
+  (heading east)
+  
+  Open Plain
+  (heading east)
+  
+  Rolling Foothills
+  (heading east)
+  
+  Steep Hills
+  (heading east)
+  
+  Mountain Ascent
+  (heading east)
+  
+  Narrow Crevice
+  (heading east)
+  
+  Encircled Plateau
+  You can see an unexpected door here.
+  
+  Larry arrives from the west.
+  
+  Larry goes east.
+  
+  Larry hikes from Barn to Temple in 11 moves.
+  
+  Curly hikes from Barn to Graveyard in 5 moves.
+  
+  Moe arrives from the west.
+  
+  Moe goes north.
+  
+  Moe hikes from Barn to Divine Palace in 11 moves.
+  
+  George arrives from the west.
+  
+  George goes east.
+  
+  George hikes from Barn to Landing in 10 moves.
+  
+  Mike arrives from the west.
+  
+  Mike goes east.
+  
+  Mike hikes from Barn to Crack in 8 moves.
+  
+  Bob hikes from Barn to Slippery Chute in 8 moves.
+  
+  Jayson arrives from the west.
+  
+  Jayson goes east.
+  
+  Jayson hikes from Barn to Egg Polishing Grounds in 11 moves.
+  
+  Crito arrives from the west.
+  
+  Crito goes north.
+  
+  Crito hikes from Barn to Perilous Peak in 9 moves.
+  
+  Pheidippides hikes from Barn to Town in 2 moves.
+  
+  Lisa arrives from the east.
+  
+  Lisa goes north.
+  
+  Lisa hikes from Shell Dump to Forecourt of the Gods in 8 moves.
+  
+  Tina hikes from Shell Dump to Shell Dump in 0 moves.
+  
+  Maria arrives from the east.
+  
+  Maria goes west.
+  
+  Maria hikes from Shell Dump to Road in 13 moves.
+  
+  Benita hikes from Shell Dump to Rookery in 2 moves.
+  
+  Sasha arrives from the east.
+  
+  Sasha goes north.
+  
+  Sasha hikes from Shell Dump to Cottage of Lesser Deities in 10 moves.
+  
+  Marita arrives from the east.
+  
+  Marita goes west.
+  
+  Marita hikes from Shell Dump to City in 13 moves.
+  
+  Queenie arrives from the east.
+  
+  Queenie goes west.
+  
+  Queenie hikes from Shell Dump to Graveyard in 12 moves.
+  
+  Elspeth arrives from the east.
+  
+  Elspeth goes west.
+  
+  Elspeth hikes from Shell Dump to Mine Entrance in 9 moves.
+  
+  Lampito arrives from the east.
+  
+  Lampito goes west.
+  
+  Lampito hikes from Shell Dump to Open Plain in 10 moves.
+  
+  Arwen arrives from the east.
+  
+  Arwen goes north.
+  
+  Arwen hikes from Shell Dump to Long Ride in 11 moves.
+  
+  Felicia arrives from the east.
+  
+  Felicia goes north.
+  
+  Felicia hikes from Shell Dump to Slippery Chute in 10 moves.
+  
+  >[2] z
+  Time passes.
+  
+  Larry hikes from Temple to Rookery in 2 moves.
+  
+  Curly arrives from the west.
+  
+  Curly goes east.
+  
+  Curly hikes from Graveyard to Landing in 10 moves.
+  
+  Moe hikes from Divine Palace to Dungbeetle Feeding Station in 3 moves.
+  
+  George arrives from the east.
+  
+  George goes north.
+  
+  George hikes from Landing to Feather Heap in 10 moves.
+  
+  Mike hikes from Crack to Dangerous Descent in 1 move.
+  
+  Bob hikes from Slippery Chute to Road in 5 moves.
+  
+  Jayson arrives from the east.
+  
+  Jayson goes west.
+  
+  Jayson hikes from Egg Polishing Grounds to Rolling Foothills in 8 moves.
+  
+  Crito arrives from the north.
+  
+  Crito goes west.
+  
+  Crito hikes from Perilous Peak to Narrow Crevice in 3 moves.
+  
+  Pheidippides hikes from Town to Vista Over Clouds in 9 moves.
+  
+  Lisa hikes from Forecourt of the Gods to Village Outskirts in 8 moves.
+  
+  Tina arrives from the east.
+  
+  Tina goes west.
+  
+  Tina hikes from Shell Dump to Wilderness in 12 moves.
+  
+  Maria hikes from Road to Narrow Crevice in 7 moves.
+  
+  Benita arrives from the east.
+  
+  Benita goes north.
+  
+  Benita hikes from Rookery to Divine Palace in 8 moves.
+  
+  Sasha arrives from the north.
+  
+  Sasha goes east.
+  
+  Sasha hikes from Cottage of Lesser Deities to Sacred Chamber in 10 moves.
+  
+  Marita hikes from City to Frightening Narrowness in 6 moves.
+  
+  Queenie hikes from Graveyard to Vista Over Clouds in 6 moves.
+  
+  Elspeth hikes from Mine Entrance to Wilderness in 3 moves.
+  
+  Lampito arrives from the west.
+  
+  Lampito goes east.
+  
+  Lampito hikes from Open Plain to Rookery in 9 moves.
+  
+  Arwen arrives from the north.
+  
+  Arwen hikes from Long Ride to Encircled Plateau in 6 moves.
+  
+  Felicia hikes from Slippery Chute to Scrubland in 4 moves.
+  
+  >[3] z
+  Time passes.
+  
+  Larry arrives from the east.
+  
+  Larry goes west.
+  
+  Larry hikes from Rookery to Farm in 10 moves.
+  
+  Curly hikes from Landing to Crack in 2 moves.
+  
+  Moe hikes from Dungbeetle Feeding Station to Scrubland in 6 moves.
+  
+  George hikes from Feather Heap to Long Ride in 1 move.
+  
+  Mike arrives from the east.
+  
+  Mike goes west.
+  
+  Mike hikes from Dangerous Descent to Barn in 9 moves.
+  
+  Bob arrives from the west.
+  
+  Bob goes east.
+  
+  Bob hikes from Road to Temple in 12 moves.
+  
+  Jayson arrives from the west.
+  
+  Jayson goes east.
+  
+  Jayson hikes from Rolling Foothills to Landing in 7 moves.
+  
+  Crito arrives from the west.
+   Barn
+  Crito goes east.
+  
+  Crito hikes from Narrow Crevice to Shell Dump in 6 moves.
+  
+  Pheidippides hikes from Vista Over Clouds to Slippery Chute in 3 moves.
+  
+  Lisa arrives from the west.
+  
+  Lisa hikes from Village Outskirts to Encircled Plateau in 6 moves.
+  
+  Tina hikes from Wilderness to Dungbeetle Harnessing Station in 6 moves.
+  
+  Maria arrives from the west.
+  
+  Maria goes east.
+  
+  Maria hikes from Narrow Crevice to Landing in 4 moves.
+  
+  Benita arrives from the north.
+  
+  Benita goes east.
+  
+  Benita hikes from Divine Palace to Rookery in 8 moves.
+  
+  Sasha arrives from the east.
+  
+  Sasha goes north.
+  
+  Sasha hikes from Sacred Chamber to Forecourt of the Gods in 8 moves.
+  
+  Marita hikes from Frightening Narrowness to Neighboring Farmland in 3 moves.
+  
+  Queenie hikes from Vista Over Clouds to Town in 9 moves.
+  
+  Elspeth hikes from Wilderness to City in 2 moves.
+  
+  Lampito arrives from the east.
+  
+  Lampito goes north.
+  
+  Lampito hikes from Rookery to Vista Over Clouds in 8 moves.
+  
+  Arwen goes north.
+  
+  Arwen hikes from Encircled Plateau to Forecourt of the Gods in 3 moves.
+  
+  Felicia arrives from the west.
+  
+  Felicia goes east.
+  
+  Felicia hikes from Scrubland to Crack in 7 moves.
+  
+  >[4] z
+  Time passes.
+  
+  Larry hikes from Farm to Rolling Foothills in 2 moves.
+  
+  Curly arrives from the east.
+  
+  Curly goes west.
+  
+  Curly hikes from Crack to Cathedral in 8 moves.
+  
+  Moe hikes from Scrubland to Mountain Ascent in 4 moves.
+  
+  George hikes from Long Ride to Frightening Narrowness in 7 moves.
+  
+  Mike hikes from Barn to Feather Heap in 6 moves.
+  
+  Bob arrives from the east.
+  
+  Bob hikes from Temple to Encircled Plateau in 4 moves.
+  
+  Jayson arrives from the east.
+  
+  Jayson goes west.
+  
+  Jayson hikes from Landing to Steep Hills in 6 moves.
+  
+  Crito arrives from the east.
+  
+  Crito goes west.
+  
+  Crito hikes from Shell Dump to Barn in 12 moves.
+  
+  Pheidippides arrives from the north.
+  
+  Pheidippides goes west.
+  
+  Pheidippides hikes from Slippery Chute to Narrow Crevice in 6 moves.
+  
+  Lisa goes west.
+  
+  Lisa hikes from Encircled Plateau to Village Outskirts in 6 moves.
+  
+  Tina arrives from the north.
+  
+  Tina goes east.
+  
+  Tina hikes from Dungbeetle Harnessing Station to Temple in 8 moves.
+  
+  Maria arrives from the east.
+  
+  Maria goes west.
+  
+  Maria hikes from Landing to Farm in 9 moves.
+  
+  Benita arrives from the east.
+  
+  Benita goes west.
+  
+  Benita hikes from Rookery to Cathedral in 11 moves.
+  
+  Sasha arrives from the north.
+  
+  Sasha goes west.
+  
+  Sasha hikes from Forecourt of the Gods to Diamond Seam in 9 moves.
+  
+  Marita hikes from Neighboring Farmland to Scrubland in 1 move.
+  
+  Queenie arrives from the west.
+  
+  Queenie goes east.
+  
+  Queenie hikes from Town to Egg Polishing Grounds in 11 moves.
+  
+  Elspeth arrives from the west.
+  
+  Elspeth goes east.
+  
+  Elspeth hikes from City to Rookery in 12 moves.
+  
+  Lampito arrives from the north.
+  
+  Lampito goes west.
+  
+  Lampito hikes from Vista Over Clouds to Mine Entrance in 8 moves.
+  
+  Arwen arrives from the north.
+  
+  Arwen goes west.
+  
+  Arwen hikes from Forecourt of the Gods to Mine Depth in 8 moves.
+  
+  Felicia arrives from the east.
+  
+  Felicia goes north.
+  
+  Felicia hikes from Crack to Dungbeetle Harnessing Station in 5 moves.
+  
+  >[5] z
+  Time passes.
+  
+  Larry arrives from the west.
+  
+  Larry goes east.
+  
+  Larry hikes from Rolling Foothills to Dangerous Descent in 6 moves.
+  
+  Curly arrives from the west.
+  
+  Curly goes east.
+  
+  Curly hikes from Cathedral to Temple in 11 moves.
+  
+  Moe arrives from the west.
+  
+  Moe goes east.
+  
+  Moe hikes from Mountain Ascent to Egg Polishing Grounds in 6 moves.
+  
+  George hikes from Frightening Narrowness to Feather Heap in 6 moves.
+  
+  Mike arrives from the north.
+  
+  Mike hikes from Feather Heap to Encircled Plateau in 7 moves.
+  
+  Bob goes west.
+  
+  Bob hikes from Encircled Plateau to Village Outskirts in 6 moves.
+  
+  Jayson hikes from Steep Hills to Feather Heap in 5 moves.
+  
+  Crito hikes from Barn to Dungbeetle Harnessing Station in 9 moves.
+  
+  Pheidippides arrives from the west.
+  
+  Pheidippides goes east.
+  
+  Pheidippides hikes from Narrow Crevice to Rookery in 5 moves.
+  
+  Lisa arrives from the west.
+  
+  Lisa goes north.
+  
+  Lisa hikes from Village Outskirts to Perilous Peak in 8 moves.
+  
+  Tina arrives from the east.
+  
+  Tina goes north.
+  
+  Tina hikes from Temple to Dungbeetle Harnessing Station in 8 moves.
+  
+  Maria arrives from the west.
+  
+  Maria goes north.
+  
+  Maria hikes from Farm to Perilous Peak in 8 moves.
+  
+  Benita hikes from Cathedral to Farm in 3 moves.
+  
+  Sasha arrives from the west.
+  
+  Sasha goes east.
+  
+  Sasha hikes from Diamond Seam to Temple in 10 moves.
+  
+  Marita hikes from Scrubland to Diamond Seam in 4 moves.
+  
+  Queenie arrives from the east.
+  
+  Queenie goes north.
+  
+  Queenie hikes from Egg Polishing Grounds to Perilous Peak in 6 moves.
+  
+  Elspeth arrives from the east.
+  
+  Elspeth goes north.
+  
+  Elspeth hikes from Rookery to Slippery Chute in 9 moves.
+  
+  Lampito hikes from Mine Entrance to Neighboring Farmland in 1 move.
+  
+  Arwen hikes from Mine Depth to Open Plain in 4 moves.
+  
+  Felicia arrives from the north.
+   Barn
+  Felicia goes east.
+  
+  Felicia hikes from Dungbeetle Harnessing Station to Dangerous Descent in 6 moves.
+  
+  >[6] open door
+  That's already open.
+  
+  Larry arrives from the east.
+  
+  Larry goes west.
+  
+  Larry hikes from Dangerous Descent to Mine Entrance in 6 moves.
+  
+  Curly arrives from the east.
+  
+  Curly goes west.
+  
+  Curly hikes from Temple to Mine Depth in 9 moves.
+  
+  Moe arrives from the east.
+  
+  Moe goes west.
+  
+  Moe hikes from Egg Polishing Grounds to Road in 12 moves.
+  
+  George hikes from Feather Heap to Road in 3 moves.
+  
+  Mike goes north.
+  
+  Mike hikes from Encircled Plateau to Feather Heap in 7 moves.
+  
+  Bob hikes from Village Outskirts to Cathedral in 2 moves.
+  
+  Jayson hikes from Feather Heap to Dungbeetle Feeding Station in 4 moves.
+  
+  Crito hikes from Dungbeetle Harnessing Station to Dungbeetle Harnessing Station in 0 moves.
+  
+  Pheidippides arrives from the east.
+  
+  Pheidippides goes north.
+  
+  Pheidippides hikes from Rookery to Vista Over Clouds in 8 moves.
+  
+  Lisa hikes from Perilous Peak to Feather Heap in 5 moves.
+  
+  Tina hikes from Dungbeetle Harnessing Station to Open Plain in 8 moves.
+  
+  Maria hikes from Perilous Peak to Long Ride in 4 moves.
+  
+  Benita hikes from Farm to Barn in 1 move.
+  
+  Sasha arrives from the east.
+  
+  Sasha goes west.
+  
+  Sasha hikes from Temple to Frightening Narrowness in 10 moves.
+  
+  Marita hikes from Diamond Seam to Steep Hills in 3 moves.
+  
+  Queenie hikes from Perilous Peak to Slippery Chute in 3 moves.
+  
+  Elspeth hikes from Slippery Chute to Steep Hills in 7 moves.
+  
+  Lampito arrives from the west.
+  
+  Lampito goes east.
+  
+  Lampito hikes from Neighboring Farmland to Egg Polishing Grounds in 9 moves.
+  
+  Arwen arrives from the west.
+  
+  Arwen goes east.
+  
+  Arwen hikes from Open Plain to Egg Polishing Grounds in 9 moves.
+  
+  Felicia hikes from Dangerous Descent to Landing in 1 move.
+  
+  >[7] z
+  Time passes.
+  
+  Larry hikes from Mine Entrance to Slippery Chute in 6 moves.
+  
+  Curly hikes from Mine Depth to Cathedral in 4 moves.
+  
+  Moe arrives from the west.
+  
+  Moe goes east.
+  
+  Moe hikes from Road to Landing in 11 moves.
+  
+  George arrives from the west.
+  
+  George goes east.
+  
+  George hikes from Road to Dangerous Descent in 10 moves.
+  
+  Mike hikes from Feather Heap to Dungbeetle Feeding Station in 4 moves.
+  
+  Bob hikes from Cathedral to Perilous Peak in 7 moves.
+  
+  Jayson arrives from the north.
+  
+  Jayson goes east.
+  
+  Jayson hikes from Dungbeetle Feeding Station to Dangerous Descent in 7 moves.
+  
+  Crito hikes from Dungbeetle Harnessing Station to Divine Palace in 2 moves.
+  
+  Pheidippides hikes from Vista Over Clouds to Scrubland in 7 moves.
+  
+  Lisa hikes from Feather Heap to Wilderness in 3 moves.
+  
+  Tina arrives from the west.
+  
+  Tina goes east.
+  
+  Tina hikes from Open Plain to Shell Dump in 10 moves.
+  
+  Maria hikes from Long Ride to Village Outskirts in 5 moves.
+  
+  Benita hikes from Barn to Mine Depth in 6 moves.
+  
+  Sasha arrives from the west.
+  
+  Sasha goes east.
+  
+  Sasha hikes from Frightening Narrowness to Dangerous Descent in 8 moves.
+  
+  Marita arrives from the west.
+  
+  Marita goes east.
+  
+  Marita hikes from Steep Hills to Landing in 6 moves.
+  
+  Queenie arrives from the north.
+  
+  Queenie goes east.
+  
+  Queenie hikes from Slippery Chute to Sacred Chamber in 10 moves.
+  
+  Elspeth hikes from Steep Hills to Mine Depth in 2 moves.
+  
+  Lampito arrives from the east.
+  
+  Lampito goes west.
+  
+  Lampito hikes from Egg Polishing Grounds to Village Outskirts in 10 moves.
+  
+  Arwen arrives from the east.
+  
+  Arwen goes west.
+  
+  Arwen hikes from Egg Polishing Grounds to Mine Depth in 9 moves.
+  
+  Felicia hikes from Landing to Landing in 0 moves.
+  
+  >[8] z
+  Time passes.
+  
+  Larry arrives from the north.
+  
+  Larry goes east.
+  
+  Larry hikes from Slippery Chute to Egg Polishing Grounds in 9 moves.
+  
+  Curly hikes from Cathedral to Narrow Crevice in 6 moves.
+  
+  Moe arrives from the east.
+  
+  Moe goes west.
+  
+  Moe hikes from Landing to Road in 11 moves.
+  
+  George hikes from Dangerous Descent to Sacred Chamber in 3 moves.
+  
+  Mike hikes from Dungbeetle Feeding Station to Vista Over Clouds in 3 moves.
+  
+  Bob arrives from the north.
+  
+  Bob goes east.
+  
+  Bob hikes from Perilous Peak to Egg Polishing Grounds in 6 moves.
+  
+  Jayson arrives from the east.
+  
+  Jayson goes west.
+  
+  Jayson hikes from Dangerous Descent to City in 10 moves.
+  
+  Crito hikes from Divine Palace to Vista Over Clouds in 2 moves.
+  
+  Pheidippides arrives from the west.
+  
+  Pheidippides hikes from Scrubland to Encircled Plateau in 6 moves.
+  
+  Lisa arrives from the west.
+  
+  Lisa goes east.
+  
+  Lisa hikes from Wilderness to Landing in 10 moves.
+  
+  Tina arrives from the east.
+  
+  Tina goes west.
+  
+  Tina hikes from Shell Dump to Farm in 11 moves.
+  
+  Maria arrives from the west.
+  
+  Maria goes east.
+  
+  Maria hikes from Village Outskirts to Dangerous Descent in 8 moves.
+  
+  Benita hikes from Mine Depth to Steep Hills in 2 moves.
+  
+  Sasha arrives from the east.
+  
+  Sasha goes north.
+  
+  Sasha hikes from Dangerous Descent to Perilous Peak in 4 moves.
+  
+  Marita hikes from Landing to Egg Polishing Grounds in 1 move.
+  
+  Queenie arrives from the east.
+  
+  Queenie goes west.
+  
+  Queenie hikes from Sacred Chamber to Barn in 12 moves.
+  
+  Elspeth hikes from Mine Depth to Rolling Foothills in 3 moves.
+  
+  Lampito hikes from Village Outskirts to Mine Depth in 3 moves.
+  
+  Arwen arrives from the west.
+  
+  Arwen goes east.
+   Barn
+  Arwen hikes from Mine Depth to Shell Dump in 10 moves.
+  
+  Felicia arrives from the east.
+  
+  Felicia goes west.
+  
+  Felicia hikes from Landing to City in 11 moves.
+  
+  >[9] z
+  Time passes.
+  
+  Larry arrives from the east.
+  
+  Larry goes west.
+  
+  Larry hikes from Egg Polishing Grounds to Barn in 11 moves.
+  
+  Curly arrives from the west.
+  
+  Curly goes north.
+  
+  Curly hikes from Narrow Crevice to Dungbeetle Harnessing Station in 5 moves.
+  
+  Moe hikes from Road to Dungbeetle Harnessing Station in 6 moves.
+  
+  George arrives from the east.
+  
+  George goes north.
+  
+  George hikes from Sacred Chamber to Divine Palace in 9 moves.
+  
+  Mike arrives from the north.
+  
+  Mike goes west.
+  
+  Mike hikes from Vista Over Clouds to Open Plain in 9 moves.
+  
+  Bob arrives from the east.
+  
+  Bob goes west.
+  
+  Bob hikes from Egg Polishing Grounds to Village Outskirts in 10 moves.
+  
+  Jayson hikes from City to Rolling Foothills in 4 moves.
+  
+  Crito hikes from Vista Over Clouds to Neighboring Farmland in 8 moves.
+  
+  Pheidippides goes west.
+  
+  Pheidippides hikes from Encircled Plateau to Village Outskirts in 6 moves.
+  
+  Lisa arrives from the east.
+  
+  Lisa goes north.
+  
+  Lisa hikes from Landing to Feather Heap in 10 moves.
+  
+  Tina hikes from Farm to Road in 2 moves.
+  
+  Maria arrives from the east.
+  
+  Maria goes west.
+  
+  Maria hikes from Dangerous Descent to Cathedral in 9 moves.
+  
+  Benita hikes from Steep Hills to Graveyard in 4 moves.
+  
+  Sasha hikes from Perilous Peak to Scrubland in 7 moves.
+  
+  Marita arrives from the east.
+  
+  Marita goes north.
+  
+  Marita hikes from Egg Polishing Grounds to Slippery Chute in 9 moves.
+  
+  Queenie hikes from Barn to Mine Entrance in 5 moves.
+  
+  Elspeth hikes from Rolling Foothills to Barn in 3 moves.
+  
+  Lampito hikes from Mine Depth to Dungbeetle Feeding Station in 9 moves.
+  
+  Arwen hikes from Shell Dump to Shell Dump in 0 moves.
+  
+  Felicia hikes from City to Mountain Ascent in 6 moves.
+  
+  >[10] z
+  Time passes.
+  
+  Larry arrives from the west.
+  
+  Larry goes east.
+  
+  Larry hikes from Barn to Sacred Chamber in 12 moves.
+  
+  Curly hikes from Dungbeetle Harnessing Station to Perilous Peak in 2 moves.
+  
+  Moe hikes from Dungbeetle Harnessing Station to Farm in 8 moves.
+  
+  George hikes from Divine Palace to Road in 8 moves.
+  
+  Mike hikes from Open Plain to Mountain Ascent in 3 moves.
+  
+  Bob arrives from the west.
+  
+  Bob goes east.
+  
+  Bob hikes from Village Outskirts to Egg Polishing Grounds in 10 moves.
+  
+  Jayson arrives from the west.
+  
+  Jayson goes east.
+  
+  Jayson hikes from Rolling Foothills to Egg Polishing Grounds in 8 moves.
+  
+  Crito arrives from the west.
+  
+  Crito goes east.
+  
+  Crito hikes from Neighboring Farmland to Shell Dump in 10 moves.
+  
+  Pheidippides hikes from Village Outskirts to Narrow Crevice in 5 moves.
+  
+  Lisa hikes from Feather Heap to Feather Heap in 0 moves.
+  
+  Tina hikes from Road to Graveyard in 2 moves.
+  
+  Maria hikes from Cathedral to City in 1 move.
+  
+  Benita hikes from Graveyard to Slippery Chute in 3 moves.
+  
+  Sasha hikes from Scrubland to Dungbeetle Harnessing Station in 5 moves.
+  
+  Marita hikes from Slippery Chute to Barn in 8 moves.
+  
+  Queenie arrives from the west.
+  
+  Queenie goes east.
+  
+  Queenie hikes from Mine Entrance to Crack in 5 moves.
+  
+  Elspeth hikes from Barn to Road in 3 moves.
+  
+  Lampito hikes from Dungbeetle Feeding Station to Long Ride in 3 moves.
+  
+  Arwen arrives from the east.
+  
+  Arwen goes north.
+  
+  Arwen hikes from Shell Dump to Long Ride in 11 moves.
+  
+  Felicia arrives from the west.
+  
+  Felicia hikes from Mountain Ascent to Encircled Plateau in 2 moves.
+  
+  >[11] z
+  Time passes.
+  
+  Larry arrives from the east.
+  
+  Larry goes west.
+  
+  Larry hikes from Sacred Chamber to Graveyard in 12 moves.
+  
+  Curly hikes from Perilous Peak to Dungbeetle Harnessing Station in 2 moves.
+  
+  Moe arrives from the west.
+  
+  Moe goes north.
+  
+  Moe hikes from Farm to Ridge Climb in 7 moves.
+  
+  George hikes from Road to City in 1 move.
+  
+  Mike arrives from the west.
+  
+  Mike goes north.
+  
+  Mike hikes from Mountain Ascent to Divine Palace in 6 moves.
+  
+  Bob arrives from the east.
+  
+  Bob goes west.
+  
+  Bob hikes from Egg Polishing Grounds to Diamond Seam in 10 moves.
+  
+  Jayson arrives from the east.
+  
+  Jayson goes west.
+  
+  Jayson hikes from Egg Polishing Grounds to City in 12 moves.
+  
+  Crito arrives from the east.
+  
+  Crito goes west.
+  
+  Crito hikes from Shell Dump to Barn in 12 moves.
+  
+  Pheidippides hikes from Narrow Crevice to Open Plain in 4 moves.
+  
+  Lisa hikes from Feather Heap to Road in 3 moves.
+  
+  Tina hikes from Graveyard to Open Plain in 4 moves.
+  
+  Maria arrives from the west.
+  
+  Maria goes east.
+  
+  Maria hikes from City to Landing in 11 moves.
+  
+  Benita hikes from Slippery Chute to Town in 6 moves.
+  
+  Sasha hikes from Dungbeetle Harnessing Station to Dungbeetle Harnessing Station in 0 moves.
+  
+  Marita hikes from Barn to Dungbeetle Feeding Station in 10 moves.
+  
+  Queenie arrives from the east.
+  
+  Queenie goes north.
+  
+  Queenie hikes from Crack to Long Ride in 7 moves.
+  
+  Elspeth hikes from Road to Diamond Seam in 6 moves.
+  
+  Lampito arrives from the north.
+  
+  Lampito goes east.
+  
+  Lampito hikes from Long Ride to Sacred Chamber in 11 moves.
+  
+  Arwen arrives from the north.
+  
+  Arwen goes east.
+  
+  Arwen hikes from Long Ride to Dangerous Descent in 8 moves.
+  
+  Felicia goes west.
+  
+  Felicia hikes from Encircled Plateau to Rolling Foothills in 4 moves.
+   Encircled Plateau
+> >
+--- exit 0

@@ -1,0 +1,24 @@
+--- vm Z
+--- script ZT.sol
+   Stage
+  AAA -> BBB - count = 1
+  BBB -> AAA - count = 1
+  CCC -> DDD - count = 1
+  DDD -> CCC - count = 1
+  
+  Stepping Through Changed Reciprocal V-to-V Relation
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Stage
+  
+> >   Stage
+  (Testing.)
+  
+  >[1] relations
+  Linking relates things to each other:
+    BBB  <=>  AAA
+    DDD  <=>  CCC
+  
+> >
+--- exit 0

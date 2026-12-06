@@ -1,0 +1,27 @@
+--- vm Z
+--- script ZT.sol
+   Cave
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Cave
+  You can see a jelly monster here.
+  
+> >   Cave
+  (Testing.)
+  
+  >[1] e
+  
+  *** Run-time problem MadePlayerPartOfSomething: INTERNAL/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/WorldModelKit/RTPs
+  *** Tried to make the player part of something.
+  *** Tried to make the player part of the jelly monster.
+  
+  >[2] w
+  
+  *** Run-time problem MadePlayerPartOfSomething: INTERNAL/Extensions/Graham Nelson/Standard Rules.i7xd/Materials/Inter/WorldModelKit/RTPs
+  *** Tried to make the player part of something.
+  *** Tried to make the player part of the parasitic cream blob.
+  
+> >
+--- exit 0

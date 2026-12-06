@@ -1,0 +1,21 @@
+--- vm Z
+--- script ZT.sol
+   Cave
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Cave
+  There's a very large stone here, in a small clearing.
+  
+  You can also see an axehead here.
+  
+> >   Cave
+  (Testing.)
+  
+  >[1] get all
+  axehead: Taken.
+  bead: Done.
+  
+> >
+--- exit 0

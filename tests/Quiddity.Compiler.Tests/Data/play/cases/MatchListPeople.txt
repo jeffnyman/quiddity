@@ -1,0 +1,26 @@
+--- vm Z
+--- script ZT.sol
+   Apartment
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Apartment
+  You can see a table, a chair and Alice here.
+  
+> >   Apartment
+  (Testing.)
+  
+  >[1] x alice
+  You see nothing special about Alice.
+  
+  >[2] ask her about alice
+  (Alice about that)
+  There is no reply.
+  
+  >[3] ask her about bob
+  (Alice about that)
+  There is no reply.
+  
+> >
+--- exit 0

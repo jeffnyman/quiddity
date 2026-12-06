@@ -1,0 +1,23 @@
+--- vm Z
+--- script ZT.sol
+   Home
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Home
+  You can see an apple here.
+  
+> >   Home
+  (Testing.)
+  
+  >[1] x apple
+  - What can you do with an apple?
+  - It's a kind of fruit, isn't it?
+  - It could perhaps provide nutrition.
+  - Just eat apple.
+  And L is This doesn't work.
+  .
+  
+> >
+--- exit 0

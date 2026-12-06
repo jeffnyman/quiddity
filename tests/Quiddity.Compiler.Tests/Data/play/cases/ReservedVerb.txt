@@ -1,0 +1,21 @@
+--- vm Z
+--- script ZT.sol
+   Laboratory
+  Welcome
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Laboratory
+  You can see a bat here.
+  
+> >   Laboratory
+  (Testing.)
+  
+  >[1] purloin bat
+  You see nothing special about the bat.
+  
+  >[2] !purloin bat
+  [Purloined.]
+  
+> >
+--- exit 0
