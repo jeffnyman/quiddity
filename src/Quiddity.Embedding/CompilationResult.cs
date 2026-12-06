@@ -30,6 +30,15 @@ public class CompilationResult
 
     /// <summary>The report of the run as HTML (the project's <c>Build/Problems.html</c>), if one was written.</summary>
     public string? ProblemsReport { get; init; }
+
+    /// <summary>
+    /// The index of the story, if the run wrote one: each file written into the project's
+    /// <c>Index</c> folder, by its path within it (<c>Welcome.html</c>, <c>Kinds.html</c>,
+    /// <c>Details/0_A.html</c>, <c>Headings.xml</c> and so on), with its text. Its pages
+    /// link to one another, to the source text (<c>source:story.ni#line3</c>) and to the
+    /// manuals, as the Inform apps expect.
+    /// </summary>
+    public IReadOnlyDictionary<string, string>? Index { get; init; }
 }
 
 /// <summary>What a build made: see <see cref="CompilationContext.Build"/>.</summary>

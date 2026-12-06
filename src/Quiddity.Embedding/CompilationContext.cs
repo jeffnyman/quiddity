@@ -41,22 +41,38 @@ public sealed class CompilationContext
     /// Translates a story's source text to Inform 6, as <c>quiddity</c> (upstream's
     /// <c>inform7</c>) does with <c>-project</c>. The result carries what was printed,
     /// including any problems, the Inform 6 code if the translation succeeded, and the
-    /// report of the run.
+    /// report of the run, and the story's index unless <see cref="CompilationOptions.Index"/>
+    /// is off.
     /// </summary>
-    public CompilationResult Compile(Story story)
+    /// <param name="story">The story to compile.</param>
+    /// <param name="progress">Told how far the compilation has got, as it goes.</param>
+    /// <param name="cancellationToken">
+    /// Cancels the compilation, which then throws <see cref="OperationCanceledException"/>,
+    /// leaving behind no open file, and nothing a later run would use: a project on disk
+    /// may be left with some of its outputs rewritten, as after a failed compilation.
+    /// </param>
+    public CompilationResult Compile(Story story, IProgress<CompilationProgress>? progress = null,
+        CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(story);
+        cancellationToken.ThrowIfCancellationRequested();
         using var project = Project.For(story, Options.WorkingDirectory);
         var args = CommonArguments();
         args.Add(Options.Format == StoryFormat.ZMachine ? "-format=Inform6/16" : "-format=Inform6/32");
         if (Options.Release) args.Add("-release");
+        if (!Options.Index) args.Add("-no-index");
         args.AddRange(Options.AdditionalArguments);
         args.AddRange(["-project", project.Path]);
 
-        var (f, output) = NewFoundation(InformTool.Identity);
+        var (f, output) = NewFoundation(InformTool.Identity, cancellationToken);
         PrepareFoundation?.Invoke(f);
         var problems = new Problem.Collector(project.WithinProject);
-        var code = InformTool.Run(f, args, configure: cm => cm.ProblemIssued = problems.Add);
+        var started = DateTime.UtcNow;
+        var code = InformTool.Run(f, args, configure: cm =>
+        {
+            cm.ProblemIssued = problems.Add;
+            if (progress is not null) cm.ProgressReported = (pc, stage) => progress.Report(new CompilationProgress(stage, pc));
+        });
         var succeeded = code == 0;
         return new CompilationResult
         {
@@ -66,6 +82,7 @@ public sealed class CompilationContext
             Problems = problems.Problems,
             InformSix = succeeded ? project.ReadText("Build/auto.inf") : null,
             ProblemsReport = project.ReadText("Build/Problems.html"),
+            Index = succeeded && Options.Index ? project.ReadIndex(started) : null,
         };
     }
 
@@ -75,9 +92,17 @@ public sealed class CompilationContext
     /// with the project's release materials. The kits the story needs are compiled first,
     /// if they have not been. The build succeeds only if every tool it runs does.
     /// </summary>
-    public BuildResult Build(Story story)
+    /// <param name="story">The story to build.</param>
+    /// <param name="progress">Told how far the build has got: each tool as it begins, and the compiler's stages.</param>
+    /// <param name="cancellationToken">
+    /// Cancels the build, as for <see cref="Compile"/>. A kit being compiled is finished
+    /// first, or abandoned before any of it is written.
+    /// </param>
+    public BuildResult Build(Story story, IProgress<CompilationProgress>? progress = null,
+        CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(story);
+        cancellationToken.ThrowIfCancellationRequested();
         using var project = Project.For(story, Options.WorkingDirectory);
         var args = CommonArguments();
         if (Options.Format == StoryFormat.ZMachine) args.Add("-format=Inform6/16");
@@ -85,9 +110,10 @@ public sealed class CompilationContext
         args.AddRange(Options.AdditionalArguments);
         args.AddRange(["-build", "-project", project.Path]);
 
-        var (f, output) = NewFoundation(InbuildTool.InbuildTool.Identity);
+        var (f, output) = NewFoundation(InbuildTool.InbuildTool.Identity, cancellationToken);
         PrepareFoundation?.Invoke(f);
         var problems = new Problem.Collector(project.WithinProject);
+        var started = DateTime.UtcNow;
         var succeededTools = new HashSet<string>(StringComparer.Ordinal);
         var failed = false;
         var code = InbuildTool.InbuildTool.Run(f, args, PathToInbuild, configureTools: tools =>
@@ -97,7 +123,12 @@ public sealed class CompilationContext
                 if (exit == 0) succeededTools.Add(tool);
                 else failed = true;
             };
-            tools.PrepareCompiler = cm => cm.ProblemIssued = problems.Add;
+            tools.PrepareCompiler = cm =>
+            {
+                cm.ProblemIssued = problems.Add;
+                if (progress is not null) cm.ProgressReported = (pc, stage) => progress.Report(new CompilationProgress(stage, pc));
+            };
+            if (progress is not null) tools.Starting = (tool, toolArgs) => progress.Report(new CompilationProgress(Beginning(tool, toolArgs), null));
             ConfigureTools?.Invoke(tools);
         });
 
@@ -118,9 +149,90 @@ public sealed class CompilationContext
             Problems = problems.Problems,
             InformSix = translated ? project.ReadText("Build/auto.inf") : null,
             ProblemsReport = project.ReadText("Build/Problems.html"),
+            Index = translated ? project.ReadIndex(started) : null,
             StoryFile = storyFile,
             Blorb = blorb,
         };
+    }
+
+    /// <summary>What a tool run by a build is beginning to do, for <see cref="CompilationProgress"/>.</summary>
+    private static string Beginning(string tool, IReadOnlyList<string> args)
+    {
+        switch (tool)
+        {
+            case "inter":
+                var kit = args.ToList().IndexOf("-build-kit");
+                return kit >= 0 && kit + 1 < args.Count
+                    ? "Compiling the kit " + Path.GetFileName(args[kit + 1].TrimEnd('/', '\\'))
+                    : "Running inter";
+            case "inform7": return "Translating the source text";
+            case "inform6": return "Compiling the Inform 6 code";
+            case "inblorb": return "Binding the Blorb";
+            default: return "Running " + tool;
+        }
+    }
+
+    /// <summary>
+    /// Installs an extension into a project's materials folder, as the Inform apps do
+    /// (upstream's <c>inbuild -project P -install X</c>). This is done in two steps: first
+    /// unconfirmed, which changes nothing and reports what would be done, and then, if the
+    /// author agrees, confirmed. The report is an HTML page.
+    /// </summary>
+    /// <param name="story">The project, which must be on disk.</param>
+    /// <param name="extension">The extension: an <c>.i7x</c> file, an <c>.i7xd</c> directory, or a zip of one.</param>
+    /// <param name="confirmed">Whether to make the change, or only report on it.</param>
+    public ExtensionResult InstallExtension(Story story, string extension, bool confirmed = false) =>
+        ChangeExtension(story, "-install", extension, confirmed);
+
+    /// <summary>
+    /// Removes an extension from a project's materials folder (upstream's <c>-uninstall</c>),
+    /// in two steps as <see cref="InstallExtension"/> does.
+    /// </summary>
+    /// <param name="story">The project, which must be on disk.</param>
+    /// <param name="extension">The extension, as installed in the project's materials folder.</param>
+    /// <param name="confirmed">Whether to make the change, or only report on it.</param>
+    public ExtensionResult UninstallExtension(Story story, string extension, bool confirmed = false) =>
+        ChangeExtension(story, "-uninstall", extension, confirmed);
+
+    /// <summary>
+    /// Converts an extension in a project's materials folder from a single <c>.i7x</c>
+    /// file to the directory format <c>.i7xd</c> (upstream's <c>-run-moderniser</c>), in
+    /// two steps as <see cref="InstallExtension"/> does.
+    /// </summary>
+    /// <param name="story">The project, which must be on disk.</param>
+    /// <param name="extension">The extension, as installed in the project's materials folder.</param>
+    /// <param name="confirmed">Whether to make the change, or only report on it.</param>
+    public ExtensionResult ModerniseExtension(Story story, string extension, bool confirmed = false) =>
+        ChangeExtension(story, "-run-moderniser", extension, confirmed);
+
+    private ExtensionResult ChangeExtension(Story story, string action, string extension, bool confirmed)
+    {
+        ArgumentNullException.ThrowIfNull(story);
+        ArgumentException.ThrowIfNullOrEmpty(extension);
+        if (story.ProjectPath is null)
+            throw new ArgumentException("Extensions can be installed only in a project on disk.", nameof(story));
+        var report = Path.Combine(Path.GetTempPath(), "quiddity-" + Guid.NewGuid().ToString("N") + ".html");
+        try
+        {
+            var args = CommonArguments();
+            args.AddRange(Options.AdditionalArguments);
+            args.AddRange(["-project", story.ProjectPath, action, extension, "-results", Slashed(report)]);
+            if (confirmed) args.Add("-confirmed");
+            var (f, output) = NewFoundation(InbuildTool.InbuildTool.Identity, default);
+            PrepareFoundation?.Invoke(f);
+            var code = InbuildTool.InbuildTool.Run(f, args, PathToInbuild);
+            return new ExtensionResult
+            {
+                Succeeded = code == 0,
+                ExitCode = code,
+                Output = Text(output),
+                Report = File.Exists(report) ? File.ReadAllText(report) : null,
+            };
+        }
+        finally
+        {
+            File.Delete(report);
+        }
     }
 
     /// <summary>The arguments every run is given: where the resources are.</summary>
@@ -142,10 +254,14 @@ public sealed class CompilationContext
     }
 
     /// <summary>A foundation for a run, writing both its output streams to one in memory, as a console shows them.</summary>
-    private (FoundationModule F, TextStream Output) NewFoundation(ToolIdentity identity)
+    private (FoundationModule F, TextStream Output) NewFoundation(ToolIdentity identity, CancellationToken cancellation)
     {
         var output = Streams.NewInMemory();
-        var f = new FoundationModule(output, output, identity) { WorkingDirectory = Options.WorkingDirectory };
+        var f = new FoundationModule(output, output, identity)
+        {
+            WorkingDirectory = Options.WorkingDirectory,
+            Cancellation = cancellation,
+        };
         return (f, output);
     }
 
@@ -199,6 +315,22 @@ public sealed class CompilationContext
         /// </summary>
         public string WithinProject(string file) =>
             file.StartsWith('/') && File.Exists(HostPath(file[1..])) ? file[1..] : file;
+
+        /// <summary>
+        /// The files of the project's index written since <paramref name="since"/>, by their
+        /// paths within it; null if there are none. (A project on disk may hold an earlier
+        /// index, which the compiler's does not wholly replace.)
+        /// </summary>
+        public IReadOnlyDictionary<string, string>? ReadIndex(DateTime since)
+        {
+            var index = HostPath("Index");
+            if (!Directory.Exists(index)) return null;
+            var files = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            foreach (var file in Directory.EnumerateFiles(index, "*", SearchOption.AllDirectories))
+                if (File.GetLastWriteTimeUtc(file) >= since)
+                    files[System.IO.Path.GetRelativePath(index, file).Replace('\\', '/')] = File.ReadAllText(file);
+            return files.Count == 0 ? null : files;
+        }
 
         public byte[]? ReadBytes(string relative)
         {

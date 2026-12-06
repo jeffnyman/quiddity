@@ -141,7 +141,7 @@ public static class CIFilingSystem
     /// </summary>
     public static FileStream? Open(FoundationModule foundation, string path)
     {
-        var handle = TryOpen(foundation.HostPath(path));
+        var handle = foundation.Opened(TryOpen(foundation.HostPath(path)));
         if (handle is not null) return handle;
         if (path.Length < 1) return null;
 
@@ -176,10 +176,10 @@ public static class CIFilingSystem
             extDir = topDirPath + Platform.FolderSeparator + match;
             if (!Directory.Exists(foundation.HostPath(extDir))) return null;
         }
-        handle = TryOpen(foundation.HostPath(extDir + Platform.FolderSeparator + ciExtName));
+        handle = foundation.Opened(TryOpen(foundation.HostPath(extDir + Platform.FolderSeparator + ciExtName)));
         if (handle is not null) return handle;
         var leaf = MatchInDirectory(foundation.HostPath(extDir), ciExtName);
-        return leaf is null ? null : TryOpen(foundation.HostPath(extDir + Platform.FolderSeparator + leaf));
+        return leaf is null ? null : foundation.Opened(TryOpen(foundation.HostPath(extDir + Platform.FolderSeparator + leaf)));
     }
 
     private static int LastSeparator(string s, int length)

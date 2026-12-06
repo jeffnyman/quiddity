@@ -204,6 +204,7 @@ public static class IncrementalBuild
     private static bool BuildTheNodeItself(SupervisorModule s, TextStream? T, int gb, BuildVertex V,
         BuildMethodology BM, ref int changes, List<InbuildNest>? searchList)
     {
+        s.Foundation.ThrowIfCancelled();
         var key = NodeLock(s.Foundation, V);
         var held = HeldNodeLocks.Value ?? System.Collections.Immutable.ImmutableHashSet<object>.Empty;
         if (held.Contains(key)) return BuildTheNodeItselfLocked(s, T, gb, V, BM, ref changes, searchList);

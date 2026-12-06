@@ -239,6 +239,7 @@ public static partial class Sequence
     {
         if (ProblemCount(cm) != 0) return;
         var f = cm.Foundation;
+        f.ThrowIfCancelled();
         var name = Str.New();
         f.WriteTo(name, "//");
         f.WriteTo(name, "%s", routine);

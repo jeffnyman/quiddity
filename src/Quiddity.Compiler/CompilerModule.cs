@@ -44,5 +44,12 @@ public sealed partial class CompilerModule
     /// <see cref="ProblemsModule.ProblemIssued"/>). Set it before the run starts.
     /// </summary>
     public Action<IssuedProblem>? ProblemIssued { get; set; }
+
+    /// <summary>
+    /// Quiddity's own: called as the compilation advances, with the percentage done and the
+    /// name of the stage reached (as upstream's <c>-progress</c> prints them, but whether
+    /// or not they are printed, and on every change of percentage). Set it before the run starts.
+    /// </summary>
+    public Action<int, string>? ProgressReported { get; set; }
     public MainModule Main { get; } = new();
 }

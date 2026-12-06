@@ -10,6 +10,9 @@ public sealed partial class CoreModule
     public int LastProgressPc = -100; // last_progress_pc
     public int[] ProgressStageFrom = [0, 5, 15, 20, 40, 100]; // progress_stage_from
     public string?[] ProgressStageName = ["Reading text", "Analysing sentences", "Drawing inferences", "Binding rulebooks", "Generating code"]; // progress_stage_name
+
+    /// <summary>Quiddity's own: the percentage last given to <see cref="CompilerModule.ProgressReported"/>.</summary>
+    public int LastReportedPc = -1;
 }
 
 public static partial class ProgressBar
@@ -22,6 +25,8 @@ public static partial class ProgressBar
         int r1 = core.ProgressStageFrom[stage], r2 = core.ProgressStageFrom[stage + 1];
         // Upstream's proportion is a C float.
         var pc = r1 + (int)((float)proportion * (r2 - r1));
+        cm.Foundation.ThrowIfCancelled();
+        Report(cm, pc, core.ProgressStageName[stage]!);
         if (core.ShowProgressIndicator == 0) return;
         if (pc - core.LastProgressPc < 3) return;
         cm.Foundation.WriteTo(cm.Foundation.StdErr, "++ %d%% (%s)\n", pc, core.ProgressStageName[stage]);
@@ -29,8 +34,17 @@ public static partial class ProgressBar
         core.LastProgressPc = pc;
     }
 
+    /// <summary>Quiddity's own: tells <see cref="CompilerModule.ProgressReported"/> of a change of percentage.</summary>
+    private static void Report(CompilerModule cm, int pc, string stage)
+    {
+        if (cm.ProgressReported is null || pc == cm.Core.LastReportedPc) return;
+        cm.Core.LastReportedPc = pc;
+        cm.ProgressReported(pc, stage);
+    }
+
     public static void FinalStateOfProgressBar(CompilerModule cm)
     {
+        Report(cm, 100, "Finishing work");
         if (cm.Core.ShowProgressIndicator != 0)
         {
             cm.Foundation.WriteTo(cm.Foundation.StdErr, "++ 100%% (Finishing work)\n");

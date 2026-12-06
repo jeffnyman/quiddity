@@ -99,6 +99,7 @@ public static class RunningPipelines
         foreach (var step in S.Steps)
         {
             if (!active) continue;
+            f.ThrowIfCancelled();
             m.CurrentlyRunningPipelineStep = step;
             if (prepTimer is null)
                 prepTimer = f.Time.StartStopwatch(pipelineTimer, Str.Literal("step preparation"));

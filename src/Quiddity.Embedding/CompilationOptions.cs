@@ -45,6 +45,14 @@ public sealed record CompilationOptions
     /// </summary>
     public bool Release { get; init; }
 
+    /// <summary>
+    /// Whether <see cref="CompilationContext.Compile"/> writes the story's index (upstream's
+    /// <c>-index</c>, the default), which the results then carry. Without it (upstream's
+    /// <c>-no-index</c>) a compilation is quicker. A build always writes the index, as
+    /// <c>inbuild</c> runs the compiler with it.
+    /// </summary>
+    public bool Index { get; init; } = true;
+
     /// <summary>Further command-line arguments for the compiler or <c>inbuild</c>, given before the project.</summary>
     public IReadOnlyList<string> AdditionalArguments { get; init; } = [];
 }

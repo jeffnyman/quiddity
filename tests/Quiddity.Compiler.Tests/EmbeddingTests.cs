@@ -102,10 +102,151 @@ public sealed class EmbeddingTests
     }
 
     [Fact]
+    public void ReportsProgress()
+    {
+        var compiling = new Recorder();
+        var result = Shared(() => Context().Compile(Story.FromSource(Lab), compiling));
+        Assert.True(result.Succeeded, result.Output);
+        var percents = compiling.Seen.Select(p => p.Percent!.Value).ToList();
+        Assert.Equal(percents.Order(), percents);
+        Assert.Equal(percents.Distinct(), percents);
+        Assert.Equal(new CompilationProgress("Finishing work", 100), compiling.Seen[^1]);
+        Assert.Contains(compiling.Seen, p => p.Stage == "Generating code");
+
+        // Every percentage the compiler prints (fewer: it prints a change of 3 or more) is reported
+        var printed = System.Text.RegularExpressions.Regex.Matches(result.Output, @"^\+\+ (\d+)% \((.*)\)$",
+                System.Text.RegularExpressions.RegexOptions.Multiline)
+            .Select(m => new CompilationProgress(m.Groups[2].Value, int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture)))
+            .ToList();
+        Assert.NotEmpty(printed);
+        Assert.All(printed, p => Assert.Contains(p, compiling.Seen));
+
+        var building = new Recorder();
+        var build = Shared(() => Context().Build(Story.FromSource(Lab), building));
+        Assert.True(build.Succeeded, build.Output);
+        var tools = building.Seen.Where(p => p.Percent is null).Select(p => p.Stage).ToList();
+        Assert.Equal(["Translating the source text", "Compiling the Inform 6 code"], tools);
+        Assert.Contains(new CompilationProgress("Finishing work", 100), building.Seen);
+    }
+
+    [Fact]
+    public void CarriesTheIndex()
+    {
+        var result = Shared(() => Context().Compile(Story.FromSource(Lab)));
+        Assert.NotNull(result.Index);
+        Assert.Contains("Welcome.html", result.Index.Keys);
+        Assert.Contains("Headings.xml", result.Index.Keys);
+        Assert.Contains(result.Index.Keys, k => k.StartsWith("Details/", StringComparison.Ordinal));
+        Assert.Contains("beaker", result.Index["World.html"], StringComparison.Ordinal);
+
+        var unindexed = Shared(() => new CompilationContext(Context().Options with { Index = false }).Compile(Story.FromSource(Lab)));
+        Assert.True(unindexed.Succeeded, unindexed.Output);
+        Assert.Null(unindexed.Index);
+
+        var failed = Shared(() => Context().Compile(Story.FromSource("The Lab is a room. The Lab is a door.\n")));
+        Assert.Null(failed.Index);
+
+        var build = Shared(() => Context().Build(Story.FromSource(Lab)));
+        Assert.NotNull(build.Index);
+        Assert.Contains("Welcome.html", build.Index.Keys);
+    }
+
+    [Fact]
+    public void CanBeCancelled()
+    {
+        using var cancelled = new CancellationTokenSource();
+        cancelled.Cancel();
+        Assert.ThrowsAny<OperationCanceledException>(() => Context().Compile(Story.FromSource(Lab), cancellationToken: cancelled.Token));
+        Assert.ThrowsAny<OperationCanceledException>(() => Context().Build(Story.FromSource(Lab), cancellationToken: cancelled.Token));
+
+        // Cancelled midway through translating, and midway through a build, in a project
+        // on disk which can then be deleted, so that nothing was left open
+        var temporary = Path.Combine(Path.GetTempPath(), "quiddity-cancel-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            foreach (var when in new[] { "Drawing inferences", "Generating code", "Compiling the Inform 6 code" })
+            {
+                var project = MakeProject(temporary, Lab);
+                using var source = new CancellationTokenSource();
+                var progress = new Recorder(p => { if (p.Stage == when) source.Cancel(); });
+                Assert.ThrowsAny<OperationCanceledException>(() => Shared(() => when.StartsWith("Compiling", StringComparison.Ordinal)
+                    ? Context().Build(Story.FromProject(project), progress, source.Token)
+                    : (CompilationResult)Context().Compile(Story.FromProject(project), progress, source.Token)));
+                Assert.DoesNotContain(progress.Seen, p => p.Stage == "Finishing work" && !when.StartsWith("Compiling", StringComparison.Ordinal));
+                Directory.Delete(project, true);
+            }
+        }
+        finally
+        {
+            if (Directory.Exists(temporary)) Directory.Delete(temporary, true);
+        }
+
+        // The context is still good for a run which is not cancelled
+        Assert.True(Shared(() => Context().Compile(Story.FromSource(Lab))).Succeeded);
+    }
+
+    [Fact]
+    public void InstallsExtensions()
+    {
+        var temporary = Path.Combine(Path.GetTempPath(), "quiddity-extensions-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var project = MakeProject(temporary, "Include Locksmith by Emily Short.\n\nThe Lab is a room.\n");
+            var story = Story.FromProject(project);
+            var locksmith = Staging.Slashed(Path.Combine(Staging.RepositoryRoot, "tests", "GoldenMaster", "inform7", "Extensions",
+                "Emily Short", "Locksmith.i7x"));
+            var installed = Path.Combine(temporary, "Story.materials", "Extensions", "Emily Short", "Locksmith-v14.i7x");
+
+            var asked = Context().InstallExtension(story, locksmith);
+            Assert.True(asked.Succeeded, asked.Output);
+            Assert.NotNull(asked.Report);
+            Assert.Contains("<html", asked.Report, StringComparison.OrdinalIgnoreCase);
+            Assert.False(File.Exists(installed));
+
+            var done = Context().InstallExtension(story, locksmith, confirmed: true);
+            Assert.True(done.Succeeded, done.Output);
+            Assert.NotNull(done.Report);
+            Assert.True(File.Exists(installed));
+
+            var removed = Context().UninstallExtension(story, Staging.Slashed(installed), confirmed: true);
+            Assert.True(removed.Succeeded, removed.Output);
+            Assert.False(File.Exists(installed));
+
+            Assert.Throws<ArgumentException>(() => Context().InstallExtension(Story.FromSource(Lab), locksmith));
+        }
+        finally
+        {
+            if (Directory.Exists(temporary)) Directory.Delete(temporary, true);
+        }
+    }
+
+    [Fact]
     public void ArgumentsAreChecked()
     {
         Assert.Throws<ArgumentException>(() => Story.FromProject(""));
         Assert.Throws<ArgumentNullException>(() => Story.FromSource(null!));
         Assert.Throws<ArgumentNullException>(() => Context().Compile(null!));
+    }
+
+    /// <summary>A project on disk, <c>Story.inform</c> in <paramref name="directory"/>, with the given source text.</summary>
+    private static string MakeProject(string directory, string source)
+    {
+        var project = Path.Combine(directory, "Story.inform");
+        Directory.CreateDirectory(Path.Combine(project, "Source"));
+        File.WriteAllText(Path.Combine(project, "Source", "story.ni"), source);
+        File.WriteAllText(Path.Combine(project, "uuid.txt"), "12345678-1234-1234-1234-123456789ABC\n");
+        return Staging.Slashed(project);
+    }
+
+    /// <summary>Records progress as it is reported, on the thread reporting it (unlike <see cref="Progress{T}"/>).</summary>
+    private sealed class Recorder(Action<CompilationProgress>? also = null) : IProgress<CompilationProgress>
+    {
+        public List<CompilationProgress> Seen { get; } = [];
+
+        public void Report(CompilationProgress value)
+        {
+            lock (Seen) Seen.Add(value);
+            also?.Invoke(value);
+        }
     }
 }

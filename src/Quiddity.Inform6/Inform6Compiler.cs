@@ -23,6 +23,12 @@ public sealed partial class Inform6Compiler
     public string WorkingDirectory { get; set; } = Directory.GetCurrentDirectory();
 
     /// <summary>
+    /// Quiddity's own: the token which cancels the run, checked before each top-level
+    /// directive. A cancelled run throws <see cref="OperationCanceledException"/>.
+    /// </summary>
+    public CancellationToken Cancellation { get; set; }
+
+    /// <summary>
     /// The time, in seconds since 1970, that C's <c>time(0)</c> returns: it sets the story's
     /// serial number. Fixed by tests to match the reference.
     /// </summary>
@@ -44,7 +50,24 @@ public sealed partial class Inform6Compiler
     internal int Printf(CStr format, params object?[] args) => Stdout.Printf(format, args);
 
     /// <summary>C's <c>fopen</c>, relative to <see cref="WorkingDirectory"/>.</summary>
-    internal CFile? Fopen(CStr path, CStr mode) => CFile.Open(WorkingDirectory, path, mode);
+    internal CFile? Fopen(CStr path, CStr mode)
+    {
+        var file = CFile.Open(WorkingDirectory, path, mode);
+        if (file is not null) opened.Add(file);
+        return file;
+    }
+
+    /// <summary>
+    /// Every file the run has opened: a C program's are closed when it exits, so a run which
+    /// ends early (by <c>exit</c>, or by being cancelled) closes those still open.
+    /// </summary>
+    private readonly List<CFile> opened = [];
+
+    private void CloseOpenedFiles()
+    {
+        foreach (var file in opened) file.Close();
+        opened.Clear();
+    }
 
     /// <summary>
     /// A new array of <paramref name="n"/> elements, as C's <c>calloc</c> would give: for a

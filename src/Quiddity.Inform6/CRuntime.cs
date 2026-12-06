@@ -514,11 +514,16 @@ public sealed class CFile
         }
     }
 
+    /// <summary>C's <c>fclose</c>. Closing a file again does nothing, as a C program's exit does nothing to files already closed.</summary>
     public void Close()
     {
+        if (closed) return;
+        closed = true;
         stream.Flush();
         if (owned) stream.Dispose();
     }
+
+    private bool closed;
 
     public void Flush() => stream.Flush();
 

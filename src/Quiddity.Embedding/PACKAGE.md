@@ -21,6 +21,9 @@ if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
 
 - `Compile` returns what the compiler printed, each problem as a record (its code, message and places in the source), and the Inform 6 generated.
 - `Build` also returns the story file, and, with `Release = true`, the Blorb.
+- Both take an `IProgress<CompilationProgress>`, told the compiler's percentage and stage, and a `CancellationToken`.
+- The results carry the story's index (its HTML pages and `Headings.xml`), unless `CompilationOptions.Index` is off, which makes compiling quicker.
+- `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions as the Inform apps do: first reporting, as an HTML page, what would be done, then, once confirmed, doing it.
 - A story is an `.inform` project on disk, or source text alone, which is compiled in a temporary project.
 - A context can be used from several threads at once.
 
