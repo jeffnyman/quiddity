@@ -1,0 +1,590 @@
+// Derived from Rezrov: src/Rezrov.ZMachine/StoryHeader.cs
+// Copyright (c) Jeff Nyman. Used in Quiddity under the Artistic License 2.0.
+
+using System.Text;
+
+namespace Quiddity.Ephemeris.ZMachine;
+
+/// <summary>
+/// A typed view of the story file header, the first 64 bytes of memory.
+/// </summary>
+/// <remarks>
+/// [zm 11.1] Every property here corresponds to a row of the header table,
+/// and the offsets below are that table's "Hex" column. The view reads
+/// through to memory on every access rather than copying values out at
+/// load time, because [zm 11.1.1] some fields are legally changed by the
+/// game during play and others by the interpreter, and a snapshot would
+/// go stale.
+///
+/// Only Versions 5 and 8 are accepted, which settles every field whose
+/// meaning depends on the version: the layout of Flags 1, the scale of
+/// the file length, and the formula for packed addresses.
+///
+/// Fields the table marks "Con" are meaningful only by convention and an
+/// interpreter need not act on them. They are exposed here anyway, since
+/// they are useful for identifying a file.
+/// </remarks>
+public sealed class StoryHeader
+{
+    private const int VersionOffset = 0x00;
+    private const int Flags1Offset = 0x01;
+    private const int ReleaseOffset = 0x02;
+    private const int HighMemoryBaseOffset = 0x04;
+    private const int InitialProgramCounterOffset = 0x06;
+    private const int DictionaryOffset = 0x08;
+    private const int ObjectTableOffset = 0x0A;
+    private const int GlobalVariablesOffset = 0x0C;
+    private const int StaticMemoryBaseOffset = 0x0E;
+    private const int Flags2Offset = 0x10;
+    private const int SerialCodeOffset = 0x12;
+    private const int SerialCodeLength = 6;
+    private const int AbbreviationsTableOffset = 0x18;
+    private const int FileLengthOffset = 0x1A;
+    private const int ChecksumOffset = 0x1C;
+    private const int InterpreterNumberOffset = 0x1E;
+    private const int InterpreterVersionOffset = 0x1F;
+    private const int ScreenHeightLinesOffset = 0x20;
+    private const int ScreenWidthCharactersOffset = 0x21;
+    private const int ScreenWidthUnitsOffset = 0x22;
+    private const int ScreenHeightUnitsOffset = 0x24;
+    private const int FontWidthUnitsOffset = 0x26;
+    private const int FontHeightUnitsOffset = 0x27;
+    private const int DefaultBackgroundColorOffset = 0x2C;
+    private const int DefaultForegroundColorOffset = 0x2D;
+    private const int TerminatingCharactersTableOffset = 0x2E;
+    private const int StandardRevisionMajorOffset = 0x32;
+    private const int StandardRevisionMinorOffset = 0x33;
+    private const int AlphabetTableOffset = 0x34;
+    private const int HeaderExtensionTableOffset = 0x36;
+    private const int InformVersionOffset = 0x3C;
+    private const int InformVersionLength = 4;
+
+    private readonly ZMemory _memory;
+
+    /// <summary>
+    /// Creates a header view over <paramref name="memory"/>, checking the
+    /// handful of things that must hold for the rest of the header to be
+    /// trusted at all.
+    /// </summary>
+    /// <exception cref="InvalidDataException">
+    /// The version byte is outside 1 to 8, or the memory layout the header
+    /// describes cannot fit in the bytes provided.
+    /// </exception>
+    /// <exception cref="NotSupportedException">
+    /// The story file is a genuine Z-machine file of a version other than
+    /// 5 or 8, which this interpreter does not play.
+    /// </exception>
+    public StoryHeader(ZMemory memory)
+    {
+        ArgumentNullException.ThrowIfNull(memory);
+        _memory = memory;
+
+        // [zm 11.1] The version number is 1 to 8. Everything else in this
+        // class switches on it, so an unknown version has to stop here.
+        var version = memory.ReadByte(VersionOffset);
+        if (version is < 1 or > 8)
+        {
+            throw new InvalidDataException(
+                $"Byte $00 holds the version number, which must be 1 to 8, but it is {version}.");
+        }
+
+        // Inform 7 makes Versions 5 and 8 only, and those are the two
+        // this interpreter plays.
+        if (version is not (5 or 8))
+        {
+            throw new NotSupportedException(
+                $"This story file is for Z-machine Version {version}, and Ephemeris plays Versions 5 and 8 only.");
+        }
+
+        // [zm 1.1] Dynamic memory runs from 0 up to the byte before the
+        // static memory base, and must contain at least 64 bytes. Static
+        // memory must end by the last byte of the file, so its base cannot
+        // be past the end of the file either.
+        var staticBase = memory.ReadWord(StaticMemoryBaseOffset);
+        if (staticBase < ZMemory.HeaderLength)
+        {
+            throw new InvalidDataException(
+                $"The static memory base at $0E is {staticBase:X4}, but dynamic memory must hold at least the {ZMemory.HeaderLength} byte header.");
+        }
+
+        if (staticBase > memory.Length)
+        {
+            throw new InvalidDataException(
+                $"The static memory base at $0E is {staticBase:X4}, past the end of a {memory.Length} byte file.");
+        }
+
+        // [zm 1.1] High memory may overlap the top of static memory but
+        // not dynamic memory, so it cannot begin below the static base.
+        var highBase = memory.ReadWord(HighMemoryBaseOffset);
+        if (highBase < staticBase)
+        {
+            throw new InvalidDataException(
+                $"The high memory base at $04 is {highBase:X4}, which overlaps dynamic memory below the static base at {staticBase:X4}.");
+        }
+
+        // [zm op:verify] A file may be longer than the length its header
+        // declares, but never shorter. A shorter file has been truncated.
+        var fileLength = FileLength;
+        if (fileLength > memory.Length)
+        {
+            throw new InvalidDataException(
+                $"The header declares a file length of {fileLength} bytes, but only {memory.Length} were provided.");
+        }
+    }
+
+    public ZMachineVersion Version => (ZMachineVersion)_memory.ReadByte(VersionOffset);
+
+    /// <summary>
+    /// Flags 1. The interpreter writes it to say what it can do, which is
+    /// why there is a setter.
+    /// </summary>
+    public Flags1 Flags1
+    {
+        get => (Flags1)_memory.ReadByte(Flags1Offset);
+        set => _memory.WriteByte(Flags1Offset, (byte)value);
+    }
+
+    /// <summary>The release number. Conventional.</summary>
+    public ushort Release => _memory.ReadWord(ReleaseOffset);
+
+    /// <summary>
+    /// The byte address where high memory begins.
+    /// </summary>
+    /// <remarks>
+    /// [zm 1.1] High memory runs from here to the end of the file. It may
+    /// overlap the top of static memory. The original idea was that
+    /// everything below this mark had to be in RAM while everything above
+    /// it could be paged in from disc as needed.
+    /// </remarks>
+    public ushort HighMemoryBase => _memory.ReadWord(HighMemoryBaseOffset);
+
+    /// <summary>
+    /// The byte address of the first instruction to execute.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1] Only in Version 6 is this word a packed routine address
+    /// instead, and [zm 1.2.4] Version 8 follows Version 5.
+    /// </remarks>
+    public ushort InitialProgramCounter => _memory.ReadWord(InitialProgramCounterOffset);
+
+    /// <summary>The byte address of the dictionary.</summary>
+    public ushort DictionaryAddress => _memory.ReadWord(DictionaryOffset);
+
+    /// <summary>The byte address of the object table.</summary>
+    public ushort ObjectTableAddress => _memory.ReadWord(ObjectTableOffset);
+
+    /// <summary>The byte address of the global variables table.</summary>
+    public ushort GlobalVariablesAddress => _memory.ReadWord(GlobalVariablesOffset);
+
+    /// <summary>
+    /// The byte address where static memory begins, which is also the end
+    /// of dynamic memory.
+    /// </summary>
+    /// <remarks>
+    /// [zm 1.1] Dynamic memory is everything below this. Its extent is the
+    /// only region boundary stored anywhere; where static memory ends is
+    /// not recorded at all.
+    /// </remarks>
+    public ushort StaticMemoryBase => _memory.ReadWord(StaticMemoryBaseOffset);
+
+    /// <summary>
+    /// Flags 2. See <see cref="ZMachine.Flags2"/> for the bits. Both the
+    /// game and the interpreter write to it: the game to ask for things,
+    /// and the interpreter to clear the bits for things it cannot give.
+    /// </summary>
+    public Flags2 Flags2
+    {
+        get => (Flags2)_memory.ReadWord(Flags2Offset);
+        set => _memory.WriteWord(Flags2Offset, (ushort)value);
+    }
+
+    /// <summary>
+    /// Six characters of ASCII. Conventional.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1] Conventionally the compilation date as YYMMDD, and the
+    /// standard's remarks note that any date before 930000 is either
+    /// Infocom or a fake, since Inform did not exist yet.
+    /// </remarks>
+    public string SerialCode => Encoding.ASCII.GetString(_memory.Slice(SerialCodeOffset, SerialCodeLength));
+
+    /// <summary>
+    /// The byte address of the abbreviations table.
+    /// </summary>
+    public ushort AbbreviationsTableAddress => _memory.ReadWord(AbbreviationsTableOffset);
+
+    /// <summary>
+    /// The length of the story file in bytes, or 0 if the file does not
+    /// record it.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1.6] The header word holds the length divided by a constant
+    /// so that it fits in 16 bits: 4 for Version 5 and 8 for Version 8.
+    /// This property multiplies it back out.
+    /// </remarks>
+    public int FileLength => _memory.ReadWord(FileLengthOffset) * (Version == ZMachineVersion.V8 ? 8 : 4);
+
+    /// <summary>
+    /// The checksum recorded in the header. Compare it against
+    /// <see cref="ComputeChecksum()"/> to verify the file.
+    /// </summary>
+    public ushort Checksum => _memory.ReadWord(ChecksumOffset);
+
+    /// <summary>
+    /// Whether this file declares its own length, which is what makes a
+    /// checksum verifiable at all.
+    /// </summary>
+    public bool HasFileLength => FileLength != 0;
+
+    /// <summary>
+    /// Sums the file the way the verify opcode does, so the result can be
+    /// compared with <see cref="Checksum"/>.
+    /// </summary>
+    /// <remarks>
+    /// [zm op:verify] The checksum is the sum of every byte from $0040 up
+    /// to the length declared in the header, modulo $10000. The
+    /// calculation must stop at that declared length: files are often
+    /// padded past it, and summing the whole file gives the wrong answer.
+    /// </remarks>
+    /// <exception cref="InvalidOperationException">
+    /// The file records no length, so there is nothing to sum to.
+    /// </exception>
+    public ushort ComputeChecksum()
+    {
+        if (!HasFileLength)
+        {
+            throw new InvalidOperationException(
+                "This story file records no length, so there is nothing to sum to.");
+        }
+
+        var sum = 0;
+        foreach (var b in _memory.Slice(ZMemory.HeaderLength, FileLength - ZMemory.HeaderLength))
+        {
+            sum += b;
+        }
+
+        // Modulo $10000 is exactly what truncating to 16 bits does.
+        return (ushort)sum;
+    }
+
+    /// <summary>
+    /// Sums the file as the verify opcode must during play, when the
+    /// game has been writing to dynamic memory: those bytes are taken
+    /// from <paramref name="originalDynamicMemory"/>, the copy made when
+    /// the story was loaded, and the rest from memory as it stands,
+    /// since nothing above the static memory base is ever written.
+    /// </summary>
+    /// <remarks>
+    /// [zm op:verify] The checksum is of the story file, not of memory,
+    /// and Czech's verify test comes after four hundred tests that have
+    /// stored into globals and arrays. Summing live memory then reports
+    /// a sound file as corrupt.
+    /// </remarks>
+    /// <exception cref="InvalidOperationException">
+    /// The file records no length, so there is nothing to sum to.
+    /// </exception>
+    public ushort ComputeChecksum(ReadOnlySpan<byte> originalDynamicMemory)
+    {
+        if (!HasFileLength)
+        {
+            throw new InvalidOperationException(
+                "This story file records no length, so there is nothing to sum to.");
+        }
+
+        var sum = 0;
+        var dynamicEnd = Math.Min(originalDynamicMemory.Length, FileLength);
+        for (var address = ZMemory.HeaderLength; address < dynamicEnd; address++)
+        {
+            sum += originalDynamicMemory[address];
+        }
+
+        foreach (var b in _memory.Slice(dynamicEnd, FileLength - dynamicEnd))
+        {
+            sum += b;
+        }
+
+        return (ushort)sum;
+    }
+
+    /// <summary>
+    /// Whether the file's bytes add up to the checksum in its header.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">
+    /// The file records no length, so there is nothing to verify.
+    /// </exception>
+    public bool VerifyChecksum() => ComputeChecksum() == Checksum;
+
+    /// <summary>
+    /// Whether the file's bytes add up to the checksum in its header, as
+    /// judged during play from the original dynamic memory.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">
+    /// The file records no length, so there is nothing to verify.
+    /// </exception>
+    public bool VerifyChecksum(ReadOnlySpan<byte> originalDynamicMemory) =>
+        ComputeChecksum(originalDynamicMemory) == Checksum;
+
+    /// <summary>
+    /// Which of Infocom's platforms the interpreter claims to be. Set by
+    /// the interpreter.
+    /// </summary>
+    public InterpreterNumber InterpreterNumber
+    {
+        get => (InterpreterNumber)_memory.ReadByte(InterpreterNumberOffset);
+        set => _memory.WriteByte(InterpreterNumberOffset, (byte)value);
+    }
+
+    /// <summary>
+    /// The interpreter's version. Set by the interpreter.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1.3.1] Conventionally an ASCII upper-case letter in Version
+    /// 5.
+    /// </remarks>
+    public byte InterpreterVersion
+    {
+        get => _memory.ReadByte(InterpreterVersionOffset);
+        set => _memory.WriteByte(InterpreterVersionOffset, value);
+    }
+
+    /// <summary>
+    /// Screen height in lines. Set by the interpreter.
+    /// </summary>
+    public byte ScreenHeightLines
+    {
+        get => _memory.ReadByte(ScreenHeightLinesOffset);
+        set => _memory.WriteByte(ScreenHeightLinesOffset, value);
+    }
+
+    /// <summary>
+    /// Screen width in characters. Set by the interpreter.
+    /// </summary>
+    public byte ScreenWidthCharacters
+    {
+        get => _memory.ReadByte(ScreenWidthCharactersOffset);
+        set => _memory.WriteByte(ScreenWidthCharactersOffset, value);
+    }
+
+    /// <summary>
+    /// Screen width in units. Set by the interpreter.
+    /// </summary>
+    public ushort ScreenWidthUnits
+    {
+        get => _memory.ReadWord(ScreenWidthUnitsOffset);
+        set => _memory.WriteWord(ScreenWidthUnitsOffset, value);
+    }
+
+    /// <summary>
+    /// Screen height in units. Set by the interpreter.
+    /// </summary>
+    public ushort ScreenHeightUnits
+    {
+        get => _memory.ReadWord(ScreenHeightUnitsOffset);
+        set => _memory.WriteWord(ScreenHeightUnitsOffset, value);
+    }
+
+    /// <summary>
+    /// Font width in units, defined as the width of a '0'. Set by the
+    /// interpreter.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1] Bytes $26 and $27 swap meaning between Version 5 and
+    /// Version 6: in Versions 5 and 8 the width is at $26 and the height
+    /// at $27.
+    /// </remarks>
+    public byte FontWidthUnits
+    {
+        get => _memory.ReadByte(FontWidthUnitsOffset);
+        set => _memory.WriteByte(FontWidthUnitsOffset, value);
+    }
+
+    /// <summary>
+    /// Font height in units. Set by the interpreter. See
+    /// <see cref="FontWidthUnits"/>.
+    /// </summary>
+    public byte FontHeightUnits
+    {
+        get => _memory.ReadByte(FontHeightUnitsOffset);
+        set => _memory.WriteByte(FontHeightUnitsOffset, value);
+    }
+
+    /// <summary>
+    /// Default background color. Set by the interpreter.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1] This and the foreground color are single bytes at $2C and
+    /// $2D. The revised standard's table lists both with a length of 2,
+    /// which cannot be right since they would overlap, and the original
+    /// 1.1 table has them at one byte each.
+    /// </remarks>
+    public byte DefaultBackgroundColor
+    {
+        get => _memory.ReadByte(DefaultBackgroundColorOffset);
+        set => _memory.WriteByte(DefaultBackgroundColorOffset, value);
+    }
+
+    /// <summary>
+    /// Default foreground color. Set by the interpreter. See
+    /// <see cref="DefaultBackgroundColor"/>.
+    /// </summary>
+    public byte DefaultForegroundColor
+    {
+        get => _memory.ReadByte(DefaultForegroundColorOffset);
+        set => _memory.WriteByte(DefaultForegroundColorOffset, value);
+    }
+
+    /// <summary>
+    /// The byte address of the terminating characters table.
+    /// </summary>
+    public ushort TerminatingCharactersTableAddress => _memory.ReadWord(TerminatingCharactersTableOffset);
+
+    /// <summary>
+    /// The major part of the standard revision the interpreter follows.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1.5] An interpreter that obeys revision n.m of the standard
+    /// writes n to $32 and m to $33. One that does not follow the standard
+    /// leaves both as 0. These are the only two bytes Infocom never used.
+    /// </remarks>
+    public byte StandardRevisionMajor
+    {
+        get => _memory.ReadByte(StandardRevisionMajorOffset);
+        set => _memory.WriteByte(StandardRevisionMajorOffset, value);
+    }
+
+    /// <summary>
+    /// The minor part of the standard revision the interpreter follows.
+    /// See <see cref="StandardRevisionMajor"/>.
+    /// </summary>
+    public byte StandardRevisionMinor
+    {
+        get => _memory.ReadByte(StandardRevisionMinorOffset);
+        set => _memory.WriteByte(StandardRevisionMinorOffset, value);
+    }
+
+    /// <summary>
+    /// The byte address of the alphabet table, or 0 to use the default
+    /// alphabet.
+    /// </summary>
+    public ushort AlphabetTableAddress => _memory.ReadWord(AlphabetTableOffset);
+
+    /// <summary>
+    /// The byte address of the header extension table, or 0 if there is
+    /// none.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1.7] The extension table is a table of words whose first
+    /// word says how many more follow. Read it through
+    /// <see cref="ReadExtensionWord"/>, which applies the rule that a
+    /// missing word reads as 0.
+    /// </remarks>
+    public ushort HeaderExtensionTableAddress => _memory.ReadWord(HeaderExtensionTableOffset);
+
+    /// <summary>
+    /// Four bytes of ASCII giving the Inform version that compiled the
+    /// file, such as "6.45". Conventional, and empty for anything Inform
+    /// did not compile.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1] The standard's remarks note this is the easiest way to
+    /// tell an Inform 6 story file from every other kind.
+    /// </remarks>
+    public string InformVersion => Encoding.ASCII.GetString(_memory.Slice(InformVersionOffset, InformVersionLength));
+
+    /// <summary>
+    /// Reads word <paramref name="index"/> of the header extension table.
+    /// Word 0 is the count of words that follow it.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1.7.1] A word beyond the table's length, or any word when
+    /// there is no table, reads as 0. That rule is what lets the rest of
+    /// the interpreter ask for extension fields without checking first.
+    /// </remarks>
+    public ushort ReadExtensionWord(int index)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+
+        var table = HeaderExtensionTableAddress;
+        if (table == 0)
+        {
+            return 0;
+        }
+
+        var count = _memory.ReadWord(table);
+        if (index > count)
+        {
+            return 0;
+        }
+
+        return _memory.ReadWord(table + (index * 2));
+    }
+
+    /// <summary>
+    /// Writes word <paramref name="index"/> of the header extension table.
+    /// </summary>
+    /// <remarks>
+    /// [zm 11.1.7.2] Writing beyond the table's length, or when there is
+    /// no table, does nothing at all.
+    /// </remarks>
+    public void WriteExtensionWord(int index, ushort value)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+
+        var table = HeaderExtensionTableAddress;
+        if (table == 0)
+        {
+            return;
+        }
+
+        var count = _memory.ReadWord(table);
+        if (index > count)
+        {
+            return;
+        }
+
+        _memory.WriteWord(table + (index * 2), value);
+    }
+
+    // [zm 11.1.7.3] The words allocated so far in the extension table.
+
+    /// <summary>
+    /// The byte address of the Unicode translation table, or 0. Extension
+    /// word 3.
+    /// </summary>
+    public ushort UnicodeTranslationTableAddress => ReadExtensionWord(3);
+
+    /// <summary>
+    /// Flags 3. Extension word 4. [zm 11.1.7.4] Its only bit asks for
+    /// transparency, which is Version 6's, so the interpreter clears it.
+    /// </summary>
+    public ushort Flags3 => ReadExtensionWord(4);
+
+    /// <summary>
+    /// True default foreground color. Extension word 5. Set by the
+    /// interpreter.
+    /// </summary>
+    public ushort TrueDefaultForegroundColor => ReadExtensionWord(5);
+
+    /// <summary>
+    /// True default background color. Extension word 6. Set by the
+    /// interpreter.
+    /// </summary>
+    public ushort TrueDefaultBackgroundColor => ReadExtensionWord(6);
+
+    /// <summary>
+    /// Converts a packed routine address into a byte address.
+    /// </summary>
+    /// <remarks>
+    /// [zm 1.2.3] A packed address is scaled so that a routine anywhere in
+    /// a large file can be named in 16 bits: quadrupled in Version 5, and
+    /// multiplied by 8 in Version 8. Routines and strings unpack alike in
+    /// both, unlike Versions 6 and 7, where each has an offset of its own.
+    /// </remarks>
+    public int UnpackRoutineAddress(ushort packed) => Version == ZMachineVersion.V8 ? packed * 8 : packed * 4;
+
+    /// <summary>
+    /// Converts a packed string address into a byte address. See
+    /// <see cref="UnpackRoutineAddress"/> for the formula.
+    /// </summary>
+    public int UnpackStringAddress(ushort packed) => Version == ZMachineVersion.V8 ? packed * 8 : packed * 4;
+}
