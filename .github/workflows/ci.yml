@@ -72,13 +72,16 @@ jobs:
       matrix:
         # The largest classes are divided further (see tests/Quiddity.Compiler.Tests/Shards.cs)
         include:
-          - { shard: CompileCases 1/4, class: CompileCases, part: 1/4 }
-          - { shard: CompileCases 2/4, class: CompileCases, part: 2/4 }
-          - { shard: CompileCases 3/4, class: CompileCases, part: 3/4 }
-          - { shard: CompileCases 4/4, class: CompileCases, part: 4/4 }
+          - { shard: CompileCases 1/6, class: CompileCases, part: 1/6 }
+          - { shard: CompileCases 2/6, class: CompileCases, part: 2/6 }
+          - { shard: CompileCases 3/6, class: CompileCases, part: 3/6 }
+          - { shard: CompileCases 4/6, class: CompileCases, part: 4/6 }
+          - { shard: CompileCases 5/6, class: CompileCases, part: 5/6 }
+          - { shard: CompileCases 6/6, class: CompileCases, part: 6/6 }
           - { shard: ExampleCases 1/2, class: ExampleCases, part: 1/2 }
           - { shard: ExampleCases 2/2, class: ExampleCases, part: 2/2 }
-          - { shard: ProblemCases, class: ProblemCases }
+          - { shard: ProblemCases 1/2, class: ProblemCases, part: 1/2 }
+          - { shard: ProblemCases 2/2, class: ProblemCases, part: 2/2 }
           - { shard: IndexCases, class: IndexCases }
           - { shard: InternalsCases, class: InternalsCases }
           - { shard: Other, class: Other }

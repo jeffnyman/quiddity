@@ -34,7 +34,8 @@ public sealed class ChainCases
     public static TheoryData<string> AllCases()
     {
         var data = new TheoryData<string>();
-        foreach (var dir in Directory.GetDirectories(Cases).Order(StringComparer.Ordinal)) data.Add(Path.GetFileName(dir));
+        foreach (var name in Shards.Select(Directory.GetDirectories(Cases).Order(StringComparer.Ordinal).Select(Path.GetFileName)!))
+            data.Add(name);
         return data;
     }
 

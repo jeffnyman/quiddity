@@ -1,8 +1,9 @@
 namespace Quiddity.Compiler.Tests;
 
 /// <summary>
-/// Dividing a large class of cases between parallel runs, as continuous integration
-/// does: with the environment variable <c>QUIDDITY_TEST_SHARD</c> set to <c>K/N</c>, only
+/// Dividing each class of corpus cases (compiles, problems, documentation examples, the
+/// index, internals and builds) between parallel runs, as continuous integration does,
+/// or taking a sample of them, as <c>tools/test-compiler-sample.sh</c> does: with the environment variable <c>QUIDDITY_TEST_SHARD</c> set to <c>K/N</c>, only
 /// the K-th of every N cases (counting from 1) is run, so that the N runs together cover
 /// every case once. Taking every N-th case, rather than a block, spreads the slower sets
 /// of cases evenly. Without the variable, every case is run.
