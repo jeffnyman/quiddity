@@ -106,6 +106,8 @@ foreach (var problem in compiled.Problems)
     Console.WriteLine(problem);   // Source/story.ni:1: problem PM_KindsIncompatible: You wrote ...
 ```
 
+`Compile` and `Build` also take an `IProgress<CompilationProgress>`, told the compiler's percentage and stage as upstream's progress bar shows them, and a `CancellationToken`. The results carry the story's index, its HTML pages and `Headings.xml` by path (unless `CompilationOptions.Index` is turned off, which makes compiling quicker). `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions as the Inform apps do, each first reporting what it would do, and then, once confirmed, doing it.
+
 A story is a project on disk or source text alone. The package brings Inform's resources, with the kits compiled for both virtual machines, and copies them beside the program as `Internal` when it is built or published; `CompilationOptions.InternalDirectory` can name another copy. (A project in this repository gets the resources by setting the MSBuild property `QuiddityInstallsResources` to `true`, as `quiddity-inbuild` does.) A context can be used from several threads at once, and each run can have its own `WorkingDirectory`.
 
 `tools/pack-nuget.sh` makes the package, and `tools/test-nuget.sh` tests it as a program using it would. The release workflow does both, and on a version tag publishes the package to nuget.org.

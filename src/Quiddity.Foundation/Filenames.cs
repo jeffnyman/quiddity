@@ -261,7 +261,7 @@ public static class Filenames
     {
         try
         {
-            return new FileStream(foundation.HostPath(f), FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            return foundation.Opened(new FileStream(foundation.HostPath(f), FileMode.Open, FileAccess.Read, FileShare.ReadWrite));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
@@ -282,7 +282,7 @@ public static class Filenames
     {
         try
         {
-            return new FileStream(foundation.HostPath(f), append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
+            return foundation.Opened(new FileStream(foundation.HostPath(f), append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.ReadWrite));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {

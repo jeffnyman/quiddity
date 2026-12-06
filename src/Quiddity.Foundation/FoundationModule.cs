@@ -143,6 +143,19 @@ public sealed class FoundationModule
     /// </summary>
     public string? WorkingDirectory { get; set; }
 
+    // Cancellation
+
+    /// <summary>
+    /// Quiddity's own: the token which cancels this run, for a program that compiles
+    /// within itself (upstream's tools always run to the end). The tools check it at points
+    /// where stopping leaves nothing half-made in memory that anything else will use, and
+    /// pass it to the tools they run.
+    /// </summary>
+    public CancellationToken Cancellation { get; set; }
+
+    /// <summary>Throws <see cref="OperationCanceledException"/> if this run has been cancelled.</summary>
+    public void ThrowIfCancelled() => Cancellation.ThrowIfCancellationRequested();
+
     /// <summary>
     /// The path to give the host's file system for <paramref name="path"/>: resolved
     /// against <see cref="WorkingDirectory"/> if it is relative. An empty path stays empty,
@@ -265,6 +278,51 @@ public sealed class FoundationModule
         DebuggingLog.Close();
         Streams.Flush(StdOut);
         Streams.Flush(StdErr);
+        CloseOpenedFiles();
+    }
+
+    // Open files
+
+    /// <summary>
+    /// The files this run has opened which may still be open. A C program's are closed when
+    /// it exits; here a run's are closed at its <see cref="End"/>, so that one which stops
+    /// early, with an error or by being cancelled, leaves no file open (which on Windows
+    /// would stop the file, or its directory, from being deleted).
+    /// </summary>
+    private readonly List<WeakReference<FileStream>> openedFiles = [];
+
+    private int openedFilesLimit = 256;
+
+    /// <summary>Notes a file this run has opened, returning it.</summary>
+    [return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(stream))]
+    internal FileStream? Opened(FileStream? stream)
+    {
+        if (stream is null) return null;
+        lock (openedFiles)
+        {
+            if (openedFiles.Count >= openedFilesLimit)
+            {
+                openedFiles.RemoveAll(w => !w.TryGetTarget(out var s) || !(s.CanRead || s.CanWrite));
+                openedFilesLimit = Math.Max(256, 2 * openedFiles.Count);
+            }
+            openedFiles.Add(new WeakReference<FileStream>(stream));
+        }
+        return stream;
+    }
+
+    /// <summary>
+    /// Quiddity's own: closes every file this run opened which is still open, as a C
+    /// program's exit does. <see cref="End"/> does this; a tool which never calls it, or a
+    /// program running one within itself, can call this when the run is over.
+    /// </summary>
+    public void CloseOpenedFiles()
+    {
+        lock (openedFiles)
+        {
+            foreach (var w in openedFiles)
+                if (w.TryGetTarget(out var s)) s.Dispose();
+            openedFiles.Clear();
+        }
     }
 
     /// <summary>

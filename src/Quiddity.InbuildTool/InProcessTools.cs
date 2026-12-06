@@ -45,6 +45,9 @@ public sealed class InProcessTools
     /// </summary>
     public Action<string, int>? Completed { get; set; }
 
+    /// <summary>Called before each run of a tool with its name, as for <see cref="Completed"/>, and its arguments.</summary>
+    public Action<string, IReadOnlyList<string>>? Starting { get; set; }
+
     /// <summary>
     /// Takes over <paramref name="f"/>'s shell executor for the tools at the locations in
     /// <paramref name="BM"/>.
@@ -75,11 +78,12 @@ public sealed class InProcessTools
         var args = words.GetRange(1, words.Count - 1);
         Streams.Flush(f.StdOut);
         Streams.Flush(f.StdErr);
+        Starting?.Invoke(tool, args);
         int code = tool switch
         {
             "inform7" => InformTool.Run(Foundation(InformTool.Identity), args, configure: PrepareCompiler),
-            "inter" => InterTool.InterTool.Run(Foundation(InterTool.InterTool.Identity), args, InterInstallation()),
-            "inblorb" => InblorbTool.InblorbTool.Run(Foundation(InblorbTool.InblorbTool.Identity), args),
+            "inter" => RunClosingFiles(InterTool.InterTool.Identity, g => InterTool.InterTool.Run(g, args, InterInstallation())),
+            "inblorb" => RunClosingFiles(InblorbTool.InblorbTool.Identity, g => InblorbTool.InblorbTool.Run(g, args)),
             _ => RunInform6(args),
         };
         Streams.Flush(f.StdOut);
@@ -102,6 +106,20 @@ public sealed class InProcessTools
         return Pathnames.FromText(Str.NewFromWideString(directory.Replace('\\', '/')));
     }
 
+    /// <summary>A run of a tool which, however it ends, leaves none of its files open.</summary>
+    private int RunClosingFiles(ToolIdentity identity, Func<FoundationModule, int> run)
+    {
+        var g = Foundation(identity);
+        try
+        {
+            return run(g);
+        }
+        finally
+        {
+            g.CloseOpenedFiles();
+        }
+    }
+
     /// <summary>A foundation for a run of a tool, writing to inbuild's streams.</summary>
     private FoundationModule Foundation(ToolIdentity identity)
     {
@@ -109,6 +127,7 @@ public sealed class InProcessTools
         {
             PlatformName = f.PlatformName,
             WorkingDirectory = f.WorkingDirectory,
+            Cancellation = f.Cancellation,
         };
         g.Shell.CommandQuoteCharacter = f.Shell.CommandQuoteCharacter;
         PrepareFoundation?.Invoke(g);
@@ -136,6 +155,7 @@ public sealed class InProcessTools
                 using var stderr = new TextStreamSink(f.StdErr);
                 var compiler = new Inform6Compiler(stdout, stderr);
                 if (f.WorkingDirectory is not null) compiler.WorkingDirectory = f.WorkingDirectory;
+                compiler.Cancellation = f.Cancellation;
                 PrepareInform6?.Invoke(compiler);
                 code = compiler.Run(args);
             }

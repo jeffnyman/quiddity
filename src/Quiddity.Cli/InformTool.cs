@@ -80,10 +80,13 @@ public static class InformTool
         {
             code = f.ExitCodeFor(e);
         }
-        // Upstream never closes the problems report: C's exit flushes it. Here it must be
-        // closed explicitly, whether the run ended normally or with an error.
-        if (cm.Problems is { ProblemsFileActive: true } problems) Streams.Close(problems.ProblemsFile);
-        f.End();
+        finally
+        {
+            // Upstream never closes the problems report: C's exit flushes it. Here it must be
+            // closed explicitly, whether the run ended normally, with an error, or cancelled.
+            if (cm.Problems is { ProblemsFileActive: true } problems) Streams.Close(problems.ProblemsFile);
+            f.End();
+        }
         return code;
     }
 }

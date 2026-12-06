@@ -1798,8 +1798,12 @@ public sealed partial class Inform6Compiler
         {
             rcode = e.Code;
         }
-        Stdout.Flush();
-        Stderr.Flush();
+        finally
+        {
+            CloseOpenedFiles();
+            Stdout.Flush();
+            Stderr.Flush();
+        }
         return rcode;
     }
 

@@ -156,7 +156,8 @@ public sealed partial class Inform6Compiler
     internal void ParseProgram(CStr source)
     {
         LexicalSource = source;
-        while (ParseDirective(0) != 0) ;
+        do Cancellation.ThrowIfCancellationRequested();
+        while (ParseDirective(0) != 0);
     }
 
     /// <summary>C: <c>parse_directive</c></summary>
