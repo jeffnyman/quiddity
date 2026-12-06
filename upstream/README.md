@@ -49,7 +49,7 @@ This compares the snapshot build against the original reference build: every com
 
 ## Regenerating
 
-To move to a new upstream commit, build a reference tree (inweb, intest, and inform checked out side by side at the new commits and built with their `scripts/first.sh`), check out the Inform 6 repository at the commit matching Inform's bundled copy, then:
+[docs/upstream-updates.md](../docs/upstream-updates.md) describes the whole procedure for moving to new upstream commits. For the snapshot itself: build a reference tree (inweb, intest, and inform checked out side by side at the new commits and built with their `scripts/first.sh`), check out the Inform 6 repository at the commit matching Inform's bundled copy, then:
 
 ```sh
 upstream/extract.sh <reference-tree> <inform6-repo>
