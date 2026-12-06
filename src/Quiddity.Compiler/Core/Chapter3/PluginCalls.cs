@@ -101,331 +101,932 @@ public static partial class PluginCalls
     }
 
     /// <summary>
-    /// Upstream's <c>PLUGINS_CALL</c>: tries each plugged function in turn, returning the
-    /// first nonzero result, or 0. Arguments passed by reference are updated in
-    /// <paramref name="args"/> after each function.
+    /// Upstream's <c>PLUGINS_CALL</c> tries each plugged function in turn, returning the
+    /// first nonzero result, or 0. Each call below does so, calling the functions directly
+    /// as the delegate types they are plugged in with, as upstream calls function pointers.
     /// </summary>
-    private static int CallWith(CompilerModule cm, int code, object?[] args)
+    private static int Unexpected(object plugged) =>
+        InternalErrorException.Raise<int>("plugged function of an unexpected type: " + plugged.GetType());
+
+    public static int ProductionLine(CompilerModule cm, int stage, int debugging, StopwatchTimer? timer)
     {
-        foreach (var R in cm.Core.PluginRulebooks[code]!)
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.ProductionLinePlug]!)
         {
-            int rv;
-            try
+            int pluginResult;
+            switch (plugged)
             {
-                rv = (int)((Delegate)R).DynamicInvoke(args)!;
+                case Func<CompilerModule, int, int, StopwatchTimer?, int> fn0:
+                    pluginResult = fn0(cm, stage, debugging, timer);
+                    break;
+                default:
+                    return Unexpected(plugged);
             }
-            catch (System.Reflection.TargetInvocationException e) when (e.InnerException is not null)
-            {
-                // A plugged function which ends the run (a fatal problem, say) must end it
-                // as if called directly.
-                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e.InnerException).Throw();
-                throw;
-            }
-            if (rv != 0) return rv;
+            if (pluginResult != 0) return pluginResult;
         }
         return 0;
     }
 
-    public static int ProductionLine(CompilerModule cm, int stage, int debugging, StopwatchTimer? timer)
-    {
-        return CallWith(cm, CoreModule.ProductionLinePlug, [cm, stage, debugging, timer]);
-    }
-
     public static int ActOnSpecialNPs(CompilerModule cm, ParseNode? p)
     {
-        return CallWith(cm, CoreModule.ActOnSpecialNpsPlug, [cm, p]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.ActOnSpecialNpsPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, p);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int DetectBodysnatching(CompilerModule cm, InferenceSubject? body, ref int snatcher, ref InferenceSubject? counterpart)
     {
-        object?[] args = [cm, body, snatcher, counterpart];
-        var result = CallWith(cm, CoreModule.DetectBodysnatchingPlug, args);
-        snatcher = (int)args[2]!;
-        counterpart = (InferenceSubject?)args[3];
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.DetectBodysnatchingPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case DetectBodysnatchingFn fn0:
+                    pluginResult = fn0(cm, body, ref snatcher, ref counterpart);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int InterveneInAssertion(CompilerModule cm, ParseNode? px, ParseNode? py)
     {
-        return CallWith(cm, CoreModule.InterveneInAssertionPlug, [cm, px, py]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.InterveneInAssertionPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ParseNode?, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, px, py);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int Creation(CompilerModule cm, ParseNode? px, ParseNode? py)
     {
-        return CallWith(cm, CoreModule.CreationPlug, [cm, px, py]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CreationPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ParseNode?, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, px, py);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int UnusualPropertyValue(CompilerModule cm, ParseNode? py)
     {
-        return CallWith(cm, CoreModule.UnusualPropertyValuePlug, [cm, py]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.UnusualPropertyValuePlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, py);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int IrregularGenitive(CompilerModule cm, InferenceSubject? owner, TextStream? genitive, ref int propriety)
     {
-        object?[] args = [cm, owner, genitive, propriety];
-        var result = CallWith(cm, CoreModule.IrregularGenitiveInAssemblyPlug, args);
-        propriety = (int)args[3]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.IrregularGenitiveInAssemblyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case IrregularGenitiveFn fn0:
+                    pluginResult = fn0(cm, owner, genitive, ref propriety);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int MakeSpecialMeanings(CompilerModule cm)
     {
-        return CallWith(cm, CoreModule.MakeSpecialMeaningsPlug, [cm]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.MakeSpecialMeaningsPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, int> fn0:
+                    pluginResult = fn0(cm);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int OfferedProperty(CompilerModule cm, Kind? K, ParseNode? owner, ParseNode? what)
     {
-        return CallWith(cm, CoreModule.OfferedPropertyPlug, [cm, K, owner, what]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.OfferedPropertyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Kind?, ParseNode?, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, K, owner, what);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int OfferedSpecification(CompilerModule cm, ParseNode? owner, Wording W)
     {
-        return CallWith(cm, CoreModule.OfferedSpecificationPlug, [cm, owner, W]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.OfferedSpecificationPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ParseNode?, Wording, int> fn0:
+                    pluginResult = fn0(cm, owner, W);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int RefineImplicitNoun(CompilerModule cm, ParseNode? p)
     {
-        return CallWith(cm, CoreModule.RefineImplicitNounPlug, [cm, p]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.RefineImplicitNounPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, p);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewAssertionNotify(CompilerModule cm, ParseNode? p)
     {
-        return CallWith(cm, CoreModule.NewAssertionNotifyPlug, [cm, p]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewAssertionNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, p);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int TypecheckEquality(CompilerModule cm, Kind? K1, Kind? K2)
     {
-        return CallWith(cm, CoreModule.TypecheckEqualityPlug, [cm, K1, K2]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.TypecheckEqualityPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Kind?, Kind?, int> fn0:
+                    pluginResult = fn0(cm, K1, K2);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int VariableSetWarning(CompilerModule cm, NonlocalVariable? q, ParseNode? val)
     {
-        return CallWith(cm, CoreModule.VariableValueNotifyPlug, [cm, q, val]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.VariableValueNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, NonlocalVariable?, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, q, val);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewRuleDefnNotify(CompilerModule cm, ImperativeDefn? id, RuleFamilyData? rfd)
     {
-        return CallWith(cm, CoreModule.NewRuleDefnNotifyPlug, [cm, id, rfd]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewRuleDefnNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ImperativeDefn?, RuleFamilyData?, int> fn0:
+                    pluginResult = fn0(cm, id, rfd);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewRcdNotify(CompilerModule cm, IdRuntimeContextData? rcd)
     {
-        return CallWith(cm, CoreModule.NewRcdNotifyPlug, [cm, rcd]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewRcdNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, IdRuntimeContextData?, int> fn0:
+                    pluginResult = fn0(cm, rcd);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int CompareConstant(CompilerModule cm, ParseNode? c1, ParseNode? c2, ref int rv)
     {
-        object?[] args = [cm, c1, c2, rv];
-        var result = CallWith(cm, CoreModule.CompareConstantPlug, args);
-        rv = (int)args[3]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CompareConstantPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case CompareConstantFn fn0:
+                    pluginResult = fn0(cm, c1, c2, ref rv);
+                    break;
+                case ActionPlugs.CompareConstant fn1:
+                    pluginResult = fn1(cm, c1, c2, ref rv);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int CompileConstant(CompilerModule cm, ValueHolster? VH, Kind? K, ParseNode? spec)
     {
-        return CallWith(cm, CoreModule.CompileConstantPlug, [cm, VH, K, spec]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CompileConstantPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ValueHolster?, Kind?, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, VH, K, spec);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int CompileCondition(CompilerModule cm, ValueHolster? VH, ParseNode? spec)
     {
-        return CallWith(cm, CoreModule.CompileConditionPlug, [cm, VH, spec]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CompileConditionPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ValueHolster?, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, VH, spec);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int MoreSpecific(CompilerModule cm, Instance? I1, Instance? I2)
     {
-        return CallWith(cm, CoreModule.MoreSpecificPlug, [cm, I1, I2]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.MoreSpecificPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Instance?, Instance?, int> fn0:
+                    pluginResult = fn0(cm, I1, I2);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int ParseCompositeNQs(CompilerModule cm, ref Wording W, ref Wording DW, ref Quantifier? quantifierUsed, ref Kind? someKind)
     {
-        object?[] args = [cm, W, DW, quantifierUsed, someKind];
-        var result = CallWith(cm, CoreModule.ParseCompositeNqsPlug, args);
-        W = (Wording)args[1]!;
-        DW = (Wording)args[2]!;
-        quantifierUsed = (Quantifier?)args[3];
-        someKind = (Kind?)args[4];
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.ParseCompositeNqsPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ParseCompositeNQsFn fn0:
+                    pluginResult = fn0(cm, ref W, ref DW, ref quantifierUsed, ref someKind);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int CompleteModel(CompilerModule cm, int stage)
     {
-        return CallWith(cm, CoreModule.CompleteModelPlug, [cm, stage]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CompleteModelPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, int, int> fn0:
+                    pluginResult = fn0(cm, stage);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int CreateInferenceSubjects(CompilerModule cm)
     {
-        return CallWith(cm, CoreModule.CreateInferenceSubjectsPlug, [cm]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CreateInferenceSubjectsPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, int> fn0:
+                    pluginResult = fn0(cm);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int DefaultAppearance(CompilerModule cm, InferenceSubject? infs, ParseNode? txt)
     {
-        return CallWith(cm, CoreModule.DefaultAppearancePlug, [cm, infs, txt]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.DefaultAppearancePlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, InferenceSubject?, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, infs, txt);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int InferenceDrawn(CompilerModule cm, Inference? I, InferenceSubject? subj)
     {
-        return CallWith(cm, CoreModule.InferenceDrawnNotifyPlug, [cm, I, subj]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.InferenceDrawnNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Inference?, InferenceSubject?, int> fn0:
+                    pluginResult = fn0(cm, I, subj);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NameToEarlyInfs(CompilerModule cm, Wording W, ref InferenceSubject? infs)
     {
-        object?[] args = [cm, W, infs];
-        var result = CallWith(cm, CoreModule.NameToEarlyInfsPlug, args);
-        infs = (InferenceSubject?)args[2];
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NameToEarlyInfsPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case NameToEarlyInfsFn fn0:
+                    pluginResult = fn0(cm, W, ref infs);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewBaseKindNotify(CompilerModule cm, Kind? K, Kind? super, TextStream? d, Wording W)
     {
-        return CallWith(cm, CoreModule.NewBaseKindNotifyPlug, [cm, K, d, W]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewBaseKindNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Kind?, TextStream?, Wording, int> fn0:
+                    pluginResult = fn0(cm, K, d, W);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewNamedInstanceNotify(CompilerModule cm, Instance? nc)
     {
-        return CallWith(cm, CoreModule.NewInstanceNotifyPlug, [cm, nc]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewInstanceNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Instance?, int> fn0:
+                    pluginResult = fn0(cm, nc);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewPermissionNotify(CompilerModule cm, PropertyPermission? pp)
     {
-        return CallWith(cm, CoreModule.NewPermissionNotifyPlug, [cm, pp]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewPermissionNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, PropertyPermission?, int> fn0:
+                    pluginResult = fn0(cm, pp);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewActivityNotify(CompilerModule cm, Activity? act)
     {
-        return CallWith(cm, CoreModule.NewActivityNotifyPlug, [cm, act]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewActivityNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Activity?, int> fn0:
+                    pluginResult = fn0(cm, act);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewPropertyNotify(CompilerModule cm, Property? prn)
     {
-        return CallWith(cm, CoreModule.NewPropertyNotifyPlug, [cm, prn]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewPropertyNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Property?, int> fn0:
+                    pluginResult = fn0(cm, prn);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewSubjectNotify(CompilerModule cm, InferenceSubject? subj)
     {
-        return CallWith(cm, CoreModule.NewSubjectNotifyPlug, [cm, subj]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewSubjectNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, InferenceSubject?, int> fn0:
+                    pluginResult = fn0(cm, subj);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewVariableNotify(CompilerModule cm, NonlocalVariable? q)
     {
-        return CallWith(cm, CoreModule.NewVariableNotifyPlug, [cm, q]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewVariableNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, NonlocalVariable?, int> fn0:
+                    pluginResult = fn0(cm, q);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int SetKindNotify(CompilerModule cm, Instance? I, Kind? k)
     {
-        return CallWith(cm, CoreModule.SetKindNotifyPlug, [cm, I, k]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.SetKindNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Instance?, Kind?, int> fn0:
+                    pluginResult = fn0(cm, I, k);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int SetSubkindNotify(CompilerModule cm, Kind? sub, Kind? super)
     {
-        return CallWith(cm, CoreModule.SetSubkindNotifyPlug, [cm, sub, super]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.SetSubkindNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Kind?, Kind?, int> fn0:
+                    pluginResult = fn0(cm, sub, super);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int PlaceRule(CompilerModule cm, Rule? R, Rulebook? originalOwner, ref Rulebook? newOwner)
     {
-        object?[] args = [cm, R, originalOwner, newOwner];
-        var result = CallWith(cm, CoreModule.PlaceRulePlug, args);
-        newOwner = (Rulebook?)args[3];
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.PlaceRulePlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ActionPlugs.PlaceRule fn0:
+                    pluginResult = fn0(cm, R, originalOwner, ref newOwner);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int RulePlacementNotify(CompilerModule cm, Rule? R, Rulebook? originalOwner, int side, Rule? refRule)
     {
-        return CallWith(cm, CoreModule.RulePlacementNotifyPlug, [cm, R, originalOwner, side, refRule]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.RulePlacementNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, Rule?, Rulebook?, int, Rule?, int> fn0:
+                    pluginResult = fn0(cm, R, originalOwner, side, refRule);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int CompileTestHead(CompilerModule cm, IdBody? idb, Rule? R, ref int tests)
     {
-        object?[] args = [cm, idb, R, tests];
-        var result = CallWith(cm, CoreModule.CompileTestHeadPlug, args);
-        tests = (int)args[3]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CompileTestHeadPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ActionPlugs.CompileTestHead fn0:
+                    pluginResult = fn0(cm, idb, R, ref tests);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int CompileTestTail(CompilerModule cm, IdBody? idb, Rule? R)
     {
-        return CallWith(cm, CoreModule.CompileTestTailPlug, [cm, idb, R]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CompileTestTailPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, IdBody?, Rule?, int> fn0:
+                    pluginResult = fn0(cm, idb, R);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NonstandardInlineAnnotation(CompilerModule cm, int annot, ParseNode? supplied)
     {
-        return CallWith(cm, CoreModule.InlineAnnotationPlug, [cm, annot, supplied]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.InlineAnnotationPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, int, ParseNode?, int> fn0:
+                    pluginResult = fn0(cm, annot, supplied);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewActionNotify(CompilerModule cm, ActionName? an)
     {
-        return CallWith(cm, CoreModule.NewActionNotifyPlug, [cm, an]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewActionNotifyPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ActionName?, int> fn0:
+                    pluginResult = fn0(cm, an);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int DivertAPClauseID(CompilerModule cm, SharedVariable? stv, ref int id)
     {
         id = -1;
-        object?[] args = [cm, stv, id];
-        var result = CallWith(cm, CoreModule.DivertApClausePlug, args);
-        id = (int)args[2]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.DivertApClausePlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ActionPlugs.DivertAPClauseID fn0:
+                    pluginResult = fn0(cm, stv, ref id);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int WriteAPClauseID(CompilerModule cm, TextStream? OUT, int C)
     {
-        return CallWith(cm, CoreModule.WriteApClauseIdPlug, [cm, OUT, C]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.WriteApClauseIdPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, TextStream?, int, int> fn0:
+                    pluginResult = fn0(cm, OUT, C);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int AspectOfAPClauseID(CompilerModule cm, int C, ref int A)
     {
-        object?[] args = [cm, C, A];
-        var result = CallWith(cm, CoreModule.AspectOfApClauseIdPlug, args);
-        A = (int)args[2]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.AspectOfApClauseIdPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ActionPlugs.AspectOfAPClauseID fn0:
+                    pluginResult = fn0(cm, C, ref A);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int CompareAPSpecificity(CompilerModule cm, ActionPattern? ap1, ActionPattern? ap2, ref int rv, ref int ignoreIn)
     {
-        object?[] args = [cm, ap1, ap2, rv, ignoreIn];
-        var result = CallWith(cm, CoreModule.CompareApSpecificityPlug, args);
-        rv = (int)args[3]!;
-        ignoreIn = (int)args[4]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CompareApSpecificityPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ActionPlugs.CompareAPSpecificity fn0:
+                    pluginResult = fn0(cm, ap1, ap2, ref rv, ref ignoreIn);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int NewActionVariableClause(CompilerModule cm, ActionPattern? ap, ApClause? apoc)
     {
-        return CallWith(cm, CoreModule.NewApClausePlug, [cm, ap, apoc]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.NewApClausePlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ActionPattern?, ApClause?, int> fn0:
+                    pluginResult = fn0(cm, ap, apoc);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int ParseAPClause(CompilerModule cm, ActionName? an, AnlClause? c, ref int bits)
     {
-        object?[] args = [cm, an, c, bits];
-        var result = CallWith(cm, CoreModule.ParseApClausePlug, args);
-        bits = (int)args[3]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.ParseApClausePlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ActionPlugs.APClauseOutcome fn0:
+                    pluginResult = fn0(cm, an, c, ref bits);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int ValidateAPClause(CompilerModule cm, ActionName? an, AnlClause? c, ref int outcome)
     {
-        object?[] args = [cm, an, c, outcome];
-        var result = CallWith(cm, CoreModule.ValidateApClausePlug, args);
-        outcome = (int)args[3]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.ValidateApClausePlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ActionPlugs.APClauseOutcome fn0:
+                    pluginResult = fn0(cm, an, c, ref outcome);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int ActOnANLEntryOptions(CompilerModule cm, AnlEntry? entry, int entryOptions, ref int fail)
     {
-        object?[] args = [cm, entry, entryOptions, fail];
-        var result = CallWith(cm, CoreModule.ActOnAnlEntryOptionsPlug, args);
-        fail = (int)args[3]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.ActOnAnlEntryOptionsPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ActionPlugs.ActOnANLEntryOptions fn0:
+                    pluginResult = fn0(cm, entry, entryOptions, ref fail);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int SetPatternMatchRequirements(CompilerModule cm, ActionPattern? ap, ref int cpm, int[] needed, ApClause?[] neededApoc)
     {
-        object?[] args = [cm, ap, cpm, needed, neededApoc];
-        var result = CallWith(cm, CoreModule.SetPatternMatchRequirementsPlug, args);
-        cpm = (int)args[2]!;
-        return result;
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.SetPatternMatchRequirementsPlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case ActionPlugs.SetPatternMatchRequirements fn0:
+                    pluginResult = fn0(cm, ap, ref cpm, needed, neededApoc);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 
     public static int CompilePatternMatchClause(CompilerModule cm, ActionPattern? ap, int cpmc)
     {
-        return CallWith(cm, CoreModule.CompilePatternMatchClausePlug, [cm, ap, cpmc]);
+        foreach (var plugged in cm.Core.PluginRulebooks[CoreModule.CompilePatternMatchClausePlug]!)
+        {
+            int pluginResult;
+            switch (plugged)
+            {
+                case Func<CompilerModule, ActionPattern?, int, int> fn0:
+                    pluginResult = fn0(cm, ap, cpmc);
+                    break;
+                default:
+                    return Unexpected(plugged);
+            }
+            if (pluginResult != 0) return pluginResult;
+        }
+        return 0;
     }
 }
