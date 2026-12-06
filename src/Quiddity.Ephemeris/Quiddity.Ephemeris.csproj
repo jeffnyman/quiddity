@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Ephemeris: Quiddity's interpreter for the story files Inform 7 produces (Glulx, and the Z-machine).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Ephemeris.Tests" />
+    <InternalsVisibleTo Include="Quiddity.Compiler.Tests" />
+  </ItemGroup>
+
+</Project>
