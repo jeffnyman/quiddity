@@ -26,6 +26,7 @@ if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
 - `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions as the Inform apps do: first reporting, as an HTML page, what would be done, then, once confirmed, doing it.
 - A story is an `.inform` project on disk, or source text alone, which is compiled in a temporary project.
 - A context can be used from several threads at once.
+- A program which compiles again and again, such as an editor or a language server, compiles about a fifth quicker with server garbage collection: `<ServerGarbageCollection>true</ServerGarbageCollection>` in its project file.
 
 Inform's built-in resources (Basic Inform, the Standard Rules, English and the kits, already compiled) come with the package, and are copied beside your program as `Internal` when it is built or published. `CompilationOptions.InternalDirectory` can name another copy.
 

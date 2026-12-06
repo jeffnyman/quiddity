@@ -108,25 +108,64 @@ public sealed class InterTree : Allocated
     /// <paramref name="P"/> in order. As in upstream, each next child is found only
     /// after the body has run for the previous one.
     /// </summary>
-    public static IEnumerable<InterTreeNode> Children(InterTreeNode? P)
-    {
-        for (var F = FirstChild(P); F is not null; F = Next(F)) yield return F;
-    }
+    public static ChildNodes Children(InterTreeNode? P) => new(P, false);
 
     /// <summary>
     /// Upstream's <c>PROTECTED_LOOP_THROUGH_INTER_CHILDREN(F, P)</c>: as
     /// <see cref="Children"/>, but each next child is found before the body runs, so
     /// that the body may move or remove the current one.
     /// </summary>
-    public static IEnumerable<InterTreeNode> ChildrenProtected(InterTreeNode? P)
+    public static ChildNodes ChildrenProtected(InterTreeNode? P) => new(P, true);
+
+    /// <summary>
+    /// The children of a node, for <see cref="Children"/> and <see cref="ChildrenProtected"/>:
+    /// an enumerable which a <c>foreach</c> walks without allocating, since the tree's
+    /// traversals walk every node's children. Each child, and in a protected walk the one
+    /// after it, is found when the walk reaches it, as upstream's loops find them.
+    /// </summary>
+    public readonly struct ChildNodes(InterTreeNode? parent, bool isProtected) : IEnumerable<InterTreeNode>
     {
-        var F = FirstChild(P);
-        var FN = F is not null ? Next(F) : null;
-        while (F is not null)
+        public Enumerator GetEnumerator() => new(parent, isProtected);
+
+        IEnumerator<InterTreeNode> IEnumerable<InterTreeNode>.GetEnumerator() => GetEnumerator();
+
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+
+        public struct Enumerator(InterTreeNode? parent, bool isProtected) : IEnumerator<InterTreeNode>
         {
-            yield return F;
-            F = FN;
-            FN = FN is not null ? Next(FN) : null;
+            private bool started;
+            private InterTreeNode? current;
+            private InterTreeNode? following;
+
+            public readonly InterTreeNode Current => current!;
+
+            readonly object System.Collections.IEnumerator.Current => Current;
+
+            public bool MoveNext()
+            {
+                if (!started)
+                {
+                    started = true;
+                    current = FirstChild(parent);
+                    if (isProtected) following = current is not null ? Next(current) : null;
+                }
+                else if (isProtected)
+                {
+                    current = following;
+                    following = following is not null ? Next(following) : null;
+                }
+                else if (current is not null)
+                {
+                    current = Next(current);
+                }
+                return current is not null;
+            }
+
+            public void Reset() => throw new NotSupportedException();
+
+            public readonly void Dispose()
+            {
+            }
         }
     }
 
