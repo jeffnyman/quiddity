@@ -1,0 +1,32 @@
+! Prints the header as the interpreter has set it up, plus a few interpreter answers.
+[ Main i x;
+  print "Header bytes 0-63:^";
+  for (i = 0: i < 64: i++) {
+    print i, "=", 0->i;
+    if (i % 8 == 7) new_line; else print " ";
+  }
+  print "Flags1=", 0->1, " Flags2 word=", 0-->8, "^";
+  print "Interp number=", 0->$1E, " version=", 0->$1F, " (char ", (char) 0->$1F, ")^";
+  print "Screen rows=", 0->$20, " cols=", 0->$21, "^";
+  print "Width units=", 0-->$11, " height units=", 0-->$12, "^";
+  print "Font width=", 0->$26, " font height=", 0->$27, "^";
+  print "Default bg=", 0->$2C, " fg=", 0->$2D, "^";
+  print "Standard revision=", 0->$32, ".", 0->$33, "^";
+  print "Header ext table=", 0-->$1B, "^";
+  @check_unicode 65 -> x; print "check_unicode A=", x, "^";
+  @check_unicode 233 -> x; print "check_unicode e-acute=", x, "^";
+  @check_unicode $3B1 -> x; print "check_unicode alpha=", x, "^";
+  @check_unicode $4E2D -> x; print "check_unicode CJK=", x, "^";
+  @set_font 1 -> x; print "set_font 1 -> ", x, "^";
+  @set_font 4 -> x; print "set_font 4 -> ", x, "^";
+  @set_font 1 -> x; print "set_font 1 again -> ", x, "^";
+  @set_font 3 -> x; print "set_font 3 -> ", x, "^";
+  @set_font 1 -> x;
+  @set_font 2 -> x; print "set_font 2 -> ", x, "^";
+  @set_font 0 -> x; print "set_font 0 -> ", x, "^";
+  @set_font 1 -> x;
+  @set_font 5 -> x; print "set_font 5 -> ", x, "^";
+  @set_font 1 -> x;
+  @get_cursor x; print "cursor after prints: row ", x-->0, " col ", x-->1, "^";
+  @quit;
+];

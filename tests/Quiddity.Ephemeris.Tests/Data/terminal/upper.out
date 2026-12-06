@@ -1,0 +1,23 @@
+Line numbering ON
+01  Status A
+02  LoweRow2
+03           Row3
+04  Lower 3
+05> >01  Status A
+03  XYZ      Row3
+04  Lower 3
+05  >a
+06  Lower 4
+07> >01  
+08  Lower 5
+09  after erase 1
+10> >01  Again
+04  after erase 0
+05> >01  after erase -1
+02> >01  
+03  after erase -2
+04> >01  ab
+05  after erase_line
+06> >01  ab
+07  after unsplit
+08> >--- exit 0

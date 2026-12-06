@@ -1,0 +1,12 @@
+! Quit dump after a change high up (upper window row 2) with old text below it.
+Array buf -> 120;
+Array parse -> 64;
+[ Main k;
+  @split_window 2;
+  print "Lower one^Lower two^Lower three^";
+  buf->0 = 100; buf->1 = 0;
+  print ">";
+  @aread buf parse -> k;
+  @set_window 1; @set_cursor 2 1; print "Upper"; @set_window 0;
+  @quit;
+];

@@ -1,0 +1,15 @@
+! Multiple undo levels: save_undo several states, then restore_undo repeatedly.
+Global g = 0;
+Global restores = 0;
+[ Main k;
+  for (g = 1: g <= 25: g++) {
+    @save_undo -> k;
+    if (k == 2) { restores++; print "restored to g=", g, " (restore ", restores, ")^"; if (restores >= 30) @quit; jump Again; }
+    if (k ~= 1) print "save_undo -> ", k, " at g=", g, "^";
+  }
+  print "saved 25 states^";
+  .Again;
+  @restore_undo -> k;
+  print "restore_undo -> ", k, " (no more undo)^";
+  @quit;
+];

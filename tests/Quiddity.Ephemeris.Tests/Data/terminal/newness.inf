@@ -1,0 +1,26 @@
+! What counts as new: change-and-revert, blank-then-same, erase_window then same text.
+Array buf -> 120;
+Array parse -> 64;
+[ Rd k; buf->0 = 100; buf->1 = 0; print ">"; @aread buf parse -> k; ];
+[ Main;
+  @split_window 4;
+  @set_window 1; @set_cursor 2 1; print "AAAA"; @set_cursor 3 1; print "BBBB"; @set_cursor 4 1; print "CCCC"; @set_window 0;
+  Rd();
+  print "r1: row 2 changed then reverted^";
+  @set_window 1; @set_cursor 2 1; print "XXXX"; @set_cursor 2 1; print "AAAA"; @set_window 0;
+  Rd();
+  print "r2: row 3 blanked then same text^";
+  @set_window 1; @set_cursor 3 1; print "    "; @set_cursor 3 1; print "BBBB"; @set_window 0;
+  Rd();
+  print "r3: erase upper then same text on row 4^";
+  @erase_window 1;
+  @set_window 1; @set_cursor 4 1; print "CCCC"; @set_window 0;
+  Rd();
+  print "r4: reverse video same text row 2^";
+  @set_window 1; @set_cursor 2 1; @set_text_style 1; print "AAAA"; @set_text_style 0; @set_window 0;
+  Rd();
+  print "r5: lower text without newline then more^";
+  print "abc";
+  Rd();
+  @quit;
+];

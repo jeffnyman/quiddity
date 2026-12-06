@@ -1,0 +1,10 @@
+  Start.
+  get_parent 0 -> 0
+  get_child 0 -> 0
+  test_attr 0 false
+  get_prop 0 -> 0
+  insert_obj 0 done
+     |print_obj 0 done
+  call 0 -> 0
+  End.
+--- exit 0

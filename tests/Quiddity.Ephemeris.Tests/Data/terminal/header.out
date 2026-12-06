@@ -1,0 +1,30 @@
+  Header bytes 0-63:
+  0=8 1=128 2=0 3=1 4=8 5=0 6=8 7=1
+  8=4 9=227 10=1 11=10 12=3 13=0 14=4 15=225
+  16=0 17=0 18=50 19=53 20=48 21=49 22=48 23=49
+  24=0 25=66 26=2 27=120 28=57 29=254 30=1 31=70
+  32=240 33=232 34=0 35=232 36=0 37=240 38=1 39=1
+  40=0 41=0 42=0 43=0 44=0 45=0 46=4 47=224
+  48=0 49=0 50=1 51=0 52=0 53=0 54=1 55=2
+  56=0 57=0 58=0 59=0 60=54 61=46 62=52 63=53
+  Flags1=128 Flags2 word=0
+  Interp number=1 version=70 (char F)
+  Screen rows=240 cols=232
+  Width units=232 height units=240
+  Font width=1 font height=1
+  Default bg=0 fg=0
+  Standard revision=1.0
+  Header ext table=258
+  check_unicode A=3
+  check_unicode e-acute=3
+  check_unicode alpha=0
+  check_unicode CJK=0
+  set_font 1 -> 1
+  set_font 4 -> 0
+  set_font 1 again -> 1
+  set_font 3 -> 0
+  set_font 2 -> 0
+  set_font 0 -> 1
+  set_font 5 -> 0
+  cursor after prints: row 29 col 1
+--- exit 0

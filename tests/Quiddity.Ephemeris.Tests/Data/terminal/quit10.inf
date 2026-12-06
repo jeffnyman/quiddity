@@ -1,0 +1,2 @@
+! 300 lines (one intermediate dump at 239 newlines), then pending text and @quit.
+[ Main i; for (i = 1: i <= 300: i++) print "L", i, "^"; print "Bye"; @quit; ];

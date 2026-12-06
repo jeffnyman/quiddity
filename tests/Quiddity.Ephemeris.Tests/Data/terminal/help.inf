@@ -1,0 +1,27 @@
+! Runtime help (help) typed as input.
+! Basic line input: prompt, read, echo what the story got, three times, then quit.
+Array buf -> 120;
+Array parse -> 64;
+[ Show i n;
+  n = buf->1;
+  print "[got ", n, ":";
+  for (i = 0: i < n: i++) print (char) buf->(2+i);
+  print "]^";
+];
+[ Main k;
+  print "Hello.^";
+  buf->0 = 100; buf->1 = 0;
+  print ">";
+  @aread buf parse -> k;
+  print "term=", k, "^"; Show();
+  print "Next>";
+  buf->1 = 0;
+  @aread buf parse -> k;
+  print "term=", k, "^"; Show();
+  print "Third";
+  buf->1 = 0;
+  @aread buf parse -> k;
+  print "term=", k, "^"; Show();
+  print "Bye.^";
+  @quit;
+];

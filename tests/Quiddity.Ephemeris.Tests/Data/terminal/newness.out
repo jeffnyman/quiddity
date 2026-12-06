@@ -1,0 +1,41 @@
+Line numbering ON
+01  
+02  AAAA
+03  BBBB
+04  CCCC
+05> >01  
+02  AAAA
+03  BBBB
+04  CCCC
+05  >a
+06  r1: row 2 changed then reverted
+07> >01  
+03  BBBB
+04  CCCC
+05  >a
+06  r1: row 2 changed then reverted
+07  >b
+08  r2: row 3 blanked then same text
+09> >01  
+04  CCCC
+05  >a
+06  r1: row 2 changed then reverted
+07  >b
+08  r2: row 3 blanked then same text
+09  >c
+10  r3: erase upper then same text on row 4
+11> >01  
+02  AAAA
+03  
+04  CCCC
+05  >a
+06  r1: row 2 changed then reverted
+07  >b
+08  r2: row 3 blanked then same text
+09  >c
+10  r3: erase upper then same text on row 4
+11  >d
+12  r4: reverse video same text row 2
+13> >01  
+14  r5: lower text without newline then more
+15> abc>--- exit 0

@@ -1,0 +1,11 @@
+! An earlier dump (an input), then pending text and @quit: the pending word is lost, the rest is shown.
+Array buf -> 120;
+Array parse -> 64;
+[ Main k i;
+  for (i = 0: i < 3: i++) print "Line number ", i, " of the early output.^";
+  buf->0 = 100; buf->1 = 0;
+  print ">";
+  @aread buf parse -> k;
+  print "After.^Bye";
+  @quit;
+];

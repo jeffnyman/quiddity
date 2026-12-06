@@ -1,0 +1,16 @@
+! As read2: s typed at each prompt shows the whole screen.
+! Several lines before each prompt, to see which row is re-output after input.
+Array buf -> 120;
+Array parse -> 64;
+[ Main k i;
+  for (i=1: i<=4: i++) print "Line ", i, ".^";
+  buf->0 = 100; buf->1 = 0;
+  print ">";
+  @aread buf parse -> k;
+  print "A^B^";
+  print ">";
+  buf->1 = 0;
+  @aread buf parse -> k;
+  print "End.^";
+  @quit;
+];

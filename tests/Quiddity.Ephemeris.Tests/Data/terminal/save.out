@@ -1,0 +1,17 @@
+  Start, counter=1
+  save_undo -> 1
+  save_undo -> 2
+  Back from restore_undo, counter=1
+Please enter a filename [story.sav]:   Start, counter=1
+  save -> 1
+Please enter a filename [/tmp/dspec_save1.sav]:   Start, counter=1
+  save -> 2
+  Back from restore, counter=1
+  verify ok
+  piracy: genuine
+Please enter a filename [/tmp/dspec_save1.sav]:   Start, counter=1
+  save to bad path -> 0
+Please enter a filename [/nonexistent/dir/x.sav]:   Start, counter=1
+  restore missing file -> 0
+  Done.
+--- exit 0

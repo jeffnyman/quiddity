@@ -1,0 +1,16 @@
+! Runtime errors a story can trigger: object 0 operations, then division by zero.
+Object Thing "thing";
+[ Main x y;
+  print "Start.^";
+  @get_parent 0 -> x; print "get_parent 0 -> ", x, "^";
+  @get_child 0 -> x ?C1; .C1; print "get_child 0 -> ", x, "^";
+  @test_attr 0 3 ?T1; print "test_attr 0 false^"; jump N1; .T1; print "test_attr 0 true^"; .N1;
+  @get_prop 0 5 -> x; print "get_prop 0 -> ", x, "^";
+  @insert_obj 0 Thing; print "insert_obj 0 done^";
+  @print_obj 0; print "|print_obj 0 done^";
+  @call_vs 0 1 2 -> x; print "call 0 -> ", x, "^";
+  y = 0;
+  @div 7 y -> x; print "div by zero -> ", x, "^";
+  print "End.^";
+  @quit;
+];

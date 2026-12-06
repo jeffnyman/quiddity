@@ -1,0 +1,7 @@
+! Do line breaks made by word wrapping count toward the intermediate-dump threshold? (run with -w 20 -h 6)
+[ Main i;
+  for (i = 1: i <= 30: i++) print "w", i, "xx ";
+  print "end^";
+  print "next^";
+  @quit;
+];

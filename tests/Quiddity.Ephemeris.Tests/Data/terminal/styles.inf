@@ -1,0 +1,26 @@
+! Text styles and colors in the output, and whether restyling the same text counts as new.
+Array buf -> 120;
+Array parse -> 64;
+[ Rd k; buf->0 = 100; buf->1 = 0; print ">"; @aread buf parse -> k; ];
+[ Main;
+  @split_window 4;
+  @set_window 1; @set_cursor 2 1; print "AAAA"; @set_cursor 3 1; print "BBBB"; @set_window 0;
+  print "plain ";
+  @set_text_style 1; print "reverse"; @set_text_style 0; print " ";
+  @set_text_style 2; print "bold"; @set_text_style 0; print " ";
+  @set_text_style 4; print "italic"; @set_text_style 0; print " ";
+  @set_text_style 8; print "fixed"; @set_text_style 0; print " ";
+  @set_text_style 1; print "rev  spaces  "; @set_text_style 0; print "|end^";
+  @set_colour 3 4; print "red on blue"; @set_colour 1 1; print " default^";
+  Rd();
+  print "r1: row 2 same text bold^";
+  @set_window 1; @set_cursor 2 1; @set_text_style 2; print "AAAA"; @set_text_style 0; @set_window 0;
+  Rd();
+  print "r2: reverse spaces over blank row 4^";
+  @set_window 1; @set_cursor 4 1; @set_text_style 1; print "     "; @set_text_style 0; @set_window 0;
+  Rd();
+  print "r3: row 3 same text, different colour^";
+  @set_window 1; @set_cursor 3 1; @set_colour 3 4; print "BBBB"; @set_colour 1 1; @set_window 0;
+  Rd();
+  @quit;
+];

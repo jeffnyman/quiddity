@@ -1,5 +1,6 @@
 using System.Text;
 using Quiddity.Ephemeris.CheapGlk;
+using Quiddity.Ephemeris.ZMachine.Terminal;
 
 namespace Quiddity.Compiler.Tests;
 
@@ -12,6 +13,13 @@ namespace Quiddity.Compiler.Tests;
 /// the recording names: the case's own <c>CASE--S.txt</c>, or <c>GT.sol</c> or
 /// <c>GQ.sol</c> from <c>Internal/Delia</c>. A recording holds <c>--- vm G</c>,
 /// <c>--- script NAME</c>, the transcript, then a newline and <c>--- exit N</c>.
+/// <para>
+/// The Z-machine stories are played the same way, as the recipe plays them with the
+/// dumb-frotz interpreter (<c>-w 1000</c>), by <see cref="TerminalRunner"/>: their
+/// recordings begin <c>--- vm Z</c>, name <c>ZT.sol</c>, <c>ZQ.sol</c> or the case's own
+/// script, and hold standard output and standard error together. Their stories are made
+/// by the cases of the <c>-fmt</c> sets, compiled in the format the case asks for.
+/// </para>
 /// </summary>
 public sealed class PlayCases
 {
@@ -49,6 +57,71 @@ public sealed class PlayCases
         if (name.Length == 0) return;
         var (expected, actual) = Play(name);
         Assert.Equal(expected, actual);
+    }
+
+    /// <summary>
+    /// The Z-machine recordings, as <c>SET-fmt/NAME</c>, the compile case making the story
+    /// (or a share of them: see <see cref="Shards"/>).
+    /// </summary>
+    public static TheoryData<string> ZMachineCases()
+    {
+        var data = new TheoryData<string>();
+        foreach (var name in Shards.Select(ZMachineNames())) data.Add(name);
+        if (data.Count == 0) data.Add("");
+        return data;
+    }
+
+    private static IEnumerable<string> ZMachineNames()
+    {
+        foreach (var set in new[] { "basic", "cases" })
+            foreach (var file in Directory.GetFiles(Path.Combine(References, set), "*.txt").Order(StringComparer.Ordinal))
+            {
+                var head = File.ReadLines(file).Take(2).ToArray();
+                if (head.Length == 2 && head[0] == "--- vm Z" && head[1].StartsWith("--- script ", StringComparison.Ordinal))
+                    yield return set + "-fmt/" + Path.GetFileNameWithoutExtension(file);
+            }
+    }
+
+    [Theory]
+    [MemberData(nameof(ZMachineCases))]
+    public void ZMachineMatchesReference(string name)
+    {
+        if (name.Length == 0) return;
+        var (expected, actual) = PlayZMachine(name);
+        Assert.Equal(expected, actual);
+    }
+
+    private static (string Expected, string Actual) PlayZMachine(string name)
+    {
+        var cut = name.IndexOf('/', StringComparison.Ordinal);
+        var set = name[..(cut - "-fmt".Length)];
+        var caseName = name[(cut + 1)..];
+        var expected = Encoding.Latin1.GetString(File.ReadAllBytes(Path.Combine(References, set, caseName + ".txt")));
+        var scriptName = expected.Split('\n')[1]["--- script ".Length..];
+        var directory = set == "basic" ? "Test Basic" : "Test Cases";
+
+        var (_, _, auto) = CompileCases.Run(name);
+        Assert.NotNull(auto);
+        var build = Path.GetDirectoryName(auto)!;
+        var story = Path.Combine(build, "output.z8");
+        Assert.True(File.Exists(story), "Inform 6 made no story file");
+
+        var script = scriptName.EndsWith("--S.txt", StringComparison.Ordinal)
+            ? Path.Combine(Corpus, directory, scriptName)
+            : Path.Combine(Staging.Internal, "Delia", scriptName);
+
+        // The reference ran with C's time() fixed at 2025-01-01 00:00:00 UTC, which seeds
+        // the random numbers, and with its standard error captured along with its output.
+        var output = new MemoryStream();
+        var code = TerminalRunner.Run(
+            File.ReadAllBytes(story),
+            new MemoryStream(File.ReadAllBytes(script)),
+            output,
+            output,
+            new TerminalOptions { Width = 1000, Clock = () => FixedTime, WorkingDirectory = build });
+        var actual = "--- vm Z\n--- script " + scriptName + "\n" + Encoding.Latin1.GetString(output.ToArray()) +
+                     "\n--- exit " + code + "\n";
+        return (expected, actual);
     }
 
     private static (string Expected, string Actual) Play(string name)

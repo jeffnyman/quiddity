@@ -1,0 +1,13 @@
+! Lower cursor mid-line when a split covers it; text after the split; get_cursor answers.
+Array cur --> 2;
+[ Main;
+  print "row one^row two^abc";
+  @split_window 4;
+  print "DEF^";
+  @get_cursor cur; print "lower cursor now row ", cur-->0, " col ", cur-->1, "^";
+  @set_window 1; @get_cursor cur; print "upper cursor row ", cur-->0, " col ", cur-->1; @set_window 0;
+  @split_window 1;
+  print "after shrinking to 1^";
+  @get_cursor cur; print "lower cursor row ", cur-->0, " col ", cur-->1, "^";
+  @quit;
+];

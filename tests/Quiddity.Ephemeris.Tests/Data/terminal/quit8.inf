@@ -1,0 +1,2 @@
+! Pending text, new_line, then @quit.
+[ Main; print "A^Bye"; new_line; @quit; ];

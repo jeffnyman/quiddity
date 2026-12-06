@@ -1,0 +1,8 @@
+! Newlines printed in the upper window: where the text goes and whether they count toward intermediate dumps (run with -h 8).
+[ Main;
+  @split_window 3; @set_window 1; @set_cursor 1 1;
+  print "u1^u2^u3^u4^u5^u6^u7^u8^u9^";
+  @set_window 0;
+  print "lower^";
+  @quit;
+];

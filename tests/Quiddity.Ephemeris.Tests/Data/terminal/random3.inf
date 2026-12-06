@@ -1,0 +1,17 @@
+! Does @restart or @restore_undo reset or rewind the random number generator?
+Array buf -> 120;
+Array parse -> 64;
+[ R n i x; for (i = 0: i < n: i++) { @random 32767 -> x; print " ", x; } print "^"; ];
+[ Main k;
+  print "Start:"; R(3);
+  @save_undo -> k;
+  if (k == 2) { print "After restore_undo:"; R(3); jump Next; }
+  print "Before restore_undo:"; R(3);
+  @restore_undo -> k;
+  .Next;
+  print "Restart? ";
+  buf->0 = 100; buf->1 = 0;
+  @aread buf parse -> k;
+  if (buf->2 == 'y') @restart;
+  @quit;
+];

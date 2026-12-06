@@ -1,0 +1,21 @@
+! Word wrapping at the 1000-column width (buffered and unbuffered), exact-fit lines.
+[ W n i; for (i = 0: i < n: i++) print (char) 'a' + (i % 26); ];
+[ Main i;
+  for (i = 0: i < 150: i++) print "word", i % 10, "abcd ";
+  print "|^";
+  ! exactly 1000 characters: 9 x (99 letters + space) + 100 letters
+  for (i = 0: i < 9: i++) { W(99); print " "; } W(100);
+  print "^after exactly 1000^";
+  ! 1000 characters ending in a space, then a word
+  for (i = 0: i < 10: i++) { W(99); print " "; } print "next";
+  print "^after 1000 ending in a space^";
+  ! 1001 characters: the last word must wrap
+  for (i = 0: i < 9: i++) { W(99); print " "; } W(101);
+  print "^after 1001^";
+  @buffer_mode 0;
+  for (i = 0: i < 150: i++) print "word", i % 10, "abcd ";
+  print "|^";
+  @buffer_mode 1;
+  for (i = 0: i < 9: i++) { W(99); print " "; } W(98); print "  two spaces then this^";
+  @quit;
+];

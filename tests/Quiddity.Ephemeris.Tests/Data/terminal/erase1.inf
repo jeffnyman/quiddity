@@ -1,0 +1,7 @@
+! Text never dumped is lost when the screen is cleared (erase_window -1); row 1 alone is never "new".
+[ Main;
+  print "first line, never dumped^second line^";
+  @erase_window -1;
+  print "after erase^second after^";
+  @quit;
+];

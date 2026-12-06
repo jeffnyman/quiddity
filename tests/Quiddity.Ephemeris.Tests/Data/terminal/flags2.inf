@@ -1,0 +1,9 @@
+! Which Flags 2 bits survive when the story sets them (all but bit 0), and the header extension table.
+[ Main x i;
+  print "Flags2 at start=", 0-->8, "^";
+  x = 0-->8; x = x | $FFFE; 0-->8 = x;
+  print "Flags2 after story sets $FFFE=", 0-->8, "^";
+  x = 0-->$1B;
+  if (x) { print "Header extension table at ", x, ": "; for (i = 0: i <= x-->0: i++) print x-->i, " "; print "^"; }
+  @quit;
+];

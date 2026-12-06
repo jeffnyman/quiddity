@@ -1,0 +1,2 @@
+! Pending text ending in a space, then @quit.
+[ Main; print "A^Bye "; @quit; ];

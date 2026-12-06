@@ -101,3 +101,9 @@ tests/Quiddity.Inblorb.Tests/Data/extra/**/*.png binary
 # The compiler tests' data: transcripts recorded from the reference build's inform7,
 # and the hashes of the kits and generated code, compared byte for byte.
 tests/Quiddity.Compiler.Tests/Data/** -text diff
+
+# Ephemeris's terminal experiments: Inform 6 programs, their input, and the output
+# recorded from the reference interpreter, compared byte for byte; the story files
+# compiled from them are binary.
+tests/Quiddity.Ephemeris.Tests/Data/** -text diff
+tests/Quiddity.Ephemeris.Tests/Data/**/*.z8 binary

@@ -1,0 +1,24 @@
+! Characters outside ASCII: ZSCII extra characters, @print_unicode, Latin-1 and beyond.
+[ Main;
+  print "ZSCII extras: caf@'e na@:ive @ss @<< @>> @oe @ae @LL @th^";
+  print "print_unicode 233: "; @print_unicode 233; print "|^";
+  print "print_unicode 160 (nbsp): "; @print_unicode 160; print "|^";
+  print "print_unicode 255: "; @print_unicode 255; print "|^";
+  print "print_unicode 338 (OE): "; @print_unicode 338; print "|^";
+  print "print_unicode 945 (alpha): "; @print_unicode 945; print "|^";
+  print "print_unicode 8364 (euro): "; @print_unicode 8364; print "|^";
+  print "print_unicode 8220/8221 (quotes): "; @print_unicode 8220; @print_unicode 8221; print "|^";
+  print "print_unicode 20013 (CJK): "; @print_unicode 20013; print "|^";
+  print "print_unicode 9 (tab): "; @print_unicode 9; print "|^";
+  print "print_unicode 127: "; @print_unicode 127; print "|^";
+  print "print_char 9 (tab): "; @print_char 9; print "|^";
+  print "print_char 11: "; @print_char 11; print "|^";
+  print "print_char 13: "; @print_char 13; print "|after 13^";
+  print "print_char 0: "; @print_char 0; print "|^";
+  print "print_char 24: "; @print_char 24; print "|^";
+  print "print_char 155..160: "; @print_char 155; @print_char 156; @print_char 157; @print_char 158; @print_char 159; @print_char 160; print "|^";
+  print "print_char 223: "; @print_char 223; print "|^";
+  print "print_char 251: "; @print_char 251; print "|^";
+  print "Done.^";
+  @quit;
+];

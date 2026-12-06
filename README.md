@@ -18,7 +18,7 @@ The scope covers the full command-line path from source text to a released story
 
 Phases 1 and 2 are complete (`upstream/` and `oracle/`). Phase 3 has ported every module and tool, in the order set out in [docs/architecture/module-graph.md](docs/architecture/module-graph.md). Against upstream's own test corpus, the compiler's problem messages, Inter, Inform 6, index and documentation output, Inform 6's story files, and inblorb's Blorb files are all byte-identical to the reference build's.
 
-Ephemeris (`src/Quiddity.Ephemeris`), Quiddity's own interpreter, is under way, for the story files Inform makes. Its Glulx part, a port of the Glulxe interpreter and the CheapGlk library that upstream's tests play stories with, plays every Glulx story of the corpus to the same transcript as the reference interpreter. The Z-machine (versions 5 and 8) is to follow.
+Ephemeris (`src/Quiddity.Ephemeris`), Quiddity's own interpreter, is under way, for the story files Inform makes. Its Glulx part, a port of the Glulxe interpreter and the CheapGlk library that upstream's tests play stories with, plays every Glulx story of the corpus to the same transcript as the reference interpreter. Its Z-machine part (versions 5 and 8), derived from the Rezrov interpreter, does the same for every Z-machine story, writing its output as upstream's test interpreter does.
 
 ## Using the Tools
 
@@ -151,4 +151,4 @@ See [Why "Quiddity"?](docs/whence.md) and [Received According to the Receiver](d
 
 ## License
 
-Quiddity is a derivative of Inform 7, Inweb, and Inform 6, by Graham Nelson and others (and its interpreter, of Glulxe and CheapGlk, by Andrew Plotkin, under the MIT License), and is distributed under the [Artistic License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution and the exact upstream versions it follows.
+Quiddity is a derivative of Inform 7, Inweb, and Inform 6, by Graham Nelson and others (and its interpreter, of Glulxe and CheapGlk, by Andrew Plotkin, under the MIT License, and of Rezrov), and is distributed under the [Artistic License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution and the exact upstream versions it follows.
