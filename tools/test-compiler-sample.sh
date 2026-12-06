@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A quick check of the compiler: runs a sample of its suite (tests/Quiddity.Compiler.Tests),
-# one case in every N of each corpus (compiles, problems, documentation examples, index,
+# one case in every N of each corpus (compiles, problems, documentation examples, index, playthroughs,
 # internals), and all of its other tests, in Release as continuous integration does. A change
 # which breaks the compiler almost always breaks many stories, so a sample finds most
 # breakages in minutes; continuous integration runs every case on every pull request.
