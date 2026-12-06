@@ -1,0 +1,2 @@
+! Falling off the end of Main without @quit (returning from the main routine).
+[ Main; print "A^B^"; ];

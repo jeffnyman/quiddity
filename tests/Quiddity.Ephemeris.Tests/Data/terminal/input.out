@@ -1,0 +1,15 @@
+DUMB-FROTZ: unknown escape char: y
+Enter \help to see the list
+) Key? ) Key? 97 98 ) Key? 97 98 13 ) Key? 97 98 13 32 120   Key? 97 98 13 32 120 27 131 132 129 130 1 113
+} Pre>abc  Key? 97 98 13 32 120 27 131 132 129 130 1 113
+  term=13
+  [got 6:abcxyz]
+T Timed>  Key? 97 98 13 32 120 27 131 132 129 130 1 113
+  term=13
+  [got 3:def]
+>   Key? 97 98 13 32 120 27 131 132 129 130 1 113
+  term=13 (empty prompt)
+  [got 10:timed line]
+t Timedkey?   Key? 97 98 13 32 120 27 131 132 129 130 1 113
+  Timedkey? 13
+--- exit 0

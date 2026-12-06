@@ -1,0 +1,14 @@
+Line numbering ON
+01  
+02  AAAA
+03  BBBB
+04  
+05  plain reverse bold italic fixed rev  spaces  |end
+06  red on blue default
+07> >01  
+08  r1: row 2 same text bold
+09> >01  
+10  r2: reverse spaces over blank row 4
+11> >01  
+12  r3: row 3 same text, different colour
+13> >--- exit 0

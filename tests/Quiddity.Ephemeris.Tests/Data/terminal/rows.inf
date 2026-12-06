@@ -1,0 +1,13 @@
+! Prompt/read loop: each round prints the round number of lines, then "> " and reads.
+Array buf -> 120;
+Array parse -> 64;
+[ Main k i r;
+  for (r = 0: r < 6: r++) {
+    for (i=1: i<=r: i++) print "R", r, " line ", i, "^";
+    buf->0 = 100; buf->1 = 0;
+    print "P", r, ">";
+    @aread buf parse -> k;
+  }
+  print "End.^";
+  @quit;
+];

@@ -1,0 +1,68 @@
+Line numbering ON
+01  U1
+02  U2
+03  U3
+04  U4
+05  U5
+06  U6
+07  start
+08> >01  U1
+02  U2 two
+03  U3
+04  U4
+05  U5 five
+06  U6
+07  start
+08  >a
+09> >01  U1
+03  U3 three
+04  U4
+05  U5 five
+06  U6
+07  start
+08  >a
+09  >b
+10  lowerline
+11> >01  U1
+12> >01  U1
+13> >01  U1
+04  V4
+05  U5 five
+06  U6
+07  start
+08  >a
+09  >b
+10  lowerline
+11  >c
+12  >d
+13  >e
+14> >01  U1
+14> >01  U1
+02  X2 two
+03  U3 three
+04  V4
+05  U5 five
+06  Y6
+07  >b
+08  lowerline
+09  >c
+10  >d
+11  >e
+12  >f
+13  >g
+14> >01  U1
+02  XZ two
+03  U3 three
+04  V4
+05  U5 five
+06  Y6
+07  >c
+08  >d
+09  >e
+10  >f
+11  >g
+12  >h
+13  low
+14> >01  U1
+13  Bye
+--- exit 0

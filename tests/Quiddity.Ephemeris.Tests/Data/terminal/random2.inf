@@ -1,0 +1,18 @@
+! @random with negative arguments (seeding): small and large seeds, then ranges 10 and 32767.
+Array seeds --> 1 2 5 999 1000 1001 1408 12345 32767 32768;
+[ Run s i x;
+  @random s -> x;
+  print "seed ", -s, " -> ", x, ":";
+  for (i = 0: i < 12: i++) { @random 10 -> x; print " ", x; }
+  print " |";
+  for (i = 0: i < 6: i++) { @random 32767 -> x; print " ", x; }
+  print "^";
+];
+[ Main i x;
+  for (i = 0: i < 9: i++) Run(-(seeds-->i));
+  Run(-32768);
+  print "seed 7 then range 3:"; Run(-7);
+  @random 0 -> i; print "random 0 -> ", i, "^";
+  print "after reseed:"; for (i = 0: i < 6: i++) { @random 32767 -> x; print " ", x; } print "^";
+  @quit;
+];

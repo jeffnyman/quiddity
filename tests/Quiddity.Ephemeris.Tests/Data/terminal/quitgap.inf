@@ -1,0 +1,13 @@
+! Quit dump with two separate changed rows (upper row 1 col 1, upper row 4) and old rows between.
+Array buf -> 120;
+Array parse -> 64;
+[ Main k;
+  @split_window 5;
+  @set_window 1; @set_cursor 2 1; print "U2"; @set_cursor 3 1; print "U3"; @set_cursor 4 1; print "U4"; @set_window 0;
+  print "Lower one^";
+  buf->0 = 100; buf->1 = 0;
+  print ">";
+  @aread buf parse -> k;
+  @set_window 1; @set_cursor 2 4; print "new2"; @set_cursor 4 4; print "new4"; @set_window 0;
+  @quit;
+];

@@ -1,0 +1,2 @@
+! Text pending on the cursor row (no newline) when the story quits.
+[ Main; print "A^Bye"; @quit; ];

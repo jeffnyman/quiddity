@@ -1,0 +1,58 @@
+# NAME and the interpreter's options besides -w 1000 that the experiment was recorded with.
+read1
+read2 -h 5
+read2_h3 -h 3
+s2 -h 6
+help
+set
+rows -h 6 -R ln
+rows_h10 -h 10 -R ln
+spans -h 14 -R ln
+upper -h 12 -R ln
+input
+input2 -R ln
+charrow1 -R ln
+eofpartial
+eofchar
+quit1
+quit2
+quit3
+quit4
+quit5
+quit6
+quit7
+quit8
+quit9
+quit10 -R ln
+quit11 -R ln
+blank1 -R ln
+quitrange -R ln
+quitgap -R ln
+newness -R ln
+styles -R ln
+erase1 -R ln
+restart1 -R ln
+split2 -R ln
+more1 -h 10 -R ln
+wrap -R ln
+wrapdump -w 20 -h 6 -R ln
+overflow
+buflimit -h 3
+header
+flags2
+unicode
+unicode_P -P
+streams
+save
+undo
+undo_u3 -u 3
+upper_s -h 12 -R ln
+random1
+random2
+random3
+errors
+errors2
+upperfeed -h 8 -R ln
+# header.z8 with Flags 1 = $FF, Flags 2 = $FFFF and the serial number 261206 (the day it was
+# recorded, since its story was compiled without the fixed time) patched in.
+header_patched

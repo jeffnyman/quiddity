@@ -1,0 +1,10 @@
+! Blank rows before and after text at a quit dump, and before an input dump.
+Array buf -> 120;
+Array parse -> 64;
+[ Main k;
+  print "^^A^^B^^";
+  buf->0 = 100; buf->1 = 0;
+  @aread buf parse -> k;
+  print "^^C^^^";
+  @quit;
+];

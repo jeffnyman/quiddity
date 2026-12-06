@@ -1,0 +1,29 @@
+! save/restore to files named on stdin (good, unwritable, missing), save_undo/restore_undo, verify, piracy.
+Global counter = 0;
+Array buf -> 120;
+Array parse -> 64;
+[ Main k;
+  counter++;
+  print "Start, counter=", counter, "^";
+  if (counter > 1) { print "Restarted; quitting.^"; @quit; }
+  @save_undo -> k; print "save_undo -> ", k, "^";
+  if (k == 2) { print "Back from restore_undo, counter=", counter, "^"; jump AfterUndo; }
+  counter = 10;
+  @restore_undo -> k; print "restore_undo returned ", k, "^";
+  .AfterUndo;
+  @save -> k; print "save -> ", k, "^";
+  if (k == 2) { print "Back from restore, counter=", counter, "^"; jump AfterRestore; }
+  counter = 20;
+  @restore -> k; print "restore returned ", k, "^";
+  .AfterRestore;
+  @verify ?Verified; print "verify failed^"; jump V2;
+  .Verified; print "verify ok^";
+  .V2;
+  @piracy ?Genuine; print "piracy: not genuine^"; jump P2;
+  .Genuine; print "piracy: genuine^";
+  .P2;
+  @save -> k; print "save to bad path -> ", k, "^";
+  @restore -> k; print "restore missing file -> ", k, "^";
+  print "Done.^";
+  @quit;
+];

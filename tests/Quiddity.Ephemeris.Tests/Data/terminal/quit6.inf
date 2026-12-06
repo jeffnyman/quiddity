@@ -1,0 +1,2 @@
+! A line, then pending text in a separate print, then @quit.
+[ Main; print "A^"; print "Bye"; @quit; ];

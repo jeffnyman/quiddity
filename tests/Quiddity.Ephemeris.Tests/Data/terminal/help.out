@@ -1,0 +1,48 @@
+  Hello.
+> >DUMB-FROTZ runtime help:
+  General Commands:
+    \help    Show this message.
+    \set     Show the current values of runtime settings.
+    \s       Show the current contents of the whole screen.
+    \d       Discard the part of the input before the cursor.
+    \wN      Advance clock N/10 seconds, possibly causing the current
+                and subsequent inputs to timeout.
+    \w       Advance clock by the amount of real time since this input
+                started (times the current speed factor).
+    \t       Advance clock just enough to timeout the current input
+  Reverse-Video Display Method Settings:
+    \rn   none    \rc   CAPS    \rd   doublestrike    \ru   underline
+    \rbC  show rv blanks as char C (orthogonal to above modes)
+  Output Compression Settings:
+    \cn      none: show whole screen before every input.
+    \cm      max: show only lines that have new nonblank characters.
+    \cs      spans: like max, but emit a blank line between each span of
+                screen lines shown.
+    \chN     Hide top N lines (orthogonal to above modes).
+  Misc Settings:
+    \sfX     Set speed factor to X.  (0 = never timeout automatically).
+    \mp      Toggle use of MORE prompts
+    \ln      Toggle display of line numbers.
+    \lt      Toggle display of the line type identification chars.
+    \vb      Toggle visual bell.
+    \pb      Toggle display of picture outline boxes.
+    (Toggle commands can be followed by a 1 or 0 to set value ON or OFF.)
+  Character Escapes:
+    \\  backslash    \#  backspace    \[  escape    \_  return
+    \< \> \^ \.  cursor motion        \1 ..\0  f1..f10
+    \D ..\X   Standard Frotz hotkeys.  Use \H (help) to see the list.
+  Line Type Identification Characters:
+    Input lines:
+      untimed  timed
+      >        T      A regular line-oriented input
+      )        t      A single-character input
+      }        D      A line input with some input before the cursor.
+                         (Use \d to discard it.)
+    Output lines:
+      ]     Output line that contains the cursor.
+      .     A blank line emitted as part of span compression.
+            (blank) Any other output line.
+> >  Hello.
+  term=13
+  [got 3:one]
+> Next>--- exit 0

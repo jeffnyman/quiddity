@@ -1,0 +1,26 @@
+Line numbering ON
+01> P0>01  P0>a
+02  R1 line 1
+03> P1>01  P0>a
+04  R2 line 1
+05  R2 line 2
+06> P2>01  R2 line 2
+03  R3 line 1
+04  R3 line 2
+05  R3 line 3
+06> P3>01  P3>d
+02  R4 line 1
+03  R4 line 2
+04  R4 line 3
+05  R4 line 4
+01  P3>d
+06> P4>01  P4>e
+02  R5 line 1
+03  R5 line 2
+04  R5 line 3
+05  R5 line 4
+01  R5 line 1
+05  R5 line 5
+06> P5>01  R5 line 3
+05  End.
+--- exit 0

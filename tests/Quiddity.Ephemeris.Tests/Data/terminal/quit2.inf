@@ -1,0 +1,2 @@
+! As quit1, with buffering off.
+[ Main; @buffer_mode 0; print "A^Bye"; @quit; ];

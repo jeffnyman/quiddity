@@ -1,0 +1,2 @@
+! read_char when standard input is exhausted.
+[ Main k; print "Key?"; @read_char 1 -> k; print "got ", k, "^"; @read_char 1 -> k; print "got ", k, "^"; @quit; ];

@@ -1,0 +1,10 @@
+! Is row 1 printed at read_char dumps? New text before some reads, none before others.
+[ Main k;
+  print "Top line^Second^";
+  print "K1?"; @read_char 1 -> k;
+  print "^K2?"; @read_char 1 -> k;
+  @read_char 1 -> k;
+  print "^Third^K4?"; @read_char 1 -> k;
+  print "^Done^";
+  @quit;
+];

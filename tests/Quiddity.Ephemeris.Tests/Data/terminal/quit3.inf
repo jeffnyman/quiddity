@@ -1,0 +1,2 @@
+! As quit1, then a newline-free upper window write.
+[ Main; print "A^Bye"; @split_window 1; @set_window 1; @set_cursor 1 1; print "Status"; @set_window 0; @quit; ];

@@ -1,0 +1,18 @@
+! A 1200-character word overflows the text buffer (fatal error).
+[ Main i;
+  for (i = 0: i < 150: i++) print "word", i % 10, "abcd ";
+  print "|^";
+  for (i = 0: i < 1200: i++) print (char) 'a' + (i % 26);
+  print "|^";
+  for (i = 0: i < 999: i++) print "x";
+  print " next^";
+  for (i = 0: i < 1000: i++) print "y";
+  print "^after exactly 1000^";
+  @buffer_mode 0;
+  for (i = 0: i < 150: i++) print "word", i % 10, "abcd ";
+  print "|^";
+  @buffer_mode 1;
+  for (i = 0: i < 998: i++) print "z";
+  print "  two spaces then this^";
+  @quit;
+];

@@ -1,0 +1,11 @@
+! Longest word the text buffer accepts: prints words of length N (from the input) until overflow.
+Array buf -> 120;
+Array parse -> 64;
+[ Main k i n;
+  for (n = 1: n <= 260: n = n + 1) {
+    print n, ": ";
+    for (i = 0: i < n: i++) print (char) 'a';
+    print " ok^";
+  }
+  @quit;
+];

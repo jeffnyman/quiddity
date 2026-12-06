@@ -1,0 +1,27 @@
+! Line input: case folding, spaces, overlong input, and how the echoed input appears on screen later.
+Array buf -> 120;
+Array parse -> 64;
+[ Show i n;
+  n = buf->1;
+  print "[got ", n, ":";
+  for (i = 0: i < n: i++) print (char) buf->(2+i);
+  print "]^";
+];
+[ Main k;
+  @split_window 1;
+  buf->0 = 100; buf->1 = 0;
+  print ">";
+  @aread buf parse -> k; Show();
+  buf->0 = 10; buf->1 = 0;
+  print ">";
+  @aread buf parse -> k; Show();
+  buf->0 = 100; buf->1 = 0;
+  print ">";
+  @aread buf parse -> k; Show();
+  ! force a dump of everything below row 1 by writing on row 1 of the screen? Row 1 is excluded, so use a 2-row split
+  @split_window 2; @set_window 1; @set_cursor 2 1; print "mark"; @set_window 0;
+  buf->1 = 0;
+  print ">";
+  @aread buf parse -> k;
+  @quit;
+];

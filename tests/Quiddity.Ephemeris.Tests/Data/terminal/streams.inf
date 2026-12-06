@@ -1,0 +1,18 @@
+! Beeps, output stream 3 (memory) and 2 (transcript), stream 1 off.
+Array mem -> 200;
+[ Main i;
+  print "Before beep.^";
+  @sound_effect 1; print "after beep 1^";
+  @sound_effect 2; print "after beep 2^";
+  @sound_effect 3 2 0; print "after effect 3^";
+  @output_stream 3 mem; print "captured text"; @output_stream -3;
+  print "mem length=", mem-->0, " text=";
+  for (i = 0: i < mem-->0: i++) print (char) mem->(2+i);
+  print "^";
+  @output_stream -1; print "invisible while stream 1 off^"; @output_stream 1;
+  print "visible again^";
+  @output_stream 2; print "to transcript too^"; @output_stream -2;
+  print "flags2=", 0-->8, "^";
+  print "Done.^";
+  @quit;
+];

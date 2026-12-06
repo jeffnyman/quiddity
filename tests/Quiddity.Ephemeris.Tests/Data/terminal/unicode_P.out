@@ -1,0 +1,22 @@
+  ZSCII extras: café naïve ß » « ? æ £ þ
+  print_unicode 233: é|
+  print_unicode 160 (nbsp):  |
+  print_unicode 255: ÿ|
+  print_unicode 338 (OE): ?|
+  print_unicode 945 (alpha): ?|
+  print_unicode 8364 (euro): ?|
+  print_unicode 8220/8221 (quotes): ??|
+  print_unicode 20013 (CJK): ?|
+  print_unicode 9 (tab):  |
+  print_unicode 127: |
+  print_char 9 (tab):  |
+  print_char 11:   |
+  print_char 13:
+  |after 13
+  print_char 0: |
+  print_char 24: |
+  print_char 155..160: äöüÄÖÜ|
+  print_char 223: ¿|
+  print_char 251: ?|
+  Done.
+--- exit 0

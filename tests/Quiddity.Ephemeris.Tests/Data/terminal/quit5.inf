@@ -1,0 +1,2 @@
+! Lines ending in a newline, then @quit.
+[ Main; print "A^B^"; @quit; ];

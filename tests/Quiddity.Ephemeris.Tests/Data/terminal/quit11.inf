@@ -1,0 +1,2 @@
+! 300 lines then @quit (no pending text).
+[ Main i; for (i = 1: i <= 300: i++) print "L", i, "^"; @quit; ];

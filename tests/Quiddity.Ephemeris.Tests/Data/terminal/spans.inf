@@ -1,0 +1,36 @@
+! Which rows a dump shows: upper rows written in various patterns between inputs.
+Array buf -> 120;
+Array parse -> 64;
+[ Rd k; buf->0 = 100; buf->1 = 0; print ">"; @aread buf parse -> k; ];
+[ U r c t; @set_window 1; @set_cursor r c; print (string) t; @set_window 0; ];
+[ Main i;
+  @split_window 6;
+  for (i = 1: i <= 6: i++) { @set_window 1; @set_cursor i 1; print "U", i; @set_window 0; }
+  print "start^";
+  Rd();
+  ! r1: rows 2 and 5
+  U(2, 4, "two"); U(5, 4, "five");
+  Rd();
+  ! r2: row 3 and a lower line
+  U(3, 4, "three"); print "lowerline^";
+  Rd();
+  ! r3: nothing at all
+  Rd();
+  ! r4: same text over row 4
+  U(4, 1, "U4");
+  Rd();
+  ! r5: different text, same length, row 4
+  U(4, 1, "V4");
+  Rd();
+  ! r6: a space over the nonblank at row 6 col 1
+  U(6, 1, " ");
+  Rd();
+  ! r7: rows 2 and 6
+  U(2, 1, "X"); U(6, 1, "Y");
+  Rd();
+  ! r8: row 2 only, plus lower line
+  U(2, 2, "Z"); print "low^";
+  Rd();
+  print "Bye^";
+  @quit;
+];

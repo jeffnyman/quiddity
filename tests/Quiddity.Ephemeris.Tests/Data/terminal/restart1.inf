@@ -1,0 +1,11 @@
+! What @restart shows: text before it that was never dumped, and text after it.
+Array buf -> 120;
+Array parse -> 64;
+[ Main k;
+  print "Start. Restart? ";
+  buf->0 = 100; buf->1 = 0;
+  @aread buf parse -> k;
+  if (buf->2 == 'y') { print "Restarting now (never dumped).^"; @restart; }
+  print "Not restarting.^";
+  @quit;
+];
