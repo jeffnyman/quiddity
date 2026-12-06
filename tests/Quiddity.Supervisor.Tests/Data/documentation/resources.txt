@@ -1,0 +1,25 @@
+# The Inform apps' own pages, built from the snapshot's upstream/resources as upstream's
+# makefile builds them (scripts/inform.mkscript: compile-inapp-documentation,
+# make-inapp-outcome-pages, compile-inapp-advice): NAME, then the arguments to inbuild,
+# separated by tabs. Each runs in a directory holding Internal and resources; "OUT"
+# stands for out/NAME, created empty first.
+manual	-internal	Internal	-document-set	resources/Documentation	-document-to	OUT
+outcome-pages	-internal	Internal	-markdown-from-dir	resources/Outcome Pages	-markdown-to-dir	OUT	-markdown-variation	RTP
+advice-macos-AdviceCredits	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	macos	-preprocess-html	resources/Documentation/Advice/AdviceCredits.html
+advice-macos-AdviceKeyboardShortcuts	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	macos	-preprocess-html	resources/Documentation/Advice/AdviceKeyboardShortcuts.html
+advice-macos-AdviceMaterialsFolder	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	macos	-preprocess-html	resources/Documentation/Advice/AdviceMaterialsFolder.html
+advice-macos-AdviceNewToInform	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	macos	-preprocess-html	resources/Documentation/Advice/AdviceNewToInform.html
+advice-macos-AdviceUpgrading	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	macos	-preprocess-html	resources/Documentation/Advice/AdviceUpgrading.html
+advice-macos-TestingTemplate	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	macos	-preprocess-html	resources/Documentation/Advice/TestingTemplate.html
+advice-windows-AdviceCredits	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	windows	-preprocess-html	resources/Documentation/Advice/AdviceCredits.html
+advice-windows-AdviceKeyboardShortcuts	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	windows	-preprocess-html	resources/Documentation/Advice/AdviceKeyboardShortcuts.html
+advice-windows-AdviceMaterialsFolder	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	windows	-preprocess-html	resources/Documentation/Advice/AdviceMaterialsFolder.html
+advice-windows-AdviceNewToInform	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	windows	-preprocess-html	resources/Documentation/Advice/AdviceNewToInform.html
+advice-windows-AdviceUpgrading	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	windows	-preprocess-html	resources/Documentation/Advice/AdviceUpgrading.html
+advice-windows-TestingTemplate	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	windows	-preprocess-html	resources/Documentation/Advice/TestingTemplate.html
+advice-linux-AdviceCredits	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	linux	-preprocess-html	resources/Documentation/Advice/AdviceCredits.html
+advice-linux-AdviceKeyboardShortcuts	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	linux	-preprocess-html	resources/Documentation/Advice/AdviceKeyboardShortcuts.html
+advice-linux-AdviceMaterialsFolder	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	linux	-preprocess-html	resources/Documentation/Advice/AdviceMaterialsFolder.html
+advice-linux-AdviceNewToInform	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	linux	-preprocess-html	resources/Documentation/Advice/AdviceNewToInform.html
+advice-linux-AdviceUpgrading	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	linux	-preprocess-html	resources/Documentation/Advice/AdviceUpgrading.html
+advice-linux-TestingTemplate	-internal	Internal	-preprocess-html-to	OUT	-preprocess-app	linux	-preprocess-html	resources/Documentation/Advice/TestingTemplate.html

@@ -111,25 +111,45 @@ public sealed class DocumentationTests
         Assert.Empty(failures);
     }
 
-    /// <summary>
-    /// Inform's own manuals, compiled from <c>resources/Documentation</c> in the Inform
-    /// repository named by <c>QUIDDITY_INFORM</c> (if set), as upstream's makefile does.
-    /// </summary>
-    [Fact]
-    public void Manual()
+    public static TheoryData<string> Resources()
     {
-        var inform = Environment.GetEnvironmentVariable("QUIDDITY_INFORM");
-        if (string.IsNullOrEmpty(inform)) return;
-        var outDir = Path.Combine(Path.GetTempPath(), "quiddity-manual-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(outDir);
+        var data = new TheoryData<string>();
+        foreach (var line in File.ReadAllLines(Path.Combine(Documentation, "resources.txt")))
+            if (line.Length > 0 && !line.StartsWith('#'))
+                data.Add(line.Split('\t')[0]);
+        return data;
+    }
+
+    /// <summary>
+    /// The Inform apps' own pages (<c>resources.txt</c>), built from the snapshot's
+    /// <c>upstream/resources</c> as upstream's makefile builds them: the manuals Writing
+    /// with Inform and The Recipe Book, the Outcome Pages, and the Advice pages for each
+    /// platform. The manuals' cross-references must also be those of <c>Internal/HTML</c>.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Resources))]
+    public void ResourceCase(string name)
+    {
+        var line = File.ReadAllLines(Path.Combine(Documentation, "resources.txt")).First(l => l.Split('\t')[0] == name);
+        var args = line.Split('\t').Skip(1).Select(a => a == "OUT" ? "out/" + name : a).ToArray();
+        var fix = Path.Combine(Path.GetTempPath(), "quiddity-resources-" + Guid.NewGuid().ToString("N"));
+        var upstream = Path.Combine(InbuildRunner.RepositoryRoot, "upstream");
         try
         {
-            var output = RunIn(inform, ["-document-set", "resources/Documentation", "-document-to", outDir]);
-            Compare("manual", output, Manifest(outDir, ""), Path.Combine(Expected, "manual"));
+            CopyTree(Path.Combine(upstream, "Internal"), Path.Combine(fix, "Internal"));
+            foreach (var set in new[] { "Documentation", "Outcome Pages" })
+                CopyTree(Path.Combine(upstream, "resources", set), Path.Combine(fix, "resources", set));
+            var outDir = Path.Combine(fix, "out", name);
+            Directory.CreateDirectory(outDir);
+            var output = RunIn(fix, args);
+            Compare(name, output, Manifest(outDir, ""), Path.Combine(Expected, "resources", name));
+            if (name == "manual")
+                Assert.Equal(File.ReadAllBytes(Path.Combine(upstream, "Internal", "HTML", "xrefs.txt")),
+                    File.ReadAllBytes(Path.Combine(outDir, "xrefs.txt")));
         }
         finally
         {
-            Directory.Delete(outDir, true);
+            Directory.Delete(fix, true);
         }
     }
 

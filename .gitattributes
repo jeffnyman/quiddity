@@ -10,6 +10,7 @@
 # kept out of repository language statistics. Diffs still work.
 upstream/src/** -text diff linguist-vendored
 upstream/Internal/** -text diff linguist-vendored
+upstream/resources/** -text diff linguist-vendored
 upstream/PROVENANCE -text
 
 # Modular C split from the snapshot by oracle/split.cs: stored byte for byte,
