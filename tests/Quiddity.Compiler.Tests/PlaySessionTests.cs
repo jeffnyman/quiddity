@@ -26,6 +26,10 @@ public sealed class PlaySessionTests
 
     private static readonly Lazy<BuildResult> SpinningGlulxBuild = new(() => Build(Spinning, format: StoryFormat.Glulx));
 
+    private static readonly Lazy<BuildResult> DiceBuild = new(() => Build(Dice));
+
+    private static readonly Lazy<BuildResult> DiceGlulxBuild = new(() => Build(Dice, format: StoryFormat.Glulx));
+
     private static BuildResult LabFor(StoryFormat format) => format == StoryFormat.Glulx ? LabGlulxBuild.Value : LabBuild.Value;
 
     private static BuildResult SpinningFor(StoryFormat format) =>
@@ -120,6 +124,52 @@ public sealed class PlaySessionTests
         Assert.Contains("Rolled ", seven, StringComparison.Ordinal);
         Assert.Equal(seven, await Rolls(7));
         Assert.NotEqual(seven, await Rolls(8));
+    }
+
+    [Theory]
+    [InlineData(StoryFormat.ZMachine)]
+    [InlineData(StoryFormat.Glulx)]
+    public async Task RestoresSnapshots(StoryFormat format)
+    {
+        // No seed is given: the session chooses one, so that its dice roll the same way again
+        var build = format == StoryFormat.Glulx ? DiceGlulxBuild.Value : DiceBuild.Value;
+        using var session = Open(build);
+        Assert.NotNull(session.Options.RandomSeed);
+        await session.PlayCommandsAsync(["wait", "wait"]);
+        var snapshot = session.Snapshot();
+        Assert.Equal(2, snapshot.AnswerCount);
+        Assert.Same(session.LastPause, snapshot.Pause);
+
+        static string Text(IEnumerable<SessionTurn> turns) => string.Concat(turns.Select(t => t.Pause.MainWindowText()));
+        var onward = Text(await session.PlayCommandsAsync(["wait", "wait", "wait"]));
+        Assert.Contains("Rolled ", onward, StringComparison.Ordinal);
+
+        // A restored session waits where the snapshot was taken, and plays on as the original did
+        using var restored = await PlaySession.RestoreAsync(snapshot);
+        Assert.Equal(snapshot.Pause.MainWindowText(), restored.LastPause!.MainWindowText());
+        Assert.Equal(snapshot.Pause.Requests, restored.LastPause.Requests);
+        Assert.Equal(onward, Text(await restored.PlayCommandsAsync(["wait", "wait", "wait"])));
+
+        // Each restore is independent of the others and of the original
+        using var other = await PlaySession.RestoreAsync(snapshot);
+        var jumped = Text(await other.PlayCommandsAsync(["jump"]));
+        Assert.StartsWith("jump\n", jumped, StringComparison.Ordinal);
+        Assert.Equal(3, other.Snapshot().AnswerCount);
+        Assert.Equal(5, restored.Snapshot().AnswerCount);
+    }
+
+    [Fact]
+    public async Task SnapshotsOnlyWhileWaiting()
+    {
+        using var session = Open(LabBuild.Value);
+        Assert.Throws<InvalidOperationException>(() => session.Snapshot());
+        await session.RunAsync();
+        session.SendLine("look");
+        Assert.Throws<InvalidOperationException>(() => session.Snapshot());
+        await session.RunAsync();
+        await session.PlayCommandsAsync(["quit", "y"]);
+        Assert.True(session.HasEnded);
+        Assert.Throws<InvalidOperationException>(() => session.Snapshot());
     }
 
     [Fact]

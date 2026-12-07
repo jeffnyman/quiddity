@@ -21,9 +21,11 @@ public sealed record PlayOptions
 
     /// <summary>
     /// Seeds the story's random numbers, so that a session given the same seed and the
-    /// same input plays the same way every time. By default, the random numbers are
-    /// seeded unpredictably, except that a Glulx story given <see cref="FixedTime"/> has them
-    /// seeded from it, as Glulxe does from the clock. A story may still ask for a predictable
+    /// same input plays the same way every time. By default, the session chooses a seed
+    /// unpredictably, which its <see cref="PlaySession.Options"/> then show, so that a
+    /// snapshot of it replays the same way (see <see cref="PlaySession.Snapshot"/>); except
+    /// that a Glulx story given <see cref="FixedTime"/> has its random numbers seeded from
+    /// it, as Glulxe does from the clock. A story may still ask for a predictable
     /// sequence of its own. (For Glulx, seeds 0 and 1 are the same.)
     /// </summary>
     public int? RandomSeed { get; init; }

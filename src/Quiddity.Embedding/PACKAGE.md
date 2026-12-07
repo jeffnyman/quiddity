@@ -44,12 +44,17 @@ Console.Write(pause.MainWindowText());      // "take beaker\nTaken.\n\n>"
 
 // Or replay a list of commands from the start, as a Skein does
 var turns = await PlaySession.ReplayAsync(build.StoryFile!, ["take beaker", "inventory"]);
+
+// Or take a snapshot where the story waits, and open new sessions there
+var snapshot = session.Snapshot();
+using var branch = await PlaySession.RestoreAsync(snapshot);
 ```
 
 - `Open` takes a story file (`.ulx`, `.gblorb`, `.z5`, `.z8` or `.zblorb`), or a `BuildResult`. Glulx stories are played with Glulxe on a full Glk library: several windows of every kind, styles, timers, hyperlinks, clicks, pictures and sounds (reported as events naming the Blorb resource, for the program to show or play).
 - `PlayOptions` sets the screen's size (and, for Glulx graphics, a character cell's size in pixels), a random seed and a fixed clock for reproducible play, a working directory for saved games and transcripts, and an instruction budget per turn, which stops a story caught in a loop.
 - The events (`TextPrinted`, `GridTextWritten`, `WindowsArranged` and the rest) are immutable records in one window model for both virtual machines, and serialize as JSON.
 - Answering input that was not asked for throws, as does running a story that waits for an answer. Besides lines and keys, a program answers with hyperlinks, clicks, file names, the timer (which goes off only when the program says), a sound or volume change finished, a redraw and a resize. `RunAsync` takes a `CancellationToken`; disposing of the session stops the story.
+- `Snapshot` captures a session waiting for input, and `RestoreAsync` opens a new, independent session at that point, by replaying the story's input from its beginning. A session given no random seed chooses one, so replays play the same way; a Glulx story that reads the clock does so only with a fixed clock.
 
 Inform's built-in resources (Basic Inform, the Standard Rules, English and the kits, already compiled) come with the package, and are copied beside your program as `Internal` when it is built or published. `CompilationOptions.InternalDirectory` can name another copy.
 
