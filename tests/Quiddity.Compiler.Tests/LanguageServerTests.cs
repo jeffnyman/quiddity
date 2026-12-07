@@ -137,7 +137,7 @@ public sealed class LanguageServerTests : IDisposable
             "Book 2 - Times (Part 1 - Scenes))", Tree(symbols));
 
         var book = symbols[0]!["children"]![0]!;
-        Assert.Equal(Range(4, 0, 20, 0), book["range"]!.ToJsonString());
+        Assert.Equal(Range(4, 0, 19, 54), book["range"]!.ToJsonString());
         Assert.Equal(Range(4, 0, 4, 15), book["selectionRange"]!.ToJsonString());
         client.ShutDown();
     }
@@ -149,6 +149,36 @@ public sealed class LanguageServerTests : IDisposable
             "Lamps ends here.\n\n---- Documentation ----\n\nChapter 1 - Using lamps\n";
         var headings = Outline.Of(source);
         Assert.Equal("Part 1 - Lamps", Assert.Single(headings).Text);
+    }
+
+    [Fact]
+    public void OutlinesTablesPhrasesAndRules()
+    {
+        const string source = "\"Lab\" by \"Tester\"\n\nChapter 1 - Rules\n\n" +
+            "Instead of taking the beaker:\n\tsay \"It is hot.\";\n\n\tsay \"Still hot.\"\n\n" +
+            "To flash the screen: (- FlashScreen(); -).\n\n" +
+            "To decide whether the beaker is hot:\n\tdecide yes.\n\n" +
+            "Table of Experiments\nname\tresult\n\"first\"\t\"fizz\"\n\n" +
+            "The Lab is a room. [Every turn: not a rule, in a comment]\n" +
+            "Every turn when the player is in the Lab:\n\tsay \"Bubbles.\"\n";
+        var chapter = Assert.Single(Outline.Of(source));
+        Assert.Equal(
+            [
+                (OutlineKind.Rule, "Instead of taking the beaker", 4, 7),
+                (OutlineKind.Phrase, "To flash the screen", 9, 9),
+                (OutlineKind.Phrase, "To decide whether the beaker is hot", 11, 12),
+                (OutlineKind.Table, "Table of Experiments", 14, 16),
+                (OutlineKind.Rule, "Every turn when the player is in the Lab", 19, 20),
+            ],
+            chapter.Children.Select(c => (c.Kind, c.Text, c.Line, c.LastLine)));
+        Assert.Equal(20, chapter.LastLine);
+
+        using var client = Client.Initialized();
+        var uri = new Uri(Path.Combine(directory, "Rules.i7x")).AbsoluteUri;
+        client.Open(uri, source);
+        var symbols = client.Request("textDocument/documentSymbol", Document(uri))!.AsArray();
+        Assert.Equal([24, 12, 12, 23, 24], symbols[0]!["children"]!.AsArray().Select(s => (int)s!["kind"]!));
+        client.ShutDown();
     }
 
     private static string Range(int startLine, int startCharacter, int endLine, int endCharacter) =>

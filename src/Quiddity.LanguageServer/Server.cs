@@ -240,16 +240,18 @@ internal sealed class Server
         return Symbols(Outline.Of(text), lines);
     }
 
-    private static JsonArray Symbols(IReadOnlyList<Heading> headings, string[] lines)
+    private static JsonArray Symbols(IReadOnlyList<OutlineItem> items, string[] lines)
     {
         var symbols = new JsonArray();
-        foreach (var h in headings)
+        foreach (var h in items)
         {
             var start = lines[h.Line].Length - lines[h.Line].TrimStart().Length;
             symbols.Add((JsonNode)new JsonObject
             {
                 ["name"] = h.Text,
-                ["kind"] = 3, // a namespace: the kind editors show for a part of a program's structure
+                // The protocol's symbol kinds which editors show for these: a namespace for a
+                // heading, a struct for a table, a function for a phrase, an event for a rule
+                ["kind"] = h.Kind switch { OutlineKind.Heading => 3, OutlineKind.Table => 23, OutlineKind.Phrase => 12, _ => 24 },
                 ["range"] = Range(h.Line, 0, h.LastLine, lines[h.LastLine].Length),
                 ["selectionRange"] = Range(h.Line, start, h.Line, lines[h.Line].Length),
                 ["children"] = Symbols(h.Children, lines),
