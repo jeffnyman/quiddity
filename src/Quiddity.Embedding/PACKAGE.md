@@ -24,6 +24,7 @@ if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
 - Both take an `IProgress<CompilationProgress>`, told the compiler's percentage and stage, and a `CancellationToken`.
 - The results carry the story's index (its HTML pages and `Headings.xml`), unless `CompilationOptions.Index` is off, which makes compiling quicker.
 - `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions as the Inform apps do: first reporting, as an HTML page, what would be done, then, once confirmed, doing it.
+- `MakeDocumentation` makes the manuals the Inform apps show, Writing with Inform and The Recipe Book, as HTML pages, from the Markdown of a documentation set, as upstream's build makes them for the apps.
 - A story is an `.inform` project on disk, or source text alone, which is compiled in a temporary project.
 - A context can be used from several threads at once.
 - A program which compiles again and again, such as an editor or a language server, compiles about a fifth quicker with server garbage collection: `<ServerGarbageCollection>true</ServerGarbageCollection>` in its project file.
