@@ -139,6 +139,9 @@ internal sealed class Server
                 case "quiddity/documentation":
                     StartDocumentation(id, parameters);
                     return;
+                case "quiddity/extension":
+                    StartExtensionChange(id, parameters);
+                    return;
                 case "$/cancelRequest":
                     CancelRequest(parameters);
                     return;
@@ -362,16 +365,8 @@ internal sealed class Server
     /// </summary>
     private void StartBuild(JsonNode? id, JsonObject? parameters)
     {
-        var uri = (string?)parameters?["uri"] ?? throw new InvalidDataException("No uri.");
         var release = (bool?)parameters?["release"] ?? false;
-        var path = Places.PathOf(uri) ?? throw new InvalidDataException($"Not a file: {uri}.");
-        var project = path.EndsWith(".inform", StringComparison.OrdinalIgnoreCase) && Directory.Exists(path)
-            ? Path.GetFullPath(path) : Places.ProjectOf(path);
-        if (project is null)
-        {
-            connection.RespondWithError(id, InvalidRequest, $"{path} is not in an Inform project.");
-            return;
-        }
+        if (ProjectNamed(id, parameters) is not { } project) return;
         var target = new Target(project, project, null);
         var cancellation = Pending(id);
         Schedule(target, TimeSpan.Zero, token => Build(id, target, release, token), cancellation);
@@ -422,6 +417,70 @@ internal sealed class Server
         {
             Finished(id);
         }
+    }
+
+    /// <summary>
+    /// The project a request's <c>uri</c> names, the project or a file of it; null, having
+    /// answered the request with an error, if it names none.
+    /// </summary>
+    private string? ProjectNamed(JsonNode? id, JsonObject? parameters)
+    {
+        var uri = (string?)parameters?["uri"] ?? throw new InvalidDataException("No uri.");
+        var path = Places.PathOf(uri) ?? throw new InvalidDataException($"Not a file: {uri}.");
+        var project = path.EndsWith(".inform", StringComparison.OrdinalIgnoreCase) && Directory.Exists(path)
+            ? Path.GetFullPath(path) : Places.ProjectOf(path);
+        if (project is null) connection.RespondWithError(id, InvalidRequest, $"{path} is not in an Inform project.");
+        return project;
+    }
+
+    /// <summary>
+    /// <c>quiddity/extension</c>: installs an extension into a project, or uninstalls or
+    /// modernises one installed there, as the Inform apps do, in two steps (see
+    /// <see cref="CompilationContext.InstallExtension"/>). Its params are <c>uri</c>, the
+    /// project or a file of it; <c>action</c>, <c>install</c>, <c>uninstall</c> or
+    /// <c>modernise</c>; <c>extension</c>, the path of the extension; and <c>confirmed</c>,
+    /// whether to make the change or only report on it. The result says whether inbuild
+    /// <c>succeeded</c>, with its <c>report</c>, an HTML page, and its <c>output</c>. Changes
+    /// to a project wait for its builds, and its builds for them.
+    /// </summary>
+    private void StartExtensionChange(JsonNode? id, JsonObject? parameters)
+    {
+        var action = (string?)parameters?["action"];
+        var extension = (string?)parameters?["extension"] ?? throw new InvalidDataException("No extension.");
+        var confirmed = (bool?)parameters?["confirmed"] ?? false;
+        Func<CompilationContext, Story, ExtensionResult> change = action switch
+        {
+            "install" => (c, s) => c.InstallExtension(s, extension, confirmed),
+            "uninstall" => (c, s) => c.UninstallExtension(s, extension, confirmed),
+            "modernise" => (c, s) => c.ModerniseExtension(s, extension, confirmed),
+            _ => throw new InvalidDataException($"No such action: {action}."),
+        };
+        if (ProjectNamed(id, parameters) is not { } project) return;
+        var target = new Target(project, project, null);
+        Schedule(target, TimeSpan.Zero, token =>
+        {
+            try
+            {
+                if (token.IsCancellationRequested)
+                {
+                    connection.RespondWithError(id, RequestCancelled, "The server is shutting down.");
+                    return;
+                }
+                var context = new CompilationContext(OptionsFor(target) with { WorkingDirectory = Path.GetDirectoryName(project) });
+                var result = change(context, Story.FromProject(project));
+                Log(4, $"{action} {extension} in {project}{(confirmed ? "" : " (asked)")}: " + (result.Succeeded ? "it succeeded" : "it failed"));
+                connection.Respond(id, new JsonObject
+                {
+                    ["succeeded"] = result.Succeeded,
+                    ["report"] = result.Report,
+                    ["output"] = result.Output,
+                });
+            }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                connection.RespondWithError(id, InternalError, e.Message);
+            }
+        }, new CancellationTokenSource());
     }
 
     /// <summary>
