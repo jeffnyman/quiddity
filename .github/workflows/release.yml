@@ -73,6 +73,12 @@ jobs:
           "$package/quiddity-inbuild" -create Hello.inform
           "$package/quiddity-inbuild" -release -build -project Hello.inform | tee build.log
           if grep -q -- -build-kit build.log; then echo "a kit was compiled again"; exit 1; fi
+          # The language server answers as an editor expects, and exits when told to
+          msg() { printf 'Content-Length: %d\r\n\r\n%s' "${#1}" "$1"; }
+          { msg '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{}}}'
+            msg '{"jsonrpc":"2.0","id":2,"method":"shutdown"}'
+            msg '{"jsonrpc":"2.0","method":"exit"}'; } | "$package/quiddity-lsp" > lsp.log
+          grep -q '"documentSymbolProvider":true' lsp.log
           ls Hello.inform/Build/output.ulx Hello.inform/Build/output.gblorb Hello.materials/Release/Hello.gblorb
       - uses: actions/upload-artifact@v7
         with:

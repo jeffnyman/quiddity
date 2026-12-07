@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Builds a distributable copy of Quiddity for one platform: quiddity-inbuild compiled
-# ahead of time (NativeAOT) to a single native executable, which needs no .NET
-# installation; beside it, Inform's built-in resources (Internal), with every kit
-# already compiled, and inter's pipelines; and the license, notice, and record of
-# changes from upstream. NativeAOT compiles only for the platform it runs on, so run
+# Builds a distributable copy of Quiddity for one platform: quiddity-inbuild, and the
+# language server quiddity-lsp, each compiled ahead of time (NativeAOT) to a single
+# native executable, which needs no .NET installation; beside them, Inform's built-in
+# resources (Internal), with every kit already compiled, and inter's pipelines; and the
+# license, notice, and record of changes from upstream. NativeAOT compiles only for the platform it runs on, so run
 # this once on each.
 #   tools/package.sh <runtime-id> <version> <out-dir>
 # for example: tools/package.sh linux-x64 0.1.0 dist
@@ -20,8 +20,10 @@ rm -rf "$stage" "$stage.zip" "$stage.tar.gz"
 
 dotnet publish "$root/src/Quiddity.InbuildTool" -c Release -r "$rid" -p:PublishAot=true \
   -p:Version="$version" -o "$stage"
-# Only the executable and what it reads: not symbols, nor the configuration files of the
-# other tools, which are compiled into this one
+dotnet publish "$root/src/Quiddity.LanguageServer" -c Release -r "$rid" -p:PublishAot=true \
+  -p:Version="$version" -o "$stage"
+# Only the executables and what they read: not symbols, nor the configuration files of
+# the other tools, which are compiled into them
 rm -rf "$stage"/*.pdb "$stage"/*.dbg "$stage"/*.dSYM "$stage"/*.runtimeconfig.json "$stage"/*.deps.json
 cp "$root/LICENSE" "$root/NOTICE" "$root/CHANGES-FROM-UPSTREAM.md" "$stage/"
 cat > "$stage/README.txt" <<TEXT
@@ -35,6 +37,9 @@ with Inform's built-in resources from the Internal folder beside it. For example
   quiddity-inbuild -build -project Hello.inform
   quiddity-inbuild -release -build -project Hello.inform
 
+quiddity-lsp is Quiddity's language server, which an editor runs to show the problems
+in a story's source text as it is written, and its headings as an outline.
+
 Licensed under the Artistic License 2.0 (LICENSE); see NOTICE for attribution, and
 CHANGES-FROM-UPSTREAM.md for how Quiddity differs from Inform.
 TEXT
@@ -43,7 +48,7 @@ TEXT
 case "$rid" in
   osx-*) cat >> "$stage/README.txt" <<'TEXT'
 
-quiddity-inbuild is not signed, so macOS refuses to run a downloaded copy until it is
+quiddity-inbuild and quiddity-lsp are not signed, so macOS refuses to run a downloaded copy until it is
 released from quarantine. In Terminal, in the folder this file is in:
 
   xattr -dr com.apple.quarantine .
@@ -51,7 +56,7 @@ TEXT
   ;;
   win-*) cat >> "$stage/README.txt" <<'TEXT'
 
-quiddity-inbuild.exe is not signed, so Windows may warn about a downloaded copy
+quiddity-inbuild.exe and quiddity-lsp.exe are not signed, so Windows may warn about a downloaded copy
 (SmartScreen's "Windows protected your PC"). To clear the mark of the download, in
 PowerShell, in the folder this file is in:
 
