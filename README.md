@@ -143,9 +143,10 @@ A story is a project on disk or source text alone. The package brings Inform's r
 - **An outline.** The volumes, books, parts, chapters and sections of a story or an extension, nested, found as the compiler finds headings, with the tables, phrases and rules under each, even in source text which does not yet compile.
 
 - **Building.** The request `quiddity/build` builds or releases a project as `quiddity-inbuild -build` does, in the format and with the testing settings of its `Settings.plist`, sending its progress as it goes; it can be cancelled.
+- **Extensions.** The request `quiddity/extension` installs an extension into a project, or uninstalls or modernises one there, as the Inform apps do: first reporting, as an HTML page, what would be done, and then, once confirmed, doing it.
 - **The manuals.** The request `quiddity/documentation` makes *Writing with Inform* and *The Recipe Book* as HTML pages, as the Inform apps show them, from the manuals' sources installed beside the server (as `Resources`), once, into a folder the editor names.
 
-The editor can pass initialization options: `format` (`glulx`, the default, or `zmachine`), `internalDirectory` and `externalDirectory`. Quiddity's extension for Visual Studio Code, in [`editors/vscode`](editors/vscode), runs it: it builds and releases projects, shows the manuals and a project's Index, and adds highlighting, folding and snippets for Inform 7, Inform 6 and Preform.
+The editor can pass initialization options: `format` (`glulx`, the default, or `zmachine`), `internalDirectory` and `externalDirectory`. Quiddity's extension for Visual Studio Code, in [`editors/vscode`](editors/vscode), runs it: it builds and releases projects, shows the manuals and a project's Index, installs extensions, and adds highlighting, folding and snippets for Inform 7, Inform 6 and Preform.
 
 ## Building
 

@@ -1,7 +1,7 @@
 {
   "name": "quiddity",
   "displayName": "Quiddity",
-  "description": "Inform 7 and Inform 6 in VS Code, with Quiddity: highlighting, outlines, folding and snippets; the compiler's problems as you write; building and releasing projects; and Inform's manuals and Index.",
+  "description": "Inform 7 and Inform 6 in VS Code, with Quiddity: highlighting, outlines, folding and snippets; the compiler's problems as you write; building and releasing projects; Inform's manuals and Index; and installing extensions.",
   "publisher": "jeffnyman",
   "version": "0.3.0",
   "license": "Artistic-2.0",
@@ -226,6 +226,17 @@
         "icon": "$(list-tree)"
       },
       {
+        "command": "quiddity.openExtensions",
+        "title": "Open Extensions",
+        "category": "Quiddity",
+        "icon": "$(extensions)"
+      },
+      {
+        "command": "quiddity.installExtension",
+        "title": "Install Extension...",
+        "category": "Quiddity"
+      },
+      {
         "command": "quiddity.pageBack",
         "title": "Back",
         "category": "Quiddity",
@@ -323,18 +334,23 @@
           "group": "navigation@91"
         },
         {
+          "command": "quiddity.openExtensions",
+          "when": "resourceLangId == inform7",
+          "group": "navigation@92"
+        },
+        {
           "command": "quiddity.pageBack",
-          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'",
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'",
           "group": "navigation@1"
         },
         {
           "command": "quiddity.pageForward",
-          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'",
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'",
           "group": "navigation@2"
         },
         {
           "command": "quiddity.pageGoTo",
-          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'",
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'",
           "group": "navigation@3"
         }
       ],
@@ -360,20 +376,30 @@
           "command": "quiddity.release",
           "when": "resourceLangId == inform7 || resourceExtname == .inform",
           "group": "1_inform@2"
+        },
+        {
+          "command": "quiddity.openExtensions",
+          "when": "resourceExtname == .inform",
+          "group": "1_inform@3"
+        },
+        {
+          "command": "quiddity.installExtension",
+          "when": "resourceExtname == .i7x || resourceExtname == .i7xd || resourceExtname == .zip",
+          "group": "1_inform@4"
         }
       ],
       "commandPalette": [
         {
           "command": "quiddity.pageBack",
-          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'"
         },
         {
           "command": "quiddity.pageForward",
-          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'"
         },
         {
           "command": "quiddity.pageGoTo",
-          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'"
         }
       ]
     },
@@ -382,13 +408,13 @@
         "command": "quiddity.pageBack",
         "key": "alt+left",
         "mac": "cmd+[",
-        "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+        "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'"
       },
       {
         "command": "quiddity.pageForward",
         "key": "alt+right",
         "mac": "cmd+]",
-        "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+        "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'"
       }
     ]
   },

@@ -11,7 +11,9 @@ import * as vscode from "vscode";
  * resources, and a small script that sends link clicks back to the extension.
  * The pages' own scripts still run, so their show-and-hide boxes behave as in
  * the IDE. Their IDE hooks are provided: window.Project.pasteCode, behind
- * every "paste" button, pastes into the Inform source.
+ * every "paste" button, pastes into the Inform source, and the rest of
+ * window.Project (install, uninstall, confirmAction and the like, on the
+ * pages about extensions) is passed to the Site.
  *
  * Panels keep their own history for Back and Forward, and a Site says where
  * the pages are, how to point their resource paths at the webview, and what
@@ -32,8 +34,12 @@ export interface Site {
   contents: { label: string; page: string }[];
   /** Point the page's own resource paths at webview URIs, from a file path. */
   rewrite?(html: string, uri: (file: string) => string): string;
-  /** A link in a scheme other than http(s): or javascript:. */
+  /** A link in a scheme other than http(s): or javascript:, or to an absolute path. */
   onLink?(href: string, from: PagePanel): void;
+  /** A call of the pages' window.Project other than pasteCode, such as install(path). */
+  onProject?(call: string, args: string[], from: PagePanel): void;
+  /** The text of a page which is not a file, such as a report; undefined for the file. */
+  read?(page: string): string | undefined;
   /** Whether light-only pages are shown inverted in a dark theme; asked at each render. */
   invertWhenDark?(): boolean;
 }
@@ -68,6 +74,13 @@ function pageScript(search: string, hash: string): string {
       vscode.postMessage({ type: "newProject", title: String(title), code: String(code) });
     }
   };
+  // The extension pages' buttons: install, uninstall and modernise an
+  // extension, confirm what a report proposes, and show a file or folder.
+  ["install", "uninstall", "modernise", "confirmAction", "openFile", "test"].forEach(function (call) {
+    window.Project[call] = function () {
+      vscode.postMessage({ type: "project", call: call, args: Array.prototype.map.call(arguments, String) });
+    };
+  });
   function scrollTo(id) {
     var target = document.getElementById(id) || document.getElementsByName(id)[0];
     if (target) { target.scrollIntoView(); }
@@ -78,7 +91,7 @@ function pageScript(search: string, hash: string): string {
       scrollTo(decodeURIComponent(href.slice(1)));
     } else if (/^https?:/i.test(href)) {
       vscode.postMessage({ type: "external", url: href });
-    } else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) {
+    } else if (/^[a-z][a-z0-9+.-]*:/i.test(href) || /^\\/[^\\/]/.test(href)) {
       vscode.postMessage({ type: "link", href: href });
     } else {
       vscode.postMessage({ type: "navigate", href: href });
@@ -294,6 +307,13 @@ export class PagePanel {
     return [...PagePanel.panels.values()].find((p) => p.panel.active);
   }
 
+  /** The page shown, without its query or fragment. */
+  get page(): string | undefined {
+    return this.position >= 0
+      ? splitEntry(this.history[this.position]).page
+      : undefined;
+  }
+
   back() {
     this.step(-1);
   }
@@ -340,7 +360,7 @@ export class PagePanel {
     const file = path.join(this.site.root, page);
     let html: string;
     try {
-      html = fs.readFileSync(file, "utf8");
+      html = this.site.read?.(page) ?? fs.readFileSync(file, "utf8");
     } catch {
       if (!quiet) {
         vscode.window.showErrorMessage(`Page not found: ${file}`);
@@ -369,6 +389,8 @@ export class PagePanel {
     url?: string;
     code?: string;
     title?: string;
+    call?: string;
+    args?: unknown[];
   }) {
     switch (message?.type) {
       case "navigate":
@@ -376,6 +398,13 @@ export class PagePanel {
         break;
       case "link":
         this.site.onLink?.(String(message.href), this);
+        break;
+      case "project":
+        this.site.onProject?.(
+          String(message.call),
+          (Array.isArray(message.args) ? message.args : []).map(String),
+          this,
+        );
         break;
       case "external":
         if (/^https?:/i.test(String(message.url))) {

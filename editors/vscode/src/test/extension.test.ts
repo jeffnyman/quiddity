@@ -154,4 +154,58 @@ describe("The Quiddity extension", () => {
         ),
     );
   });
+
+  it("installs an extension in two steps, and uninstalls it", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    const samples = vscode.workspace.workspaceFolders![0].uri.fsPath;
+    const locksmith = path.resolve(
+      samples,
+      "..",
+      "..",
+      "..",
+      "tests",
+      "GoldenMaster",
+      "inform7",
+      "Extensions",
+      "Emily Short",
+      "Locksmith.i7x",
+    );
+    const project = path.join(scratch, "Lab.inform");
+    fs.mkdirSync(path.join(project, "Source"), { recursive: true });
+    fs.writeFileSync(
+      path.join(project, "Source", "story.ni"),
+      "The Lab is a room.\n",
+    );
+    const installed = path.join(
+      scratch,
+      "Lab.materials",
+      "Extensions",
+      "Emily Short",
+      "Locksmith-v14.i7x",
+    );
+
+    const asked = await api.changeExtension(project, "install", locksmith);
+    assert.ok(asked?.succeeded, asked?.output);
+    assert.match(asked.report ?? "", /confirmAction\(\)/);
+    assert.ok(!fs.existsSync(installed));
+    await until("the extensions panel", () =>
+      vscode.window.tabGroups.all
+        .flatMap((g) => g.tabs)
+        .find((t) => /Locksmith/.test(t.label)),
+    );
+
+    const done = await api.changeExtension(project, "install", locksmith, true);
+    assert.ok(done?.succeeded, done?.output);
+    assert.ok(fs.existsSync(installed));
+    const removed = await api.changeExtension(
+      project,
+      "uninstall",
+      installed,
+      true,
+    );
+    assert.ok(removed?.succeeded, removed?.output);
+    assert.ok(!fs.existsSync(installed));
+  });
 });

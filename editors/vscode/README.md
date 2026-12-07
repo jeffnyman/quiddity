@@ -21,7 +21,7 @@ Quiddity's language server, `quiddity-lsp`, compiles your story with Quiddity's 
 - **A story in a project** (`Source/story.ni` in an `.inform` folder) is compiled when you open it and each time you save a file of the project, in the project itself, as the Inform apps compile it.
 - **A story by itself** (a `.ni` file in no project) is compiled from the text in the editor, saved or not, a moment after you stop typing.
 
-`quiddity-lsp` comes with each [Quiddity release](https://github.com/jeffnyman/quiddity/releases/latest), beside `quiddity-inbuild` and Inform's built-in resources. The extension looks for it in the `quiddity.path` setting (the program, or the folder you unpacked a release into), then in a build of the Quiddity repository that your workspace is in, and then on the PATH. **Quiddity: Show Where the Language Server Is** says which it found. Without the server, the highlighting, folding, snippets and outlines still work, but building, the manuals and the Index need it.
+`quiddity-lsp` comes with each [Quiddity release](https://github.com/jeffnyman/quiddity/releases/latest), beside `quiddity-inbuild` and Inform's built-in resources. The extension looks for it in the `quiddity.path` setting (the program, or the folder you unpacked a release into), then in a build of the Quiddity repository that your workspace is in, and then on the PATH. **Quiddity: Show Where the Language Server Is** says which it found. Without the server, the highlighting, folding, snippets and outlines still work, but building, the manuals, the Index and extensions need it.
 
 | Setting | What it does |
 |---|---|
@@ -44,7 +44,13 @@ The story's format, and whether its random numbers are made predictable for test
 
 **Quiddity: Open Documentation** (the book in the title bar of an Inform 7 file) opens *Writing with Inform* beside your source, with *The Recipe Book*, the General Index and the indexes of examples under **Go to...** in the panel's title bar, and Back and Forward (Alt+Left and Alt+Right, or the mouse's buttons). Links between pages stay in the panel, and web links open in your browser. An example's paste button pastes its code at the cursor of the Inform source you were last editing. The language server makes the pages the first time they are wanted, from the manuals' sources that come with it, which takes a few seconds; in a dark color theme they are shown inverted, unless `quiddity.documentation.colorTheme` is `light`.
 
-**Quiddity: Open Index** (the tree beside it) shows the Index of the project, as written by its last build: Welcome, Contents, Actions, Kinds, Phrasebook, Rules, Scenes and World, under **Go to...**. It is shown again after each build. Its paste buttons paste into your source, its links to a line of the source open the source there, and its "?" links open the manuals at the section they name.
+**Quiddity: Open Index** (the tree beside it) shows the Index of the project, as written by its last build: Welcome, Contents, Actions, Kinds, Phrasebook, Rules, Scenes and World, under **Go to...**. It is shown again after each build. Its paste buttons paste into your source, its links to a line of the source open the source there, its "?" links open the manuals at the section they name, and its links to an extension open that extension's documentation.
+
+## Extensions
+
+**Quiddity: Open Extensions** (the puzzle piece beside the Index) shows a project's extensions as the Inform apps do: those installed in its `.materials` folder and those built into Inform, which ones it uses, and each one's documentation, as written by its last build. Its buttons work as in the apps: **uninstall** removes an extension from the project, **modernise** converts an `.i7x` file to the newer `.i7xd` folder format, and **paste** pastes the sentence that includes it into your source.
+
+**Quiddity: Install Extension...** installs an extension into a project: an `.i7x` file, an `.i7xd` folder, or a zip of either, chosen or right-clicked in the Explorer. As in the apps, nothing changes at first: a page says what would be done, and its button does it. Installing, uninstalling and modernising write the list of extensions again.
 
 ## Outline, folding and snippets
 

@@ -164,6 +164,41 @@ public sealed class LanguageServerTests : IDisposable
     }
 
     [Fact]
+    public void InstallsAndUninstallsExtensions()
+    {
+        var project = Path.GetFullPath(MakeProject(Fixed));
+        var uri = new Uri(project).AbsoluteUri;
+        var locksmith = Path.Combine(Staging.RepositoryRoot, "tests", "GoldenMaster", "inform7", "Extensions", "Emily Short",
+            "Locksmith.i7x");
+        var installed = Path.Combine(Path.ChangeExtension(project, ".materials"), "Extensions", "Emily Short", "Locksmith-v14.i7x");
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+            JsonNode Change(string action, string extension, bool confirmed) => client.Request("quiddity/extension",
+                new JsonObject { ["uri"] = uri, ["action"] = action, ["extension"] = extension, ["confirmed"] = confirmed })!;
+
+            // Asked first, which changes nothing, and then confirmed
+            var asked = Change("install", locksmith, false);
+            Assert.True((bool)asked["succeeded"]!, (string?)asked["output"]);
+            Assert.Contains("confirmAction()", (string?)asked["report"], StringComparison.Ordinal);
+            Assert.False(File.Exists(installed));
+            var done = Change("install", locksmith, true);
+            Assert.True((bool)done["succeeded"]!, (string?)done["output"]);
+            Assert.True(File.Exists(installed));
+            Assert.True(File.Exists(Path.Combine(Path.ChangeExtension(project, ".materials"), "Extensions", "Reserved",
+                "Documentation", "Extensions.html")));
+
+            var removed = Change("uninstall", installed, true);
+            Assert.True((bool)removed["succeeded"]!, (string?)removed["output"]);
+            Assert.False(File.Exists(installed));
+
+            Assert.Equal(-32603, (int)client.RequestError("quiddity/extension",
+                new JsonObject { ["uri"] = uri, ["action"] = "polish", ["extension"] = locksmith })["code"]!);
+            client.ShutDown();
+        });
+    }
+
+    [Fact]
     public void MakesTheManualsOnce()
     {
         Server.ResourcesDirectory = Path.Combine(Staging.RepositoryRoot, "upstream", "resources");
