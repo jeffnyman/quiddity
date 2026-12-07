@@ -72,7 +72,7 @@ public sealed class CompileCases
         Parallel.ForEach(names, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(2, Environment.ProcessorCount / 2) },
             name =>
             {
-                var (expected, actual, _) = RunCase(name);
+                var (expected, actual, _) = RunCase(name, "quiddity-compiles");
                 if (expected != actual) failures.Add(name + Staging.FirstDifference(expected, actual));
             });
         Assert.True(names.Count > 20, "too few cases: " + names.Count);
@@ -143,10 +143,10 @@ public sealed class CompileCases
     /// a kit being built first has that kit's binaries removed, and a case of a
     /// <c>-fmt</c> set first has its first-pass counterpart run, if that built kits.
     /// </summary>
-    private static void PrepareTestKits(string set, string caseName, string expected)
+    private static void PrepareTestKits(string set, string caseName, string expected, string root)
     {
         foreach (var kit in KitsBuiltIn(expected)) RemoveTestKitBinaries(kit);
-        if (FirstPassBuiltKits(set, caseName)) Run(set[..^"-fmt".Length] + "/" + caseName);
+        if (FirstPassBuiltKits(set, caseName)) Run(set[..^"-fmt".Length] + "/" + caseName, root);
     }
 
     /// <summary>Whether a case of a <c>-fmt</c> set has a first-pass counterpart which built kits.</summary>
@@ -181,14 +181,21 @@ public sealed class CompileCases
     /// The expected and actual transcripts of one case, the actual one ending with the hash
     /// of the <c>auto.inf</c> made; and that file, if one was made.
     /// </summary>
-    internal static (string Expected, string Actual, string? Auto) Run(string name)
+    /// <param name="name">The case, as <c>SET/NAME</c>.</param>
+    /// <param name="root">
+    /// The folder, in the temporary directory, that the case's project is made in: each test
+    /// class that compiles cases has its own, so that classes run in parallel never compile
+    /// the same case into the same project, or read a project's Build folder while another
+    /// is compiling into it. (Within one class, cases run one at a time.)
+    /// </param>
+    internal static (string Expected, string Actual, string? Auto) Run(string name, string root = "quiddity-compiles")
     {
         // A case which removes test kits' binaries runs alone (see Staging.TestKitsLock)
-        if (!TouchesTestKits(name)) return RunCase(name);
+        if (!TouchesTestKits(name)) return RunCase(name, root);
         Staging.TestKitsLock.EnterWriteLock();
         try
         {
-            return RunCase(name);
+            return RunCase(name, root);
         }
         finally
         {
@@ -204,7 +211,7 @@ public sealed class CompileCases
         return KitsBuiltIn(transcript).Count > 0 || FirstPassBuiltKits(name[..cut], name[(cut + 1)..]);
     }
 
-    private static (string Expected, string Actual, string? Auto) RunCase(string name)
+    private static (string Expected, string Actual, string? Auto) RunCase(string name, string root)
     {
         var cut = name.IndexOf('/', StringComparison.Ordinal);
         var set = name[..cut];
@@ -218,10 +225,10 @@ public sealed class CompileCases
             format = expected[formatLine.Length..end];
             expected = expected[(end + 1)..];
         }
-        PrepareTestKits(set, caseName, expected);
+        PrepareTestKits(set, caseName, expected, root);
         var directory = set.StartsWith("basic", StringComparison.Ordinal) ? "Test Basic" : "Test Cases";
         var (source, basic) = Staging.SourceOf(Staging.ReadText(Path.Combine(Corpus, directory, caseName + ".txt")));
-        var project = Staging.MakeProject(Path.Combine(Path.GetTempPath(), "quiddity-compiles", set, caseName), source);
+        var project = Staging.MakeProject(Path.Combine(Path.GetTempPath(), root, set, caseName), source);
         var args = new List<string>();
         if (basic) args.Add("-basic");
         var options = Staging.CommonOptions();

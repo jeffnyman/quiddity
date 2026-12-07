@@ -28,6 +28,29 @@ if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
 - A context can be used from several threads at once.
 - A program which compiles again and again, such as an editor or a language server, compiles about a fifth quicker with server garbage collection: `<ServerGarbageCollection>true</ServerGarbageCollection>` in its project file.
 
+A story file can then be played with Quiddity's interpreter, Ephemeris, as an IDE's play pane or Skein plays it. The story runs on a thread of its own, and stops at each pause: when it waits for input, ends, or runs past an instruction budget. A pause carries what the story did since the last one (text printed with its style, windows arranged, a status line drawn) as records, and the input it waits for.
+
+```csharp
+var build = new CompilationContext(new CompilationOptions { Format = StoryFormat.ZMachine })
+    .Build(Story.FromSource("The Lab is a room. A beaker is in the Lab."));
+
+using var session = PlaySession.Open(build, new PlayOptions { RandomSeed = 1 });
+var pause = await session.RunAsync();
+Console.Write(pause.MainWindowText());      // the banner, then "Lab ... You can see a beaker here. >"
+
+session.SendLine("take beaker");
+pause = await session.RunAsync();
+Console.Write(pause.MainWindowText());      // "take beaker\nTaken.\n\n>"
+
+// Or replay a list of commands from the start, as a Skein does
+var turns = await PlaySession.ReplayAsync(build.StoryFile!, ["take beaker", "inventory"]);
+```
+
+- `Open` takes a story file (`.ulx`, `.gblorb`, `.z5`, `.z8` or `.zblorb`), or a `BuildResult`. Glulx stories are played with Glulxe on a full Glk library: several windows of every kind, styles, timers, hyperlinks, clicks, pictures and sounds (reported as events naming the Blorb resource, for the program to show or play).
+- `PlayOptions` sets the screen's size (and, for Glulx graphics, a character cell's size in pixels), a random seed and a fixed clock for reproducible play, a working directory for saved games and transcripts, and an instruction budget per turn, which stops a story caught in a loop.
+- The events (`TextPrinted`, `GridTextWritten`, `WindowsArranged` and the rest) are immutable records in one window model for both virtual machines, and serialize as JSON.
+- Answering input that was not asked for throws, as does running a story that waits for an answer. Besides lines and keys, a program answers with hyperlinks, clicks, file names, the timer (which goes off only when the program says), a sound or volume change finished, a redraw and a resize. `RunAsync` takes a `CancellationToken`; disposing of the session stops the story.
+
 Inform's built-in resources (Basic Inform, the Standard Rules, English and the kits, already compiled) come with the package, and are copied beside your program as `Internal` when it is built or published. `CompilationOptions.InternalDirectory` can name another copy.
 
 Quiddity is derived from Inform 7 by Graham Nelson, and from Inform 6, by Graham Nelson, maintained by David Kinder and Andrew Plotkin, under the Artistic License 2.0: see `NOTICE` and `LICENSE` in the package, and `CHANGES-FROM-UPSTREAM.md` for how it differs from Inform. Source, issues and command-line tools: [github.com/jeffnyman/quiddity](https://github.com/jeffnyman/quiddity).

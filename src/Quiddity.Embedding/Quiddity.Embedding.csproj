@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <RootNamespace>Quiddity</RootNamespace>
-    <Description>A port of the Inform 7 toolchain to C#, for running it within a program: compile a story's source text to Inform 6, with its problems as records, or build it to a Glulx or Z-machine story file and Blorb. Inform's built-in resources, with their kits compiled, come with the package.</Description>
+    <Description>A port of the Inform 7 toolchain to C#, for running it within a program: compile a story's source text to Inform 6, with its problems as records, or build it to a Glulx or Z-machine story file and Blorb; and play a story with Quiddity's interpreter, its output as records. Inform's built-in resources, with their kits compiled, come with the package.</Description>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
@@ -35,6 +35,7 @@
     <ProjectReference Include="..\Quiddity.Supervisor\Quiddity.Supervisor.csproj" PrivateAssets="all" />
     <ProjectReference Include="..\Quiddity.Cli\Quiddity.Cli.csproj" PrivateAssets="all" />
     <ProjectReference Include="..\Quiddity.InbuildTool\Quiddity.InbuildTool.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Quiddity.Ephemeris\Quiddity.Ephemeris.csproj" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

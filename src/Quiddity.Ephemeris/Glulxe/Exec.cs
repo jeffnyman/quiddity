@@ -70,6 +70,7 @@ public sealed partial class Glulxe
             // (debugger_tick() does nothing: the debugger is not compiled in.)
             // Do OS-specific processing, if appropriate.
             Glk.Tick();
+            Ticked?.Invoke();
 
             // Stash the current opcode's address, in case the interpreter needs to
             // serialize the VM state out-of-band.
