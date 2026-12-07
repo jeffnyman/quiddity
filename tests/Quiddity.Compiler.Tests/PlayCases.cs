@@ -18,7 +18,9 @@ namespace Quiddity.Compiler.Tests;
 /// dumb-frotz interpreter (<c>-w 1000</c>), by <see cref="TerminalRunner"/>: their
 /// recordings begin <c>--- vm Z</c>, name <c>ZT.sol</c>, <c>ZQ.sol</c> or the case's own
 /// script, and hold standard output and standard error together. Their stories are made
-/// by the cases of the <c>-fmt</c> sets, compiled in the format the case asks for.
+/// by the cases of the <c>-fmt</c> sets, compiled in the format the case asks for. Each is
+/// also played in a <see cref="PlaySession"/>, whose main window must hold the text the
+/// recording shows (see <see cref="SessionTranscripts"/>).
 /// </para>
 /// </summary>
 public sealed class PlayCases
@@ -87,11 +89,14 @@ public sealed class PlayCases
     public void ZMachineMatchesReference(string name)
     {
         if (name.Length == 0) return;
-        var (expected, actual) = PlayZMachine(name);
+        var (expected, actual, story, script, build) = PlayZMachine(name);
         Assert.Equal(expected, actual);
+
+        // The same story played in a session (see PlaySession) prints the same text
+        SessionTranscripts.AssertMatches(name, expected, story, script, build, FixedTime);
     }
 
-    private static (string Expected, string Actual) PlayZMachine(string name)
+    private static (string Expected, string Actual, byte[] Story, byte[] Script, string Build) PlayZMachine(string name)
     {
         var cut = name.IndexOf('/', StringComparison.Ordinal);
         var set = name[..(cut - "-fmt".Length)];
@@ -100,7 +105,7 @@ public sealed class PlayCases
         var scriptName = expected.Split('\n')[1]["--- script ".Length..];
         var directory = set == "basic" ? "Test Basic" : "Test Cases";
 
-        var (_, _, auto) = CompileCases.Run(name);
+        var (_, _, auto) = CompileCases.Run(name, "quiddity-plays");
         Assert.NotNull(auto);
         var build = Path.GetDirectoryName(auto)!;
         var story = Path.Combine(build, "output.z8");
@@ -113,15 +118,17 @@ public sealed class PlayCases
         // The reference ran with C's time() fixed at 2025-01-01 00:00:00 UTC, which seeds
         // the random numbers, and with its standard error captured along with its output.
         var output = new MemoryStream();
+        var storyBytes = File.ReadAllBytes(story);
+        var scriptBytes = File.ReadAllBytes(script);
         var code = TerminalRunner.Run(
-            File.ReadAllBytes(story),
-            new MemoryStream(File.ReadAllBytes(script)),
+            storyBytes,
+            new MemoryStream(scriptBytes),
             output,
             output,
             new TerminalOptions { Width = 1000, Clock = () => FixedTime, WorkingDirectory = build });
         var actual = "--- vm Z\n--- script " + scriptName + "\n" + Encoding.Latin1.GetString(output.ToArray()) +
                      "\n--- exit " + code + "\n";
-        return (expected, actual);
+        return (expected, actual, storyBytes, scriptBytes, build);
     }
 
     private static (string Expected, string Actual) Play(string name)
@@ -133,7 +140,7 @@ public sealed class PlayCases
         var scriptName = expected.Split('\n')[1]["--- script ".Length..];
         var directory = set == "basic" ? "Test Basic" : "Test Cases";
 
-        var (_, _, auto) = CompileCases.Run(set + "/" + caseName);
+        var (_, _, auto) = CompileCases.Run(set + "/" + caseName, "quiddity-plays");
         Assert.NotNull(auto);
         var build = Path.GetDirectoryName(auto)!;
         Assert.True(File.Exists(Path.Combine(build, "output.ulx")), "Inform 6 made no story file");

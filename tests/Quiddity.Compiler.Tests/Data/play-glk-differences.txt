@@ -1,0 +1,4 @@
+# Glulx play cases whose transcript on GlkLibrary, with the transformations of
+# GlkLibraryPlayCases, still differs from CheapGlk's, with the reason: "SET/NAME: reason".
+basic/BIP-GlkSupport-G: the story prints Glk's gestalt answers; the library supports hyperlinks, line input echo suppression and line terminators, which CheapGlk does not, and reports no system clock, since the dispatch layer has no date and time functions (CheapGlk claims the clock anyway); every other line is the same
+basic/BIP-Gestalts-G: as BIP-GlkSupport-G: hyperlinks, line input echo suppression and line terminators supported, the system clock not; every other line is the same

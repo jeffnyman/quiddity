@@ -110,6 +110,24 @@ foreach (var problem in compiled.Problems)
 
 `Compile` and `Build` also take an `IProgress<CompilationProgress>`, told the compiler's percentage and stage as upstream's progress bar shows them, and a `CancellationToken`. The results carry the story's index, its HTML pages and `Headings.xml` by path (unless `CompilationOptions.Index` is turned off, which makes compiling quicker). `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions as the Inform apps do, each first reporting what it would do, and then, once confirmed, doing it.
 
+A story file can be played with Quiddity's interpreter, Ephemeris, as an IDE's play pane or Skein plays it. `PlaySession` runs the story on a thread of its own until it waits for input, ends, or runs past an instruction budget; each pause carries what the story did as records (text printed with its style, windows arranged, the status line drawn into a grid), in one window model for both virtual machines, and the input it waits for:
+
+```csharp
+var z = new CompilationContext(new CompilationOptions { Format = StoryFormat.ZMachine })
+    .Build(Story.FromProject("Hello.inform"));
+
+using var session = PlaySession.Open(z, new PlayOptions { RandomSeed = 1 });
+var pause = await session.RunAsync();
+Console.Write(pause.MainWindowText());   // the opening text, ending with the prompt
+
+session.SendLine("take beaker");
+pause = await session.RunAsync();        // "take beaker\nTaken.\n\n>"
+
+var turns = await PlaySession.ReplayAsync(z.StoryFile!, ["take beaker", "inventory"]);   // as a Skein replays
+```
+
+Glulx and Z-machine stories, and their Blorbs, can be played. A Glulx story has Glk's whole window model (buffer, grid, graphics and blank windows), with timers, hyperlinks, clicks, pictures and sounds reported as events and answered by the program (`SendTimer`, `SendHyperlink`, `SendClick`, `SendSoundEnded` and so on). Answering input the story did not ask for throws; `RunAsync` takes a `CancellationToken`, and disposing of the session stops the story.
+
 A story is a project on disk or source text alone. The package brings Inform's resources, with the kits compiled for both virtual machines, and copies them beside the program as `Internal` when it is built or published; `CompilationOptions.InternalDirectory` can name another copy. (A project in this repository gets the resources by setting the MSBuild property `QuiddityInstallsResources` to `true`, as `quiddity-inbuild` does.) A context can be used from several threads at once, and each run can have its own `WorkingDirectory`. A program which compiles again and again, such as an editor, compiles about a fifth quicker with server garbage collection (`<ServerGarbageCollection>true</ServerGarbageCollection>` in its project file).
 
 `tools/pack-nuget.sh` makes the package, and `tools/test-nuget.sh` tests it as a program using it would. The release workflow does both, and on a version tag publishes the package to nuget.org.

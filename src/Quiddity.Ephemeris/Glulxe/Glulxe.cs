@@ -29,6 +29,19 @@ public sealed partial class Glulxe
         Glk = glk;
     }
 
+    /// <summary>
+    /// Called before each instruction is carried out, as a host may need to (Quiddity's own,
+    /// not upstream's): to count instructions, or to stop the story by throwing. Null, the
+    /// default, calls nothing.
+    /// </summary>
+    public Action? Ticked { get; set; }
+
+    /// <summary>
+    /// Whether the story ended by finishing (as with <c>@quit</c>), rather than with a fatal
+    /// error: <c>vm_exited_cleanly</c>, read by a host (Quiddity's own, not upstream's).
+    /// </summary>
+    public bool ExitedCleanly => VmExitedCleanly != 0;
+
     // glulxe.h: "Some useful globals" (defined in main.c, vm.c, exec.c and others).
 
     internal int VmExitedCleanly;

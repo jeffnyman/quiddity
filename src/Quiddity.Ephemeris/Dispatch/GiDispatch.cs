@@ -460,6 +460,9 @@ public sealed class GiDispatch
                 str.DispRock = glk.GliRegisterObj(str, gidisp_Class_Stream);
             for (GlkFileRef? fref = glk.FilerefIterate(null, Ptr<uint>.Null); fref is not null; fref = glk.FilerefIterate(fref, Ptr<uint>.Null))
                 fref.DispRock = glk.GliRegisterObj(fref, gidisp_Class_Fileref);
+            // (CheapGlk has no sound channels; a library that has them registers them too.)
+            for (GlkSoundChannel? chan = glk.SchannelIterate(null, Ptr<uint>.Null); chan is not null; chan = glk.SchannelIterate(chan, Ptr<uint>.Null))
+                chan.DispRock = glk.GliRegisterObj(chan, gidisp_Class_Schannel);
         }
     }
 
@@ -471,8 +474,9 @@ public sealed class GiDispatch
     }
 
     /// <summary>
-    /// <c>gidispatch_get_objrock</c>: the rock of a window, stream or fileref. CheapGlk keeps
-    /// no rock for any other class (it has no sound channels), and returns a zero rock.
+    /// <c>gidispatch_get_objrock</c>: the rock of a window, stream, fileref or sound channel.
+    /// (CheapGlk's version knows no sound channels, since it never makes one; a library that
+    /// makes them keeps their rocks as it keeps the others.)
     /// </summary>
     public DispatchRock GidispatchGetObjrock(object obj, uint objclass)
     {
@@ -481,6 +485,7 @@ public sealed class GiDispatch
             case gidisp_Class_Window:
             case gidisp_Class_Stream:
             case gidisp_Class_Fileref:
+            case gidisp_Class_Schannel:
                 return ((GlkObject)obj).DispRock;
             default:
                 return default;
