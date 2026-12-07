@@ -124,9 +124,12 @@ session.SendLine("take beaker");
 pause = await session.RunAsync();        // "take beaker\nTaken.\n\n>"
 
 var turns = await PlaySession.ReplayAsync(z.StoryFile!, ["take beaker", "inventory"]);   // as a Skein replays
+
+var snapshot = session.Snapshot();                       // where the story waits now
+using var branch = await PlaySession.RestoreAsync(snapshot);   // a new session there
 ```
 
-Glulx and Z-machine stories, and their Blorbs, can be played. A Glulx story has Glk's whole window model (buffer, grid, graphics and blank windows), with timers, hyperlinks, clicks, pictures and sounds reported as events and answered by the program (`SendTimer`, `SendHyperlink`, `SendClick`, `SendSoundEnded` and so on). Answering input the story did not ask for throws; `RunAsync` takes a `CancellationToken`, and disposing of the session stops the story.
+Glulx and Z-machine stories, and their Blorbs, can be played. A Glulx story has Glk's whole window model (buffer, grid, graphics and blank windows), with timers, hyperlinks, clicks, pictures and sounds reported as events and answered by the program (`SendTimer`, `SendHyperlink`, `SendClick`, `SendSoundEnded` and so on). Answering input the story did not ask for throws; `RunAsync` takes a `CancellationToken`, and disposing of the session stops the story. A snapshot of a session waiting for input can be restored to a new, independent session at the same point, as a Skein returns to a point in a thread of commands; it is restored by replaying the story's input from its beginning, which plays the same way because a session's random numbers are always seeded.
 
 A story is a project on disk or source text alone. The package brings Inform's resources, with the kits compiled for both virtual machines, and copies them beside the program as `Internal` when it is built or published; `CompilationOptions.InternalDirectory` can name another copy. (A project in this repository gets the resources by setting the MSBuild property `QuiddityInstallsResources` to `true`, as `quiddity-inbuild` does.) A context can be used from several threads at once, and each run can have its own `WorkingDirectory`. A program which compiles again and again, such as an editor, compiles about a fifth quicker with server garbage collection (`<ServerGarbageCollection>true</ServerGarbageCollection>` in its project file).
 

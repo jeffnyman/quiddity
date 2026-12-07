@@ -86,6 +86,22 @@ public sealed record LineRequest(int Window, int MaxLength, string InitialText) 
     /// <see cref="PlaySession.SendLine(string, SpecialKey, int?)"/>: none, unless the story asks.
     /// </summary>
     public IReadOnlyList<SpecialKey> Terminators { get; init; } = [];
+
+    /// <summary>Whether two requests are the same, comparing their <see cref="Terminators"/> key by key.</summary>
+    public bool Equals(LineRequest? other) =>
+        other is not null && Window == other.Window && MaxLength == other.MaxLength
+        && InitialText == other.InitialText && Terminators.SequenceEqual(other.Terminators);
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(Window);
+        hash.Add(MaxLength);
+        hash.Add(InitialText);
+        foreach (var key in Terminators) hash.Add(key);
+        return hash.ToHashCode();
+    }
 }
 
 /// <summary>A single key, pressed in a window: answered by <see cref="PlaySession.SendKey(int, int?)"/>.</summary>

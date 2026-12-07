@@ -1,5 +1,6 @@
 // Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
 
+using System.Security.Cryptography;
 using System.Text;
 
 namespace Quiddity;
@@ -59,9 +60,14 @@ public sealed class PlaySession : IDisposable
     private int? mainWindow;
     private readonly Dictionary<int, WindowKind> openWindows = [];
     private readonly HashSet<int> channels = [];
+    private readonly byte[] file;
 
-    private PlaySession(StoryFile story, PlayOptions options)
+    /// <summary>The answers the story has taken so far, in order: what a snapshot replays.</summary>
+    private readonly List<SessionAnswer> history = [];
+
+    private PlaySession(byte[] bytes, StoryFile story, PlayOptions options)
     {
+        file = bytes;
         Format = story.Format;
         Story = story.Executable;
         if (story.Blorb is { } blorb) Blorb = blorb;
@@ -90,7 +96,11 @@ public sealed class PlaySession : IDisposable
             throw new ArgumentOutOfRangeException(nameof(options), "The instruction budget must be at least 1.");
 
         var file = StoryFile.Read(story);
-        var session = new PlaySession(file, options);
+        // A session is seeded even when no seed is given, so that it plays the same way when
+        // a snapshot replays it; a Glulx story given a fixed time is seeded from that instead
+        if (options.RandomSeed is null && !(file.Format == StoryFormat.Glulx && options.FixedTime is not null))
+            options = options with { RandomSeed = RandomNumberGenerator.GetInt32(2, int.MaxValue) };
+        var session = new PlaySession(story, file, options);
         session.engine = file.Format switch
         {
             StoryFormat.ZMachine => new ZMachineEngine(session, file.Executable, options),
@@ -459,6 +469,98 @@ public sealed class PlaySession : IDisposable
         return await session.PlayCommandsAsync(commands, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// Takes a snapshot of the story where it waits for input, which
+    /// <see cref="RestoreAsync"/> can later open a new session at: as a Skein returns to a
+    /// point in a thread of commands. The snapshot holds the story and everything the story
+    /// has been given (its options, and every answer to its input, in order), and is
+    /// restored by playing the story again from its beginning with the same answers, which
+    /// gives the same story, since a session's random numbers are seeded (see
+    /// <see cref="PlayOptions.RandomSeed"/>). A Glulx story that reads the clock plays the
+    /// same way only if it is given <see cref="PlayOptions.FixedTime"/>.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">
+    /// The story is not waiting for input, or the pause has already been answered.
+    /// </exception>
+    public SessionSnapshot Snapshot()
+    {
+        lock (gate)
+        {
+            EnsureAwaitingInput();
+            return new SessionSnapshot(file, Options, [.. history], lastPause!);
+        }
+    }
+
+    /// <summary>
+    /// Opens a new session at a snapshot: plays its story from the beginning with the
+    /// answers the snapshot holds, and returns the session waiting for input where the
+    /// snapshot was taken, its <see cref="LastPause"/> the pause it waits at. The session is
+    /// independent of the one the snapshot was taken from, and can be played on differently.
+    /// </summary>
+    /// <param name="snapshot">The snapshot.</param>
+    /// <param name="cancellationToken">Cancels the restore, and the new session is then disposed of.</param>
+    /// <exception cref="InvalidOperationException">
+    /// The story did not play the same way again (for example, a Glulx story read the
+    /// clock and was not given <see cref="PlayOptions.FixedTime"/>).
+    /// </exception>
+    public static async Task<PlaySession> RestoreAsync(SessionSnapshot snapshot, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        var session = Open(snapshot.File, snapshot.Options);
+        try
+        {
+            var pause = await session.RunToInputAsync(cancellationToken).ConfigureAwait(false);
+            foreach (var given in snapshot.Answers)
+            {
+                if (pause.Reason != PauseReason.AwaitingInput) throw Diverged();
+                lock (session.gate) session.answer = Rebind(given, pause.Requests) ?? throw Diverged();
+                pause = await session.RunToInputAsync(cancellationToken).ConfigureAwait(false);
+            }
+            if (pause.Reason != PauseReason.AwaitingInput || !SameRequests(pause.Requests, snapshot.Pause.Requests))
+                throw Diverged();
+            return session;
+        }
+        catch
+        {
+            session.Dispose();
+            throw;
+        }
+    }
+
+    /// <summary>Runs the story to its next pause that is not for its instruction budget.</summary>
+    private async Task<SessionPause> RunToInputAsync(CancellationToken cancellationToken)
+    {
+        var pause = await RunAsync(cancellationToken).ConfigureAwait(false);
+        while (pause.Reason == PauseReason.BudgetExceeded)
+            pause = await RunAsync(cancellationToken).ConfigureAwait(false);
+        return pause;
+    }
+
+    private static InvalidOperationException Diverged() =>
+        new("The story did not play the same way again, so the snapshot cannot be restored.");
+
+    /// <summary>
+    /// An answer given to a pause, made an answer to the same request of the pause of a
+    /// replay; or null if the replay's pause has no such request.
+    /// </summary>
+    private static SessionAnswer? Rebind(SessionAnswer given, IReadOnlyList<InputRequest> requests)
+    {
+        T? Same<T>(T old) where T : InputRequest =>
+            requests.OfType<T>().FirstOrDefault(r => r == old);
+        return given switch
+        {
+            LineAnswer a => Same(a.Request) is { } r ? a with { Request = r } : null,
+            KeyAnswer a => Same(a.Request) is { } r ? a with { Request = r } : null,
+            HyperlinkAnswer a => Same(a.Request) is { } r ? a with { Request = r } : null,
+            ClickAnswer a => Same(a.Request) is { } r ? a with { Request = r } : null,
+            FileNameAnswer a => Same(a.Request) is { } r ? a with { Request = r } : null,
+            _ => given,
+        };
+    }
+
+    private static bool SameRequests(IReadOnlyList<InputRequest> a, IReadOnlyList<InputRequest> b) =>
+        a.SequenceEqual(b);
+
     /// <summary>Stops the story, wherever it is, and frees what the session holds.</summary>
     public void Dispose()
     {
@@ -636,6 +738,7 @@ public sealed class PlaySession : IDisposable
         {
             given = answer!;
             answer = null;
+            history.Add(given);
         }
         budgetUsed = 0;
         return given;
