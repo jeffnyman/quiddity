@@ -200,6 +200,25 @@ public sealed class LanguageServerTests : IDisposable
                 && ((string?)e["text"])!.Contains("Taken.", StringComparison.Ordinal));
 
             client.Request("quiddity/play/close", new JsonObject { ["session"] = session });
+
+            // A thread replayed, by itself and before play goes on
+            var turns = client.Request("quiddity/replay", new JsonObject
+            {
+                ["storyFile"] = storyFile,
+                ["commands"] = new JsonArray("take ball", "i"),
+            })!["turns"]!.AsArray();
+            Assert.Equal(3, turns.Count);
+            Assert.Null((string?)turns[0]!["command"]);
+            Assert.StartsWith("take ball\nTaken.", (string?)turns[1]!["transcript"], StringComparison.Ordinal);
+            var replayed = client.Request("quiddity/play/open", new JsonObject
+            {
+                ["storyFile"] = storyFile,
+                ["fixed"] = true,
+                ["commands"] = new JsonArray("take ball", "i"),
+            })!;
+            Assert.Equal((string?)turns[2]!["transcript"], (string?)replayed["turns"]![2]!["transcript"]);
+            Assert.Equal("AwaitingInput", (string?)replayed["pause"]!["reason"]);
+            client.Request("quiddity/play/close", new JsonObject { ["session"] = (int)replayed["session"]! });
             Assert.Equal(-32603, (int)client.RequestError("quiddity/play/send", new JsonObject
             {
                 ["session"] = session,

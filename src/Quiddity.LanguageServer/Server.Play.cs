@@ -38,14 +38,24 @@ internal sealed partial class Server
     /// story is run until it waits for input, and the result gives the <c>session</c>, the
     /// <c>format</c>, <c>glulx</c> or <c>zmachine</c>, and the <c>pause</c>: what the story
     /// did, and the input it waits for (see <see cref="SessionPause"/>, as JSON).
+    /// <para>
+    /// Given <c>fixed</c>, the story's clock and random numbers are fixed, as for testing, so
+    /// that it plays the same way every time, as a Skein needs. Given <c>commands</c>, it
+    /// plays them first, as a Skein replays a thread, and the result also gives the
+    /// <c>turns</c>, the <c>command</c> and <c>transcript</c> of each, the opening first, with
+    /// no command; the pause then holds what the story did in all of them.
+    /// </para>
     /// </summary>
     private void OpenPlay(JsonNode? id, JsonObject? parameters)
     {
         var storyFile = (string?)parameters?["storyFile"] ?? throw new InvalidDataException("No storyFile.");
         var path = Path.GetFullPath(storyFile);
+        var isFixed = (bool?)parameters?["fixed"] ?? false;
+        var commands = (parameters?["commands"] as JsonArray)?.Select(c => (string?)c ?? "").ToList();
         var options = new PlayOptions
         {
-            RandomSeed = (int?)parameters?["seed"],
+            FixedTime = isFixed ? TestTime : null,
+            RandomSeed = (int?)parameters?["seed"] ?? (isFixed ? 1 : null),
             Width = (int?)parameters?["width"] ?? 80,
             Height = (int?)parameters?["height"] ?? 24,
             WorkingDirectory = Path.GetDirectoryName(path),
@@ -65,10 +75,23 @@ internal sealed partial class Server
             plays[number] = play;
         }
         Log(4, $"Playing {path} as session {number}");
-        RunTurn(id, play, null, result =>
+        RunTurn(id, play, async (s, token) =>
         {
+            JsonObject result;
+            if (commands is null)
+            {
+                result = new JsonObject { ["pause"] = PauseJson(await s.RunAsync(token).ConfigureAwait(false)) };
+            }
+            else
+            {
+                var turns = await s.PlayCommandsAsync(commands, token).ConfigureAwait(false);
+                var last = turns[^1].Pause;
+                var all = last with { Events = [.. turns.SelectMany(t => t.Pause.Events)] };
+                result = new JsonObject { ["pause"] = PauseJson(all), ["turns"] = TurnsJson(turns) };
+            }
             result["session"] = number;
             result["format"] = session.Format == StoryFormat.ZMachine ? "zmachine" : "glulx";
+            return result;
         });
     }
 
@@ -101,7 +124,11 @@ internal sealed partial class Server
             "continue" => RunOn,
             var kind => throw new InvalidDataException($"No such input: {kind}."),
         };
-        RunTurn(id, play, answer, null);
+        RunTurn(id, play, async (s, token) =>
+        {
+            answer(s);
+            return new JsonObject { ["pause"] = PauseJson(await s.RunAsync(token).ConfigureAwait(false)) };
+        });
     }
 
     /// <summary><c>quiddity/play/close</c>: stops playing a story. Its param is <c>session</c>.</summary>
@@ -124,11 +151,10 @@ internal sealed partial class Server
     }
 
     /// <summary>
-    /// Answers a story's pause, if there is an answer, and runs it on until it waits again,
-    /// answering the request with the pause. A turn can be cancelled, which interrupts the
-    /// story where it is; <c>continue</c> runs it on.
+    /// Plays a turn of a story, one at a time, answering the request with what it gives. A
+    /// turn can be cancelled, which interrupts the story where it is; <c>continue</c> runs it on.
     /// </summary>
-    private void RunTurn(JsonNode? id, Play play, Action<PlaySession>? answer, Action<JsonObject>? complete)
+    private void RunTurn(JsonNode? id, Play play, Func<PlaySession, CancellationToken, Task<JsonObject>> turn)
     {
         var cancellation = Pending(id);
         _ = Task.Run(async () =>
@@ -136,11 +162,7 @@ internal sealed partial class Server
             await play.Turn.WaitAsync().ConfigureAwait(false);
             try
             {
-                answer?.Invoke(play.Session);
-                var pause = await play.Session.RunAsync(cancellation.Token).ConfigureAwait(false);
-                var result = new JsonObject { ["pause"] = PauseJson(pause) };
-                complete?.Invoke(result);
-                connection.Respond(id, result);
+                connection.Respond(id, await turn(play.Session, cancellation.Token).ConfigureAwait(false));
             }
             catch (OperationCanceledException)
             {
@@ -166,6 +188,57 @@ internal sealed partial class Server
         json.Remove("timer");
         json["timerMilliseconds"] = pause.Timer is { } timer ? (long)timer.TotalMilliseconds : null;
         return json;
+    }
+
+    /// <summary>The turns a story played, as <c>command</c> (null for the opening) and <c>transcript</c>.</summary>
+    private static JsonArray TurnsJson(IReadOnlyList<SessionTurn> turns)
+    {
+        var json = new JsonArray();
+        foreach (var turn in turns)
+            json.Add((JsonNode)new JsonObject
+            {
+                ["command"] = turn.Command,
+                ["transcript"] = turn.Pause.MainWindowText(),
+                ["ended"] = turn.Pause.Reason == PauseReason.Ended,
+            });
+        return json;
+    }
+
+    /// <summary>
+    /// <c>quiddity/replay</c>: plays a thread of commands from a story's start, with its clock
+    /// and random numbers fixed, as a Skein replays a thread, in a session of its own. Its
+    /// params are <c>storyFile</c> and <c>commands</c>; the result gives the <c>turns</c>, as
+    /// <c>quiddity/play/open</c> does. It can be cancelled.
+    /// </summary>
+    private void StartReplay(JsonNode? id, JsonObject? parameters)
+    {
+        var storyFile = Path.GetFullPath((string?)parameters?["storyFile"] ?? throw new InvalidDataException("No storyFile."));
+        var commands = (parameters?["commands"] as JsonArray ?? throw new InvalidDataException("No commands."))
+            .Select(c => (string?)c ?? "").ToList();
+        var cancellation = Pending(id);
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                var turns = await PlaySession.ReplayAsync(await File.ReadAllBytesAsync(storyFile, cancellation.Token).ConfigureAwait(false),
+                    commands, new PlayOptions { FixedTime = TestTime, RandomSeed = 1, WorkingDirectory = Path.GetDirectoryName(storyFile) },
+                    cancellation.Token).ConfigureAwait(false);
+                connection.Respond(id, new JsonObject { ["turns"] = TurnsJson(turns) });
+            }
+            catch (OperationCanceledException)
+            {
+                connection.RespondWithError(id, RequestCancelled, "The replay was cancelled.");
+            }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                connection.RespondWithError(id, InternalError, e.Message);
+            }
+            finally
+            {
+                Finished(id);
+                cancellation.Dispose();
+            }
+        });
     }
 
     private void ClosePlays()
