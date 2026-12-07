@@ -1,0 +1,216 @@
+/* The Skein panel: a tree drawn top down, with lines joining each node to its children. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-editor-background);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+#toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--vscode-panel-border, transparent);
+}
+.key {
+  color: var(--vscode-descriptionForeground);
+}
+button {
+  color: var(--vscode-button-foreground);
+  background-color: var(--vscode-button-background);
+  border: none;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+#tree {
+  flex: 1 1 0;
+  overflow: auto;
+  padding: 12px;
+}
+#details {
+  flex: 0 0 40%;
+  overflow: auto;
+  border-top: 1px solid var(--vscode-panel-border, currentColor);
+  padding: 8px 12px;
+}
+#details .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#details .actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#details .columns {
+  display: flex;
+  gap: 12px;
+}
+.transcript {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.transcript h3 {
+  margin: 8px 0 4px;
+  font-size: 1em;
+}
+.transcript pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--vscode-editor-font-family, monospace);
+  padding: 6px;
+  background-color: var(--vscode-textCodeBlock-background, transparent);
+}
+.transcript.differs pre {
+  outline: 1px solid var(--vscode-errorForeground);
+}
+
+/* The tree: each list a row of children, joined to their parent above */
+ul.tree,
+ul.tree ul {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 16px 0 0;
+  position: relative;
+}
+ul.tree {
+  padding-top: 0;
+  width: max-content;
+  min-width: 100%;
+}
+ul.tree li {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 16px 6px 0;
+}
+ul.tree > li {
+  padding-top: 0;
+}
+/* The line across from the first child to the last, and up from each */
+ul.tree li::before,
+ul.tree li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 16px;
+  border-top: 1px solid var(--vscode-descriptionForeground);
+}
+ul.tree li::before {
+  right: 50%;
+}
+ul.tree li::after {
+  left: 50%;
+  border-left: 1px solid var(--vscode-descriptionForeground);
+}
+ul.tree li:only-child::before,
+ul.tree li:only-child::after {
+  border-top: none;
+}
+ul.tree li:first-child::before,
+ul.tree li:last-child::after {
+  border-top: none;
+}
+ul.tree li:last-child::before {
+  border-right: 1px solid var(--vscode-descriptionForeground);
+}
+ul.tree li:last-child::before,
+ul.tree li:first-child::after {
+  border-radius: 0;
+}
+ul.tree > li::before,
+ul.tree > li::after {
+  display: none;
+}
+/* The line down from a parent to its row of children */
+ul.tree ul::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 16px;
+  border-left: 1px solid var(--vscode-descriptionForeground);
+}
+
+.node {
+  border: 1px solid var(--vscode-panel-border, var(--vscode-descriptionForeground));
+  border-left-width: 4px;
+  border-radius: 4px;
+  padding: 3px 8px;
+  max-width: 16em;
+  cursor: pointer;
+  background-color: var(--vscode-editorWidget-background, transparent);
+  text-align: center;
+}
+.node .command {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.node .label {
+  font-size: 0.85em;
+  font-style: italic;
+  color: var(--vscode-descriptionForeground);
+}
+.node.current {
+  font-weight: bold;
+  box-shadow: 0 0 0 2px var(--vscode-focusBorder);
+}
+.node.chosen {
+  background-color: var(--vscode-list-activeSelectionBackground);
+  color: var(--vscode-list-activeSelectionForeground);
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.node.matches,
+.dot.matches {
+  border-left-color: var(--vscode-testing-iconPassed, green);
+}
+.dot.matches {
+  background-color: var(--vscode-testing-iconPassed, green);
+}
+.node.differs,
+.dot.differs {
+  border-left-color: var(--vscode-testing-iconFailed, red);
+}
+.dot.differs {
+  background-color: var(--vscode-testing-iconFailed, red);
+}
+.node.unblessed {
+  border-left-color: var(--vscode-editorWarning-foreground, orange);
+}
+.dot.unblessed {
+  background-color: var(--vscode-editorWarning-foreground, orange);
+}
+.node.unplayed {
+  border-left-color: var(--vscode-disabledForeground, gray);
+  opacity: 0.7;
+}
+.dot.unplayed {
+  background-color: var(--vscode-disabledForeground, gray);
+}

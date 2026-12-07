@@ -18,7 +18,8 @@ import {
   registerExtensions,
 } from "./extensions/viewer";
 import { registerIndex } from "./index/viewer";
-import { Player, playStoryFile, registerPlayer } from "./play/player";
+import { playAll, projectSkein, registerSkein } from "./skein/view";
+import { Player, play, playStoryFile, registerPlayer } from "./play/player";
 import {
   onServerRunning,
   registerLanguageServer,
@@ -50,6 +51,15 @@ export interface QuiddityApi {
   play(storyFile: string): Promise<Player>;
   /** Run tests of a project, its "Test ... with" scripts, by name. */
   runTests(project: string, names: string[]): Promise<TestsResult | undefined>;
+  /** Build a project, and play it, recording the play in its Skein; from the end of a thread, if given. */
+  playProject(
+    project: string,
+    commands?: string[],
+  ): Promise<Player | undefined>;
+  /** A project's Skein, and the node being played. */
+  skein(project: string): ReturnType<typeof projectSkein>;
+  /** Play every thread of a project's Skein again. */
+  playAll(project: string): ReturnType<typeof playAll>;
 }
 
 export function activate(context: vscode.ExtensionContext): QuiddityApi {
@@ -84,6 +94,7 @@ export function activate(context: vscode.ExtensionContext): QuiddityApi {
   registerExtensions(context);
   registerPlayer(context);
   registerTesting(context);
+  registerSkein(context);
 
   return {
     build,
@@ -92,6 +103,10 @@ export function activate(context: vscode.ExtensionContext): QuiddityApi {
       changeExtension(loadProject(project), action, extension, confirmed),
     play: (storyFile) => playStoryFile(context, storyFile),
     runTests: (project, names) => runProjectTests(project, names),
+    playProject: (project, commands) =>
+      play(context, vscode.Uri.file(project), commands),
+    skein: projectSkein,
+    playAll,
   };
 }
 

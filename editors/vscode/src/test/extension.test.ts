@@ -245,4 +245,45 @@ describe("The Quiddity extension", () => {
     );
     player.panel.dispose();
   });
+
+  it("records play in the Skein, and plays it all again", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    const project = path.join(scratch, "Skein.inform");
+    const source = path.join(project, "Source", "story.ni");
+    fs.mkdirSync(path.dirname(source), { recursive: true });
+    fs.writeFileSync(source, "The Lab is a room. The ball is in the Lab.\n");
+
+    const player = await api.playProject(project);
+    assert.ok(player, "the player");
+    const skein = api.skein(project);
+    assert.match(skein.skein.root.result, /Lab/);
+    const line = player.lastPause!.requests.find((r) => r.request === "line")!;
+    await player.send({ kind: "line", text: "take ball", window: line.window });
+    const take = skein.current;
+    assert.strictEqual(take.command, "take ball");
+    assert.strictEqual(take.result, "Taken.\n\n>");
+    take.expected = take.result;
+    player.panel.dispose();
+
+    // As expected, until the story changes
+    assert.deepStrictEqual(await api.playAll(project), {
+      matches: 1,
+      differs: 0,
+    });
+    fs.writeFileSync(
+      source,
+      'The Lab is a room. The ball is in the Lab.\n\nInstead of taking the ball: say "It is stuck."\n',
+    );
+    assert.deepStrictEqual(await api.playAll(project), {
+      matches: 0,
+      differs: 1,
+    });
+    assert.match(take.result, /It is stuck\./);
+    assert.match(
+      fs.readFileSync(path.join(project, "Skein.skein"), "utf8"),
+      /<command xml:space="preserve">take ball<\/command>/,
+    );
+  });
 });

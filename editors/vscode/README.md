@@ -54,9 +54,21 @@ The story's format, and whether its random numbers are made predictable for test
 
 ## Playing and testing
 
-**Play Project** (the play button beside Build and Release) builds the project and plays it in a panel beside your source, with Quiddity's own interpreter, Ephemeris, which runs in the language server: Glulx, and the Z-machine's versions 5 and 8. Opening a story file (`.ulx`, `.z5`, `.z8`, or a Blorb) plays it too. The story's windows are laid out as it arranges them, in your color theme; the up and down arrows bring back earlier commands; saving and restoring a game ask for the name of a file, kept beside the story file. **Restart Story** starts it again, and **Stop Story** stops a story that runs on without asking for anything.
+**Play Project** (the play button beside Build and Release) builds the project and plays it in a panel beside your source, recording what is played in its Skein (see below), with Quiddity's own interpreter, Ephemeris, which runs in the language server: Glulx, and the Z-machine's versions 5 and 8. Opening a story file (`.ulx`, `.z5`, `.z8`, or a Blorb) plays it too. The story's windows are laid out as it arranges them, in your color theme; the up and down arrows bring back earlier commands; saving and restoring a game ask for the name of a file, kept beside the story file. **Restart Story** starts it again, and **Stop Story** stops a story that runs on without asking for anything.
 
 Each `Test ... with "..."` sentence in a project's source is a test in VS Code's Testing view. Running one builds the project with predictable random numbers and plays the test's commands from the start of the story, as typing `test me` in the Inform apps does, with the clock and the interpreter's random numbers fixed. Its first run records what the story printed as what is expected, in the project's `.materials/Tests` folder; later runs fail, showing the differences, if the story prints anything else. When a change is intended, **Accept Test Output** (on the test in the Testing view) makes the latest output what is expected.
+
+## The Skein
+
+Playing a project with **Play Project** records the play in its Skein, as the Inform apps do: a tree of every command typed, each with what the story said in reply, branching wherever play went a different way. **Quiddity: Open Skein** (beside the Extensions in the title bar) draws it, with the node being played marked. Choose a node to see what it said last beside what it is expected to say, and to:
+
+- **Play to Here**: replay its thread from the start, then play on from there (double-clicking a node does this too);
+- **Bless**: expect what it said last, or **Bless Thread**, for every node up to it;
+- **Label...** it, or **Delete...** it with everything after it.
+
+**Play All** (in the panel, or **Quiddity: Play All of the Skein**) builds the project and plays every thread again, then colors each node: green if it says what was blessed, red if it now says something else, orange if nothing is blessed for it, gray if it has not been played. Replies are compared as the Windows app compares them, ignoring the final prompt and white space at either end when both agree on it.
+
+While recording, the story's clock and random numbers are fixed, so a thread plays the same way every time it is replayed. The Skein is kept in the project's `Skein.skein`, in the format the Inform apps use, so it opens in them too.
 
 ## Outline, folding and snippets
 

@@ -1,0 +1,135 @@
+// The Skein panel: draws a project's Skein as a tree, top down, each node a
+// command (the root, the story's opening), colored by how it stands, with the
+// node being played marked; and, for the node chosen, what it said and what
+// it is expected to say, with what can be done with it.
+(function () {
+  "use strict";
+  const vscode = acquireVsCodeApi();
+  const tree = document.getElementById("tree");
+  const details = document.getElementById("details");
+  let root = null;
+  let chosen = (vscode.getState() || {}).chosen || null;
+
+  function find(node, id) {
+    if (!node) return null;
+    if (node.id === id) return node;
+    for (const child of node.children) {
+      const found = find(child, id);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function act(action, id) {
+    vscode.postMessage({ type: "action", action, id });
+  }
+
+  function button(text, title, action, id) {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.title = title;
+    b.addEventListener("click", () => act(action, id));
+    return b;
+  }
+
+  function draw() {
+    tree.textContent = "";
+    if (!root) return;
+    const list = document.createElement("ul");
+    list.className = "tree";
+    list.appendChild(item(root));
+    tree.appendChild(list);
+    const current = tree.querySelector(".node.current");
+    if (current && !chosen) current.scrollIntoView({ block: "nearest", inline: "center" });
+    drawDetails();
+  }
+
+  function item(node) {
+    const li = document.createElement("li");
+    const box = document.createElement("div");
+    box.className = "node " + node.status + (node.current ? " current" : "") + (node.id === chosen ? " chosen" : "");
+    box.dataset.id = node.id;
+    box.title = node.parent === null ? "" : node.status;
+    if (node.label) {
+      const label = document.createElement("div");
+      label.className = "label";
+      label.textContent = node.label;
+      box.appendChild(label);
+    }
+    const command = document.createElement("div");
+    command.className = "command";
+    command.textContent = node.command;
+    box.appendChild(command);
+    box.addEventListener("click", () => {
+      chosen = node.id;
+      vscode.setState({ chosen });
+      draw();
+    });
+    box.addEventListener("dblclick", () => act("play", node.id));
+    li.appendChild(box);
+    if (node.children.length) {
+      const ul = document.createElement("ul");
+      for (const child of node.children) ul.appendChild(item(child));
+      li.appendChild(ul);
+    }
+    return li;
+  }
+
+  function text(title, body, className) {
+    const section = document.createElement("div");
+    section.className = "transcript " + (className || "");
+    const h = document.createElement("h3");
+    h.textContent = title;
+    const pre = document.createElement("pre");
+    pre.textContent = body;
+    section.appendChild(h);
+    section.appendChild(pre);
+    return section;
+  }
+
+  function drawDetails() {
+    const node = chosen ? find(root, chosen) : null;
+    details.hidden = !node;
+    details.textContent = "";
+    if (!node) return;
+    const head = document.createElement("div");
+    head.className = "head";
+    const title = document.createElement("strong");
+    title.textContent = node.command;
+    head.appendChild(title);
+    const actions = document.createElement("span");
+    actions.className = "actions";
+    actions.appendChild(button("Play to Here", "Play this thread from the start, then play on", "play", node.id));
+    actions.appendChild(button("Bless", "Expect what this node said last", "bless", node.id));
+    actions.appendChild(button("Bless Thread", "Expect what every node to here said last", "blessThread", node.id));
+    actions.appendChild(button("Label...", "Label this node", "label", node.id));
+    if (node !== root) actions.appendChild(button("Delete...", "Delete this node and what follows it", "delete", node.id));
+    head.appendChild(actions);
+    details.appendChild(head);
+    const columns = document.createElement("div");
+    columns.className = "columns";
+    columns.appendChild(text("Latest", node.result || "(not played)", node.status));
+    columns.appendChild(text("Expected", node.expected || "(not blessed)", ""));
+    details.appendChild(columns);
+  }
+
+  // Each node's parent, for the delete button's test
+  function linkParents(node, parent) {
+    node.parent = parent;
+    for (const child of node.children) linkParents(child, node);
+  }
+
+  document.getElementById("playAll").addEventListener("click", () => act("playAll", ""));
+
+  window.addEventListener("message", (event) => {
+    const message = event.data;
+    if (message.type === "skein") {
+      root = message.root;
+      linkParents(root, null);
+      if (chosen && !find(root, chosen)) chosen = null;
+      draw();
+    }
+  });
+
+  vscode.postMessage({ type: "ready" });
+})();

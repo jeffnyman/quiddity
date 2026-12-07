@@ -145,10 +145,11 @@ A story is a project on disk or source text alone. The package brings Inform's r
 - **Building.** The request `quiddity/build` builds or releases a project as `quiddity-inbuild -build` does, in the format and with the testing settings of its `Settings.plist`, sending its progress as it goes; it can be cancelled.
 - **Extensions.** The request `quiddity/extension` installs an extension into a project, or uninstalls or modernises one there, as the Inform apps do: first reporting, as an HTML page, what would be done, and then, once confirmed, doing it.
 - **Playing.** The requests `quiddity/play/open`, `quiddity/play/send` and `quiddity/play/close` play a story file with Ephemeris, a turn at a time, giving what the story did, its windows, text and the input it waits for, as the events of a `PlaySession`, in JSON.
+- **Replaying.** The request `quiddity/replay` plays a thread of commands from a story's start, with its clock and random numbers fixed, giving what it printed after each, as a Skein replays a thread; `quiddity/play/open` can also play a thread before play goes on.
 - **Testing.** The request `quiddity/test` builds a project with predictable random numbers and plays its `Test ... with` scripts, as `test NAME`, giving what the story printed in reply to each.
 - **The manuals.** The request `quiddity/documentation` makes *Writing with Inform* and *The Recipe Book* as HTML pages, as the Inform apps show them, from the manuals' sources installed beside the server (as `Resources`), once, into a folder the editor names.
 
-The editor can pass initialization options: `format` (`glulx`, the default, or `zmachine`), `internalDirectory` and `externalDirectory`. Quiddity's extension for Visual Studio Code, in [`editors/vscode`](editors/vscode), runs it: it builds and releases projects, shows the manuals and a project's Index, installs extensions, plays and tests stories, and adds highlighting, folding and snippets for Inform 7, Inform 6 and Preform.
+The editor can pass initialization options: `format` (`glulx`, the default, or `zmachine`), `internalDirectory` and `externalDirectory`. Quiddity's extension for Visual Studio Code, in [`editors/vscode`](editors/vscode), runs it: it builds and releases projects, shows the manuals and a project's Index, installs extensions, plays and tests stories, keeps a project's Skein, and adds highlighting, folding and snippets for Inform 7, Inform 6 and Preform.
 
 ## Building
 

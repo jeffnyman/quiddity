@@ -1,7 +1,7 @@
 {
   "name": "quiddity",
   "displayName": "Quiddity",
-  "description": "Inform 7 and Inform 6 in VS Code, with Quiddity: highlighting, outlines, folding and snippets; the compiler's problems as you write; building and releasing projects; Inform's manuals and Index; installing extensions; and playing and testing stories.",
+  "description": "Inform 7 and Inform 6 in VS Code, with Quiddity: highlighting, outlines, folding and snippets; the compiler's problems as you write; building and releasing projects; Inform's manuals and Index; installing extensions; and playing and testing stories, with the Skein.",
   "publisher": "jeffnyman",
   "version": "0.3.0",
   "license": "Artistic-2.0",
@@ -238,6 +238,17 @@
         "category": "Quiddity"
       },
       {
+        "command": "quiddity.openSkein",
+        "title": "Open Skein",
+        "category": "Quiddity",
+        "icon": "$(type-hierarchy-sub)"
+      },
+      {
+        "command": "quiddity.playAllSkein",
+        "title": "Play All of the Skein",
+        "category": "Quiddity"
+      },
+      {
         "command": "quiddity.openDocumentation",
         "title": "Open Documentation",
         "category": "Quiddity",
@@ -363,6 +374,11 @@
           "group": "navigation@92"
         },
         {
+          "command": "quiddity.openSkein",
+          "when": "resourceLangId == inform7",
+          "group": "navigation@93"
+        },
+        {
           "command": "quiddity.pageBack",
           "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'",
           "group": "navigation@1"
@@ -422,14 +438,19 @@
           "group": "1_inform@3"
         },
         {
-          "command": "quiddity.openExtensions",
+          "command": "quiddity.openSkein",
           "when": "resourceExtname == .inform",
           "group": "1_inform@4"
         },
         {
+          "command": "quiddity.openExtensions",
+          "when": "resourceExtname == .inform",
+          "group": "1_inform@5"
+        },
+        {
           "command": "quiddity.installExtension",
           "when": "resourceExtname == .i7x || resourceExtname == .i7xd || resourceExtname == .zip",
-          "group": "1_inform@5"
+          "group": "1_inform@6"
         }
       ],
       "commandPalette": [
