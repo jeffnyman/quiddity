@@ -44,8 +44,37 @@ function config() {
   return vscode.workspace.getConfiguration("quiddity");
 }
 
+let starting: Promise<void> | undefined;
+
+/**
+ * The running server, started first if need be; undefined if it cannot be
+ * run, having said why, for the commands which need it.
+ */
+export async function readyServer(): Promise<LanguageClient | undefined> {
+  if (!client?.isRunning()) {
+    await (starting ?? start());
+  }
+  if (client?.isRunning()) {
+    return client;
+  }
+  if (!config().get<boolean>("languageServer.enabled", true)) {
+    void vscode.window.showErrorMessage(
+      "This needs Quiddity's language server, which the quiddity.languageServer.enabled setting turns off.",
+    );
+  } else {
+    warnedMissing = false;
+    void warnMissing();
+  }
+  return undefined;
+}
+
 /** Start the server, unless the settings say not to or there is no program. */
-async function start(): Promise<void> {
+function start(): Promise<void> {
+  starting ??= launch().finally(() => (starting = undefined));
+  return starting;
+}
+
+async function launch(): Promise<void> {
   if (!config().get<boolean>("languageServer.enabled", true)) {
     tell();
     return;

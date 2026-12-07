@@ -1,6 +1,6 @@
 # Quiddity for Visual Studio Code
 
-_Inform 7 and Inform 6 in VS Code, with [Quiddity](https://github.com/jeffnyman/quiddity), a port of the Inform 7 toolchain to C#._
+_Inform 7 and Inform 6 in VS Code, with [Quiddity](https://github.com/jeffnyman/quiddity), a port of the Inform 7 toolchain to C#: write, build and release stories, with the compiler's problems as you write, and Inform's manuals and Index beside your source._
 
 | Language | File extensions | What you get |
 |---|---|---|
@@ -21,15 +21,30 @@ Quiddity's language server, `quiddity-lsp`, compiles your story with Quiddity's 
 - **A story in a project** (`Source/story.ni` in an `.inform` folder) is compiled when you open it and each time you save a file of the project, in the project itself, as the Inform apps compile it.
 - **A story by itself** (a `.ni` file in no project) is compiled from the text in the editor, saved or not, a moment after you stop typing.
 
-`quiddity-lsp` comes with each [Quiddity release](https://github.com/jeffnyman/quiddity/releases/latest), beside `quiddity-inbuild` and Inform's built-in resources. The extension looks for it in the `quiddity.path` setting (the program, or the folder you unpacked a release into), then in a build of the Quiddity repository that your workspace is in, and then on the PATH. **Quiddity: Show Where the Language Server Is** says which it found. Without the server, everything else in the extension still works.
+`quiddity-lsp` comes with each [Quiddity release](https://github.com/jeffnyman/quiddity/releases/latest), beside `quiddity-inbuild` and Inform's built-in resources. The extension looks for it in the `quiddity.path` setting (the program, or the folder you unpacked a release into), then in a build of the Quiddity repository that your workspace is in, and then on the PATH. **Quiddity: Show Where the Language Server Is** says which it found. Without the server, the highlighting, folding, snippets and outlines still work, but building, the manuals and the Index need it.
 
 | Setting | What it does |
 |---|---|
 | `quiddity.path` | Where `quiddity-lsp` is: the program, or its folder |
-| `quiddity.format` | The virtual machine to compile for while you write: `glulx` (the default) or `zmachine` |
+| `quiddity.format` | The virtual machine for a project whose `Settings.plist` does not say, and for a story by itself: `glulx` (the default) or `zmachine` |
 | `quiddity.externalPath` | A folder of your own extensions shared by every project, such as the `Inform` folder in your Documents |
 | `quiddity.internalPath` | Another copy of Inform's built-in resources, in place of the one beside `quiddity-lsp` |
 | `quiddity.languageServer.enabled` | Whether to run the server at all |
+| `quiddity.documentation.colorTheme` | `followTheme` (the default) shows the manuals inverted in a dark theme; `light` keeps them black on white |
+
+## Projects, building and releasing
+
+**Quiddity: New Project...** asks for a title, an author and a folder, and creates `Title.inform` there, with a `Source/story.ni` that compiles straight away.
+
+The run button in the title bar of an Inform 7 file builds its project as the Inform apps' Go does, with the language server, into the project's `Build` folder (`output.ulx`, or `output.z8` for the Z-machine), writing its Index too; beside it, **Release Project** releases it, bound into a Blorb and copied into the project's `.materials/Release` folder, as the apps' Release does. Both are also in the Explorer's menu for an `.inform` folder. Problems go to the Problems panel, and what the tools printed to the "Quiddity Build" output. A build can be cancelled.
+
+The story's format, and whether its random numbers are made predictable for testing, come from the project's `Settings.plist`, as the Inform apps write it; a project without one is built for `quiddity.format`.
+
+## The manuals and the Index
+
+**Quiddity: Open Documentation** (the book in the title bar of an Inform 7 file) opens *Writing with Inform* beside your source, with *The Recipe Book*, the General Index and the indexes of examples under **Go to...** in the panel's title bar, and Back and Forward (Alt+Left and Alt+Right, or the mouse's buttons). Links between pages stay in the panel, and web links open in your browser. An example's paste button pastes its code at the cursor of the Inform source you were last editing. The language server makes the pages the first time they are wanted, from the manuals' sources that come with it, which takes a few seconds; in a dark color theme they are shown inverted, unless `quiddity.documentation.colorTheme` is `light`.
+
+**Quiddity: Open Index** (the tree beside it) shows the Index of the project, as written by its last build: Welcome, Contents, Actions, Kinds, Phrasebook, Rules, Scenes and World, under **Go to...**. It is shown again after each build. Its paste buttons paste into your source, its links to a line of the source open the source there, and its "?" links open the manuals at the section they name.
 
 ## Outline, folding and snippets
 

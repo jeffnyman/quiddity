@@ -5,6 +5,7 @@ import * as path from "node:path";
 import * as vscode from "vscode";
 import { describe, it, before, after } from "mocha";
 import { findProgram } from "../common/program";
+import type { QuiddityApi } from "../extension";
 
 const EXTENSION = "jeffnyman.quiddity";
 
@@ -38,10 +39,13 @@ async function symbolsOf(
 
 describe("The Quiddity extension", () => {
   let scratch: string;
+  let api: QuiddityApi;
 
   before(async () => {
     scratch = fs.mkdtempSync(path.join(os.tmpdir(), "quiddity-vscode-"));
-    await vscode.extensions.getExtension(EXTENSION)?.activate();
+    api = (await vscode.extensions
+      .getExtension<QuiddityApi>(EXTENSION)
+      ?.activate())!;
   });
 
   after(() => {
@@ -111,6 +115,43 @@ describe("The Quiddity extension", () => {
     );
     await vscode.commands.executeCommand(
       "workbench.action.revertAndCloseActiveEditor",
+    );
+  });
+
+  it("builds a project, writing its story file and Index", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    const samples = vscode.workspace.workspaceFolders![0].uri.fsPath;
+    const project = path.join(samples, "Sampler.inform");
+    const result = await api.build(false, vscode.Uri.file(project));
+    assert.ok(result, "a result from the server");
+    assert.ok(result.succeeded, result.output);
+    assert.strictEqual(
+      result.storyFile,
+      path.join(project, "Build", "output.ulx"),
+    );
+    assert.ok(fs.existsSync(result.storyFile!));
+    assert.ok(fs.existsSync(path.join(project, "Index", "Welcome.html")));
+  });
+
+  it("makes the manuals, and opens them", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    const docs = await api.documentation();
+    assert.ok(docs, "the manuals");
+    assert.ok(fs.existsSync(path.join(docs.root, "WI_1_1.html")));
+    assert.ok(fs.existsSync(path.join(docs.imagery, "doc_images")));
+    await vscode.commands.executeCommand("quiddity.openDocumentation");
+    await until("the documentation panel", () =>
+      vscode.window.tabGroups.all
+        .flatMap((g) => g.tabs)
+        .find(
+          (t) =>
+            t.label === "Inform Documentation" ||
+            t.label.startsWith("Writing with Inform"),
+        ),
     );
   });
 });
