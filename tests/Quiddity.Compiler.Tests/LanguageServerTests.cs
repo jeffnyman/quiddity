@@ -87,6 +87,104 @@ public sealed class LanguageServerTests : IDisposable
         });
     }
 
+    /// <summary>A project <c>Lab.inform</c> with the given source and, if given, the Inform apps' settings.</summary>
+    private string MakeProject(string source, string? settings = null)
+    {
+        var project = Path.Combine(directory, "Lab.inform");
+        Directory.CreateDirectory(Path.Combine(project, "Source"));
+        File.WriteAllText(Path.Combine(project, "Source", "story.ni"), source);
+        File.WriteAllText(Path.Combine(project, "uuid.txt"), "12345678-1234-1234-1234-123456789ABC\n");
+        if (settings is not null) File.WriteAllText(Path.Combine(project, "Settings.plist"), settings);
+        return project;
+    }
+
+    private const string ZMachineSettings = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\">\n<dict>\n" +
+        "\t<key>IFOutputSettings</key>\n\t<dict>\n\t\t<key>IFSettingCreateBlorb</key>\n\t\t<false/>\n" +
+        "\t\t<key>IFSettingZCodeVersion</key>\n\t\t<integer>8</integer>\n\t</dict>\n" +
+        "\t<key>IFTestingSettings</key>\n\t<dict>\n\t\t<key>IFSettingNobbleRng</key>\n\t\t<true/>\n\t</dict>\n</dict>\n</plist>\n";
+
+    [Fact]
+    public void ReadsFileUrisAsEditorsWriteThem()
+    {
+        var project = Path.GetFullPath(MakeProject(Fixed));
+        var story = Path.Combine(project, "Source", "story.ni");
+        var plain = new Uri(story).AbsoluteUri;
+        Assert.Equal(story, Places.PathOf(plain));
+        Assert.Equal(project, Places.ProjectOf(Places.PathOf(plain)!));
+        if (OperatingSystem.IsWindows())
+        {
+            // VS Code's form: the drive in lower case, its colon escaped
+            var escaped = "file:///" + char.ToLowerInvariant(story[0]) + "%3A" + plain[("file:///".Length + 2)..];
+            Assert.Equal(story, Places.PathOf(escaped), StringComparer.OrdinalIgnoreCase);
+            Assert.Equal(project, Places.ProjectOf(Places.PathOf(escaped)!), StringComparer.OrdinalIgnoreCase);
+        }
+        Assert.Null(Places.PathOf("untitled:Untitled-1"));
+    }
+
+    [Fact]
+    public void ReadsTheSettingsOfAProject()
+    {
+        Assert.Equal(new ProjectSettings(StoryFormat.ZMachine, false, true), ProjectSettings.Of(MakeProject(Fixed, ZMachineSettings)));
+        File.Delete(Path.Combine(directory, "Lab.inform", "Settings.plist"));
+        Assert.Equal(new ProjectSettings(null, true, false), ProjectSettings.Of(Path.Combine(directory, "Lab.inform")));
+    }
+
+    [Fact]
+    public void BuildsAProjectInTheFormatOfItsSettings()
+    {
+        var project = MakeProject(Fixed, ZMachineSettings);
+        var uri = new Uri(Path.Combine(project, "Source", "story.ni")).AbsoluteUri;
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+            var result = client.Request("quiddity/build", new JsonObject { ["uri"] = uri, ["release"] = false })!;
+            Assert.True((bool)result["succeeded"]!, (string?)result["output"]);
+            Assert.Equal(0, (int)result["problems"]!);
+            var storyFile = (string?)result["storyFile"];
+            Assert.Equal(Path.Combine(Path.GetFullPath(project), "Build", "output.z8"), storyFile);
+            Assert.True(File.Exists(storyFile));
+            Assert.Null((string?)result["blorb"]);
+            Assert.True(File.Exists(Path.Combine(project, "Index", "Welcome.html")));
+            Assert.Contains(client.Received, m => (string?)m["method"] == "quiddity/progress"
+                && (string?)m["params"]!["stage"] == "Translating the source text");
+
+            // A build with problems publishes them, and makes no story file
+            File.WriteAllText(Path.Combine(project, "Source", "story.ni"), Broken);
+            result = client.Request("quiddity/build", new JsonObject { ["uri"] = new Uri(project).AbsoluteUri })!;
+            Assert.False((bool)result["succeeded"]!);
+            Assert.Equal(1, (int)result["problems"]!);
+            Assert.Null((string?)result["storyFile"]);
+            Assert.Single(client.Received.Last(m => (string?)m["method"] == "textDocument/publishDiagnostics"
+                && (string?)m["params"]!["uri"] == uri)["params"]!["diagnostics"]!.AsArray());
+
+            Assert.Equal(-32600, (int)client.RequestError("quiddity/build",
+                new JsonObject { ["uri"] = new Uri(Path.Combine(directory, "lab.ni")).AbsoluteUri })["code"]!);
+            client.ShutDown();
+        });
+    }
+
+    [Fact]
+    public void MakesTheManualsOnce()
+    {
+        Server.ResourcesDirectory = Path.Combine(Staging.RepositoryRoot, "upstream", "resources");
+        var destination = Path.Combine(directory, "Documentation");
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+            var result = client.Request("quiddity/documentation", new JsonObject { ["destination"] = destination })!;
+            Assert.Equal(destination, (string?)result["root"]);
+            Assert.True(File.Exists(Path.Combine(destination, "index.html")));
+            Assert.Contains("inform:/doc_images/", File.ReadAllText(Path.Combine(destination, "WI_1_1.html")), StringComparison.Ordinal);
+            Assert.True(Directory.Exists(Path.Combine((string)result["imagery"]!, "doc_images")));
+
+            // Made already, so not made again
+            var made = File.GetLastWriteTimeUtc(Path.Combine(destination, "WI_1_1.html"));
+            client.Request("quiddity/documentation", new JsonObject { ["destination"] = destination });
+            Assert.Equal(made, File.GetLastWriteTimeUtc(Path.Combine(destination, "WI_1_1.html")));
+            client.ShutDown();
+        });
+    }
+
     [Fact]
     public void CompilesAProjectWhenItIsSaved()
     {

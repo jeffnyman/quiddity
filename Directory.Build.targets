@@ -31,4 +31,31 @@
     <Copy SourceFiles="@(QuiddityGrammar)" SkipUnchangedFiles="true" DestinationFolder="$(PublishDir)$(QuiddityEnglishBundle)" />
   </Target>
 
+  <!--
+    quiddity-lsp (which sets QuiddityInstallsDocumentation) is installed with the sources
+    of the manuals beside it, as Resources: the documentation set (Resources/Documentation),
+    from which it makes the manuals' pages when an editor first asks for them, and the
+    images the manuals and a project's Index show (Resources/Imagery, without the apps'
+    own images).
+  -->
+  <ItemGroup Condition="'$(QuiddityInstallsDocumentation)' == 'true'">
+    <QuiddityDocumentation Include="$(MSBuildThisFileDirectory)upstream/resources/Documentation/**/*" />
+    <QuiddityImagery Include="$(MSBuildThisFileDirectory)upstream/resources/Imagery/**/*"
+                     Exclude="$(MSBuildThisFileDirectory)upstream/resources/Imagery/app_images/**/*" />
+  </ItemGroup>
+
+  <Target Name="QuiddityInstallDocumentation" AfterTargets="Build" Condition="'$(QuiddityInstallsDocumentation)' == 'true'">
+    <Copy SourceFiles="@(QuiddityDocumentation)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityDocumentation->'$(OutDir)Resources/Documentation/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(QuiddityImagery)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityImagery->'$(OutDir)Resources/Imagery/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <Target Name="QuiddityPublishDocumentation" AfterTargets="Publish" Condition="'$(QuiddityInstallsDocumentation)' == 'true'">
+    <Copy SourceFiles="@(QuiddityDocumentation)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityDocumentation->'$(PublishDir)Resources/Documentation/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(QuiddityImagery)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityImagery->'$(PublishDir)Resources/Imagery/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
 </Project>
