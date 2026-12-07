@@ -1,6 +1,7 @@
 import * as path from "node:path";
 import * as vscode from "vscode";
 
+import { reloadExtensions } from "../extensions/viewer";
 import { reloadIndex } from "../index/viewer";
 import { readyServer } from "../server/client";
 import { newProject } from "./newproject";
@@ -151,6 +152,7 @@ export async function build(
 
   out.append(result.output);
   reloadIndex(project.dir);
+  reloadExtensions(project.dir);
   const made = result.blorb ?? result.storyFile;
   if (result.succeeded && made) {
     out.appendLine(`== Done: ${made}`);

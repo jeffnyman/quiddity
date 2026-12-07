@@ -11,6 +11,7 @@ import {
   projectFolderName,
 } from "../compile/project";
 import { documentationPage, sections } from "../docs/viewer";
+import { extensionPage, extensionPages } from "../extensions/viewer";
 
 describe("Projects", () => {
   it("names a project's folder from its title", () => {
@@ -91,6 +92,54 @@ describe("Documentation pages", () => {
       assert.strictEqual(documentationPage(root, "wi_9_9.html"), undefined);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("Extension pages", () => {
+  it("finds the pages the Index, the reports and the pages name", () => {
+    const parent = fs.mkdtempSync(path.join(os.tmpdir(), "quiddity-ext-"));
+    try {
+      const project = path.join(parent, "Lab.inform");
+      const root = extensionPages(project);
+      const locksmith = path.join(root, "Emily Short", "Locksmith-v14");
+      fs.mkdirSync(locksmith, { recursive: true });
+      fs.writeFileSync(path.join(root, "Extensions.html"), "");
+      fs.writeFileSync(path.join(locksmith, "index.html"), "");
+      assert.strictEqual(
+        extensionPage(
+          project,
+          "inform:/Extensions/Reserved/Documentation/Extensions.html",
+        ),
+        "Extensions.html",
+      );
+      assert.strictEqual(
+        extensionPage(
+          project,
+          "inform://Extensions/Documentation/Emily%20Short/Locksmith.html",
+        ),
+        "Emily Short/Locksmith-v14/index.html",
+      );
+      assert.strictEqual(
+        extensionPage(
+          project,
+          path.join(locksmith, "index.html").split(path.sep).join("/"),
+        ),
+        "Emily Short/Locksmith-v14/index.html",
+      );
+      assert.strictEqual(
+        extensionPage(
+          project,
+          "inform://Extensions/Documentation/Emily%20Short/Lockpicks.html",
+        ),
+        undefined,
+      );
+      assert.strictEqual(
+        extensionPage(project, path.join(parent, "elsewhere.html")),
+        undefined,
+      );
+    } finally {
+      fs.rmSync(parent, { recursive: true, force: true });
     }
   });
 });

@@ -11,6 +11,12 @@ import { Documentation, documentation, registerDocs } from "./docs/viewer";
 import { outlineInform6 } from "./inform6/outline";
 import { Inform7FoldingProvider } from "./inform7/folding";
 import { outlineInform7 } from "./inform7/outline";
+import { loadProject } from "./compile/project";
+import {
+  ExtensionResult,
+  changeExtension,
+  registerExtensions,
+} from "./extensions/viewer";
 import { registerIndex } from "./index/viewer";
 import {
   onServerRunning,
@@ -27,6 +33,13 @@ export interface QuiddityApi {
   ): Promise<BuildResult | undefined>;
   /** The manuals, made if they have not been. */
   documentation(): Promise<Documentation | undefined>;
+  /** Install, uninstall or modernise an extension in a project, showing the report. */
+  changeExtension(
+    project: string,
+    action: "install" | "uninstall" | "modernise",
+    extension: string,
+    confirmed?: boolean,
+  ): Promise<ExtensionResult | undefined>;
 }
 
 export function activate(context: vscode.ExtensionContext): QuiddityApi {
@@ -58,8 +71,14 @@ export function activate(context: vscode.ExtensionContext): QuiddityApi {
   context.subscriptions.push(...registerPageCommands());
   registerDocs(context);
   registerIndex(context);
+  registerExtensions(context);
 
-  return { build, documentation };
+  return {
+    build,
+    documentation,
+    changeExtension: (project, action, extension, confirmed) =>
+      changeExtension(loadProject(project), action, extension, confirmed),
+  };
 }
 
 export function deactivate(): Promise<void> {

@@ -5,6 +5,7 @@ import * as vscode from "vscode";
 import { PagePanel, Site } from "../common/pages";
 import { pickProject } from "../compile/commands";
 import { imagery, imageryRewrite, openDocumentationLink } from "../docs/viewer";
+import { openExtensionLink } from "../extensions/viewer";
 
 /**
  * Shows a project's Index, the reports the compiler writes into its Index
@@ -14,7 +15,9 @@ import { imagery, imageryRewrite, openDocumentationLink } from "../docs/viewer";
  * Beyond what the manuals need, the Index uses the apps' own schemes:
  * inform:/doc_images/... and the like for images that come with Inform, not
  * the project; inform:/wi_3_2.html for links into the manuals; and
- * source:story.ni#lineN to show a line of the source. Its scripts navigate
+ * source:story.ni#lineN to show a line of the source; and
+ * inform://Extensions/Documentation/Author/Title.html for an extension's
+ * documentation. Its scripts navigate
  * with window.location and read ?segmentN queries, both seen to by the page
  * panel.
  */
@@ -64,7 +67,9 @@ async function followLink(projectDir: string, href: string) {
     );
     return;
   }
-  // Links to extensions' documentation (inform://Extensions/...) are not yet followed
+  if (await openExtensionLink(projectDir, href)) {
+    return;
+  }
   await openDocumentationLink(href);
 }
 
