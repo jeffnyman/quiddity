@@ -1,0 +1,18 @@
+# Only what the extension needs at run time goes into the VSIX: the bundle in
+# dist/ (which holds the language client), the grammars, configurations,
+# snippets and icons, the manifest, the README and the license.
+.vscode/**
+.vscode-test/**
+.gitignore
+.editorconfig
+.prettierrc
+.vscode-test.mjs
+esbuild.mjs
+eslint.config.mjs
+tsconfig.json
+src/**
+out/**
+samples/**
+node_modules/**
+**/*.ts
+**/*.map

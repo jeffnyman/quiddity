@@ -1,0 +1,19 @@
+# Made by building, testing and packaging the extension
+node_modules/
+dist/
+out/
+.vscode-test/
+*.vsix
+
+# What compiling the sample project writes: only Source/story.ni and uuid.txt are the project
+samples/**/*.inform/Build/
+samples/**/*.inform/Index/
+samples/**/*.inform/.gitignore
+samples/**/*.inform/manifest.plist
+samples/**/*.inform/Metadata.iFiction
+samples/**/*.inform/Release.blurb
+samples/**/*.inform/notes.rtf
+samples/*.materials/
+
+# The settings for developing the extension in VS Code, which the repository otherwise ignores
+!.vscode/

@@ -1,0 +1,116 @@
+import * as assert from "assert";
+import * as fs from "node:fs";
+import * as os from "node:os";
+import * as path from "node:path";
+import * as vscode from "vscode";
+import { describe, it, before, after } from "mocha";
+import { findProgram } from "../common/program";
+
+const EXTENSION = "jeffnyman.quiddity";
+
+/** Waits until a test passes, or the time is up. */
+async function until<T>(
+  what: string,
+  test: () => T | undefined,
+  seconds = 120,
+): Promise<T> {
+  const deadline = Date.now() + seconds * 1000;
+  for (;;) {
+    const value = test();
+    if (value !== undefined) {
+      return value;
+    }
+    if (Date.now() > deadline) {
+      throw new Error(`Gave up waiting for ${what}`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+}
+
+async function symbolsOf(
+  uri: vscode.Uri,
+): Promise<vscode.DocumentSymbol[] | undefined> {
+  return vscode.commands.executeCommand<vscode.DocumentSymbol[]>(
+    "vscode.executeDocumentSymbolProvider",
+    uri,
+  );
+}
+
+describe("The Quiddity extension", () => {
+  let scratch: string;
+
+  before(async () => {
+    scratch = fs.mkdtempSync(path.join(os.tmpdir(), "quiddity-vscode-"));
+    await vscode.extensions.getExtension(EXTENSION)?.activate();
+  });
+
+  after(() => {
+    fs.rmSync(scratch, { recursive: true, force: true });
+  });
+
+  it("knows Inform 7, Inform 6 and Preform files", async () => {
+    const samples = vscode.workspace.workspaceFolders![0].uri;
+    const languages: [string, string][] = [
+      ["sample.ni", "inform7"],
+      ["sample.i7x", "inform7extension"],
+      ["sample.inf", "inform6"],
+      ["sample.i6t", "inform6template"],
+      ["sample.preform", "preform"],
+    ];
+    for (const [file, language] of languages) {
+      const document = await vscode.workspace.openTextDocument(
+        vscode.Uri.joinPath(samples, file),
+      );
+      assert.strictEqual(document.languageId, language, file);
+    }
+  });
+
+  it("outlines Inform 6", async () => {
+    const samples = vscode.workspace.workspaceFolders![0].uri;
+    const symbols = await symbolsOf(vscode.Uri.joinPath(samples, "sample.inf"));
+    assert.ok(symbols && symbols.length > 0, "an outline of sample.inf");
+  });
+
+  it("shows the compiler's problems, and the outline, from quiddity-lsp", async function () {
+    if (!findProgram()) {
+      // Built by the continuous integration before these tests are run
+      this.skip();
+    }
+    const file = path.join(scratch, "lab.ni");
+    fs.writeFileSync(
+      file,
+      '"Lab" by "Tester"\n\nChapter 1 - The Lab\n\nThe Lab is a room.\nThe Lab is a door.\n\n' +
+        'Instead of jumping:\n\tsay "Not here."\n',
+    );
+    const uri = vscode.Uri.file(file);
+    const document = await vscode.workspace.openTextDocument(uri);
+    await vscode.window.showTextDocument(document);
+
+    const problem = await until("the problem", () => {
+      const found = vscode.languages.getDiagnostics(uri);
+      return found.length > 0 ? found : undefined;
+    });
+    assert.strictEqual(problem.length, 1);
+    assert.strictEqual(problem[0].code, "PM_KindsIncompatible");
+    assert.strictEqual(problem[0].range.start.line, 5);
+    assert.strictEqual(problem[0].severity, vscode.DiagnosticSeverity.Error);
+
+    const symbols = await symbolsOf(uri);
+    const chapter = symbols?.find((s) => s.name === "Chapter 1 - The Lab");
+    assert.ok(chapter, "the chapter in the outline");
+    assert.deepStrictEqual(
+      chapter.children.map((c) => [c.name, c.kind]),
+      [["Instead of jumping", vscode.SymbolKind.Event]],
+    );
+
+    // Fixing the text clears the problem, without saving it
+    const editor = vscode.window.activeTextEditor!;
+    await editor.edit((e) => e.delete(new vscode.Range(5, 0, 6, 0)));
+    await until("the problem to clear", () =>
+      vscode.languages.getDiagnostics(uri).length === 0 ? true : undefined,
+    );
+    await vscode.commands.executeCommand(
+      "workbench.action.revertAndCloseActiveEditor",
+    );
+  });
+});
