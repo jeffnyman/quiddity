@@ -18,11 +18,17 @@ import {
   registerExtensions,
 } from "./extensions/viewer";
 import { registerIndex } from "./index/viewer";
+import { Player, playStoryFile, registerPlayer } from "./play/player";
 import {
   onServerRunning,
   registerLanguageServer,
   stopLanguageServer,
 } from "./server/client";
+import {
+  TestsResult,
+  registerTesting,
+  runProjectTests,
+} from "./testing/controller";
 
 /** What the extension offers other code, such as its own tests. */
 export interface QuiddityApi {
@@ -40,6 +46,10 @@ export interface QuiddityApi {
     extension: string,
     confirmed?: boolean,
   ): Promise<ExtensionResult | undefined>;
+  /** Play a story file in a panel. */
+  play(storyFile: string): Promise<Player>;
+  /** Run tests of a project, its "Test ... with" scripts, by name. */
+  runTests(project: string, names: string[]): Promise<TestsResult | undefined>;
 }
 
 export function activate(context: vscode.ExtensionContext): QuiddityApi {
@@ -72,12 +82,16 @@ export function activate(context: vscode.ExtensionContext): QuiddityApi {
   registerDocs(context);
   registerIndex(context);
   registerExtensions(context);
+  registerPlayer(context);
+  registerTesting(context);
 
   return {
     build,
     documentation,
     changeExtension: (project, action, extension, confirmed) =>
       changeExtension(loadProject(project), action, extension, confirmed),
+    play: (storyFile) => playStoryFile(context, storyFile),
+    runTests: (project, names) => runProjectTests(project, names),
   };
 }
 

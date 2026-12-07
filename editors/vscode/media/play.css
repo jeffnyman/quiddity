@@ -1,0 +1,121 @@
+/* The play pane: the story's windows in VS Code's own colors and fonts. */
+:root {
+  --lh: 1.45em;
+  --glh: 1.3em;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  color: var(--vscode-editor-foreground);
+  background-color: var(--vscode-editor-background);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-editor-font-size, 14px);
+}
+#screen {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#notice {
+  flex: 0 0 auto;
+  padding: 4px 12px;
+  color: var(--vscode-descriptionForeground);
+  border-top: 1px solid var(--vscode-panel-border, transparent);
+  font-style: italic;
+}
+.pair {
+  flex: 1 1 0;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.pair.column {
+  flex-direction: column;
+}
+.pair.row {
+  flex-direction: row;
+}
+.fill {
+  flex: 1 1 0;
+}
+.window {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 4px 12px;
+}
+.window.buffer {
+  overflow-y: auto;
+  line-height: var(--lh);
+}
+.window.buffer .text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 46em;
+}
+.window.grid {
+  font-family: var(--vscode-editor-font-family, monospace);
+  line-height: var(--glh);
+  white-space: pre;
+  background-color: var(--vscode-editorWidget-background, transparent);
+}
+.border-bottom {
+  border-bottom: 1px solid var(--vscode-panel-border, currentColor);
+}
+.border-right {
+  border-right: 1px solid var(--vscode-panel-border, currentColor);
+}
+.glk-emphasized,
+.italic {
+  font-style: italic;
+}
+.glk-preformatted,
+.fixed {
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+.glk-header {
+  font-weight: bold;
+  font-size: 1.4em;
+}
+.glk-subheader,
+.bold {
+  font-weight: bold;
+}
+.glk-alert {
+  font-weight: bold;
+  color: var(--vscode-errorForeground);
+}
+.glk-note {
+  font-style: italic;
+}
+.glk-blockquote {
+  display: inline-block;
+  margin-left: 2em;
+}
+.glk-input {
+  font-weight: bold;
+  color: var(--vscode-textLink-foreground);
+}
+.reverse {
+  color: var(--vscode-editor-background);
+  background-color: var(--vscode-editor-foreground);
+}
+.hyperlink {
+  text-decoration: underline;
+  cursor: pointer;
+}
+.input {
+  outline: none;
+  caret-color: var(--vscode-editorCursor-foreground);
+  min-width: 1ch;
+  display: inline-block;
+}

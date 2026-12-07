@@ -12,6 +12,8 @@ import {
 } from "../compile/project";
 import { documentationPage, sections } from "../docs/viewer";
 import { extensionPage, extensionPages } from "../extensions/viewer";
+import { expectedFile, judge } from "../testing/controller";
+import { findTests } from "../testing/tests";
 
 describe("Projects", () => {
   it("names a project's folder from its title", () => {
@@ -138,6 +140,43 @@ describe("Extension pages", () => {
         extensionPage(project, path.join(parent, "elsewhere.html")),
         undefined,
       );
+    } finally {
+      fs.rmSync(parent, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("Tests", () => {
+  it("finds the Test sentences of a story", () => {
+    assert.deepStrictEqual(
+      findTests(
+        'The Lab is a room.\n\nTest me with "look".\n  test Ball with "take ball / i".\nTest nothing.\n',
+      ),
+      [
+        { name: "me", line: 2 },
+        { name: "Ball", line: 3 },
+      ],
+    );
+  });
+
+  it("records a test's first output, and judges later ones by it", () => {
+    const parent = fs.mkdtempSync(path.join(os.tmpdir(), "quiddity-tests-"));
+    try {
+      const project = path.join(parent, "Lab.inform");
+      const file = expectedFile(project, "me");
+      assert.strictEqual(
+        file,
+        path.join(parent, "Lab.materials", "Tests", "me.txt"),
+      );
+      assert.strictEqual(
+        judge(project, "me", "Taken.\r\n").outcome,
+        "recorded",
+      );
+      assert.strictEqual(fs.readFileSync(file, "utf8"), "Taken.\n");
+      assert.strictEqual(judge(project, "me", "Taken.\n").outcome, "passed");
+      const failed = judge(project, "me", "Dropped.\n");
+      assert.strictEqual(failed.outcome, "failed");
+      assert.strictEqual(failed.expected, "Taken.\n");
     } finally {
       fs.rmSync(parent, { recursive: true, force: true });
     }

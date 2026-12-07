@@ -21,7 +21,7 @@ Quiddity's language server, `quiddity-lsp`, compiles your story with Quiddity's 
 - **A story in a project** (`Source/story.ni` in an `.inform` folder) is compiled when you open it and each time you save a file of the project, in the project itself, as the Inform apps compile it.
 - **A story by itself** (a `.ni` file in no project) is compiled from the text in the editor, saved or not, a moment after you stop typing.
 
-`quiddity-lsp` comes with each [Quiddity release](https://github.com/jeffnyman/quiddity/releases/latest), beside `quiddity-inbuild` and Inform's built-in resources. The extension looks for it in the `quiddity.path` setting (the program, or the folder you unpacked a release into), then in a build of the Quiddity repository that your workspace is in, and then on the PATH. **Quiddity: Show Where the Language Server Is** says which it found. Without the server, the highlighting, folding, snippets and outlines still work, but building, the manuals, the Index and extensions need it.
+`quiddity-lsp` comes with each [Quiddity release](https://github.com/jeffnyman/quiddity/releases/latest), beside `quiddity-inbuild` and Inform's built-in resources. The extension looks for it in the `quiddity.path` setting (the program, or the folder you unpacked a release into), then in a build of the Quiddity repository that your workspace is in, and then on the PATH. **Quiddity: Show Where the Language Server Is** says which it found. Without the server, the highlighting, folding, snippets and outlines still work, but building, the manuals, the Index, extensions, playing and testing need it.
 
 | Setting | What it does |
 |---|---|
@@ -51,6 +51,12 @@ The story's format, and whether its random numbers are made predictable for test
 **Quiddity: Open Extensions** (the puzzle piece beside the Index) shows a project's extensions as the Inform apps do: those installed in its `.materials` folder and those built into Inform, which ones it uses, and each one's documentation, as written by its last build. Its buttons work as in the apps: **uninstall** removes an extension from the project, **modernise** converts an `.i7x` file to the newer `.i7xd` folder format, and **paste** pastes the sentence that includes it into your source.
 
 **Quiddity: Install Extension...** installs an extension into a project: an `.i7x` file, an `.i7xd` folder, or a zip of either, chosen or right-clicked in the Explorer. As in the apps, nothing changes at first: a page says what would be done, and its button does it. Installing, uninstalling and modernising write the list of extensions again.
+
+## Playing and testing
+
+**Play Project** (the play button beside Build and Release) builds the project and plays it in a panel beside your source, with Quiddity's own interpreter, Ephemeris, which runs in the language server: Glulx, and the Z-machine's versions 5 and 8. Opening a story file (`.ulx`, `.z5`, `.z8`, or a Blorb) plays it too. The story's windows are laid out as it arranges them, in your color theme; the up and down arrows bring back earlier commands; saving and restoring a game ask for the name of a file, kept beside the story file. **Restart Story** starts it again, and **Stop Story** stops a story that runs on without asking for anything.
+
+Each `Test ... with "..."` sentence in a project's source is a test in VS Code's Testing view. Running one builds the project with predictable random numbers and plays the test's commands from the start of the story, as typing `test me` in the Inform apps does, with the clock and the interpreter's random numbers fixed. Its first run records what the story printed as what is expected, in the project's `.materials/Tests` folder; later runs fail, showing the differences, if the story prints anything else. When a change is intended, **Accept Test Output** (on the test in the Testing view) makes the latest output what is expected.
 
 ## Outline, folding and snippets
 
