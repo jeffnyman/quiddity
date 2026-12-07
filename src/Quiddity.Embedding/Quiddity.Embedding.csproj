@@ -21,6 +21,7 @@
     <RepositoryUrl>https://github.com/jeffnyman/quiddity</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);QuiddityPackReferencedAssemblies</TargetsForTfmSpecificBuildOutput>
     <!-- The tools' assemblies are executables, which NuGet would otherwise warn about -->
     <NoWarn>$(NoWarn);NU5100</NoWarn>
@@ -40,6 +41,7 @@
 
   <ItemGroup>
     <None Include="PACKAGE.md" Pack="true" PackagePath="README.md" />
+    <None Include="..\..\assets\quiddity-icon.png" Pack="true" PackagePath="icon.png" />
     <None Include="..\..\LICENSE" Pack="true" PackagePath="" />
     <None Include="..\..\NOTICE" Pack="true" PackagePath="" />
     <None Include="..\..\CHANGES-FROM-UPSTREAM.md" Pack="true" PackagePath="" />
