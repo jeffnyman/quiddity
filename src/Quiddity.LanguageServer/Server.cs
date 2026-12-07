@@ -19,7 +19,7 @@ namespace Quiddity.LanguageServer;
 /// shortly after each change, in a temporary project of its own.
 /// </para>
 /// </summary>
-internal sealed class Server
+internal sealed partial class Server
 {
     private const int ParseError = -32700;
     private const int InvalidRequest = -32600;
@@ -116,6 +116,7 @@ internal sealed class Server
                     shutDown = true;
                     lock (gate)
                         foreach (var c in compilations.Values) c.Cancel();
+                    ClosePlays();
                     connection.Respond(id, null);
                     return;
                 case "textDocument/didOpen":
@@ -141,6 +142,18 @@ internal sealed class Server
                     return;
                 case "quiddity/extension":
                     StartExtensionChange(id, parameters);
+                    return;
+                case "quiddity/test":
+                    StartTests(id, parameters);
+                    return;
+                case "quiddity/play/open":
+                    OpenPlay(id, parameters);
+                    return;
+                case "quiddity/play/send":
+                    SendToPlay(id, parameters);
+                    return;
+                case "quiddity/play/close":
+                    ClosePlay(id, parameters);
                     return;
                 case "$/cancelRequest":
                     CancelRequest(parameters);
@@ -376,31 +389,12 @@ internal sealed class Server
     {
         try
         {
-            var project = target.Project!;
-            var settings = ProjectSettings.Of(project);
-            var buildOptions = OptionsFor(target) with
-            {
-                Release = release,
-                WorkingDirectory = Path.GetDirectoryName(project),
-                AdditionalArguments = settings.PredictableRandom ? [.. options.AdditionalArguments, "-rng"] : options.AdditionalArguments,
-            };
-            var projectUri = Places.UriOf(project);
-            var progress = new Reporter(p => connection.Notify("quiddity/progress", new JsonObject
-            {
-                ["project"] = projectUri,
-                ["stage"] = p.Stage,
-                ["percent"] = p.Percent,
-            }));
-            var clock = Stopwatch.StartNew();
-            var result = new CompilationContext(buildOptions).Build(Story.FromProject(project), progress, cancellationToken);
-            Publish(target.Key, Diagnostics(target, result));
-            var z = buildOptions.Format == StoryFormat.ZMachine;
-            Log(4, $"Built {project} in {clock.Elapsed.TotalSeconds:0.0} s: " + (result.Succeeded ? "it succeeded" : "it failed"));
+            var (result, storyFile, blorb) = BuildProject(target, release, false, cancellationToken);
             connection.Respond(id, new JsonObject
             {
                 ["succeeded"] = result.Succeeded,
-                ["storyFile"] = result.StoryFile is null ? null : Path.Combine(project, "Build", z ? "output.z8" : "output.ulx"),
-                ["blorb"] = result.Blorb is null ? null : Path.Combine(project, "Build", z ? "output.zblorb" : "output.gblorb"),
+                ["storyFile"] = storyFile,
+                ["blorb"] = blorb,
                 ["problems"] = result.Problems.Count,
                 ["output"] = result.Output,
             });
@@ -417,6 +411,40 @@ internal sealed class Server
         {
             Finished(id);
         }
+    }
+
+    /// <summary>
+    /// Builds a project as <c>quiddity/build</c> does, sending its progress and publishing its
+    /// problems, with predictable random numbers if its settings or <paramref name="predictableRandom"/>
+    /// ask for them; with the paths of the story file and Blorb it made, if it made them.
+    /// </summary>
+    private (BuildResult Result, string? StoryFile, string? Blorb) BuildProject(Target target, bool release,
+        bool predictableRandom, CancellationToken cancellationToken)
+    {
+        var project = target.Project!;
+        var settings = ProjectSettings.Of(project);
+        var buildOptions = OptionsFor(target) with
+        {
+            Release = release,
+            WorkingDirectory = Path.GetDirectoryName(project),
+            AdditionalArguments = settings.PredictableRandom || predictableRandom
+                ? [.. options.AdditionalArguments, "-rng"] : options.AdditionalArguments,
+        };
+        var projectUri = Places.UriOf(project);
+        var progress = new Reporter(p => connection.Notify("quiddity/progress", new JsonObject
+        {
+            ["project"] = projectUri,
+            ["stage"] = p.Stage,
+            ["percent"] = p.Percent,
+        }));
+        var clock = Stopwatch.StartNew();
+        var result = new CompilationContext(buildOptions).Build(Story.FromProject(project), progress, cancellationToken);
+        Publish(target.Key, Diagnostics(target, result));
+        var z = buildOptions.Format == StoryFormat.ZMachine;
+        Log(4, $"Built {project} in {clock.Elapsed.TotalSeconds:0.0} s: " + (result.Succeeded ? "it succeeded" : "it failed"));
+        return (result,
+            result.StoryFile is null ? null : Path.Combine(project, "Build", z ? "output.z8" : "output.ulx"),
+            result.Blorb is null ? null : Path.Combine(project, "Build", z ? "output.zblorb" : "output.gblorb"));
     }
 
     /// <summary>

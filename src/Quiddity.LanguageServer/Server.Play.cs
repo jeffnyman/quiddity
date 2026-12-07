@@ -1,0 +1,251 @@
+// Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
+
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+
+namespace Quiddity.LanguageServer;
+
+/// <summary>Playing stories, with Quiddity's interpreter, Ephemeris, and testing them.</summary>
+internal sealed partial class Server
+{
+    /// <summary>The time a story under test is told it is: 2025-01-01, as in the tests of Quiddity itself.</summary>
+    private const long TestTime = 1735689600;
+
+    /// <summary>The answer of <c>continue</c>: none, so that an interrupted story runs on.</summary>
+    private static readonly Action<PlaySession> RunOn = static _ => { };
+
+    private readonly Dictionary<int, Play> plays = [];
+    private int lastPlay;
+
+    /// <summary>A story being played: its session, and the turn being played, one at a time.</summary>
+    private sealed class Play(PlaySession session) : IDisposable
+    {
+        public PlaySession Session { get; } = session;
+        public SemaphoreSlim Turn { get; } = new(1, 1);
+
+        public void Dispose()
+        {
+            Session.Dispose();
+            Turn.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// <c>quiddity/play/open</c>: starts playing a story file, a Glulx or Z-machine story or
+    /// either in a Blorb. Its params are <c>storyFile</c>, and optionally <c>seed</c> for
+    /// its random numbers and <c>width</c> and <c>height</c>, the screen in characters. The
+    /// story is run until it waits for input, and the result gives the <c>session</c>, the
+    /// <c>format</c>, <c>glulx</c> or <c>zmachine</c>, and the <c>pause</c>: what the story
+    /// did, and the input it waits for (see <see cref="SessionPause"/>, as JSON).
+    /// </summary>
+    private void OpenPlay(JsonNode? id, JsonObject? parameters)
+    {
+        var storyFile = (string?)parameters?["storyFile"] ?? throw new InvalidDataException("No storyFile.");
+        var path = Path.GetFullPath(storyFile);
+        var options = new PlayOptions
+        {
+            RandomSeed = (int?)parameters?["seed"],
+            Width = (int?)parameters?["width"] ?? 80,
+            Height = (int?)parameters?["height"] ?? 24,
+            WorkingDirectory = Path.GetDirectoryName(path),
+        };
+        var session = PlaySession.Open(File.ReadAllBytes(path), options);
+        var play = new Play(session);
+        int number;
+        lock (gate)
+        {
+            if (shutDown)
+            {
+                play.Dispose();
+                connection.RespondWithError(id, InvalidRequest, "The server is shutting down.");
+                return;
+            }
+            number = ++lastPlay;
+            plays[number] = play;
+        }
+        Log(4, $"Playing {path} as session {number}");
+        RunTurn(id, play, null, result =>
+        {
+            result["session"] = number;
+            result["format"] = session.Format == StoryFormat.ZMachine ? "zmachine" : "glulx";
+        });
+    }
+
+    /// <summary>
+    /// <c>quiddity/play/send</c>: answers what a story being played waits for, and runs it
+    /// until it waits again. Its params are <c>session</c> and <c>input</c>: one of
+    /// <c>{"kind": "line", "text", "window"?}</c>, <c>{"kind": "key", "key", "window"?}</c>
+    /// (a character, or a special key such as <c>return</c> or <c>up</c>),
+    /// <c>{"kind": "hyperlink", "window", "link"}</c>, <c>{"kind": "timer"}</c>,
+    /// <c>{"kind": "fileName", "name"}</c> (null for none) or <c>{"kind": "continue"}</c>, to
+    /// let a story interrupted run on. The result gives the <c>pause</c>.
+    /// </summary>
+    private void SendToPlay(JsonNode? id, JsonObject? parameters)
+    {
+        var play = PlayNamed(parameters);
+        var input = parameters?["input"] as JsonObject ?? throw new InvalidDataException("No input.");
+        var window = (int?)input["window"];
+        Action<PlaySession> answer = (string?)input["kind"] switch
+        {
+            "line" => s => s.SendLine((string?)input["text"] ?? "", window),
+            "key" => (string?)input["key"] is { Length: > 0 } key
+                ? Enum.TryParse<SpecialKey>(key, true, out var special) && key.Length > 1
+                    ? s => s.SendKey(special, window)
+                    : s => s.SendKey(char.ConvertToUtf32(key, 0), window)
+                : throw new InvalidDataException("No key."),
+            "hyperlink" => s => s.SendHyperlink(window ?? throw new InvalidDataException("No window."),
+                (int?)input["link"] ?? throw new InvalidDataException("No link.")),
+            "timer" => s => s.SendTimer(),
+            "fileName" => s => s.SendFileName((string?)input["name"]),
+            "continue" => RunOn,
+            var kind => throw new InvalidDataException($"No such input: {kind}."),
+        };
+        RunTurn(id, play, answer, null);
+    }
+
+    /// <summary><c>quiddity/play/close</c>: stops playing a story. Its param is <c>session</c>.</summary>
+    private void ClosePlay(JsonNode? id, JsonObject? parameters)
+    {
+        var number = (int?)parameters?["session"] ?? throw new InvalidDataException("No session.");
+        Play? play;
+        lock (gate)
+            if (plays.Remove(number, out play))
+                Log(4, $"Stopped playing session {number}");
+        play?.Dispose();
+        connection.Respond(id, null);
+    }
+
+    private Play PlayNamed(JsonObject? parameters)
+    {
+        var number = (int?)parameters?["session"] ?? throw new InvalidDataException("No session.");
+        lock (gate)
+            return plays.TryGetValue(number, out var play) ? play : throw new InvalidDataException($"No session {number}.");
+    }
+
+    /// <summary>
+    /// Answers a story's pause, if there is an answer, and runs it on until it waits again,
+    /// answering the request with the pause. A turn can be cancelled, which interrupts the
+    /// story where it is; <c>continue</c> runs it on.
+    /// </summary>
+    private void RunTurn(JsonNode? id, Play play, Action<PlaySession>? answer, Action<JsonObject>? complete)
+    {
+        var cancellation = Pending(id);
+        _ = Task.Run(async () =>
+        {
+            await play.Turn.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                answer?.Invoke(play.Session);
+                var pause = await play.Session.RunAsync(cancellation.Token).ConfigureAwait(false);
+                var result = new JsonObject { ["pause"] = PauseJson(pause) };
+                complete?.Invoke(result);
+                connection.Respond(id, result);
+            }
+            catch (OperationCanceledException)
+            {
+                connection.RespondWithError(id, RequestCancelled, "The story was interrupted.");
+            }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                connection.RespondWithError(id, InternalError, e.Message);
+            }
+            finally
+            {
+                play.Turn.Release();
+                Finished(id);
+                cancellation.Dispose();
+            }
+        });
+    }
+
+    /// <summary>A pause as JSON, with its timer's interval in milliseconds.</summary>
+    internal static JsonNode PauseJson(SessionPause pause)
+    {
+        var json = JsonSerializer.SerializeToNode(pause, PlayJson.Default.SessionPause)!.AsObject();
+        json.Remove("timer");
+        json["timerMilliseconds"] = pause.Timer is { } timer ? (long)timer.TotalMilliseconds : null;
+        return json;
+    }
+
+    private void ClosePlays()
+    {
+        List<Play> all;
+        lock (gate)
+        {
+            all = [.. plays.Values];
+            plays.Clear();
+        }
+        foreach (var play in all) play.Dispose();
+    }
+
+    /// <summary>
+    /// <c>quiddity/test</c>: runs a project's tests, its "Test ... with" scripts, as the
+    /// Inform apps' "test" command does: builds the project, with predictable random numbers,
+    /// and plays each script from the story's start, with the clock and random numbers fixed.
+    /// Its params are <c>uri</c>, the project or a file of it, and <c>tests</c>, the names of
+    /// the scripts. The result says whether the build <c>succeeded</c>, with its
+    /// <c>problems</c> and <c>output</c>, and gives each test's <c>name</c> and
+    /// <c>transcript</c>: what the story printed in reply to <c>test NAME</c>.
+    /// </summary>
+    private void StartTests(JsonNode? id, JsonObject? parameters)
+    {
+        var names = (parameters?["tests"] as JsonArray ?? throw new InvalidDataException("No tests."))
+            .Select(n => (string?)n ?? throw new InvalidDataException("A test with no name.")).ToList();
+        if (ProjectNamed(id, parameters) is not { } project) return;
+        var target = new Target(project, project, null);
+        var cancellation = Pending(id);
+        Schedule(target, TimeSpan.Zero, token =>
+        {
+            try
+            {
+                token.ThrowIfCancellationRequested();
+                var (built, storyFile, _) = BuildProject(target, false, true, token);
+                var response = new JsonObject
+                {
+                    ["succeeded"] = built.Succeeded && storyFile is not null,
+                    ["problems"] = built.Problems.Count,
+                    ["output"] = built.Output,
+                    ["storyFile"] = storyFile,
+                };
+                var results = new JsonArray();
+                if (storyFile is not null)
+                {
+                    var story = File.ReadAllBytes(storyFile);
+                    foreach (var name in names)
+                    {
+                        var turns = PlaySession.ReplayAsync(story, ["test " + name],
+                            new PlayOptions { FixedTime = TestTime, RandomSeed = 1, WorkingDirectory = Path.GetDirectoryName(storyFile) },
+                            token).GetAwaiter().GetResult();
+                        results.Add((JsonNode)new JsonObject
+                        {
+                            ["name"] = name,
+                            ["transcript"] = turns.Count > 1 ? turns[1].Pause.MainWindowText() : "",
+                            ["ended"] = turns[^1].Pause.Reason == PauseReason.Ended,
+                        });
+                    }
+                }
+                response["tests"] = results;
+                connection.Respond(id, response);
+            }
+            catch (OperationCanceledException)
+            {
+                connection.RespondWithError(id, RequestCancelled, "The tests were cancelled.");
+            }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                connection.RespondWithError(id, InternalError, e.Message);
+            }
+            finally
+            {
+                Finished(id);
+            }
+        }, cancellation);
+    }
+}
+
+/// <summary>The JSON of what a story being played did, for an editor to show: properties in camel case, kinds and enumerations by their names in C# (<c>AwaitingInput</c>).</summary>
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, UseStringEnumConverter = true,
+    DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
+[JsonSerializable(typeof(SessionPause))]
+internal sealed partial class PlayJson : JsonSerializerContext;
