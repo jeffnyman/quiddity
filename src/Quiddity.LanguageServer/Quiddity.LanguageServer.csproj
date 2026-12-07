@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>quiddity-lsp</AssemblyName>
+    <RootNamespace>Quiddity.LanguageServer</RootNamespace>
+    <QuiddityInstallsResources>true</QuiddityInstallsResources>
+    <!-- It compiles again and again: about a fifth quicker with the server garbage collector -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <Description>Quiddity's language server: Inform 7 for editors which speak the Language Server Protocol, with the compiler's problems as diagnostics and the source's headings as an outline.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Compiler.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Embedding\Quiddity.Embedding.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,319 @@
+using System.Collections.Concurrent;
+using System.IO.Pipes;
+using System.Text;
+using System.Text.Json.Nodes;
+using Quiddity.LanguageServer;
+
+namespace Quiddity.Compiler.Tests;
+
+/// <summary>
+/// Quiddity's language server, <c>quiddity-lsp</c> (see <c>CHANGES-FROM-UPSTREAM.md</c>), driven
+/// as an editor drives it, over a pair of pipes. Its diagnostics are the problems which
+/// <see cref="CompilationContext"/> reports, checked against the reference elsewhere.
+/// </summary>
+public sealed class LanguageServerTests : IDisposable
+{
+    private const string Broken = "\"Lab\" by \"Tester\"\n\nPart 1 - Rooms\n\nThe Lab is a room.\nThe Lab is a door.\n";
+    private const string Fixed = "\"Lab\" by \"Tester\"\n\nPart 1 - Rooms\n\nThe Lab is a room.\n";
+
+    private readonly string directory = Directory.CreateTempSubdirectory("quiddity-lsp-").FullName;
+
+    public void Dispose()
+    {
+        try
+        {
+            Directory.Delete(directory, true);
+        }
+        catch (IOException)
+        {
+        }
+    }
+
+    [Fact]
+    public void InitializesAndShutsDown()
+    {
+        using var client = new Client();
+        var result = client.Request("initialize", new JsonObject { ["capabilities"] = new JsonObject() });
+        Assert.Equal(1, (int)result!["capabilities"]!["textDocumentSync"]!["change"]!);
+        Assert.True((bool)result["capabilities"]!["documentSymbolProvider"]!);
+        Assert.Equal("quiddity-lsp", (string?)result["serverInfo"]!["name"]);
+        client.Notify("initialized", new JsonObject());
+
+        var error = client.RequestError("textDocument/hover", new JsonObject());
+        Assert.Equal(-32601, (int)error["code"]!);
+
+        Assert.Null(client.Request("shutdown", null));
+        client.Notify("exit", null);
+        Assert.Equal(0, client.ExitCode());
+    }
+
+    [Fact]
+    public void RefusesRequestsBeforeInitializing()
+    {
+        using var client = new Client();
+        var error = client.RequestError("textDocument/documentSymbol", new JsonObject());
+        Assert.Equal(-32002, (int)error["code"]!);
+        client.Notify("exit", null);
+        Assert.Equal(1, client.ExitCode());
+    }
+
+    [Fact]
+    public void ReportsTheProblemsOfAStoryByItselfAsItIsTyped()
+    {
+        var path = Path.Combine(directory, "lab.ni");
+        File.WriteAllText(path, Broken);
+        var uri = new Uri(path).AbsoluteUri;
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+            client.Open(uri, Broken);
+            var diagnostic = Assert.Single(client.DiagnosticsFor(uri))!;
+            var expected = Assert.Single(Context().Compile(Story.FromSource(Broken)).Problems);
+            Assert.Equal(expected.Code, (string?)diagnostic["code"]);
+            Assert.Equal(expected.Message, (string?)diagnostic["message"]);
+            Assert.Equal(1, (int)diagnostic["severity"]!);
+            Assert.Equal(Range(5, 0, 5, 18), diagnostic["range"]!.ToJsonString());
+
+            // Unsaved text is compiled, after a pause in the typing
+            client.Change(uri, Fixed, 2);
+            Assert.Empty(client.DiagnosticsFor(uri));
+            client.Change(uri, Broken, 3);
+            Assert.Single(client.DiagnosticsFor(uri));
+
+            // Closing it clears its problems
+            client.Notify("textDocument/didClose", Document(uri));
+            Assert.Empty(client.DiagnosticsFor(uri));
+            client.ShutDown();
+        });
+    }
+
+    [Fact]
+    public void CompilesAProjectWhenItIsSaved()
+    {
+        var project = Path.Combine(directory, "Lab.inform");
+        Directory.CreateDirectory(Path.Combine(project, "Source"));
+        var path = Path.Combine(project, "Source", "story.ni");
+        File.WriteAllText(path, Broken);
+        File.WriteAllText(Path.Combine(project, "uuid.txt"), "12345678-1234-1234-1234-123456789ABC\n");
+        var uri = new Uri(path).AbsoluteUri;
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+
+            // Compiled when opened, in the project, as the Inform apps compile it
+            client.Open(uri, Broken);
+            var diagnostic = Assert.Single(client.DiagnosticsFor(uri))!;
+            Assert.Equal(Range(5, 0, 5, 18), diagnostic["range"]!.ToJsonString());
+            Assert.True(File.Exists(Path.Combine(project, "Build", "Problems.html")));
+
+            // A change is not compiled until it is saved
+            client.Change(uri, Fixed, 2);
+            File.WriteAllText(path, Fixed);
+            client.Notify("textDocument/didSave", Document(uri));
+            Assert.Empty(client.DiagnosticsFor(uri));
+            Assert.Contains("Global story_tense", File.ReadAllText(Path.Combine(project, "Build", "auto.inf")), StringComparison.Ordinal);
+            Assert.DoesNotContain(client.Received, m => (string?)m["method"] == "textDocument/publishDiagnostics"
+                && (string?)m["params"]!["uri"] != uri);
+            client.ShutDown();
+        });
+    }
+
+    [Fact]
+    public void OutlinesTheHeadings()
+    {
+        const string source = "\"Lab\" by \"Tester\"\n\nVolume 1 - The World\n\nBook 1 - Places\n\n" +
+            "Chapter 1 - Rooms\n\nThe Lab is a room.\n\n[A comment:\n\nSection 9 - Not a heading, in a comment\n\n]\n\n" +
+            "Section 1 - Things\n\nA beaker is in the Lab.\nChapter 2 - Not a heading, as it continues a paragraph\n\n" +
+            "Book 2 - Times\n\nPart 1 - Scenes\n";
+        using var client = Client.Initialized();
+        // An extension, which is not compiled by itself
+        var uri = new Uri(Path.Combine(directory, "Outline.i7x")).AbsoluteUri;
+        client.Open(uri, source);
+        var symbols = client.Request("textDocument/documentSymbol", Document(uri))!.AsArray();
+
+        static string Tree(JsonArray symbols) => string.Join(", ", symbols.Select(s =>
+            (string?)s!["name"] + (s["children"]!.AsArray().Count > 0 ? " (" + Tree(s["children"]!.AsArray()) + ")" : "")));
+        Assert.Equal("Volume 1 - The World (Book 1 - Places (Chapter 1 - Rooms (Section 1 - Things)), " +
+            "Book 2 - Times (Part 1 - Scenes))", Tree(symbols));
+
+        var book = symbols[0]!["children"]![0]!;
+        Assert.Equal(Range(4, 0, 20, 0), book["range"]!.ToJsonString());
+        Assert.Equal(Range(4, 0, 4, 15), book["selectionRange"]!.ToJsonString());
+        client.ShutDown();
+    }
+
+    [Fact]
+    public void OutlinesAnExtensionUpToItsDocumentation()
+    {
+        const string source = "Version 1 of Lamps by Tester begins here.\n\nPart 1 - Lamps\n\nA lamp is a kind of thing.\n\n" +
+            "Lamps ends here.\n\n---- Documentation ----\n\nChapter 1 - Using lamps\n";
+        var headings = Outline.Of(source);
+        Assert.Equal("Part 1 - Lamps", Assert.Single(headings).Text);
+    }
+
+    private static string Range(int startLine, int startCharacter, int endLine, int endCharacter) =>
+        $"{{\"start\":{{\"line\":{startLine},\"character\":{startCharacter}}},\"end\":{{\"line\":{endLine},\"character\":{endCharacter}}}}}";
+
+    private static JsonObject Document(string uri) => new() { ["textDocument"] = new JsonObject { ["uri"] = uri } };
+
+    private static CompilationOptions Options() => new()
+    {
+        InternalDirectory = Staging.Slashed(Path.Combine(Staging.Root, "inform7", "Internal")),
+    };
+
+    private static CompilationContext Context() => new(Options());
+
+    private static void Shared(Action run)
+    {
+        Staging.TestKitsLock.EnterReadLock();
+        try
+        {
+            run();
+        }
+        finally
+        {
+            Staging.TestKitsLock.ExitReadLock();
+        }
+    }
+
+    /// <summary>An editor, as far as the tests need one: it runs a server and talks to it over pipes.</summary>
+    private sealed class Client : IDisposable
+    {
+        private static readonly TimeSpan Patience = TimeSpan.FromMinutes(3);
+
+        private readonly AnonymousPipeServerStream toServer = new(PipeDirection.Out);
+        private readonly AnonymousPipeServerStream fromServer = new(PipeDirection.In);
+        private readonly AnonymousPipeClientStream serverInput;
+        private readonly AnonymousPipeClientStream serverOutput;
+        private readonly Task<int> server;
+        private readonly Task reading;
+        private readonly BlockingCollection<JsonObject> incoming = [];
+        private int nextId;
+
+        public Client()
+        {
+            serverInput = new AnonymousPipeClientStream(PipeDirection.In, toServer.ClientSafePipeHandle);
+            serverOutput = new AnonymousPipeClientStream(PipeDirection.Out, fromServer.ClientSafePipeHandle);
+            Server.TypingPause = TimeSpan.FromMilliseconds(50);
+            server = Task.Run(() =>
+            {
+                try
+                {
+                    return new Server(serverInput, serverOutput, Options()).Run();
+                }
+                finally
+                {
+                    serverOutput.Dispose();
+                }
+            });
+            reading = Task.Run(Read);
+        }
+
+        public static Client Initialized()
+        {
+            var client = new Client();
+            client.Request("initialize", new JsonObject { ["capabilities"] = new JsonObject() });
+            client.Notify("initialized", new JsonObject());
+            return client;
+        }
+
+        /// <summary>Every message received, in order.</summary>
+        public List<JsonObject> Received { get; } = [];
+
+        private void Read()
+        {
+            var connection = new Connection(fromServer, Stream.Null);
+            try
+            {
+                while (connection.Read() is { } message) incoming.Add(message);
+            }
+            catch (IOException)
+            {
+            }
+            finally
+            {
+                incoming.CompleteAdding();
+            }
+        }
+
+        private void Send(JsonObject message)
+        {
+            var body = Encoding.UTF8.GetBytes(message.ToJsonString());
+            toServer.Write(Encoding.ASCII.GetBytes($"Content-Length: {body.Length}\r\n\r\n"));
+            toServer.Write(body);
+            toServer.Flush();
+        }
+
+        public void Notify(string method, JsonNode? parameters) =>
+            Send(new JsonObject { ["jsonrpc"] = "2.0", ["method"] = method, ["params"] = parameters });
+
+        private JsonObject Answer(string method, JsonNode? parameters)
+        {
+            var id = ++nextId;
+            Send(new JsonObject { ["jsonrpc"] = "2.0", ["id"] = id, ["method"] = method, ["params"] = parameters });
+            return Next(m => m["id"] is { } i && (int)i == id && !m.ContainsKey("method"));
+        }
+
+        public JsonNode? Request(string method, JsonNode? parameters)
+        {
+            var answer = Answer(method, parameters);
+            Assert.False(answer.ContainsKey("error"), answer.ToJsonString());
+            return answer["result"];
+        }
+
+        public JsonObject RequestError(string method, JsonNode? parameters) =>
+            Assert.IsType<JsonObject>(Answer(method, parameters)["error"]);
+
+        public void Open(string uri, string text) =>
+            Notify("textDocument/didOpen", new JsonObject
+            {
+                ["textDocument"] = new JsonObject { ["uri"] = uri, ["languageId"] = "inform7", ["version"] = 1, ["text"] = text },
+            });
+
+        public void Change(string uri, string text, int version) =>
+            Notify("textDocument/didChange", new JsonObject
+            {
+                ["textDocument"] = new JsonObject { ["uri"] = uri, ["version"] = version },
+                ["contentChanges"] = new JsonArray(new JsonObject { ["text"] = text }),
+            });
+
+        /// <summary>The next diagnostics published for a file.</summary>
+        public JsonArray DiagnosticsFor(string uri) =>
+            Next(m => (string?)m["method"] == "textDocument/publishDiagnostics" && (string?)m["params"]!["uri"] == uri)
+                ["params"]!["diagnostics"]!.AsArray();
+
+        /// <summary>The next message which passes a test, skipping others.</summary>
+        private JsonObject Next(Func<JsonObject, bool> wanted)
+        {
+            var deadline = DateTime.UtcNow + Patience;
+            while (true)
+            {
+                var left = deadline - DateTime.UtcNow;
+                if (left <= TimeSpan.Zero || !incoming.TryTake(out var message, left))
+                    throw new TimeoutException("The server did not send what was expected; it sent: " +
+                        string.Join("\n", Received.Select(m => m.ToJsonString())));
+                Received.Add(message);
+                if (wanted(message)) return message;
+            }
+        }
+
+        public void ShutDown()
+        {
+            Request("shutdown", null);
+            Notify("exit", null);
+            Assert.Equal(0, ExitCode());
+        }
+
+        public int ExitCode() => server.Wait(Patience) ? server.Result : throw new TimeoutException("The server did not exit.");
+
+        public void Dispose()
+        {
+            toServer.Dispose();
+            server.Wait(Patience);
+            reading.Wait(Patience);
+            serverInput.Dispose();
+            fromServer.Dispose();
+            incoming.Dispose();
+        }
+    }
+}

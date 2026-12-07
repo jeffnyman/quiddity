@@ -135,6 +135,15 @@ A story is a project on disk or source text alone. The package brings Inform's r
 
 `tools/pack-nuget.sh` makes the package, and `tools/test-nuget.sh` tests it as a program using it would. The release workflow does both, and on a version tag publishes the package to nuget.org.
 
+### In an Editor
+
+`quiddity-lsp` is Quiddity's language server, which comes with `quiddity-inbuild` in each release. An editor which speaks the Language Server Protocol runs it, talking to it over its standard input and output, and it gives the editor:
+
+- **Problems as diagnostics.** The compiler's problems and warnings are marked on the lines of the source they refer to, with their codes (such as `PM_KindsIncompatible`), the whole message, and the other places it names. A story in a project (an `.inform` folder) is compiled when it is opened and each time a file of the project is saved, in the project itself, as the Inform apps compile it. A story by itself (a `.ni` file in no project) is compiled from the text in the editor, saved or not, a moment after each change.
+- **An outline.** The volumes, books, parts, chapters and sections of a story or an extension, nested, found as the compiler finds headings, even in source text which does not yet compile.
+
+The editor can pass initialization options: `format` (`glulx`, the default, or `zmachine`), `internalDirectory` and `externalDirectory`. A Visual Studio Code extension using it will follow in `editors/vscode`.
+
 ## Building
 
 With the .NET 10 SDK:
