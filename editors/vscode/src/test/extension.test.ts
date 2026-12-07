@@ -208,4 +208,41 @@ describe("The Quiddity extension", () => {
     assert.ok(removed?.succeeded, removed?.output);
     assert.ok(!fs.existsSync(installed));
   });
+
+  it("runs a project's tests, and plays its story", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    const project = path.join(scratch, "Ball.inform");
+    fs.mkdirSync(path.join(project, "Source"), { recursive: true });
+    fs.writeFileSync(
+      path.join(project, "Source", "story.ni"),
+      'The Lab is a room. The ball is in the Lab.\n\nTest me with "take ball / i".\n',
+    );
+
+    const tested = await api.runTests(project, ["me"]);
+    assert.ok(tested?.succeeded, tested?.output);
+    const transcript = tested.tests[0]?.transcript ?? "";
+    assert.match(transcript, /Taken\./);
+    assert.match(transcript, /You are carrying:/);
+
+    const player = await api.play(tested.storyFile!);
+    const opening = player.lastPause;
+    assert.ok(opening, "the story's opening");
+    assert.strictEqual(opening.reason, "AwaitingInput");
+    const line = opening.requests.find((r) => r.request === "line");
+    assert.ok(line, "a request for a line");
+    const reply = await player.send({
+      kind: "line",
+      text: "take ball",
+      window: line.window,
+    });
+    assert.ok(
+      reply?.events.some(
+        (e) => e.event === "textPrinted" && /Taken\./.test(String(e.text)),
+      ),
+      "the reply",
+    );
+    player.panel.dispose();
+  });
 });

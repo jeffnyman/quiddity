@@ -164,6 +164,52 @@ public sealed class LanguageServerTests : IDisposable
     }
 
     [Fact]
+    public void RunsTestsAndPlaysStories()
+    {
+        var project = Path.GetFullPath(MakeProject(Fixed + "The ball is in the Lab.\n\nTest me with \"take ball / i\".\n"));
+        var uri = new Uri(project).AbsoluteUri;
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+            var tested = client.Request("quiddity/test", new JsonObject { ["uri"] = uri, ["tests"] = new JsonArray("me") })!;
+            Assert.True((bool)tested["succeeded"]!, (string?)tested["output"]);
+            var test = tested["tests"]!.AsArray().Single()!;
+            Assert.Equal("me", (string?)test["name"]);
+            var transcript = (string)test["transcript"]!;
+            Assert.Contains("(Testing.)", transcript, StringComparison.Ordinal);
+            Assert.Contains("Taken.", transcript, StringComparison.Ordinal);
+            Assert.Contains("You are carrying:", transcript, StringComparison.Ordinal);
+
+            // Played, one turn at a time
+            var storyFile = (string)tested["storyFile"]!;
+            var opened = client.Request("quiddity/play/open", new JsonObject { ["storyFile"] = storyFile, ["seed"] = 1 })!;
+            Assert.Equal("glulx", (string?)opened["format"]);
+            var session = (int)opened["session"]!;
+            var pause = opened["pause"]!;
+            Assert.Equal("AwaitingInput", (string?)pause["reason"]);
+            Assert.Contains(pause["events"]!.AsArray(), e => (string?)e!["event"] == "textPrinted"
+                && ((string?)e["text"])!.Contains("Lab", StringComparison.Ordinal));
+            var line = pause["requests"]!.AsArray().Single(r => (string?)r!["request"] == "line")!;
+
+            pause = client.Request("quiddity/play/send", new JsonObject
+            {
+                ["session"] = session,
+                ["input"] = new JsonObject { ["kind"] = "line", ["text"] = "take ball", ["window"] = (int)line["window"]! },
+            })!["pause"]!;
+            Assert.Contains(pause["events"]!.AsArray(), e => (string?)e!["event"] == "textPrinted"
+                && ((string?)e["text"])!.Contains("Taken.", StringComparison.Ordinal));
+
+            client.Request("quiddity/play/close", new JsonObject { ["session"] = session });
+            Assert.Equal(-32603, (int)client.RequestError("quiddity/play/send", new JsonObject
+            {
+                ["session"] = session,
+                ["input"] = new JsonObject { ["kind"] = "line", ["text"] = "i" },
+            })["code"]!);
+            client.ShutDown();
+        });
+    }
+
+    [Fact]
     public void InstallsAndUninstallsExtensions()
     {
         var project = Path.GetFullPath(MakeProject(Fixed));

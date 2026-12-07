@@ -1,7 +1,7 @@
 {
   "name": "quiddity",
   "displayName": "Quiddity",
-  "description": "Inform 7 and Inform 6 in VS Code, with Quiddity: highlighting, outlines, folding and snippets; the compiler's problems as you write; building and releasing projects; Inform's manuals and Index; and installing extensions.",
+  "description": "Inform 7 and Inform 6 in VS Code, with Quiddity: highlighting, outlines, folding and snippets; the compiler's problems as you write; building and releasing projects; Inform's manuals and Index; installing extensions; and playing and testing stories.",
   "publisher": "jeffnyman",
   "version": "0.3.0",
   "license": "Artistic-2.0",
@@ -214,6 +214,30 @@
         "icon": "$(package)"
       },
       {
+        "command": "quiddity.play",
+        "title": "Play Project",
+        "category": "Quiddity",
+        "icon": "$(play)"
+      },
+      {
+        "command": "quiddity.restartStory",
+        "title": "Restart Story",
+        "category": "Quiddity",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "quiddity.stopStory",
+        "title": "Stop Story",
+        "category": "Quiddity",
+        "icon": "$(debug-stop)",
+        "enablement": "quiddity.storyRunning"
+      },
+      {
+        "command": "quiddity.acceptTestOutput",
+        "title": "Accept Test Output",
+        "category": "Quiddity"
+      },
+      {
         "command": "quiddity.openDocumentation",
         "title": "Open Documentation",
         "category": "Quiddity",
@@ -352,6 +376,16 @@
           "command": "quiddity.pageGoTo",
           "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'",
           "group": "navigation@3"
+        },
+        {
+          "command": "quiddity.restartStory",
+          "when": "activeWebviewPanelId == 'quiddity.player' || activeCustomEditorId == 'quiddity.storyFile'",
+          "group": "navigation@1"
+        },
+        {
+          "command": "quiddity.stopStory",
+          "when": "activeWebviewPanelId == 'quiddity.player' || activeCustomEditorId == 'quiddity.storyFile'",
+          "group": "navigation@2"
         }
       ],
       "editor/title/run": [
@@ -364,6 +398,11 @@
           "command": "quiddity.release",
           "when": "resourceLangId == inform7 || resourceLangId == inform7extension",
           "group": "navigation@2"
+        },
+        {
+          "command": "quiddity.play",
+          "when": "resourceLangId == inform7 || resourceLangId == inform7extension",
+          "group": "navigation@3"
         }
       ],
       "explorer/context": [
@@ -378,14 +417,19 @@
           "group": "1_inform@2"
         },
         {
+          "command": "quiddity.play",
+          "when": "resourceLangId == inform7 || resourceExtname == .inform",
+          "group": "1_inform@3"
+        },
+        {
           "command": "quiddity.openExtensions",
           "when": "resourceExtname == .inform",
-          "group": "1_inform@3"
+          "group": "1_inform@4"
         },
         {
           "command": "quiddity.installExtension",
           "when": "resourceExtname == .i7x || resourceExtname == .i7xd || resourceExtname == .zip",
-          "group": "1_inform@4"
+          "group": "1_inform@5"
         }
       ],
       "commandPalette": [
@@ -400,6 +444,24 @@
         {
           "command": "quiddity.pageGoTo",
           "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'"
+        },
+        {
+          "command": "quiddity.acceptTestOutput",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.restartStory",
+          "when": "activeWebviewPanelId == 'quiddity.player' || activeCustomEditorId == 'quiddity.storyFile'"
+        },
+        {
+          "command": "quiddity.stopStory",
+          "when": "activeWebviewPanelId == 'quiddity.player' || activeCustomEditorId == 'quiddity.storyFile'"
+        }
+      ],
+      "testing/item/context": [
+        {
+          "command": "quiddity.acceptTestOutput",
+          "when": "controllerId == 'quiddity.tests'"
         }
       ]
     },
@@ -415,6 +477,18 @@
         "key": "alt+right",
         "mac": "cmd+]",
         "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "quiddity.storyFile",
+        "displayName": "Quiddity Story Player",
+        "selector": [
+          {
+            "filenamePattern": "*.{ulx,z5,z8,gblorb,zblorb,glb,zlb,blb,blorb}"
+          }
+        ],
+        "priority": "default"
       }
     ]
   },
