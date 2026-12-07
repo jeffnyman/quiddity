@@ -5,6 +5,7 @@ import type { LanguageClient } from "vscode-languageclient/node";
 
 import { build, pickProject } from "../compile/commands";
 import { readyServer } from "../server/client";
+import { skeinRecorder } from "../skein/view";
 
 /**
  * Plays a story file in a panel, with Quiddity's own interpreter, Ephemeris,
@@ -33,10 +34,49 @@ export interface Pause {
   mainWindow: number | null;
 }
 
+/** A turn the story played: the command (none for the opening), and what it printed. */
+export interface Turn {
+  command: string | null;
+  transcript: string;
+  ended?: boolean;
+}
+
 interface Opened {
   session: number;
   format: "glulx" | "zmachine";
   pause: Pause;
+  turns?: Turn[];
+}
+
+/** Told what is played, as a Skein records it. */
+export interface PlayRecorder {
+  /** The story was started from its beginning: the turns played, its opening first. */
+  started(turns: Turn[]): void;
+  /** A command was typed, and the story printed this in reply, the command first. */
+  played(command: string, printed: string): void;
+}
+
+/** How a player plays its story. */
+export interface PlayOptions {
+  /** Whether the clock and random numbers are fixed, so that it plays the same way every time. */
+  fixed?: boolean;
+  /** Told what is played. */
+  recorder?: PlayRecorder;
+}
+
+/** What a story printed in its main window during a pause. */
+export function printedText(pause: Pause): string {
+  let main = pause.mainWindow;
+  if (main === null || main === undefined) {
+    const opened = pause.events.find(
+      (e) => e.event === "windowOpened" && e.kind === "Buffer",
+    );
+    main = opened ? Number(opened.window) : null;
+  }
+  return pause.events
+    .filter((e) => e.event === "textPrinted" && e.window === main)
+    .map((e) => String(e.text))
+    .join("");
 }
 
 const players = new Map<string, Player>();
@@ -53,6 +93,8 @@ export class Player {
   readonly onPause = this.pauses.event;
   /** The last pause, if the story has paused. */
   lastPause: Pause | undefined;
+  /** How it plays: set before it starts. */
+  options: PlayOptions = {};
 
   constructor(
     readonly panel: vscode.WebviewPanel,
@@ -78,8 +120,11 @@ export class Player {
     players.set(key(storyFile), this);
   }
 
-  /** Play the story from its start, ending any play of it there was. */
-  async start(): Promise<void> {
+  /**
+   * Play the story from its start, ending any play of it there was; first
+   * playing some commands, if given, as a Skein replays a thread.
+   */
+  async start(commands?: string[]): Promise<void> {
     await this.close();
     await this.ready;
     const server = await readyServer();
@@ -90,10 +135,17 @@ export class Player {
     void this.panel.webview.postMessage({ type: "start" });
     const opened = await this.request<Opened>("quiddity/play/open", {
       storyFile: this.storyFile,
+      fixed: this.options.fixed ?? false,
+      ...(commands ? { commands } : {}),
     });
     if (opened) {
       this.session = opened.session;
       this.show(opened.pause);
+      this.options.recorder?.started(
+        opened.turns ?? [
+          { command: null, transcript: printedText(opened.pause) },
+        ],
+      );
     }
   }
 
@@ -108,6 +160,12 @@ export class Player {
     });
     if (result) {
       this.show(result.pause);
+      if (input.kind === "line") {
+        this.options.recorder?.played(
+          String(input.text ?? ""),
+          printedText(result.pause),
+        );
+      }
     }
     return result?.pause;
   }
@@ -246,10 +304,15 @@ export function playerOf(storyFile: string): Player | undefined {
   return players.get(key(storyFile));
 }
 
-/** Play a story file in a panel beside the source, from its start. */
+/**
+ * Play a story file in a panel beside the source, from its start, or from
+ * the end of a thread of commands.
+ */
 export async function playStoryFile(
   context: vscode.ExtensionContext,
   storyFile: string,
+  options: PlayOptions = {},
+  commands?: string[],
 ): Promise<Player> {
   let player = playerOf(storyFile);
   if (player) {
@@ -263,14 +326,19 @@ export async function playStoryFile(
     );
     player = new Player(panel, storyFile, context.extensionUri);
   }
-  await player.start();
+  player.options = options;
+  await player.start(commands);
   return player;
 }
 
-/** Build a project, and play what it made. */
+/**
+ * Build a project, and play what it made, recording the play in its Skein:
+ * from its start, or from the end of a thread of the Skein.
+ */
 export async function play(
   context: vscode.ExtensionContext,
   given?: vscode.Uri,
+  commands?: string[],
 ): Promise<Player | undefined> {
   const project = await pickProject(given);
   if (!project) {
@@ -280,7 +348,12 @@ export async function play(
   if (!result?.succeeded || !result.storyFile) {
     return undefined;
   }
-  return playStoryFile(context, result.storyFile);
+  return playStoryFile(
+    context,
+    result.storyFile,
+    { fixed: true, recorder: skeinRecorder(project.dir) },
+    commands,
+  );
 }
 
 class StoryDocument implements vscode.CustomDocument {
@@ -319,8 +392,14 @@ export function registerPlayer(context: vscode.ExtensionContext) {
         supportsMultipleEditorsPerDocument: false,
       },
     ),
-    vscode.commands.registerCommand("quiddity.play", (given?: vscode.Uri) =>
-      play(context, given),
+    vscode.commands.registerCommand(
+      "quiddity.play",
+      (given?: vscode.Uri, commands?: unknown) =>
+        play(
+          context,
+          given,
+          Array.isArray(commands) ? commands.map(String) : undefined,
+        ),
     ),
     vscode.commands.registerCommand("quiddity.restartStory", async () => {
       const active = [...players.values()].find((p) => p.panel.active);

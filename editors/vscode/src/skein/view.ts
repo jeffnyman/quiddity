@@ -1,0 +1,389 @@
+import * as crypto from "node:crypto";
+import * as path from "node:path";
+import * as vscode from "vscode";
+
+import { build, pickProject } from "../compile/commands";
+import type { PlayRecorder, Turn } from "../play/player";
+import { readyServer } from "../server/client";
+import {
+  Skein,
+  SkeinNode,
+  leaves,
+  loadSkein,
+  replyTo,
+  saveSkein,
+  status,
+  thread,
+} from "./skein";
+
+/**
+ * Shows a project's Skein, as the Inform apps do: a tree of everything
+ * played, which grows as the project is played, with the node of the story
+ * being played marked. A node can be played to (its thread replayed from the
+ * start, then play goes on from there), blessed (what it said becomes what
+ * it is expected to say), labelled, or deleted with what follows it; and
+ * every thread can be played again at once, showing which nodes no longer
+ * say what was expected.
+ *
+ * The Skein is kept in the project's Skein.skein, as the apps keep it, and
+ * play is recorded in it with the story's clock and random numbers fixed, so
+ * that a thread plays the same way each time it is replayed.
+ */
+export const SKEIN_VIEW_TYPE = "quiddity.skein";
+
+class ProjectSkein {
+  readonly skein: Skein;
+  current: SkeinNode;
+  panel: vscode.WebviewPanel | undefined;
+
+  constructor(readonly projectDir: string) {
+    this.skein = loadSkein(projectDir);
+    this.current = this.skein.root;
+  }
+
+  get name(): string {
+    return path.basename(this.projectDir).replace(/\.inform$/i, "");
+  }
+
+  /** Save the Skein and show it again. */
+  changed() {
+    try {
+      saveSkein(this.projectDir, this.skein);
+    } catch (e) {
+      void vscode.window.showErrorMessage(
+        `The Skein could not be saved: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    this.show();
+  }
+
+  show() {
+    void this.panel?.webview.postMessage({
+      type: "skein",
+      root: nodeJson(this.skein.root, this.current),
+      current: this.current.id,
+    });
+  }
+
+  /** Record turns played from the start: the opening, then each command. */
+  record(turns: Turn[]) {
+    let node = this.skein.root;
+    for (const turn of turns) {
+      if (turn.command !== null) {
+        node = this.skein.child(node, turn.command);
+      }
+      node.result = replyTo(turn.command, turn.transcript);
+    }
+    this.current = node;
+  }
+}
+
+interface NodeJson {
+  id: string;
+  command: string;
+  label: string;
+  status: string;
+  result: string;
+  expected: string;
+  current: boolean;
+  children: NodeJson[];
+}
+
+function nodeJson(node: SkeinNode, current: SkeinNode): NodeJson {
+  return {
+    id: node.id,
+    command: node.command,
+    label: node.label,
+    status: status(node),
+    result: node.result,
+    expected: node.expected,
+    current: node === current,
+    children: node.children.map((c) => nodeJson(c, current)),
+  };
+}
+
+const skeins = new Map<string, ProjectSkein>();
+let extensionContext: vscode.ExtensionContext | undefined;
+
+function key(projectDir: string): string {
+  const full = path.resolve(projectDir);
+  return process.platform === "linux" ? full : full.toLowerCase();
+}
+
+/** A project's Skein, read from its Skein.skein the first time it is wanted. */
+export function projectSkein(projectDir: string): ProjectSkein {
+  let found = skeins.get(key(projectDir));
+  if (!found) {
+    found = new ProjectSkein(projectDir);
+    skeins.set(key(projectDir), found);
+  }
+  return found;
+}
+
+/** What records the play of a project in its Skein. */
+export function skeinRecorder(projectDir: string): PlayRecorder {
+  const ps = projectSkein(projectDir);
+  return {
+    started(turns) {
+      ps.record(turns);
+      ps.changed();
+    },
+    played(command, printed) {
+      const node = ps.skein.child(ps.current, command);
+      node.result = replyTo(command, printed);
+      ps.current = node;
+      ps.changed();
+    },
+  };
+}
+
+/** Build a project, for its story file: undefined if it did not build. */
+async function storyFileOf(projectDir: string): Promise<string | undefined> {
+  const result = await build(false, vscode.Uri.file(projectDir));
+  return result?.succeeded && result.storyFile ? result.storyFile : undefined;
+}
+
+/** Play a thread of a project's Skein, and play on from its end. */
+async function playTo(ps: ProjectSkein, node: SkeinNode) {
+  await vscode.commands.executeCommand(
+    "quiddity.play",
+    vscode.Uri.file(ps.projectDir),
+    thread(node),
+  );
+}
+
+/**
+ * Play every thread of a project's Skein again from the start, with what is
+ * now built, updating what each node said; with how many say what was
+ * expected of them, and how many do not.
+ */
+export async function playAll(
+  projectDir: string,
+): Promise<{ matches: number; differs: number } | undefined> {
+  const ps = projectSkein(projectDir);
+  const storyFile = await storyFileOf(projectDir);
+  const server = await readyServer();
+  if (!storyFile || !server) {
+    return undefined;
+  }
+  const ends = leaves(ps.skein).filter((n) => n.parent);
+  const done = await vscode.window.withProgress(
+    {
+      location: vscode.ProgressLocation.Notification,
+      title: `Quiddity: playing the Skein of ${ps.name}`,
+      cancellable: true,
+    },
+    async (progress, token) => {
+      if (ends.length === 0) {
+        const turns = await replay(server, storyFile, [], token);
+        if (turns) {
+          ps.record(turns);
+        }
+      }
+      for (const [i, end] of ends.entries()) {
+        if (token.isCancellationRequested) {
+          return false;
+        }
+        progress.report({
+          message: `thread ${i + 1} of ${ends.length}`,
+          increment: 100 / ends.length,
+        });
+        const turns = await replay(server, storyFile, thread(end), token);
+        if (!turns) {
+          return false;
+        }
+        ps.record(turns);
+      }
+      return true;
+    },
+  );
+  ps.changed();
+  if (!done) {
+    return undefined;
+  }
+  let matches = 0;
+  let differs = 0;
+  for (const node of ps.skein.nodes()) {
+    const s = status(node);
+    if (s === "matches") {
+      matches++;
+    } else if (s === "differs") {
+      differs++;
+    }
+  }
+  return { matches, differs };
+}
+
+async function replay(
+  server: NonNullable<Awaited<ReturnType<typeof readyServer>>>,
+  storyFile: string,
+  commands: string[],
+  token: vscode.CancellationToken,
+): Promise<Turn[] | undefined> {
+  try {
+    const result = await server.sendRequest<{ turns: Turn[] }>(
+      "quiddity/replay",
+      { storyFile, commands },
+      token,
+    );
+    return result.turns;
+  } catch (e) {
+    if (!token.isCancellationRequested) {
+      void vscode.window.showErrorMessage(
+        `The Skein could not be played: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    return undefined;
+  }
+}
+
+/** What a node does, asked for from the panel. */
+async function act(ps: ProjectSkein, action: string, id: string) {
+  const node = ps.skein.find(id);
+  if (!node && action !== "playAll") {
+    return;
+  }
+  switch (action) {
+    case "play":
+      await playTo(ps, node!);
+      break;
+    case "bless":
+      node!.expected = node!.result;
+      ps.changed();
+      break;
+    case "blessThread":
+      for (let n: SkeinNode | undefined = node; n; n = n.parent) {
+        n.expected = n.result;
+      }
+      ps.changed();
+      break;
+    case "label": {
+      const label = await vscode.window.showInputBox({
+        title: "Label this node of the Skein",
+        prompt: `The label of "${node!.command}" (empty for none)`,
+        value: node!.label,
+      });
+      if (label !== undefined) {
+        node!.label = label.trim();
+        ps.changed();
+      }
+      break;
+    }
+    case "delete": {
+      if (!node!.parent) {
+        return;
+      }
+      const count = [...ps.skein.nodes(node!)].length;
+      const yes = "Delete";
+      const answer = await vscode.window.showWarningMessage(
+        count === 1
+          ? `Delete "${node!.command}" from the Skein?`
+          : `Delete "${node!.command}" and the ${count - 1} nodes after it from the Skein?`,
+        { modal: true },
+        yes,
+      );
+      if (answer === yes) {
+        for (let n: SkeinNode | undefined = ps.current; n; n = n.parent) {
+          if (n === node) {
+            ps.current = node!.parent;
+            break;
+          }
+        }
+        ps.skein.remove(node!);
+        ps.changed();
+      }
+      break;
+    }
+    case "playAll":
+      await reportPlayAll(ps.projectDir);
+      break;
+  }
+}
+
+async function reportPlayAll(projectDir: string) {
+  const outcome = await playAll(projectDir);
+  if (outcome) {
+    void vscode.window.showInformationMessage(
+      outcome.differs === 0
+        ? `Every thread was played: ${outcome.matches} blessed nodes say what is expected.`
+        : `Every thread was played: ${outcome.differs} of ${outcome.matches + outcome.differs} blessed nodes now say something else.`,
+    );
+  }
+}
+
+/** Show a project's Skein. */
+export async function openSkein(given?: vscode.Uri) {
+  const project = await pickProject(given);
+  if (!project || !extensionContext) {
+    return;
+  }
+  const ps = projectSkein(project.dir);
+  if (ps.panel) {
+    ps.panel.reveal(undefined, true);
+    ps.show();
+    return;
+  }
+  const media = vscode.Uri.joinPath(extensionContext.extensionUri, "media");
+  const panel = vscode.window.createWebviewPanel(
+    SKEIN_VIEW_TYPE,
+    `${ps.name} Skein`,
+    { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true },
+    {
+      enableScripts: true,
+      retainContextWhenHidden: true,
+      localResourceRoots: [media],
+    },
+  );
+  ps.panel = panel;
+  panel.webview.html = page(panel.webview, media);
+  panel.webview.onDidReceiveMessage((message) => {
+    if (message?.type === "ready") {
+      ps.show();
+    } else if (message?.type === "action") {
+      void act(ps, String(message.action), String(message.id ?? ""));
+    }
+  });
+  panel.onDidDispose(() => (ps.panel = undefined));
+}
+
+function page(webview: vscode.Webview, media: vscode.Uri): string {
+  const nonce = crypto.randomBytes(16).toString("base64");
+  const css = webview.asWebviewUri(vscode.Uri.joinPath(media, "skein.css"));
+  const js = webview.asWebviewUri(vscode.Uri.joinPath(media, "skein.js"));
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src 'nonce-${nonce}';">
+<link rel="stylesheet" href="${css}">
+</head>
+<body>
+<div id="toolbar">
+  <button id="playAll" title="Play every thread again, from the start">Play All</button>
+  <span class="key"><span class="dot matches"></span> as expected <span class="dot differs"></span> differs <span class="dot unblessed"></span> not blessed <span class="dot unplayed"></span> not played</span>
+</div>
+<div id="tree"></div>
+<div id="details" hidden></div>
+<script nonce="${nonce}" src="${js}"></script>
+</body>
+</html>`;
+}
+
+export function registerSkein(context: vscode.ExtensionContext) {
+  extensionContext = context;
+  context.subscriptions.push(
+    vscode.commands.registerCommand(
+      "quiddity.openSkein",
+      (given?: vscode.Uri) => openSkein(given),
+    ),
+    vscode.commands.registerCommand(
+      "quiddity.playAllSkein",
+      async (given?: vscode.Uri) => {
+        const project = await pickProject(given);
+        if (project) {
+          await reportPlayAll(project.dir);
+        }
+      },
+    ),
+  );
+}
