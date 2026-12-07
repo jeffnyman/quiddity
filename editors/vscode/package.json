@@ -1,0 +1,286 @@
+{
+  "name": "quiddity",
+  "displayName": "Quiddity",
+  "description": "Inform 7 and Inform 6 in VS Code, with Quiddity: highlighting, outlines, folding and snippets, and the compiler's problems as you write.",
+  "publisher": "jeffnyman",
+  "version": "0.3.0",
+  "license": "Artistic-2.0",
+  "icon": "icon.png",
+  "homepage": "https://github.com/jeffnyman/quiddity/tree/main/editors/vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jeffnyman/quiddity.git",
+    "directory": "editors/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/jeffnyman/quiddity/issues"
+  },
+  "galleryBanner": {
+    "color": "#303841",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.98.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "keywords": [
+    "inform",
+    "inform7",
+    "inform6",
+    "interactive fiction",
+    "text adventure"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.inform/Source/story.ni"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "inform7",
+        "aliases": [
+          "Inform 7",
+          "i7"
+        ],
+        "extensions": [
+          ".ni",
+          ".i7"
+        ],
+        "icon": {
+          "light": "./icons/i7-light.png",
+          "dark": "./icons/i7-dark.png"
+        },
+        "configuration": "./configs/i7-language-configuration.json"
+      },
+      {
+        "id": "inform7extension",
+        "aliases": [
+          "Inform 7 Extension",
+          "i7extension"
+        ],
+        "extensions": [
+          ".i7x"
+        ],
+        "icon": {
+          "light": "./icons/i7x-light.png",
+          "dark": "./icons/i7x-dark.png"
+        },
+        "configuration": "./configs/i7ext-language-configuration.json"
+      },
+      {
+        "id": "inform6",
+        "aliases": [
+          "Inform 6",
+          "i6"
+        ],
+        "extensions": [
+          ".inf",
+          ".h",
+          ".i6",
+          ".i6h"
+        ],
+        "icon": {
+          "light": "./icons/i6-light.png",
+          "dark": "./icons/i6-dark.png"
+        },
+        "configuration": "./configs/i6-language-configuration.json"
+      },
+      {
+        "id": "inform6template",
+        "aliases": [
+          "Inform 6 Template",
+          "i6t"
+        ],
+        "extensions": [
+          ".i6t"
+        ],
+        "icon": {
+          "light": "./icons/i6-light.png",
+          "dark": "./icons/i6-dark.png"
+        },
+        "configuration": "./configs/i6-language-configuration.json"
+      },
+      {
+        "id": "preform",
+        "aliases": [
+          "Preform"
+        ],
+        "extensions": [
+          ".preform"
+        ],
+        "icon": {
+          "light": "./icons/i7-light.png",
+          "dark": "./icons/i7-dark.png"
+        },
+        "configuration": "./configs/preform-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "inform7",
+        "scopeName": "source.inform7",
+        "path": "./syntaxes/inform7.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.inform6": "inform6",
+          "meta.embedded.preform": "preform",
+          "meta.embedded.js": "javascript"
+        }
+      },
+      {
+        "language": "inform7extension",
+        "scopeName": "source.inform7.extension",
+        "path": "./syntaxes/inform7extension.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.inform6": "inform6",
+          "meta.embedded.preform": "preform",
+          "meta.embedded.js": "javascript"
+        }
+      },
+      {
+        "language": "inform6",
+        "scopeName": "source.inform6",
+        "path": "./syntaxes/inform6.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.js": "javascript"
+        }
+      },
+      {
+        "language": "inform6template",
+        "scopeName": "source.inform6.template",
+        "path": "./syntaxes/inform6template.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.js": "javascript"
+        }
+      },
+      {
+        "language": "preform",
+        "scopeName": "source.preform",
+        "path": "./syntaxes/preform.tmLanguage.json"
+      },
+      {
+        "scopeName": "quiddity.inform6template.injection",
+        "path": "./syntaxes/inform6template.injection.json",
+        "injectTo": [
+          "source.inform6.template"
+        ]
+      },
+      {
+        "scopeName": "quiddity.inform7.inform6inclusion.injection",
+        "path": "./syntaxes/inform7.inform6inclusion.injection.json",
+        "injectTo": [
+          "source.inform7",
+          "source.inform7.extension"
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "inform7",
+        "path": "./snippets/inform7.json"
+      },
+      {
+        "language": "inform7extension",
+        "path": "./snippets/inform7.json"
+      },
+      {
+        "language": "inform6",
+        "path": "./snippets/inform6.json"
+      },
+      {
+        "language": "inform6template",
+        "path": "./snippets/inform6.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "quiddity.restartLanguageServer",
+        "title": "Restart the Language Server",
+        "category": "Quiddity"
+      },
+      {
+        "command": "quiddity.showLanguageServer",
+        "title": "Show Where the Language Server Is",
+        "category": "Quiddity"
+      }
+    ],
+    "configuration": {
+      "title": "Quiddity",
+      "properties": {
+        "quiddity.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The Quiddity language server, `quiddity-lsp`, or the folder it is in (an unpacked Quiddity release). When empty, it is looked for in a build of the Quiddity repository that the workspace is in, and then on the PATH."
+        },
+        "quiddity.languageServer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Whether to run the language server, which shows the compiler's problems as you write and gives the outline of Inform 7 source. Without it, the outline is the extension's own, and there are no problems."
+        },
+        "quiddity.format": {
+          "type": "string",
+          "enum": [
+            "glulx",
+            "zmachine"
+          ],
+          "enumDescriptions": [
+            "Glulx, Inform's default",
+            "The Z-machine (version 8)"
+          ],
+          "default": "glulx",
+          "markdownDescription": "The virtual machine stories are compiled for while you write. It changes which problems some stories have."
+        },
+        "quiddity.internalPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Inform's built-in resources (an `Internal` folder) to compile with, in place of the copy beside `quiddity-lsp`."
+        },
+        "quiddity.externalPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "A folder of your own extensions, shared by every project, which Inform calls the external area: for example the `Inform` folder in your Documents, whose `Extensions` the Inform apps install into."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "package": "npx @vscode/vsce package --baseContentUrl https://github.com/jeffnyman/quiddity/blob/HEAD/editors/vscode --baseImagesUrl https://github.com/jeffnyman/quiddity/raw/HEAD/editors/vscode",
+    "build": "npm run clean && npm run compile && npm run check && npm run lint && node esbuild.mjs --production",
+    "test": "npm run compile-tests && node esbuild.mjs && npx vscode-test",
+    "compile-tests": "npx tsc -p . --outDir out",
+    "compile": "npx tsc --noEmit",
+    "lint": "npx eslint src",
+    "check": "npx prettier src --check",
+    "format": "npx prettier src --write",
+    "clean": "npx rimraf dist out"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.7",
+    "@types/sinon": "^22.0.2",
+    "@types/vscode": "^1.98.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "rimraf": "^6.1.4",
+    "sinon": "^22.1.0",
+    "typescript": "^6.0.3"
+  }
+}
