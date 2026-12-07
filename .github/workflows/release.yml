@@ -1,11 +1,13 @@
 name: Release
 
 # Builds Quiddity for each platform with tools/package.sh: quiddity-inbuild compiled
-# ahead of time to a native executable, with Inform's resources and compiled kits; and
-# the NuGet package Quiddity with tools/pack-nuget.sh, tested by tools/test-nuget.sh.
-# Pushing a version tag (v1.2.3) attaches the archives and the package to a draft GitHub
-# Release, to be reviewed and published by hand, and publishes the package to nuget.org
-# as 1.2.3 (see "Publish to NuGet" below). Run on request (Actions > Release > Run
+# ahead of time to a native executable, with Inform's resources and compiled kits; the
+# NuGet package Quiddity with tools/pack-nuget.sh, tested by tools/test-nuget.sh; and
+# the VS Code extension in editors/vscode, as a .vsix. Pushing a version tag (v1.2.3)
+# attaches the archives, the package and the .vsix to a draft GitHub Release, to be
+# reviewed and published by hand, publishes the package to nuget.org as 1.2.3 (see
+# "Publish to NuGet" below), and publishes the extension to the VS Code Marketplace and
+# Open VSX as 1.2.3 (see "Publish the extension" below). Run on request (Actions > Release > Run
 # workflow), or on a pull request that changes packaging, it only builds and tests the
 # archives and the package, which the run keeps for download; a pull request leaves out
 # macOS, whose runners can be slow to come.
@@ -22,6 +24,7 @@ on:
       - tools/nuget-consumer/**
       - src/Quiddity.Embedding/**
       - Directory.Build.targets
+      - editors/vscode/package.json
   workflow_dispatch:
 
 permissions:
@@ -145,9 +148,71 @@ jobs:
       - name: Publish
         run: dotnet nuget push dist/*.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
 
+  # The extension, at the tag's version: its package.json's version is only a placeholder,
+  # as the version comes from the tag alone. It does not carry the language server, which
+  # comes with the archives above (see its README).
+  vscode:
+    name: VS Code extension
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: editors/vscode
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: editors/vscode/package-lock.json
+      - name: Choose the version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then version=${GITHUB_REF#refs/tags/v}
+          else version=$(node -p "require('./package.json').version"); fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: npm ci
+      - name: Package
+        run: |
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          npm run package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: quiddity-vscode
+          path: editors/vscode/*.vsix
+          if-no-files-found: error
+
+  # Trusted publishing again: the VS Code Marketplace and Open VSX each trust this workflow,
+  # run for this repository in the environment "publish", to publish the extension, so no
+  # token is stored. It needs the publisher's trusted publishing set up for this repository
+  # on both, and the repository variable PUBLISH_EXTENSION set to true; without it, the
+  # extension is not published. Required reviewers on the environment can make each
+  # publication wait for approval. Each registry is tried even if the other fails.
+  publish-vscode:
+    name: Publish the extension
+    needs: [vscode, package]
+    if: startsWith(github.ref, 'refs/tags/v') && vars.PUBLISH_EXTENSION == 'true'
+    runs-on: ubuntu-latest
+    environment: publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: quiddity-vscode
+          path: dist
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: To the VS Code Marketplace
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath dist/*.vsix
+      - name: To Open VSX
+        if: ${{ !cancelled() }}
+        run: npx --yes ovsx@1.4.0 publish --trusted-publishing --skip-duplicate --packagePath dist/*.vsix
+
   release:
     name: Draft release
-    needs: [package, nuget]
+    needs: [package, nuget, vscode]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:

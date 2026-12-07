@@ -14,6 +14,15 @@ Inform 6 code included in Inform 7 source between `(-` and `-)` is colored as In
 
 The `.i6` and `.i6h` extensions are not official. Inform 6 traditionally used `.inf` and `.h`, which collide with other languages, so the `i6` versions are offered as an unambiguous choice.
 
+## Getting started
+
+The highlighting, outlines, folding and snippets work as soon as the extension is installed. Everything else (the compiler's problems, building, the manuals and Index, extensions, playing, testing and the Skein) comes from Quiddity's language server, `quiddity-lsp`, which is downloaded separately:
+
+1. From the [latest Quiddity release](https://github.com/jeffnyman/quiddity/releases/latest), download the archive for your system: `quiddity-<version>-win-x64.zip`, `-linux-x64.tar.gz`, `-linux-arm64.tar.gz` or `-osx-arm64.tar.gz`.
+2. Unpack it anywhere. The programs are not signed: on macOS, run `xattr -dr com.apple.quarantine .` in the unpacked folder; on Windows, if SmartScreen objects, run `Get-ChildItem -Recurse | Unblock-File` in PowerShell there.
+3. Set `quiddity.path` to that folder, or put the folder on your PATH, and run **Quiddity: Restart the Language Server**.
+4. Open a folder holding an Inform project (an `.inform` folder), or create one with **Quiddity: New Project...**.
+
 ## Problems as you write
 
 Quiddity's language server, `quiddity-lsp`, compiles your story with Quiddity's port of the Inform 7 compiler and shows its problems in the Problems panel and on the source, each on the line it refers to, with its code (such as `PM_KindsIncompatible`) and the other places it names.
