@@ -26,6 +26,7 @@ internal sealed class Server
     private const int MethodNotFound = -32601;
     private const int InternalError = -32603;
     private const int ServerNotInitialized = -32002;
+    private const int RequestCancelled = -32800;
 
     /// <summary>How long a story by itself waits after a change before it is compiled, in case more follow.</summary>
     internal static TimeSpan TypingPause { get; set; } = TimeSpan.FromMilliseconds(600);
@@ -35,6 +36,8 @@ internal sealed class Server
     private readonly Dictionary<string, Document> documents = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Compilation> compilations = new(Places.PathComparer);
     private readonly Dictionary<string, HashSet<string>> published = new(Places.PathComparer);
+    private readonly Dictionary<string, CancellationTokenSource> pending = new(StringComparer.Ordinal);
+    private readonly SemaphoreSlim making = new(1, 1);
     private CompilationOptions options;
     private bool initialized;
     private bool shutDown;
@@ -129,6 +132,15 @@ internal sealed class Server
                     return;
                 case "textDocument/documentSymbol":
                     connection.Respond(id, DocumentSymbols(parameters));
+                    return;
+                case "quiddity/build":
+                    StartBuild(id, parameters);
+                    return;
+                case "quiddity/documentation":
+                    StartDocumentation(id, parameters);
+                    return;
+                case "$/cancelRequest":
+                    CancelRequest(parameters);
                     return;
                 default:
                     if (isRequest) connection.RespondWithError(id, MethodNotFound, $"The server does not offer '{method}'.");
@@ -268,23 +280,35 @@ internal sealed class Server
         return Places.IsStorySource(path) ? new Target(path, null, document.Uri) : null;
     }
 
-    /// <summary>Compiles a target after a pause, once anything compiling it before has stopped, cancelling that.</summary>
-    private void Schedule(Target target, TimeSpan delay)
+    /// <summary>
+    /// Compiles a target after a pause, once anything compiling it before has stopped,
+    /// cancelling that if it is only a check. With <paramref name="work"/>, does that instead:
+    /// a build, which is not cancelled by a later compilation, but waited for.
+    /// </summary>
+    private void Schedule(Target target, TimeSpan delay, Action<CancellationToken>? work = null,
+        CancellationTokenSource? cancellation = null)
     {
         lock (gate)
         {
-            if (shutDown) return;
+            if (shutDown)
+            {
+                cancellation?.Cancel();
+                work?.Invoke(cancellation?.Token ?? new CancellationToken(true));
+                return;
+            }
             compilations.TryGetValue(target.Key, out var previous);
-            previous?.Cancel();
-            var cancellation = new CancellationTokenSource();
-            var compilation = new Compilation(cancellation);
+            if (previous is { IsBuild: false }) previous.Cancel();
+            cancellation ??= new CancellationTokenSource();
+            var compilation = new Compilation(cancellation, work is not null);
             compilations[target.Key] = compilation;
+            var token = cancellation.Token;
             compilation.Task = Task.Run(async () =>
             {
                 if (previous is not null) await previous.Finished().ConfigureAwait(false);
-                if (delay > TimeSpan.Zero) await Task.Delay(delay, cancellation.Token).ConfigureAwait(false);
-                Compile(target, cancellation.Token);
-            }, cancellation.Token).ContinueWith(_ =>
+                if (delay > TimeSpan.Zero) await Task.Delay(delay, token).ConfigureAwait(false);
+                if (work is not null) work(token);
+                else Compile(target, token);
+            }).ContinueWith(_ =>
             {
                 lock (gate)
                     if (compilations.TryGetValue(target.Key, out var current) && current == compilation)
@@ -294,12 +318,16 @@ internal sealed class Server
         }
     }
 
+    /// <summary>How a target is compiled: for a project, in the format its settings give, if they give one.</summary>
+    private CompilationOptions OptionsFor(Target target) =>
+        target.Project is { } project && ProjectSettings.Of(project).Format is { } format ? options with { Format = format } : options;
+
     private void Compile(Target target, CancellationToken cancellationToken)
     {
         var (story, directory) = target.Project is { } project
             ? (Story.FromProject(project), Path.GetDirectoryName(project))
             : (Story.FromSource(TextOf(target.LooseUri!)), Path.GetDirectoryName(target.Key));
-        var context = new CompilationContext(options with { Index = false, WorkingDirectory = directory });
+        var context = new CompilationContext(OptionsFor(target) with { Index = false, WorkingDirectory = directory });
         var clock = Stopwatch.StartNew();
         CompilationResult result;
         try
@@ -321,6 +349,168 @@ internal sealed class Server
         var count = result.Problems.Count;
         Log(4, $"Compiled {target.Key} in {clock.Elapsed.TotalSeconds:0.0} s: " +
             (count == 0 ? (result.Succeeded ? "no problems" : "it failed") : count == 1 ? "1 problem" : $"{count} problems"));
+    }
+
+    /// <summary>
+    /// <c>quiddity/build</c>: builds a project, as the Inform apps' Go and Release do, as
+    /// <c>inbuild -build</c> does, in the format and with the testing settings of its
+    /// <c>Settings.plist</c>. Its params are <c>uri</c>, the project or a file of it, and
+    /// <c>release</c>; while it runs, the server sends <c>quiddity/progress</c> notifications
+    /// (<c>project</c>, <c>stage</c>, <c>percent</c>). The project's problems are published, and
+    /// the result says whether it <c>succeeded</c>, with the paths of the <c>storyFile</c> and
+    /// <c>blorb</c> made, the <c>problems</c> found and the <c>output</c> of the tools.
+    /// </summary>
+    private void StartBuild(JsonNode? id, JsonObject? parameters)
+    {
+        var uri = (string?)parameters?["uri"] ?? throw new InvalidDataException("No uri.");
+        var release = (bool?)parameters?["release"] ?? false;
+        var path = Places.PathOf(uri) ?? throw new InvalidDataException($"Not a file: {uri}.");
+        var project = path.EndsWith(".inform", StringComparison.OrdinalIgnoreCase) && Directory.Exists(path)
+            ? Path.GetFullPath(path) : Places.ProjectOf(path);
+        if (project is null)
+        {
+            connection.RespondWithError(id, InvalidRequest, $"{path} is not in an Inform project.");
+            return;
+        }
+        var target = new Target(project, project, null);
+        var cancellation = Pending(id);
+        Schedule(target, TimeSpan.Zero, token => Build(id, target, release, token), cancellation);
+    }
+
+    private void Build(JsonNode? id, Target target, bool release, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var project = target.Project!;
+            var settings = ProjectSettings.Of(project);
+            var buildOptions = OptionsFor(target) with
+            {
+                Release = release,
+                WorkingDirectory = Path.GetDirectoryName(project),
+                AdditionalArguments = settings.PredictableRandom ? [.. options.AdditionalArguments, "-rng"] : options.AdditionalArguments,
+            };
+            var projectUri = Places.UriOf(project);
+            var progress = new Reporter(p => connection.Notify("quiddity/progress", new JsonObject
+            {
+                ["project"] = projectUri,
+                ["stage"] = p.Stage,
+                ["percent"] = p.Percent,
+            }));
+            var clock = Stopwatch.StartNew();
+            var result = new CompilationContext(buildOptions).Build(Story.FromProject(project), progress, cancellationToken);
+            Publish(target.Key, Diagnostics(target, result));
+            var z = buildOptions.Format == StoryFormat.ZMachine;
+            Log(4, $"Built {project} in {clock.Elapsed.TotalSeconds:0.0} s: " + (result.Succeeded ? "it succeeded" : "it failed"));
+            connection.Respond(id, new JsonObject
+            {
+                ["succeeded"] = result.Succeeded,
+                ["storyFile"] = result.StoryFile is null ? null : Path.Combine(project, "Build", z ? "output.z8" : "output.ulx"),
+                ["blorb"] = result.Blorb is null ? null : Path.Combine(project, "Build", z ? "output.zblorb" : "output.gblorb"),
+                ["problems"] = result.Problems.Count,
+                ["output"] = result.Output,
+            });
+        }
+        catch (OperationCanceledException)
+        {
+            connection.RespondWithError(id, RequestCancelled, "The build was cancelled.");
+        }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            connection.RespondWithError(id, InternalError, e.Message);
+        }
+        finally
+        {
+            Finished(id);
+        }
+    }
+
+    /// <summary>
+    /// <c>quiddity/documentation</c>: the manuals, Writing with Inform and The Recipe Book, as
+    /// HTML pages in the folder <c>destination</c>, made there from the documentation set
+    /// beside the server (<see cref="ResourcesDirectory"/>) if they have not already been
+    /// made from it. The result gives the folder of the pages, <c>root</c>, and that of the
+    /// images they and a project's Index refer to as <c>inform:/doc_images/...</c> and the
+    /// like, <c>imagery</c>.
+    /// </summary>
+    private void StartDocumentation(JsonNode? id, JsonObject? parameters)
+    {
+        var destination = (string?)parameters?["destination"] ?? throw new InvalidDataException("No destination.");
+        _ = Task.Run(async () =>
+        {
+            await making.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                connection.Respond(id, MakeDocumentation(Path.GetFullPath(destination)));
+            }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                connection.RespondWithError(id, InternalError, e.Message);
+            }
+            finally
+            {
+                making.Release();
+            }
+        });
+    }
+
+    private JsonObject MakeDocumentation(string destination)
+    {
+        var set = Path.Combine(ResourcesDirectory, "Documentation");
+        var imagery = Path.Combine(ResourcesDirectory, "Imagery");
+        var manual = Path.Combine(set, "Writing with Inform.md");
+        if (!File.Exists(manual))
+            throw new InvalidOperationException($"The sources of the manuals were not found beside the server, in {set}.");
+        var stamp = Version + " " + File.GetLastWriteTimeUtc(manual).Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        var stampFile = Path.Combine(destination, "quiddity-documentation.txt");
+        if (!File.Exists(stampFile) || File.ReadAllText(stampFile) != stamp || !File.Exists(Path.Combine(destination, "index.html")))
+        {
+            var fresh = destination + ".new";
+            if (Directory.Exists(fresh)) Directory.Delete(fresh, true);
+            Directory.CreateDirectory(fresh);
+            var clock = Stopwatch.StartNew();
+            var result = new CompilationContext(options).MakeDocumentation(set, fresh);
+            if (!result.Succeeded) throw new InvalidOperationException("The manuals could not be made: " + Failure(result.Output));
+            File.WriteAllText(Path.Combine(fresh, "quiddity-documentation.txt"), stamp);
+            if (Directory.Exists(destination)) Directory.Delete(destination, true);
+            Directory.Move(fresh, destination);
+            Log(4, $"Made the manuals in {destination} in {clock.Elapsed.TotalSeconds:0.0} s");
+        }
+        return new JsonObject { ["root"] = destination, ["imagery"] = imagery };
+    }
+
+    /// <summary>Where the sources of the manuals are: <c>Resources</c> beside the server, unless the tests say otherwise.</summary>
+    internal static string ResourcesDirectory { get; set; } = Path.Combine(AppContext.BaseDirectory, "Resources");
+
+    /// <summary>A request which runs on after it is answered, to be cancelled by <c>$/cancelRequest</c>.</summary>
+    private CancellationTokenSource Pending(JsonNode? id)
+    {
+        var cancellation = new CancellationTokenSource();
+        lock (gate) pending[id?.ToJsonString() ?? "null"] = cancellation;
+        return cancellation;
+    }
+
+    private void Finished(JsonNode? id)
+    {
+        lock (gate) pending.Remove(id?.ToJsonString() ?? "null");
+    }
+
+    private void CancelRequest(JsonObject? parameters)
+    {
+        CancellationTokenSource? cancellation;
+        lock (gate) pending.TryGetValue(parameters?["id"]?.ToJsonString() ?? "null", out cancellation);
+        try
+        {
+            cancellation?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+    }
+
+    /// <summary>Reports progress as it is reported, on the thread reporting it.</summary>
+    private sealed class Reporter(Action<CompilationProgress> report) : IProgress<CompilationProgress>
+    {
+        public void Report(CompilationProgress value) => report(value);
     }
 
     private string TextOf(string uri)
@@ -457,9 +647,12 @@ internal sealed class Server
     private sealed record Target(string Key, string? Project, string? LooseUri);
 
     /// <summary>A compilation, scheduled or running.</summary>
-    private sealed class Compilation(CancellationTokenSource cancellation)
+    private sealed class Compilation(CancellationTokenSource cancellation, bool isBuild)
     {
         public Task? Task { get; set; }
+
+        /// <summary>Whether it is a build the editor asked for, which a later compilation waits for rather than cancels.</summary>
+        public bool IsBuild => isBuild;
 
         public void Cancel()
         {

@@ -142,7 +142,10 @@ A story is a project on disk or source text alone. The package brings Inform's r
 - **Problems as diagnostics.** The compiler's problems and warnings are marked on the lines of the source they refer to, with their codes (such as `PM_KindsIncompatible`), the whole message, and the other places it names. A story in a project (an `.inform` folder) is compiled when it is opened and each time a file of the project is saved, in the project itself, as the Inform apps compile it. A story by itself (a `.ni` file in no project) is compiled from the text in the editor, saved or not, a moment after each change.
 - **An outline.** The volumes, books, parts, chapters and sections of a story or an extension, nested, found as the compiler finds headings, with the tables, phrases and rules under each, even in source text which does not yet compile.
 
-The editor can pass initialization options: `format` (`glulx`, the default, or `zmachine`), `internalDirectory` and `externalDirectory`. Quiddity's extension for Visual Studio Code, in [`editors/vscode`](editors/vscode), runs it, and adds highlighting, folding and snippets for Inform 7, Inform 6 and Preform.
+- **Building.** The request `quiddity/build` builds or releases a project as `quiddity-inbuild -build` does, in the format and with the testing settings of its `Settings.plist`, sending its progress as it goes; it can be cancelled.
+- **The manuals.** The request `quiddity/documentation` makes *Writing with Inform* and *The Recipe Book* as HTML pages, as the Inform apps show them, from the manuals' sources installed beside the server (as `Resources`), once, into a folder the editor names.
+
+The editor can pass initialization options: `format` (`glulx`, the default, or `zmachine`), `internalDirectory` and `externalDirectory`. Quiddity's extension for Visual Studio Code, in [`editors/vscode`](editors/vscode), runs it: it builds and releases projects, shows the manuals and a project's Index, and adds highlighting, folding and snippets for Inform 7, Inform 6 and Preform.
 
 ## Building
 

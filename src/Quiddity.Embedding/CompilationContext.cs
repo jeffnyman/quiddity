@@ -235,6 +235,27 @@ public sealed class CompilationContext
         }
     }
 
+    /// <summary>
+    /// Makes the manuals the Inform apps show, Writing with Inform and The Recipe Book,
+    /// as HTML pages, as upstream's build makes them for the apps (<c>inbuild -document-set
+    /// D -document-to T</c>): from the Markdown of a documentation set, such as the
+    /// snapshot's <c>upstream/resources/Documentation</c>. The pages refer to their images
+    /// as the apps do, as <c>inform:/doc_images/...</c>.
+    /// </summary>
+    /// <param name="documentationSet">The documentation set: the folder holding <c>Writing with Inform.md</c> and the rest.</param>
+    /// <param name="destination">The folder the pages are written into, which must exist.</param>
+    public DocumentationResult MakeDocumentation(string documentationSet, string destination)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(documentationSet);
+        ArgumentException.ThrowIfNullOrEmpty(destination);
+        var args = CommonArguments();
+        args.AddRange(["-document-set", Slashed(documentationSet), "-document-to", Slashed(destination)]);
+        var (f, output) = NewFoundation(InbuildTool.InbuildTool.Identity, default);
+        PrepareFoundation?.Invoke(f);
+        var code = InbuildTool.InbuildTool.Run(f, args, PathToInbuild);
+        return new DocumentationResult { Succeeded = code == 0, ExitCode = code, Output = Text(output) };
+    }
+
     /// <summary>The arguments every run is given: where the resources are.</summary>
     private List<string> CommonArguments()
     {

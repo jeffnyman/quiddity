@@ -5,6 +5,7 @@
     <AssemblyName>quiddity-lsp</AssemblyName>
     <RootNamespace>Quiddity.LanguageServer</RootNamespace>
     <QuiddityInstallsResources>true</QuiddityInstallsResources>
+    <QuiddityInstallsDocumentation>true</QuiddityInstallsDocumentation>
     <!-- It compiles again and again: about a fifth quicker with the server garbage collector -->
     <ServerGarbageCollection>true</ServerGarbageCollection>
     <Description>Quiddity's language server: Inform 7 for editors which speak the Language Server Protocol, with the compiler's problems as diagnostics and the source's headings as an outline.</Description>

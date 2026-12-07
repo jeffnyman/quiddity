@@ -1,7 +1,7 @@
 {
   "name": "quiddity",
   "displayName": "Quiddity",
-  "description": "Inform 7 and Inform 6 in VS Code, with Quiddity: highlighting, outlines, folding and snippets, and the compiler's problems as you write.",
+  "description": "Inform 7 and Inform 6 in VS Code, with Quiddity: highlighting, outlines, folding and snippets; the compiler's problems as you write; building and releasing projects; and Inform's manuals and Index.",
   "publisher": "jeffnyman",
   "version": "0.3.0",
   "license": "Artistic-2.0",
@@ -197,6 +197,55 @@
     ],
     "commands": [
       {
+        "command": "quiddity.newProject",
+        "title": "New Project...",
+        "category": "Quiddity"
+      },
+      {
+        "command": "quiddity.build",
+        "title": "Build Project",
+        "category": "Quiddity",
+        "icon": "$(run)"
+      },
+      {
+        "command": "quiddity.release",
+        "title": "Release Project",
+        "category": "Quiddity",
+        "icon": "$(package)"
+      },
+      {
+        "command": "quiddity.openDocumentation",
+        "title": "Open Documentation",
+        "category": "Quiddity",
+        "icon": "$(book)"
+      },
+      {
+        "command": "quiddity.openIndex",
+        "title": "Open Index",
+        "category": "Quiddity",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "quiddity.pageBack",
+        "title": "Back",
+        "category": "Quiddity",
+        "icon": "$(arrow-left)",
+        "enablement": "quiddity.pageCanGoBack"
+      },
+      {
+        "command": "quiddity.pageForward",
+        "title": "Forward",
+        "category": "Quiddity",
+        "icon": "$(arrow-right)",
+        "enablement": "quiddity.pageCanGoForward"
+      },
+      {
+        "command": "quiddity.pageGoTo",
+        "title": "Go to...",
+        "category": "Quiddity",
+        "icon": "$(list-unordered)"
+      },
+      {
         "command": "quiddity.restartLanguageServer",
         "title": "Restart the Language Server",
         "category": "Quiddity"
@@ -232,7 +281,7 @@
             "The Z-machine (version 8)"
           ],
           "default": "glulx",
-          "markdownDescription": "The virtual machine stories are compiled for while you write. It changes which problems some stories have."
+          "markdownDescription": "The virtual machine to compile for, for a project whose `Settings.plist` (written by the Inform apps) does not say, and for a story by itself. It changes which problems some stories have."
         },
         "quiddity.internalPath": {
           "type": "string",
@@ -245,9 +294,103 @@
           "default": "",
           "scope": "machine-overridable",
           "markdownDescription": "A folder of your own extensions, shared by every project, which Inform calls the external area: for example the `Inform` folder in your Documents, whose `Extensions` the Inform apps install into."
+        },
+        "quiddity.documentation.colorTheme": {
+          "type": "string",
+          "enum": [
+            "followTheme",
+            "light"
+          ],
+          "enumDescriptions": [
+            "In a dark color theme, show the pages inverted, keeping the hues of their colors and their pictures",
+            "Always show the pages black on white, as the Inform apps do"
+          ],
+          "default": "followTheme",
+          "markdownDescription": "How the manuals look in a dark color theme. The Index always follows the theme."
         }
       }
-    }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "quiddity.openDocumentation",
+          "when": "resourceLangId == inform7 || resourceLangId == inform7extension",
+          "group": "navigation@90"
+        },
+        {
+          "command": "quiddity.openIndex",
+          "when": "resourceLangId == inform7",
+          "group": "navigation@91"
+        },
+        {
+          "command": "quiddity.pageBack",
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'",
+          "group": "navigation@1"
+        },
+        {
+          "command": "quiddity.pageForward",
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'",
+          "group": "navigation@2"
+        },
+        {
+          "command": "quiddity.pageGoTo",
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title/run": [
+        {
+          "command": "quiddity.build",
+          "when": "resourceLangId == inform7 || resourceLangId == inform7extension",
+          "group": "navigation@1"
+        },
+        {
+          "command": "quiddity.release",
+          "when": "resourceLangId == inform7 || resourceLangId == inform7extension",
+          "group": "navigation@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "quiddity.build",
+          "when": "resourceLangId == inform7 || resourceExtname == .inform",
+          "group": "1_inform@1"
+        },
+        {
+          "command": "quiddity.release",
+          "when": "resourceLangId == inform7 || resourceExtname == .inform",
+          "group": "1_inform@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "quiddity.pageBack",
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+        },
+        {
+          "command": "quiddity.pageForward",
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+        },
+        {
+          "command": "quiddity.pageGoTo",
+          "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "quiddity.pageBack",
+        "key": "alt+left",
+        "mac": "cmd+[",
+        "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+      },
+      {
+        "command": "quiddity.pageForward",
+        "key": "alt+right",
+        "mac": "cmd+]",
+        "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index'"
+      }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run build",

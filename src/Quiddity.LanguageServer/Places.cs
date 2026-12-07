@@ -12,6 +12,9 @@ internal static class Places
     /// <summary>The path of a <c>file:</c> URI, or null for a URI of another kind.</summary>
     public static string? PathOf(string uri)
     {
+        // Editors such as VS Code write a Windows drive's colon escaped (file:///c%3A/...),
+        // which .NET would otherwise keep in the path (/c:/...)
+        uri = uri.Replace("%3A", ":", StringComparison.OrdinalIgnoreCase);
         if (!Uri.TryCreate(uri, UriKind.Absolute, out var parsed) || !parsed.IsFile) return null;
         return Path.GetFullPath(parsed.LocalPath);
     }
