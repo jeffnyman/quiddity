@@ -394,11 +394,11 @@
             "light"
           ],
           "enumDescriptions": [
-            "In a dark color theme, show the pages inverted, keeping the hues of their colors and their pictures",
-            "Always show the pages black on white, as the Inform apps do"
+            "In a dark color theme, show the pages dark: in Inform's own dark colors, or inverted where a page has none",
+            "Always show the pages black on white"
           ],
           "default": "followTheme",
-          "markdownDescription": "How the manuals look in a dark color theme. The Index always follows the theme."
+          "markdownDescription": "How the manuals and extension pages look in a dark color theme. The Index always follows the theme."
         }
       }
     },

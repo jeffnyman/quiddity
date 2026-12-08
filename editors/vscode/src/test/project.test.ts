@@ -10,6 +10,7 @@ import {
   newStorySource,
   projectFolderName,
 } from "../compile/project";
+import { preparePage } from "../common/pages";
 import { documentationPage, sections } from "../docs/viewer";
 import { extensionPage, extensionPages } from "../extensions/viewer";
 import { expectedFile, judge } from "../testing/controller";
@@ -180,5 +181,38 @@ describe("Tests", () => {
     } finally {
       fs.rmSync(parent, { recursive: true, force: true });
     }
+  });
+});
+
+describe("Pages", () => {
+  const page = { baseUri: "x", cspSource: "x", search: "", hash: "" };
+
+  it("puts right Inform's dark design where it is hard to read", () => {
+    const html =
+      "<html><head><style>@media (prefers-color-scheme: dark) { :root {" +
+      " --index-dull-blue-colour: #4040c0; } }</style></head><body></body></html>";
+    const prepared = preparePage(html, page);
+    // Ahead of the page's own style, and so more specific than its :root
+    assert.match(
+      prepared,
+      /:root:root \{[^}]*--index-dull-blue-colour: #a8c4ff;[^}]*--example-see-also-colour: #505050;/,
+    );
+  });
+
+  it("keeps a page light when asked, switching off its dark design", () => {
+    const html =
+      "<html><head><style>@media (prefers-color-scheme: dark) { :root {" +
+      " --index-dull-blue-colour: #4040c0; } }</style></head><body></body></html>";
+    const prepared = preparePage(html, { ...page, keepLight: true });
+    assert.doesNotMatch(prepared, /prefers-color-scheme: dark/);
+    assert.match(prepared, /@media not all \{ :root/);
+  });
+
+  it("leaves pages without a dark design alone", () => {
+    const prepared = preparePage(
+      "<html><head></head><body></body></html>",
+      page,
+    );
+    assert.doesNotMatch(prepared, /--index-dull-blue-colour/);
   });
 });
