@@ -47,9 +47,10 @@
   function item(node) {
     const li = document.createElement("li");
     const box = document.createElement("div");
-    box.className = "node " + node.status + (node.current ? " current" : "") + (node.id === chosen ? " chosen" : "");
+    box.className =
+      "node " + node.status + (node.step ? " step" : "") + (node.current ? " current" : "") + (node.id === chosen ? " chosen" : "");
     box.dataset.id = node.id;
-    box.title = node.parent === null ? "" : node.status;
+    box.title = node.parent === null ? "" : node.step ? node.status + ", a step of the test above" : node.status;
     if (node.label) {
       const label = document.createElement("div");
       label.className = "label";
@@ -94,16 +95,30 @@
     if (!node) return;
     const head = document.createElement("div");
     head.className = "head";
+    const name = document.createElement("span");
     const title = document.createElement("strong");
     title.textContent = node.command;
-    head.appendChild(title);
+    name.appendChild(title);
+    head.appendChild(name);
+    if (node.step) {
+      const test = document.createElement("span");
+      test.className = "step-of";
+      let at = node;
+      while (at.step && at.parent) at = at.parent;
+      test.textContent = "a step of “" + at.command + "”";
+      name.appendChild(test);
+    }
     const actions = document.createElement("span");
     actions.className = "actions";
     actions.appendChild(button("Play to Here", "Play this thread from the start, then play on", "play", node.id));
     actions.appendChild(button("Bless", "Expect what this node said last", "bless", node.id));
     actions.appendChild(button("Bless Thread", "Expect what every node to here said last", "blessThread", node.id));
-    actions.appendChild(button("Label...", "Label this node", "label", node.id));
-    if (node !== root) actions.appendChild(button("Delete...", "Delete this node and what follows it", "delete", node.id));
+    if (!node.step) actions.appendChild(button("Label...", "Label this node", "label", node.id));
+    if (node.step) {
+      actions.appendChild(button("Delete Test...", "Delete the test this is a step of, and what follows it", "delete", node.id));
+    } else if (node !== root) {
+      actions.appendChild(button("Delete...", "Delete this node and what follows it", "delete", node.id));
+    }
     head.appendChild(actions);
     details.appendChild(head);
     const columns = document.createElement("div");

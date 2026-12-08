@@ -16,6 +16,13 @@ import * as path from "node:path";
  * annotation (the label), and its children, by their node IDs. The apps
  * write a few more elements, which are not needed and are ignored here, and
  * this writes the elements the Windows app writes.
+ *
+ * A test command ("test me") plays several commands in one turn, numbering
+ * each as it goes: "[1] north". As the Windows app does, its reply is split
+ * there into steps, each a node of its own under the one before, with what
+ * was played after the test under the last step. The file keeps a test as
+ * one node, its reply and expected reply whole, its children those of the
+ * last step; steps are never played as commands, but by playing the test.
  */
 export interface SkeinNode {
   id: string;
@@ -26,8 +33,75 @@ export interface SkeinNode {
   expected: string;
   label: string;
   changed: boolean;
+  /** Whether this is a step of the test command above it, not a command played. */
+  step: boolean;
   children: SkeinNode[];
   parent?: SkeinNode;
+}
+
+/** Whether a command runs a test, as the Windows app tells. */
+export function isTestCommand(command: string): boolean {
+  return command.slice(0, 5).toLowerCase() === "test ";
+}
+
+/**
+ * A test's reply, split where each step begins, at "[1]", "[2]" and so on in
+ * turn: first what came before the first step, then each step, its command
+ * on its first line. Empty for an empty reply.
+ */
+export function splitSteps(reply: string): string[] {
+  const parts: string[] = [];
+  if (!reply) {
+    return parts;
+  }
+  let from = 0;
+  for (let n = 1; from < reply.length; n++) {
+    const marker = `[${n}]`;
+    const found = reply.indexOf(marker, from);
+    if (found < 0) {
+      break;
+    }
+    parts.push(reply.slice(from, found));
+    from = found + marker.length;
+  }
+  if (from < reply.length) {
+    parts.push(reply.slice(from));
+  }
+  return parts;
+}
+
+/** A step's command: its first line, trimmed. */
+function stepCommand(part: string): string {
+  const trimmed = part.trim();
+  const end = trimmed.indexOf("\n");
+  return end < 0 ? trimmed : trimmed.slice(0, end);
+}
+
+/** A step's reply: what follows its first line. */
+function stepReply(part: string): string {
+  const end = part.indexOf("\n");
+  return end < 0 ? part : part.slice(end + 1);
+}
+
+/** The last step of a test, following its steps down; the node itself if it has none. */
+export function lastStep(node: SkeinNode): SkeinNode {
+  let at = node;
+  for (;;) {
+    const steps = at.children.filter((c) => c.step);
+    if (steps.length !== 1) {
+      return at;
+    }
+    at = steps[0];
+  }
+}
+
+/** The command a node belongs to: itself, or for a step, the test above it. */
+export function commandOf(node: SkeinNode): SkeinNode {
+  let at = node;
+  while (at.step && at.parent) {
+    at = at.parent;
+  }
+  return at;
 }
 
 /** The root's command, as the apps write it. */
@@ -67,15 +141,50 @@ export class Skein {
   }
 
   /** The child of a node with a command, made if it has none. */
-  child(parent: SkeinNode, command: string): SkeinNode {
-    const found = parent.children.find((c) => c.command === command);
+  child(parent: SkeinNode, command: string, step = false): SkeinNode {
+    const found = parent.children.find(
+      (c) => c.command === command && c.step === step,
+    );
     if (found) {
       return found;
     }
     const node = newNode(this.newId(), command);
+    node.step = step;
     node.parent = parent;
     parent.children.push(node);
     return node;
+  }
+
+  /**
+   * Record what a node said when played, splitting a test's reply into its
+   * steps; with the node that play goes on from: the node, or the last step.
+   * Steps the test no longer plays go, and what was played after the test
+   * moves to its new last step.
+   */
+  played(node: SkeinNode, reply: string): SkeinNode {
+    if (!isTestCommand(node.command)) {
+      node.result = reply;
+      return node;
+    }
+    const before = lastStep(node);
+    const parts = splitSteps(reply);
+    node.result = parts.length ? parts[0] : reply;
+    let at = node;
+    for (const part of parts.slice(1)) {
+      const step = this.child(at, stepCommand(part), true);
+      at.children = at.children.filter((c) => !c.step || c === step);
+      step.result = stepReply(part);
+      at = step;
+    }
+    at.children = at.children.filter((c) => !c.step);
+    if (before !== at) {
+      for (const child of before.children.filter((c) => !c.step)) {
+        child.parent = at;
+        at.children.push(child);
+      }
+      before.children = before.children.filter((c) => c.step);
+    }
+    return at;
   }
 
   remove(node: SkeinNode) {
@@ -102,15 +211,21 @@ function newNode(id: string, command: string): SkeinNode {
     expected: "",
     label: "",
     changed: false,
+    step: false,
     children: [],
   };
 }
 
-/** The commands from the root to a node, not counting the root's own. */
+/**
+ * The commands from the root to a node, not counting the root's own; a
+ * test's steps are not commands, as the test plays them.
+ */
 export function thread(node: SkeinNode): string[] {
   const commands: string[] = [];
   for (let n: SkeinNode | undefined = node; n?.parent; n = n.parent) {
-    commands.unshift(n.command);
+    if (!n.step) {
+      commands.unshift(n.command);
+    }
   }
   return commands;
 }
@@ -175,6 +290,9 @@ export function parseSkein(xml: string): Skein {
     node.expected = normalize(element(body, "commentary"));
     node.label = element(body, "annotation");
     node.changed = /^\s*YES\s*$/i.test(element(body, "changed"));
+    if (isTestCommand(node.command)) {
+      splitTest(node);
+    }
     const children = [
       ...body.matchAll(/<child\b[^>]*\bnodeId\s*=\s*"([^"]*)"/g),
     ].map((c) => unescape(c[1]));
@@ -187,18 +305,56 @@ export function parseSkein(xml: string): Skein {
   // Link each node to its children, once, so that a malformed file cannot loop
   const placed = new Set<string>([root.node.id]);
   const link = (entry: { node: SkeinNode; children: string[] }) => {
+    const parent = lastStep(entry.node);
     for (const id of entry.children) {
       const child = items.get(id);
       if (child && !placed.has(id)) {
         placed.add(id);
-        child.node.parent = entry.node;
-        entry.node.children.push(child.node);
+        child.node.parent = parent;
+        parent.children.push(child.node);
         link(child);
       }
     }
   };
   link(root);
   return new Skein(root.node);
+}
+
+/**
+ * Split a test read from a file into its steps, by its reply, each step
+ * expected to say what the same step of its expected reply says, as the
+ * Windows app reads it.
+ */
+function splitTest(node: SkeinNode) {
+  const results = splitSteps(node.result);
+  const expecteds = splitSteps(node.expected);
+  node.result = results.length ? results[0] : "";
+  node.expected = results.length && expecteds.length ? expecteds[0] : "";
+  let at = node;
+  for (const [i, part] of results.slice(1).entries()) {
+    const step = newNode(`${node.id}-step-${i + 1}`, stepCommand(part));
+    step.step = true;
+    step.result = stepReply(part);
+    step.expected = i + 1 < expecteds.length ? stepReply(expecteds[i + 1]) : "";
+    step.parent = at;
+    at.children.push(step);
+    at = step;
+  }
+}
+
+/** A test's reply, or expected reply, whole again, with its steps. */
+function joinSteps(node: SkeinNode, text: (n: SkeinNode) => string): string {
+  let joined = text(node);
+  let n = 1;
+  for (let at = node; ; n++) {
+    const steps = at.children.filter((c) => c.step);
+    if (steps.length !== 1) {
+      break;
+    }
+    at = steps[0];
+    joined += `[${n}] ${at.command}\n${text(at)}`;
+  }
+  return joined;
 }
 
 /** The text of a Skein.skein file for a Skein, as the Windows app writes it. */
@@ -209,11 +365,15 @@ export function serializeSkein(skein: Skein): string {
     "  <generator>Quiddity</generator>",
   ];
   for (const node of skein.nodes()) {
+    if (node.step) {
+      continue;
+    }
+    const children = lastStep(node).children.filter((c) => !c.step);
     lines.push(
       `  <item nodeId="${escape(node.id)}">`,
       `    <command xml:space="preserve">${escape(node.command)}</command>`,
-      `    <result xml:space="preserve">${escape(node.result)}</result>`,
-      `    <commentary xml:space="preserve">${escape(node.expected)}</commentary>`,
+      `    <result xml:space="preserve">${escape(joinSteps(node, (n) => n.result))}</result>`,
+      `    <commentary xml:space="preserve">${escape(joinSteps(node, (n) => n.expected))}</commentary>`,
       `    <changed>${node.changed ? "YES" : "NO"}</changed>`,
     );
     if (node.label) {
@@ -221,9 +381,9 @@ export function serializeSkein(skein: Skein): string {
         `    <annotation xml:space="preserve">${escape(node.label)}</annotation>`,
       );
     }
-    if (node.children.length) {
+    if (children.length) {
       lines.push("    <children>");
-      for (const child of node.children) {
+      for (const child of children) {
         lines.push(`      <child nodeId="${escape(child.id)}"/>`);
       }
       lines.push("    </children>");

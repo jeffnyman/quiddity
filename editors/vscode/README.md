@@ -80,6 +80,8 @@ Playing a project with **Play Project** records the play in its Skein, as the In
 - **Bless**: expect what it said last, or **Bless Thread**, for every node up to it;
 - **Label...** it, or **Delete...** it with everything after it.
 
+A test command, such as `test me`, plays several commands in one turn. As in the Windows app, each of its steps gets a node of its own under the test, drawn with a dashed border, so that each step can be blessed and compared by itself, and what is played after the test follows its last step. Steps are played by playing their test, so they are not labeled or deleted by themselves: **Delete Test...** deletes the test they belong to. If the test is changed so that its steps change, what was played after it moves to its new last step. In `Skein.skein` a test is kept as one node, as the Inform apps keep it.
+
 **Play All** (in the panel, or **Quiddity: Play All of the Skein**) builds the project and plays every thread again, then colors each node: green if it says what was blessed, red if it now says something else, orange if nothing is blessed for it, gray if it has not been played. Replies are compared as the Windows app compares them, ignoring the final prompt and white space at either end when both agree on it.
 
 While recording, the story's clock and random numbers are fixed, so a thread plays the same way every time it is replayed. The Skein is kept in the project's `Skein.skein`, in the format the Inform apps use, so it opens in them too.
