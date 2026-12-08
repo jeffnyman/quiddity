@@ -1,0 +1,46 @@
+--- text
+Missing problem (PM_ElementOverflow):
+  >--> In the sentence 'X is 16:10' (source text, line 5), you use the notation
+    '16:10' to write a constant value. But the notation was specified as
+    '16:9', which means that the second numerical part should range between 0
+    and 9.
+Missing problem (PM_ElementOverflow):
+  >--> In the sentence 'X is 16:10' (source text, line 5), you use the notation
+    '16:10' to write a constant value. But the notation was specified as
+    '16:9', which means that the second numerical part should range between 0
+    and 9.
+--- rv 1
+--- actual
+--- ideal
+[1] PM_ElementOverflow (format 1)
+  >--> In the sentence 'X is 16:10' (source text, line 5), you use the notation
+    '16:10' to write a constant value. But the notation was specified as
+    '16:9', which means that the second numerical part should range between 0
+    and 9.
+[end]
+[2] PM_ElementOverflow (format 1)
+  >--> In the sentence 'X is 16:10' (source text, line 5), you use the notation
+    '16:10' to write a constant value. But the notation was specified as
+    '16:9', which means that the second numerical part should range between 0
+    and 9.
+[end]
+--- colour
+Missing problem (PM_ElementOverflow):
+  >--> In the sentence 'X is 16:10' (source text, line 5), you use the notation
+    '16:10' to write a constant value. But the notation was specified as
+    '16:9', which means that the second numerical part should range between 0
+    and 9.
+Missing problem (PM_ElementOverflow):
+  >--> In the sentence 'X is 16:10' (source text, line 5), you use the notation
+    '16:10' to write a constant value. But the notation was specified as
+    '16:9', which means that the second numerical part should range between 0
+    and 9.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_ElementOverflow):
+</p>
+<p class="node">  &gt;--&gt; In the sentence 'X is 16:10' (source text, line 5), you use the notation<br>    '16:10' to write a constant value. But the notation was specified as<br>    '16:9', which means that the second numerical part should range between 0<br>    and 9.</p>
+<p class="skeinerror">Missing problem (PM_ElementOverflow):
+</p>
+<p class="node">  &gt;--&gt; In the sentence 'X is 16:10' (source text, line 5), you use the notation<br>    '16:10' to write a constant value. But the notation was specified as<br>    '16:9', which means that the second numerical part should range between 0<br>    and 9.</p>
+--- rv 1

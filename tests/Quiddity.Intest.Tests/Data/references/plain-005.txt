@@ -1,0 +1,131 @@
+--- text
+Discrepancy at line 2:
+    <deleted:Inform 7 build 6L26 has started.><inserted:north>
+Discrepancy at line 3:
+    I<deleted:'ve now read your source text, which is 12 words long.><inserted:nform 7 build 6L26>
+Missing line 4:
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Missing line 6:
+Problem__ PM_DefinitionWithoutCondition
+Missing line 7:
+  >--> You gave as a definition 'A room is roomy pretty much always' (source
+Missing line 8:
+    text, line 3): but a definition must take the form 'Definition: a ... is
+Missing line 9:
+    ... if/unless ...' or else 'Definition: a ... is ...: ...', but I can't
+Missing line 10:
+    make this fit either shape.
+Missing line 11:
+Inform 7 has finished: 14 centiseconds used.
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+north
+[end]
+[2] line 3 (format 7)
+Inform 7 build 6L26
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 12 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_DefinitionWithoutCondition
+[end]
+[6] line 7 (format 7)
+  >--> You gave as a definition 'A room is roomy pretty much always' (source
+[end]
+[7] line 8 (format 7)
+    text, line 3): but a definition must take the form 'Definition: a ... is
+[end]
+[8] line 9 (format 7)
+    ... if/unless ...' or else 'Definition: a ... is ...: ...', but I can't
+[end]
+[9] line 10 (format 7)
+    make this fit either shape.
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 14 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    [31mInform 7 build 6L26 has started.[0m[32mnorth[0m
+Discrepancy at line 3:
+    I[31m've now read your source text, which is 12 words long.[0m[32mnform 7 build 6L26[0m
+Missing line 4:
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Missing line 6:
+Problem__ PM_DefinitionWithoutCondition
+Missing line 7:
+  >--> You gave as a definition 'A room is roomy pretty much always' (source
+Missing line 8:
+    text, line 3): but a definition must take the form 'Definition: a ... is
+Missing line 9:
+    ... if/unless ...' or else 'Definition: a ... is ...: ...', but I can't
+Missing line 10:
+    make this fit either shape.
+Missing line 11:
+Inform 7 has finished: 14 centiseconds used.
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 build 6L26 has started.</span><span class="insertion">north</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I<span class="deletion">'ve now read your source text, which is 12 words long.</span><span class="insertion">nform 7 build 6L26</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 4:
+</p>
+<p class="node">I've also read Standard Rules by Graham Nelson, which is 42597 words long.</p>
+<p class="skeinerror">Missing line 5:
+</p>
+<p class="node">I've also read English Language by Graham Nelson, which is 2288 words long.</p>
+<p class="skeinerror">Missing line 6:
+</p>
+<p class="node">Problem__ PM_DefinitionWithoutCondition</p>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">  &gt;--&gt; You gave as a definition 'A room is roomy pretty much always' (source</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">    text, line 3): but a definition must take the form 'Definition: a ... is</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">    ... if/unless ...' or else 'Definition: a ... is ...: ...', but I can't</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    make this fit either shape.</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">Inform 7 has finished: 14 centiseconds used.</p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

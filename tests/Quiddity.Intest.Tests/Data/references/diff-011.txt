@@ -1,0 +1,34 @@
+--- edits 4
+--- text
+Inform 7 v10.2.0 has started.
+I'<deleted:ve><inserted:vé> now read your source text, which is 14 words long.
+I've also read Basic Inform by Graham Nelson, which is 7719 words long.
+I've also read English Language by Graham Nelson, which is 2330 words long.
+I've also read Standard Rules by Graham Nelson, which is 33683 words long.
+Problem__ PM_NonPropertyTranslated
+  >--> You wrote 'The wholly bogus property is accessible to Inter as
+    "initial"' (source text, line 3): but this property does not exist, so
+    cannot be translated.
+Inform 7 has finished.
+
+
+--- colour
+Inform 7 v10.2.0 has started.
+I'[31mve[0m[32mvé[0m now read your source text, which is 14 words long.
+I've also read Basic Inform by Graham Nelson, which is 7719 words long.
+I've also read English Language by Graham Nelson, which is 2330 words long.
+I've also read Standard Rules by Graham Nelson, which is 33683 words long.
+Problem__ PM_NonPropertyTranslated
+  >--> You wrote 'The wholly bogus property is accessible to Inter as
+    "initial"' (source text, line 3): but this property does not exist, so
+    cannot be translated.
+Inform 7 has finished.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.2.0 has started.<br>I'<span class="deletion">ve</span><span class="insertion">vé</span> now read your source text, which is 14 words long.<br>I've also read Basic Inform by Graham Nelson, which is 7719 words long.<br>I've also read English Language by Graham Nelson, which is 2330 words long.<br>I've also read Standard Rules by Graham Nelson, which is 33683 words long.<br>Problem__ PM_NonPropertyTranslated<br>  &gt;--&gt; You wrote 'The wholly bogus property is accessible to Inter as<br>    "initial"' (source text, line 3): but this property does not exist, so<br>    cannot be translated.<br>Inform 7 has finished.<br><br></p>
+</body>
+</html>

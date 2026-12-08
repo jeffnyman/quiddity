@@ -1,0 +1,113 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+    <deleted:
+    >"questiest scene" = scene: Cursed Casket Theft
+    "priority of the questiest scene" = number: 4
+    "whether or not the Cursed Casket Theft is questier than the Temple Defilement" = truth state: true
+    "whether or not the Cursed Casket Theft is questier than 3" = truth state: true
+    "whether or not the Temple Defilement is questier than 3" = truth state: false
+    "total priority of the scenes" = number: 6
+    "warmest color" = color: red
+    "wavelength of the warmest color" = length: 7000 angstroms
+    "whether or not yellow is warmer than blue" = truth state: true
+    "whether or not yellow is warmer than 5000 angstroms" = truth state: true
+    "list of warm colors" = list of colors: {red, orange, yellow}
+    "topmost from warm colors" = color: red
+    "cyclically random person" = thing: yourself
+    "whether or not someone is older than the player" = truth state: false
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+"questiest scene" = scene: Cursed Casket Theft
+"priority of the questiest scene" = number: 4
+"whether or not the Cursed Casket Theft is questier than the Temple Defilement" = truth state: true
+"whether or not the Cursed Casket Theft is questier than 3" = truth state: true
+"whether or not the Temple Defilement is questier than 3" = truth state: false
+"total priority of the scenes" = number: 6
+"warmest color" = color: red
+"wavelength of the warmest color" = length: 7000 angstroms
+"whether or not yellow is warmer than blue" = truth state: true
+"whether or not yellow is warmer than 5000 angstroms" = truth state: true
+"list of warm colors" = list of colors: {red, orange, yellow}
+"topmost from warm colors" = color: red
+"cyclically random person" = thing: yourself
+"whether or not someone is older than the player" = truth state: false
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 999999 / Inform 7 v10.2.0 / D
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+"questiest scene" = scene: Cursed Casket Theft
+"priority of the questiest scene" = number: 4
+"whether or not the Cursed Casket Theft is questier than the Temple Defilement" = truth state: true
+"whether or not the Cursed Casket Theft is questier than 3" = truth state: true
+"whether or not the Temple Defilement is questier than 3" = truth state: false
+"total priority of the scenes" = number: 6
+"warmest color" = color: red
+"wavelength of the warmest color" = length: 7000 angstroms
+"whether or not yellow is warmer than blue" = truth state: true
+"whether or not yellow is warmer than 5000 angstroms" = truth state: true
+"list of warm colors" = list of colors: {red, orange, yellow}
+"topmost from warm colors" = color: red
+"cyclically random person" = thing: yourself
+"whether or not someone is older than the player" = truth state: false
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+    [31m
+    [0m"questiest scene" = scene: Cursed Casket Theft
+    "priority of the questiest scene" = number: 4
+    "whether or not the Cursed Casket Theft is questier than the Temple Defilement" = truth state: true
+    "whether or not the Cursed Casket Theft is questier than 3" = truth state: true
+    "whether or not the Temple Defilement is questier than 3" = truth state: false
+    "total priority of the scenes" = number: 6
+    "warmest color" = color: red
+    "wavelength of the warmest color" = length: 7000 angstroms
+    "whether or not yellow is warmer than blue" = truth state: true
+    "whether or not yellow is warmer than 5000 angstroms" = truth state: true
+    "list of warm colors" = list of colors: {red, orange, yellow}
+    "topmost from warm colors" = color: red
+    "cyclically random person" = thing: yourself
+    "whether or not someone is older than the player" = truth state: false
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><span class="deletion"><br></span>"questiest scene" = scene: Cursed Casket Theft<br>"priority of the questiest scene" = number: 4<br>"whether or not the Cursed Casket Theft is questier than the Temple Defilement" = truth state: true<br>"whether or not the Cursed Casket Theft is questier than 3" = truth state: true<br>"whether or not the Temple Defilement is questier than 3" = truth state: false<br>"total priority of the scenes" = number: 6<br>"warmest color" = color: red<br>"wavelength of the warmest color" = length: 7000 angstroms<br>"whether or not yellow is warmer than blue" = truth state: true<br>"whether or not yellow is warmer than 5000 angstroms" = truth state: true<br>"list of warm colors" = list of colors: {red, orange, yellow}<br>"topmost from warm colors" = color: red<br>"cyclically random person" = thing: yourself<br>"whether or not someone is older than the player" = truth state: false<br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br></p>
+</body>
+</html>
+--- rv 1

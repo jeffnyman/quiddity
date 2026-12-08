@@ -1,0 +1,40 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    I want to be bold <inserted:éor a moment.
+    I want to [1] be italic >for a moment.
+    I want to <inserted:Laboratory >be it<deleted:alic><inserted:alié> for a moment.
+    I want to be fixed in my spacing for a <inserted:and Taken. >moment.<deleted:
+    >
+--- rv 1
+--- actual
+[1] opening text (format 5)
+I want to be bold éor a moment.
+I want to [1] be italic for a moment.
+I want to Laboratory be italié for a moment.
+I want to be fixed in my spacing for a and Taken. moment.
+[end]
+--- ideal
+[1] opening text (format 5)
+I want to be bold for a moment.
+I want to be italic for a moment.
+I want to be fixed in my spacing for a moment.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    I want to be bold [32méor a moment.
+    I want to [1] be italic [0mfor a moment.
+    I want to [32mLaboratory [0mbe it[31malic[0m[32malié[0m for a moment.
+    I want to be fixed in my spacing for a [32mand Taken. [0mmoment.[31m
+    [0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+I want to be bold <span class="insertion">éor a moment.<br>I want to [1] be italic </span>for a moment.<br>I want to <span class="insertion">Laboratory </span>be it<span class="deletion">alic</span><span class="insertion">alié</span> for a moment.<br>I want to be fixed in my spacing for a <span class="insertion">and Taken. </span>moment.<span class="deletion"><br></span><br></p>
+</body>
+</html>
+--- rv 1

@@ -1,0 +1,45 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    QUARTER_HOUR = 30
+    replaced`QUARTER_HOUR = 15
+    "square root of 16" = number: 4
+    "square root of 17" = number: 5
+    "square root of 25" = number: 5
+    <deleted:
+    >--- rv 1
+--- actual
+[1] opening text (format 4)
+QUARTER_HOUR = 30
+replaced`QUARTER_HOUR = 15
+"square root of 16" = number: 4
+"square root of 17" = number: 5
+"square root of 25" = number: 5
+[end]
+--- ideal
+[1] opening text (format 4)
+QUARTER_HOUR = 30
+replaced`QUARTER_HOUR = 15
+"square root of 16" = number: 4
+"square root of 17" = number: 5
+"square root of 25" = number: 5
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    QUARTER_HOUR = 30
+    replaced`QUARTER_HOUR = 15
+    "square root of 16" = number: 4
+    "square root of 17" = number: 5
+    "square root of 25" = number: 5
+    [31m
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+QUARTER_HOUR = 30<br>replaced`QUARTER_HOUR = 15<br>"square root of 16" = number: 4<br>"square root of 17" = number: 5<br>"square root of 25" = number: 5<br><span class="deletion"><br></span></p>
+</body>
+</html>
+--- rv 1

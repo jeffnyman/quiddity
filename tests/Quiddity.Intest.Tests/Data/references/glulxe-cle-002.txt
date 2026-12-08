@@ -1,0 +1,53 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    I want to be bold for a moment.
+    <inserted:and über north > lamp 123
+    and
+    I to be italic for a moment.
+    >I want to be italic <deleted:for><inserted:the a moment.
+    I want to be italic the a moment.
+    I want to be italic the> a moment.
+    I want to be fixed in my spacing for a moment.
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+I want to be bold for a moment.
+and über north > lamp 123
+and
+I to be italic for a moment.
+I want to be italic the a moment.
+I want to be italic the a moment.
+I want to be italic the a moment.
+I want to be fixed in my spacing for a moment.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+I want to be bold for a moment.
+I want to be italic for a moment.
+I want to be fixed in my spacing for a moment.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    I want to be bold for a moment.
+    [32mand über north > lamp 123
+    and
+    I to be italic for a moment.
+    [0mI want to be italic [31mfor[0m[32mthe a moment.
+    I want to be italic the a moment.
+    I want to be italic the[0m a moment.
+    I want to be fixed in my spacing for a moment.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+I want to be bold for a moment.<br><span class="insertion">and über north &gt; lamp 123<br>and<br>I to be italic for a moment.<br></span>I want to be italic <span class="deletion">for</span><span class="insertion">the a moment.<br>I want to be italic the a moment.<br>I want to be italic the</span> a moment.<br>I want to be fixed in my spacing for a moment.<br><br></p>
+</body>
+</html>
+--- rv 1

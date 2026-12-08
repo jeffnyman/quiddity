@@ -1,0 +1,121 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+    <inserted:the see north thing.
+    >
+
+    "P" = vector: (3,14,5)
+    "Q" = vector: (3,14,5)
+    "P" = vector: (2,-50,200<deleted:)><inserted:z>
+    "Q" = vector: (3,14,5)
+    "R" = vector of texts: (fish,snake,duck)
+    "S" = vector of texts: (fish,snake,duck)
+    "R" = vector of texts: (bat,ball,stump)
+    "S" = vector of<inserted: [1]> texts: (fish,snake,duck)
+    "P + Q" = vector: (1,1,0)
+    "P - Q" = vector: (1,-1,0)
+    "P * Q" = vector: (0,0,1)
+    "6 * P" = vector: (6,0,0)
+    "Q * -2" = vector: (0,-2,0)
+    Welcome
+    An Interactive Fiction
+    <deleted:Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    ><inserted:
+    such naïve can't Taken. and
+    see >Reform Club
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+the see north thing.
+
+
+"P" = vector: (3,14,5)
+"Q" = vector: (3,14,5)
+"P" = vector: (2,-50,200z
+"Q" = vector: (3,14,5)
+"R" = vector of texts: (fish,snake,duck)
+"S" = vector of texts: (fish,snake,duck)
+"R" = vector of texts: (bat,ball,stump)
+"S" = vector of [1] texts: (fish,snake,duck)
+"P + Q" = vector: (1,1,0)
+"P - Q" = vector: (1,-1,0)
+"P * Q" = vector: (0,0,1)
+"6 * P" = vector: (6,0,0)
+"Q * -2" = vector: (0,-2,0)
+Welcome
+An Interactive Fiction
+
+such naïve can't Taken. and
+see Reform Club
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+"P" = vector: (3,14,5)
+"Q" = vector: (3,14,5)
+"P" = vector: (2,-50,200)
+"Q" = vector: (3,14,5)
+"R" = vector of texts: (fish,snake,duck)
+"S" = vector of texts: (fish,snake,duck)
+"R" = vector of texts: (bat,ball,stump)
+"S" = vector of texts: (fish,snake,duck)
+"P + Q" = vector: (1,1,0)
+"P - Q" = vector: (1,-1,0)
+"P * Q" = vector: (0,0,1)
+"6 * P" = vector: (6,0,0)
+"Q * -2" = vector: (0,-2,0)
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+    [32mthe see north thing.
+    [0m
+
+    "P" = vector: (3,14,5)
+    "Q" = vector: (3,14,5)
+    "P" = vector: (2,-50,200[31m)[0m[32mz[0m
+    "Q" = vector: (3,14,5)
+    "R" = vector of texts: (fish,snake,duck)
+    "S" = vector of texts: (fish,snake,duck)
+    "R" = vector of texts: (bat,ball,stump)
+    "S" = vector of[32m [1][0m texts: (fish,snake,duck)
+    "P + Q" = vector: (1,1,0)
+    "P - Q" = vector: (1,-1,0)
+    "P * Q" = vector: (0,0,1)
+    "6 * P" = vector: (6,0,0)
+    "Q * -2" = vector: (0,-2,0)
+    Welcome
+    An Interactive Fiction
+    [31mRelease 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    [0m[32m
+    such naïve can't Taken. and
+    see [0mReform Club
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><span class="insertion">the see north thing.<br></span><br><br>"P" = vector: (3,14,5)<br>"Q" = vector: (3,14,5)<br>"P" = vector: (2,-50,200<span class="deletion">)</span><span class="insertion">z</span><br>"Q" = vector: (3,14,5)<br>"R" = vector of texts: (fish,snake,duck)<br>"S" = vector of texts: (fish,snake,duck)<br>"R" = vector of texts: (bat,ball,stump)<br>"S" = vector of<span class="insertion"> [1]</span> texts: (fish,snake,duck)<br>"P + Q" = vector: (1,1,0)<br>"P - Q" = vector: (1,-1,0)<br>"P * Q" = vector: (0,0,1)<br>"6 * P" = vector: (6,0,0)<br>"Q * -2" = vector: (0,-2,0)<br>Welcome<br>An Interactive Fiction<br><span class="deletion">Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br></span><span class="insertion"><br>such naïve can't Taken. and<br>see </span>Reform Club<br><br></p>
+</body>
+</html>
+--- rv 1

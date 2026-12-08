@@ -1,0 +1,225 @@
+--- text
+Discrepancy at line 3:
+    I've <deleted:now><inserted:also> read <deleted:your source text><inserted:Standard Rules by Graham Nelson>, which is <deleted:15><inserted:42597> words long.
+Discrepancy at line 7:
+    <deleted:  >--> You wrote 'More than three people are in the Dining Room' (source text, line 1):><inserted:Problem__ PM_ComplexDeterminer>
+Discrepancy at line 8:
+      <deleted:  but complicated determiners><inserted:>--> You wrote 'More than three people> are <deleted:not allowed in assertions, so for instance><inserted:in the Dining Room' (source text, line 1):>
+Discrepancy at line 9:
+      <deleted: ><inserted:>--> You wrote> 'More than three people are in the Dining Room' <deleted:or 'None of the containers><inserted:(source text, line 1):>
+Discrepancy at line 10:
+      <deleted:  is open' will be rejected. Only simple numbers will be><inserted:and   but complicated determiners are not> allowed<deleted:, as in><inserted: in assertions, so for instance>
+Discrepancy at line 11:
+        <deleted:examples like 'Three><inserted:'More than three> people are in the Dining Room<deleted:.'><inserted:' or 'None of the containers a/b/c>
+Discrepancy at line 12:
+    <deleted:Problem__ PM_ComplexDeterminer><inserted:    is open' will be rejected. Only simple numbers will be allowed, as in a\\b>
+Discrepancy at line 13:
+      <deleted:>--> You wrote 'None of><inserted:  examples like 'Three people are in> the <deleted:doors is open' (source text, line 3): again,><inserted:Dining Room.'>
+Discrepancy at line 14:
+    <deleted:    complicated determiners are not allowed in assertions.><inserted:PM_ComplexDeterminer>
+Discrepancy at line 15:
+    <deleted:Inform 7 has finished: 16 centiseconds used.><inserted:  >--> You wrote 'None of the doors is open' (source text, line 3): again,>
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_ComplexDeterminer
+[end]
+[6] line 7 (format 7)
+Problem__ PM_ComplexDeterminer
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'More than three people are in the Dining Room' (source text, line 1):
+[end]
+[8] line 9 (format 7)
+  >--> You wrote 'More than three people are in the Dining Room' (source text, line 1):
+[end]
+[9] line 10 (format 7)
+  and   but complicated determiners are not allowed in assertions, so for instance
+[end]
+[10] line 11 (format 7)
+    'More than three people are in the Dining Room' or 'None of the containers a/b/c
+[end]
+[11] line 12 (format 7)
+    is open' will be rejected. Only simple numbers will be allowed, as in a\\b
+[end]
+[12] line 13 (format 7)
+    examples like 'Three people are in the Dining Room.'
+[end]
+[13] line 14 (format 7)
+PM_ComplexDeterminer
+[end]
+[14] line 15 (format 7)
+  >--> You wrote 'None of the doors is open' (source text, line 3): again,
+[end]
+[15] line 16 (format 7)
+Inform 7 has finished: 16 centiseconds used.
+[end]
+[16] line 17 (format 7)
+123
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 15 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_ComplexDeterminer
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'More than three people are in the Dining Room' (source text, line 1):
+[end]
+[7] line 8 (format 7)
+    but complicated determiners are not allowed in assertions, so for instance
+[end]
+[8] line 9 (format 7)
+    'More than three people are in the Dining Room' or 'None of the containers
+[end]
+[9] line 10 (format 7)
+    is open' will be rejected. Only simple numbers will be allowed, as in
+[end]
+[10] line 11 (format 7)
+    examples like 'Three people are in the Dining Room.'
+[end]
+[11] line 12 (format 7)
+Problem__ PM_ComplexDeterminer
+[end]
+[12] line 13 (format 7)
+  >--> You wrote 'None of the doors is open' (source text, line 3): again,
+[end]
+[13] line 14 (format 7)
+    complicated determiners are not allowed in assertions.
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished: 16 centiseconds used.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 3:
+    I've [31mnow[0m[32malso[0m read [31myour source text[0m[32mStandard Rules by Graham Nelson[0m, which is [31m15[0m[32m42597[0m words long.
+Discrepancy at line 7:
+    [31m  >--> You wrote 'More than three people are in the Dining Room' (source text, line 1):[0m[32mProblem__ PM_ComplexDeterminer[0m
+Discrepancy at line 8:
+      [31m  but complicated determiners[0m[32m>--> You wrote 'More than three people[0m are [31mnot allowed in assertions, so for instance[0m[32min the Dining Room' (source text, line 1):[0m
+Discrepancy at line 9:
+      [31m [0m[32m>--> You wrote[0m 'More than three people are in the Dining Room' [31mor 'None of the containers[0m[32m(source text, line 1):[0m
+Discrepancy at line 10:
+      [31m  is open' will be rejected. Only simple numbers will be[0m[32mand   but complicated determiners are not[0m allowed[31m, as in[0m[32m in assertions, so for instance[0m
+Discrepancy at line 11:
+        [31mexamples like 'Three[0m[32m'More than three[0m people are in the Dining Room[31m.'[0m[32m' or 'None of the containers a/b/c[0m
+Discrepancy at line 12:
+    [31mProblem__ PM_ComplexDeterminer[0m[32m    is open' will be rejected. Only simple numbers will be allowed, as in a\\b[0m
+Discrepancy at line 13:
+      [31m>--> You wrote 'None of[0m[32m  examples like 'Three people are in[0m the [31mdoors is open' (source text, line 3): again,[0m[32mDining Room.'[0m
+Discrepancy at line 14:
+    [31m    complicated determiners are not allowed in assertions.[0m[32mPM_ComplexDeterminer[0m
+Discrepancy at line 15:
+    [31mInform 7 has finished: 16 centiseconds used.[0m[32m  >--> You wrote 'None of the doors is open' (source text, line 3): again,[0m
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I've <span class="deletion">now</span><span class="insertion">also</span> read <span class="deletion">your source text</span><span class="insertion">Standard Rules by Graham Nelson</span>, which is <span class="deletion">15</span><span class="insertion">42597</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote 'More than three people are in the Dining Room' (source text, line 1):</span><span class="insertion">Problem__ PM_ComplexDeterminer</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  but complicated determiners</span><span class="insertion">&gt;--&gt; You wrote 'More than three people</span> are <span class="deletion">not allowed in assertions, so for instance</span><span class="insertion">in the Dining Room' (source text, line 1):</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion"> </span><span class="insertion">&gt;--&gt; You wrote</span> 'More than three people are in the Dining Room' <span class="deletion">or 'None of the containers</span><span class="insertion">(source text, line 1):</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  is open' will be rejected. Only simple numbers will be</span><span class="insertion">and   but complicated determiners are not</span> allowed<span class="deletion">, as in</span><span class="insertion"> in assertions, so for instance</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">examples like 'Three</span><span class="insertion">'More than three</span> people are in the Dining Room<span class="deletion">.'</span><span class="insertion">' or 'None of the containers a/b/c</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_ComplexDeterminer</span><span class="insertion">    is open' will be rejected. Only simple numbers will be allowed, as in a\\b</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">&gt;--&gt; You wrote 'None of</span><span class="insertion">  examples like 'Three people are in</span> the <span class="deletion">doors is open' (source text, line 3): again,</span><span class="insertion">Dining Room.'</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 14:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    complicated determiners are not allowed in assertions.</span><span class="insertion">PM_ComplexDeterminer</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 15:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 16 centiseconds used.</span><span class="insertion">  &gt;--&gt; You wrote 'None of the doors is open' (source text, line 3): again,</span><br></p>
+</body>
+</html>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

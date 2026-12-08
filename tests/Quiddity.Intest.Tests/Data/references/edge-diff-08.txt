@@ -1,0 +1,14 @@
+--- edits 4
+--- text
+caf<deleted:é><inserted:e> au lait
+
+--- colour
+caf[31mé[0m[32me[0m au lait
+
+--- html
+<html>
+<body>
+<p class="node">
+caf<span class="deletion">é</span><span class="insertion">e</span> au lait<br></p>
+</body>
+</html>

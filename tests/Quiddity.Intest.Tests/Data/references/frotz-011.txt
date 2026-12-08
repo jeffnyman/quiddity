@@ -1,0 +1,72 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     room
+    At loop start: "x" = text:
+    At loop end: "x" = text: nonempty
+    <inserted:ken. über can't north lamp
+    >At loop start: "x" = text:
+    At loop end: "x" = text: nonempty
+
+    Welcome
+    An Interactive Fiction<deleted:
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD>
+
+    room
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ room
+At loop start: "x" = text:
+At loop end: "x" = text: nonempty
+ken. über can't north lamp
+At loop start: "x" = text:
+At loop end: "x" = text: nonempty
+
+Welcome
+An Interactive Fiction
+
+room
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ room
+At loop start: "x" = text:
+At loop end: "x" = text: nonempty
+At loop start: "x" = text:
+At loop end: "x" = text: nonempty
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+room
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     room
+    At loop start: "x" = text:
+    At loop end: "x" = text: nonempty
+    [32mken. über can't north lamp
+    [0mAt loop start: "x" = text:
+    At loop end: "x" = text: nonempty
+
+    Welcome
+    An Interactive Fiction[31m
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD[0m
+
+    room
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ room<br>At loop start: "x" = text:<br>At loop end: "x" = text: nonempty<br><span class="insertion">ken. über can't north lamp<br></span>At loop start: "x" = text:<br>At loop end: "x" = text: nonempty<br><br>Welcome<br>An Interactive Fiction<span class="deletion"><br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD</span><br><br>room<br><br></p>
+</body>
+</html>
+--- rv 1

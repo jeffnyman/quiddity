@@ -1,0 +1,64 @@
+--- text
+Missing problem (PM_SayUnknown):
+  >--> In the line 'say flibble flobble' (source text, line 4), I was expecting
+    that 'flibble flobble' would be something to 'say', but it didn't look like
+    any form of 'say' that I know. So I tried to read 'flibble flobble' as a
+    value of some kind (because it's legal to say values), but couldn't make
+    sense of it that way either. Sometimes this happens because punctuation
+    has gone wrong - for instance, if you've omitted a semicolon or full stop
+    at the end of the 'say' phrase.
+Missing problem (PM_SayUnknown):
+  >--> In the line 'say "Frogs ate my [arfle barfle gloop] for tea."' (source
+    text, line 5), I was expecting that 'arfle barfle gloop' would be something
+    to 'say', but it didn't look like any form of 'say' that I know. So I tried
+    to read 'arfle barfle gloop' as a value of some kind (because it's legal to
+    say values), but couldn't make sense of it that way either. Sometimes this
+    happens because punctuation has gone wrong - for instance, if you've
+    omitted a semicolon or full stop at the end of the 'say' phrase.
+--- rv 1
+--- actual
+--- ideal
+[1] PM_SayUnknown (format 1)
+  >--> In the line 'say flibble flobble' (source text, line 4), I was expecting
+    that 'flibble flobble' would be something to 'say', but it didn't look like
+    any form of 'say' that I know. So I tried to read 'flibble flobble' as a
+    value of some kind (because it's legal to say values), but couldn't make
+    sense of it that way either. Sometimes this happens because punctuation
+    has gone wrong - for instance, if you've omitted a semicolon or full stop
+    at the end of the 'say' phrase.
+[end]
+[2] PM_SayUnknown (format 1)
+  >--> In the line 'say "Frogs ate my [arfle barfle gloop] for tea."' (source
+    text, line 5), I was expecting that 'arfle barfle gloop' would be something
+    to 'say', but it didn't look like any form of 'say' that I know. So I tried
+    to read 'arfle barfle gloop' as a value of some kind (because it's legal to
+    say values), but couldn't make sense of it that way either. Sometimes this
+    happens because punctuation has gone wrong - for instance, if you've
+    omitted a semicolon or full stop at the end of the 'say' phrase.
+[end]
+--- colour
+Missing problem (PM_SayUnknown):
+  >--> In the line 'say flibble flobble' (source text, line 4), I was expecting
+    that 'flibble flobble' would be something to 'say', but it didn't look like
+    any form of 'say' that I know. So I tried to read 'flibble flobble' as a
+    value of some kind (because it's legal to say values), but couldn't make
+    sense of it that way either. Sometimes this happens because punctuation
+    has gone wrong - for instance, if you've omitted a semicolon or full stop
+    at the end of the 'say' phrase.
+Missing problem (PM_SayUnknown):
+  >--> In the line 'say "Frogs ate my [arfle barfle gloop] for tea."' (source
+    text, line 5), I was expecting that 'arfle barfle gloop' would be something
+    to 'say', but it didn't look like any form of 'say' that I know. So I tried
+    to read 'arfle barfle gloop' as a value of some kind (because it's legal to
+    say values), but couldn't make sense of it that way either. Sometimes this
+    happens because punctuation has gone wrong - for instance, if you've
+    omitted a semicolon or full stop at the end of the 'say' phrase.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_SayUnknown):
+</p>
+<p class="node">  &gt;--&gt; In the line 'say flibble flobble' (source text, line 4), I was expecting<br>    that 'flibble flobble' would be something to 'say', but it didn't look like<br>    any form of 'say' that I know. So I tried to read 'flibble flobble' as a<br>    value of some kind (because it's legal to say values), but couldn't make<br>    sense of it that way either. Sometimes this happens because punctuation<br>    has gone wrong - for instance, if you've omitted a semicolon or full stop<br>    at the end of the 'say' phrase.</p>
+<p class="skeinerror">Missing problem (PM_SayUnknown):
+</p>
+<p class="node">  &gt;--&gt; In the line 'say "Frogs ate my [arfle barfle gloop] for tea."' (source<br>    text, line 5), I was expecting that 'arfle barfle gloop' would be something<br>    to 'say', but it didn't look like any form of 'say' that I know. So I tried<br>    to read 'arfle barfle gloop' as a value of some kind (because it's legal to<br>    say values), but couldn't make sense of it that way either. Sometimes this<br>    happens because punctuation has gone wrong - for instance, if you've<br>    omitted a semicolon or full stop at the end of the 'say' phrase.</p>
+--- rv 1

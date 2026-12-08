@@ -1,0 +1,92 @@
+--- text
+Discrepancy at line 8:
+        <deleted:I><inserted:[1]> was trying to match this phrase:
+Discrepancy at line 10:
+    Inform 7 has finished: 44 centiseconds<deleted: used.>
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 25 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_CantUseOutsideStructure
+[end]
+[6] line 7 (format 7)
+  >--> 'frog' (source text, line 10) makes sense only inside a 'if' block.
+[end]
+[7] line 8 (format 7)
+    [1] was trying to match this phrase:
+[end]
+[8] line 9 (format 7)
+      frog 
+[end]
+[9] line 10 (format 7)
+Inform 7 has finished: 44 centiseconds
+[end]
+[10] line 11 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 25 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_CantUseOutsideStructure
+[end]
+[6] line 7 (format 7)
+  >--> 'frog' (source text, line 10) makes sense only inside a 'if' block.
+[end]
+[7] line 8 (format 7)
+    I was trying to match this phrase:
+[end]
+[8] line 9 (format 7)
+      frog 
+[end]
+[9] line 10 (format 7)
+Inform 7 has finished: 44 centiseconds used.
+[end]
+[10] line 11 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 8:
+        [31mI[0m[32m[1][0m was trying to match this phrase:
+Discrepancy at line 10:
+    Inform 7 has finished: 44 centiseconds[31m used.[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">I</span><span class="insertion">[1]</span> was trying to match this phrase:<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 7 has finished: 44 centiseconds<span class="deletion"> used.</span><br></p>
+</body>
+</html>
+--- rv 1

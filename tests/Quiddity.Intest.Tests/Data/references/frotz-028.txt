@@ -1,0 +1,87 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     World
+    Now to Set Torne's Variables
+    An Interactive Fiction
+    <deleted:Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    >
+    World
+
+    (Testing.)
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ World
+Now to Set Torne's Variables
+An Interactive Fiction
+
+World
+
+(Testing.)
+
+[end]
+[2] reply to "yes" (format 4)
+Hmm.
+CCOP: 6; WN: 6; RYR: ahh rule; CDJ: parmesan.
+
+[end]
+[3] reply to "yes" (format 4)
+Ahh.
+CCOP: 7; WN: 5; RYR: hmm rule; CDJ: cheddar.
+
+[end]
+[4] reply to "yes" (format 4)
+Hmm.
+CCOP: 6; WN: 6; RYR: ahh rule; CDJ: parmesan.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ World
+Now to Set Torne's Variables
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+World
+
+(Testing.)
+
+[end]
+[2] reply to "yes" (format 4)
+Hmm.
+CCOP: 6; WN: 6; RYR: ahh rule; CDJ: parmesan.
+
+[end]
+[3] reply to "yes" (format 4)
+Ahh.
+CCOP: 7; WN: 5; RYR: hmm rule; CDJ: cheddar.
+
+[end]
+[4] reply to "yes" (format 4)
+Hmm.
+CCOP: 6; WN: 6; RYR: ahh rule; CDJ: parmesan.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     World
+    Now to Set Torne's Variables
+    An Interactive Fiction
+    [31mRelease 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [0m
+    World
+
+    (Testing.)
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ World<br>Now to Set Torne's Variables<br>An Interactive Fiction<br><span class="deletion">Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br></span><br>World<br><br>(Testing.)<br><br></p>
+</body>
+</html>
+--- rv 1

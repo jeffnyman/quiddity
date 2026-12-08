@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Port of the matcher of intest, Inform's test runner: reading transcripts, problem output and text as skeins, and comparing them turn by turn, with word-level differences, as intest judges a test's output against what is blessed for it.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+  </ItemGroup>
+
+</Project>

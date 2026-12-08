@@ -1,0 +1,68 @@
+--- text
+Discrepancy on problem 1 (PM_PlainOtherwiseAfterIfComma):
+      >--> You wrote 'To demonstrate the bug' (source text, line 17), but
+        'otherwise' cannot be used on its own immediately after an 'if ..., ...'
+        which combines condition and outcome in a single instruction. 'otherwise
+        ...', where an alternative course of action is given, is okay, so that we
+        then have two consecutive lines giving what to do in each case. But
+        'otherwise' on its own should only be part of a larger, multi-instruction
+    <inserted:lamp>    'if'.
+--- rv 1
+--- actual
+[1] PM_PlainOtherwiseAfterIfComma (format 1)
+  >--> You wrote 'To demonstrate the bug' (source text, line 17), but
+    'otherwise' cannot be used on its own immediately after an 'if ..., ...'
+    which combines condition and outcome in a single instruction. 'otherwise
+    ...', where an alternative course of action is given, is okay, so that we
+    then have two consecutive lines giving what to do in each case. But
+    'otherwise' on its own should only be part of a larger, multi-instruction
+lamp    'if'.
+[end]
+[2] PM_PlainOtherwiseAfterIfComma (format 1)
+  >--> You wrote 'To demonstrate an even worse side effect of the bug' (source
+    text, line 41), but 'otherwise' cannot be used on its own immediately after
+    an 'if ..., ...' which combines condition and outcome in a single
+    instruction. 'otherwise ...', where an alternative course of action is
+    given, is okay, so that we then have two consecutive lines giving what to
+    do in each case. But 'otherwise' on its own should only be part of a
+    larger, multi-instruction 'if'.
+[end]
+--- ideal
+[1] PM_PlainOtherwiseAfterIfComma (format 1)
+  >--> You wrote 'To demonstrate the bug' (source text, line 17), but
+    'otherwise' cannot be used on its own immediately after an 'if ..., ...'
+    which combines condition and outcome in a single instruction. 'otherwise
+    ...', where an alternative course of action is given, is okay, so that we
+    then have two consecutive lines giving what to do in each case. But
+    'otherwise' on its own should only be part of a larger, multi-instruction
+    'if'.
+[end]
+[2] PM_PlainOtherwiseAfterIfComma (format 1)
+  >--> You wrote 'To demonstrate an even worse side effect of the bug' (source
+    text, line 41), but 'otherwise' cannot be used on its own immediately after
+    an 'if ..., ...' which combines condition and outcome in a single
+    instruction. 'otherwise ...', where an alternative course of action is
+    given, is okay, so that we then have two consecutive lines giving what to
+    do in each case. But 'otherwise' on its own should only be part of a
+    larger, multi-instruction 'if'.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_PlainOtherwiseAfterIfComma):
+      >--> You wrote 'To demonstrate the bug' (source text, line 17), but
+        'otherwise' cannot be used on its own immediately after an 'if ..., ...'
+        which combines condition and outcome in a single instruction. 'otherwise
+        ...', where an alternative course of action is given, is okay, so that we
+        then have two consecutive lines giving what to do in each case. But
+        'otherwise' on its own should only be part of a larger, multi-instruction
+    [32mlamp[0m    'if'.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_PlainOtherwiseAfterIfComma):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'To demonstrate the bug' (source text, line 17), but<br>    'otherwise' cannot be used on its own immediately after an 'if ..., ...'<br>    which combines condition and outcome in a single instruction. 'otherwise<br>    ...', where an alternative course of action is given, is okay, so that we<br>    then have two consecutive lines giving what to do in each case. But<br>    'otherwise' on its own should only be part of a larger, multi-instruction<br><span class="insertion">lamp</span>    'if'.<br></p>
+</body>
+</html>
+--- rv 1

@@ -1,0 +1,160 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <deleted: Duke of Clarence><inserted:3 You naïve any>
+    The Of Of <deleted:Fear
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Duke of Clarence
+    A fine public house in the 18th-century style.
+
+    You can see a pack of cards and a set of wine glasses here.
+
+    (Testing.)
+    ><inserted:see Fear>
+Missing turn (reply to "showme"):
+Duke of Clarence - room
+    yourself - person
+    pack of cards
+    set of wine glasses
+
+Missing turn (reply to "east"):
+
+Back of the Duke of Clarence
+
+Missing turn (reply to "south"):
+
+Garden of the Duke of Clarence
+You can see Eleanor of Aquitaine here.
+
+Missing turn (reply to "showme eleanor"):
+Eleanor of Aquitaine - Queen of England
+location: in the Garden of the Duke of Clarence
+unlit, inedible, portable; transparent, female; singular-named, proper-named
+description: none
+initial appearance: none
+carrying capacity: 100
+point of view: "That the Old French of "of", the OF of "of" so to speak, is "de"."
+printed name: "Eleanor of Aquitaine"
+printed plural name: "Queen of Englands"
+indefinite article: none
+list grouping key: none
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+3 You naïve any
+The Of Of see Fear
+[end]
+--- ideal
+[1] opening text (format 4)
+ Duke of Clarence
+The Of Of Fear
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+Duke of Clarence
+A fine public house in the 18th-century style.
+
+You can see a pack of cards and a set of wine glasses here.
+
+(Testing.)
+
+[end]
+[2] reply to "showme" (format 4)
+Duke of Clarence - room
+    yourself - person
+    pack of cards
+    set of wine glasses
+
+[end]
+[3] reply to "east" (format 4)
+
+Back of the Duke of Clarence
+
+[end]
+[4] reply to "south" (format 4)
+
+Garden of the Duke of Clarence
+You can see Eleanor of Aquitaine here.
+
+[end]
+[5] reply to "showme eleanor" (format 4)
+Eleanor of Aquitaine - Queen of England
+location: in the Garden of the Duke of Clarence
+unlit, inedible, portable; transparent, female; singular-named, proper-named
+description: none
+initial appearance: none
+carrying capacity: 100
+point of view: "That the Old French of "of", the OF of "of" so to speak, is "de"."
+printed name: "Eleanor of Aquitaine"
+printed plural name: "Queen of Englands"
+indefinite article: none
+list grouping key: none
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [31m Duke of Clarence[0m[32m3 You naïve any[0m
+    The Of Of [31mFear
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Duke of Clarence
+    A fine public house in the 18th-century style.
+
+    You can see a pack of cards and a set of wine glasses here.
+
+    (Testing.)
+    [0m[32msee Fear[0m
+Missing turn (reply to "showme"):
+Duke of Clarence - room
+    yourself - person
+    pack of cards
+    set of wine glasses
+
+Missing turn (reply to "east"):
+
+Back of the Duke of Clarence
+
+Missing turn (reply to "south"):
+
+Garden of the Duke of Clarence
+You can see Eleanor of Aquitaine here.
+
+Missing turn (reply to "showme eleanor"):
+Eleanor of Aquitaine - Queen of England
+location: in the Garden of the Duke of Clarence
+unlit, inedible, portable; transparent, female; singular-named, proper-named
+description: none
+initial appearance: none
+carrying capacity: 100
+point of view: "That the Old French of "of", the OF of "of" so to speak, is "de"."
+printed name: "Eleanor of Aquitaine"
+printed plural name: "Queen of Englands"
+indefinite article: none
+list grouping key: none
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion"> Duke of Clarence</span><span class="insertion">3 You naïve any</span><br>The Of Of <span class="deletion">Fear<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D<br><br>Duke of Clarence<br>A fine public house in the 18th-century style.<br><br>You can see a pack of cards and a set of wine glasses here.<br><br>(Testing.)<br></span><span class="insertion">see Fear</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "showme"):
+</p>
+<p class="node">Duke of Clarence - room<br>    yourself - person<br>    pack of cards<br>    set of wine glasses<br></p>
+<p class="skeinerror">Missing turn (reply to "east"):
+</p>
+<p class="node"><br>Back of the Duke of Clarence<br></p>
+<p class="skeinerror">Missing turn (reply to "south"):
+</p>
+<p class="node"><br>Garden of the Duke of Clarence<br>You can see Eleanor of Aquitaine here.<br></p>
+<p class="skeinerror">Missing turn (reply to "showme eleanor"):
+</p>
+<p class="node">Eleanor of Aquitaine - Queen of England<br>location: in the Garden of the Duke of Clarence<br>unlit, inedible, portable; transparent, female; singular-named, proper-named<br>description: none<br>initial appearance: none<br>carrying capacity: 100<br>point of view: "That the Old French of "of", the OF of "of" so to speak, is "de"."<br>printed name: "Eleanor of Aquitaine"<br>printed plural name: "Queen of Englands"<br>indefinite article: none<br>list grouping key: none<br></p>
+--- rv 1

@@ -1,0 +1,34 @@
+--- edits 8
+--- text
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 25 words long.
+I've also read version 2 of Basic Inform by Graham Nelson, which is 8488 words long.
+I've also read version 2 of English Language by Graham Nelson, which is 2330 words long.<inserted: a\\b>
+I've also read version 7 of Standard Rules by Graham Nelson, which is 35138 words long.
+Problem__ PM_TranslatesNonTableColumn
+  >--> You <deleted:wrote><inserted:wzote> 'The 71 table column is accessible to Inter as "NICENESS_COL"'
+    (source text, line 8): but this is not the name of a table column, so<deleted:
+    cannot be translated.
+Inform 7 has finished.
+>
+
+--- colour
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 25 words long.
+I've also read version 2 of Basic Inform by Graham Nelson, which is 8488 words long.
+I've also read version 2 of English Language by Graham Nelson, which is 2330 words long.[32m a\\b[0m
+I've also read version 7 of Standard Rules by Graham Nelson, which is 35138 words long.
+Problem__ PM_TranslatesNonTableColumn
+  >--> You [31mwrote[0m[32mwzote[0m 'The 71 table column is accessible to Inter as "NICENESS_COL"'
+    (source text, line 8): but this is not the name of a table column, so[31m
+    cannot be translated.
+Inform 7 has finished.
+[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.2.0 has started.<br>I've now read your source text, which is 25 words long.<br>I've also read version 2 of Basic Inform by Graham Nelson, which is 8488 words long.<br>I've also read version 2 of English Language by Graham Nelson, which is 2330 words long.<span class="insertion"> a\\b</span><br>I've also read version 7 of Standard Rules by Graham Nelson, which is 35138 words long.<br>Problem__ PM_TranslatesNonTableColumn<br>  &gt;--&gt; You <span class="deletion">wrote</span><span class="insertion">wzote</span> 'The 71 table column is accessible to Inter as "NICENESS_COL"'<br>    (source text, line 8): but this is not the name of a table column, so<span class="deletion"><br>    cannot be translated.<br>Inform 7 has finished.<br></span><br></p>
+</body>
+</html>

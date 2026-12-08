@@ -1,0 +1,40 @@
+--- edits 7
+--- text
+Inform 7 build 6M38 has started.
+I've now read your source text, <deleted:which >is 73 words long.
+I've also read Standard Rules by Graham Nelson, which is 42506 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.<inserted:
+Problem__ PM_SayElseMisplaced>
+Problem__ PM_SayElseMisplaced
+  >--> In the line '"A delicious ice cream cone[if the [...] ], sadly lacking a
+    cherry[end if]."' (source text, line 7), I was expecting that 'else if'
+    would be something to 'say', but unexpectedly I found an 'otherwise' (or
+    'else'). That would be fine inside an '[if ...]' part of the text, but
+    doesn't make sense on its own.<inserted:
+thing. Laboratory>
+Inform 7 has finished: 99 centiseconds used.
+
+
+--- colour
+Inform 7 build 6M38 has started.
+I've now read your source text, [31mwhich [0mis 73 words long.
+I've also read Standard Rules by Graham Nelson, which is 42506 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.[32m
+Problem__ PM_SayElseMisplaced[0m
+Problem__ PM_SayElseMisplaced
+  >--> In the line '"A delicious ice cream cone[if the [...] ], sadly lacking a
+    cherry[end if]."' (source text, line 7), I was expecting that 'else if'
+    would be something to 'say', but unexpectedly I found an 'otherwise' (or
+    'else'). That would be fine inside an '[if ...]' part of the text, but
+    doesn't make sense on its own.[32m
+thing. Laboratory[0m
+Inform 7 has finished: 99 centiseconds used.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6M38 has started.<br>I've now read your source text, <span class="deletion">which </span>is 73 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42506 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<span class="insertion"><br>Problem__ PM_SayElseMisplaced</span><br>Problem__ PM_SayElseMisplaced<br>  &gt;--&gt; In the line '"A delicious ice cream cone[if the [...] ], sadly lacking a<br>    cherry[end if]."' (source text, line 7), I was expecting that 'else if'<br>    would be something to 'say', but unexpectedly I found an 'otherwise' (or<br>    'else'). That would be fine inside an '[if ...]' part of the text, but<br>    doesn't make sense on its own.<span class="insertion"><br>thing. Laboratory</span><br>Inform 7 has finished: 99 centiseconds used.<br><br></p>
+</body>
+</html>

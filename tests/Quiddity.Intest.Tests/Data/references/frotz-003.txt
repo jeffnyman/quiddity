@@ -1,0 +1,103 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     <deleted:Home
+    Welcome><inserted:c:\d > Home>
+    An Interactive Fiction<deleted:
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Home
+
+    (Testing.)
+    >
+Missing turn (reply to "consider zero"):
+Okay. You consider 0.
+
+Missing turn (reply to "consider nought"):
+Okay. You consider 0.
+
+Missing turn (reply to "time noonish"):
+Okay. You set your mental clock to 12:00 pm.
+
+Missing turn (reply to "time middling"):
+Okay. You set your mental clock to 12:00 pm.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ c:\d > Home
+An Interactive Fiction
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Home
+
+(Testing.)
+
+[end]
+[2] reply to "consider zero" (format 4)
+Okay. You consider 0.
+
+[end]
+[3] reply to "consider nought" (format 4)
+Okay. You consider 0.
+
+[end]
+[4] reply to "time noonish" (format 4)
+Okay. You set your mental clock to 12:00 pm.
+
+[end]
+[5] reply to "time middling" (format 4)
+Okay. You set your mental clock to 12:00 pm.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     [31mHome
+    Welcome[0m[32mc:\d > Home[0m
+    An Interactive Fiction[31m
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Home
+
+    (Testing.)
+    [0m
+Missing turn (reply to "consider zero"):
+Okay. You consider 0.
+
+Missing turn (reply to "consider nought"):
+Okay. You consider 0.
+
+Missing turn (reply to "time noonish"):
+Okay. You set your mental clock to 12:00 pm.
+
+Missing turn (reply to "time middling"):
+Okay. You set your mental clock to 12:00 pm.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ <span class="deletion">Home<br>Welcome</span><span class="insertion">c:\d &gt; Home</span><br>An Interactive Fiction<span class="deletion"><br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Home<br><br>(Testing.)<br></span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "consider zero"):
+</p>
+<p class="node">Okay. You consider 0.<br></p>
+<p class="skeinerror">Missing turn (reply to "consider nought"):
+</p>
+<p class="node">Okay. You consider 0.<br></p>
+<p class="skeinerror">Missing turn (reply to "time noonish"):
+</p>
+<p class="node">Okay. You set your mental clock to 12:00 pm.<br></p>
+<p class="skeinerror">Missing turn (reply to "time middling"):
+</p>
+<p class="node">Okay. You set your mental clock to 12:00 pm.<br></p>
+--- rv 1

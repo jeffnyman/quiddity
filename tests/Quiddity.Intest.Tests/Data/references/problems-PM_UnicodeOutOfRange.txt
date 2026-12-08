@@ -1,0 +1,19 @@
+--- text
+Missing problem (PM_UnicodeOutOfRange):
+  >--> You wrote '"A sign shows: [unicode Roman Dimidia Sextula Sign]."' (source
+    text, line 1): but this character value is beyond the range which the
+    current story could handle, which is from 0 to (hexadecimal) FFFF for
+    stories compiled to the Z-machine, and otherwise 0 to 1FFFF.
+--- rv 1
+--- colour
+Missing problem (PM_UnicodeOutOfRange):
+  >--> You wrote '"A sign shows: [unicode Roman Dimidia Sextula Sign]."' (source
+    text, line 1): but this character value is beyond the range which the
+    current story could handle, which is from 0 to (hexadecimal) FFFF for
+    stories compiled to the Z-machine, and otherwise 0 to 1FFFF.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_UnicodeOutOfRange):
+</p>
+<p class="node">  &gt;--&gt; You wrote '"A sign shows: [unicode Roman Dimidia Sextula Sign]."' (source<br>    text, line 1): but this character value is beyond the range which the<br>    current story could handle, which is from 0 to (hexadecimal) FFFF for<br>    stories compiled to the Z-machine, and otherwise 0 to 1FFFF.</p>
+--- rv 1

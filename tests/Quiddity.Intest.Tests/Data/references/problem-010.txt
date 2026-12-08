@@ -1,0 +1,55 @@
+--- text
+Discrepancy on problem 1 (PM_MultiwordPastParticiple):
+      >--> You wrote 'Hanging around until is an action with past participle hung
+      <inserted:>--> You wrote 'Hanging around until is an action with past participle hung
+      >  around until, applying to one time' (source text, line 3): but a past
+        participle must be given as a single word, even if the action name itself
+        is longer than that. (For instance, the action name 'hanging around until'
+        should have past participle given just as 'hung'; I can already deduce the
+        rest.)<inserted:
+    7 has finished: 17 centiseconds used.
+    >
+--- rv 1
+--- actual
+[1] PM_MultiwordPastParticiple (format 1)
+  >--> You wrote 'Hanging around until is an action with past participle hung
+  >--> You wrote 'Hanging around until is an action with past participle hung
+    around until, applying to one time' (source text, line 3): but a past
+    participle must be given as a single word, even if the action name itself
+    is longer than that. (For instance, the action name 'hanging around until'
+    should have past participle given just as 'hung'; I can already deduce the
+    rest.)
+7 has finished: 17 centiseconds used.
+
+[end]
+--- ideal
+[1] PM_MultiwordPastParticiple (format 1)
+  >--> You wrote 'Hanging around until is an action with past participle hung
+    around until, applying to one time' (source text, line 3): but a past
+    participle must be given as a single word, even if the action name itself
+    is longer than that. (For instance, the action name 'hanging around until'
+    should have past participle given just as 'hung'; I can already deduce the
+    rest.)
+[end]
+--- colour
+Discrepancy on problem 1 (PM_MultiwordPastParticiple):
+      >--> You wrote 'Hanging around until is an action with past participle hung
+      [32m>--> You wrote 'Hanging around until is an action with past participle hung
+      [0m  around until, applying to one time' (source text, line 3): but a past
+        participle must be given as a single word, even if the action name itself
+        is longer than that. (For instance, the action name 'hanging around until'
+        should have past participle given just as 'hung'; I can already deduce the
+        rest.)[32m
+    7 has finished: 17 centiseconds used.
+    [0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_MultiwordPastParticiple):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'Hanging around until is an action with past participle hung<br>  <span class="insertion">&gt;--&gt; You wrote 'Hanging around until is an action with past participle hung<br>  </span>  around until, applying to one time' (source text, line 3): but a past<br>    participle must be given as a single word, even if the action name itself<br>    is longer than that. (For instance, the action name 'hanging around until'<br>    should have past participle given just as 'hung'; I can already deduce the<br>    rest.)<span class="insertion"><br>7 has finished: 17 centiseconds used.<br></span><br></p>
+</body>
+</html>
+--- rv 1

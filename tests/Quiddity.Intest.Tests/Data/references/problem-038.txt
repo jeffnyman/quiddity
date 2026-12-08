@@ -1,0 +1,38 @@
+--- text
+Discrepancy on problem 1 (PM_RoomAdrift):
+      >--> You wrote 'A room is a kind of door' (source text, line 1): but 'room'
+        <deleted:is >not allowed to be a kind of anything (other than 'object'), because it's
+        too fundamental to the way Inform uses rooms and things to model the
+        physical world.
+--- rv 1
+--- actual
+[1] PM_RoomAdrift (format 1)
+  >--> You wrote 'A room is a kind of door' (source text, line 1): but 'room'
+    not allowed to be a kind of anything (other than 'object'), because it's
+    too fundamental to the way Inform uses rooms and things to model the
+    physical world.
+[end]
+--- ideal
+[1] PM_RoomAdrift (format 1)
+  >--> You wrote 'A room is a kind of door' (source text, line 1): but 'room'
+    is not allowed to be a kind of anything (other than 'object'), because it's
+    too fundamental to the way Inform uses rooms and things to model the
+    physical world.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_RoomAdrift):
+      >--> You wrote 'A room is a kind of door' (source text, line 1): but 'room'
+        [31mis [0mnot allowed to be a kind of anything (other than 'object'), because it's
+        too fundamental to the way Inform uses rooms and things to model the
+        physical world.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_RoomAdrift):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'A room is a kind of door' (source text, line 1): but 'room'<br>    <span class="deletion">is </span>not allowed to be a kind of anything (other than 'object'), because it's<br>    too fundamental to the way Inform uses rooms and things to model the<br>    physical world.<br></p>
+</body>
+</html>
+--- rv 1

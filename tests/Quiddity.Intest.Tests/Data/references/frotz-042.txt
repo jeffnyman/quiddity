@@ -1,0 +1,155 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Parlor
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Parlor
+
+    <deleted:(Testing.)
+    >
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Parlor
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Parlor
+
+
+[end]
+[2] reply to "u" (format 4)
+
+Attic
+
+[end]
+[3] reply to "d" (format 4)
+You can't go that way.
+
+[end]
+[4] reply to "gonear attic" (format 4)
+Attic
+
+[end]
+[5] reply to "d" (format 4)
+You can't go that way.
+
+[end]
+[6] reply to "u" (format 4)
+You can't go that way.
+
+[end]
+[7] reply to "gonear parlor2" (format 4)
+Parlor2
+
+[end]
+[8] reply to "u" (format 4)
+
+Attic2
+
+[end]
+[9] reply to "d" (format 4)
+
+Parlor2
+
+[end]
+[10] reply to "gonear attic2" (format 4)
+Attic2
+
+[end]
+[11] reply to "d" (format 4)
+
+Parlor2
+
+[end]
+[12] reply to "u" (format 4)
+
+Attic2
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Parlor
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Parlor
+
+(Testing.)
+
+[end]
+[2] reply to "u" (format 4)
+
+Attic
+
+[end]
+[3] reply to "d" (format 4)
+You can't go that way.
+
+[end]
+[4] reply to "gonear attic" (format 4)
+Attic
+
+[end]
+[5] reply to "d" (format 4)
+You can't go that way.
+
+[end]
+[6] reply to "u" (format 4)
+You can't go that way.
+
+[end]
+[7] reply to "gonear parlor2" (format 4)
+Parlor2
+
+[end]
+[8] reply to "u" (format 4)
+
+Attic2
+
+[end]
+[9] reply to "d" (format 4)
+
+Parlor2
+
+[end]
+[10] reply to "gonear attic2" (format 4)
+Attic2
+
+[end]
+[11] reply to "d" (format 4)
+
+Parlor2
+
+[end]
+[12] reply to "u" (format 4)
+
+Attic2
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Parlor
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Parlor
+
+    [31m(Testing.)
+    [0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Parlor<br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Parlor<br><br><span class="deletion">(Testing.)<br></span><br></p>
+</body>
+</html>
+--- rv 1

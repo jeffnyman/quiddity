@@ -1,0 +1,80 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Stage
+    <deleted:Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Stage
+    You can see a mighty oak here.
+
+    (Testing.)
+    ><inserted:rth Laboratory>
+Missing turn (reply to "x tree"):
+You see nothing special about a mighty oak.
+
+Missing turn (reply to "x leaves"):
+You see nothing special about a mighty oak's oak leaves.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Stage
+rth Laboratory
+[end]
+--- ideal
+[1] opening text (format 4)
+ Stage
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Stage
+You can see a mighty oak here.
+
+(Testing.)
+
+[end]
+[2] reply to "x tree" (format 4)
+You see nothing special about a mighty oak.
+
+[end]
+[3] reply to "x leaves" (format 4)
+You see nothing special about a mighty oak's oak leaves.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Stage
+    [31mWelcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Stage
+    You can see a mighty oak here.
+
+    (Testing.)
+    [0m[32mrth Laboratory[0m
+Missing turn (reply to "x tree"):
+You see nothing special about a mighty oak.
+
+Missing turn (reply to "x leaves"):
+You see nothing special about a mighty oak's oak leaves.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Stage<br><span class="deletion">Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Stage<br>You can see a mighty oak here.<br><br>(Testing.)<br></span><span class="insertion">rth Laboratory</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "x tree"):
+</p>
+<p class="node">You see nothing special about a mighty oak.<br></p>
+<p class="skeinerror">Missing turn (reply to "x leaves"):
+</p>
+<p class="node">You see nothing special about a mighty oak's oak leaves.<br></p>
+--- rv 1

@@ -1,0 +1,228 @@
+--- text
+Discrepancy at line 3:
+    I've now read <inserted:and >your source text, which is 10 words long.<inserted: a\b\c>
+Discrepancy at line 4:
+    I've also read version 10.2.0 of Basic Inform by Graham <inserted:You >Nelson, which is 11029 words long.
+Discrepancy at line 6:
+    I've also read <deleted:version><inserted:[1]> 10.2.0 of Standard Rules<deleted: by> Graham Nelson, which is 35493 words long.
+Discrepancy at line 7:
+    Problem__ <inserted:lamp >PM_TransposedNegationPair2
+Discrepancy at line 8:
+    <deleted:  >--> In 'A door can be opaque' (source text, line 3), you proposed to set up><inserted:any Laboratory and naïve café>
+Discrepancy at line 9:
+      <deleted:  the property '><inserted:>--> In 'A door can be >opaque' <deleted:as something which is sometimes held and sometimes><inserted:(source text, line 3), you proposed to set up>
+Discrepancy at line 10:
+        <deleted:not, but by default is not. However, that clashes with the existing><inserted:the property 'opaque' as something which is sometimes held and sometimes>
+Discrepancy at line 11:
+        <deleted:declaration 'A container can be transparent or opaque' (the Standard Rules, line 269),><inserted:not, but by default is not. However, that clashes with the existing>
+Discrepancy at line 12:
+        <deleted:which establishes that opaque is the opposite of><inserted:declaration 'A container can be> transparent<deleted:, and is held><inserted: or opaque' (the Standard Rules, line 269),>
+Discrepancy at line 13:
+        <deleted:by default. (The simplest way to fix this is just to change '><inserted:which establishes that >opaque<deleted:' to><inserted: is the opposite of transparent, and is held>
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read and your source text, which is 10 words long. a\b\c
+[end]
+[3] line 4 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham You Nelson, which is 11029 words long.
+[end]
+[4] line 5 (format 7)
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also read [1] 10.2.0 of Standard Rules Graham Nelson, which is 35493 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ lamp PM_TransposedNegationPair2
+[end]
+[7] line 8 (format 7)
+any Laboratory and naïve café
+[end]
+[8] line 9 (format 7)
+  >--> In 'A door can be opaque' (source text, line 3), you proposed to set up
+[end]
+[9] line 10 (format 7)
+    the property 'opaque' as something which is sometimes held and sometimes
+[end]
+[10] line 11 (format 7)
+    not, but by default is not. However, that clashes with the existing
+[end]
+[11] line 12 (format 7)
+    declaration 'A container can be transparent or opaque' (the Standard Rules, line 269),
+[end]
+[12] line 13 (format 7)
+    which establishes that opaque is the opposite of transparent, and is held
+[end]
+[13] line 14 (format 7)
+    which establishes that opaque is the opposite of transparent, and is held
+[end]
+[14] line 15 (format 7)
+    'transparent' in your sentence here.)
+[end]
+[15] line 16 (format 7)
+Inform 7 has finished.
+[end]
+[16] line 17 (format 7)
+can't a/b a\\b
+[end]
+[17] line 18 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 10 words long.
+[end]
+[3] line 4 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11029 words long.
+[end]
+[4] line 5 (format 7)
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35493 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_TransposedNegationPair2
+[end]
+[7] line 8 (format 7)
+  >--> In 'A door can be opaque' (source text, line 3), you proposed to set up
+[end]
+[8] line 9 (format 7)
+    the property 'opaque' as something which is sometimes held and sometimes
+[end]
+[9] line 10 (format 7)
+    not, but by default is not. However, that clashes with the existing
+[end]
+[10] line 11 (format 7)
+    declaration 'A container can be transparent or opaque' (the Standard Rules, line 269),
+[end]
+[11] line 12 (format 7)
+    which establishes that opaque is the opposite of transparent, and is held
+[end]
+[12] line 13 (format 7)
+    by default. (The simplest way to fix this is just to change 'opaque' to
+[end]
+[13] line 14 (format 7)
+    'transparent' in your sentence here.)
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 3:
+    I've now read [32mand [0myour source text, which is 10 words long.[32m a\b\c[0m
+Discrepancy at line 4:
+    I've also read version 10.2.0 of Basic Inform by Graham [32mYou [0mNelson, which is 11029 words long.
+Discrepancy at line 6:
+    I've also read [31mversion[0m[32m[1][0m 10.2.0 of Standard Rules[31m by[0m Graham Nelson, which is 35493 words long.
+Discrepancy at line 7:
+    Problem__ [32mlamp [0mPM_TransposedNegationPair2
+Discrepancy at line 8:
+    [31m  >--> In 'A door can be opaque' (source text, line 3), you proposed to set up[0m[32many Laboratory and naïve café[0m
+Discrepancy at line 9:
+      [31m  the property '[0m[32m>--> In 'A door can be [0mopaque' [31mas something which is sometimes held and sometimes[0m[32m(source text, line 3), you proposed to set up[0m
+Discrepancy at line 10:
+        [31mnot, but by default is not. However, that clashes with the existing[0m[32mthe property 'opaque' as something which is sometimes held and sometimes[0m
+Discrepancy at line 11:
+        [31mdeclaration 'A container can be transparent or opaque' (the Standard Rules, line 269),[0m[32mnot, but by default is not. However, that clashes with the existing[0m
+Discrepancy at line 12:
+        [31mwhich establishes that opaque is the opposite of[0m[32mdeclaration 'A container can be[0m transparent[31m, and is held[0m[32m or opaque' (the Standard Rules, line 269),[0m
+Discrepancy at line 13:
+        [31mby default. (The simplest way to fix this is just to change '[0m[32mwhich establishes that [0mopaque[31m' to[0m[32m is the opposite of transparent, and is held[0m
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I've now read <span class="insertion">and </span>your source text, which is 10 words long.<span class="insertion"> a\b\c</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read version 10.2.0 of Basic Inform by Graham <span class="insertion">You </span>Nelson, which is 11029 words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read <span class="deletion">version</span><span class="insertion">[1]</span> 10.2.0 of Standard Rules<span class="deletion"> by</span> Graham Nelson, which is 35493 words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+Problem__ <span class="insertion">lamp </span>PM_TransposedNegationPair2<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; In 'A door can be opaque' (source text, line 3), you proposed to set up</span><span class="insertion">any Laboratory and naïve café</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  the property '</span><span class="insertion">&gt;--&gt; In 'A door can be </span>opaque' <span class="deletion">as something which is sometimes held and sometimes</span><span class="insertion">(source text, line 3), you proposed to set up</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">not, but by default is not. However, that clashes with the existing</span><span class="insertion">the property 'opaque' as something which is sometimes held and sometimes</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">declaration 'A container can be transparent or opaque' (the Standard Rules, line 269),</span><span class="insertion">not, but by default is not. However, that clashes with the existing</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">which establishes that opaque is the opposite of</span><span class="insertion">declaration 'A container can be</span> transparent<span class="deletion">, and is held</span><span class="insertion"> or opaque' (the Standard Rules, line 269),</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">by default. (The simplest way to fix this is just to change '</span><span class="insertion">which establishes that </span>opaque<span class="deletion">' to</span><span class="insertion"> is the opposite of transparent, and is held</span><br></p>
+</body>
+</html>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

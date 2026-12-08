@@ -1,0 +1,42 @@
+--- text
+Discrepancy on problem 1 (PM_MultiplyVague):
+      >--> You wrote 'Five rooms are lighted' (source text, line 1): but multiple
+       <deleted: objects can only be put into relationships, by saying something like 'In><inserted:the Drawing Room are two women.', and all other assertions with multiple>
+        the Drawing Room are two women.', and all other assertions with multiple
+        objects are disallowed: so 'Three doors are open.' is rejected - I can't
+       <deleted: tell><inserted:123> which three.
+--- rv 1
+--- actual
+[1] PM_MultiplyVague (format 1)
+  >--> You wrote 'Five rooms are lighted' (source text, line 1): but multiple
+   the Drawing Room are two women.', and all other assertions with multiple
+    the Drawing Room are two women.', and all other assertions with multiple
+    objects are disallowed: so 'Three doors are open.' is rejected - I can't
+   123 which three.
+[end]
+--- ideal
+[1] PM_MultiplyVague (format 1)
+  >--> You wrote 'Five rooms are lighted' (source text, line 1): but multiple
+    objects can only be put into relationships, by saying something like 'In
+    the Drawing Room are two women.', and all other assertions with multiple
+    objects are disallowed: so 'Three doors are open.' is rejected - I can't
+    tell which three.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_MultiplyVague):
+      >--> You wrote 'Five rooms are lighted' (source text, line 1): but multiple
+       [31m objects can only be put into relationships, by saying something like 'In[0m[32mthe Drawing Room are two women.', and all other assertions with multiple[0m
+        the Drawing Room are two women.', and all other assertions with multiple
+        objects are disallowed: so 'Three doors are open.' is rejected - I can't
+       [31m tell[0m[32m123[0m which three.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_MultiplyVague):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'Five rooms are lighted' (source text, line 1): but multiple<br>   <span class="deletion"> objects can only be put into relationships, by saying something like 'In</span><span class="insertion">the Drawing Room are two women.', and all other assertions with multiple</span><br>    the Drawing Room are two women.', and all other assertions with multiple<br>    objects are disallowed: so 'Three doors are open.' is rejected - I can't<br>   <span class="deletion"> tell</span><span class="insertion">123</span> which three.<br></p>
+</body>
+</html>
+--- rv 1

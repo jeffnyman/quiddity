@@ -1,0 +1,152 @@
+--- text
+Discrepancy at line 2:
+    <deleted:Inform 7 build 6L79 has started><inserted:and now read see your source text, which is 15 words long>.
+Discrepancy at line 3:
+    I've <deleted:now><inserted:also> read <deleted:your source text><inserted:English Language by Graham Nelson>, which is <deleted:15><inserted:2288> words long.<inserted: a\b\c>
+Discrepancy at line 4:
+    <deleted:I've also read Standard Rules by Graham Nelson, which is 42485 words long.><inserted:such PM_PropertyAlreadyKnown>
+Discrepancy at line 5:
+    <deleted:I've also read English Language by Graham Nelson, which is 2288 words long.><inserted:    one of the values you supply as a possibility is 'a number', but this>
+Discrepancy at line 6:
+    <deleted:Problem__ PM_PropertyAlreadyKnown>
+Missing line 7:
+  >--> In 'A thing can be a number, the Entire Game or "this"' (source text, line 3),
+Missing line 8:
+    one of the values you supply as a possibility is 'a number', but this
+Missing line 9:
+    already has a meaning (as a description of numbers).
+Missing line 10:
+Inform 7 has finished: 21 centiseconds used.
+Missing line 11:
+
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+and now read see your source text, which is 15 words long.
+[end]
+[2] line 3 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long. a\b\c
+[end]
+[3] line 4 (format 7)
+such PM_PropertyAlreadyKnown
+[end]
+[4] line 5 (format 7)
+    one of the values you supply as a possibility is 'a number', but this
+[end]
+[5] line 6 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L79 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 15 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42485 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_PropertyAlreadyKnown
+[end]
+[6] line 7 (format 7)
+  >--> In 'A thing can be a number, the Entire Game or "this"' (source text, line 3),
+[end]
+[7] line 8 (format 7)
+    one of the values you supply as a possibility is 'a number', but this
+[end]
+[8] line 9 (format 7)
+    already has a meaning (as a description of numbers).
+[end]
+[9] line 10 (format 7)
+Inform 7 has finished: 21 centiseconds used.
+[end]
+[10] line 11 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    [31mInform 7 build 6L79 has started[0m[32mand now read see your source text, which is 15 words long[0m.
+Discrepancy at line 3:
+    I've [31mnow[0m[32malso[0m read [31myour source text[0m[32mEnglish Language by Graham Nelson[0m, which is [31m15[0m[32m2288[0m words long.[32m a\b\c[0m
+Discrepancy at line 4:
+    [31mI've also read Standard Rules by Graham Nelson, which is 42485 words long.[0m[32msuch PM_PropertyAlreadyKnown[0m
+Discrepancy at line 5:
+    [31mI've also read English Language by Graham Nelson, which is 2288 words long.[0m[32m    one of the values you supply as a possibility is 'a number', but this[0m
+Discrepancy at line 6:
+    [31mProblem__ PM_PropertyAlreadyKnown[0m
+Missing line 7:
+  >--> In 'A thing can be a number, the Entire Game or "this"' (source text, line 3),
+Missing line 8:
+    one of the values you supply as a possibility is 'a number', but this
+Missing line 9:
+    already has a meaning (as a description of numbers).
+Missing line 10:
+Inform 7 has finished: 21 centiseconds used.
+Missing line 11:
+
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 build 6L79 has started</span><span class="insertion">and now read see your source text, which is 15 words long</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I've <span class="deletion">now</span><span class="insertion">also</span> read <span class="deletion">your source text</span><span class="insertion">English Language by Graham Nelson</span>, which is <span class="deletion">15</span><span class="insertion">2288</span> words long.<span class="insertion"> a\b\c</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">I've also read Standard Rules by Graham Nelson, which is 42485 words long.</span><span class="insertion">such PM_PropertyAlreadyKnown</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">I've also read English Language by Graham Nelson, which is 2288 words long.</span><span class="insertion">    one of the values you supply as a possibility is 'a number', but this</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_PropertyAlreadyKnown</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">  &gt;--&gt; In 'A thing can be a number, the Entire Game or "this"' (source text, line 3),</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">    one of the values you supply as a possibility is 'a number', but this</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">    already has a meaning (as a description of numbers).</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">Inform 7 has finished: 21 centiseconds used.</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node"></p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

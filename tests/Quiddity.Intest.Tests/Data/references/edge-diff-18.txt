@@ -1,0 +1,14 @@
+--- edits 3
+--- text
+aaaaaa <inserted: >bbbbbb
+
+--- colour
+aaaaaa [32m [0mbbbbbb
+
+--- html
+<html>
+<body>
+<p class="node">
+aaaaaa <span class="insertion"> </span>bbbbbb<br></p>
+</body>
+</html>

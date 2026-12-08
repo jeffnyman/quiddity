@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">"N" = number: 142
+"N" = number: 71
+"N" = number: 214
+"N" = number: 107
+"N" = number: 322
+"N" = number: 161
+"N" = number: 484
+"N" = number: 242
+"N" = number: 121
+"N" = number: 364
+"N" = number: 182
+"N" = number: 91
+"N" = number: 274
+"N" = number: 137
+"N" = number: 412
+"N" = number: 206
+"N" = number: 103
+"N" = number: 310
+"N" = number: 155
+"N" = number: 466
+"N" = number: 233
+"N" = number: 700
+"N" = number: 350
+"N" = number: 175
+"N" = number: 526</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">"N" = number: 94
+"N" = number: 47
+"N" = number: 142
+"N" = number: 71
+"N" = number: 214
+"N" = number: 107
+"N" = number: 322
+"N" = number: 161
+"N" = number: 484
+"N" = number: 242
+"N" = number: 121
+"N" = number: 364
+"N" = number: 182
+"N" = number: 91
+"N" = number: 274
+"N" = number: 137
+"N" = number: 412
+"N" = number: 206
+"N" = number: 103
+"N" = number: 310
+"N" = number: 155
+"N" = number: 466</result>
+    <commentary xml:space="preserve">"N" = number: 94
+"N" = number: 47
+"N" y number: 71
+"N" = number: 214
+"N" = number: 107
+"N" = number: 322
+"N" = number: 161
+"N" = number: 484
+"N" = number: 242
+"N" = number: 121
+"N" = number: 364
+"N" = number: 182
+"N" = number: 91
+"N" = number: 274
+"N" = number: 137
+"N" = number: 412
+"N" = number: 206
+"N" = number: 103
+"N" = number: 310
+"N" = number: 155
+"N" = number: 466</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">x café</command>
+    <result xml:space="preserve">"whether or not N is negative" = truth state: true
+"whether or not N is even" = truth state: false
+"whether or not N is odd" = truth state: true
+Now testing N = 0.</result>
+    <commentary xml:space="preserve">"whether or not N is negative" = truth state: true
+"whether or not N is even" = truth state: false
+"whether or not N is odd" = truth state: true
+Now testing You = 0.</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-3"/>
+    </children>
+  </item>
+  <item nodeId="node-3">
+    <command xml:space="preserve">look</command>
+    <result xml:space="preserve">
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+You can see a rock here.
+
+&gt;(Testing.)</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-4"/>
+    </children>
+  </item>
+  <item nodeId="node-4">
+    <command xml:space="preserve">take &lt;lamp&gt; &amp; go</command>
+    <result xml:space="preserve">
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen</result>
+    <commentary xml:space="preserve">
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v9.9.9 / D
+
+Kitchen</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-5"/>
+    </children>
+  </item>
+  <item nodeId="node-5">
+    <command xml:space="preserve">look</command>
+    <result xml:space="preserve">"N" = number: 94
+"N" = number: 47
+"N" = number: 142
+"N" = number: 71
+"N" = number: 214
+"N" = number: 107
+"N" = number: 322
+"N" = number: 161
+"N" = number: 484
+"N" = number: 242</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

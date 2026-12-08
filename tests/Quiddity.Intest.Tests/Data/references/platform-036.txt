@@ -1,0 +1,110 @@
+--- text
+Discrepancy at line 5:
+    I've also read English Language by Graham Nelson, which is <deleted:2288 >words long.
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L65 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 28 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42485 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_NoRowSelected
+[end]
+[6] line 7 (format 7)
+  >--> You wrote '"[flavour entry]"' (source text, line 9): but no row seems to
+[end]
+[7] line 8 (format 7)
+    have been chosen at this point, so it doesn't make sense to talk about the
+[end]
+[8] line 9 (format 7)
+    entries within it. (By 'at this point', I mean the point when the table
+[end]
+[9] line 10 (format 7)
+    will have to be looked at. This might be at another time altogether if we
+[end]
+[10] line 11 (format 7)
+    are storing away instructions for later in a text substitution, e.g.,
+[end]
+[11] line 12 (format 7)
+    writing 'now the description of the player is "Thoroughly [vanity
+[end]
+[12] line 13 (format 7)
+    entry].";' - remember that the substitution is acted on when the text is
+[end]
+[13] line 14 (format 7)
+    printed, which could be at any time, and no row will be chosen then.)
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished: 65 centiseconds used.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L65 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 28 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42485 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_NoRowSelected
+[end]
+[6] line 7 (format 7)
+  >--> You wrote '"[flavour entry]"' (source text, line 9): but no row seems to
+[end]
+[7] line 8 (format 7)
+    have been chosen at this point, so it doesn't make sense to talk about the
+[end]
+[8] line 9 (format 7)
+    entries within it. (By 'at this point', I mean the point when the table
+[end]
+[9] line 10 (format 7)
+    will have to be looked at. This might be at another time altogether if we
+[end]
+[10] line 11 (format 7)
+    are storing away instructions for later in a text substitution, e.g.,
+[end]
+[11] line 12 (format 7)
+    writing 'now the description of the player is "Thoroughly [vanity
+[end]
+[12] line 13 (format 7)
+    entry].";' - remember that the substitution is acted on when the text is
+[end]
+[13] line 14 (format 7)
+    printed, which could be at any time, and no row will be chosen then.)
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished: 65 centiseconds used.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 5:
+    I've also read English Language by Graham Nelson, which is [31m2288 [0mwords long.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read English Language by Graham Nelson, which is <span class="deletion">2288 </span>words long.<br></p>
+</body>
+</html>
+--- rv 1

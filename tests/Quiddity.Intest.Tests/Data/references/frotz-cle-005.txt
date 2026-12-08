@@ -1,0 +1,32 @@
+--- text
+--- rv 0
+--- actual
+[1] opening text (format 4)
+ Lab
+"foo" = thing: yourself
+"bar" = room: Lab
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150830 / Inform 7 build 6M53 (I6/v6.33 lib 6/12N) SD
+
+Lab
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Lab
+"foo" = thing: yourself
+"bar" = room: Lab
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150830 / Inform 7 build 6M53 (I6/v6.33 lib 6/12N) SD
+
+Lab
+
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

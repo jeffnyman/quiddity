@@ -1,0 +1,64 @@
+--- edits 8
+--- text
+Inform 7 v10.1.0 has started.
+I've now read your source text, which is 54 words long.
+I've also read Basic Inform by Graham Nelson, which is <deleted:7687 >words long.
+I've also read English Language by Graham Nelson, which is 2328 words long.
+I've <deleted:also><inserted:zlso> read Standard Rules by Graham Nelson, which is 32067 words long.<deleted:
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note: [text]" as a mistake ("Noted.")' (source
+    text, line 3): but 'understand' text cannot contain literal punctuation, or
+    more specifically cannot contain any of these: . , ! ? : ; since they are
+    already used in various ways by the parser, and would not correctly match
+    here.
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note? [text]" as a mistake ("Noted.")' (source
+    text, line 5): again, 'understand' text cannot contain literal punctuation.
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note! [text]" as a mistake ("Noted.")' (source
+    text, line 7): again, 'understand' text cannot contain literal punctuation.
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note, [text]" as a mistake ("Noted.")' (source
+    text, line 9): again, 'understand' text cannot contain literal punctuation.
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note. [text]" as a mistake ("Noted.")' (source
+    text, line 11): again, 'understand' text cannot contain literal
+    punctuation.
+Inform 7 has finished.
+>
+
+--- colour
+Inform 7 v10.1.0 has started.
+I've now read your source text, which is 54 words long.
+I've also read Basic Inform by Graham Nelson, which is [31m7687 [0mwords long.
+I've also read English Language by Graham Nelson, which is 2328 words long.
+I've [31malso[0m[32mzlso[0m read Standard Rules by Graham Nelson, which is 32067 words long.[31m
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note: [text]" as a mistake ("Noted.")' (source
+    text, line 3): but 'understand' text cannot contain literal punctuation, or
+    more specifically cannot contain any of these: . , ! ? : ; since they are
+    already used in various ways by the parser, and would not correctly match
+    here.
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note? [text]" as a mistake ("Noted.")' (source
+    text, line 5): again, 'understand' text cannot contain literal punctuation.
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note! [text]" as a mistake ("Noted.")' (source
+    text, line 7): again, 'understand' text cannot contain literal punctuation.
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note, [text]" as a mistake ("Noted.")' (source
+    text, line 9): again, 'understand' text cannot contain literal punctuation.
+Problem__ PM_LiteralPunctuation
+  >--> You wrote 'Understand "note. [text]" as a mistake ("Noted.")' (source
+    text, line 11): again, 'understand' text cannot contain literal
+    punctuation.
+Inform 7 has finished.
+[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.1.0 has started.<br>I've now read your source text, which is 54 words long.<br>I've also read Basic Inform by Graham Nelson, which is <span class="deletion">7687 </span>words long.<br>I've also read English Language by Graham Nelson, which is 2328 words long.<br>I've <span class="deletion">also</span><span class="insertion">zlso</span> read Standard Rules by Graham Nelson, which is 32067 words long.<span class="deletion"><br>Problem__ PM_LiteralPunctuation<br>  &gt;--&gt; You wrote 'Understand "note: [text]" as a mistake ("Noted.")' (source<br>    text, line 3): but 'understand' text cannot contain literal punctuation, or<br>    more specifically cannot contain any of these: . , ! ? : ; since they are<br>    already used in various ways by the parser, and would not correctly match<br>    here.<br>Problem__ PM_LiteralPunctuation<br>  &gt;--&gt; You wrote 'Understand "note? [text]" as a mistake ("Noted.")' (source<br>    text, line 5): again, 'understand' text cannot contain literal punctuation.<br>Problem__ PM_LiteralPunctuation<br>  &gt;--&gt; You wrote 'Understand "note! [text]" as a mistake ("Noted.")' (source<br>    text, line 7): again, 'understand' text cannot contain literal punctuation.<br>Problem__ PM_LiteralPunctuation<br>  &gt;--&gt; You wrote 'Understand "note, [text]" as a mistake ("Noted.")' (source<br>    text, line 9): again, 'understand' text cannot contain literal punctuation.<br>Problem__ PM_LiteralPunctuation<br>  &gt;--&gt; You wrote 'Understand "note. [text]" as a mistake ("Noted.")' (source<br>    text, line 11): again, 'understand' text cannot contain literal<br>    punctuation.<br>Inform 7 has finished.<br></span><br></p>
+</body>
+</html>

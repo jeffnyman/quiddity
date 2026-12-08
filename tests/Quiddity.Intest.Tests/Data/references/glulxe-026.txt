@@ -1,0 +1,434 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    This is Monday.
+    This is Tuesday.
+    This is Wednesday.
+    This is Wednesday.
+    This is Spring.
+    This is Summer.
+    This is Autumn.
+    This is Winter.
+    This is Spring.
+    This is Summer.
+    This is Autumn.
+    This is Winter.
+    This is Spring.
+    This is a cloudy day.
+    This is a rainy day.
+    This is a rainy day.
+    This is a cloudy day.
+    This is a sunny day.
+    This is a sunny day.
+    This is a sunny day.
+    This is a cloudy day.
+    This is a cloudy day.
+    This is a scorching hot day.
+    This is a cloudy day.
+    This is a cloudy day.
+    This is a rainy day.
+    This is a scorching hot day.
+    This is a cloudy day.
+    This is a rainy day.
+    This is a rainy day.
+    This is a rainy day.
+    This is a scorching hot day.
+    Clearly it's Starless.
+    Clearly it's Epitaph.
+    Clearly it's Level Five.
+    Clearly it's Fracture.
+    Clearly it's Nuages.
+    Clearly it's Fracture.
+    Clearly it's Level Five.
+    Clearly it's Fracture.
+    Clearly it's Epitaph.
+    Clearly it's Nuages.
+    Clearly it's Starless.
+    Clearly it's Epitaph.
+    Clearly it's Nuages.
+    Clearly it's Epitaph.
+    Clearly it's Fracture.
+    Clearly it's Nuages.
+    Clearly it's Lizard.
+    Clearly it's Starless.
+    The digit is 4.
+    The digit is 3.
+    The digit is 2.
+    The digit is 5.
+    The digit is 1.
+    The digit is 4.
+    The digit is 5.
+    The digit is 1.
+    The digit is 2.
+    The digit is <deleted:3><inserted:é>.
+    The letter is A.
+    The letter is A.
+    The letter is A.
+    The letter is A.
+    The light changes randomly again; now it's amber.
+    The light changes randomly again; now it's red.
+    The light changes randomly again; now it's amber.
+    The light changes randomly again; now it's red.
+    The light changes randomly again; now it's amber.
+    The coin comes up heads.
+    The coin comes up heads.
+    The coin comes up tails.
+    The coin comes up tails.
+    The coin comes up heads.
+    The coin comes up heads.
+    Maybe the murderer is Colonel Mustard.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Cardinal Cerise.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Cardinal Cerise.
+    Maybe the murderer is Colonel Mustard.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Cardinal Cerise.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Cardinal Cerise.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Colonel Mustard.
+    Maybe the victim is Colonel Mustard.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Professor Plum.
+    The screen door squeaks surprisingly loudly.
+    The screen door squeaks loudly.
+    The screen door squeaks loudly.
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+This is Monday.
+This is Tuesday.
+This is Wednesday.
+This is Wednesday.
+This is Spring.
+This is Summer.
+This is Autumn.
+This is Winter.
+This is Spring.
+This is Summer.
+This is Autumn.
+This is Winter.
+This is Spring.
+This is a cloudy day.
+This is a rainy day.
+This is a rainy day.
+This is a cloudy day.
+This is a sunny day.
+This is a sunny day.
+This is a sunny day.
+This is a cloudy day.
+This is a cloudy day.
+This is a scorching hot day.
+This is a cloudy day.
+This is a cloudy day.
+This is a rainy day.
+This is a scorching hot day.
+This is a cloudy day.
+This is a rainy day.
+This is a rainy day.
+This is a rainy day.
+This is a scorching hot day.
+Clearly it's Starless.
+Clearly it's Epitaph.
+Clearly it's Level Five.
+Clearly it's Fracture.
+Clearly it's Nuages.
+Clearly it's Fracture.
+Clearly it's Level Five.
+Clearly it's Fracture.
+Clearly it's Epitaph.
+Clearly it's Nuages.
+Clearly it's Starless.
+Clearly it's Epitaph.
+Clearly it's Nuages.
+Clearly it's Epitaph.
+Clearly it's Fracture.
+Clearly it's Nuages.
+Clearly it's Lizard.
+Clearly it's Starless.
+The digit is 4.
+The digit is 3.
+The digit is 2.
+The digit is 5.
+The digit is 1.
+The digit is 4.
+The digit is 5.
+The digit is 1.
+The digit is 2.
+The digit is é.
+The letter is A.
+The letter is A.
+The letter is A.
+The letter is A.
+The light changes randomly again; now it's amber.
+The light changes randomly again; now it's red.
+The light changes randomly again; now it's amber.
+The light changes randomly again; now it's red.
+The light changes randomly again; now it's amber.
+The coin comes up heads.
+The coin comes up heads.
+The coin comes up tails.
+The coin comes up tails.
+The coin comes up heads.
+The coin comes up heads.
+Maybe the murderer is Colonel Mustard.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Cardinal Cerise.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Cardinal Cerise.
+Maybe the murderer is Colonel Mustard.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Cardinal Cerise.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Cardinal Cerise.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Colonel Mustard.
+Maybe the victim is Colonel Mustard.
+Maybe the victim is Professor Plum.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Professor Plum.
+Maybe the victim is Professor Plum.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Professor Plum.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Professor Plum.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Professor Plum.
+The screen door squeaks surprisingly loudly.
+The screen door squeaks loudly.
+The screen door squeaks loudly.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+This is Monday.
+This is Tuesday.
+This is Wednesday.
+This is Wednesday.
+This is Spring.
+This is Summer.
+This is Autumn.
+This is Winter.
+This is Spring.
+This is Summer.
+This is Autumn.
+This is Winter.
+This is Spring.
+This is a cloudy day.
+This is a rainy day.
+This is a rainy day.
+This is a cloudy day.
+This is a sunny day.
+This is a sunny day.
+This is a sunny day.
+This is a cloudy day.
+This is a cloudy day.
+This is a scorching hot day.
+This is a cloudy day.
+This is a cloudy day.
+This is a rainy day.
+This is a scorching hot day.
+This is a cloudy day.
+This is a rainy day.
+This is a rainy day.
+This is a rainy day.
+This is a scorching hot day.
+Clearly it's Starless.
+Clearly it's Epitaph.
+Clearly it's Level Five.
+Clearly it's Fracture.
+Clearly it's Nuages.
+Clearly it's Fracture.
+Clearly it's Level Five.
+Clearly it's Fracture.
+Clearly it's Epitaph.
+Clearly it's Nuages.
+Clearly it's Starless.
+Clearly it's Epitaph.
+Clearly it's Nuages.
+Clearly it's Epitaph.
+Clearly it's Fracture.
+Clearly it's Nuages.
+Clearly it's Lizard.
+Clearly it's Starless.
+The digit is 4.
+The digit is 3.
+The digit is 2.
+The digit is 5.
+The digit is 1.
+The digit is 4.
+The digit is 5.
+The digit is 1.
+The digit is 2.
+The digit is 3.
+The letter is A.
+The letter is A.
+The letter is A.
+The letter is A.
+The light changes randomly again; now it's amber.
+The light changes randomly again; now it's red.
+The light changes randomly again; now it's amber.
+The light changes randomly again; now it's red.
+The light changes randomly again; now it's amber.
+The coin comes up heads.
+The coin comes up heads.
+The coin comes up tails.
+The coin comes up tails.
+The coin comes up heads.
+The coin comes up heads.
+Maybe the murderer is Colonel Mustard.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Cardinal Cerise.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Cardinal Cerise.
+Maybe the murderer is Colonel Mustard.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Cardinal Cerise.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Cardinal Cerise.
+Maybe the murderer is Professor Plum.
+Maybe the murderer is Colonel Mustard.
+Maybe the victim is Colonel Mustard.
+Maybe the victim is Professor Plum.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Professor Plum.
+Maybe the victim is Professor Plum.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Professor Plum.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Professor Plum.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Cardinal Cerise.
+Maybe the victim is Professor Plum.
+The screen door squeaks surprisingly loudly.
+The screen door squeaks loudly.
+The screen door squeaks loudly.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    This is Monday.
+    This is Tuesday.
+    This is Wednesday.
+    This is Wednesday.
+    This is Spring.
+    This is Summer.
+    This is Autumn.
+    This is Winter.
+    This is Spring.
+    This is Summer.
+    This is Autumn.
+    This is Winter.
+    This is Spring.
+    This is a cloudy day.
+    This is a rainy day.
+    This is a rainy day.
+    This is a cloudy day.
+    This is a sunny day.
+    This is a sunny day.
+    This is a sunny day.
+    This is a cloudy day.
+    This is a cloudy day.
+    This is a scorching hot day.
+    This is a cloudy day.
+    This is a cloudy day.
+    This is a rainy day.
+    This is a scorching hot day.
+    This is a cloudy day.
+    This is a rainy day.
+    This is a rainy day.
+    This is a rainy day.
+    This is a scorching hot day.
+    Clearly it's Starless.
+    Clearly it's Epitaph.
+    Clearly it's Level Five.
+    Clearly it's Fracture.
+    Clearly it's Nuages.
+    Clearly it's Fracture.
+    Clearly it's Level Five.
+    Clearly it's Fracture.
+    Clearly it's Epitaph.
+    Clearly it's Nuages.
+    Clearly it's Starless.
+    Clearly it's Epitaph.
+    Clearly it's Nuages.
+    Clearly it's Epitaph.
+    Clearly it's Fracture.
+    Clearly it's Nuages.
+    Clearly it's Lizard.
+    Clearly it's Starless.
+    The digit is 4.
+    The digit is 3.
+    The digit is 2.
+    The digit is 5.
+    The digit is 1.
+    The digit is 4.
+    The digit is 5.
+    The digit is 1.
+    The digit is 2.
+    The digit is [31m3[0m[32mé[0m.
+    The letter is A.
+    The letter is A.
+    The letter is A.
+    The letter is A.
+    The light changes randomly again; now it's amber.
+    The light changes randomly again; now it's red.
+    The light changes randomly again; now it's amber.
+    The light changes randomly again; now it's red.
+    The light changes randomly again; now it's amber.
+    The coin comes up heads.
+    The coin comes up heads.
+    The coin comes up tails.
+    The coin comes up tails.
+    The coin comes up heads.
+    The coin comes up heads.
+    Maybe the murderer is Colonel Mustard.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Cardinal Cerise.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Cardinal Cerise.
+    Maybe the murderer is Colonel Mustard.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Cardinal Cerise.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Cardinal Cerise.
+    Maybe the murderer is Professor Plum.
+    Maybe the murderer is Colonel Mustard.
+    Maybe the victim is Colonel Mustard.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Professor Plum.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Cardinal Cerise.
+    Maybe the victim is Professor Plum.
+    The screen door squeaks surprisingly loudly.
+    The screen door squeaks loudly.
+    The screen door squeaks loudly.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+This is Monday.<br>This is Tuesday.<br>This is Wednesday.<br>This is Wednesday.<br>This is Spring.<br>This is Summer.<br>This is Autumn.<br>This is Winter.<br>This is Spring.<br>This is Summer.<br>This is Autumn.<br>This is Winter.<br>This is Spring.<br>This is a cloudy day.<br>This is a rainy day.<br>This is a rainy day.<br>This is a cloudy day.<br>This is a sunny day.<br>This is a sunny day.<br>This is a sunny day.<br>This is a cloudy day.<br>This is a cloudy day.<br>This is a scorching hot day.<br>This is a cloudy day.<br>This is a cloudy day.<br>This is a rainy day.<br>This is a scorching hot day.<br>This is a cloudy day.<br>This is a rainy day.<br>This is a rainy day.<br>This is a rainy day.<br>This is a scorching hot day.<br>Clearly it's Starless.<br>Clearly it's Epitaph.<br>Clearly it's Level Five.<br>Clearly it's Fracture.<br>Clearly it's Nuages.<br>Clearly it's Fracture.<br>Clearly it's Level Five.<br>Clearly it's Fracture.<br>Clearly it's Epitaph.<br>Clearly it's Nuages.<br>Clearly it's Starless.<br>Clearly it's Epitaph.<br>Clearly it's Nuages.<br>Clearly it's Epitaph.<br>Clearly it's Fracture.<br>Clearly it's Nuages.<br>Clearly it's Lizard.<br>Clearly it's Starless.<br>The digit is 4.<br>The digit is 3.<br>The digit is 2.<br>The digit is 5.<br>The digit is 1.<br>The digit is 4.<br>The digit is 5.<br>The digit is 1.<br>The digit is 2.<br>The digit is <span class="deletion">3</span><span class="insertion">é</span>.<br>The letter is A.<br>The letter is A.<br>The letter is A.<br>The letter is A.<br>The light changes randomly again; now it's amber.<br>The light changes randomly again; now it's red.<br>The light changes randomly again; now it's amber.<br>The light changes randomly again; now it's red.<br>The light changes randomly again; now it's amber.<br>The coin comes up heads.<br>The coin comes up heads.<br>The coin comes up tails.<br>The coin comes up tails.<br>The coin comes up heads.<br>The coin comes up heads.<br>Maybe the murderer is Colonel Mustard.<br>Maybe the murderer is Professor Plum.<br>Maybe the murderer is Cardinal Cerise.<br>Maybe the murderer is Professor Plum.<br>Maybe the murderer is Cardinal Cerise.<br>Maybe the murderer is Colonel Mustard.<br>Maybe the murderer is Professor Plum.<br>Maybe the murderer is Cardinal Cerise.<br>Maybe the murderer is Professor Plum.<br>Maybe the murderer is Cardinal Cerise.<br>Maybe the murderer is Professor Plum.<br>Maybe the murderer is Colonel Mustard.<br>Maybe the victim is Colonel Mustard.<br>Maybe the victim is Professor Plum.<br>Maybe the victim is Cardinal Cerise.<br>Maybe the victim is Professor Plum.<br>Maybe the victim is Professor Plum.<br>Maybe the victim is Cardinal Cerise.<br>Maybe the victim is Professor Plum.<br>Maybe the victim is Cardinal Cerise.<br>Maybe the victim is Professor Plum.<br>Maybe the victim is Cardinal Cerise.<br>Maybe the victim is Cardinal Cerise.<br>Maybe the victim is Professor Plum.<br>The screen door squeaks surprisingly loudly.<br>The screen door squeaks loudly.<br>The screen door squeaks loudly.<br><br></p>
+</body>
+</html>
+--- rv 1

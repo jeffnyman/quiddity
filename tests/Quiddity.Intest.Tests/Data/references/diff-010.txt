@@ -1,0 +1,42 @@
+--- edits 4
+--- text
+Inform 7 build 6L26 has started.
+I've now read your source text, which is 23 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_NonActionInPresenceOf
+  >--> You wrote 'Every turn in the presence of Mme Cholet' (source text, line 3),
+    but 'in the presence of...' is a clause which can only be used to talk
+    about <deleted:an><inserted:zn> action: so, for instance, 'waiting in the presence of...' is
+    needed. This problem arises especially with 'every turn' rules, where
+    'every turn in the presence of...' looks plausible but doesn't work. This
+    could be fixed by writing 'Every turn doing something in the presence
+    of...', but a neater solution talks about the current situation instead:
+    'Every turn when the player can see...'.
+Inform 7 has finished: 20 centiseconds used.
+
+
+--- colour
+Inform 7 build 6L26 has started.
+I've now read your source text, which is 23 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_NonActionInPresenceOf
+  >--> You wrote 'Every turn in the presence of Mme Cholet' (source text, line 3),
+    but 'in the presence of...' is a clause which can only be used to talk
+    about [31man[0m[32mzn[0m action: so, for instance, 'waiting in the presence of...' is
+    needed. This problem arises especially with 'every turn' rules, where
+    'every turn in the presence of...' looks plausible but doesn't work. This
+    could be fixed by writing 'Every turn doing something in the presence
+    of...', but a neater solution talks about the current situation instead:
+    'Every turn when the player can see...'.
+Inform 7 has finished: 20 centiseconds used.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 has started.<br>I've now read your source text, which is 23 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42597 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br>Problem__ PM_NonActionInPresenceOf<br>  &gt;--&gt; You wrote 'Every turn in the presence of Mme Cholet' (source text, line 3),<br>    but 'in the presence of...' is a clause which can only be used to talk<br>    about <span class="deletion">an</span><span class="insertion">zn</span> action: so, for instance, 'waiting in the presence of...' is<br>    needed. This problem arises especially with 'every turn' rules, where<br>    'every turn in the presence of...' looks plausible but doesn't work. This<br>    could be fixed by writing 'Every turn doing something in the presence<br>    of...', but a neater solution talks about the current situation instead:<br>    'Every turn when the player can see...'.<br>Inform 7 has finished: 20 centiseconds used.<br><br></p>
+</body>
+</html>

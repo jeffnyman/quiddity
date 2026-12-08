@@ -1,0 +1,129 @@
+--- text
+Discrepancy at line 2:
+    <deleted:Inform 7 build 6L26 has started.>
+Missing line 3:
+I've now read your source text, which is 10 words long.
+Missing line 4:
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Missing line 6:
+Problem__ PM_RulebookWithTo
+Missing line 7:
+  >--> You wrote 'To the sea is a rulebook' (source text, line 3): but this
+Missing line 8:
+    would create a rulebook whose name begins with 'to', which is forbidden
+Missing line 9:
+    since it would lead to ambiguities in the way people write rules. A rule
+Missing line 10:
+    beginning with 'To' is one which defines a phrase, whereas a rule belonging
+Missing line 11:
+    to a rulebook starts with the name of that rulebook, so a rulebook named
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 10 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_RulebookWithTo
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'To the sea is a rulebook' (source text, line 3): but this
+[end]
+[7] line 8 (format 7)
+    would create a rulebook whose name begins with 'to', which is forbidden
+[end]
+[8] line 9 (format 7)
+    since it would lead to ambiguities in the way people write rules. A rule
+[end]
+[9] line 10 (format 7)
+    beginning with 'To' is one which defines a phrase, whereas a rule belonging
+[end]
+[10] line 11 (format 7)
+    to a rulebook starts with the name of that rulebook, so a rulebook named
+[end]
+[11] line 12 (format 7)
+    'to ...' would make such a rule inscrutable.
+[end]
+[12] line 13 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[13] line 14 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    [31mInform 7 build 6L26 has started.[0m
+Missing line 3:
+I've now read your source text, which is 10 words long.
+Missing line 4:
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Missing line 6:
+Problem__ PM_RulebookWithTo
+Missing line 7:
+  >--> You wrote 'To the sea is a rulebook' (source text, line 3): but this
+Missing line 8:
+    would create a rulebook whose name begins with 'to', which is forbidden
+Missing line 9:
+    since it would lead to ambiguities in the way people write rules. A rule
+Missing line 10:
+    beginning with 'To' is one which defines a phrase, whereas a rule belonging
+Missing line 11:
+    to a rulebook starts with the name of that rulebook, so a rulebook named
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 build 6L26 has started.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 3:
+</p>
+<p class="node">I've now read your source text, which is 10 words long.</p>
+<p class="skeinerror">Missing line 4:
+</p>
+<p class="node">I've also read Standard Rules by Graham Nelson, which is 42597 words long.</p>
+<p class="skeinerror">Missing line 5:
+</p>
+<p class="node">I've also read English Language by Graham Nelson, which is 2288 words long.</p>
+<p class="skeinerror">Missing line 6:
+</p>
+<p class="node">Problem__ PM_RulebookWithTo</p>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">  &gt;--&gt; You wrote 'To the sea is a rulebook' (source text, line 3): but this</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">    would create a rulebook whose name begins with 'to', which is forbidden</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">    since it would lead to ambiguities in the way people write rules. A rule</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    beginning with 'To' is one which defines a phrase, whereas a rule belonging</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">    to a rulebook starts with the name of that rulebook, so a rulebook named</p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

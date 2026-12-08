@@ -1,0 +1,86 @@
+--- text
+Discrepancy on turn 1 (reply to "take apple"):
+    You really shouldn't eat in the lab.
+
+    <inserted:Oh, no! too much fizzing!
+
+    >Missing turn (reply to "take cola"):
+Oh, no! too much fizzing!
+
+Missing turn (reply to "take sandwich"):
+The sandwich should really stay on the bench.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ lab
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+lab
+You can see a bench (on which are an apple, a sandwich and a can of cola) here.
+
+(Testing.)
+
+[end]
+[2] reply to "take apple" (format 4)
+You really shouldn't eat in the lab.
+
+Oh, no! too much fizzing!
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ lab
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+lab
+You can see a bench (on which are an apple, a sandwich and a can of cola) here.
+
+(Testing.)
+
+[end]
+[2] reply to "take apple" (format 4)
+You really shouldn't eat in the lab.
+
+[end]
+[3] reply to "take cola" (format 4)
+Oh, no! too much fizzing!
+
+[end]
+[4] reply to "take sandwich" (format 4)
+The sandwich should really stay on the bench.
+
+[end]
+--- colour
+Discrepancy on turn 1 (reply to "take apple"):
+    You really shouldn't eat in the lab.
+
+    [32mOh, no! too much fizzing!
+
+    [0mMissing turn (reply to "take cola"):
+Oh, no! too much fizzing!
+
+Missing turn (reply to "take sandwich"):
+The sandwich should really stay on the bench.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 1 (reply to "take apple"):
+</p>
+<html>
+<body>
+<p class="node">
+You really shouldn't eat in the lab.<br><br><span class="insertion">Oh, no! too much fizzing!<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "take cola"):
+</p>
+<p class="node">Oh, no! too much fizzing!<br></p>
+<p class="skeinerror">Missing turn (reply to "take sandwich"):
+</p>
+<p class="node">The sandwich should really stay on the bench.<br></p>
+--- rv 1

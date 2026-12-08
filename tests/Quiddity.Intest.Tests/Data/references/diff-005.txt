@@ -1,0 +1,38 @@
+--- edits 3
+--- text
+Inform 7 build 6L26 has started.
+I've now read your source text, which is 37 words long.
+I've <inserted:now read your source text, which is 37 words long.
+I've >also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_SolvedNameless
+  >--> You wrote 'let G be given by E' (source text, line 10): but only
+    specific named equations can be solved, not equations arrived at by further
+    calculations or choices. (Sorry: but there would be no safe way to
+    determine when an equation could be used, because all equations have
+    differing natures and variables.)
+Inform 7 has finished: 43 centiseconds used.
+
+
+--- colour
+Inform 7 build 6L26 has started.
+I've now read your source text, which is 37 words long.
+I've [32mnow read your source text, which is 37 words long.
+I've [0malso read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_SolvedNameless
+  >--> You wrote 'let G be given by E' (source text, line 10): but only
+    specific named equations can be solved, not equations arrived at by further
+    calculations or choices. (Sorry: but there would be no safe way to
+    determine when an equation could be used, because all equations have
+    differing natures and variables.)
+Inform 7 has finished: 43 centiseconds used.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 has started.<br>I've now read your source text, which is 37 words long.<br>I've <span class="insertion">now read your source text, which is 37 words long.<br>I've </span>also read Standard Rules by Graham Nelson, which is 42597 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br>Problem__ PM_SolvedNameless<br>  &gt;--&gt; You wrote 'let G be given by E' (source text, line 10): but only<br>    specific named equations can be solved, not equations arrived at by further<br>    calculations or choices. (Sorry: but there would be no safe way to<br>    determine when an equation could be used, because all equations have<br>    differing natures and variables.)<br>Inform 7 has finished: 43 centiseconds used.<br><br></p>
+</body>
+</html>

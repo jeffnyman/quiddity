@@ -1,0 +1,50 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    You read back: 
+    <inserted:>>
+    Observations in the Pottingham Green Case
+
+    Here's a comment, with élan en français.
+    Here's a second comment.🎉
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+You read back: 
+>
+Observations in the Pottingham Green Case
+
+Here's a comment, with élan en français.
+Here's a second comment.🎉
+
+[end]
+--- ideal
+[1] opening text (format 5)
+You read back: 
+
+Observations in the Pottingham Green Case
+
+Here's a comment, with élan en français.
+Here's a second comment.🎉
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    You read back: 
+    [32m>[0m
+    Observations in the Pottingham Green Case
+
+    Here's a comment, with élan en français.
+    Here's a second comment.🎉
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+You read back: <br><span class="insertion">&gt;</span><br>Observations in the Pottingham Green Case<br><br>Here's a comment, with élan en français.<br>Here's a second comment.🎉<br><br></p>
+</body>
+</html>
+--- rv 1

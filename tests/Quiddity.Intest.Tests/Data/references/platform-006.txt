@@ -1,0 +1,144 @@
+--- text
+Discrepancy at line 11:
+    <deleted:    'Use no scoring.' (Until 2011, the default was to have scoring, but now><inserted:123>
+Discrepancy at line 12:
+        <deleted:it's not><inserted:'Use no scoring.' (Until 2011, the default was> to have scoring<deleted:.)><inserted:, but now>
+Discrepancy at line 13:
+    <deleted:Inform 7 has finished: 43 centiseconds used.><inserted:    it's not to have scoring.)>
+Discrepancy at line 14:
+    <inserted:Inform 7 has finished: 43 centiseconds used.>
+Extra line 15:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 13 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_CantChangeScore
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'now the score is 7' (source text, line 4): but this is a
+[end]
+[7] line 8 (format 7)
+    story with no scoring, so it makes no sense to change the 'score' value.
+[end]
+[8] line 9 (format 7)
+    You can add scoring to the story by including the sentence 'Use scoring.',
+[end]
+[9] line 10 (format 7)
+    in which case this problem message will go away; or you can remove it with
+[end]
+[10] line 11 (format 7)
+123
+[end]
+[11] line 12 (format 7)
+    'Use no scoring.' (Until 2011, the default was to have scoring, but now
+[end]
+[12] line 13 (format 7)
+    it's not to have scoring.)
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished: 43 centiseconds used.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 13 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_CantChangeScore
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'now the score is 7' (source text, line 4): but this is a
+[end]
+[7] line 8 (format 7)
+    story with no scoring, so it makes no sense to change the 'score' value.
+[end]
+[8] line 9 (format 7)
+    You can add scoring to the story by including the sentence 'Use scoring.',
+[end]
+[9] line 10 (format 7)
+    in which case this problem message will go away; or you can remove it with
+[end]
+[10] line 11 (format 7)
+    'Use no scoring.' (Until 2011, the default was to have scoring, but now
+[end]
+[11] line 12 (format 7)
+    it's not to have scoring.)
+[end]
+[12] line 13 (format 7)
+Inform 7 has finished: 43 centiseconds used.
+[end]
+[13] line 14 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 11:
+    [31m    'Use no scoring.' (Until 2011, the default was to have scoring, but now[0m[32m123[0m
+Discrepancy at line 12:
+        [31mit's not[0m[32m'Use no scoring.' (Until 2011, the default was[0m to have scoring[31m.)[0m[32m, but now[0m
+Discrepancy at line 13:
+    [31mInform 7 has finished: 43 centiseconds used.[0m[32m    it's not to have scoring.)[0m
+Discrepancy at line 14:
+    [32mInform 7 has finished: 43 centiseconds used.[0m
+Extra line 15:
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    'Use no scoring.' (Until 2011, the default was to have scoring, but now</span><span class="insertion">123</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">it's not</span><span class="insertion">'Use no scoring.' (Until 2011, the default was</span> to have scoring<span class="deletion">.)</span><span class="insertion">, but now</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 43 centiseconds used.</span><span class="insertion">    it's not to have scoring.)</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 14:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">Inform 7 has finished: 43 centiseconds used.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Extra line 15:
+</p>
+<p class="node"></p>
+--- rv 1

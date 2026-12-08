@@ -1,0 +1,73 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+    <inserted:> >
+
+
+    X is 5.1.
+    "Y" = real number: 5.2
+
+    Welcome
+    An Interactive Fiction<deleted:
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D>
+
+    Kitchen
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+> 
+
+
+X is 5.1.
+"Y" = real number: 5.2
+
+Welcome
+An Interactive Fiction
+
+Kitchen
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+X is 5.1.
+"Y" = real number: 5.2
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+Kitchen
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+    [32m> [0m
+
+
+    X is 5.1.
+    "Y" = real number: 5.2
+
+    Welcome
+    An Interactive Fiction[31m
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D[0m
+
+    Kitchen
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><span class="insertion">&gt; </span><br><br><br>X is 5.1.<br>"Y" = real number: 5.2<br><br>Welcome<br>An Interactive Fiction<span class="deletion"><br>Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D</span><br><br>Kitchen<br><br></p>
+</body>
+</html>
+--- rv 1

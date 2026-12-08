@@ -1,0 +1,56 @@
+--- text
+Discrepancy at line 2:
+    Inform 6.45 for MacOS (in<deleted: development)>
+Discrepancy at line 4:
+    <inserted:café >Compiled with 1 error (no output)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in
+[end]
+[2] line 3 (format 7)
+"", line 0: Error:  "SW__VAR" is a name already in use and may not be used as a new symbol (Global variable "SW__VAR" was defined at compiler setup)
+[end]
+[3] line 4 (format 7)
+café Compiled with 1 error (no output)
+[end]
+[4] line 5 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in development)
+[end]
+[2] line 3 (format 7)
+"", line 0: Error:  "SW__VAR" is a name already in use and may not be used as a new symbol (Global variable "SW__VAR" was defined at compiler setup)
+[end]
+[3] line 4 (format 7)
+Compiled with 1 error (no output)
+[end]
+[4] line 5 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    Inform 6.45 for MacOS (in[31m development)[0m
+Discrepancy at line 4:
+    [32mcafé [0mCompiled with 1 error (no output)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 6.45 for MacOS (in<span class="deletion"> development)</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">café </span>Compiled with 1 error (no output)<br></p>
+</body>
+</html>
+--- rv 1

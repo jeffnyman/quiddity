@@ -1,0 +1,206 @@
+--- text
+Unexpected turn 12 (reply to "can't" not reply to "z"):
+Time passes, for Gemma, Alice, Eliza and Beth quite as much as for yourself.
+
+Delia comes in from the Supermarket, and resignedly queues behind Gemma, Alice, Eliza and Beth.
+
+Missing turn (reply to "z"):
+Time passes, for Gemma, Alice, Eliza and Beth quite as much as for yourself.
+
+Delia comes in from the Supermarket, and resignedly queues behind Gemma, Alice, Eliza and Beth.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Supermarket
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v9.9.9 / D
+
+Supermarket
+You can see Alice, Beth, Gemma, Delia and Eliza here.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Time passes.
+
+Gemma walks into the Delicatessen.
+
+[end]
+[3] reply to "z" (format 4)
+Time passes.
+
+Alice walks into the Delicatessen.
+
+[end]
+[4] reply to "z" (format 4)
+Time passes.
+
+[end]
+[5] reply to "z" (format 4)
+Time passes.
+
+Eliza walks into the Delicatessen.
+
+[end]
+[6] reply to "z" (format 4)
+Time passes.
+
+Gemma emerges cheerfully from the Delicatessen Counter, and goes about her regular shopping.
+
+[end]
+[7] reply to "e" (format 4)
+
+Delicatessen Counter
+Lugubrious Pete, dolefully slicing meats and cheeses, serves at the counter.
+
+You can also see Eliza and Alice here.
+
+Gemma comes in from the Supermarket, and resignedly queues behind Alice and Eliza.
+
+Pete gives a droopy expression as he serves Alice, who nevertheless brightens and leaves.
+
+[end]
+[8] reply to "z" (format 4)
+Time passes, for Eliza and Gemma quite as much as for yourself.
+
+Pete gives a droopy expression as he serves Eliza, who nevertheless brightens and leaves.
+
+[end]
+[9] reply to "z" (format 4)
+Time passes, for Gemma quite as much as for yourself.
+
+Alice comes in from the Supermarket, and resignedly queues behind Gemma.
+
+[end]
+[10] reply to "z" (format 4)
+Time passes, for Gemma and Alice quite as much as for yourself.
+
+Eliza comes in from the Supermarket, and resignedly queues behind Gemma and Alice.
+
+[end]
+[11] reply to "z" (format 4)
+Time passes, for Gemma, Alice and Eliza quite as much as for yourself.
+
+[end]
+[12] reply to "z" (format 4)
+Time passes, for Gemma, Alice and Eliza quite as much as for yourself.
+
+Beth comes in from the Supermarket, and resignedly queues behind Gemma, Alice and Eliza.
+
+[end]
+[13] reply to "can't" (format 4)
+Time passes, for Gemma, Alice, Eliza and Beth quite as much as for yourself.
+
+Delia comes in from the Supermarket, and resignedly queues behind Gemma, Alice, Eliza and Beth.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Supermarket
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Supermarket
+You can see Alice, Beth, Gemma, Delia and Eliza here.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Time passes.
+
+Gemma walks into the Delicatessen.
+
+[end]
+[3] reply to "z" (format 4)
+Time passes.
+
+Alice walks into the Delicatessen.
+
+[end]
+[4] reply to "z" (format 4)
+Time passes.
+
+[end]
+[5] reply to "z" (format 4)
+Time passes.
+
+Eliza walks into the Delicatessen.
+
+[end]
+[6] reply to "z" (format 4)
+Time passes.
+
+Gemma emerges cheerfully from the Delicatessen Counter, and goes about her regular shopping.
+
+[end]
+[7] reply to "e" (format 4)
+
+Delicatessen Counter
+Lugubrious Pete, dolefully slicing meats and cheeses, serves at the counter.
+
+You can also see Eliza and Alice here.
+
+Gemma comes in from the Supermarket, and resignedly queues behind Alice and Eliza.
+
+Pete gives a droopy expression as he serves Alice, who nevertheless brightens and leaves.
+
+[end]
+[8] reply to "z" (format 4)
+Time passes, for Eliza and Gemma quite as much as for yourself.
+
+Pete gives a droopy expression as he serves Eliza, who nevertheless brightens and leaves.
+
+[end]
+[9] reply to "z" (format 4)
+Time passes, for Gemma quite as much as for yourself.
+
+Alice comes in from the Supermarket, and resignedly queues behind Gemma.
+
+[end]
+[10] reply to "z" (format 4)
+Time passes, for Gemma and Alice quite as much as for yourself.
+
+Eliza comes in from the Supermarket, and resignedly queues behind Gemma and Alice.
+
+[end]
+[11] reply to "z" (format 4)
+Time passes, for Gemma, Alice and Eliza quite as much as for yourself.
+
+[end]
+[12] reply to "z" (format 4)
+Time passes, for Gemma, Alice and Eliza quite as much as for yourself.
+
+Beth comes in from the Supermarket, and resignedly queues behind Gemma, Alice and Eliza.
+
+[end]
+[13] reply to "z" (format 4)
+Time passes, for Gemma, Alice, Eliza and Beth quite as much as for yourself.
+
+Delia comes in from the Supermarket, and resignedly queues behind Gemma, Alice, Eliza and Beth.
+
+[end]
+--- colour
+Unexpected turn 12 (reply to "can't" not reply to "z"):
+Time passes, for Gemma, Alice, Eliza and Beth quite as much as for yourself.
+
+Delia comes in from the Supermarket, and resignedly queues behind Gemma, Alice, Eliza and Beth.
+
+Missing turn (reply to "z"):
+Time passes, for Gemma, Alice, Eliza and Beth quite as much as for yourself.
+
+Delia comes in from the Supermarket, and resignedly queues behind Gemma, Alice, Eliza and Beth.
+
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected turn 12 (reply to "can't" not reply to "z"):
+</p>
+<p class="node">Time passes, for Gemma, Alice, Eliza and Beth quite as much as for yourself.<br><br>Delia comes in from the Supermarket, and resignedly queues behind Gemma, Alice, Eliza and Beth.<br></p>
+<p class="skeinerror">Missing turn (reply to "z"):
+</p>
+<p class="node">Time passes, for Gemma, Alice, Eliza and Beth quite as much as for yourself.<br><br>Delia comes in from the Supermarket, and resignedly queues behind Gemma, Alice, Eliza and Beth.<br></p>
+--- rv 1

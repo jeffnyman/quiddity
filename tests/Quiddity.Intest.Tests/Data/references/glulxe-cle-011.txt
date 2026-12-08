@@ -1,0 +1,44 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    "magic number" = number: 417
+    "whether or not 31 pleases us" = truth state: true
+    "whether or not -417 displeases us" = truth state: false
+    "whether or not a fruit is tasty" = truth state: true
+    <deleted:I begin.
+
+    >--- rv 1
+--- actual
+[1] opening text (format 5)
+"magic number" = number: 417
+"whether or not 31 pleases us" = truth state: true
+"whether or not -417 displeases us" = truth state: false
+"whether or not a fruit is tasty" = truth state: true
+[end]
+--- ideal
+[1] opening text (format 5)
+"magic number" = number: 417
+"whether or not 31 pleases us" = truth state: true
+"whether or not -417 displeases us" = truth state: false
+"whether or not a fruit is tasty" = truth state: true
+I begin.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    "magic number" = number: 417
+    "whether or not 31 pleases us" = truth state: true
+    "whether or not -417 displeases us" = truth state: false
+    "whether or not a fruit is tasty" = truth state: true
+    [31mI begin.
+
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+"magic number" = number: 417<br>"whether or not 31 pleases us" = truth state: true<br>"whether or not -417 displeases us" = truth state: false<br>"whether or not a fruit is tasty" = truth state: true<br><span class="deletion">I begin.<br><br></span></p>
+</body>
+</html>
+--- rv 1

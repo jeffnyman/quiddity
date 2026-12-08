@@ -1,0 +1,166 @@
+--- text
+Missing line 10:
+    particular thing in mind, but then you go on to refer to a kind rather than
+Missing line 11:
+    something definite. Quite likely a human reading this sentence would find
+Missing line 12:
+    it obvious what you mean, but I don't. This often arises when writing
+Missing line 13:
+    something like: 'Instead of opening a door when the door is closed' - where
+Missing line 14:
+    clearly a human would understand that 'the door' refers to the same one in
+Missing line 15:
+    'a door' earlier. I can make sense of this only if you help: for example,
+Missing line 16:
+    'Instead of opening a door (called the portal) when the portal is closed'
+Missing line 17:
+    would work. So would 'Instead of opening a closed door'; or 'Instead of
+Missing line 18:
+    opening a door which is closed'. All of these alternatives help me by
+Missing line 19:
+    making clear that only one door is being talked about.
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 16 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_DefiniteCommonNoun
+[end]
+[6] line 7 (format 7)
+  >--> In 'Instead of opening a door when the door is closed' (source text, line 3),
+[end]
+[7] line 8 (format 7)
+    I'm not able to understand what specific thing is meant by the phrase 'the
+[end]
+[8] line 9 (format 7)
+    door'. You use the definite article 'the', which suggests you have a
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 16 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_DefiniteCommonNoun
+[end]
+[6] line 7 (format 7)
+  >--> In 'Instead of opening a door when the door is closed' (source text, line 3),
+[end]
+[7] line 8 (format 7)
+    I'm not able to understand what specific thing is meant by the phrase 'the
+[end]
+[8] line 9 (format 7)
+    door'. You use the definite article 'the', which suggests you have a
+[end]
+[9] line 10 (format 7)
+    particular thing in mind, but then you go on to refer to a kind rather than
+[end]
+[10] line 11 (format 7)
+    something definite. Quite likely a human reading this sentence would find
+[end]
+[11] line 12 (format 7)
+    it obvious what you mean, but I don't. This often arises when writing
+[end]
+[12] line 13 (format 7)
+    something like: 'Instead of opening a door when the door is closed' - where
+[end]
+[13] line 14 (format 7)
+    clearly a human would understand that 'the door' refers to the same one in
+[end]
+[14] line 15 (format 7)
+    'a door' earlier. I can make sense of this only if you help: for example,
+[end]
+[15] line 16 (format 7)
+    'Instead of opening a door (called the portal) when the portal is closed'
+[end]
+[16] line 17 (format 7)
+    would work. So would 'Instead of opening a closed door'; or 'Instead of
+[end]
+[17] line 18 (format 7)
+    opening a door which is closed'. All of these alternatives help me by
+[end]
+[18] line 19 (format 7)
+    making clear that only one door is being talked about.
+[end]
+[19] line 20 (format 7)
+Inform 7 has finished: 19 centiseconds used.
+[end]
+[20] line 21 (format 7)
+
+[end]
+--- colour
+Missing line 10:
+    particular thing in mind, but then you go on to refer to a kind rather than
+Missing line 11:
+    something definite. Quite likely a human reading this sentence would find
+Missing line 12:
+    it obvious what you mean, but I don't. This often arises when writing
+Missing line 13:
+    something like: 'Instead of opening a door when the door is closed' - where
+Missing line 14:
+    clearly a human would understand that 'the door' refers to the same one in
+Missing line 15:
+    'a door' earlier. I can make sense of this only if you help: for example,
+Missing line 16:
+    'Instead of opening a door (called the portal) when the portal is closed'
+Missing line 17:
+    would work. So would 'Instead of opening a closed door'; or 'Instead of
+Missing line 18:
+    opening a door which is closed'. All of these alternatives help me by
+Missing line 19:
+    making clear that only one door is being talked about.
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    particular thing in mind, but then you go on to refer to a kind rather than</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">    something definite. Quite likely a human reading this sentence would find</p>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node">    it obvious what you mean, but I don't. This often arises when writing</p>
+<p class="skeinerror">Missing line 13:
+</p>
+<p class="node">    something like: 'Instead of opening a door when the door is closed' - where</p>
+<p class="skeinerror">Missing line 14:
+</p>
+<p class="node">    clearly a human would understand that 'the door' refers to the same one in</p>
+<p class="skeinerror">Missing line 15:
+</p>
+<p class="node">    'a door' earlier. I can make sense of this only if you help: for example,</p>
+<p class="skeinerror">Missing line 16:
+</p>
+<p class="node">    'Instead of opening a door (called the portal) when the portal is closed'</p>
+<p class="skeinerror">Missing line 17:
+</p>
+<p class="node">    would work. So would 'Instead of opening a closed door'; or 'Instead of</p>
+<p class="skeinerror">Missing line 18:
+</p>
+<p class="node">    opening a door which is closed'. All of these alternatives help me by</p>
+<p class="skeinerror">Missing line 19:
+</p>
+<p class="node">    making clear that only one door is being talked about.</p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

@@ -1,0 +1,26 @@
+--- text
+--- rv 0
+--- actual
+[1] PM_RulebookWithDefinition (format 1)
+  >--> You wrote 'Definition of heaven is a rulebook' (source text, line 3):
+    but this would create a rulebook whose name begins with 'definition', which
+    is forbidden since it would lead to ambiguities in the way people write
+    rules. A rule beginning with 'Definition' is one which defines an
+    adjective, whereas a rule belonging to a rulebook starts with the name of
+    that rulebook, so a rulebook named 'to ...' would make such a rule
+    inscrutable.
+[end]
+--- ideal
+[1] PM_RulebookWithDefinition (format 1)
+  >--> You wrote 'Definition of heaven is a rulebook' (source text, line 3):
+    but this would create a rulebook whose name begins with 'definition', which
+    is forbidden since it would lead to ambiguities in the way people write
+    rules. A rule beginning with 'Definition' is one which defines an
+    adjective, whereas a rule belonging to a rulebook starts with the name of
+    that rulebook, so a rulebook named 'to ...' would make such a rule
+    inscrutable.
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

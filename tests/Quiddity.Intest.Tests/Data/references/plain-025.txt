@@ -1,0 +1,174 @@
+--- text
+Discrepancy at line 10:
+        <deleted:riverplain><inserted:devilishly cunning rule>:'), '<deleted:Definition:', a name for a rule><inserted:At' plus a time> (e.g. '<deleted:This is the><inserted:At 11:12 PM:' or 'At>
+Discrepancy at line 11:
+        <deleted:devilishly cunning rule:'), 'At' plus a><inserted:the> time <deleted:(e.g. 'At 11:12 PM:' or 'At><inserted:when the clock chimes') or the name of a rulebook, possibly>
+Discrepancy at line 12:
+        <deleted:the time when><inserted:followed by some description of> the <deleted:clock chimes') or the name of a rulebook, possibly><inserted:action or value to apply to (e.g.>
+Discrepancy at line 13:
+        <deleted:followed by><inserted:'Instead of taking> some<deleted: description of the action or value to apply to (e.g><inserted:thing:' or 'Every turn:')>.
+Discrepancy at line 14:
+    <deleted:    'Instead of taking something:' or 'Every turn:')><inserted:Inform 7 has finished: 18 centiseconds used>.
+Discrepancy at line 15:
+    <deleted:Inform 7 has finished: 18 centiseconds used.>
+Missing line 16:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 9 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_BadRulePreamble
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'Arfle barfle gloop' (source text, line 3): but the
+[end]
+[7] line 8 (format 7)
+    punctuation here ':' makes me think this should be a definition of a phrase
+[end]
+[8] line 9 (format 7)
+    and it doesn't begin as it should, with either 'To' (e.g. 'To flood the
+[end]
+[9] line 10 (format 7)
+    devilishly cunning rule:'), 'At' plus a time (e.g. 'At 11:12 PM:' or 'At
+[end]
+[10] line 11 (format 7)
+    the time when the clock chimes') or the name of a rulebook, possibly
+[end]
+[11] line 12 (format 7)
+    followed by some description of the action or value to apply to (e.g.
+[end]
+[12] line 13 (format 7)
+    'Instead of taking something:' or 'Every turn:').
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished: 18 centiseconds used.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 9 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_BadRulePreamble
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'Arfle barfle gloop' (source text, line 3): but the
+[end]
+[7] line 8 (format 7)
+    punctuation here ':' makes me think this should be a definition of a phrase
+[end]
+[8] line 9 (format 7)
+    and it doesn't begin as it should, with either 'To' (e.g. 'To flood the
+[end]
+[9] line 10 (format 7)
+    riverplain:'), 'Definition:', a name for a rule (e.g. 'This is the
+[end]
+[10] line 11 (format 7)
+    devilishly cunning rule:'), 'At' plus a time (e.g. 'At 11:12 PM:' or 'At
+[end]
+[11] line 12 (format 7)
+    the time when the clock chimes') or the name of a rulebook, possibly
+[end]
+[12] line 13 (format 7)
+    followed by some description of the action or value to apply to (e.g.
+[end]
+[13] line 14 (format 7)
+    'Instead of taking something:' or 'Every turn:').
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished: 18 centiseconds used.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 10:
+        [31mriverplain[0m[32mdevilishly cunning rule[0m:'), '[31mDefinition:', a name for a rule[0m[32mAt' plus a time[0m (e.g. '[31mThis is the[0m[32mAt 11:12 PM:' or 'At[0m
+Discrepancy at line 11:
+        [31mdevilishly cunning rule:'), 'At' plus a[0m[32mthe[0m time [31m(e.g. 'At 11:12 PM:' or 'At[0m[32mwhen the clock chimes') or the name of a rulebook, possibly[0m
+Discrepancy at line 12:
+        [31mthe time when[0m[32mfollowed by some description of[0m the [31mclock chimes') or the name of a rulebook, possibly[0m[32maction or value to apply to (e.g.[0m
+Discrepancy at line 13:
+        [31mfollowed by[0m[32m'Instead of taking[0m some[31m description of the action or value to apply to (e.g[0m[32mthing:' or 'Every turn:')[0m.
+Discrepancy at line 14:
+    [31m    'Instead of taking something:' or 'Every turn:')[0m[32mInform 7 has finished: 18 centiseconds used[0m.
+Discrepancy at line 15:
+    [31mInform 7 has finished: 18 centiseconds used.[0m
+Missing line 16:
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">riverplain</span><span class="insertion">devilishly cunning rule</span>:'), '<span class="deletion">Definition:', a name for a rule</span><span class="insertion">At' plus a time</span> (e.g. '<span class="deletion">This is the</span><span class="insertion">At 11:12 PM:' or 'At</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">devilishly cunning rule:'), 'At' plus a</span><span class="insertion">the</span> time <span class="deletion">(e.g. 'At 11:12 PM:' or 'At</span><span class="insertion">when the clock chimes') or the name of a rulebook, possibly</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">the time when</span><span class="insertion">followed by some description of</span> the <span class="deletion">clock chimes') or the name of a rulebook, possibly</span><span class="insertion">action or value to apply to (e.g.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">followed by</span><span class="insertion">'Instead of taking</span> some<span class="deletion"> description of the action or value to apply to (e.g</span><span class="insertion">thing:' or 'Every turn:')</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 14:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    'Instead of taking something:' or 'Every turn:')</span><span class="insertion">Inform 7 has finished: 18 centiseconds used</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 15:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 18 centiseconds used.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 16:
+</p>
+<p class="node"></p>
+--- rv 1

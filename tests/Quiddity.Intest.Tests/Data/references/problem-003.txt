@@ -1,0 +1,52 @@
+--- text
+Unexpected problem 1 (PM_Something not PM_MisplacedInitially):
+  >--> You wrote 'Trevor initially carries the fish' (source text, line 3): but
+    you can only say 'initially' when creating variables using 'is', so 'The
+    squirrel population is initially 0' is fine, but not 'The acorn is
+    initially carried by Mr Hedges.' - probably you only need to remove the
+    word 'initially'.
+Missing problem (PM_MisplacedInitially):
+  >--> You wrote 'Trevor initially carries the fish' (source text, line 3): but
+    you can only say 'initially' when creating variables using 'is', so 'The
+    squirrel population is initially 0' is fine, but not 'The acorn is
+    initially carried by Mr Hedges.' - probably you only need to remove the
+    word 'initially'.
+--- rv 1
+--- actual
+[1] PM_Something (format 1)
+  >--> You wrote 'Trevor initially carries the fish' (source text, line 3): but
+    you can only say 'initially' when creating variables using 'is', so 'The
+    squirrel population is initially 0' is fine, but not 'The acorn is
+    initially carried by Mr Hedges.' - probably you only need to remove the
+    word 'initially'.
+[end]
+--- ideal
+[1] PM_MisplacedInitially (format 1)
+  >--> You wrote 'Trevor initially carries the fish' (source text, line 3): but
+    you can only say 'initially' when creating variables using 'is', so 'The
+    squirrel population is initially 0' is fine, but not 'The acorn is
+    initially carried by Mr Hedges.' - probably you only need to remove the
+    word 'initially'.
+[end]
+--- colour
+Unexpected problem 1 (PM_Something not PM_MisplacedInitially):
+  >--> You wrote 'Trevor initially carries the fish' (source text, line 3): but
+    you can only say 'initially' when creating variables using 'is', so 'The
+    squirrel population is initially 0' is fine, but not 'The acorn is
+    initially carried by Mr Hedges.' - probably you only need to remove the
+    word 'initially'.
+Missing problem (PM_MisplacedInitially):
+  >--> You wrote 'Trevor initially carries the fish' (source text, line 3): but
+    you can only say 'initially' when creating variables using 'is', so 'The
+    squirrel population is initially 0' is fine, but not 'The acorn is
+    initially carried by Mr Hedges.' - probably you only need to remove the
+    word 'initially'.
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected problem 1 (PM_Something not PM_MisplacedInitially):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Trevor initially carries the fish' (source text, line 3): but<br>    you can only say 'initially' when creating variables using 'is', so 'The<br>    squirrel population is initially 0' is fine, but not 'The acorn is<br>    initially carried by Mr Hedges.' - probably you only need to remove the<br>    word 'initially'.</p>
+<p class="skeinerror">Missing problem (PM_MisplacedInitially):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Trevor initially carries the fish' (source text, line 3): but<br>    you can only say 'initially' when creating variables using 'is', so 'The<br>    squirrel population is initially 0' is fine, but not 'The acorn is<br>    initially carried by Mr Hedges.' - probably you only need to remove the<br>    word 'initially'.</p>
+--- rv 1

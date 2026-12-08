@@ -107,3 +107,7 @@ tests/Quiddity.Compiler.Tests/Data/** -text diff
 # compiled from them are binary.
 tests/Quiddity.Ephemeris.Tests/Data/** -text diff
 tests/Quiddity.Ephemeris.Tests/Data/**/*.z8 binary
+
+# The intest matcher's corpus (inputs made by tools/intest/corpus.py) and what intest
+# printed for each comparison, recorded by tools/intest/capture.sh, compared byte for byte.
+tests/Quiddity.Intest.Tests/Data/** -text diff

@@ -1,0 +1,45 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <deleted:">default <deleted:value of number" = number: 0
+    "default value of colour" = colour: red
+    "default value><inserted:valuz> of fruit" <deleted:=><inserted:thing.> fruit: apple
+    "default value of truth state" = truth state: false<deleted:
+    "default value of text" = text:
+    "default value of distance" = distance: 0km
+    >
+--- rv 1
+--- actual
+[1] opening text (format 4)
+default valuz of fruit" thing. fruit: apple
+"default value of truth state" = truth state: false
+[end]
+--- ideal
+[1] opening text (format 4)
+"default value of number" = number: 0
+"default value of colour" = colour: red
+"default value of fruit" = fruit: apple
+"default value of truth state" = truth state: false
+"default value of text" = text:
+"default value of distance" = distance: 0km
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [31m"[0mdefault [31mvalue of number" = number: 0
+    "default value of colour" = colour: red
+    "default value[0m[32mvaluz[0m of fruit" [31m=[0m[32mthing.[0m fruit: apple
+    "default value of truth state" = truth state: false[31m
+    "default value of text" = text:
+    "default value of distance" = distance: 0km
+    [0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">"</span>default <span class="deletion">value of number" = number: 0<br>"default value of colour" = colour: red<br>"default value</span><span class="insertion">valuz</span> of fruit" <span class="deletion">=</span><span class="insertion">thing.</span> fruit: apple<br>"default value of truth state" = truth state: false<span class="deletion"><br>"default value of text" = text:<br>"default value of distance" = distance: 0km<br></span><br></p>
+</body>
+</html>
+--- rv 1

@@ -1,0 +1,32 @@
+--- edits 5
+--- text
+Inform 7.10.1 build 6Q21 has started.
+I've now read your source text, which is 5 words long.
+<inserted:[1] c:\d
+>Problem__ PM_UseElementWithdrawn
+  >--> You wrote 'Use interactive fiction language elements' (source text, line 1):
+    but the ability to activate or deactivate compiler elements in source text
+    has been withdrawn, in favour of a new system with Inform kits<inserted:.
+Inform 7 has finished: 5 centiseconds used>.
+Inform 7 has finished: 5 centiseconds used.
+
+
+--- colour
+Inform 7.10.1 build 6Q21 has started.
+I've now read your source text, which is 5 words long.
+[32m[1] c:\d
+[0mProblem__ PM_UseElementWithdrawn
+  >--> You wrote 'Use interactive fiction language elements' (source text, line 1):
+    but the ability to activate or deactivate compiler elements in source text
+    has been withdrawn, in favour of a new system with Inform kits[32m.
+Inform 7 has finished: 5 centiseconds used[0m.
+Inform 7 has finished: 5 centiseconds used.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7.10.1 build 6Q21 has started.<br>I've now read your source text, which is 5 words long.<br><span class="insertion">[1] c:\d<br></span>Problem__ PM_UseElementWithdrawn<br>  &gt;--&gt; You wrote 'Use interactive fiction language elements' (source text, line 1):<br>    but the ability to activate or deactivate compiler elements in source text<br>    has been withdrawn, in favour of a new system with Inform kits<span class="insertion">.<br>Inform 7 has finished: 5 centiseconds used</span>.<br>Inform 7 has finished: 5 centiseconds used.<br><br></p>
+</body>
+</html>

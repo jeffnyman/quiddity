@@ -1,0 +1,114 @@
+--- text
+Discrepancy at line 7:
+      >--> The <inserted:café >table 'Table 21 - Selected Elements (replaced)' (source text, line 10)
+Discrepancy at line 13:
+    <inserted:Inform 7 has finished: 15 centiseconds used.>
+Extra line 14:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 46 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_TableReplacementMissesCols
+[end]
+[6] line 7 (format 7)
+  >--> The café table 'Table 21 - Selected Elements (replaced)' (source text, line 10)
+[end]
+[7] line 8 (format 7)
+    won't work as a replacement, because it's missing a column found in the
+[end]
+[8] line 9 (format 7)
+    original 'Table 21 - Selected Elements' (source text, line 3).
+[end]
+[9] line 10 (format 7)
+    The old table has columns: Element, Symbol, Atomic number, Atomic weight.
+[end]
+[10] line 11 (format 7)
+    The new table has columns: Element, Atomic number, Atomic weight.
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished: 15 centiseconds used.
+[end]
+[12] line 13 (format 7)
+Inform 7 has finished: 15 centiseconds used.
+[end]
+[13] line 14 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 46 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_TableReplacementMissesCols
+[end]
+[6] line 7 (format 7)
+  >--> The table 'Table 21 - Selected Elements (replaced)' (source text, line 10)
+[end]
+[7] line 8 (format 7)
+    won't work as a replacement, because it's missing a column found in the
+[end]
+[8] line 9 (format 7)
+    original 'Table 21 - Selected Elements' (source text, line 3).
+[end]
+[9] line 10 (format 7)
+    The old table has columns: Element, Symbol, Atomic number, Atomic weight.
+[end]
+[10] line 11 (format 7)
+    The new table has columns: Element, Atomic number, Atomic weight.
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished: 15 centiseconds used.
+[end]
+[12] line 13 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 7:
+      >--> The [32mcafé [0mtable 'Table 21 - Selected Elements (replaced)' (source text, line 10)
+Discrepancy at line 13:
+    [32mInform 7 has finished: 15 centiseconds used.[0m
+Extra line 14:
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; The <span class="insertion">café </span>table 'Table 21 - Selected Elements (replaced)' (source text, line 10)<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">Inform 7 has finished: 15 centiseconds used.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Extra line 14:
+</p>
+<p class="node"></p>
+--- rv 1

@@ -1,0 +1,30 @@
+--- text
+Missing problem (PM_UnderstandVariable):
+  >--> You wrote 'Understand "fooble" as the player' (source text, line 3): but
+    this meaning is a value that varies, whereas I need something fixed. (The
+    most common case of this is saying that something should be understood as
+    'the player', which is actually a variable, because the perspective of play
+    can change. Writing 'yourself' instead will usually do.)
+--- rv 1
+--- actual
+--- ideal
+[1] PM_UnderstandVariable (format 1)
+  >--> You wrote 'Understand "fooble" as the player' (source text, line 3): but
+    this meaning is a value that varies, whereas I need something fixed. (The
+    most common case of this is saying that something should be understood as
+    'the player', which is actually a variable, because the perspective of play
+    can change. Writing 'yourself' instead will usually do.)
+[end]
+--- colour
+Missing problem (PM_UnderstandVariable):
+  >--> You wrote 'Understand "fooble" as the player' (source text, line 3): but
+    this meaning is a value that varies, whereas I need something fixed. (The
+    most common case of this is saying that something should be understood as
+    'the player', which is actually a variable, because the perspective of play
+    can change. Writing 'yourself' instead will usually do.)
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_UnderstandVariable):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Understand "fooble" as the player' (source text, line 3): but<br>    this meaning is a value that varies, whereas I need something fixed. (The<br>    most common case of this is saying that something should be understood as<br>    'the player', which is actually a variable, because the perspective of play<br>    can change. Writing 'yourself' instead will usually do.)</p>
+--- rv 1

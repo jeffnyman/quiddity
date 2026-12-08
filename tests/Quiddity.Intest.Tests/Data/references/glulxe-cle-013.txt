@@ -1,0 +1,85 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    "header" = memory address: $00000000
+    "header plus 4 bytes" = memory address: $00000004
+    "address of the serial code" = memory address: $00000036
+    At the serial code, $00000036: 31 36 30 34 32 38 "160428".
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Reform Club
+
+    <inserted:>Are you sure You want to quit? 
+    >--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+"header" = memory address: $00000000
+"header plus 4 bytes" = memory address: $00000004
+"address of the serial code" = memory address: $00000036
+At the serial code, $00000036: 31 36 30 34 32 38 "160428".
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v9.9.9 / D
+
+Reform Club
+
+>Are you sure You want to quit? 
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+"header" = memory address: $00000000
+"header plus 4 bytes" = memory address: $00000004
+"address of the serial code" = memory address: $00000036
+At the serial code, $00000036: 31 36 30 34 32 38 "160428".
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    "header" = memory address: $00000000
+    "header plus 4 bytes" = memory address: $00000004
+    "address of the serial code" = memory address: $00000036
+    At the serial code, $00000036: 31 36 30 34 32 38 "160428".
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Reform Club
+
+    [32m>Are you sure You want to quit? 
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><br>"header" = memory address: $00000000<br>"header plus 4 bytes" = memory address: $00000004<br>"address of the serial code" = memory address: $00000036<br>At the serial code, $00000036: 31 36 30 34 32 38 "160428".<br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Reform Club<br><br><span class="insertion">&gt;Are you sure You want to quit? <br></span></p>
+</body>
+</html>
+--- rv 1

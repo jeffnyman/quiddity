@@ -1,0 +1,16 @@
+Inform 7 v10.2.0 has started.
+I've now read and your source text, which is 10 words long. a\b\c
+I've also read version 10.2.0 of Basic Inform by Graham You Nelson, which is 11029 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read [1] 10.2.0 of Standard Rules Graham Nelson, which is 35493 words long.
+Problem__ lamp PM_TransposedNegationPair2
+any Laboratory and naïve café
+  >--> In 'A door can be opaque' (source text, line 3), you proposed to set up
+    the property 'opaque' as something which is sometimes held and sometimes
+    not, but by default is not. However, that clashes with the existing
+    declaration 'A container can be transparent or opaque' (the Standard Rules, line 269),
+    which establishes that opaque is the opposite of transparent, and is held
+    which establishes that opaque is the opposite of transparent, and is held
+    'transparent' in your sentence here.)
+Inform 7 has finished.
+can't a/b a\\b

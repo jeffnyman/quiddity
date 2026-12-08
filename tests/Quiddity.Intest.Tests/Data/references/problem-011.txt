@@ -1,0 +1,40 @@
+--- text
+Discrepancy on problem 1 (PM_CantCallBoth):
+    <deleted:  >--> You wrote 'Marriage relates one man (called the husband) to one woman
+        (called the wife)' (source text, line 3): but the terms of the relation
+        can't be named on both sides at once, and because of that it's best to use
+        a single even-handed name: for instance, 'Marriage relates one person to
+        another (called the spouse).' rather than 'Employment relates one person
+        (called the boss) to one person (called the underling).'
+    >--- rv 1
+--- actual
+[1] PM_CantCallBoth (format 1)
+[end]
+--- ideal
+[1] PM_CantCallBoth (format 1)
+  >--> You wrote 'Marriage relates one man (called the husband) to one woman
+    (called the wife)' (source text, line 3): but the terms of the relation
+    can't be named on both sides at once, and because of that it's best to use
+    a single even-handed name: for instance, 'Marriage relates one person to
+    another (called the spouse).' rather than 'Employment relates one person
+    (called the boss) to one person (called the underling).'
+[end]
+--- colour
+Discrepancy on problem 1 (PM_CantCallBoth):
+    [31m  >--> You wrote 'Marriage relates one man (called the husband) to one woman
+        (called the wife)' (source text, line 3): but the terms of the relation
+        can't be named on both sides at once, and because of that it's best to use
+        a single even-handed name: for instance, 'Marriage relates one person to
+        another (called the spouse).' rather than 'Employment relates one person
+        (called the boss) to one person (called the underling).'
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_CantCallBoth):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote 'Marriage relates one man (called the husband) to one woman<br>    (called the wife)' (source text, line 3): but the terms of the relation<br>    can't be named on both sides at once, and because of that it's best to use<br>    a single even-handed name: for instance, 'Marriage relates one person to<br>    another (called the spouse).' rather than 'Employment relates one person<br>    (called the boss) to one person (called the underling).'<br></span></p>
+</body>
+</html>
+--- rv 1

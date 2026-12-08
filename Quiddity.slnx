@@ -20,6 +20,7 @@
     <Project Path="src/Quiddity.Compiler/Quiddity.Compiler.csproj" />
     <Project Path="src/Quiddity.Cli/Quiddity.Cli.csproj" />
     <Project Path="src/Quiddity.Ephemeris/Quiddity.Ephemeris.csproj" />
+    <Project Path="src/Quiddity.Intest/Quiddity.Intest.csproj" />
     <Project Path="src/Quiddity.Inform6/Quiddity.Inform6.csproj" />
     <Project Path="src/Quiddity.Inform6Tool/Quiddity.Inform6Tool.csproj" />
     <Project Path="src/Quiddity.Embedding/Quiddity.Embedding.csproj" />
@@ -44,5 +45,6 @@
     <Project Path="tests/Quiddity.Compiler.Tests/Quiddity.Compiler.Tests.csproj" />
     <Project Path="tests/Quiddity.Inform6.Tests/Quiddity.Inform6.Tests.csproj" />
     <Project Path="tests/Quiddity.Ephemeris.Tests/Quiddity.Ephemeris.Tests.csproj" />
+    <Project Path="tests/Quiddity.Intest.Tests/Quiddity.Intest.Tests.csproj" />
   </Folder>
 </Solution>

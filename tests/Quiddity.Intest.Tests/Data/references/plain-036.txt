@@ -1,0 +1,194 @@
+--- text
+Discrepancy at line 5:
+    I've also read <deleted:English Language><inserted:Standard Rules> by Graham Nelson, which is <deleted:2288><inserted:42613> words long.
+Discrepancy at line 6:
+    <deleted:Problem__ PM_OtherwiseIfAfterOtherwise><inserted:I've also read English Language by Graham Nelson, which is 2288 words long.>
+Discrepancy at line 7:
+    <deleted:  >--> You wrote 'otherwise' (source text, line 7): but this seems to be><inserted:Problem__ PM_OtherwiseIfAfterOtherwise>
+Discrepancy at line 8:
+      <deleted:  misplaced since it is out of sequence within its 'if', with an><inserted:>--> You wrote> 'otherwise<inserted:' (source text, line 7): but this seems to be>
+Discrepancy at line 9:
+        <deleted:if...' coming after the more general><inserted:misplaced since it is out of sequence within its 'if', with an> 'otherwise<deleted:' rather than before. (If>
+Discrepancy at line 10:
+    <deleted:    there's an 'otherwise' clause, it has to be the last clause of the 'if'.)><inserted:see>
+Discrepancy at line 11:
+    <deleted:Inform 7 has finished: 19 centiseconds used.><inserted:    if...' coming after the more general 'otherwise' rather than before. (If>
+Discrepancy at line 12:
+    <inserted:    there's an 'otherwise' clause, it has to be the last clause of the 'if'.) x//y>
+Extra line 13:
+Inform 7 has finished: 19 centiseconds used.
+Extra line 14:
+
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L47 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 36 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42613 words long.
+[end]
+[4] line 5 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42613 words long.
+[end]
+[5] line 6 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_OtherwiseIfAfterOtherwise
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'otherwise' (source text, line 7): but this seems to be
+[end]
+[8] line 9 (format 7)
+    misplaced since it is out of sequence within its 'if', with an 'otherwise
+[end]
+[9] line 10 (format 7)
+see
+[end]
+[10] line 11 (format 7)
+    if...' coming after the more general 'otherwise' rather than before. (If
+[end]
+[11] line 12 (format 7)
+    there's an 'otherwise' clause, it has to be the last clause of the 'if'.) x//y
+[end]
+[12] line 13 (format 7)
+Inform 7 has finished: 19 centiseconds used.
+[end]
+[13] line 14 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L47 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 36 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42613 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_OtherwiseIfAfterOtherwise
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'otherwise' (source text, line 7): but this seems to be
+[end]
+[7] line 8 (format 7)
+    misplaced since it is out of sequence within its 'if', with an 'otherwise
+[end]
+[8] line 9 (format 7)
+    if...' coming after the more general 'otherwise' rather than before. (If
+[end]
+[9] line 10 (format 7)
+    there's an 'otherwise' clause, it has to be the last clause of the 'if'.)
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 19 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 5:
+    I've also read [31mEnglish Language[0m[32mStandard Rules[0m by Graham Nelson, which is [31m2288[0m[32m42613[0m words long.
+Discrepancy at line 6:
+    [31mProblem__ PM_OtherwiseIfAfterOtherwise[0m[32mI've also read English Language by Graham Nelson, which is 2288 words long.[0m
+Discrepancy at line 7:
+    [31m  >--> You wrote 'otherwise' (source text, line 7): but this seems to be[0m[32mProblem__ PM_OtherwiseIfAfterOtherwise[0m
+Discrepancy at line 8:
+      [31m  misplaced since it is out of sequence within its 'if', with an[0m[32m>--> You wrote[0m 'otherwise[32m' (source text, line 7): but this seems to be[0m
+Discrepancy at line 9:
+        [31mif...' coming after the more general[0m[32mmisplaced since it is out of sequence within its 'if', with an[0m 'otherwise[31m' rather than before. (If[0m
+Discrepancy at line 10:
+    [31m    there's an 'otherwise' clause, it has to be the last clause of the 'if'.)[0m[32msee[0m
+Discrepancy at line 11:
+    [31mInform 7 has finished: 19 centiseconds used.[0m[32m    if...' coming after the more general 'otherwise' rather than before. (If[0m
+Discrepancy at line 12:
+    [32m    there's an 'otherwise' clause, it has to be the last clause of the 'if'.) x//y[0m
+Extra line 13:
+Inform 7 has finished: 19 centiseconds used.
+Extra line 14:
+
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read <span class="deletion">English Language</span><span class="insertion">Standard Rules</span> by Graham Nelson, which is <span class="deletion">2288</span><span class="insertion">42613</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_OtherwiseIfAfterOtherwise</span><span class="insertion">I've also read English Language by Graham Nelson, which is 2288 words long.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote 'otherwise' (source text, line 7): but this seems to be</span><span class="insertion">Problem__ PM_OtherwiseIfAfterOtherwise</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  misplaced since it is out of sequence within its 'if', with an</span><span class="insertion">&gt;--&gt; You wrote</span> 'otherwise<span class="insertion">' (source text, line 7): but this seems to be</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">if...' coming after the more general</span><span class="insertion">misplaced since it is out of sequence within its 'if', with an</span> 'otherwise<span class="deletion">' rather than before. (If</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    there's an 'otherwise' clause, it has to be the last clause of the 'if'.)</span><span class="insertion">see</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 19 centiseconds used.</span><span class="insertion">    if...' coming after the more general 'otherwise' rather than before. (If</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">    there's an 'otherwise' clause, it has to be the last clause of the 'if'.) x//y</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Extra line 13:
+</p>
+<p class="node">Inform 7 has finished: 19 centiseconds used.</p>
+<p class="skeinerror">Extra line 14:
+</p>
+<p class="node"></p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

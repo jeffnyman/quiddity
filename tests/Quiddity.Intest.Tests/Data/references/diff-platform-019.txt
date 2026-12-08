@@ -1,0 +1,42 @@
+--- edits 8
+--- text
+Inform 7 build 6L26 has started.
+I've now <deleted:read >your source text, which is 10 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+I've also read Extmisidentifiedends Extension by Araminta Intest, which is 15 words long.
+Problem__ PM_ExtMisidentifiedEnds
+  >--> The extension Extmisidentifiedends Extension by Araminta Intest, which
+    your source text makes use of, seems to be malformed: its 'begins here'
+    sentence correctly identifies it, but then the 'ends here' sentence calls
+    it 'Soggy Dishcloths' instead. (They need to be a matching pair except that
+    the end does not name the author: for instance, 'Hocus Pocus by Jan
+    Ackerman begins here.' would match with 'Hocus Pocus ends here.')
+<inserted:    Ackerman begins here.' would match with 'Hocus Pocus ends here.')
+>Inform 7 has <deleted:finished:><inserted:café> 8 centiseconds used.
+
+
+--- colour
+Inform 7 build 6L26 has started.
+I've now [31mread [0myour source text, which is 10 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+I've also read Extmisidentifiedends Extension by Araminta Intest, which is 15 words long.
+Problem__ PM_ExtMisidentifiedEnds
+  >--> The extension Extmisidentifiedends Extension by Araminta Intest, which
+    your source text makes use of, seems to be malformed: its 'begins here'
+    sentence correctly identifies it, but then the 'ends here' sentence calls
+    it 'Soggy Dishcloths' instead. (They need to be a matching pair except that
+    the end does not name the author: for instance, 'Hocus Pocus by Jan
+    Ackerman begins here.' would match with 'Hocus Pocus ends here.')
+[32m    Ackerman begins here.' would match with 'Hocus Pocus ends here.')
+[0mInform 7 has [31mfinished:[0m[32mcafé[0m 8 centiseconds used.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 has started.<br>I've now <span class="deletion">read </span>your source text, which is 10 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42597 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br>I've also read Extmisidentifiedends Extension by Araminta Intest, which is 15 words long.<br>Problem__ PM_ExtMisidentifiedEnds<br>  &gt;--&gt; The extension Extmisidentifiedends Extension by Araminta Intest, which<br>    your source text makes use of, seems to be malformed: its 'begins here'<br>    sentence correctly identifies it, but then the 'ends here' sentence calls<br>    it 'Soggy Dishcloths' instead. (They need to be a matching pair except that<br>    the end does not name the author: for instance, 'Hocus Pocus by Jan<br>    Ackerman begins here.' would match with 'Hocus Pocus ends here.')<br><span class="insertion">    Ackerman begins here.' would match with 'Hocus Pocus ends here.')<br></span>Inform 7 has <span class="deletion">finished:</span><span class="insertion">café</span> 8 centiseconds used.<br><br></p>
+</body>
+</html>

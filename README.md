@@ -20,6 +20,8 @@ Phases 1 and 2 are complete (`upstream/` and `oracle/`). Phase 3 has ported ever
 
 Ephemeris (`src/Quiddity.Ephemeris`), Quiddity's own interpreter, is under way, for the story files Inform makes. Its Glulx part, a port of the Glulxe interpreter and the CheapGlk library that upstream's tests play stories with, plays every Glulx story of the corpus to the same transcript as the reference interpreter. Its Z-machine part (versions 5 and 8), derived from the Rezrov interpreter, does the same for every Z-machine story, writing its output as upstream's test interpreter does.
 
+The matcher of intest, Inform's test runner, is ported too (`src/Quiddity.Intest`): it compares a test's transcript with its blessed one turn by turn, and shows the words that changed, as intest does. Judged by it, every playthrough of the corpus matches its blessed transcript; on all 2,190 comparisons of its own corpus, it reports exactly what intest reports.
+
 ## Using the Tools
 
 Each upstream tool has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take upstream's command-line options. `quiddity-inbuild` runs the whole chain, from source text to story file or release, calling the other tools within the one process.

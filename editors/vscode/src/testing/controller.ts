@@ -18,9 +18,11 @@ export { findTests };
  * the interpreter's random numbers fixed. What the story prints is compared
  * with the expected output kept in Story.materials/Tests/me.txt.
  *
- * A test's first run records its expected output. Later, any difference
- * fails the test, with a side-by-side comparison; "Accept Test Output"
- * makes the latest output the expected output when the change is intended.
+ * A test's first run records its expected output. Later output is judged
+ * against it as Inform's intest judges a test, turn by turn: a difference
+ * fails the test, with intest's report of each turn which differs and a
+ * side-by-side comparison; "Accept Test Output" makes the latest output the
+ * expected output when the change is intended.
  */
 export const CONTROLLER_ID = "quiddity.tests";
 
@@ -122,6 +124,35 @@ export function judge(
     expected,
     file,
   };
+}
+
+/** What comparing a transcript with what is expected of it found, as Inform's intest compares them. */
+export interface TranscriptMatch {
+  matches: boolean;
+  /** Each turn which differs, with what changed marked. */
+  report: string;
+}
+
+/**
+ * Compare a test's transcript with what is expected of it, turn by turn, as
+ * Inform's intest does, with the language server: undefined without one.
+ */
+export async function matchTranscript(
+  actual: string,
+  expected: string,
+): Promise<TranscriptMatch | undefined> {
+  const server = await readyServer();
+  if (!server) {
+    return undefined;
+  }
+  try {
+    return await server.sendRequest<TranscriptMatch>(
+      "quiddity/matchTranscript",
+      { actual, expected },
+    );
+  } catch {
+    return undefined;
+  }
 }
 
 /** Run tests of a project with the language server: undefined if it could not. */
@@ -240,8 +271,17 @@ async function runTests(
         } else if (outcome.outcome === "passed") {
           run.passed(test, elapsed);
         } else {
+          const match = await matchTranscript(
+            outcome.actual,
+            outcome.expected ?? "",
+          );
+          if (match?.matches) {
+            run.passed(test, elapsed);
+            continue;
+          }
           const message = vscode.TestMessage.diff(
-            `What "test ${test.label}" printed differs from what was expected. If the change is intended, use Accept Test Output.`,
+            `What "test ${test.label}" printed differs from what was expected. If the change is intended, use Accept Test Output.` +
+              (match?.report ? `\n\n${match.report}` : ""),
             outcome.expected ?? "",
             outcome.actual,
           );

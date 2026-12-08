@@ -1,0 +1,80 @@
+--- text
+Discrepancy at line 4:
+    I've also read Standard Rules by Graham Nelson, which is 42597 words long.<inserted: a\\b>
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 13 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long. a\\b
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_CantAssertNegatedEverywhere
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The travelator is a backdrop which is not everywhere' (source
+[end]
+[7] line 8 (format 7)
+    text, line 3): but that seems to say that something isn't everywhere, which
+[end]
+[8] line 9 (format 7)
+    is too vague. You must say where it is.
+[end]
+[9] line 10 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[10] line 11 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 13 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_CantAssertNegatedEverywhere
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The travelator is a backdrop which is not everywhere' (source
+[end]
+[7] line 8 (format 7)
+    text, line 3): but that seems to say that something isn't everywhere, which
+[end]
+[8] line 9 (format 7)
+    is too vague. You must say where it is.
+[end]
+[9] line 10 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[10] line 11 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 4:
+    I've also read Standard Rules by Graham Nelson, which is 42597 words long.[32m a\\b[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.<span class="insertion"> a\\b</span><br></p>
+</body>
+</html>
+--- rv 1

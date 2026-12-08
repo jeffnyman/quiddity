@@ -1,0 +1,61 @@
+--- text
+Discrepancy on problem 1 (PM_CantLetEmptyList):
+      >--> The phrase 'let Y be {}' (source text, line 4) tries to use 'let' to
+        give a temporary name to the empty list '{ }', but because it's empty, I
+    <inserted:café
+    >    can't tell what kind of value the list should have. Try 'let X be a list of
+        numbers' (or whatever) instead.
+        I was trying to match this phrase:
+          let (y - a new name) be ({ } - value) 
+        I recognised:
+        { } = a list of nothing
+        The name 'y' doesn't yet exist.
+--- rv 1
+--- actual
+[1] PM_CantLetEmptyList (format 1)
+  >--> The phrase 'let Y be {}' (source text, line 4) tries to use 'let' to
+    give a temporary name to the empty list '{ }', but because it's empty, I
+café
+    can't tell what kind of value the list should have. Try 'let X be a list of
+    numbers' (or whatever) instead.
+    I was trying to match this phrase:
+      let (y - a new name) be ({ } - value) 
+    I recognised:
+    { } = a list of nothing
+    The name 'y' doesn't yet exist.
+[end]
+--- ideal
+[1] PM_CantLetEmptyList (format 1)
+  >--> The phrase 'let Y be {}' (source text, line 4) tries to use 'let' to
+    give a temporary name to the empty list '{ }', but because it's empty, I
+    can't tell what kind of value the list should have. Try 'let X be a list of
+    numbers' (or whatever) instead.
+    I was trying to match this phrase:
+      let (y - a new name) be ({ } - value) 
+    I recognised:
+    { } = a list of nothing
+    The name 'y' doesn't yet exist.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_CantLetEmptyList):
+      >--> The phrase 'let Y be {}' (source text, line 4) tries to use 'let' to
+        give a temporary name to the empty list '{ }', but because it's empty, I
+    [32mcafé
+    [0m    can't tell what kind of value the list should have. Try 'let X be a list of
+        numbers' (or whatever) instead.
+        I was trying to match this phrase:
+          let (y - a new name) be ({ } - value) 
+        I recognised:
+        { } = a list of nothing
+        The name 'y' doesn't yet exist.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_CantLetEmptyList):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; The phrase 'let Y be {}' (source text, line 4) tries to use 'let' to<br>    give a temporary name to the empty list '{ }', but because it's empty, I<br><span class="insertion">café<br></span>    can't tell what kind of value the list should have. Try 'let X be a list of<br>    numbers' (or whatever) instead.<br>    I was trying to match this phrase:<br>      let (y - a new name) be ({ } - value) <br>    I recognised:<br>    { } = a list of nothing<br>    The name 'y' doesn't yet exist.<br></p>
+</body>
+</html>
+--- rv 1

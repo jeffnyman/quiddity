@@ -1,0 +1,61 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    <deleted:hi><inserted:über>
+    {"hi"}
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    <inserted:
+    >Home
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+über
+{"hi"}
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+
+Home
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+hi
+{"hi"}
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    [31mhi[0m[32müber[0m
+    {"hi"}
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    [32m
+    [0mHome
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br><span class="deletion">hi</span><span class="insertion">über</span><br>{"hi"}<br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br><span class="insertion"><br></span>Home<br><br></p>
+</body>
+</html>
+--- rv 1

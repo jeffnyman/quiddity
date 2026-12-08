@@ -1,0 +1,64 @@
+--- text
+Missing line 3:
+"<constructing output>", line 0: Warning:  DEBUG mode is on, but this story or library does not appear to support it
+Missing line 4:
+> 
+Missing line 5:
+"<constructing output>", line 0: Error:  No such constant as "debug_flag"
+Missing line 6:
+Compiled with 1 error and 1 warning
+Missing line 7:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in development)
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in development)
+[end]
+[2] line 3 (format 7)
+"<constructing output>", line 0: Warning:  DEBUG mode is on, but this story or library does not appear to support it
+[end]
+[3] line 4 (format 7)
+> 
+[end]
+[4] line 5 (format 7)
+"<constructing output>", line 0: Error:  No such constant as "debug_flag"
+[end]
+[5] line 6 (format 7)
+Compiled with 1 error and 1 warning
+[end]
+[6] line 7 (format 7)
+
+[end]
+--- colour
+Missing line 3:
+"<constructing output>", line 0: Warning:  DEBUG mode is on, but this story or library does not appear to support it
+Missing line 4:
+> 
+Missing line 5:
+"<constructing output>", line 0: Error:  No such constant as "debug_flag"
+Missing line 6:
+Compiled with 1 error and 1 warning
+Missing line 7:
+
+--- rv 1
+--- html
+<p class="skeinerror">Missing line 3:
+</p>
+<p class="node">"&lt;constructing output&gt;", line 0: Warning:  DEBUG mode is on, but this story or library does not appear to support it</p>
+<p class="skeinerror">Missing line 4:
+</p>
+<p class="node">&gt; </p>
+<p class="skeinerror">Missing line 5:
+</p>
+<p class="node">"&lt;constructing output&gt;", line 0: Error:  No such constant as "debug_flag"</p>
+<p class="skeinerror">Missing line 6:
+</p>
+<p class="node">Compiled with 1 error and 1 warning</p>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node"></p>
+--- rv 1

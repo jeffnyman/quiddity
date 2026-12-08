@@ -1,0 +1,34 @@
+--- text
+Discrepancy on problem 1 (PM_LPWithoutElement):
+      >--> You wrote 'A tonne specifies a weight' (source text, line 5): but a way
+        to specify a kind of value must involve numbers, so '10kg specifies a
+        <deleted:weight'><inserted:naïve> is allowed, but not 'tonne specifies a weight'.
+--- rv 1
+--- actual
+[1] PM_LPWithoutElement (format 1)
+  >--> You wrote 'A tonne specifies a weight' (source text, line 5): but a way
+    to specify a kind of value must involve numbers, so '10kg specifies a
+    naïve is allowed, but not 'tonne specifies a weight'.
+[end]
+--- ideal
+[1] PM_LPWithoutElement (format 1)
+  >--> You wrote 'A tonne specifies a weight' (source text, line 5): but a way
+    to specify a kind of value must involve numbers, so '10kg specifies a
+    weight' is allowed, but not 'tonne specifies a weight'.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_LPWithoutElement):
+      >--> You wrote 'A tonne specifies a weight' (source text, line 5): but a way
+        to specify a kind of value must involve numbers, so '10kg specifies a
+        [31mweight'[0m[32mnaïve[0m is allowed, but not 'tonne specifies a weight'.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_LPWithoutElement):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'A tonne specifies a weight' (source text, line 5): but a way<br>    to specify a kind of value must involve numbers, so '10kg specifies a<br>    <span class="deletion">weight'</span><span class="insertion">naïve</span> is allowed, but not 'tonne specifies a weight'.<br></p>
+</body>
+</html>
+--- rv 1

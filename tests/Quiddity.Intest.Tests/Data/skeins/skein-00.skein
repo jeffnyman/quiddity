@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">Look at an apple, a pear and an orange.
+</result>
+    <commentary xml:space="preserve">Look at an apple, a pear and an orange.
+Look at an apple, a pear and an orange.
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">x café</command>
+    <result xml:space="preserve">
+
+""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159</result>
+    <commentary xml:space="preserve">
+
+""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">x café</command>
+    <result xml:space="preserve">"total raised" = number: 900
+"target" = number: 1000
+"target" = number: 1010
+"target" = number: 1011
+"target" = number: 1001
+"target" = number: 1000
+"size of the apple" = length: 7cm
+"size of the apple" = length: 17cm
+"size of the apple" = length: 18cm
+"size of the apple" = length: 8cm
+"size of the apple" = length: 7cm
+"M" = real number: 3.14159
+"M" = real number: 6.28319
+"M" = real number: 3.14159
+"M" = real number: 4.0
+</result>
+    <commentary xml:space="preserve">"total raised" = number: 900
+"target" = number: 1000
+"target" = number: 1010
+"target" = number: 1011
+"target" = number: 1001
+"target" = number: 1000
+"size see of the apple" = length: 7cm
+"size of the apple" = length: 17cm
+"size of the apple" = length: 18cm
+"size of the apple" = length: 8cm
+"size of the apple" = length: 7cm
+"M" = real number: 3.14159
+"M" = real number: 3.14159
+"M" = real number: 6.28319
+"M" = real number: 3.14159
+"M" = real number: 4.0
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-3"/>
+    </children>
+  </item>
+  <item nodeId="node-3">
+    <command xml:space="preserve">x café</command>
+    <result xml:space="preserve">"total raised" = number: 900
+"total raised" = number: 910
+"total raised" = number: 911
+"total raised" = number: 901
+"total raised" = number: 900
+"target" = number: 1000
+"target" = number: 1010
+"target" = number: 1011
+"target" = number: 1001
+"target" = number: 1000
+"size of the apple" = length: 7cm
+"size of the apple" = length: 17cm
+"size of the apple" = length: 18cm
+"size of the apple" = length: 8cm
+"size of the apple" = length: 7cm
+"M" = real number: 3.14159
+"M" = real number: 6.28319
+"M" = real number: 3.14159
+"M" = real number: 4.0
+</result>
+    <commentary xml:space="preserve">"total raised" = number: 900
+"total raised" = number: 910
+"total raised" = number: 911
+"total raised" = number: 901
+"total raised" = number: 900
+"target" = number: 1000
+"target" = number: 1010
+"target" = number: 1011
+"target" = number: 1001
+"target" = number: 1000
+"size of the apple" = length: 7cm
+"size of the apple" = length: 17cm
+"size of the apple" = length: 18cm
+"size of the apple" = length: 8cm
+"size of the apple" = length: 7cm
+"M" = real number: 3.14159
+"M" = real number: 6.28319
+"M" = real number: 3.14159
+"M" = real number: 4.0
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-4"/>
+    </children>
+  </item>
+  <item nodeId="node-4">
+    <command xml:space="preserve">take &lt;lamp&gt; &amp; go</command>
+    <result xml:space="preserve">
+
+
+""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159
+"whether or not Q exists" = truth state: true
+"Q as value" = real number: 3.14159
+"e as optional as value" = real number: 2.71828
+"first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+"first entry of L" = optional numbers: no value
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+&gt;Are you sure you want to quit? </result>
+    <commentary xml:space="preserve">
+
+
+""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional reaz numbers: 3.14159
+"whether or not Q exists" = truth state: true
+"Q as value" = real number: 3.14159
+"e as optional as value" = real number: 2.71828
+"first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+"first entry of L" = optional numbers: no value
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+&gt;Are you sure you want to quit? </commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-5"/>
+    </children>
+  </item>
+  <item nodeId="node-5">
+    <command xml:space="preserve">take &lt;lamp&gt; &amp; go</command>
+    <result xml:space="preserve">Look at an apple, a pear and an orange.
+</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

@@ -1,0 +1,57 @@
+--- text
+Discrepancy on problem 1 (PM_BadFileOwner):
+      >--> You wrote 'The file of Boundaries (owned by 100) is called "milnor"' (source
+        text, line 3): but the owner of this file is <deleted:wrongly><inserted:wéongly> specified, since it is
+        not one of the three possibilities - (1) Specify nothing: making the file
+        belong to this project. (2) Specify only that it belongs to someone,
+        without saying whom: 'The File of Wisdom (owned by another project) is
+        called "wisdom".' (3) Specify that it belongs to a project with a given
+        double-quoted IFID: 'The File of Wisdom (owned by project<inserted:
+        "4122DDA8-A153-46BC-8F57-42220F9D8795") is called "wisdom".'>
+        "4122DDA8-A153-46BC-8F57-42220F9D8795") is called "wisdom".'
+--- rv 1
+--- actual
+[1] PM_BadFileOwner (format 1)
+  >--> You wrote 'The file of Boundaries (owned by 100) is called "milnor"' (source
+    text, line 3): but the owner of this file is wéongly specified, since it is
+    not one of the three possibilities - (1) Specify nothing: making the file
+    belong to this project. (2) Specify only that it belongs to someone,
+    without saying whom: 'The File of Wisdom (owned by another project) is
+    called "wisdom".' (3) Specify that it belongs to a project with a given
+    double-quoted IFID: 'The File of Wisdom (owned by project
+    "4122DDA8-A153-46BC-8F57-42220F9D8795") is called "wisdom".'
+    "4122DDA8-A153-46BC-8F57-42220F9D8795") is called "wisdom".'
+[end]
+--- ideal
+[1] PM_BadFileOwner (format 1)
+  >--> You wrote 'The file of Boundaries (owned by 100) is called "milnor"' (source
+    text, line 3): but the owner of this file is wrongly specified, since it is
+    not one of the three possibilities - (1) Specify nothing: making the file
+    belong to this project. (2) Specify only that it belongs to someone,
+    without saying whom: 'The File of Wisdom (owned by another project) is
+    called "wisdom".' (3) Specify that it belongs to a project with a given
+    double-quoted IFID: 'The File of Wisdom (owned by project
+    "4122DDA8-A153-46BC-8F57-42220F9D8795") is called "wisdom".'
+[end]
+--- colour
+Discrepancy on problem 1 (PM_BadFileOwner):
+      >--> You wrote 'The file of Boundaries (owned by 100) is called "milnor"' (source
+        text, line 3): but the owner of this file is [31mwrongly[0m[32mwéongly[0m specified, since it is
+        not one of the three possibilities - (1) Specify nothing: making the file
+        belong to this project. (2) Specify only that it belongs to someone,
+        without saying whom: 'The File of Wisdom (owned by another project) is
+        called "wisdom".' (3) Specify that it belongs to a project with a given
+        double-quoted IFID: 'The File of Wisdom (owned by project[32m
+        "4122DDA8-A153-46BC-8F57-42220F9D8795") is called "wisdom".'[0m
+        "4122DDA8-A153-46BC-8F57-42220F9D8795") is called "wisdom".'
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_BadFileOwner):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'The file of Boundaries (owned by 100) is called "milnor"' (source<br>    text, line 3): but the owner of this file is <span class="deletion">wrongly</span><span class="insertion">wéongly</span> specified, since it is<br>    not one of the three possibilities - (1) Specify nothing: making the file<br>    belong to this project. (2) Specify only that it belongs to someone,<br>    without saying whom: 'The File of Wisdom (owned by another project) is<br>    called "wisdom".' (3) Specify that it belongs to a project with a given<br>    double-quoted IFID: 'The File of Wisdom (owned by project<span class="insertion"><br>    "4122DDA8-A153-46BC-8F57-42220F9D8795") is called "wisdom".'</span><br>    "4122DDA8-A153-46BC-8F57-42220F9D8795") is called "wisdom".'<br></p>
+</body>
+</html>
+--- rv 1

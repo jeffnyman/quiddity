@@ -1,0 +1,214 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Reliquary
+    Welcome
+    An Interactive Fiction
+    <deleted:Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Reliquary
+    You can see a wooden door and a ghost here.
+
+    (Testing.)
+    >
+Missing turn (reply to "actions"):
+Actions listing on.
+
+Missing turn (reply to "z"):
+[waiting]
+Time passes.
+[waiting - succeeded]
+
+The ghost can touch the wooden door.
+
+Missing turn (reply to "in"):
+[going inside]
+(first opening the wooden door)
+[(1) opening the wooden door - silently]
+[(1) opening the wooden door - silently - succeeded]
+
+Crypt
+You can see a wooden door here.
+
+[going inside - succeeded]
+
+The ghost can touch the wooden door.
+
+Missing turn (reply to "n"):
+[going north]
+[(1) the ghost closing the wooden door]
+The wooden door closes.
+[(1) the ghost closing the wooden door - succeeded]
+
+[going north - failed]
+
+The ghost can touch the wooden door.
+
+Missing turn (reply to "jump"):
+[jumping]
+[(1) the ghost turning the handle]
+[(2) the ghost opening the wooden door]
+The wooden door opens.
+[(2) the ghost opening the wooden door - succeeded]
+
+[(1) the ghost turning the handle - failed]
+
+[jumping - failed]
+
+The ghost can touch the wooden door.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Reliquary
+Welcome
+An Interactive Fiction
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Reliquary
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Reliquary
+You can see a wooden door and a ghost here.
+
+(Testing.)
+
+[end]
+[2] reply to "actions" (format 4)
+Actions listing on.
+
+[end]
+[3] reply to "z" (format 4)
+[waiting]
+Time passes.
+[waiting - succeeded]
+
+The ghost can touch the wooden door.
+
+[end]
+[4] reply to "in" (format 4)
+[going inside]
+(first opening the wooden door)
+[(1) opening the wooden door - silently]
+[(1) opening the wooden door - silently - succeeded]
+
+Crypt
+You can see a wooden door here.
+
+[going inside - succeeded]
+
+The ghost can touch the wooden door.
+
+[end]
+[5] reply to "n" (format 4)
+[going north]
+[(1) the ghost closing the wooden door]
+The wooden door closes.
+[(1) the ghost closing the wooden door - succeeded]
+
+[going north - failed]
+
+The ghost can touch the wooden door.
+
+[end]
+[6] reply to "jump" (format 4)
+[jumping]
+[(1) the ghost turning the handle]
+[(2) the ghost opening the wooden door]
+The wooden door opens.
+[(2) the ghost opening the wooden door - succeeded]
+
+[(1) the ghost turning the handle - failed]
+
+[jumping - failed]
+
+The ghost can touch the wooden door.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Reliquary
+    Welcome
+    An Interactive Fiction
+    [31mRelease 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Reliquary
+    You can see a wooden door and a ghost here.
+
+    (Testing.)
+    [0m
+Missing turn (reply to "actions"):
+Actions listing on.
+
+Missing turn (reply to "z"):
+[waiting]
+Time passes.
+[waiting - succeeded]
+
+The ghost can touch the wooden door.
+
+Missing turn (reply to "in"):
+[going inside]
+(first opening the wooden door)
+[(1) opening the wooden door - silently]
+[(1) opening the wooden door - silently - succeeded]
+
+Crypt
+You can see a wooden door here.
+
+[going inside - succeeded]
+
+The ghost can touch the wooden door.
+
+Missing turn (reply to "n"):
+[going north]
+[(1) the ghost closing the wooden door]
+The wooden door closes.
+[(1) the ghost closing the wooden door - succeeded]
+
+[going north - failed]
+
+The ghost can touch the wooden door.
+
+Missing turn (reply to "jump"):
+[jumping]
+[(1) the ghost turning the handle]
+[(2) the ghost opening the wooden door]
+The wooden door opens.
+[(2) the ghost opening the wooden door - succeeded]
+
+[(1) the ghost turning the handle - failed]
+
+[jumping - failed]
+
+The ghost can touch the wooden door.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Reliquary<br>Welcome<br>An Interactive Fiction<br><span class="deletion">Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Reliquary<br>You can see a wooden door and a ghost here.<br><br>(Testing.)<br></span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "actions"):
+</p>
+<p class="node">Actions listing on.<br></p>
+<p class="skeinerror">Missing turn (reply to "z"):
+</p>
+<p class="node">[waiting]<br>Time passes.<br>[waiting - succeeded]<br><br>The ghost can touch the wooden door.<br></p>
+<p class="skeinerror">Missing turn (reply to "in"):
+</p>
+<p class="node">[going inside]<br>(first opening the wooden door)<br>[(1) opening the wooden door - silently]<br>[(1) opening the wooden door - silently - succeeded]<br><br>Crypt<br>You can see a wooden door here.<br><br>[going inside - succeeded]<br><br>The ghost can touch the wooden door.<br></p>
+<p class="skeinerror">Missing turn (reply to "n"):
+</p>
+<p class="node">[going north]<br>[(1) the ghost closing the wooden door]<br>The wooden door closes.<br>[(1) the ghost closing the wooden door - succeeded]<br><br>[going north - failed]<br><br>The ghost can touch the wooden door.<br></p>
+<p class="skeinerror">Missing turn (reply to "jump"):
+</p>
+<p class="node">[jumping]<br>[(1) the ghost turning the handle]<br>[(2) the ghost opening the wooden door]<br>The wooden door opens.<br>[(2) the ghost opening the wooden door - succeeded]<br><br>[(1) the ghost turning the handle - failed]<br><br>[jumping - failed]<br><br>The ghost can touch the wooden door.<br></p>
+--- rv 1

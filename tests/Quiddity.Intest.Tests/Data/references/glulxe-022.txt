@@ -1,0 +1,49 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    Yes, 1 is 1.
+    Yes, 1 is 1.
+    Yes, 1 is 1.
+    One.
+    Two.
+    <deleted:Something larger.
+    ><inserted:Two.>
+--- rv 1
+--- actual
+[1] opening text (format 5)
+Yes, 1 is 1.
+Yes, 1 is 1.
+Yes, 1 is 1.
+One.
+Two.
+Two.
+[end]
+--- ideal
+[1] opening text (format 5)
+Yes, 1 is 1.
+Yes, 1 is 1.
+Yes, 1 is 1.
+One.
+Two.
+Something larger.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    Yes, 1 is 1.
+    Yes, 1 is 1.
+    Yes, 1 is 1.
+    One.
+    Two.
+    [31mSomething larger.
+    [0m[32mTwo.[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+Yes, 1 is 1.<br>Yes, 1 is 1.<br>Yes, 1 is 1.<br>One.<br>Two.<br><span class="deletion">Something larger.<br></span><span class="insertion">Two.</span><br></p>
+</body>
+</html>
+--- rv 1

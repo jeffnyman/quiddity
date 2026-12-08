@@ -57,6 +57,22 @@ using var branch = await PlaySession.RestoreAsync(snapshot);
 - Answering input that was not asked for throws, as does running a story that waits for an answer. Besides lines and keys, a program answers with hyperlinks, clicks, file names, the timer (which goes off only when the program says), a sound or volume change finished, a redraw and a resize. `SoundPlayed` and `SoundVolumeChanged` say whether the story asked to hear when the sound or the change is done; a host need not tell it otherwise. `RunAsync` takes a `CancellationToken`; disposing of the session stops the story.
 - `Snapshot` captures a session waiting for input, and `RestoreAsync` opens a new, independent session at that point, by replaying the story's input from its beginning. A session given no random seed chooses one, so replays play the same way; a Glulx story that reads the clock does so only with a fixed clock.
 
+What a story printed can be judged against what is expected of it as Inform's own test runner, intest, judges it:
+
+```csharp
+var match = TranscriptMatcher.Match(actual, expected);
+if (!match.Matches) Console.Write(match.Report);
+// Discrepancy on turn 2 (reply to "i"):
+//     You are carrying:
+//       a <inserted:red >ball
+
+foreach (var piece in TranscriptMatcher.Differences("a ball", "a red ball"))
+    Console.WriteLine($"{piece.Kind}: {piece.Text}");   // Same "a ", Added "red ", Same "ball"
+```
+
+- `Match` takes a transcript turn by turn, a turn beginning with each command a test script echoes (`>[2] i`), and reports each turn that differs, with what changed marked; two Inform banners always match, so a story built on another day still matches.
+- `Differences` compares two texts a word at a time, as intest shows them, for a program to mark what changed; it gives nothing if the two match.
+
 Inform's built-in resources (Basic Inform, the Standard Rules, English and the kits, already compiled) come with the package, and are copied beside your program as `Internal` when it is built or published. `CompilationOptions.InternalDirectory` can name another copy.
 
 Quiddity is derived from Inform 7 by Graham Nelson, and from Inform 6, by Graham Nelson, maintained by David Kinder and Andrew Plotkin, under the Artistic License 2.0: see `NOTICE` and `LICENSE` in the package, and `CHANGES-FROM-UPSTREAM.md` for how it differs from Inform. Source, issues and command-line tools: [github.com/jeffnyman/quiddity](https://github.com/jeffnyman/quiddity).

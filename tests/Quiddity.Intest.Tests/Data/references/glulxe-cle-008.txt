@@ -1,0 +1,169 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Kitchen
+    You can see a <deleted:rock >here.
+    <inserted:
+    naïve You über [1] thing.>
+    >(Testing.)
+
+Discrepancy on turn 1 (reply to "please go away"):
+    <inserted:c:\d über see [1] north
+    >Please do not say please<inserted:.
+    café 
+    You jump on the spot>.
+
+Missing turn (reply to "now excuse me"):
+You jump on the spot.
+
+Missing turn (reply to "examine element 12"):
+Matched "element 12" in "examine element 12"...
+... now "examine ⠗⠕⠉⠅"...
+
+It's a rock.
+
+Missing turn (reply to "get ⠗⠕⠅"):
+You can't see any such thing.
+
+Missing turn (reply to "oops ⠗⠕⠉⠅"):
+Taken.
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v9.9.9 / D
+
+Kitchen
+You can see a here.
+
+naïve You über [1] thing.
+>(Testing.)
+
+[end]
+[2] reply to "please go away" (format 5)
+c:\d über see [1] north
+Please do not say please.
+café 
+You jump on the spot.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+You can see a rock here.
+
+>(Testing.)
+
+[end]
+[2] reply to "please go away" (format 5)
+Please do not say please.
+
+[end]
+[3] reply to "now excuse me" (format 5)
+You jump on the spot.
+
+[end]
+[4] reply to "examine element 12" (format 5)
+Matched "element 12" in "examine element 12"...
+... now "examine ⠗⠕⠉⠅"...
+
+It's a rock.
+
+[end]
+[5] reply to "get ⠗⠕⠅" (format 5)
+You can't see any such thing.
+
+[end]
+[6] reply to "oops ⠗⠕⠉⠅" (format 5)
+Taken.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Kitchen
+    You can see a [31mrock [0mhere.
+    [32m
+    naïve You über [1] thing.[0m
+    >(Testing.)
+
+Discrepancy on turn 1 (reply to "please go away"):
+    [32mc:\d über see [1] north
+    [0mPlease do not say please[32m.
+    café 
+    You jump on the spot[0m.
+
+Missing turn (reply to "now excuse me"):
+You jump on the spot.
+
+Missing turn (reply to "examine element 12"):
+Matched "element 12" in "examine element 12"...
+... now "examine ⠗⠕⠉⠅"...
+
+It's a rock.
+
+Missing turn (reply to "get ⠗⠕⠅"):
+You can't see any such thing.
+
+Missing turn (reply to "oops ⠗⠕⠉⠅"):
+Taken.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Kitchen<br>You can see a <span class="deletion">rock </span>here.<br><span class="insertion"><br>naïve You über [1] thing.</span><br>&gt;(Testing.)<br><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 1 (reply to "please go away"):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">c:\d über see [1] north<br></span>Please do not say please<span class="insertion">.<br>café <br>You jump on the spot</span>.<br><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "now excuse me"):
+</p>
+<p class="node">You jump on the spot.<br></p>
+<p class="skeinerror">Missing turn (reply to "examine element 12"):
+</p>
+<p class="node">Matched "element 12" in "examine element 12"...<br>... now "examine ⠗⠕⠉⠅"...<br><br>It's a rock.<br></p>
+<p class="skeinerror">Missing turn (reply to "get ⠗⠕⠅"):
+</p>
+<p class="node">You can't see any such thing.<br></p>
+<p class="skeinerror">Missing turn (reply to "oops ⠗⠕⠉⠅"):
+</p>
+<p class="node">Taken.<br></p>
+--- rv 1

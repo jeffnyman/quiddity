@@ -1,0 +1,61 @@
+--- text
+Unexpected problem 1 (PM_Something not PM_RulebookVarUncalled):
+  >--> You wrote every turn rulebook has an object' (source text, line 2),
+    which I am reading as a request to make a new named variable for an
+any [1] the such
+    rulebook - a value associated with a action and which has a name. But since
+    you only give a kind, not a name, I'm stuck. ('The every turn rulebook has
+    a number called impoxtance' is right, 'The every turn rulebook has a
+    numzer' is too vague.)
+Missing problem (PM_RulebookVarUncalled):
+  >--> You wrote 'The every turn rulebook has an object' (source text, line 2),
+    which I am reading as a request to make a new named variable for an
+    rulebook - a value associated with a action and which has a name. But since
+    you only give a kind, not a name, I'm stuck. ('The every turn rulebook has
+    a number called importance' is right, 'The every turn rulebook has a
+    number' is too vague.)
+--- rv 1
+--- actual
+[1] PM_Something (format 1)
+  >--> You wrote every turn rulebook has an object' (source text, line 2),
+    which I am reading as a request to make a new named variable for an
+any [1] the such
+    rulebook - a value associated with a action and which has a name. But since
+    you only give a kind, not a name, I'm stuck. ('The every turn rulebook has
+    a number called impoxtance' is right, 'The every turn rulebook has a
+    numzer' is too vague.)
+[end]
+--- ideal
+[1] PM_RulebookVarUncalled (format 1)
+  >--> You wrote 'The every turn rulebook has an object' (source text, line 2),
+    which I am reading as a request to make a new named variable for an
+    rulebook - a value associated with a action and which has a name. But since
+    you only give a kind, not a name, I'm stuck. ('The every turn rulebook has
+    a number called importance' is right, 'The every turn rulebook has a
+    number' is too vague.)
+[end]
+--- colour
+Unexpected problem 1 (PM_Something not PM_RulebookVarUncalled):
+  >--> You wrote every turn rulebook has an object' (source text, line 2),
+    which I am reading as a request to make a new named variable for an
+any [1] the such
+    rulebook - a value associated with a action and which has a name. But since
+    you only give a kind, not a name, I'm stuck. ('The every turn rulebook has
+    a number called impoxtance' is right, 'The every turn rulebook has a
+    numzer' is too vague.)
+Missing problem (PM_RulebookVarUncalled):
+  >--> You wrote 'The every turn rulebook has an object' (source text, line 2),
+    which I am reading as a request to make a new named variable for an
+    rulebook - a value associated with a action and which has a name. But since
+    you only give a kind, not a name, I'm stuck. ('The every turn rulebook has
+    a number called importance' is right, 'The every turn rulebook has a
+    number' is too vague.)
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected problem 1 (PM_Something not PM_RulebookVarUncalled):
+</p>
+<p class="node">  &gt;--&gt; You wrote every turn rulebook has an object' (source text, line 2),<br>    which I am reading as a request to make a new named variable for an<br>any [1] the such<br>    rulebook - a value associated with a action and which has a name. But since<br>    you only give a kind, not a name, I'm stuck. ('The every turn rulebook has<br>    a number called impoxtance' is right, 'The every turn rulebook has a<br>    numzer' is too vague.)</p>
+<p class="skeinerror">Missing problem (PM_RulebookVarUncalled):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'The every turn rulebook has an object' (source text, line 2),<br>    which I am reading as a request to make a new named variable for an<br>    rulebook - a value associated with a action and which has a name. But since<br>    you only give a kind, not a name, I'm stuck. ('The every turn rulebook has<br>    a number called importance' is right, 'The every turn rulebook has a<br>    number' is too vague.)</p>
+--- rv 1

@@ -1,0 +1,3 @@
+@shiftl:  87654321 << 0  = 87654321 (expected 87654321) 
+@shiftl:  87654321 << 32 = 00000000 (expected 00000000)
+Laboratory 

@@ -1,0 +1,110 @@
+--- text
+Discrepancy at line 15:
+    Inform 7 <deleted:has><inserted:zas> finished: 19 centiseconds used.
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 24 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_TableIncompatibleEntry2
+[end]
+[6] line 7 (format 7)
+  >--> In 'Table of Testing One' (source text, line 3), column 1 (subject), the
+[end]
+[7] line 8 (format 7)
+    entry 'yourself' (source text, line 5) (row 1) has the wrong kind to be in
+[end]
+[8] line 9 (format 7)
+    the 'subject' column - it's an object, whereas I think every entry ought to
+[end]
+[9] line 10 (format 7)
+    be a text. The entries under a given column name must be blanks or values
+[end]
+[10] line 11 (format 7)
+    of the same kind as each other, and this applies even to columns in
+[end]
+[11] line 12 (format 7)
+    different tables if they have the same name. Compare the table 'Table of
+[end]
+[12] line 13 (format 7)
+    Testing Two' (source text, line 8), where there's also a column called
+[end]
+[13] line 14 (format 7)
+    'subject'.
+[end]
+[14] line 15 (format 7)
+Inform 7 zas finished: 19 centiseconds used.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 24 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_TableIncompatibleEntry2
+[end]
+[6] line 7 (format 7)
+  >--> In 'Table of Testing One' (source text, line 3), column 1 (subject), the
+[end]
+[7] line 8 (format 7)
+    entry 'yourself' (source text, line 5) (row 1) has the wrong kind to be in
+[end]
+[8] line 9 (format 7)
+    the 'subject' column - it's an object, whereas I think every entry ought to
+[end]
+[9] line 10 (format 7)
+    be a text. The entries under a given column name must be blanks or values
+[end]
+[10] line 11 (format 7)
+    of the same kind as each other, and this applies even to columns in
+[end]
+[11] line 12 (format 7)
+    different tables if they have the same name. Compare the table 'Table of
+[end]
+[12] line 13 (format 7)
+    Testing Two' (source text, line 8), where there's also a column called
+[end]
+[13] line 14 (format 7)
+    'subject'.
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished: 19 centiseconds used.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 15:
+    Inform 7 [31mhas[0m[32mzas[0m finished: 19 centiseconds used.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 15:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 7 <span class="deletion">has</span><span class="insertion">zas</span> finished: 19 centiseconds used.<br></p>
+</body>
+</html>
+--- rv 1

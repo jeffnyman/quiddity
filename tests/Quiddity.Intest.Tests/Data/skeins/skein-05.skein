@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">"a random fruit" = fruit: persimmon
+"a random fruit between pear and yuzu" = fruit: persimmon
+"a random fruit between pear and yuzu" = fruit: persimmon
+"a random fruit from pear to yuzu" = fruit: yuzu
+"a random fruit from pear to yuzu" = fruit: yuzu
+"a random number between 10 and 19" = number: 19
+"a random number between 10 and 19" = number: 10
+"a random number between 10 and 19" = number: 18
+"a random number from 10 to 19" = number: 17
+"a random number from 10 to 19" = number: 15
+"a random number from 10 to 19" = number: 10
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: true
+"whether or not a random chance of 1 in 3 succeeds" = truth state: true
+"a random number between 1 and 100" = number: 92</result>
+    <commentary xml:space="preserve">"a random fruit" = fruit: persimmon
+"a random fruit between pear and yuzu" = fruit: persimmon
+such café
+"a random fruit between pear and yuzu" = fruit: persimmon
+"a random fruit from pear to yuzu" = fruit: yuzu
+"a random fruit from pear to yuzu" = fruit: yuzu
+"a random number between 10 and 19" = number: 19
+"a random number between 10 and 19" = number: 10
+"a random number between 10 and 19" = number: 18
+"a random number from 10 to 19" = number: 17
+"a random number from 10 to 19" = number: 15
+"a random number from 10 to 19" = number: 10
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+the c:\d
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: true
+"whether or not a random chance of 1 in 3 succeeds" = truth state: true
+"a random number between 1 and 100" = number: 92</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">x café</command>
+    <result xml:space="preserve">3  Long worn out, and the roller made of stone:
+4  Only the elm butt tops the nettles now.
+5  
+6  This corner of the farmyard I like most:
+7  As well as any bloom upon a flower
+8  I like the dust on the nettles, never lost
+9  Except to prove the sweetness of a shower.
+</result>
+    <commentary xml:space="preserve">3  Long worn out, and the roller made of stone:
+4  Only the elm butt tops the nettles now.
+5  
+6  This corner of the farmyard I like most:
+7  As well as any bloom upon a flower
+8  I like the dust on the nettles, never lost
+9  Except to prove the sweetness of a shower.
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+"K" = number: 4
+"K" = number: 6
+"K" = number: 7
+</result>
+    <commentary xml:space="preserve">"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+can't "K" = number: 4
+"K" = number: 6
+"K" = number: [1]
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-3"/>
+    </children>
+  </item>
+  <item nodeId="node-3">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">"M" = number: 3
+"M" = number: 4
+"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+"K" = number: 4</result>
+    <commentary xml:space="preserve">"M" = number: 3
+"M" = number: 4
+"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+"K" = number: 4</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-4"/>
+    </children>
+  </item>
+  <item nodeId="node-4">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">"a random fruit between pear and yuzu" = fruit: persimmon
+"a random fruit between pear and yuzu" = fruit: persimmon
+"a random fruit from pear to yuzu" = fruit: yuzu
+"a random fruit from pear to yuzu" = fruit: yuzu
+"a random number between 10 and 19" = number: 19
+"a random number between 10 and 19" = number: 10
+"a random number between 10 and 19" = number: 18
+"a random number from 10 to 19" = number: 17
+"a random number from 10 to 19" = number: 15
+"a random number from 10 to 19" = number: 10
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: true
+"whether or not a random chance of 1 in 3 succeeds" = truth state: true
+"a random number between 1 and 100" = number: 92
+"a random number between 1 and 100" = number: 72
+"a random number between 1 and 100" = number: 76
+"a random number between 1 and 100" = number: 92
+"a random number between 1 and 100" = number: 72
+"a random number between 1 and 100" = number: 76
+</result>
+    <commentary xml:space="preserve">"a random fruit between pear and yuzu" = fruit: persimmon
+"a random fruit between pear and yuzu" = fruit: persimmon
+"a random fruit from pear to yuzu" = fruit: yuzu
+"a random fruit from pear to yuzu" = fruit: yuzu
+"a random number between 10 and 19" = number: 19
+"a random number between 10 and 19" = number: 10
+"a random number between 10 and 19" = number: 18
+"a random number from 10 to 19" = number: 17
+"a random number from 10 to 19" = number: 15
+"a random number from 10 to 19" = number: 10
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: false
+"whether or not a random chance of 1 in 3 succeeds" = truth state: true
+"whether or not a random chance of 1 in 3 succeeds" = truth state: true
+"a random number between 1 and 100" = number: 92
+"a random number between 1 and 100" = number: 72
+"a random number between 1 and 100" = number: 76
+"a random number between 1 and 100" = number: 92
+"a random number between 1 and 100" = number: 72
+"a random number between 1 and 100" = number: 76
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-5"/>
+    </children>
+  </item>
+  <item nodeId="node-5">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">1  Tall nettles cover up, as they have done
+2  These many springs, the rusty harrow, the plough
+3  Long worn out, and the roller made of stone:
+4  Only the elm butt tops the nettles now.
+5  
+6  This corner of the farmyard I like most:
+7  As well as any bloom upon a flower
+8  I like the dust on the nettles, never lost
+9  Except to prove the sweetness of a shower.
+</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

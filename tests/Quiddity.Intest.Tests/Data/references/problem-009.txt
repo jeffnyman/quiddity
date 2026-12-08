@@ -1,0 +1,69 @@
+--- text
+Discrepancy on problem 1 (PM_LPTooLittleAccuracy):
+      >--> In the sentence 'let X be 0.004kg' (source text, line 8), you use the
+        notation '0.004kg' to write a constant value. But to store that, I would
+        need greater accuracy than this kind of value has - see the Kinds page of
+        the Index for the range it has.
+        I was trying to match one of these phrases:
+        1.  let (x - a new name) be (0.004kg - description of relations of Ks to
+        Ls) 
+        2.  let (x - a new name) be (0.004kg - name of kind) 
+        3.  let (x - a new name) be (0.004kg - value) 
+        4.  let (x - a temporary named value) be (0.004kg - value) 
+        But I didn't recognise '0.004kg'.
+    <deleted:    The name 'x' doesn't yet exist.
+    >--- rv 1
+--- actual
+[1] PM_LPTooLittleAccuracy (format 1)
+  >--> In the sentence 'let X be 0.004kg' (source text, line 8), you use the
+    notation '0.004kg' to write a constant value. But to store that, I would
+    need greater accuracy than this kind of value has - see the Kinds page of
+    the Index for the range it has.
+    I was trying to match one of these phrases:
+    1.  let (x - a new name) be (0.004kg - description of relations of Ks to
+    Ls) 
+    2.  let (x - a new name) be (0.004kg - name of kind) 
+    3.  let (x - a new name) be (0.004kg - value) 
+    4.  let (x - a temporary named value) be (0.004kg - value) 
+    But I didn't recognise '0.004kg'.
+[end]
+--- ideal
+[1] PM_LPTooLittleAccuracy (format 1)
+  >--> In the sentence 'let X be 0.004kg' (source text, line 8), you use the
+    notation '0.004kg' to write a constant value. But to store that, I would
+    need greater accuracy than this kind of value has - see the Kinds page of
+    the Index for the range it has.
+    I was trying to match one of these phrases:
+    1.  let (x - a new name) be (0.004kg - description of relations of Ks to
+    Ls) 
+    2.  let (x - a new name) be (0.004kg - name of kind) 
+    3.  let (x - a new name) be (0.004kg - value) 
+    4.  let (x - a temporary named value) be (0.004kg - value) 
+    But I didn't recognise '0.004kg'.
+    The name 'x' doesn't yet exist.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_LPTooLittleAccuracy):
+      >--> In the sentence 'let X be 0.004kg' (source text, line 8), you use the
+        notation '0.004kg' to write a constant value. But to store that, I would
+        need greater accuracy than this kind of value has - see the Kinds page of
+        the Index for the range it has.
+        I was trying to match one of these phrases:
+        1.  let (x - a new name) be (0.004kg - description of relations of Ks to
+        Ls) 
+        2.  let (x - a new name) be (0.004kg - name of kind) 
+        3.  let (x - a new name) be (0.004kg - value) 
+        4.  let (x - a temporary named value) be (0.004kg - value) 
+        But I didn't recognise '0.004kg'.
+    [31m    The name 'x' doesn't yet exist.
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_LPTooLittleAccuracy):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; In the sentence 'let X be 0.004kg' (source text, line 8), you use the<br>    notation '0.004kg' to write a constant value. But to store that, I would<br>    need greater accuracy than this kind of value has - see the Kinds page of<br>    the Index for the range it has.<br>    I was trying to match one of these phrases:<br>    1.  let (x - a new name) be (0.004kg - description of relations of Ks to<br>    Ls) <br>    2.  let (x - a new name) be (0.004kg - name of kind) <br>    3.  let (x - a new name) be (0.004kg - value) <br>    4.  let (x - a temporary named value) be (0.004kg - value) <br>    But I didn't recognise '0.004kg'.<br><span class="deletion">    The name 'x' doesn't yet exist.<br></span></p>
+</body>
+</html>
+--- rv 1

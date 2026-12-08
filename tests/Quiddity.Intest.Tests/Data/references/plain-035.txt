@@ -1,0 +1,74 @@
+--- text
+--- rv 0
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 33 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_DefaultNamedOutcomeTwice
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The cavern measuring rules have outcomes man from Porlock
+[end]
+[7] line 8 (format 7)
+    visits (failure - the default) and poem is completed (success - the
+[end]
+[8] line 9 (format 7)
+    default)' (source text, line 5): but at most one of the named outcomes from
+[end]
+[9] line 10 (format 7)
+    a rulebook can be the default, and here we seem to have two.
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 33 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_DefaultNamedOutcomeTwice
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The cavern measuring rules have outcomes man from Porlock
+[end]
+[7] line 8 (format 7)
+    visits (failure - the default) and poem is completed (success - the
+[end]
+[8] line 9 (format 7)
+    default)' (source text, line 5): but at most one of the named outcomes from
+[end]
+[9] line 10 (format 7)
+    a rulebook can be the default, and here we seem to have two.
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

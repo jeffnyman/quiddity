@@ -1,0 +1,82 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    "hyperbolic sine of 1" = real number: 1.1752
+    "hyperbolic cosine of 1" = real number: 1.54308
+    "hyperbolic tangent of 1" = real number: 0.76159
+    "hyperbolic sine of -1" = real number: -1.1752
+    "hyperbolic cosine of -1" = real number: 1.54308
+    "hyperbolic tangent of -1" = real number: -0.76159
+    "hyperbolic sine of pi" = real number: 11.54874
+    "hyperbolic cosine of pi" = real number: 11.59195
+    "hyperbolic tangent of pi" = real number: 0.99627
+    x = asinh(1.5): "x" = real number: 1.19476
+    x = acosh(2): "x" = real number: 1.31696
+    x = atanh(0.5): "x" = real number: 0.54931
+    sinh x = 1: "x" = real number: 1.19476
+    cosh x <deleted:=><inserted:any> 2: "x" = real number: 1.31696
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+"hyperbolic sine of 1" = real number: 1.1752
+"hyperbolic cosine of 1" = real number: 1.54308
+"hyperbolic tangent of 1" = real number: 0.76159
+"hyperbolic sine of -1" = real number: -1.1752
+"hyperbolic cosine of -1" = real number: 1.54308
+"hyperbolic tangent of -1" = real number: -0.76159
+"hyperbolic sine of pi" = real number: 11.54874
+"hyperbolic cosine of pi" = real number: 11.59195
+"hyperbolic tangent of pi" = real number: 0.99627
+x = asinh(1.5): "x" = real number: 1.19476
+x = acosh(2): "x" = real number: 1.31696
+x = atanh(0.5): "x" = real number: 0.54931
+sinh x = 1: "x" = real number: 1.19476
+cosh x any 2: "x" = real number: 1.31696
+
+[end]
+--- ideal
+[1] opening text (format 5)
+"hyperbolic sine of 1" = real number: 1.1752
+"hyperbolic cosine of 1" = real number: 1.54308
+"hyperbolic tangent of 1" = real number: 0.76159
+"hyperbolic sine of -1" = real number: -1.1752
+"hyperbolic cosine of -1" = real number: 1.54308
+"hyperbolic tangent of -1" = real number: -0.76159
+"hyperbolic sine of pi" = real number: 11.54874
+"hyperbolic cosine of pi" = real number: 11.59195
+"hyperbolic tangent of pi" = real number: 0.99627
+x = asinh(1.5): "x" = real number: 1.19476
+x = acosh(2): "x" = real number: 1.31696
+x = atanh(0.5): "x" = real number: 0.54931
+sinh x = 1: "x" = real number: 1.19476
+cosh x = 2: "x" = real number: 1.31696
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    "hyperbolic sine of 1" = real number: 1.1752
+    "hyperbolic cosine of 1" = real number: 1.54308
+    "hyperbolic tangent of 1" = real number: 0.76159
+    "hyperbolic sine of -1" = real number: -1.1752
+    "hyperbolic cosine of -1" = real number: 1.54308
+    "hyperbolic tangent of -1" = real number: -0.76159
+    "hyperbolic sine of pi" = real number: 11.54874
+    "hyperbolic cosine of pi" = real number: 11.59195
+    "hyperbolic tangent of pi" = real number: 0.99627
+    x = asinh(1.5): "x" = real number: 1.19476
+    x = acosh(2): "x" = real number: 1.31696
+    x = atanh(0.5): "x" = real number: 0.54931
+    sinh x = 1: "x" = real number: 1.19476
+    cosh x [31m=[0m[32many[0m 2: "x" = real number: 1.31696
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+"hyperbolic sine of 1" = real number: 1.1752<br>"hyperbolic cosine of 1" = real number: 1.54308<br>"hyperbolic tangent of 1" = real number: 0.76159<br>"hyperbolic sine of -1" = real number: -1.1752<br>"hyperbolic cosine of -1" = real number: 1.54308<br>"hyperbolic tangent of -1" = real number: -0.76159<br>"hyperbolic sine of pi" = real number: 11.54874<br>"hyperbolic cosine of pi" = real number: 11.59195<br>"hyperbolic tangent of pi" = real number: 0.99627<br>x = asinh(1.5): "x" = real number: 1.19476<br>x = acosh(2): "x" = real number: 1.31696<br>x = atanh(0.5): "x" = real number: 0.54931<br>sinh x = 1: "x" = real number: 1.19476<br>cosh x <span class="deletion">=</span><span class="insertion">any</span> 2: "x" = real number: 1.31696<br><br></p>
+</body>
+</html>
+--- rv 1

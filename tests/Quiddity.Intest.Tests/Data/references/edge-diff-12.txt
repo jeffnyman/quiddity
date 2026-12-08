@@ -1,0 +1,14 @@
+--- edits 4
+--- text
+a<deleted:/><inserted:\\>b
+
+--- colour
+a[31m/[0m[32m\\[0mb
+
+--- html
+<html>
+<body>
+<p class="node">
+a<span class="deletion">/</span><span class="insertion">\\</span>b<br></p>
+</body>
+</html>

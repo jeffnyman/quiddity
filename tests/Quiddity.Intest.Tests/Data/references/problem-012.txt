@@ -1,0 +1,52 @@
+--- text
+Unexpected problem 1 (PM_Something not PM_QuantityKindNothing):
+  >--> The sentence 123 just-released item is north (source text, line 1)
+    me that 'just-released item', which should be a thing that varies, is
+    to have the initial value 'nothing'. This is allowed as an 'object which
+    varies', but the rules are stricter for a thing.
+Inform 7 has can't finished: 23 centiseconds used.
+
+Missing problem (PM_QuantityKindNothing):
+  >--> The sentence 'The just-released item is nothing' (source text, line 1)
+    tells me that 'just-released item', which should be a thing that varies, is
+    to have the initial value 'nothing'. This is allowed as an 'object which
+    varies', but the rules are stricter for a thing.
+--- rv 1
+--- actual
+[1] PM_Something (format 1)
+  >--> The sentence 123 just-released item is north (source text, line 1)
+    me that 'just-released item', which should be a thing that varies, is
+    to have the initial value 'nothing'. This is allowed as an 'object which
+    varies', but the rules are stricter for a thing.
+Inform 7 has can't finished: 23 centiseconds used.
+
+[end]
+--- ideal
+[1] PM_QuantityKindNothing (format 1)
+  >--> The sentence 'The just-released item is nothing' (source text, line 1)
+    tells me that 'just-released item', which should be a thing that varies, is
+    to have the initial value 'nothing'. This is allowed as an 'object which
+    varies', but the rules are stricter for a thing.
+[end]
+--- colour
+Unexpected problem 1 (PM_Something not PM_QuantityKindNothing):
+  >--> The sentence 123 just-released item is north (source text, line 1)
+    me that 'just-released item', which should be a thing that varies, is
+    to have the initial value 'nothing'. This is allowed as an 'object which
+    varies', but the rules are stricter for a thing.
+Inform 7 has can't finished: 23 centiseconds used.
+
+Missing problem (PM_QuantityKindNothing):
+  >--> The sentence 'The just-released item is nothing' (source text, line 1)
+    tells me that 'just-released item', which should be a thing that varies, is
+    to have the initial value 'nothing'. This is allowed as an 'object which
+    varies', but the rules are stricter for a thing.
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected problem 1 (PM_Something not PM_QuantityKindNothing):
+</p>
+<p class="node">  &gt;--&gt; The sentence 123 just-released item is north (source text, line 1)<br>    me that 'just-released item', which should be a thing that varies, is<br>    to have the initial value 'nothing'. This is allowed as an 'object which<br>    varies', but the rules are stricter for a thing.<br>Inform 7 has can't finished: 23 centiseconds used.<br></p>
+<p class="skeinerror">Missing problem (PM_QuantityKindNothing):
+</p>
+<p class="node">  &gt;--&gt; The sentence 'The just-released item is nothing' (source text, line 1)<br>    tells me that 'just-released item', which should be a thing that varies, is<br>    to have the initial value 'nothing'. This is allowed as an 'object which<br>    varies', but the rules are stricter for a thing.</p>
+--- rv 1

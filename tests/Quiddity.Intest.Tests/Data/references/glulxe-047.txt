@@ -1,0 +1,89 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+    <deleted:
+    >Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    OED Workshop
+    You can see a politician and a politicianish briefcase here.
+
+    >(Testing.)
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+OED Workshop
+You can see a politician and a politicianish briefcase here.
+
+>(Testing.)
+
+[end]
+[2] reply to "x politician" (format 5)
+You see nothing special about the politician.
+
+[end]
+[3] reply to "x politicianish" (format 5)
+You see nothing special about the politicianish briefcase.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+OED Workshop
+You can see a politician and a politicianish briefcase here.
+
+>(Testing.)
+
+[end]
+[2] reply to "x politician" (format 5)
+You see nothing special about the politician.
+
+[end]
+[3] reply to "x politicianish" (format 5)
+You see nothing special about the politicianish briefcase.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+    [31m
+    [0mWelcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    OED Workshop
+    You can see a politician and a politicianish briefcase here.
+
+    >(Testing.)
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><span class="deletion"><br></span>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>OED Workshop<br>You can see a politician and a politicianish briefcase here.<br><br>&gt;(Testing.)<br><br></p>
+</body>
+</html>
+--- rv 1

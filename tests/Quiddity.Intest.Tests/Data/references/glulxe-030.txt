@@ -1,0 +1,90 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+    <inserted:[1] >
+
+
+    "whether or not "foo" verbs 7" = truth state: true
+    "whether or not "foo" verbs 8" = truth state: false
+    "whether or not "bar" verbs 7" = truth state: false
+    "whether or not a text relates to 8 by the R1 relation" = truth state: false
+    "whether or not "bar" relates to a number by the R1 relation" = truth state: false
+    "whether or not a text relates to 7 by the R1 relation" = truth state: true
+    "whether or not "foo" relates to a number by the R1 relation" = truth state: true
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Lab
+    <inserted:Taken.>
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+[1] 
+
+
+"whether or not "foo" verbs 7" = truth state: true
+"whether or not "foo" verbs 8" = truth state: false
+"whether or not "bar" verbs 7" = truth state: false
+"whether or not a text relates to 8 by the R1 relation" = truth state: false
+"whether or not "bar" relates to a number by the R1 relation" = truth state: false
+"whether or not a text relates to 7 by the R1 relation" = truth state: true
+"whether or not "foo" relates to a number by the R1 relation" = truth state: true
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 999999 / Inform 7 v10.2.0 / D
+
+Lab
+Taken.
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+"whether or not "foo" verbs 7" = truth state: true
+"whether or not "foo" verbs 8" = truth state: false
+"whether or not "bar" verbs 7" = truth state: false
+"whether or not a text relates to 8 by the R1 relation" = truth state: false
+"whether or not "bar" relates to a number by the R1 relation" = truth state: false
+"whether or not a text relates to 7 by the R1 relation" = truth state: true
+"whether or not "foo" relates to a number by the R1 relation" = truth state: true
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Lab
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+    [32m[1] [0m
+
+
+    "whether or not "foo" verbs 7" = truth state: true
+    "whether or not "foo" verbs 8" = truth state: false
+    "whether or not "bar" verbs 7" = truth state: false
+    "whether or not a text relates to 8 by the R1 relation" = truth state: false
+    "whether or not "bar" relates to a number by the R1 relation" = truth state: false
+    "whether or not a text relates to 7 by the R1 relation" = truth state: true
+    "whether or not "foo" relates to a number by the R1 relation" = truth state: true
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Lab
+    [32mTaken.[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><span class="insertion">[1] </span><br><br><br>"whether or not "foo" verbs 7" = truth state: true<br>"whether or not "foo" verbs 8" = truth state: false<br>"whether or not "bar" verbs 7" = truth state: false<br>"whether or not a text relates to 8 by the R1 relation" = truth state: false<br>"whether or not "bar" relates to a number by the R1 relation" = truth state: false<br>"whether or not a text relates to 7 by the R1 relation" = truth state: true<br>"whether or not "foo" relates to a number by the R1 relation" = truth state: true<br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Lab<br><span class="insertion">Taken.</span><br></p>
+</body>
+</html>
+--- rv 1

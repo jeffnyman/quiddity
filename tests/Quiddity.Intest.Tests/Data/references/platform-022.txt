@@ -1,0 +1,210 @@
+--- text
+Discrepancy at line 6:
+    I've also <deleted:read >version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+Discrepancy at line 8:
+      >--> I don't want you to define a phrase with the wording you've used <deleted:in><inserted:iy> in
+Discrepancy at line 21:
+    <deleted:    Inform, line 59).)><inserted:lamp 123 lamp north such>
+Discrepancy at line 22:
+    <inserted:    >Inform<deleted: 7 has finished.><inserted:, line 59).)>
+Discrepancy at line 23:
+    <inserted:Inform 7 has finished.>
+Extra line 24:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 84 words long.
+[end]
+[3] line 4 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_MasksRelation
+[end]
+[7] line 8 (format 7)
+  >--> I don't want you to define a phrase with the wording you've used iy in
+[end]
+[8] line 9 (format 7)
+    'To decide whether (X - testval) is beyond (Y - testval)' (source text, line 7)
+[end]
+[9] line 10 (format 7)
+    because it could be misunderstood. There is already a definition of what it
+[end]
+[10] line 11 (format 7)
+    means for something to be 'beyond' something else, so this phrase
+[end]
+[11] line 12 (format 7)
+    definition would look too much like testing whether 'X is beyond Y'. ('The
+[end]
+[12] line 13 (format 7)
+    verb to be beyond means the containment relation' (source text, line 5).)
+[end]
+[13] line 14 (format 7)
+Problem__ PM_MasksRelation
+[end]
+[14] line 15 (format 7)
+  >--> I don't want you to define a phrase with the wording you've used in in
+[end]
+[15] line 16 (format 7)
+    'To decide whether (X - testval) is less than (Y - testval)' (source text, line 11)
+[end]
+[16] line 17 (format 7)
+    because it could be misunderstood. There is already a definition of what it
+[end]
+[17] line 18 (format 7)
+    means for something to be 'less than' something else, so this phrase
+[end]
+[18] line 19 (format 7)
+    definition would look too much like testing whether 'X is less than Y'.
+[end]
+[19] line 20 (format 7)
+    ('The verb to be less than means the numerically-less-than relation' (Basic
+[end]
+[20] line 21 (format 7)
+lamp 123 lamp north such
+[end]
+[21] line 22 (format 7)
+    Inform, line 59).)
+[end]
+[22] line 23 (format 7)
+Inform 7 has finished.
+[end]
+[23] line 24 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 84 words long.
+[end]
+[3] line 4 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_MasksRelation
+[end]
+[7] line 8 (format 7)
+  >--> I don't want you to define a phrase with the wording you've used in in
+[end]
+[8] line 9 (format 7)
+    'To decide whether (X - testval) is beyond (Y - testval)' (source text, line 7)
+[end]
+[9] line 10 (format 7)
+    because it could be misunderstood. There is already a definition of what it
+[end]
+[10] line 11 (format 7)
+    means for something to be 'beyond' something else, so this phrase
+[end]
+[11] line 12 (format 7)
+    definition would look too much like testing whether 'X is beyond Y'. ('The
+[end]
+[12] line 13 (format 7)
+    verb to be beyond means the containment relation' (source text, line 5).)
+[end]
+[13] line 14 (format 7)
+Problem__ PM_MasksRelation
+[end]
+[14] line 15 (format 7)
+  >--> I don't want you to define a phrase with the wording you've used in in
+[end]
+[15] line 16 (format 7)
+    'To decide whether (X - testval) is less than (Y - testval)' (source text, line 11)
+[end]
+[16] line 17 (format 7)
+    because it could be misunderstood. There is already a definition of what it
+[end]
+[17] line 18 (format 7)
+    means for something to be 'less than' something else, so this phrase
+[end]
+[18] line 19 (format 7)
+    definition would look too much like testing whether 'X is less than Y'.
+[end]
+[19] line 20 (format 7)
+    ('The verb to be less than means the numerically-less-than relation' (Basic
+[end]
+[20] line 21 (format 7)
+    Inform, line 59).)
+[end]
+[21] line 22 (format 7)
+Inform 7 has finished.
+[end]
+[22] line 23 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 6:
+    I've also [31mread [0mversion 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+Discrepancy at line 8:
+      >--> I don't want you to define a phrase with the wording you've used [31min[0m[32miy[0m in
+Discrepancy at line 21:
+    [31m    Inform, line 59).)[0m[32mlamp 123 lamp north such[0m
+Discrepancy at line 22:
+    [32m    [0mInform[31m 7 has finished.[0m[32m, line 59).)[0m
+Discrepancy at line 23:
+    [32mInform 7 has finished.[0m
+Extra line 24:
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+I've also <span class="deletion">read </span>version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; I don't want you to define a phrase with the wording you've used <span class="deletion">in</span><span class="insertion">iy</span> in<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 21:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    Inform, line 59).)</span><span class="insertion">lamp 123 lamp north such</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 22:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">    </span>Inform<span class="deletion"> 7 has finished.</span><span class="insertion">, line 59).)</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 23:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">Inform 7 has finished.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Extra line 24:
+</p>
+<p class="node"></p>
+--- rv 1

@@ -1,0 +1,90 @@
+--- text
+Discrepancy on problem 1 (PM_AdjDomainTopic):
+      >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+        the Table of Legend' (source text, line 14) you defined an adjective by 'a
+        topic is legendary rather than mundane if it is a topic listed in the Table
+        of Legend' intending that it would apply to 'a topic': but this isn't
+        allowed as the domain of a definition, because 'topic' doesn't behave the
+        way other <deleted:kinds><inserted:c:\d> of value do when it comes to making comparisons.
+Unexpected problem 2 (PM_Something not PM_AdjDomainTopic):
+  >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+    the Table of Legend' (source text, line 14) you defined an adjective by 'a
+    topic is legendary rather than mundane if it is a topic listed in the Table
+    of Legend' intending that it would apply to 'a topic': again, this isn't
+    allowed as the domain of a definition.
+Missing problem (PM_AdjDomainTopic):
+  >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+    the Table of Legend' (source text, line 14) you defined an adjective by 'a
+    topic is legendary rather than mundane if it is a topic listed in the Table
+    of Legend' intending that it would apply to 'a topic': again, this isn't
+    allowed as the domain of a definition.
+--- rv 1
+--- actual
+[1] PM_AdjDomainTopic (format 1)
+  >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+    the Table of Legend' (source text, line 14) you defined an adjective by 'a
+    topic is legendary rather than mundane if it is a topic listed in the Table
+    of Legend' intending that it would apply to 'a topic': but this isn't
+    allowed as the domain of a definition, because 'topic' doesn't behave the
+    way other c:\d of value do when it comes to making comparisons.
+[end]
+[2] PM_Something (format 1)
+  >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+    the Table of Legend' (source text, line 14) you defined an adjective by 'a
+    topic is legendary rather than mundane if it is a topic listed in the Table
+    of Legend' intending that it would apply to 'a topic': again, this isn't
+    allowed as the domain of a definition.
+[end]
+--- ideal
+[1] PM_AdjDomainTopic (format 1)
+  >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+    the Table of Legend' (source text, line 14) you defined an adjective by 'a
+    topic is legendary rather than mundane if it is a topic listed in the Table
+    of Legend' intending that it would apply to 'a topic': but this isn't
+    allowed as the domain of a definition, because 'topic' doesn't behave the
+    way other kinds of value do when it comes to making comparisons.
+[end]
+[2] PM_AdjDomainTopic (format 1)
+  >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+    the Table of Legend' (source text, line 14) you defined an adjective by 'a
+    topic is legendary rather than mundane if it is a topic listed in the Table
+    of Legend' intending that it would apply to 'a topic': again, this isn't
+    allowed as the domain of a definition.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_AdjDomainTopic):
+      >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+        the Table of Legend' (source text, line 14) you defined an adjective by 'a
+        topic is legendary rather than mundane if it is a topic listed in the Table
+        of Legend' intending that it would apply to 'a topic': but this isn't
+        allowed as the domain of a definition, because 'topic' doesn't behave the
+        way other [31mkinds[0m[32mc:\d[0m of value do when it comes to making comparisons.
+Unexpected problem 2 (PM_Something not PM_AdjDomainTopic):
+  >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+    the Table of Legend' (source text, line 14) you defined an adjective by 'a
+    topic is legendary rather than mundane if it is a topic listed in the Table
+    of Legend' intending that it would apply to 'a topic': again, this isn't
+    allowed as the domain of a definition.
+Missing problem (PM_AdjDomainTopic):
+  >--> In 'a topic is legendary rather than mundane if it is a topic listed in
+    the Table of Legend' (source text, line 14) you defined an adjective by 'a
+    topic is legendary rather than mundane if it is a topic listed in the Table
+    of Legend' intending that it would apply to 'a topic': again, this isn't
+    allowed as the domain of a definition.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_AdjDomainTopic):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; In 'a topic is legendary rather than mundane if it is a topic listed in<br>    the Table of Legend' (source text, line 14) you defined an adjective by 'a<br>    topic is legendary rather than mundane if it is a topic listed in the Table<br>    of Legend' intending that it would apply to 'a topic': but this isn't<br>    allowed as the domain of a definition, because 'topic' doesn't behave the<br>    way other <span class="deletion">kinds</span><span class="insertion">c:\d</span> of value do when it comes to making comparisons.<br></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected problem 2 (PM_Something not PM_AdjDomainTopic):
+</p>
+<p class="node">  &gt;--&gt; In 'a topic is legendary rather than mundane if it is a topic listed in<br>    the Table of Legend' (source text, line 14) you defined an adjective by 'a<br>    topic is legendary rather than mundane if it is a topic listed in the Table<br>    of Legend' intending that it would apply to 'a topic': again, this isn't<br>    allowed as the domain of a definition.</p>
+<p class="skeinerror">Missing problem (PM_AdjDomainTopic):
+</p>
+<p class="node">  &gt;--&gt; In 'a topic is legendary rather than mundane if it is a topic listed in<br>    the Table of Legend' (source text, line 14) you defined an adjective by 'a<br>    topic is legendary rather than mundane if it is a topic listed in the Table<br>    of Legend' intending that it would apply to 'a topic': again, this isn't<br>    allowed as the domain of a definition.</p>
+--- rv 1

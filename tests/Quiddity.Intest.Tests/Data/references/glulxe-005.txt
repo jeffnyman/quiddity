@@ -1,0 +1,33 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <inserted:the and thing. such
+    >Hello world.
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+the and thing. such
+Hello world.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+Hello world.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [32mthe and thing. such
+    [0mHello world.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">the and thing. such<br></span>Hello world.<br><br></p>
+</body>
+</html>
+--- rv 1

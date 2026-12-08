@@ -1,0 +1,80 @@
+--- text
+Discrepancy at line 2:
+    Inform 7 build 6L26 has started.<inserted: x\\\\y>
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started. x\\\\y
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 39 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_PhraseNameDuplicated
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'To decide which indexed text is (T - indexed text) doubled
+[end]
+[7] line 8 (format 7)
+    (this is doubling)' (source text, line 6): but that name for this new
+[end]
+[8] line 9 (format 7)
+    phrase is not allowed, because it already has a meaning.
+[end]
+[9] line 10 (format 7)
+Inform 7 has finished: 14 centiseconds used.
+[end]
+[10] line 11 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 39 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_PhraseNameDuplicated
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'To decide which indexed text is (T - indexed text) doubled
+[end]
+[7] line 8 (format 7)
+    (this is doubling)' (source text, line 6): but that name for this new
+[end]
+[8] line 9 (format 7)
+    phrase is not allowed, because it already has a meaning.
+[end]
+[9] line 10 (format 7)
+Inform 7 has finished: 14 centiseconds used.
+[end]
+[10] line 11 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    Inform 7 build 6L26 has started.[32m x\\\\y[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 has started.<span class="insertion"> x\\\\y</span><br></p>
+</body>
+</html>
+--- rv 1

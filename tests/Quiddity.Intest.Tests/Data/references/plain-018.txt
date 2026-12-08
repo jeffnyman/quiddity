@@ -1,0 +1,104 @@
+--- text
+Discrepancy at line 7:
+    Problem__ PM_UONotationWithdrawn<inserted: a\b\c>
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 13 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7899 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 34398 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_UONotationWithdrawn a\b\c
+[end]
+[7] line 8 (format 7)
+  >--> In 'Use crazy paving translates as (- Property crazed; -)' (source text, line 3),
+[end]
+[8] line 9 (format 7)
+    you set up a use option, but you use the deprecated notation '(- Property
+[end]
+[9] line 10 (format 7)
+    crazed; -)' to say what to do if this option is set. For now, that still
+[end]
+[10] line 11 (format 7)
+    works if a simple form is used, such as '(- Constant X; -)' or '(- Constant
+[end]
+[11] line 12 (format 7)
+    Y = {N}; -)' or even '(- Constant Z = 2*{N}; -)', but the ability to write
+[end]
+[12] line 13 (format 7)
+    arbitrary Inform 6-syntax code here has been withdrawn.
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 13 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7899 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 34398 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_UONotationWithdrawn
+[end]
+[7] line 8 (format 7)
+  >--> In 'Use crazy paving translates as (- Property crazed; -)' (source text, line 3),
+[end]
+[8] line 9 (format 7)
+    you set up a use option, but you use the deprecated notation '(- Property
+[end]
+[9] line 10 (format 7)
+    crazed; -)' to say what to do if this option is set. For now, that still
+[end]
+[10] line 11 (format 7)
+    works if a simple form is used, such as '(- Constant X; -)' or '(- Constant
+[end]
+[11] line 12 (format 7)
+    Y = {N}; -)' or even '(- Constant Z = 2*{N}; -)', but the ability to write
+[end]
+[12] line 13 (format 7)
+    arbitrary Inform 6-syntax code here has been withdrawn.
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 7:
+    Problem__ PM_UONotationWithdrawn[32m a\b\c[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+Problem__ PM_UONotationWithdrawn<span class="insertion"> a\b\c</span><br></p>
+</body>
+</html>
+--- rv 1

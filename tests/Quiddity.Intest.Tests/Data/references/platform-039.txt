@@ -1,0 +1,104 @@
+--- text
+Discrepancy at line 9:
+        <deleted:another,><inserted:any> which is not allowed. Actually, it looks as if you might have got
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 19 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_NestedUSubstitution
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'say "NEW YORK. 1832.[[unicode 182]]I had just..."' (source
+[end]
+[7] line 8 (format 7)
+    text, line 3): but the text here contains one substitution '[...]' inside
+[end]
+[8] line 9 (format 7)
+    any which is not allowed. Actually, it looks as if you might have got
+[end]
+[9] line 10 (format 7)
+    into this by typing an exotic character as part of the name of a text
+[end]
+[10] line 11 (format 7)
+    substitution - those get rewritten automatically as '[unicode N]' for the
+[end]
+[11] line 12 (format 7)
+    appropriate Unicode character code number N. Either way - this isn't
+[end]
+[12] line 13 (format 7)
+    allowed.
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished: 44 centiseconds used.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 19 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_NestedUSubstitution
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'say "NEW YORK. 1832.[[unicode 182]]I had just..."' (source
+[end]
+[7] line 8 (format 7)
+    text, line 3): but the text here contains one substitution '[...]' inside
+[end]
+[8] line 9 (format 7)
+    another, which is not allowed. Actually, it looks as if you might have got
+[end]
+[9] line 10 (format 7)
+    into this by typing an exotic character as part of the name of a text
+[end]
+[10] line 11 (format 7)
+    substitution - those get rewritten automatically as '[unicode N]' for the
+[end]
+[11] line 12 (format 7)
+    appropriate Unicode character code number N. Either way - this isn't
+[end]
+[12] line 13 (format 7)
+    allowed.
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished: 44 centiseconds used.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 9:
+        [31manother,[0m[32many[0m which is not allowed. Actually, it looks as if you might have got
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">another,</span><span class="insertion">any</span> which is not allowed. Actually, it looks as if you might have got<br></p>
+</body>
+</html>
+--- rv 1

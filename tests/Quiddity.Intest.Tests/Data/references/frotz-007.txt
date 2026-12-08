@@ -1,0 +1,105 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     starting room
+    Welcome
+    An <deleted:Interactive><inserted:Inteyactive> Fiction
+    <deleted:Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    ><inserted:[1]>
+    starting room
+    <deleted:You><inserted:lamp> can see a magic door here.
+
+    <inserted:ch >   second room
+    >(Testing.)<inserted:
+
+    You open the magic door.
+
+    second room>
+
+Missing turn (reply to "open door"):
+You open the magic door.
+
+Missing turn (reply to "enter door"):
+
+second room
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ starting room
+Welcome
+An Inteyactive Fiction
+[1]
+starting room
+lamp can see a magic door here.
+
+ch >   second room
+(Testing.)
+
+You open the magic door.
+
+second room
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ starting room
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+starting room
+You can see a magic door here.
+
+(Testing.)
+
+[end]
+[2] reply to "open door" (format 4)
+You open the magic door.
+
+[end]
+[3] reply to "enter door" (format 4)
+
+second room
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     starting room
+    Welcome
+    An [31mInteractive[0m[32mInteyactive[0m Fiction
+    [31mRelease 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [0m[32m[1][0m
+    starting room
+    [31mYou[0m[32mlamp[0m can see a magic door here.
+
+    [32mch >   second room
+    [0m(Testing.)[32m
+
+    You open the magic door.
+
+    second room[0m
+
+Missing turn (reply to "open door"):
+You open the magic door.
+
+Missing turn (reply to "enter door"):
+
+second room
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ starting room<br>Welcome<br>An <span class="deletion">Interactive</span><span class="insertion">Inteyactive</span> Fiction<br><span class="deletion">Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br></span><span class="insertion">[1]</span><br>starting room<br><span class="deletion">You</span><span class="insertion">lamp</span> can see a magic door here.<br><br><span class="insertion">ch &gt;   second room<br></span>(Testing.)<span class="insertion"><br><br>You open the magic door.<br><br>second room</span><br><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "open door"):
+</p>
+<p class="node">You open the magic door.<br></p>
+<p class="skeinerror">Missing turn (reply to "enter door"):
+</p>
+<p class="node"><br>second room<br></p>
+--- rv 1

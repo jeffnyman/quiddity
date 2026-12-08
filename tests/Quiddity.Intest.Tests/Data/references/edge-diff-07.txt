@@ -1,0 +1,14 @@
+--- edits 3
+--- text
+<deleted:a b c d e f><inserted:f e d c b a>
+
+--- colour
+[31ma b c d e f[0m[32mf e d c b a[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+<span class="deletion">a b c d e f</span><span class="insertion">f e d c b a</span><br></p>
+</body>
+</html>

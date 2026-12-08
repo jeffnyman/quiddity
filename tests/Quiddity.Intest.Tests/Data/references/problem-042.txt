@@ -1,0 +1,107 @@
+--- text
+Discrepancy on problem 1 (PM_TypeCheckBP2a):
+      >--> In the sentence 'if bar is a greeting listed in Table of Greetings' (source
+        text, line 11), it looks as if you intend 'bar is a greeting listed in
+        Table of Greetings' to be a condition, but that doesn't work because you
+        use the listed in relation (between a text and a table name) with a time
+        instead of a text.
+        I was trying to match this phrase:
+          if (bar is a greeting listed in table of <inserted:café >greetings - a condition): 
+        I recognised:
+        bar is a greeting listed in table of <deleted:greetings><inserted:You> = a condition
+Discrepancy on problem 2 (PM_TypeCheckBP2a):
+      <deleted:>--> In the sentence 'if 17 is a greeting listed in Table of Greetings' (source
+      >  text, line 12), it looks as if you intend '17 is a greeting listed in Table
+        of Greetings' to be a condition, but that doesn't work because you use the
+        listed in relation (between a text and a table name) with a number instead
+        of a text.
+        I was trying to match this phrase:
+          if (17 is a greeting listed in table of greetings - a condition): 
+        I recognised:
+        17 is a greeting listed in table of greetings = a condition
+--- rv 1
+--- actual
+[1] PM_TypeCheckBP2a (format 1)
+  >--> In the sentence 'if bar is a greeting listed in Table of Greetings' (source
+    text, line 11), it looks as if you intend 'bar is a greeting listed in
+    Table of Greetings' to be a condition, but that doesn't work because you
+    use the listed in relation (between a text and a table name) with a time
+    instead of a text.
+    I was trying to match this phrase:
+      if (bar is a greeting listed in table of café greetings - a condition): 
+    I recognised:
+    bar is a greeting listed in table of You = a condition
+[end]
+[2] PM_TypeCheckBP2a (format 1)
+    text, line 12), it looks as if you intend '17 is a greeting listed in Table
+    of Greetings' to be a condition, but that doesn't work because you use the
+    listed in relation (between a text and a table name) with a number instead
+    of a text.
+    I was trying to match this phrase:
+      if (17 is a greeting listed in table of greetings - a condition): 
+    I recognised:
+    17 is a greeting listed in table of greetings = a condition
+[end]
+--- ideal
+[1] PM_TypeCheckBP2a (format 1)
+  >--> In the sentence 'if bar is a greeting listed in Table of Greetings' (source
+    text, line 11), it looks as if you intend 'bar is a greeting listed in
+    Table of Greetings' to be a condition, but that doesn't work because you
+    use the listed in relation (between a text and a table name) with a time
+    instead of a text.
+    I was trying to match this phrase:
+      if (bar is a greeting listed in table of greetings - a condition): 
+    I recognised:
+    bar is a greeting listed in table of greetings = a condition
+[end]
+[2] PM_TypeCheckBP2a (format 1)
+  >--> In the sentence 'if 17 is a greeting listed in Table of Greetings' (source
+    text, line 12), it looks as if you intend '17 is a greeting listed in Table
+    of Greetings' to be a condition, but that doesn't work because you use the
+    listed in relation (between a text and a table name) with a number instead
+    of a text.
+    I was trying to match this phrase:
+      if (17 is a greeting listed in table of greetings - a condition): 
+    I recognised:
+    17 is a greeting listed in table of greetings = a condition
+[end]
+--- colour
+Discrepancy on problem 1 (PM_TypeCheckBP2a):
+      >--> In the sentence 'if bar is a greeting listed in Table of Greetings' (source
+        text, line 11), it looks as if you intend 'bar is a greeting listed in
+        Table of Greetings' to be a condition, but that doesn't work because you
+        use the listed in relation (between a text and a table name) with a time
+        instead of a text.
+        I was trying to match this phrase:
+          if (bar is a greeting listed in table of [32mcafé [0mgreetings - a condition): 
+        I recognised:
+        bar is a greeting listed in table of [31mgreetings[0m[32mYou[0m = a condition
+Discrepancy on problem 2 (PM_TypeCheckBP2a):
+      [31m>--> In the sentence 'if 17 is a greeting listed in Table of Greetings' (source
+      [0m  text, line 12), it looks as if you intend '17 is a greeting listed in Table
+        of Greetings' to be a condition, but that doesn't work because you use the
+        listed in relation (between a text and a table name) with a number instead
+        of a text.
+        I was trying to match this phrase:
+          if (17 is a greeting listed in table of greetings - a condition): 
+        I recognised:
+        17 is a greeting listed in table of greetings = a condition
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_TypeCheckBP2a):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; In the sentence 'if bar is a greeting listed in Table of Greetings' (source<br>    text, line 11), it looks as if you intend 'bar is a greeting listed in<br>    Table of Greetings' to be a condition, but that doesn't work because you<br>    use the listed in relation (between a text and a table name) with a time<br>    instead of a text.<br>    I was trying to match this phrase:<br>      if (bar is a greeting listed in table of <span class="insertion">café </span>greetings - a condition): <br>    I recognised:<br>    bar is a greeting listed in table of <span class="deletion">greetings</span><span class="insertion">You</span> = a condition<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on problem 2 (PM_TypeCheckBP2a):
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">&gt;--&gt; In the sentence 'if 17 is a greeting listed in Table of Greetings' (source<br>  </span>  text, line 12), it looks as if you intend '17 is a greeting listed in Table<br>    of Greetings' to be a condition, but that doesn't work because you use the<br>    listed in relation (between a text and a table name) with a number instead<br>    of a text.<br>    I was trying to match this phrase:<br>      if (17 is a greeting listed in table of greetings - a condition): <br>    I recognised:<br>    17 is a greeting listed in table of greetings = a condition<br></p>
+</body>
+</html>
+--- rv 1

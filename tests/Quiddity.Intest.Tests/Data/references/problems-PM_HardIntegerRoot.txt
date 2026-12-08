@@ -1,0 +1,32 @@
+--- text
+Missing problem (PM_KindRequiresGlulx):
+  >--> You wrote 'let x be given by x^4 = 17 where x is a number' (source text, line 4),
+    but with the settings for this project as they are, I'm unable to make use
+    of a real number. (Try changing to Glulx on the Settings panel; that should
+    fix it.)
+Missing problem (PM_HardIntegerRoot):
+  >--> In 'let x be given by x^4 = 17 where x is a number' (source text, line 4),
+    you asked me to solve the equation 'x^4 = 17', but that would have involved
+    taking a tricky root of a whole number. Using real numbers that would be
+    easy, but with whole numbers I'm unable to get there.
+--- rv 1
+--- colour
+Missing problem (PM_KindRequiresGlulx):
+  >--> You wrote 'let x be given by x^4 = 17 where x is a number' (source text, line 4),
+    but with the settings for this project as they are, I'm unable to make use
+    of a real number. (Try changing to Glulx on the Settings panel; that should
+    fix it.)
+Missing problem (PM_HardIntegerRoot):
+  >--> In 'let x be given by x^4 = 17 where x is a number' (source text, line 4),
+    you asked me to solve the equation 'x^4 = 17', but that would have involved
+    taking a tricky root of a whole number. Using real numbers that would be
+    easy, but with whole numbers I'm unable to get there.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_KindRequiresGlulx):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'let x be given by x^4 = 17 where x is a number' (source text, line 4),<br>    but with the settings for this project as they are, I'm unable to make use<br>    of a real number. (Try changing to Glulx on the Settings panel; that should<br>    fix it.)</p>
+<p class="skeinerror">Missing problem (PM_HardIntegerRoot):
+</p>
+<p class="node">  &gt;--&gt; In 'let x be given by x^4 = 17 where x is a number' (source text, line 4),<br>    you asked me to solve the equation 'x^4 = 17', but that would have involved<br>    taking a tricky root of a whole number. Using real numbers that would be<br>    easy, but with whole numbers I'm unable to get there.</p>
+--- rv 1

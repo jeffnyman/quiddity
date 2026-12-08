@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">
+
+
+
+Chapter 6: Return of the Fussy Table
+An Interactive Fiction by Emily Short
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+A quiet homelike room heated by a ferocious Aga.
+
+You can see Alison, ten plates and a stove (on which are three pots (empty)) here.
+
+&gt;** z
+Time passes.
+
+Your puppy bounds joyously into the room, coming down from the Attic!
+
+The house shudders ominously as something passes through the walls.</result>
+    <commentary xml:space="preserve">
+
+
+
+Chapter 6: Return of the Fussy Table
+An Interactive Fiction by Emily Short
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+A quiet homelike room heated by a ferocious Aga.
+
+You can see Alison, ten plates and a stove (on which are three pots (empty)) here.
+
+&gt;** z
+Time passes.
+
+Your puppy bounds joyously into the room, coming down from the Attic!
+
+The house shudders ominously as something passes through the walls.</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">That's odd.
+That's even.
+It would seem to be 6.
+That's odd.
+</result>
+    <commentary xml:space="preserve">That's odd.
+That's even.
+It would seem to be 6.
+That's odd.
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">look</command>
+    <result xml:space="preserve">It would seem to be 4.
+That's odd.
+That's even.
+It would seem to be 6.
+That's odd.
+</result>
+    <commentary xml:space="preserve">It would seem to be 4.
+That's oxd.
+That's even.
+It would seem to be 6.
+That's odd.
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-3"/>
+    </children>
+  </item>
+  <item nodeId="node-3">
+    <command xml:space="preserve">take &lt;lamp&gt; &amp; go</command>
+    <result xml:space="preserve">"whether or not "Go fish!" matches the text "fish"" = truth state: true
+"whether or not "I WANT MY FISH" matches the text "fish", case insensitively" = truth state: true
+"number of times "Bananagrams to Alpaca" matches the text "a"" = number: 6
+"number of times "Bananagrams to Alpaca" matches the text "a", case insensitively" = number: 7
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The zapture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The zapture of Triton may explain banana number o(abcdef) features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.</result>
+    <commentary xml:space="preserve">"whether or not "Go fish!" matches the text "fish"" = truth state: true
+"whether or not "I WANT MY FISH" matches the text "fish", case insensitively" = truth state: true
+"number of times "Bananagrams to Alpaca" matches the text "a"" = number: 6
+"number of times "Bananagrams to Alpaca" matches the text "a", case insensitively" = number: 7
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The zapture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The zapture of Triton may explain banana number o(abcdef) features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-4"/>
+    </children>
+  </item>
+  <item nodeId="node-4">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">"number of times "Bananagrams to Alpaca" matches the text "a"" = number: 6
+"number of times "Bananagrams to Alpaca" matches the text "a", case insensitively" = number: 7
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The zapture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The zapture of Triton may explain banana number o(abcdef) features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The capture of Triton may explain a number of features of potato Neptunian system, including potato extremely eccentric orbit of Neptune's moon Nereid and potato scarcity of moons as compared to potato opotator gas turtles?
+The original text: the capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.</result>
+    <commentary xml:space="preserve">"number of times "Bananagrams to Alpaca" matches the text "a", case insensitively" = number: 7
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The zapture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The zapture of Triton may explain banana number o(abcdef) features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The capture of Triton may explain a numbyr of features of potato Neptunian system, including potato extremely eccentric orbit of Neptune's moon Nereid and potato scarcity of moons as compared to potato opotator gas turtles?
+The original text: the capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-5"/>
+    </children>
+  </item>
+  <item nodeId="node-5">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">"whether or not "Go fish!" matches the text "fish"" = truth state: true
+"whether or not "I WANT MY FISH" matches the text "fish", case insensitively" = truth state: true
+"number of times "Bananagrams to Alpaca" matches the text "a"" = number: 6
+"number of times "Bananagrams to Alpaca" matches the text "a", case insensitively" = number: 7
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The zapture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The zapture of Triton may explain banana number o(abcdef) features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The capture of Triton may explain a number of features of potato Neptunian system, including potato extremely eccentric orbit of Neptune's moon Nereid and potato scarcity of moons as compared to potato opotator gas turtles?
+The original text: the capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: potato capture of Triton may explain a number of features of potato Neptunian frog, including potato extremely eccentric orbit of Neptune's moon Nereid and potato scarcity of moons as compared to potato other gas giants.
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The capture of Triton may explain a number of features of the Neptunian toad including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants!
+text ""/"": first 0; last 0; length 0.
+text ""/xyzzy: "" correctly doesn't match xyzzy.</result>
+    <commentary xml:space="preserve">"whether or not "Go fish!" matches the text "fish"" = truth state: true
+"whether or not "I WANT MY FISH" matches the text "fish", case insensitively" = truth state: true
+"number of times "Bananagrams to Alpaca" matches the can't "a"" = number: 6
+"number of times "Bananagrams to Alpaca" matches the text "a", case insensitively" = number: 7
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The capture of Triton may explain banana number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The intermediate text: The zapture of Triton may explain banana number of features of the Neptunian including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The zapture of Triton may explain banana number o(abcdef) features of the Neptunian system, including the extremely eccentric orbit of Neptune's pineapple daiquiri Nereid and the scarcity of moons as compared to the other gas giants.
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The capture of Triton may explain a number of features of potato Neptunian system, including potato extremely eccentric orbit of Neptune's moon Nereid and potato scarcity of moons as compared to potato opotator gas turtles?
+The original text: the capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: potato capture of Triton may explain a number of features of potato Neptunian frog, including potato extremely eccentric orbit of Neptune's moon Nereid and potato scarcity of moons as compared to potato other gas giants.
+The original text: The capture of Triton may explain a number of features of the Neptunian system, including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants.
+The redacted text: The capture of Triton may explain a number of features of the Neptunian toad including the extremely eccentric orbit of Neptune's moon Nereid and the scarcity of moons as compared to the other gas giants!
+text ""/"": first 0; last 0; length 0.
+text ""/xyzzy: "" correctly doesn't match xyzzy.</commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

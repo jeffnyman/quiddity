@@ -1,0 +1,130 @@
+--- text
+Discrepancy at line 3:
+    I've now read your source <inserted:> >text, which is 32 words long.
+Missing line 7:
+  >--> In 'The splodge rule is not listed after the flibble rule in the instead
+Missing line 8:
+    rules' (source text, line 7), you used the special verb 'to be listed' -
+Missing line 9:
+    which specifies how rules are listed in rulebooks - in a way too
+Missing line 10:
+    complicated to be accompanied by 'not', so that the result was too vague.
+Missing line 11:
+    The usual form is: 'The summer breeze rule is not listed in the meadow
+Missing line 12:
+    noises rulebook'.
+Missing line 13:
+Inform 7 has finished: 19 centiseconds used.
+Missing line 14:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source > text, which is 32 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_BadRulePlacementNegation
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 32 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_BadRulePlacementNegation
+[end]
+[6] line 7 (format 7)
+  >--> In 'The splodge rule is not listed after the flibble rule in the instead
+[end]
+[7] line 8 (format 7)
+    rules' (source text, line 7), you used the special verb 'to be listed' -
+[end]
+[8] line 9 (format 7)
+    which specifies how rules are listed in rulebooks - in a way too
+[end]
+[9] line 10 (format 7)
+    complicated to be accompanied by 'not', so that the result was too vague.
+[end]
+[10] line 11 (format 7)
+    The usual form is: 'The summer breeze rule is not listed in the meadow
+[end]
+[11] line 12 (format 7)
+    noises rulebook'.
+[end]
+[12] line 13 (format 7)
+Inform 7 has finished: 19 centiseconds used.
+[end]
+[13] line 14 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 3:
+    I've now read your source [32m> [0mtext, which is 32 words long.
+Missing line 7:
+  >--> In 'The splodge rule is not listed after the flibble rule in the instead
+Missing line 8:
+    rules' (source text, line 7), you used the special verb 'to be listed' -
+Missing line 9:
+    which specifies how rules are listed in rulebooks - in a way too
+Missing line 10:
+    complicated to be accompanied by 'not', so that the result was too vague.
+Missing line 11:
+    The usual form is: 'The summer breeze rule is not listed in the meadow
+Missing line 12:
+    noises rulebook'.
+Missing line 13:
+Inform 7 has finished: 19 centiseconds used.
+Missing line 14:
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I've now read your source <span class="insertion">&gt; </span>text, which is 32 words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">  &gt;--&gt; In 'The splodge rule is not listed after the flibble rule in the instead</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">    rules' (source text, line 7), you used the special verb 'to be listed' -</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">    which specifies how rules are listed in rulebooks - in a way too</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    complicated to be accompanied by 'not', so that the result was too vague.</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">    The usual form is: 'The summer breeze rule is not listed in the meadow</p>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node">    noises rulebook'.</p>
+<p class="skeinerror">Missing line 13:
+</p>
+<p class="node">Inform 7 has finished: 19 centiseconds used.</p>
+<p class="skeinerror">Missing line 14:
+</p>
+<p class="node"></p>
+--- rv 1

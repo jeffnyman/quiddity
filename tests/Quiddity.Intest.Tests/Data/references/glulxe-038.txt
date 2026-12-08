@@ -1,0 +1,46 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    phrase number -> number: doubling
+    "doubling applied to 2" = number: 4
+    phrase text -> number: length extraction
+    "length extraction applied to "Hello world!"" = number: 12
+    "length of "Hello <deleted:world!""><inserted:see> = number: 12
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+phrase number -> number: doubling
+"doubling applied to 2" = number: 4
+phrase text -> number: length extraction
+"length extraction applied to "Hello world!"" = number: 12
+"length of "Hello see = number: 12
+
+[end]
+--- ideal
+[1] opening text (format 5)
+phrase number -> number: doubling
+"doubling applied to 2" = number: 4
+phrase text -> number: length extraction
+"length extraction applied to "Hello world!"" = number: 12
+"length of "Hello world!"" = number: 12
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    phrase number -> number: doubling
+    "doubling applied to 2" = number: 4
+    phrase text -> number: length extraction
+    "length extraction applied to "Hello world!"" = number: 12
+    "length of "Hello [31mworld!""[0m[32msee[0m = number: 12
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+phrase number -&gt; number: doubling<br>"doubling applied to 2" = number: 4<br>phrase text -&gt; number: length extraction<br>"length extraction applied to "Hello world!"" = number: 12<br>"length of "Hello <span class="deletion">world!""</span><span class="insertion">see</span> = number: 12<br><br></p>
+</body>
+</html>
+--- rv 1

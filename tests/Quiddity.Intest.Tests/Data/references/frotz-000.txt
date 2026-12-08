@@ -1,0 +1,53 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Park
+    Welcome
+    <inserted:e c:\d café any a/b
+    >An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Park (on the blanket)
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Park
+Welcome
+e c:\d café any a/b
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Park (on the blanket)
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Park
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Park (on the blanket)
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Park
+    Welcome
+    [32me c:\d café any a/b
+    [0mAn Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Park (on the blanket)
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Park<br>Welcome<br><span class="insertion">e c:\d café any a/b<br></span>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Park (on the blanket)<br><br></p>
+</body>
+</html>
+--- rv 1

@@ -1,0 +1,61 @@
+--- text
+Discrepancy on problem 1 (PM_ActionVarsPastTense):
+      >--> You wrote 'if the noun was in the Wharf' (source text, line 4): but it
+        is misleading to talk about the noun, the second noun or the person asked
+        to do something in past tenses, because in the past, those were different
+        <deleted:things><inserted:lamp> and people, or may have been nothing at all. Writing 'if the noun
+        has been unlocked' tends not to do what we might hope because the value of
+        'noun' changes every turn. So such conditions are not allowed, although to
+        get around this we can instead write 'if we have unlocked the noun', which<inserted:
+    [1] a/b über>
+        uses a special mechanism to remember everything which has happened to every
+        object.
+--- rv 1
+--- actual
+[1] PM_ActionVarsPastTense (format 1)
+  >--> You wrote 'if the noun was in the Wharf' (source text, line 4): but it
+    is misleading to talk about the noun, the second noun or the person asked
+    to do something in past tenses, because in the past, those were different
+    lamp and people, or may have been nothing at all. Writing 'if the noun
+    has been unlocked' tends not to do what we might hope because the value of
+    'noun' changes every turn. So such conditions are not allowed, although to
+    get around this we can instead write 'if we have unlocked the noun', which
+[1] a/b über
+    uses a special mechanism to remember everything which has happened to every
+    object.
+[end]
+--- ideal
+[1] PM_ActionVarsPastTense (format 1)
+  >--> You wrote 'if the noun was in the Wharf' (source text, line 4): but it
+    is misleading to talk about the noun, the second noun or the person asked
+    to do something in past tenses, because in the past, those were different
+    things and people, or may have been nothing at all. Writing 'if the noun
+    has been unlocked' tends not to do what we might hope because the value of
+    'noun' changes every turn. So such conditions are not allowed, although to
+    get around this we can instead write 'if we have unlocked the noun', which
+    uses a special mechanism to remember everything which has happened to every
+    object.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_ActionVarsPastTense):
+      >--> You wrote 'if the noun was in the Wharf' (source text, line 4): but it
+        is misleading to talk about the noun, the second noun or the person asked
+        to do something in past tenses, because in the past, those were different
+        [31mthings[0m[32mlamp[0m and people, or may have been nothing at all. Writing 'if the noun
+        has been unlocked' tends not to do what we might hope because the value of
+        'noun' changes every turn. So such conditions are not allowed, although to
+        get around this we can instead write 'if we have unlocked the noun', which[32m
+    [1] a/b über[0m
+        uses a special mechanism to remember everything which has happened to every
+        object.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_ActionVarsPastTense):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'if the noun was in the Wharf' (source text, line 4): but it<br>    is misleading to talk about the noun, the second noun or the person asked<br>    to do something in past tenses, because in the past, those were different<br>    <span class="deletion">things</span><span class="insertion">lamp</span> and people, or may have been nothing at all. Writing 'if the noun<br>    has been unlocked' tends not to do what we might hope because the value of<br>    'noun' changes every turn. So such conditions are not allowed, although to<br>    get around this we can instead write 'if we have unlocked the noun', which<span class="insertion"><br>[1] a/b über</span><br>    uses a special mechanism to remember everything which has happened to every<br>    object.<br></p>
+</body>
+</html>
+--- rv 1

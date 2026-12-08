@@ -1,0 +1,63 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    "T" = number: 0
+    "T<deleted:2" = text:
+    "T>3" = action: waiting<inserted:
+    er a/b and über naïve
+    ] 123 lamp c:\d c:\d>
+    Welcome
+    An Interactive Fiction<deleted:
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+    >
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+"T" = number: 0
+"T3" = action: waiting
+er a/b and über naïve
+] 123 lamp c:\d c:\d
+Welcome
+An Interactive Fiction
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+"T" = number: 0
+"T2" = text:
+"T3" = action: waiting
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    "T" = number: 0
+    "T[31m2" = text:
+    "T[0m3" = action: waiting[32m
+    er a/b and über naïve
+    ] 123 lamp c:\d c:\d[0m
+    Welcome
+    An Interactive Fiction[31m
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+    [0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br>"T" = number: 0<br>"T<span class="deletion">2" = text:<br>"T</span>3" = action: waiting<span class="insertion"><br>er a/b and über naïve<br>] 123 lamp c:\d c:\d</span><br>Welcome<br>An Interactive Fiction<span class="deletion"><br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Home<br></span><br></p>
+</body>
+</html>
+--- rv 1

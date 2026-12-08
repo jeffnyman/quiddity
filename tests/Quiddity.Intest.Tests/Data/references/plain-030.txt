@@ -1,0 +1,152 @@
+--- text
+Discrepancy at line 14:
+      >--> In 'A thing <deleted:can><inserted:cén> be open or unlocked' (source text, line 7), you proposed
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L91 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 30 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42485 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_MiscellaneousEOProblem
+[end]
+[6] line 7 (format 7)
+  >--> In 'A thing can be carrying capacity' (source text, line 3), you
+[end]
+[7] line 8 (format 7)
+    proposed the new either/or property 'carrying capacity': but this already
+[end]
+[8] line 9 (format 7)
+    has a meaning as a value property.
+[end]
+[9] line 10 (format 7)
+Problem__ PM_MiscellaneousEOProblem
+[end]
+[10] line 11 (format 7)
+  >--> In 'A thing can be 10' (source text, line 5), you proposed the new
+[end]
+[11] line 12 (format 7)
+    either/or property '10': but this already has a meaning.
+[end]
+[12] line 13 (format 7)
+Problem__ PM_MiscellaneousEOProblem
+[end]
+[13] line 14 (format 7)
+  >--> In 'A thing cén be open or unlocked' (source text, line 7), you proposed
+[end]
+[14] line 15 (format 7)
+    the new either/or property 'unlocked': but this is not the same negation as
+[end]
+[15] line 16 (format 7)
+    the last time this either/or property was used.
+[end]
+[16] line 17 (format 7)
+Problem__ PM_BrokenNegationPair
+[end]
+[17] line 18 (format 7)
+  >--> In 'A thing can be open or not open' (source text, line 9), you proposed
+[end]
+[18] line 19 (format 7)
+    to set up the properties 'open' and 'not open' as opposites of each other.
+[end]
+[19] line 20 (format 7)
+    But I can't allow that, because 'open' already has an opposite in another
+[end]
+[20] line 21 (format 7)
+    context ('closed').
+[end]
+[21] line 22 (format 7)
+Inform 7 has finished: 19 centiseconds used.
+[end]
+[22] line 23 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L91 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 30 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42485 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_MiscellaneousEOProblem
+[end]
+[6] line 7 (format 7)
+  >--> In 'A thing can be carrying capacity' (source text, line 3), you
+[end]
+[7] line 8 (format 7)
+    proposed the new either/or property 'carrying capacity': but this already
+[end]
+[8] line 9 (format 7)
+    has a meaning as a value property.
+[end]
+[9] line 10 (format 7)
+Problem__ PM_MiscellaneousEOProblem
+[end]
+[10] line 11 (format 7)
+  >--> In 'A thing can be 10' (source text, line 5), you proposed the new
+[end]
+[11] line 12 (format 7)
+    either/or property '10': but this already has a meaning.
+[end]
+[12] line 13 (format 7)
+Problem__ PM_MiscellaneousEOProblem
+[end]
+[13] line 14 (format 7)
+  >--> In 'A thing can be open or unlocked' (source text, line 7), you proposed
+[end]
+[14] line 15 (format 7)
+    the new either/or property 'unlocked': but this is not the same negation as
+[end]
+[15] line 16 (format 7)
+    the last time this either/or property was used.
+[end]
+[16] line 17 (format 7)
+Problem__ PM_BrokenNegationPair
+[end]
+[17] line 18 (format 7)
+  >--> In 'A thing can be open or not open' (source text, line 9), you proposed
+[end]
+[18] line 19 (format 7)
+    to set up the properties 'open' and 'not open' as opposites of each other.
+[end]
+[19] line 20 (format 7)
+    But I can't allow that, because 'open' already has an opposite in another
+[end]
+[20] line 21 (format 7)
+    context ('closed').
+[end]
+[21] line 22 (format 7)
+Inform 7 has finished: 19 centiseconds used.
+[end]
+[22] line 23 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 14:
+      >--> In 'A thing [31mcan[0m[32mcén[0m be open or unlocked' (source text, line 7), you proposed
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 14:
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; In 'A thing <span class="deletion">can</span><span class="insertion">cén</span> be open or unlocked' (source text, line 7), you proposed<br></p>
+</body>
+</html>
+--- rv 1

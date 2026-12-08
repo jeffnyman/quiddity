@@ -1,0 +1,34 @@
+--- edits 3
+--- text
+Inform 7 build 6L26 has started.
+I've now read <inserted:thing. >your source text, which is 20 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_QuantityKindNothing
+  >--> The sentence 'The just-released item is nothing' (source text, line 1)
+    tells me that 'just-released item', which should be a thing that varies, is
+    to have the initial value 'nothing'. This is allowed as an 'object which
+    varies', but the rules are stricter for a thing.
+Inform 7 has finished: 23 centiseconds used.
+
+
+--- colour
+Inform 7 build 6L26 has started.
+I've now read [32mthing. [0myour source text, which is 20 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_QuantityKindNothing
+  >--> The sentence 'The just-released item is nothing' (source text, line 1)
+    tells me that 'just-released item', which should be a thing that varies, is
+    to have the initial value 'nothing'. This is allowed as an 'object which
+    varies', but the rules are stricter for a thing.
+Inform 7 has finished: 23 centiseconds used.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 has started.<br>I've now read <span class="insertion">thing. </span>your source text, which is 20 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42597 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br>Problem__ PM_QuantityKindNothing<br>  &gt;--&gt; The sentence 'The just-released item is nothing' (source text, line 1)<br>    tells me that 'just-released item', which should be a thing that varies, is<br>    to have the initial value 'nothing'. This is allowed as an 'object which<br>    varies', but the rules are stricter for a thing.<br>Inform 7 has finished: 23 centiseconds used.<br><br></p>
+</body>
+</html>

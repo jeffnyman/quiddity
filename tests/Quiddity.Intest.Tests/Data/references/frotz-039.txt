@@ -1,0 +1,68 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Foo
+    <inserted: Foo
+    >Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150831 / Inform 7 build 6M54 (I6/v6.33 lib 6/12N) SD
+
+    Foo
+    <inserted:Foo
+    >A nice room.
+
+    A cool table is here.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Foo
+ Foo
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 999999 / Inform 7 build 6M54 (I6/v6.33 lib 6/12N) SD
+
+Foo
+Foo
+A nice room.
+
+A cool table is here.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Foo
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150831 / Inform 7 build 6M54 (I6/v6.33 lib 6/12N) SD
+
+Foo
+A nice room.
+
+A cool table is here.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Foo
+    [32m Foo
+    [0mWelcome
+    An Interactive Fiction
+    Release 1 / Serial number 150831 / Inform 7 build 6M54 (I6/v6.33 lib 6/12N) SD
+
+    Foo
+    [32mFoo
+    [0mA nice room.
+
+    A cool table is here.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Foo<br><span class="insertion"> Foo<br></span>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150831 / Inform 7 build 6M54 (I6/v6.33 lib 6/12N) SD<br><br>Foo<br><span class="insertion">Foo<br></span>A nice room.<br><br>A cool table is here.<br><br></p>
+</body>
+</html>
+--- rv 1

@@ -1,0 +1,37 @@
+--- text
+Missing problem (PM_TooManyLocals):
+  >--> You wrote 'if every room encloses a thing that is A0 that is A1 that is
+    A2 that is A3 that is A4 that is A5 that is A6 that is A7 that is A8' (source
+    text, line 12): but there are too many temporarily-named values in this
+    phrase, which may be a sign that it is complicated enough to need breaking
+    up into smaller phrases making use of each other. The limit is 15 at a time
+    for a Z-machine project (see the Settings) and 256 at a time for Glulx.
+    That has to include both values created in the declaration of a phrase
+    (e.g. the 'N' in 'To deduct (N - a number) points: ...', or the 'watcher'
+    in 'Instead of taking something in the presence of a man (called the
+    watcher): ...'), and also values created with 'let' or 'repeat' (each
+    'repeat' loop claiming two such values) - not to mention one or two values
+    occasionally needed to work with Tables. Because of all this, it's best to
+    keep the complexity to a minimum within any single phrase.
+--- rv 1
+--- colour
+Missing problem (PM_TooManyLocals):
+  >--> You wrote 'if every room encloses a thing that is A0 that is A1 that is
+    A2 that is A3 that is A4 that is A5 that is A6 that is A7 that is A8' (source
+    text, line 12): but there are too many temporarily-named values in this
+    phrase, which may be a sign that it is complicated enough to need breaking
+    up into smaller phrases making use of each other. The limit is 15 at a time
+    for a Z-machine project (see the Settings) and 256 at a time for Glulx.
+    That has to include both values created in the declaration of a phrase
+    (e.g. the 'N' in 'To deduct (N - a number) points: ...', or the 'watcher'
+    in 'Instead of taking something in the presence of a man (called the
+    watcher): ...'), and also values created with 'let' or 'repeat' (each
+    'repeat' loop claiming two such values) - not to mention one or two values
+    occasionally needed to work with Tables. Because of all this, it's best to
+    keep the complexity to a minimum within any single phrase.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_TooManyLocals):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'if every room encloses a thing that is A0 that is A1 that is<br>    A2 that is A3 that is A4 that is A5 that is A6 that is A7 that is A8' (source<br>    text, line 12): but there are too many temporarily-named values in this<br>    phrase, which may be a sign that it is complicated enough to need breaking<br>    up into smaller phrases making use of each other. The limit is 15 at a time<br>    for a Z-machine project (see the Settings) and 256 at a time for Glulx.<br>    That has to include both values created in the declaration of a phrase<br>    (e.g. the 'N' in 'To deduct (N - a number) points: ...', or the 'watcher'<br>    in 'Instead of taking something in the presence of a man (called the<br>    watcher): ...'), and also values created with 'let' or 'repeat' (each<br>    'repeat' loop claiming two such values) - not to mention one or two values<br>    occasionally needed to work with Tables. Because of all this, it's best to<br>    keep the complexity to a minimum within any single phrase.</p>
+--- rv 1

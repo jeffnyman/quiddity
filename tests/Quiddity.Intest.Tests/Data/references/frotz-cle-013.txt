@@ -1,0 +1,74 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Frozen in Solid Ice
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    <inserted:über>
+    Frozen in Solid Ice
+
+    (Testing.)
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Frozen in Solid Ice
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+über
+Frozen in Solid Ice
+
+(Testing.)
+
+[end]
+[2] reply to "i" (format 4)
+You are carrying nothing.
+
+[end]
+[3] reply to "take me" (format 4)
+You're not really at liberty to do that.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Frozen in Solid Ice
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Frozen in Solid Ice
+
+(Testing.)
+
+[end]
+[2] reply to "i" (format 4)
+You are carrying nothing.
+
+[end]
+[3] reply to "take me" (format 4)
+You're not really at liberty to do that.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Frozen in Solid Ice
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [32müber[0m
+    Frozen in Solid Ice
+
+    (Testing.)
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Frozen in Solid Ice<br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><span class="insertion">über</span><br>Frozen in Solid Ice<br><br>(Testing.)<br><br></p>
+</body>
+</html>
+--- rv 1

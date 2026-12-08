@@ -1,0 +1,161 @@
+--- text
+Discrepancy at line 2:
+    Inform <deleted:7 >build 6L26 has start<deleted:ed><inserted:ey>.
+Discrepancy at line 3:
+    <deleted:I've now read your source text, which is 37 words long.><inserted:and > > 123 lamp>
+Missing line 4:
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Missing line 6:
+Problem__ PM_ObjectIncWhen
+Missing line 7:
+  >--> The sentence 'Jumping when the actor is on the trampoline is
+Missing line 8:
+    high-jumping' (source text, line 5) seems to be talking about a previously
+Missing line 9:
+    unknown room or thing called Jumping when the actor. Ordinarily, I would
+Missing line 10:
+    create this, but because the name contains the word 'when' or 'while' I'm
+Missing line 11:
+    going to say no. That's because this far more often happens by mistake
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform build 6L26 has startey.
+[end]
+[2] line 3 (format 7)
+and > > 123 lamp
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 37 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_ObjectIncWhen
+[end]
+[6] line 7 (format 7)
+  >--> The sentence 'Jumping when the actor is on the trampoline is
+[end]
+[7] line 8 (format 7)
+    high-jumping' (source text, line 5) seems to be talking about a previously
+[end]
+[8] line 9 (format 7)
+    unknown room or thing called Jumping when the actor. Ordinarily, I would
+[end]
+[9] line 10 (format 7)
+    create this, but because the name contains the word 'when' or 'while' I'm
+[end]
+[10] line 11 (format 7)
+    going to say no. That's because this far more often happens by mistake
+[end]
+[11] line 12 (format 7)
+    than deliberately. For instance, people sometimes type lines like 'Jumping
+[end]
+[12] line 13 (format 7)
+    when the actor is on the trampoline is high-jumping.' But in fact although
+[end]
+[13] line 14 (format 7)
+    'jumping' is an action, 'Jumping when...' is not - 'when' can't be used
+[end]
+[14] line 15 (format 7)
+    here (though it can be used in rule preambles). So the sentence is instead
+[end]
+[15] line 16 (format 7)
+    read as making an object 'jumping when the actor' and putting it on top of
+[end]
+[16] line 17 (format 7)
+    another one, 'trampoline is high-jumping'. This can lead to a lot of
+[end]
+[17] line 18 (format 7)
+    confusion. If you genuinely do want an object whose name contains the word
+[end]
+[18] line 19 (format 7)
+    'when', try something like: 'In the box is a thing called When worlds
+[end]
+[19] line 20 (format 7)
+    collide.'
+[end]
+[20] line 21 (format 7)
+Inform 7 has finished: 16 centiseconds used.
+[end]
+[21] line 22 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    Inform [31m7 [0mbuild 6L26 has start[31med[0m[32mey[0m.
+Discrepancy at line 3:
+    [31mI've now read your source text, which is 37 words long.[0m[32mand > > 123 lamp[0m
+Missing line 4:
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Missing line 6:
+Problem__ PM_ObjectIncWhen
+Missing line 7:
+  >--> The sentence 'Jumping when the actor is on the trampoline is
+Missing line 8:
+    high-jumping' (source text, line 5) seems to be talking about a previously
+Missing line 9:
+    unknown room or thing called Jumping when the actor. Ordinarily, I would
+Missing line 10:
+    create this, but because the name contains the word 'when' or 'while' I'm
+Missing line 11:
+    going to say no. That's because this far more often happens by mistake
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+Inform <span class="deletion">7 </span>build 6L26 has start<span class="deletion">ed</span><span class="insertion">ey</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">I've now read your source text, which is 37 words long.</span><span class="insertion">and &gt; &gt; 123 lamp</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 4:
+</p>
+<p class="node">I've also read Standard Rules by Graham Nelson, which is 42597 words long.</p>
+<p class="skeinerror">Missing line 5:
+</p>
+<p class="node">I've also read English Language by Graham Nelson, which is 2288 words long.</p>
+<p class="skeinerror">Missing line 6:
+</p>
+<p class="node">Problem__ PM_ObjectIncWhen</p>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">  &gt;--&gt; The sentence 'Jumping when the actor is on the trampoline is</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">    high-jumping' (source text, line 5) seems to be talking about a previously</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">    unknown room or thing called Jumping when the actor. Ordinarily, I would</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    create this, but because the name contains the word 'when' or 'while' I'm</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">    going to say no. That's because this far more often happens by mistake</p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

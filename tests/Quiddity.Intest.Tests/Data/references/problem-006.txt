@@ -1,0 +1,49 @@
+--- text
+Discrepancy on problem 1 (PM_ExtInadequateVM):
+      >--> You wrote 'Include Extinadequatevm Extension by Araminta Intest' (source
+        text, line 1): but my copy of that extension stipulates that it is '(For
+        Glulx Only)'. That means it can only be used with certain of the possible
+    <inserted:such north
+    >    compiled story file formats, and at the moment, we don't fit the
+        requirements. (You can change the format used for this project on the
+        Settings panel.)
+--- rv 1
+--- actual
+[1] PM_ExtInadequateVM (format 1)
+  >--> You wrote 'Include Extinadequatevm Extension by Araminta Intest' (source
+    text, line 1): but my copy of that extension stipulates that it is '(For
+    Glulx Only)'. That means it can only be used with certain of the possible
+such north
+    compiled story file formats, and at the moment, we don't fit the
+    requirements. (You can change the format used for this project on the
+    Settings panel.)
+[end]
+--- ideal
+[1] PM_ExtInadequateVM (format 1)
+  >--> You wrote 'Include Extinadequatevm Extension by Araminta Intest' (source
+    text, line 1): but my copy of that extension stipulates that it is '(For
+    Glulx Only)'. That means it can only be used with certain of the possible
+    compiled story file formats, and at the moment, we don't fit the
+    requirements. (You can change the format used for this project on the
+    Settings panel.)
+[end]
+--- colour
+Discrepancy on problem 1 (PM_ExtInadequateVM):
+      >--> You wrote 'Include Extinadequatevm Extension by Araminta Intest' (source
+        text, line 1): but my copy of that extension stipulates that it is '(For
+        Glulx Only)'. That means it can only be used with certain of the possible
+    [32msuch north
+    [0m    compiled story file formats, and at the moment, we don't fit the
+        requirements. (You can change the format used for this project on the
+        Settings panel.)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_ExtInadequateVM):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'Include Extinadequatevm Extension by Araminta Intest' (source<br>    text, line 1): but my copy of that extension stipulates that it is '(For<br>    Glulx Only)'. That means it can only be used with certain of the possible<br><span class="insertion">such north<br></span>    compiled story file formats, and at the moment, we don't fit the<br>    requirements. (You can change the format used for this project on the<br>    Settings panel.)<br></p>
+</body>
+</html>
+--- rv 1

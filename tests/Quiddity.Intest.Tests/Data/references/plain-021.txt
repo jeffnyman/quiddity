@@ -1,0 +1,38 @@
+--- text
+--- rv 0
+--- actual
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in development)
+[end]
+[2] line 3 (format 7)
+line 1: Error:  The version number must be in the range 3 to 8
+[end]
+[3] line 4 (format 7)
+> Version FORWARD_CONSTANT;
+[end]
+[4] line 5 (format 7)
+Compiled with 1 error (no output)
+[end]
+[5] line 6 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in development)
+[end]
+[2] line 3 (format 7)
+line 1: Error:  The version number must be in the range 3 to 8
+[end]
+[3] line 4 (format 7)
+> Version FORWARD_CONSTANT;
+[end]
+[4] line 5 (format 7)
+Compiled with 1 error (no output)
+[end]
+[5] line 6 (format 7)
+
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

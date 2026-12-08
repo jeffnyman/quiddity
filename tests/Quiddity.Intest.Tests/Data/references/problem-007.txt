@@ -1,0 +1,53 @@
+--- text
+Discrepancy on problem 1 (PM_NumberOfTurns):
+      >--> In the sentence 'let T be the number of turns' (source text, line 4), I
+        was expecting to read a description of values, but instead found some text
+        that I couldn't understand - 'turns'. Perhaps by 'turns' you meant the
+        number of turns of play to date? If so, try 'turn count' instead.
+        I was trying to match this<deleted: phrase:>
+          number of (turns - description of values) <inserted:
+        But I didn't recognise 'turns'.>
+        But I didn't recognise 'turns'.
+--- rv 1
+--- actual
+[1] PM_NumberOfTurns (format 1)
+  >--> In the sentence 'let T be the number of turns' (source text, line 4), I
+    was expecting to read a description of values, but instead found some text
+    that I couldn't understand - 'turns'. Perhaps by 'turns' you meant the
+    number of turns of play to date? If so, try 'turn count' instead.
+    I was trying to match this
+      number of (turns - description of values) 
+    But I didn't recognise 'turns'.
+    But I didn't recognise 'turns'.
+[end]
+--- ideal
+[1] PM_NumberOfTurns (format 1)
+  >--> In the sentence 'let T be the number of turns' (source text, line 4), I
+    was expecting to read a description of values, but instead found some text
+    that I couldn't understand - 'turns'. Perhaps by 'turns' you meant the
+    number of turns of play to date? If so, try 'turn count' instead.
+    I was trying to match this phrase:
+      number of (turns - description of values) 
+    But I didn't recognise 'turns'.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_NumberOfTurns):
+      >--> In the sentence 'let T be the number of turns' (source text, line 4), I
+        was expecting to read a description of values, but instead found some text
+        that I couldn't understand - 'turns'. Perhaps by 'turns' you meant the
+        number of turns of play to date? If so, try 'turn count' instead.
+        I was trying to match this[31m phrase:[0m
+          number of (turns - description of values) [32m
+        But I didn't recognise 'turns'.[0m
+        But I didn't recognise 'turns'.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_NumberOfTurns):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; In the sentence 'let T be the number of turns' (source text, line 4), I<br>    was expecting to read a description of values, but instead found some text<br>    that I couldn't understand - 'turns'. Perhaps by 'turns' you meant the<br>    number of turns of play to date? If so, try 'turn count' instead.<br>    I was trying to match this<span class="deletion"> phrase:</span><br>      number of (turns - description of values) <span class="insertion"><br>    But I didn't recognise 'turns'.</span><br>    But I didn't recognise 'turns'.<br></p>
+</body>
+</html>
+--- rv 1

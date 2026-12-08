@@ -1,0 +1,152 @@
+--- text
+Discrepancy at line 3:
+    I've now read your source text, which is 15 <inserted:thing. >words long.<inserted: a\b\c>
+Discrepancy at line 8:
+        <deleted:text, line 3), I am unable to create the property 'bar', because it has too><inserted:vague a kind ('a relation of values'). I need to know exactly what kind of>
+Discrepancy at line 9:
+        <deleted:vague a kind ('a relation of >value<deleted:s'). I need to know exactly what kind of><inserted: goes the into each property: for instance, it's not enough to say 'A door a/b/c>
+Missing line 10:
+    value goes into each property: for instance, it's not enough to say 'A door
+Missing line 11:
+    has a list of values called the access list', because I don't know what the
+Missing line 12:
+    entries in this list would have to be - 'A door has a list of people called
+Missing line 13:
+    the access list' would be better.
+Missing line 14:
+Inform 7 has finished: 17 centiseconds used.
+Missing line 15:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 15 thing. words long. a\b\c
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_PropertyIndefinite
+[end]
+[6] line 7 (format 7)
+  >--> In the sentence 'A thing has a relation of values to values called bar' (source
+[end]
+[7] line 8 (format 7)
+    vague a kind ('a relation of values'). I need to know exactly what kind of
+[end]
+[8] line 9 (format 7)
+    value goes the into each property: for instance, it's not enough to say 'A door a/b/c
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 15 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_PropertyIndefinite
+[end]
+[6] line 7 (format 7)
+  >--> In the sentence 'A thing has a relation of values to values called bar' (source
+[end]
+[7] line 8 (format 7)
+    text, line 3), I am unable to create the property 'bar', because it has too
+[end]
+[8] line 9 (format 7)
+    vague a kind ('a relation of values'). I need to know exactly what kind of
+[end]
+[9] line 10 (format 7)
+    value goes into each property: for instance, it's not enough to say 'A door
+[end]
+[10] line 11 (format 7)
+    has a list of values called the access list', because I don't know what the
+[end]
+[11] line 12 (format 7)
+    entries in this list would have to be - 'A door has a list of people called
+[end]
+[12] line 13 (format 7)
+    the access list' would be better.
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 3:
+    I've now read your source text, which is 15 [32mthing. [0mwords long.[32m a\b\c[0m
+Discrepancy at line 8:
+        [31mtext, line 3), I am unable to create the property 'bar', because it has too[0m[32mvague a kind ('a relation of values'). I need to know exactly what kind of[0m
+Discrepancy at line 9:
+        [31mvague a kind ('a relation of [0mvalue[31ms'). I need to know exactly what kind of[0m[32m goes the into each property: for instance, it's not enough to say 'A door a/b/c[0m
+Missing line 10:
+    value goes into each property: for instance, it's not enough to say 'A door
+Missing line 11:
+    has a list of values called the access list', because I don't know what the
+Missing line 12:
+    entries in this list would have to be - 'A door has a list of people called
+Missing line 13:
+    the access list' would be better.
+Missing line 14:
+Inform 7 has finished: 17 centiseconds used.
+Missing line 15:
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I've now read your source text, which is 15 <span class="insertion">thing. </span>words long.<span class="insertion"> a\b\c</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">text, line 3), I am unable to create the property 'bar', because it has too</span><span class="insertion">vague a kind ('a relation of values'). I need to know exactly what kind of</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">vague a kind ('a relation of </span>value<span class="deletion">s'). I need to know exactly what kind of</span><span class="insertion"> goes the into each property: for instance, it's not enough to say 'A door a/b/c</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    value goes into each property: for instance, it's not enough to say 'A door</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">    has a list of values called the access list', because I don't know what the</p>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node">    entries in this list would have to be - 'A door has a list of people called</p>
+<p class="skeinerror">Missing line 13:
+</p>
+<p class="node">    the access list' would be better.</p>
+<p class="skeinerror">Missing line 14:
+</p>
+<p class="node">Inform 7 has finished: 17 centiseconds used.</p>
+<p class="skeinerror">Missing line 15:
+</p>
+<p class="node"></p>
+--- rv 1

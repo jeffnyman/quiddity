@@ -1,0 +1,14 @@
+--- edits 3
+--- text
+x///<inserted:/>y
+
+--- colour
+x///[32m/[0my
+
+--- html
+<html>
+<body>
+<p class="node">
+x///<span class="insertion">/</span>y<br></p>
+</body>
+</html>

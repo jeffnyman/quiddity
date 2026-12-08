@@ -1,0 +1,439 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Mysterious Void
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Mysterious Void
+
+    (Testing.)
+    <deleted:
+    >Discrepancy on turn 1 (reply to "showme fish"):
+    fish - thing
+    location: out of play
+    unlit, inedible, portable; singular-named, improper-named
+    description: none
+    <inserted:description: none
+    >initial appearance: none
+    printed name: "fish"
+    printed plural name: none
+    indefinite article: none
+    <inserted:indefinite article: none
+    >list grouping key: none<inserted:
+
+    Red does not scratch green.>
+
+Unexpected turn 2 (reply to "relations" not reply to "n"):
+Affinity relates one colour to another:
+  red  ==  blue
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+   >=>  yellow
+  The fish  >=>  blue
+Decodedness relates one colour to one thing:
+  red  >=>  the fish
+
+Unexpected turn 3 (reply to "z" not reply to "n"):
+Discrepancy on turn 4 (reply to "n"):
+    Red <deleted:does not >scratch<inserted:es> green.
+
+Discrepancy on turn 5 (reply to "relations"):
+    Affinity relates one colour to another:
+      red  ==  <deleted:blue><inserted:green
+    Disaffinity relates one thing to another:
+      You  ==  fish>
+    Afterness relates one thing to one thing:
+      C  >=>  B<inserted:
+      D  >=>  C>
+      D  >=>  C
+    Brighterness relates one colour to one colour:
+      red  >=>  green
+      blue  >=>  red
+    Codedness relates one thing to one colour:
+      You  >=>  yellow
+      The fish  >=>  blue
+    Decodedness relates one colour to one thing:
+      red  <deleted:>=>  the fish><inserted: yourself>
+
+Unexpected turn 6 (reply to "jump" not reply to "z"):
+Red does not scratch green.
+
+Unexpected turn 7 (reply to "relations" not reply to "z"):
+Disaffinity relates one thing can't another:
+c:\d  You  ==  fish
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+Decodedness relates one colour to one thing:
+  red  >=>  yourself
+
+Unexpected turn 8 (reply to "showme fish" not reply to "z"):
+fish - thing
+location: out of play
+unlit, inedible, portable; singular-named, improper-named
+description: none
+initial appearance: none
+printed name: "fish"
+printed plural name: none
+indefinite article: none
+list grouping key: none
+
+Missing turn (reply to "z"):
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Mysterious Void
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v9.9.9 / D
+
+Mysterious Void
+
+(Testing.)
+[end]
+[2] reply to "showme fish" (format 4)
+fish - thing
+location: out of play
+unlit, inedible, portable; singular-named, improper-named
+description: none
+description: none
+initial appearance: none
+printed name: "fish"
+printed plural name: none
+indefinite article: none
+indefinite article: none
+list grouping key: none
+
+Red does not scratch green.
+
+[end]
+[3] reply to "relations" (format 4)
+Affinity relates one colour to another:
+  red  ==  blue
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+   >=>  yellow
+  The fish  >=>  blue
+Decodedness relates one colour to one thing:
+  red  >=>  the fish
+
+[end]
+[4] reply to "z" (format 4)
+[end]
+[5] reply to "n" (format 4)
+Red scratches green.
+
+[end]
+[6] reply to "relations" (format 4)
+Affinity relates one colour to another:
+  red  ==  green
+Disaffinity relates one thing to another:
+  You  ==  fish
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+  You  >=>  yellow
+  The fish  >=>  blue
+Decodedness relates one colour to one thing:
+  red   yourself
+
+[end]
+[7] reply to "jump" (format 4)
+Red does not scratch green.
+
+[end]
+[8] reply to "relations" (format 4)
+Disaffinity relates one thing can't another:
+c:\d  You  ==  fish
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+Decodedness relates one colour to one thing:
+  red  >=>  yourself
+
+[end]
+[9] reply to "showme fish" (format 4)
+fish - thing
+location: out of play
+unlit, inedible, portable; singular-named, improper-named
+description: none
+initial appearance: none
+printed name: "fish"
+printed plural name: none
+indefinite article: none
+list grouping key: none
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Mysterious Void
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+Mysterious Void
+
+(Testing.)
+
+[end]
+[2] reply to "showme fish" (format 4)
+fish - thing
+location: out of play
+unlit, inedible, portable; singular-named, improper-named
+description: none
+initial appearance: none
+printed name: "fish"
+printed plural name: none
+indefinite article: none
+list grouping key: none
+
+[end]
+[3] reply to "n" (format 4)
+Red does not scratch green.
+
+[end]
+[4] reply to "relations" (format 4)
+Affinity relates one colour to another:
+  red  ==  blue
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+  You  >=>  yellow
+  The fish  >=>  blue
+Decodedness relates one colour to one thing:
+  red  >=>  the fish
+
+[end]
+[5] reply to "z" (format 4)
+[end]
+[6] reply to "n" (format 4)
+Red scratches green.
+
+[end]
+[7] reply to "relations" (format 4)
+Affinity relates one colour to another:
+  red  ==  green
+Disaffinity relates one thing to another:
+  You  ==  fish
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+  You  >=>  yellow
+  The fish  >=>  blue
+Decodedness relates one colour to one thing:
+  red  >=>  yourself
+
+[end]
+[8] reply to "jump" (format 4)
+[end]
+[9] reply to "n" (format 4)
+Red does not scratch green.
+
+[end]
+[10] reply to "relations" (format 4)
+Disaffinity relates one thing to another:
+  You  ==  fish
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+  You  >=>  yellow
+Decodedness relates one colour to one thing:
+  red  >=>  yourself
+
+[end]
+[11] reply to "showme fish" (format 4)
+fish - thing
+location: out of play
+unlit, inedible, portable; singular-named, improper-named
+description: none
+initial appearance: none
+printed name: "fish"
+printed plural name: none
+indefinite article: none
+list grouping key: none
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Mysterious Void
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Mysterious Void
+
+    (Testing.)
+    [31m
+    [0mDiscrepancy on turn 1 (reply to "showme fish"):
+    fish - thing
+    location: out of play
+    unlit, inedible, portable; singular-named, improper-named
+    description: none
+    [32mdescription: none
+    [0minitial appearance: none
+    printed name: "fish"
+    printed plural name: none
+    indefinite article: none
+    [32mindefinite article: none
+    [0mlist grouping key: none[32m
+
+    Red does not scratch green.[0m
+
+Unexpected turn 2 (reply to "relations" not reply to "n"):
+Affinity relates one colour to another:
+  red  ==  blue
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+   >=>  yellow
+  The fish  >=>  blue
+Decodedness relates one colour to one thing:
+  red  >=>  the fish
+
+Unexpected turn 3 (reply to "z" not reply to "n"):
+Discrepancy on turn 4 (reply to "n"):
+    Red [31mdoes not [0mscratch[32mes[0m green.
+
+Discrepancy on turn 5 (reply to "relations"):
+    Affinity relates one colour to another:
+      red  ==  [31mblue[0m[32mgreen
+    Disaffinity relates one thing to another:
+      You  ==  fish[0m
+    Afterness relates one thing to one thing:
+      C  >=>  B[32m
+      D  >=>  C[0m
+      D  >=>  C
+    Brighterness relates one colour to one colour:
+      red  >=>  green
+      blue  >=>  red
+    Codedness relates one thing to one colour:
+      You  >=>  yellow
+      The fish  >=>  blue
+    Decodedness relates one colour to one thing:
+      red  [31m>=>  the fish[0m[32m yourself[0m
+
+Unexpected turn 6 (reply to "jump" not reply to "z"):
+Red does not scratch green.
+
+Unexpected turn 7 (reply to "relations" not reply to "z"):
+Disaffinity relates one thing can't another:
+c:\d  You  ==  fish
+Afterness relates one thing to one thing:
+  C  >=>  B
+  D  >=>  C
+Brighterness relates one colour to one colour:
+  red  >=>  green
+  blue  >=>  red
+Codedness relates one thing to one colour:
+Decodedness relates one colour to one thing:
+  red  >=>  yourself
+
+Unexpected turn 8 (reply to "showme fish" not reply to "z"):
+fish - thing
+location: out of play
+unlit, inedible, portable; singular-named, improper-named
+description: none
+initial appearance: none
+printed name: "fish"
+printed plural name: none
+indefinite article: none
+list grouping key: none
+
+Missing turn (reply to "z"):
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Mysterious Void<br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D<br><br>Mysterious Void<br><br>(Testing.)<br><span class="deletion"><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 1 (reply to "showme fish"):
+</p>
+<html>
+<body>
+<p class="node">
+fish - thing<br>location: out of play<br>unlit, inedible, portable; singular-named, improper-named<br>description: none<br><span class="insertion">description: none<br></span>initial appearance: none<br>printed name: "fish"<br>printed plural name: none<br>indefinite article: none<br><span class="insertion">indefinite article: none<br></span>list grouping key: none<span class="insertion"><br><br>Red does not scratch green.</span><br><br></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected turn 2 (reply to "relations" not reply to "n"):
+</p>
+<p class="node">Affinity relates one colour to another:<br>  red  ==  blue<br>Afterness relates one thing to one thing:<br>  C  &gt;=&gt;  B<br>  D  &gt;=&gt;  C<br>Brighterness relates one colour to one colour:<br>  red  &gt;=&gt;  green<br>  blue  &gt;=&gt;  red<br>Codedness relates one thing to one colour:<br>   &gt;=&gt;  yellow<br>  The fish  &gt;=&gt;  blue<br>Decodedness relates one colour to one thing:<br>  red  &gt;=&gt;  the fish<br></p>
+<p class="skeinerror">Unexpected turn 3 (reply to "z" not reply to "n"):
+</p>
+<p class="node"></p>
+<p class="skeinerror">Discrepancy on turn 4 (reply to "n"):
+</p>
+<html>
+<body>
+<p class="node">
+Red <span class="deletion">does not </span>scratch<span class="insertion">es</span> green.<br><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 5 (reply to "relations"):
+</p>
+<html>
+<body>
+<p class="node">
+Affinity relates one colour to another:<br>  red  ==  <span class="deletion">blue</span><span class="insertion">green<br>Disaffinity relates one thing to another:<br>  You  ==  fish</span><br>Afterness relates one thing to one thing:<br>  C  &gt;=&gt;  B<span class="insertion"><br>  D  &gt;=&gt;  C</span><br>  D  &gt;=&gt;  C<br>Brighterness relates one colour to one colour:<br>  red  &gt;=&gt;  green<br>  blue  &gt;=&gt;  red<br>Codedness relates one thing to one colour:<br>  You  &gt;=&gt;  yellow<br>  The fish  &gt;=&gt;  blue<br>Decodedness relates one colour to one thing:<br>  red  <span class="deletion">&gt;=&gt;  the fish</span><span class="insertion"> yourself</span><br><br></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected turn 6 (reply to "jump" not reply to "z"):
+</p>
+<p class="node">Red does not scratch green.<br></p>
+<p class="skeinerror">Unexpected turn 7 (reply to "relations" not reply to "z"):
+</p>
+<p class="node">Disaffinity relates one thing can't another:<br>c:\d  You  ==  fish<br>Afterness relates one thing to one thing:<br>  C  &gt;=&gt;  B<br>  D  &gt;=&gt;  C<br>Brighterness relates one colour to one colour:<br>  red  &gt;=&gt;  green<br>  blue  &gt;=&gt;  red<br>Codedness relates one thing to one colour:<br>Decodedness relates one colour to one thing:<br>  red  &gt;=&gt;  yourself<br></p>
+<p class="skeinerror">Unexpected turn 8 (reply to "showme fish" not reply to "z"):
+</p>
+<p class="node">fish - thing<br>location: out of play<br>unlit, inedible, portable; singular-named, improper-named<br>description: none<br>initial appearance: none<br>printed name: "fish"<br>printed plural name: none<br>indefinite article: none<br>list grouping key: none<br></p>
+<p class="skeinerror">Missing turn (reply to "z"):
+</p>
+<p class="node"></p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

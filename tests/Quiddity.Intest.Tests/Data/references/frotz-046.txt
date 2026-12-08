@@ -1,0 +1,256 @@
+--- text
+Discrepancy on turn 18 (reply to "unlockall"):
+    <deleted:Unlocking><inserted:nlocking> the protected door.
+    Unlocking the safe.
+
+    A loud stereophonic click assures you that everything in the game has been unlocked.
+
+    **
+    I beg your pardon?
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Summoning Room
+Locks
+An Interactive Fiction by Emily Short
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Summoning Room
+You can see a protected door and a goat-headed key here.
+
+[end]
+[2] reply to "i" (format 4)
+You are carrying:
+  a passcard
+
+[end]
+[3] reply to "drop passcard" (format 4)
+Dropped.
+
+[end]
+[4] reply to "e" (format 4)
+(first opening the protected door)
+(first unlocking the protected door)
+You lack a key that fits the protected door.
+
+[end]
+[5] reply to "open door" (format 4)
+(first unlocking the protected door)
+You lack a key that fits the protected door.
+
+[end]
+[6] reply to "take key" (format 4)
+Taken.
+
+[end]
+[7] reply to "e" (format 4)
+(first opening the protected door)
+(first unlocking the protected door)
+You lack a key that fits the protected door.
+
+[end]
+[8] reply to "open door" (format 4)
+(first unlocking the protected door)
+You lack a key that fits the protected door.
+
+[end]
+[9] reply to "unlock door with the key" (format 4)
+The goat-headed key does not fit the protected door.
+
+[end]
+[10] reply to "i" (format 4)
+You are carrying:
+  a goat-headed key
+
+[end]
+[11] reply to "take passcard" (format 4)
+Taken.
+
+[end]
+[12] reply to "e" (format 4)
+(first opening the protected door)
+(first unlocking the protected door)
+(with the passcard)
+
+Abattoir
+You can see a protected door and a safe (closed) here.
+
+[end]
+[13] reply to "i" (format 4)
+You are carrying:
+  a passcard
+  a goat-headed key
+
+[end]
+[14] reply to "x safe" (format 4)
+You see nothing special about the safe.
+
+[end]
+[15] reply to "open safe" (format 4)
+(first unlocking the safe)
+(with the goat-headed key)
+You open the safe, revealing an amphora.
+
+[end]
+[16] reply to "i" (format 4)
+You are carrying:
+  a passcard
+  a goat-headed key (which opens the safe)
+
+[end]
+[17] reply to "lock the door" (format 4)
+(first closing the protected door)
+(with the passcard)
+You lock the protected door.
+
+[end]
+[18] reply to "lock safe" (format 4)
+(first closing the safe)
+(with the goat-headed key)
+You lock the safe.
+
+[end]
+[19] reply to "unlockall" (format 4)
+nlocking the protected door.
+Unlocking the safe.
+
+A loud stereophonic click assures you that everything in the game has been unlocked.
+
+**
+I beg your pardon?
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Summoning Room
+Locks
+An Interactive Fiction by Emily Short
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Summoning Room
+You can see a protected door and a goat-headed key here.
+
+[end]
+[2] reply to "i" (format 4)
+You are carrying:
+  a passcard
+
+[end]
+[3] reply to "drop passcard" (format 4)
+Dropped.
+
+[end]
+[4] reply to "e" (format 4)
+(first opening the protected door)
+(first unlocking the protected door)
+You lack a key that fits the protected door.
+
+[end]
+[5] reply to "open door" (format 4)
+(first unlocking the protected door)
+You lack a key that fits the protected door.
+
+[end]
+[6] reply to "take key" (format 4)
+Taken.
+
+[end]
+[7] reply to "e" (format 4)
+(first opening the protected door)
+(first unlocking the protected door)
+You lack a key that fits the protected door.
+
+[end]
+[8] reply to "open door" (format 4)
+(first unlocking the protected door)
+You lack a key that fits the protected door.
+
+[end]
+[9] reply to "unlock door with the key" (format 4)
+The goat-headed key does not fit the protected door.
+
+[end]
+[10] reply to "i" (format 4)
+You are carrying:
+  a goat-headed key
+
+[end]
+[11] reply to "take passcard" (format 4)
+Taken.
+
+[end]
+[12] reply to "e" (format 4)
+(first opening the protected door)
+(first unlocking the protected door)
+(with the passcard)
+
+Abattoir
+You can see a protected door and a safe (closed) here.
+
+[end]
+[13] reply to "i" (format 4)
+You are carrying:
+  a passcard
+  a goat-headed key
+
+[end]
+[14] reply to "x safe" (format 4)
+You see nothing special about the safe.
+
+[end]
+[15] reply to "open safe" (format 4)
+(first unlocking the safe)
+(with the goat-headed key)
+You open the safe, revealing an amphora.
+
+[end]
+[16] reply to "i" (format 4)
+You are carrying:
+  a passcard
+  a goat-headed key (which opens the safe)
+
+[end]
+[17] reply to "lock the door" (format 4)
+(first closing the protected door)
+(with the passcard)
+You lock the protected door.
+
+[end]
+[18] reply to "lock safe" (format 4)
+(first closing the safe)
+(with the goat-headed key)
+You lock the safe.
+
+[end]
+[19] reply to "unlockall" (format 4)
+Unlocking the protected door.
+Unlocking the safe.
+
+A loud stereophonic click assures you that everything in the game has been unlocked.
+
+**
+I beg your pardon?
+
+[end]
+--- colour
+Discrepancy on turn 18 (reply to "unlockall"):
+    [31mUnlocking[0m[32mnlocking[0m the protected door.
+    Unlocking the safe.
+
+    A loud stereophonic click assures you that everything in the game has been unlocked.
+
+    **
+    I beg your pardon?
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 18 (reply to "unlockall"):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Unlocking</span><span class="insertion">nlocking</span> the protected door.<br>Unlocking the safe.<br><br>A loud stereophonic click assures you that everything in the game has been unlocked.<br><br>**<br>I beg your pardon?<br><br></p>
+</body>
+</html>
+--- rv 1

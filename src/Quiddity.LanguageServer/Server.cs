@@ -161,6 +161,12 @@ internal sealed partial class Server
                 case "quiddity/replay":
                     StartReplay(id, parameters);
                     return;
+                case "quiddity/matchTranscript":
+                    MatchTranscript(id, parameters);
+                    return;
+                case "quiddity/differences":
+                    Differences(id, parameters);
+                    return;
                 case "$/cancelRequest":
                     CancelRequest(parameters);
                     return;

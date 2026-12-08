@@ -1,0 +1,66 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    internal file: file of Tall Nettles
+    1  Tall nettles cover up, as they have done
+    2  <deleted:These >many springs, the rusty harrow, the plough
+    3  Long worn out, and the roller made of stone:
+    4  Only the elm butt tops the nettles now.
+    5  
+    6  This corner of the farmyard I like most:
+    7  As well as any bloom upon a flower
+    8  I like the dust on the nettles, never lost
+    9  Except to prove the sweetness of a shower.
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+internal file: file of Tall Nettles
+1  Tall nettles cover up, as they have done
+2  many springs, the rusty harrow, the plough
+3  Long worn out, and the roller made of stone:
+4  Only the elm butt tops the nettles now.
+5  
+6  This corner of the farmyard I like most:
+7  As well as any bloom upon a flower
+8  I like the dust on the nettles, never lost
+9  Except to prove the sweetness of a shower.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+internal file: file of Tall Nettles
+1  Tall nettles cover up, as they have done
+2  These many springs, the rusty harrow, the plough
+3  Long worn out, and the roller made of stone:
+4  Only the elm butt tops the nettles now.
+5  
+6  This corner of the farmyard I like most:
+7  As well as any bloom upon a flower
+8  I like the dust on the nettles, never lost
+9  Except to prove the sweetness of a shower.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    internal file: file of Tall Nettles
+    1  Tall nettles cover up, as they have done
+    2  [31mThese [0mmany springs, the rusty harrow, the plough
+    3  Long worn out, and the roller made of stone:
+    4  Only the elm butt tops the nettles now.
+    5  
+    6  This corner of the farmyard I like most:
+    7  As well as any bloom upon a flower
+    8  I like the dust on the nettles, never lost
+    9  Except to prove the sweetness of a shower.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+internal file: file of Tall Nettles<br>1  Tall nettles cover up, as they have done<br>2  <span class="deletion">These </span>many springs, the rusty harrow, the plough<br>3  Long worn out, and the roller made of stone:<br>4  Only the elm butt tops the nettles now.<br>5  <br>6  This corner of the farmyard I like most:<br>7  As well as any bloom upon a flower<br>8  I like the dust on the nettles, never lost<br>9  Except to prove the sweetness of a shower.<br><br></p>
+</body>
+</html>
+--- rv 1

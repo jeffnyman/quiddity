@@ -1,0 +1,48 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    It <deleted:seems><inserted:lamp> 1 is <deleted:1.><inserted:You>
+    It seems 2 is not 3.
+    It seems 1 is 1.
+    It seems <deleted:2 is not 3.
+    It seems 3 is 3><inserted:1 is 1>.
+    It seems 2 is <deleted:2.
+    ><inserted:not 3.>
+--- rv 1
+--- actual
+[1] opening text (format 5)
+It lamp 1 is You
+It seems 2 is not 3.
+It seems 1 is 1.
+It seems 1 is 1.
+It seems 2 is not 3.
+[end]
+--- ideal
+[1] opening text (format 5)
+It seems 1 is 1.
+It seems 2 is not 3.
+It seems 1 is 1.
+It seems 2 is not 3.
+It seems 3 is 3.
+It seems 2 is 2.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    It [31mseems[0m[32mlamp[0m 1 is [31m1.[0m[32mYou[0m
+    It seems 2 is not 3.
+    It seems 1 is 1.
+    It seems [31m2 is not 3.
+    It seems 3 is 3[0m[32m1 is 1[0m.
+    It seems 2 is [31m2.
+    [0m[32mnot 3.[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+It <span class="deletion">seems</span><span class="insertion">lamp</span> 1 is <span class="deletion">1.</span><span class="insertion">You</span><br>It seems 2 is not 3.<br>It seems 1 is 1.<br>It seems <span class="deletion">2 is not 3.<br>It seems 3 is 3</span><span class="insertion">1 is 1</span>.<br>It seems 2 is <span class="deletion">2.<br></span><span class="insertion">not 3.</span><br></p>
+</body>
+</html>
+--- rv 1

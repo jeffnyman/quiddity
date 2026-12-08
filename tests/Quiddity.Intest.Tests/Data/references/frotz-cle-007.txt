@@ -1,0 +1,166 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     room
+    First.
+    "gadget" = relation of <deleted:things><inserted:thinés>: anonymous relation of things
+    an anonymous relation:
+    "gadget" = relation of things: anonymous relation of things
+    an anonymous relation:
+      raincoat >=> umbrella
+
+    Second.
+    "gadget" = relation of things: anonymous relation
+    an anonymous relation:
+      yourself >=> umbrella
+    "thing that relates to the umbrella by the gadget" = thing: yourself
+
+    Third.
+    For yourself, yourself ~ raincoat.
+    For Susie, Susie ~ raincoat.
+
+    Fourth.
+    "gadget" = relation of things: anonymous relation
+    an anonymous relation:
+      yourself >=> umbrella
+    For yourself: "association of X" = relation of things: anonymous relation of things
+    an anonymous relation:
+      yourself >=> raincoat
+    For Susie: "association of X" = relation of things: anonymous relation of things
+    an anonymous relation:
+      Susie >=> raincoat
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    room
+    You can see an umbrella, a raincoat and Susie here.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ room
+First.
+"gadget" = relation of thinés: anonymous relation of things
+an anonymous relation:
+"gadget" = relation of things: anonymous relation of things
+an anonymous relation:
+  raincoat >=> umbrella
+
+Second.
+"gadget" = relation of things: anonymous relation
+an anonymous relation:
+  yourself >=> umbrella
+"thing that relates to the umbrella by the gadget" = thing: yourself
+
+Third.
+For yourself, yourself ~ raincoat.
+For Susie, Susie ~ raincoat.
+
+Fourth.
+"gadget" = relation of things: anonymous relation
+an anonymous relation:
+  yourself >=> umbrella
+For yourself: "association of X" = relation of things: anonymous relation of things
+an anonymous relation:
+  yourself >=> raincoat
+For Susie: "association of X" = relation of things: anonymous relation of things
+an anonymous relation:
+  Susie >=> raincoat
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+room
+You can see an umbrella, a raincoat and Susie here.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ room
+First.
+"gadget" = relation of things: anonymous relation of things
+an anonymous relation:
+"gadget" = relation of things: anonymous relation of things
+an anonymous relation:
+  raincoat >=> umbrella
+
+Second.
+"gadget" = relation of things: anonymous relation
+an anonymous relation:
+  yourself >=> umbrella
+"thing that relates to the umbrella by the gadget" = thing: yourself
+
+Third.
+For yourself, yourself ~ raincoat.
+For Susie, Susie ~ raincoat.
+
+Fourth.
+"gadget" = relation of things: anonymous relation
+an anonymous relation:
+  yourself >=> umbrella
+For yourself: "association of X" = relation of things: anonymous relation of things
+an anonymous relation:
+  yourself >=> raincoat
+For Susie: "association of X" = relation of things: anonymous relation of things
+an anonymous relation:
+  Susie >=> raincoat
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+room
+You can see an umbrella, a raincoat and Susie here.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     room
+    First.
+    "gadget" = relation of [31mthings[0m[32mthinés[0m: anonymous relation of things
+    an anonymous relation:
+    "gadget" = relation of things: anonymous relation of things
+    an anonymous relation:
+      raincoat >=> umbrella
+
+    Second.
+    "gadget" = relation of things: anonymous relation
+    an anonymous relation:
+      yourself >=> umbrella
+    "thing that relates to the umbrella by the gadget" = thing: yourself
+
+    Third.
+    For yourself, yourself ~ raincoat.
+    For Susie, Susie ~ raincoat.
+
+    Fourth.
+    "gadget" = relation of things: anonymous relation
+    an anonymous relation:
+      yourself >=> umbrella
+    For yourself: "association of X" = relation of things: anonymous relation of things
+    an anonymous relation:
+      yourself >=> raincoat
+    For Susie: "association of X" = relation of things: anonymous relation of things
+    an anonymous relation:
+      Susie >=> raincoat
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    room
+    You can see an umbrella, a raincoat and Susie here.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ room<br>First.<br>"gadget" = relation of <span class="deletion">things</span><span class="insertion">thinés</span>: anonymous relation of things<br>an anonymous relation:<br>"gadget" = relation of things: anonymous relation of things<br>an anonymous relation:<br>  raincoat &gt;=&gt; umbrella<br><br>Second.<br>"gadget" = relation of things: anonymous relation<br>an anonymous relation:<br>  yourself &gt;=&gt; umbrella<br>"thing that relates to the umbrella by the gadget" = thing: yourself<br><br>Third.<br>For yourself, yourself ~ raincoat.<br>For Susie, Susie ~ raincoat.<br><br>Fourth.<br>"gadget" = relation of things: anonymous relation<br>an anonymous relation:<br>  yourself &gt;=&gt; umbrella<br>For yourself: "association of X" = relation of things: anonymous relation of things<br>an anonymous relation:<br>  yourself &gt;=&gt; raincoat<br>For Susie: "association of X" = relation of things: anonymous relation of things<br>an anonymous relation:<br>  Susie &gt;=&gt; raincoat<br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>room<br>You can see an umbrella, a raincoat and Susie here.<br><br></p>
+</body>
+</html>
+--- rv 1

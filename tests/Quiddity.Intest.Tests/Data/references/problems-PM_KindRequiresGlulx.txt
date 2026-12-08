@@ -1,0 +1,17 @@
+--- text
+Missing problem (PM_KindRequiresGlulx):
+  >--> You wrote 'let x be 1.7125' (source text, line 4), but with the settings
+    for this project as they are, I'm unable to make use of a real number. (Try
+    changing to Glulx on the Settings panel; that should fix it.)
+--- rv 1
+--- colour
+Missing problem (PM_KindRequiresGlulx):
+  >--> You wrote 'let x be 1.7125' (source text, line 4), but with the settings
+    for this project as they are, I'm unable to make use of a real number. (Try
+    changing to Glulx on the Settings panel; that should fix it.)
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_KindRequiresGlulx):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'let x be 1.7125' (source text, line 4), but with the settings<br>    for this project as they are, I'm unable to make use of a real number. (Try<br>    changing to Glulx on the Settings panel; that should fix it.)</p>
+--- rv 1

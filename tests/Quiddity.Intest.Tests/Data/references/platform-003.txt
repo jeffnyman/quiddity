@@ -1,0 +1,86 @@
+--- text
+Missing line 10:
+    this verb begin with 'they'.
+Missing line 11:
+Inform 7 has finished: 13 centiseconds used.
+Missing line 12:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 14 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_PresentPluralTwice
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The verb to occlude (he occludes, they occlude, they
+[end]
+[7] line 8 (format 7)
+    occluded) implies the concealment relation' (source text, line 1): but the
+[end]
+[8] line 9 (format 7)
+    present plural has been given twice, since two of the principal parts of
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 14 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_PresentPluralTwice
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The verb to occlude (he occludes, they occlude, they
+[end]
+[7] line 8 (format 7)
+    occluded) implies the concealment relation' (source text, line 1): but the
+[end]
+[8] line 9 (format 7)
+    present plural has been given twice, since two of the principal parts of
+[end]
+[9] line 10 (format 7)
+    this verb begin with 'they'.
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 13 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- colour
+Missing line 10:
+    this verb begin with 'they'.
+Missing line 11:
+Inform 7 has finished: 13 centiseconds used.
+Missing line 12:
+
+--- rv 1
+--- html
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    this verb begin with 'they'.</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">Inform 7 has finished: 13 centiseconds used.</p>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node"></p>
+--- rv 1

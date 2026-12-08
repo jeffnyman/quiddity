@@ -1,0 +1,46 @@
+--- text
+Unexpected problem 1 (PM_Something not PM_NonflushRule):
+ >--> The phrase or rule definition 'Before going in the East Bay' (source
+    text, line 2) is written using tab indentations to show how its phrases are
+    to be grouped together. But in that case the opening line needs to be on
+    the left margin, not indented.
+Missing problem (PM_NonflushRule):
+  >--> The phrase or rule definition 'Before going in the East Bay' (source
+    text, line 2) is written using tab indentations to show how its phrases are
+    to be grouped together. But in that case the opening line needs to be on
+    the left margin, not indented.
+--- rv 1
+--- actual
+[1] PM_Something (format 1)
+ >--> The phrase or rule definition 'Before going in the East Bay' (source
+    text, line 2) is written using tab indentations to show how its phrases are
+    to be grouped together. But in that case the opening line needs to be on
+    the left margin, not indented.
+[end]
+--- ideal
+[1] PM_NonflushRule (format 1)
+  >--> The phrase or rule definition 'Before going in the East Bay' (source
+    text, line 2) is written using tab indentations to show how its phrases are
+    to be grouped together. But in that case the opening line needs to be on
+    the left margin, not indented.
+[end]
+--- colour
+Unexpected problem 1 (PM_Something not PM_NonflushRule):
+ >--> The phrase or rule definition 'Before going in the East Bay' (source
+    text, line 2) is written using tab indentations to show how its phrases are
+    to be grouped together. But in that case the opening line needs to be on
+    the left margin, not indented.
+Missing problem (PM_NonflushRule):
+  >--> The phrase or rule definition 'Before going in the East Bay' (source
+    text, line 2) is written using tab indentations to show how its phrases are
+    to be grouped together. But in that case the opening line needs to be on
+    the left margin, not indented.
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected problem 1 (PM_Something not PM_NonflushRule):
+</p>
+<p class="node"> &gt;--&gt; The phrase or rule definition 'Before going in the East Bay' (source<br>    text, line 2) is written using tab indentations to show how its phrases are<br>    to be grouped together. But in that case the opening line needs to be on<br>    the left margin, not indented.</p>
+<p class="skeinerror">Missing problem (PM_NonflushRule):
+</p>
+<p class="node">  &gt;--&gt; The phrase or rule definition 'Before going in the East Bay' (source<br>    text, line 2) is written using tab indentations to show how its phrases are<br>    to be grouped together. But in that case the opening line needs to be on<br>    the left margin, not indented.</p>
+--- rv 1

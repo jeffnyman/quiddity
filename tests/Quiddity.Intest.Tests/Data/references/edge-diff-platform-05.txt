@@ -1,0 +1,14 @@
+--- edits 3
+--- text
+You can see a <inserted:brass >lamp here.
+
+--- colour
+You can see a [32mbrass [0mlamp here.
+
+--- html
+<html>
+<body>
+<p class="node">
+You can see a <span class="insertion">brass </span>lamp here.<br></p>
+</body>
+</html>

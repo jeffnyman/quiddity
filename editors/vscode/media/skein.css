@@ -79,6 +79,13 @@ button:hover {
 .transcript.differs pre {
   outline: 1px solid var(--vscode-errorForeground);
 }
+.transcript ins.added {
+  text-decoration: none;
+  background-color: var(--vscode-diffEditor-insertedTextBackground, rgba(155, 185, 85, 0.3));
+}
+.transcript del.removed {
+  background-color: var(--vscode-diffEditor-removedTextBackground, rgba(255, 0, 0, 0.25));
+}
 
 /* The tree: each list a row of children, joined to their parent above */
 ul.tree,

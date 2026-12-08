@@ -1,0 +1,104 @@
+--- text
+Discrepancy on turn 3 (reply to "examine element 12"):
+    Matched "element 12" in <deleted:"examine >element 12"...
+    ... now "examine ⠗⠕⠉⠅"...
+
+    It's a rock.
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+You can see a rock here.
+
+>(Testing.)
+
+[end]
+[2] reply to "please go away" (format 5)
+Please do not say please.
+
+[end]
+[3] reply to "now excuse me" (format 5)
+You jump on the spot.
+
+[end]
+[4] reply to "examine element 12" (format 5)
+Matched "element 12" in element 12"...
+... now "examine ⠗⠕⠉⠅"...
+
+It's a rock.
+
+[end]
+[5] reply to "get ⠗⠕⠅" (format 5)
+You can't see any such thing.
+
+[end]
+[6] reply to "oops ⠗⠕⠉⠅" (format 5)
+Taken.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+You can see a rock here.
+
+>(Testing.)
+
+[end]
+[2] reply to "please go away" (format 5)
+Please do not say please.
+
+[end]
+[3] reply to "now excuse me" (format 5)
+You jump on the spot.
+
+[end]
+[4] reply to "examine element 12" (format 5)
+Matched "element 12" in "examine element 12"...
+... now "examine ⠗⠕⠉⠅"...
+
+It's a rock.
+
+[end]
+[5] reply to "get ⠗⠕⠅" (format 5)
+You can't see any such thing.
+
+[end]
+[6] reply to "oops ⠗⠕⠉⠅" (format 5)
+Taken.
+
+[end]
+--- colour
+Discrepancy on turn 3 (reply to "examine element 12"):
+    Matched "element 12" in [31m"examine [0melement 12"...
+    ... now "examine ⠗⠕⠉⠅"...
+
+    It's a rock.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 3 (reply to "examine element 12"):
+</p>
+<html>
+<body>
+<p class="node">
+Matched "element 12" in <span class="deletion">"examine </span>element 12"...<br>... now "examine ⠗⠕⠉⠅"...<br><br>It's a rock.<br><br></p>
+</body>
+</html>
+--- rv 1

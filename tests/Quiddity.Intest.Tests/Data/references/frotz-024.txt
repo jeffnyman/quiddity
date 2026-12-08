@@ -1,0 +1,69 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    F is sandwich.
+    N is umbrella.
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    <inserted:y can't lamp see a/b
+    >
+    Home
+    You can see a robot here.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+F is sandwich.
+N is umbrella.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+y can't lamp see a/b
+
+Home
+You can see a robot here.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+F is sandwich.
+N is umbrella.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+You can see a robot here.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    F is sandwich.
+    N is umbrella.
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [32my can't lamp see a/b
+    [0m
+    Home
+    You can see a robot here.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br>F is sandwich.<br>N is umbrella.<br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><span class="insertion">y can't lamp see a/b<br></span><br>Home<br>You can see a robot here.<br><br></p>
+</body>
+</html>
+--- rv 1

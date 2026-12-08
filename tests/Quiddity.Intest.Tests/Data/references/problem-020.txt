@@ -1,0 +1,60 @@
+--- text
+Discrepancy on problem 1 (PM_MultipleCCR):
+      >--> You wrote 'Check taking or dropping' (source text, line 3), but the
+        situation this refers to ('taking or dropping') is not a single action.
+        Rules in the form of 'check', 'carry out' and 'report' are tied to specific
+        actions, and must give a single explicit action name - even if they then go
+        on to very complicated conditions about any nouns also involved. So 'Check
+        taking something: ...' is fine, but not 'Check taking or dropping
+        something: ...' or 'Check doing something: ...' - the former names two
+        actions, the latter none.
+    <inserted:Inform a/b has finished: 20 centiseconds used.
+
+    >--- rv 1
+--- actual
+[1] PM_MultipleCCR (format 1)
+  >--> You wrote 'Check taking or dropping' (source text, line 3), but the
+    situation this refers to ('taking or dropping') is not a single action.
+    Rules in the form of 'check', 'carry out' and 'report' are tied to specific
+    actions, and must give a single explicit action name - even if they then go
+    on to very complicated conditions about any nouns also involved. So 'Check
+    taking something: ...' is fine, but not 'Check taking or dropping
+    something: ...' or 'Check doing something: ...' - the former names two
+    actions, the latter none.
+Inform a/b has finished: 20 centiseconds used.
+
+[end]
+--- ideal
+[1] PM_MultipleCCR (format 1)
+  >--> You wrote 'Check taking or dropping' (source text, line 3), but the
+    situation this refers to ('taking or dropping') is not a single action.
+    Rules in the form of 'check', 'carry out' and 'report' are tied to specific
+    actions, and must give a single explicit action name - even if they then go
+    on to very complicated conditions about any nouns also involved. So 'Check
+    taking something: ...' is fine, but not 'Check taking or dropping
+    something: ...' or 'Check doing something: ...' - the former names two
+    actions, the latter none.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_MultipleCCR):
+      >--> You wrote 'Check taking or dropping' (source text, line 3), but the
+        situation this refers to ('taking or dropping') is not a single action.
+        Rules in the form of 'check', 'carry out' and 'report' are tied to specific
+        actions, and must give a single explicit action name - even if they then go
+        on to very complicated conditions about any nouns also involved. So 'Check
+        taking something: ...' is fine, but not 'Check taking or dropping
+        something: ...' or 'Check doing something: ...' - the former names two
+        actions, the latter none.
+    [32mInform a/b has finished: 20 centiseconds used.
+
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_MultipleCCR):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'Check taking or dropping' (source text, line 3), but the<br>    situation this refers to ('taking or dropping') is not a single action.<br>    Rules in the form of 'check', 'carry out' and 'report' are tied to specific<br>    actions, and must give a single explicit action name - even if they then go<br>    on to very complicated conditions about any nouns also involved. So 'Check<br>    taking something: ...' is fine, but not 'Check taking or dropping<br>    something: ...' or 'Check doing something: ...' - the former names two<br>    actions, the latter none.<br><span class="insertion">Inform a/b has finished: 20 centiseconds used.<br><br></span></p>
+</body>
+</html>
+--- rv 1

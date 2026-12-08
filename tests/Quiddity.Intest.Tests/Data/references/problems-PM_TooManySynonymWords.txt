@@ -1,0 +1,19 @@
+--- text
+Missing problem (PM_TooManySynonymWords):
+  >--> You wrote 'Place is a room' (source text, line 1): but either this has a
+    very long name, or too many uses of 'understand ... as ...' have been made
+    for the same thing, exceeding the limit of 32. (This limit can be removed
+    by switching the project to Glulx in the Settings.)
+--- rv 1
+--- colour
+Missing problem (PM_TooManySynonymWords):
+  >--> You wrote 'Place is a room' (source text, line 1): but either this has a
+    very long name, or too many uses of 'understand ... as ...' have been made
+    for the same thing, exceeding the limit of 32. (This limit can be removed
+    by switching the project to Glulx in the Settings.)
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_TooManySynonymWords):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Place is a room' (source text, line 1): but either this has a<br>    very long name, or too many uses of 'understand ... as ...' have been made<br>    for the same thing, exceeding the limit of 32. (This limit can be removed<br>    by switching the project to Glulx in the Settings.)</p>
+--- rv 1

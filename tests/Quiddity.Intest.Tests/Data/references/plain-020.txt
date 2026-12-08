@@ -1,0 +1,345 @@
+--- text
+Discrepancy at line 26:
+    <deleted:  >--> You wrote 'Include version 1/0123456 of Standard Rules by Graham Nelson'><inserted:naïve a/b c:\d see>
+Discrepancy at line 27:
+      <deleted:  (source text, line 6): again, a><inserted:>--> You wrote 'Include> version <deleted:number must have the form N/DDDDDD.><inserted:1/0123456 of Standard Rules by Graham Nelson'>
+Discrepancy at line 28:
+    <deleted:Problem__ PM_ExtVersionMalformed><inserted:    (source text, line 6): again, a version number must have the form N/DDDDDD.>
+Discrepancy at line 29:
+    <deleted:  >--> You wrote 'Include version 1//010101 of Standard Rules by Graham Nelson'><inserted:Problem__ PM_ExtVersionMalformed>
+Discrepancy at line 30:
+      <deleted:  (source text, line 7): again, a><inserted:>--> You wrote 'Include> version <deleted:number must have the form N/DDDDDD.><inserted:1//010101 of Standard Rules by Graham Nelson'>
+Discrepancy at line 31:
+    <deleted:Problem__ PM_ExtVersionMalformed><inserted:    (source text, line 7): again, a version number must have the form N/DDDDDD.>
+Discrepancy at line 32:
+    <deleted:  >--> You wrote 'Include version 1/23/010101 of Standard Rules by Graham><inserted:Problem__ PM_ExtVersionMalformed>
+Discrepancy at line 33:
+      <deleted:  Nelson' (source text, line 8): again, a><inserted:>--> You wrote 'Include> version <deleted:number must have the form><inserted:1/23/010101 of Standard Rules by Graham>
+Discrepancy at line 34:
+        N<deleted:/DDDDDD.><inserted:elson' (source text, line 8): again, a version number must have the form>
+Discrepancy at line 35:
+    <deleted:Inform 7 has finished: 12 centiseconds used><inserted:    N/DDDDDD>.
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7.10.1 build 6Q21 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 72 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7645 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32123 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'Include version / of Standard Rules by Graham Nelson' (source
+[end]
+[8] line 9 (format 7)
+    text, line 1): but a version number must have the form N/DDDDDD, as in the
+[end]
+[9] line 10 (format 7)
+    example '2/040426' for release 2 made on 26 April 2004. (The DDDDDD part is
+[end]
+[10] line 11 (format 7)
+    optional, so '3' is a legal version number too. N must be between 1 and
+[end]
+[11] line 12 (format 7)
+    999: in particular, there is no version 0.)
+[end]
+[12] line 13 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[13] line 14 (format 7)
+  >--> You wrote 'Include version 012 of Standard Rules by Graham Nelson' (source
+[end]
+[14] line 15 (format 7)
+    text, line 2): again, a version number must have the form N/DDDDDD.
+[end]
+[15] line 16 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[16] line 17 (format 7)
+  >--> You wrote 'Include version 1/ of Standard Rules by Graham Nelson' (source
+[end]
+[17] line 18 (format 7)
+    text, line 3): again, a version number must have the form N/DDDDDD.
+[end]
+[18] line 19 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[19] line 20 (format 7)
+  >--> You wrote 'Include version /000000 of Standard Rules by Graham Nelson' (source
+[end]
+[20] line 21 (format 7)
+    text, line 4): again, a version number must have the form N/DDDDDD.
+[end]
+[21] line 22 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[22] line 23 (format 7)
+  >--> You wrote 'Include version 1/01234 of Standard Rules by Graham Nelson' (source
+[end]
+[23] line 24 (format 7)
+    text, line 5): again, a version number must have the form N/DDDDDD.
+[end]
+[24] line 25 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[25] line 26 (format 7)
+naïve a/b c:\d see
+[end]
+[26] line 27 (format 7)
+  >--> You wrote 'Include version 1/0123456 of Standard Rules by Graham Nelson'
+[end]
+[27] line 28 (format 7)
+    (source text, line 6): again, a version number must have the form N/DDDDDD.
+[end]
+[28] line 29 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[29] line 30 (format 7)
+  >--> You wrote 'Include version 1//010101 of Standard Rules by Graham Nelson'
+[end]
+[30] line 31 (format 7)
+    (source text, line 7): again, a version number must have the form N/DDDDDD.
+[end]
+[31] line 32 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[32] line 33 (format 7)
+  >--> You wrote 'Include version 1/23/010101 of Standard Rules by Graham
+[end]
+[33] line 34 (format 7)
+    Nelson' (source text, line 8): again, a version number must have the form
+[end]
+[34] line 35 (format 7)
+    N/DDDDDD.
+[end]
+[35] line 36 (format 7)
+Inform 7 has finished: 12 centiseconds used.
+[end]
+[36] line 37 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7.10.1 build 6Q21 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 72 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7645 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32123 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'Include version / of Standard Rules by Graham Nelson' (source
+[end]
+[8] line 9 (format 7)
+    text, line 1): but a version number must have the form N/DDDDDD, as in the
+[end]
+[9] line 10 (format 7)
+    example '2/040426' for release 2 made on 26 April 2004. (The DDDDDD part is
+[end]
+[10] line 11 (format 7)
+    optional, so '3' is a legal version number too. N must be between 1 and
+[end]
+[11] line 12 (format 7)
+    999: in particular, there is no version 0.)
+[end]
+[12] line 13 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[13] line 14 (format 7)
+  >--> You wrote 'Include version 012 of Standard Rules by Graham Nelson' (source
+[end]
+[14] line 15 (format 7)
+    text, line 2): again, a version number must have the form N/DDDDDD.
+[end]
+[15] line 16 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[16] line 17 (format 7)
+  >--> You wrote 'Include version 1/ of Standard Rules by Graham Nelson' (source
+[end]
+[17] line 18 (format 7)
+    text, line 3): again, a version number must have the form N/DDDDDD.
+[end]
+[18] line 19 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[19] line 20 (format 7)
+  >--> You wrote 'Include version /000000 of Standard Rules by Graham Nelson' (source
+[end]
+[20] line 21 (format 7)
+    text, line 4): again, a version number must have the form N/DDDDDD.
+[end]
+[21] line 22 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[22] line 23 (format 7)
+  >--> You wrote 'Include version 1/01234 of Standard Rules by Graham Nelson' (source
+[end]
+[23] line 24 (format 7)
+    text, line 5): again, a version number must have the form N/DDDDDD.
+[end]
+[24] line 25 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[25] line 26 (format 7)
+  >--> You wrote 'Include version 1/0123456 of Standard Rules by Graham Nelson'
+[end]
+[26] line 27 (format 7)
+    (source text, line 6): again, a version number must have the form N/DDDDDD.
+[end]
+[27] line 28 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[28] line 29 (format 7)
+  >--> You wrote 'Include version 1//010101 of Standard Rules by Graham Nelson'
+[end]
+[29] line 30 (format 7)
+    (source text, line 7): again, a version number must have the form N/DDDDDD.
+[end]
+[30] line 31 (format 7)
+Problem__ PM_ExtVersionMalformed
+[end]
+[31] line 32 (format 7)
+  >--> You wrote 'Include version 1/23/010101 of Standard Rules by Graham
+[end]
+[32] line 33 (format 7)
+    Nelson' (source text, line 8): again, a version number must have the form
+[end]
+[33] line 34 (format 7)
+    N/DDDDDD.
+[end]
+[34] line 35 (format 7)
+Inform 7 has finished: 12 centiseconds used.
+[end]
+[35] line 36 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 26:
+    [31m  >--> You wrote 'Include version 1/0123456 of Standard Rules by Graham Nelson'[0m[32mnaïve a/b c:\d see[0m
+Discrepancy at line 27:
+      [31m  (source text, line 6): again, a[0m[32m>--> You wrote 'Include[0m version [31mnumber must have the form N/DDDDDD.[0m[32m1/0123456 of Standard Rules by Graham Nelson'[0m
+Discrepancy at line 28:
+    [31mProblem__ PM_ExtVersionMalformed[0m[32m    (source text, line 6): again, a version number must have the form N/DDDDDD.[0m
+Discrepancy at line 29:
+    [31m  >--> You wrote 'Include version 1//010101 of Standard Rules by Graham Nelson'[0m[32mProblem__ PM_ExtVersionMalformed[0m
+Discrepancy at line 30:
+      [31m  (source text, line 7): again, a[0m[32m>--> You wrote 'Include[0m version [31mnumber must have the form N/DDDDDD.[0m[32m1//010101 of Standard Rules by Graham Nelson'[0m
+Discrepancy at line 31:
+    [31mProblem__ PM_ExtVersionMalformed[0m[32m    (source text, line 7): again, a version number must have the form N/DDDDDD.[0m
+Discrepancy at line 32:
+    [31m  >--> You wrote 'Include version 1/23/010101 of Standard Rules by Graham[0m[32mProblem__ PM_ExtVersionMalformed[0m
+Discrepancy at line 33:
+      [31m  Nelson' (source text, line 8): again, a[0m[32m>--> You wrote 'Include[0m version [31mnumber must have the form[0m[32m1/23/010101 of Standard Rules by Graham[0m
+Discrepancy at line 34:
+        N[31m/DDDDDD.[0m[32melson' (source text, line 8): again, a version number must have the form[0m
+Discrepancy at line 35:
+    [31mInform 7 has finished: 12 centiseconds used[0m[32m    N/DDDDDD[0m.
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 26:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote 'Include version 1/0123456 of Standard Rules by Graham Nelson'</span><span class="insertion">naïve a/b c:\d see</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 27:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  (source text, line 6): again, a</span><span class="insertion">&gt;--&gt; You wrote 'Include</span> version <span class="deletion">number must have the form N/DDDDDD.</span><span class="insertion">1/0123456 of Standard Rules by Graham Nelson'</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 28:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_ExtVersionMalformed</span><span class="insertion">    (source text, line 6): again, a version number must have the form N/DDDDDD.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 29:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote 'Include version 1//010101 of Standard Rules by Graham Nelson'</span><span class="insertion">Problem__ PM_ExtVersionMalformed</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 30:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  (source text, line 7): again, a</span><span class="insertion">&gt;--&gt; You wrote 'Include</span> version <span class="deletion">number must have the form N/DDDDDD.</span><span class="insertion">1//010101 of Standard Rules by Graham Nelson'</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 31:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_ExtVersionMalformed</span><span class="insertion">    (source text, line 7): again, a version number must have the form N/DDDDDD.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 32:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote 'Include version 1/23/010101 of Standard Rules by Graham</span><span class="insertion">Problem__ PM_ExtVersionMalformed</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 33:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  Nelson' (source text, line 8): again, a</span><span class="insertion">&gt;--&gt; You wrote 'Include</span> version <span class="deletion">number must have the form</span><span class="insertion">1/23/010101 of Standard Rules by Graham</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 34:
+</p>
+<html>
+<body>
+<p class="node">
+    N<span class="deletion">/DDDDDD.</span><span class="insertion">elson' (source text, line 8): again, a version number must have the form</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 35:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 12 centiseconds used</span><span class="insertion">    N/DDDDDD</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

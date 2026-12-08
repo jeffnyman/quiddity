@@ -1,0 +1,62 @@
+--- text
+Discrepancy at line 3:
+    line 5: Error:  Only dynamic strings <deleted:@(00) >to @(94) may be used, because $MAX_DYNAMIC_STRINGS has been set to 95. Increase MAX_DYNAMIC_STRINGS.
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in development)
+[end]
+[2] line 3 (format 7)
+line 5: Error:  Only dynamic strings to @(94) may be used, because $MAX_DYNAMIC_STRINGS has been set to 95. Increase MAX_DYNAMIC_STRINGS.
+[end]
+[3] line 4 (format 7)
+> Constant str95 = "@95";
+[end]
+[4] line 5 (format 7)
+line 4: Warning:  Defined constant "str0" declared but not used
+[end]
+[5] line 6 (format 7)
+line 5: Warning:  Defined constant "str95" declared but not used
+[end]
+[6] line 7 (format 7)
+Compiled with 1 error and 2 warnings (no output)
+[end]
+[7] line 8 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in development)
+[end]
+[2] line 3 (format 7)
+line 5: Error:  Only dynamic strings @(00) to @(94) may be used, because $MAX_DYNAMIC_STRINGS has been set to 95. Increase MAX_DYNAMIC_STRINGS.
+[end]
+[3] line 4 (format 7)
+> Constant str95 = "@95";
+[end]
+[4] line 5 (format 7)
+line 4: Warning:  Defined constant "str0" declared but not used
+[end]
+[5] line 6 (format 7)
+line 5: Warning:  Defined constant "str95" declared but not used
+[end]
+[6] line 7 (format 7)
+Compiled with 1 error and 2 warnings (no output)
+[end]
+[7] line 8 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 3:
+    line 5: Error:  Only dynamic strings [31m@(00) [0mto @(94) may be used, because $MAX_DYNAMIC_STRINGS has been set to 95. Increase MAX_DYNAMIC_STRINGS.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+line 5: Error:  Only dynamic strings <span class="deletion">@(00) </span>to @(94) may be used, because $MAX_DYNAMIC_STRINGS has been set to 95. Increase MAX_DYNAMIC_STRINGS.<br></p>
+</body>
+</html>
+--- rv 1

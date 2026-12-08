@@ -1,0 +1,40 @@
+--- edits 3
+--- text
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 28 words long.
+I've also read version 2 of Basic Inform by Graham Nelson, which is 10686 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35530 words long.
+Problem__ PM_HeadingInPlaceOfUnknown
+  >--> In the sentence 'Section of Minimal Grammar (in <inserted:such >place of Section SR4/10
+    - Mythical Stuff in Standard Rules by Graham Nelson)' (source text, line 3),
+    it looks as if you intend to replace a section of source text from the
+    extension 'Standard Rules by Graham Nelson', but that extension does not
+    seem to have any heading called 'Section SR4/10 - Mythical Stuff'. (The
+    version I loaded was 10.2.0.)
+Inform 7 has finished.
+
+
+--- colour
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 28 words long.
+I've also read version 2 of Basic Inform by Graham Nelson, which is 10686 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35530 words long.
+Problem__ PM_HeadingInPlaceOfUnknown
+  >--> In the sentence 'Section of Minimal Grammar (in [32msuch [0mplace of Section SR4/10
+    - Mythical Stuff in Standard Rules by Graham Nelson)' (source text, line 3),
+    it looks as if you intend to replace a section of source text from the
+    extension 'Standard Rules by Graham Nelson', but that extension does not
+    seem to have any heading called 'Section SR4/10 - Mythical Stuff'. (The
+    version I loaded was 10.2.0.)
+Inform 7 has finished.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.2.0 has started.<br>I've now read your source text, which is 28 words long.<br>I've also read version 2 of Basic Inform by Graham Nelson, which is 10686 words long.<br>I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.<br>I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35530 words long.<br>Problem__ PM_HeadingInPlaceOfUnknown<br>  &gt;--&gt; In the sentence 'Section of Minimal Grammar (in <span class="insertion">such </span>place of Section SR4/10<br>    - Mythical Stuff in Standard Rules by Graham Nelson)' (source text, line 3),<br>    it looks as if you intend to replace a section of source text from the<br>    extension 'Standard Rules by Graham Nelson', but that extension does not<br>    seem to have any heading called 'Section SR4/10 - Mythical Stuff'. (The<br>    version I loaded was 10.2.0.)<br>Inform 7 has finished.<br><br></p>
+</body>
+</html>

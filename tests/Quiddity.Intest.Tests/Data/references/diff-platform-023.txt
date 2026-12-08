@@ -1,0 +1,46 @@
+--- edits 3
+--- text
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 18 words long.
+I've also read version 10.2.0 of <deleted:Basic Inform by Graham Nelson, which is 11026 words long.
+I've also read version 10.2.0 of >English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35490 words long.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ the magic number +)'.) This feature is being phased out,
+    and will not work in future releases.
+Problem__ PM_PhraseInBracketsPlus
+  >--> In 'Include (- [ foo_func x; x = (+ the magic number +); ]; -)' (source
+    text, line 6), you tried to use '(+' and '+)' to expand to a value computed
+    by a phrase, 'the magic number', but these brackets can only be used with
+    constant values.
+Inform 7 has finished.
+
+
+--- colour
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 18 words long.
+I've also read version 10.2.0 of [31mBasic Inform by Graham Nelson, which is 11026 words long.
+I've also read version 10.2.0 of [0mEnglish Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35490 words long.
+Warning__ WM_BracketPlus
+  >--> This project uses the '(+', ..., '+)' notation to write Inform source
+    text inside of Inform 6 material itself in '(-', ..., '-)' markers.
+    (Specifically, '(+ the magic number +)'.) This feature is being phased out,
+    and will not work in future releases.
+Problem__ PM_PhraseInBracketsPlus
+  >--> In 'Include (- [ foo_func x; x = (+ the magic number +); ]; -)' (source
+    text, line 6), you tried to use '(+' and '+)' to expand to a value computed
+    by a phrase, 'the magic number', but these brackets can only be used with
+    constant values.
+Inform 7 has finished.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.2.0 has started.<br>I've now read your source text, which is 18 words long.<br>I've also read version 10.2.0 of <span class="deletion">Basic Inform by Graham Nelson, which is 11026 words long.<br>I've also read version 10.2.0 of </span>English Language by Graham Nelson, which is 2330 words long.<br>I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35490 words long.<br>Warning__ WM_BracketPlus<br>  &gt;--&gt; This project uses the '(+', ..., '+)' notation to write Inform source<br>    text inside of Inform 6 material itself in '(-', ..., '-)' markers.<br>    (Specifically, '(+ the magic number +)'.) This feature is being phased out,<br>    and will not work in future releases.<br>Problem__ PM_PhraseInBracketsPlus<br>  &gt;--&gt; In 'Include (- [ foo_func x; x = (+ the magic number +); ]; -)' (source<br>    text, line 6), you tried to use '(+' and '+)' to expand to a value computed<br>    by a phrase, 'the magic number', but these brackets can only be used with<br>    constant values.<br>Inform 7 has finished.<br><br></p>
+</body>
+</html>

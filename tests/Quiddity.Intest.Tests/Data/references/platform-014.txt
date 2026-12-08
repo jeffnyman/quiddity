@@ -1,0 +1,207 @@
+--- text
+Discrepancy at line 2:
+    <deleted:Inform 7 v10.1.0 has started.><inserted:123 see 123 naïve>
+Discrepancy at line 3:
+    I<deleted:'ve now read your source text, which is 16 words long><inserted:nform 7 v10.1.0 has started>.
+Discrepancy at line 4:
+    I've <deleted:also><inserted:now> read <deleted:Basic Inform by Graham Nelson><inserted:your source text>, which is <deleted:7687><inserted:16> words long.
+Discrepancy at line 5:
+    I've also read <deleted:English Language><inserted:Basic Inform> by Graham Nelson, which is <deleted:2328><inserted:7687> words long.
+Discrepancy at line 6:
+    I've also read <deleted:Standard Rules><inserted:English Language> by Graham Nelson, which is <deleted:32067><inserted:2328> words long.
+Discrepancy at line 7:
+    <deleted:Problem__ PM_TableCoincidesWithKind><inserted:I've also read Standard Rules by Graham Nelson, which is 32067 words long.>
+Discrepancy at line 8:
+    <deleted:  >--> The name '><inserted:Problem__ PM_>Table<deleted: of Vessels' (source text, line 3) will have to be><inserted:CoincidesWithKind>
+Discrepancy at line 9:
+      <deleted:  disallowed because '><inserted:>--> The name 'Table of >Vessels' <deleted:is also the name of a kind, or of the plural><inserted:(source text, line 3) will have to be>
+Discrepancy at line 10:
+        <deleted:of a kind. (For instance, writing 'Table of Rooms' is >disallowed <deleted:- it could><inserted:because 'Vessels' is also the name of a kind, or of the plural>
+Discrepancy at line 11:
+        <deleted:lead to great confusion.)><inserted:of a kind. (For instance, writing 'Table of Rooms' is disallowed - it could>
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+123 see 123 naïve
+[end]
+[2] line 3 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+[3] line 4 (format 7)
+I've now read your source text, which is 16 words long.
+[end]
+[4] line 5 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+[end]
+[5] line 6 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[6] line 7 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32067 words long.
+[end]
+[7] line 8 (format 7)
+Problem__ PM_TableCoincidesWithKind
+[end]
+[8] line 9 (format 7)
+  >--> The name 'Table of Vessels' (source text, line 3) will have to be
+[end]
+[9] line 10 (format 7)
+    disallowed because 'Vessels' is also the name of a kind, or of the plural
+[end]
+[10] line 11 (format 7)
+    of a kind. (For instance, writing 'Table of Rooms' is disallowed - it could
+[end]
+[11] line 12 (format 7)
+    lead to great confusion.)
+[end]
+[12] line 13 (format 7)
+Inform 7 has c:\d
+[end]
+[13] line 14 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 16 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32067 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_TableCoincidesWithKind
+[end]
+[7] line 8 (format 7)
+  >--> The name 'Table of Vessels' (source text, line 3) will have to be
+[end]
+[8] line 9 (format 7)
+    disallowed because 'Vessels' is also the name of a kind, or of the plural
+[end]
+[9] line 10 (format 7)
+    of a kind. (For instance, writing 'Table of Rooms' is disallowed - it could
+[end]
+[10] line 11 (format 7)
+    lead to great confusion.)
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished.
+[end]
+[12] line 13 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    [31mInform 7 v10.1.0 has started.[0m[32m123 see 123 naïve[0m
+Discrepancy at line 3:
+    I[31m've now read your source text, which is 16 words long[0m[32mnform 7 v10.1.0 has started[0m.
+Discrepancy at line 4:
+    I've [31malso[0m[32mnow[0m read [31mBasic Inform by Graham Nelson[0m[32myour source text[0m, which is [31m7687[0m[32m16[0m words long.
+Discrepancy at line 5:
+    I've also read [31mEnglish Language[0m[32mBasic Inform[0m by Graham Nelson, which is [31m2328[0m[32m7687[0m words long.
+Discrepancy at line 6:
+    I've also read [31mStandard Rules[0m[32mEnglish Language[0m by Graham Nelson, which is [31m32067[0m[32m2328[0m words long.
+Discrepancy at line 7:
+    [31mProblem__ PM_TableCoincidesWithKind[0m[32mI've also read Standard Rules by Graham Nelson, which is 32067 words long.[0m
+Discrepancy at line 8:
+    [31m  >--> The name '[0m[32mProblem__ PM_[0mTable[31m of Vessels' (source text, line 3) will have to be[0m[32mCoincidesWithKind[0m
+Discrepancy at line 9:
+      [31m  disallowed because '[0m[32m>--> The name 'Table of [0mVessels' [31mis also the name of a kind, or of the plural[0m[32m(source text, line 3) will have to be[0m
+Discrepancy at line 10:
+        [31mof a kind. (For instance, writing 'Table of Rooms' is [0mdisallowed [31m- it could[0m[32mbecause 'Vessels' is also the name of a kind, or of the plural[0m
+Discrepancy at line 11:
+        [31mlead to great confusion.)[0m[32mof a kind. (For instance, writing 'Table of Rooms' is disallowed - it could[0m
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 v10.1.0 has started.</span><span class="insertion">123 see 123 naïve</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I<span class="deletion">'ve now read your source text, which is 16 words long</span><span class="insertion">nform 7 v10.1.0 has started</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+I've <span class="deletion">also</span><span class="insertion">now</span> read <span class="deletion">Basic Inform by Graham Nelson</span><span class="insertion">your source text</span>, which is <span class="deletion">7687</span><span class="insertion">16</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read <span class="deletion">English Language</span><span class="insertion">Basic Inform</span> by Graham Nelson, which is <span class="deletion">2328</span><span class="insertion">7687</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read <span class="deletion">Standard Rules</span><span class="insertion">English Language</span> by Graham Nelson, which is <span class="deletion">32067</span><span class="insertion">2328</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_TableCoincidesWithKind</span><span class="insertion">I've also read Standard Rules by Graham Nelson, which is 32067 words long.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; The name '</span><span class="insertion">Problem__ PM_</span>Table<span class="deletion"> of Vessels' (source text, line 3) will have to be</span><span class="insertion">CoincidesWithKind</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  disallowed because '</span><span class="insertion">&gt;--&gt; The name 'Table of </span>Vessels' <span class="deletion">is also the name of a kind, or of the plural</span><span class="insertion">(source text, line 3) will have to be</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">of a kind. (For instance, writing 'Table of Rooms' is </span>disallowed <span class="deletion">- it could</span><span class="insertion">because 'Vessels' is also the name of a kind, or of the plural</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">lead to great confusion.)</span><span class="insertion">of a kind. (For instance, writing 'Table of Rooms' is disallowed - it could</span><br></p>
+</body>
+</html>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

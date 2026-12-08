@@ -1,0 +1,28 @@
+--- text
+--- rv 0
+--- actual
+[1] opening text (format 5)
+"number of fruits" = number: 3
+"fruit after the pear" = fruit: orange
+"fruit after the orange" = fruit: apple
+"fruit before the pear" = fruit: apple
+"fruit before the apple" = fruit: orange
+"first value of fruit" = fruit: apple
+"last value of fruit" = fruit: orange
+
+[end]
+--- ideal
+[1] opening text (format 5)
+"number of fruits" = number: 3
+"fruit after the pear" = fruit: orange
+"fruit after the orange" = fruit: apple
+"fruit before the pear" = fruit: apple
+"fruit before the apple" = fruit: orange
+"first value of fruit" = fruit: apple
+"last value of fruit" = fruit: orange
+
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

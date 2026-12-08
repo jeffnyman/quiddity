@@ -1,0 +1,57 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <inserted:aïve > Foo
+    *** Run-time problem UsedAbstractRelation: INTERNAL/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit/RTPs
+    *** Tried to make use of an abstract relation.
+    Welcome<deleted:
+    An Interactive Fiction>
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Foo
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+aïve  Foo
+*** Run-time problem UsedAbstractRelation: INTERNAL/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit/RTPs
+*** Tried to make use of an abstract relation.
+Welcome
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Foo
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Foo
+*** Run-time problem UsedAbstractRelation: INTERNAL/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit/RTPs
+*** Tried to make use of an abstract relation.
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Foo
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [32maïve [0m Foo
+    *** Run-time problem UsedAbstractRelation: INTERNAL/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit/RTPs
+    *** Tried to make use of an abstract relation.
+    Welcome[31m
+    An Interactive Fiction[0m
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Foo
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">aïve </span> Foo<br>*** Run-time problem UsedAbstractRelation: INTERNAL/Extensions/Graham Nelson/Basic Inform.i7xd/Materials/Inter/BasicInformKit/RTPs<br>*** Tried to make use of an abstract relation.<br>Welcome<span class="deletion"><br>An Interactive Fiction</span><br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Foo<br><br></p>
+</body>
+</html>
+--- rv 1

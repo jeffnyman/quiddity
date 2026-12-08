@@ -1,0 +1,86 @@
+--- text
+Discrepancy at line 3:
+    I've now read your source text, which is 14 <deleted:words><inserted:[1]> long.
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 14 [1] long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_ValueEverywhere
+[end]
+[6] line 7 (format 7)
+  >--> You wrote '101 is everywhere' (source text, line 3): but 'everywhere'
+[end]
+[7] line 8 (format 7)
+    can only be used to place individual backdrops, so although 'The mist is a
+[end]
+[8] line 9 (format 7)
+    backdrop. The mist is everywhere.' would be fine, 'Corruption is
+[end]
+[9] line 10 (format 7)
+    everywhere.' would not.
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 14 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_ValueEverywhere
+[end]
+[6] line 7 (format 7)
+  >--> You wrote '101 is everywhere' (source text, line 3): but 'everywhere'
+[end]
+[7] line 8 (format 7)
+    can only be used to place individual backdrops, so although 'The mist is a
+[end]
+[8] line 9 (format 7)
+    backdrop. The mist is everywhere.' would be fine, 'Corruption is
+[end]
+[9] line 10 (format 7)
+    everywhere.' would not.
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 3:
+    I've now read your source text, which is 14 [31mwords[0m[32m[1][0m long.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I've now read your source text, which is 14 <span class="deletion">words</span><span class="insertion">[1]</span> long.<br></p>
+</body>
+</html>
+--- rv 1

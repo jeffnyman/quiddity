@@ -1,0 +1,24 @@
+--- text
+Missing problem (PM_TranslatesRulebookAlready):
+  >--> You wrote 'The banana rules is accessible to Inter as "PEACH_RULES"' (source
+    text, line 7): but this rulebook has already been translated, so there must
+    be some duplication somewhere.
+--- rv 1
+--- actual
+--- ideal
+[1] PM_TranslatesRulebookAlready (format 1)
+  >--> You wrote 'The banana rules is accessible to Inter as "PEACH_RULES"' (source
+    text, line 7): but this rulebook has already been translated, so there must
+    be some duplication somewhere.
+[end]
+--- colour
+Missing problem (PM_TranslatesRulebookAlready):
+  >--> You wrote 'The banana rules is accessible to Inter as "PEACH_RULES"' (source
+    text, line 7): but this rulebook has already been translated, so there must
+    be some duplication somewhere.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_TranslatesRulebookAlready):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'The banana rules is accessible to Inter as "PEACH_RULES"' (source<br>    text, line 7): but this rulebook has already been translated, so there must<br>    be some duplication somewhere.</p>
+--- rv 1
