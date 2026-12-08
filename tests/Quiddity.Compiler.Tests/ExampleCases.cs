@@ -116,7 +116,12 @@ public sealed class ExampleCases
     /// The expected and actual transcripts of one example, each beginning with the format
     /// and the hash of the extracted source; and the <c>auto.inf</c> made, if any.
     /// </summary>
-    private static (string Expected, string Actual, string? Auto) Run(string name)
+    /// <summary>
+    /// Compiles an example as <see cref="MatchesReference"/> does, in a project under the
+    /// temporary directory's <paramref name="root"/>, and returns its recording, what was
+    /// printed in that form, and the <c>auto.inf</c> made, if one was.
+    /// </summary>
+    internal static (string Expected, string Actual, string? Auto) Run(string name, string root = "quiddity-examples")
     {
         var expected = Staging.ReadText(Path.Combine(References, name + ".txt"));
         var (source, pairs) = ExampleExtractor.Extract(File.ReadAllBytes(Path.Combine(Corpus, name + ".txt")));
@@ -131,7 +136,7 @@ public sealed class ExampleCases
         }
         if (pairs is null) return (expected, "--- not a test case\n", null);
         var format = FormatFor(pairs);
-        var project = Staging.MakeProject(Path.Combine(Path.GetTempPath(), "quiddity-examples", name),
+        var project = Staging.MakeProject(Path.Combine(Path.GetTempPath(), root, name),
             Encoding.UTF8.GetString(source));
         var options = Staging.CommonOptions();
         options[0] = "-format=" + format;

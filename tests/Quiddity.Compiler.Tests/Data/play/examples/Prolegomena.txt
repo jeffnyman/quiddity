@@ -1,0 +1,74 @@
+--- vm Z
+--- script ZT.sol
+   Editor's Office
+  Prolegomena
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Editor's Office
+  You can see a desk (on which are red pencils in nearly-sufficient quantity and some correspondence) here.
+  
+> >   Editor's Office
+  (Testing.)
+  
+  >[1] get two letters
+  letter: Taken.
+  letter: Taken.
+  
+  >[2] look
+  Editor's Office
+  You can see a desk (on which are red pencils in nearly-sufficient quantity and an assortment of correspondence) here.
+  
+  >[3] get a pencil
+  Taken.
+  
+  >[4] i
+  You are carrying:
+    a red pencil
+    two letters
+  
+  >[5] get pencil
+  Taken.
+  
+  >[6] g
+  Taken.
+  
+  >[7] g
+  Taken.
+  
+  >[8] look
+  Editor's Office
+  You can see a desk (on which are various red pencils and an assortment of correspondence) here.
+  
+  >[9] i
+  You are carrying:
+    four red pencils
+    two letters
+  
+  >[10] get all
+  red pencil: Taken.
+  red pencil: Taken.
+  red pencil: Taken.
+  red pencil: Taken.
+  red pencil: Taken.
+  red pencil: Taken.
+  red pencil: Taken.
+  red pencil: Taken.
+  letter: Taken.
+  letter: Taken.
+  letter: Taken.
+  letter: Taken.
+  letter: Taken.
+  letter: Taken.
+  letter: Taken.
+  letter: Taken.
+  letter: Taken.
+  letter: Taken.
+  
+  >[11] i
+  You are carrying:
+    some correspondence
+    red pencils in nearly-sufficient quantity
+  
+> >
+--- exit 0

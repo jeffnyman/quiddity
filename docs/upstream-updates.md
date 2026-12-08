@@ -67,6 +67,8 @@ Copy each corpus in `tests/GoldenMaster` again from the new commits, as its [REA
 | Inform 6 on each compiled story (`Data/stories`) | `tools/inform6/capture-auto.sh`, on the `auto/G` and `auto/Z` folders written by the compiler capture |
 | Inform 6's own cases | `tools/inform6/capture-reference.sh` |
 | The whole chain, from source text to Blorb | `tools/chain/capture-chain.sh` |
+| The reference interpreters playing the compiler's test stories (`Data/play/basic`, `Data/play/cases`) | `tools/ephemeris/capture-play.sh`, on the `auto` folder written by the compiler capture |
+| The reference interpreters playing the documentation examples (`Data/play/examples`) | `tools/ephemeris/capture-example-play.sh` |
 | inblorb | `tests/Quiddity.Inblorb.Tests/Data/capture.sh` |
 | inbuild: documentation, extensions, app resources | `tests/Quiddity.Supervisor.Tests/Data/documentation/record-*.sh` |
 | inbuild: genres, kits, command line, source text | `tests/Quiddity.Supervisor.Tests/Data/{genres,kits,sourcetext}/record.sh`, `Data/record-cli.sh` |

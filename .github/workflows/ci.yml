@@ -114,6 +114,8 @@ jobs:
           - { shard: ProblemCases 2/2, class: ProblemCases, part: 2/2 }
           - { shard: PlayCases 1/2, class: PlayCases, part: 1/2 }
           - { shard: PlayCases 2/2, class: PlayCases, part: 2/2 }
+          - { shard: ExamplePlayCases 1/2, class: ExamplePlayCases, part: 1/2 }
+          - { shard: ExamplePlayCases 2/2, class: ExamplePlayCases, part: 2/2 }
           - { shard: IndexCases, class: IndexCases }
           - { shard: InternalsCases, class: InternalsCases }
           - { shard: Other, class: Other }
@@ -131,7 +133,7 @@ jobs:
         env:
           QUIDDITY_TEST_SHARD: ${{ matrix.part }}
         run: |
-          classes="CompileCases ProblemCases ExampleCases IndexCases InternalsCases PlayCases"
+          classes="CompileCases ProblemCases ExampleCases IndexCases InternalsCases PlayCases ExamplePlayCases"
           if [ "${{ matrix.class }}" = Other ]; then
             # Every class not given a shard of its own, so that a new class is not missed
             filter=""

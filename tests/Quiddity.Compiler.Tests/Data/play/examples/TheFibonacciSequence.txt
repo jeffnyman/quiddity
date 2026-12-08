@@ -1,0 +1,21 @@
+--- vm Z
+--- script ZT.sol
+   Pisa
+  The Fibonacci Sequence
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Pisa
+  The modest Italian mathematician, Leonardo Fibonacci (1170-1250), beams at you.
+  
+> >   Pisa
+  (Testing.)
+  
+  >[1] sequence 20
+  You make a feeble attempt, sketching in the sand, but it goes nowhere. Leonardo is sympathetic. "Often goes wrong for me, too, actually. I didn't even invent the thing - the ancient Indians knew about it first."
+  
+  >[2] leonardo, sequence 20
+  Leonardo scratches his head and makes self-deprecating remarks, before coming up with 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584 and 4181.
+  
+> >
+--- exit 0

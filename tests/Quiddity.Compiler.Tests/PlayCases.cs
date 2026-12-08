@@ -192,7 +192,7 @@ public sealed class PlayCases
     /// <c>glulxe</c> program, with <paramref name="input"/> as its standard input, and
     /// returns what it prints and its exit code.
     /// </summary>
-    private static (string Transcript, int Code) RunGlulxe(string build, string[] args, byte[] input)
+    internal static (string Transcript, int Code) RunGlulxe(string build, string[] args, byte[] input)
     {
         var output = new MemoryStream();
         var code = 0;

@@ -1,0 +1,64 @@
+--- vm Z
+--- script ZT.sol
+   Go
+  Do Pass Go
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Go
+  A giant square area, where you and your other pewter ornament friends gather before setting out to purchase London.
+  
+> >   Go
+  (Testing.)
+  
+  >[1] i
+  You are carrying:
+    a pair of dice
+  
+  >[2] roll dice
+  You roll 4 and 3.
+  
+  >[3] look
+  Go
+  A giant square area, where you and your other pewter ornament friends gather before setting out to purchase London.
+  
+  You can see a pair of dice showing 7 here.
+  
+  >[4] x dice
+  The pair of dice are showing 4 and 3.
+  
+  >[5] get dice
+  Taken.
+  
+  >[6] x dice
+  The pair of dice are itching to be rolled.
+  
+  >[7] roll dice
+  You roll 3 and 2.
+  
+  >[8] roll dice
+  (first taking the pair of dice showing 5)
+  You roll 5 and 6.
+  
+  >[9] roll dice
+  (first taking the pair of dice showing 11)
+  You roll 6 and 3.
+  
+  >[10] roll dice
+  (first taking the pair of dice showing 9)
+  You roll 1 and 6.
+  
+  >[11] roll dice
+  (first taking the pair of dice showing 7)
+  You roll 3 and 6.
+  
+  >[12] roll dice
+  (first taking the pair of dice showing 9)
+  You roll 1 and 4.
+  
+  >[13] roll dice
+  (first taking the pair of dice showing 5)
+  You roll double 1.
+  
+> >
+--- exit 0

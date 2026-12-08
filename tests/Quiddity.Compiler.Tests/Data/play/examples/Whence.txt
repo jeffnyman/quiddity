@@ -1,0 +1,25 @@
+--- vm Z
+--- script ZT.sol
+   Yesterday
+  Whence?
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Yesterday
+  Nearby a temporal vortex leads west.
+  
+> >   Yesterday
+  (Testing.)
+  
+  >[1] w
+  
+  Today
+  Nearby a temporal vortex leads east to Yesterday.
+  
+  >[2] e
+  
+  Yesterday
+  Nearby a temporal vortex leads west to Today.
+  
+> >
+--- exit 0

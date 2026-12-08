@@ -1,0 +1,32 @@
+--- vm Z
+--- script ZT.sol
+   Park Entrance
+  Carnivale
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Park Entrance
+  You are now just inside the gates. Behind you snakes a triple line of fairgoers all the way down the length of the valley to the railway station. Roughly southeast of here is the ferris wheel, towering over the other attractions.
+  
+> >   By the Wheel
+  (Testing.)
+  
+  >[1] x ferris wheel
+  It is extravagantly tall and carries several dozen glass gondolas for riders.
+  
+  >[2] touch ferris wheel
+  You can only look from this distance.
+  
+  >[3] se
+  
+  By the Wheel
+  You stand at the foot of an enormous ferris wheel, which turns far too quickly and never seems to stop for new riders.
+  
+  >[4] x ferris wheel
+  It is extravagantly tall and carries several dozen glass gondolas for riders.
+  
+  >[5] touch ferris wheel
+  You don't dare: it's spinning too fast.
+  
+> >
+--- exit 0

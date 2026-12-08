@@ -1,0 +1,24 @@
+--- vm Z
+--- script ZT.sol
+   Russian Gift Shop
+  Matreshka
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Russian Gift Shop
+  You can see a large wooden doll (closed) here.
+  
+> >   Russian Gift Shop
+  (Testing.)
+  
+  >[1] search gift shop
+  large wooden doll: You open the large wooden doll, revealing a medium wooden doll.
+  
+  medium wooden doll: You open the medium wooden doll, revealing a small wooden doll.
+  
+  small wooden doll: You open the small wooden doll, revealing a tiny solid wooden doll.
+  
+  You can see nothing further worth searching.
+  
+> >
+--- exit 0

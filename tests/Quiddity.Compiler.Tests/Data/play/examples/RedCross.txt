@@ -1,0 +1,24 @@
+--- vm Z
+--- script ZT.sol
+   Clinic
+  Red Cross
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Clinic
+  You can see Fred here.
+  
+> >   Clinic
+  (Testing.)
+  
+  >[1] diagnose me
+  You feel fine!
+  
+  >[2] diagnose fred
+  You're not a medical expert.
+  
+  >[3] diagnose tongue-depressor
+  Only people can have diagnoses.
+  
+> >
+--- exit 0

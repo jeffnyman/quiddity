@@ -1,0 +1,32 @@
+--- vm Z
+--- script ZT.sol
+   Planetarium
+  Night Sky
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Planetarium
+  A tranquil dark room with a ceilingful of stars.
+  
+  A message is taped to the wall.
+  
+> >   Planetarium
+  (Testing.)
+  
+  >[1] look
+  Planetarium
+  A tranquil dark room with a ceilingful of stars.
+  
+  A message is taped to the wall.
+  
+  >[2] x message
+  "BEWARE."
+  
+  >[3] look
+  Planetarium
+  A dark room where it seems something is about to jump out at you!
+  
+  A message is taped to the wall.
+  
+> >
+--- exit 0
