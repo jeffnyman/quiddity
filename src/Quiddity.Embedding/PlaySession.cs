@@ -124,6 +124,51 @@ public sealed class PlaySession : IDisposable
         return Open(story, options);
     }
 
+    /// <summary>
+    /// Opens a session for a story file on disk, as <see cref="Open(byte[], PlayOptions?)"/>
+    /// does. A story built in a project but not released (<c>Build/output.ulx</c> in an
+    /// <c>.inform</c> folder, say) is played with the pictures and sounds the project's
+    /// <c>manifest.plist</c> lists from its materials folder, bound into a Blorb as a release
+    /// would bind them, as the Inform apps play such a story.
+    /// </summary>
+    /// <param name="path">The story file.</param>
+    /// <param name="options">How to play it, or null for the defaults.</param>
+    /// <exception cref="InvalidDataException">The file is not a story file.</exception>
+    /// <exception cref="NotSupportedException">The story is for a version of the Z-machine other than 5 or 8.</exception>
+    public static PlaySession OpenFile(string path, PlayOptions? options = null)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+        var bytes = File.ReadAllBytes(path);
+        var build = Path.GetDirectoryName(Path.GetFullPath(path));
+        var project = build is null ? null : Path.GetDirectoryName(build);
+        if (project is not null && Path.GetFileName(build) == "Build"
+            && project.EndsWith(".inform", StringComparison.OrdinalIgnoreCase)
+            && File.Exists(Path.Combine(project, "manifest.plist")))
+        {
+            var file = StoryFile.Read(bytes);
+            if (file.Blorb is null)
+            {
+                var materials = project[..^".inform".Length] + ".materials";
+                var resources = StoryFile.ManifestResources(File.ReadAllText(Path.Combine(project, "manifest.plist")), materials)
+                    .Where(r => File.Exists(r.Path))
+                    .Select(r => (r.Kind, r.Number, File.ReadAllBytes(r.Path)))
+                    .ToList();
+                if (resources.Count > 0) bytes = StoryFile.Bind(file.Executable, file.Format, resources);
+            }
+        }
+        return Open(bytes, options);
+    }
+
+    /// <summary>
+    /// A picture or sound of the story's Blorb, for the host to show or play, as
+    /// <see cref="ImageDrawn"/> and <see cref="SoundPlayed"/> name them; or null if the story
+    /// came in no Blorb, or its Blorb has no such resource.
+    /// </summary>
+    /// <param name="kind">Whether it is a picture or a sound.</param>
+    /// <param name="number">Its resource number.</param>
+    public StoryResource? GetResource(ResourceKind kind, int number) =>
+        Blorb is { } blorb ? StoryFile.Resource(blorb.Span, kind, number) : null;
+
     /// <summary>The virtual machine the story is for.</summary>
     public StoryFormat Format { get; }
 

@@ -119,3 +119,45 @@ body {
   min-width: 1ch;
   display: inline-block;
 }
+/* What a character measures, for the story's graphics: as a buffer window's text */
+.measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+  line-height: var(--lh);
+}
+.window.graphics {
+  padding: 0;
+  overflow: hidden;
+}
+.window.graphics canvas {
+  display: block;
+}
+/* Pictures among the text, placed as Glk's alignments say */
+.glk-image {
+  max-width: 100%;
+  height: auto;
+}
+.glk-image.inlineup {
+  vertical-align: baseline;
+}
+.glk-image.inlinedown {
+  vertical-align: text-top;
+}
+.glk-image.inlinecenter {
+  vertical-align: middle;
+}
+.glk-image.marginleft {
+  float: left;
+  margin: 0 0.75em 0.25em 0;
+}
+.glk-image.marginright {
+  float: right;
+  margin: 0 0 0.25em 0.75em;
+}
+.glk-image.missing {
+  outline: 1px dashed var(--vscode-descriptionForeground);
+}
+.flow-break {
+  clear: both;
+}

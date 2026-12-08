@@ -229,6 +229,62 @@ public sealed class LanguageServerTests : IDisposable
     }
 
     [Fact]
+    public void GivesThePicturesOfAStoryAndResizesIt()
+    {
+        var project = Path.GetFullPath(MakeProject(Fixed + "\nFigure of Logo is the file \"logo.png\".\n\n" +
+            "When play begins: display the Figure of Logo.\n"));
+        var picture = File.ReadAllBytes(Path.Combine(Staging.RepositoryRoot, "assets", "quiddity-icon.png"));
+        var figures = Path.Combine(Path.ChangeExtension(project, ".materials"), "Figures");
+        Directory.CreateDirectory(figures);
+        File.WriteAllBytes(Path.Combine(figures, "logo.png"), picture);
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+            var built = client.Request("quiddity/build", new JsonObject { ["uri"] = new Uri(project).AbsoluteUri })!;
+            Assert.True((bool)built["succeeded"]!, (string?)built["output"]);
+
+            // Built but not released, the story is played with the pictures its manifest lists
+            var opened = client.Request("quiddity/play/open", new JsonObject
+            {
+                ["storyFile"] = (string)built["storyFile"]!,
+                ["width"] = 60,
+                ["height"] = 20,
+                ["cellWidth"] = 8,
+                ["cellHeight"] = 16,
+            })!;
+            var session = (int)opened["session"]!;
+            var drawn = opened["pause"]!["events"]!.AsArray().Single(e => (string?)e!["event"] == "imageDrawn")!;
+            var resource = client.Request("quiddity/play/resource", new JsonObject
+            {
+                ["session"] = session,
+                ["kind"] = "picture",
+                ["number"] = (int)drawn["image"]!,
+            })!;
+            Assert.Equal("image/png", (string?)resource["mediaType"]);
+            Assert.Equal(picture, Convert.FromBase64String((string)resource["data"]!));
+            Assert.Null(client.Request("quiddity/play/resource", new JsonObject
+            {
+                ["session"] = session,
+                ["kind"] = "sound",
+                ["number"] = 1,
+            }));
+
+            // Resized while it waits, the story arranges its windows anew and waits again
+            var pause = client.Request("quiddity/play/send", new JsonObject
+            {
+                ["session"] = session,
+                ["input"] = new JsonObject { ["kind"] = "resize", ["width"] = 100, ["height"] = 30 },
+            })!["pause"]!;
+            Assert.Equal("AwaitingInput", (string?)pause["reason"]);
+            var root = pause["events"]!.AsArray().Last(e => (string?)e!["event"] == "windowsArranged")!["root"]!;
+            Assert.Equal(100, (int)root["width"]!);
+            Assert.Equal(30, (int)root["height"]!);
+            client.Request("quiddity/play/close", new JsonObject { ["session"] = session });
+            client.ShutDown();
+        });
+    }
+
+    [Fact]
     public void InstallsAndUninstallsExtensions()
     {
         var project = Path.GetFullPath(MakeProject(Fixed));
