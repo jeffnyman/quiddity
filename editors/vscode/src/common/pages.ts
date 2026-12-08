@@ -42,7 +42,11 @@ export interface Site {
   onProject?(call: string, args: string[], from: PagePanel): void;
   /** The text of a page which is not a file, such as a report; undefined for the file. */
   read?(page: string): string | undefined;
-  /** Whether light-only pages are shown inverted in a dark theme; asked at each render. */
+  /**
+   * Whether pages follow a dark theme, by their own dark design or, for
+   * light-only pages, inverted; false keeps them light. Asked at each render;
+   * without it, pages with a dark design follow the theme and others stay light.
+   */
   invertWhenDark?(): boolean;
 }
 
@@ -123,6 +127,24 @@ function pageScript(search: string, hash: string): string {
 }
 
 /**
+ * Colours that put right Inform's dark design where it is hard to read. Each
+ * of these variables is used only for what its comment says.
+ */
+const INFORM_DARK_FIXES = [
+  // The banner at the top of a manual page: its arrows are white pictures,
+  // lost on the white the dark design gives the banner, so make it dark gray
+  "--documentation-duplex-paper-colour: #333333;",
+  // and the running head on it light
+  "--documentation-nav-background-colour: #e0e0e0;",
+  // Banner links and index letters when hovered over: dark red otherwise
+  "--documentation-nav-active-link-colour: #ff8080;",
+  // The code of examples, and other dull blue: dark blue on dark blue otherwise
+  "--index-dull-blue-colour: #a8c4ff;",
+  // The RB and WI cues beside examples: white text on light gray otherwise
+  "--example-see-also-colour: #505050;",
+].join(" ");
+
+/**
  * Make a page displayable in the webview: a content security policy, a base
  * for its relative resources, body colours to suit it, our script, and the pages'
  * navigation through window.location and their reading of location.search
@@ -136,6 +158,8 @@ export function preparePage(
     search: string;
     hash: string;
     invertWhenDark?: boolean;
+    /** Show the page light even in a dark theme, ignoring its own dark design. */
+    keepLight?: boolean;
   },
 ): string {
   // The pages' scripts are inline, and so are their onclick handlers and
@@ -158,22 +182,34 @@ export function preparePage(
   // the body too, so give it white on the dark background its design uses,
   // and the theme's link colour, which suits a dark page as blue does not.
   //
-  // The documentation is light only: black on white. In a dark theme it can
+  // Other pages are light only: black on white. In a dark theme they can
   // be inverted instead, with the hues turned back round so links stay blue
   // and pictures inverted again to look as they should. The page is first
   // softened to near-black on light gray, which inverts to light text on
   // dark gray rather than glaring white on black; the filter goes on the
   // body, with the margins around it given that dark gray directly.
+  //
+  // Inform's dark design leaves a few things hard to read, which
+  // INFORM_DARK_FIXES puts right. And a page kept light has its dark design
+  // switched off, its dark rules made to apply to no display at all.
   const light =
     "body { color: #000000; background-color: #ffffff; }" +
     " a, a:hover { color: #0000ee; }";
   const invert = "filter: invert(1) hue-rotate(180deg);";
   let colours: string;
-  if (/prefers-color-scheme\s*:\s*dark/.test(html)) {
+  const darkDesign = /prefers-color-scheme\s*:\s*dark/;
+  if (page.keepLight) {
+    html = html.replace(
+      /@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi,
+      "@media not all",
+    );
+    colours = light;
+  } else if (darkDesign.test(html)) {
     colours =
       `@media (prefers-color-scheme: light) { ${light} }` +
       " @media (prefers-color-scheme: dark) {" +
-      " body { color: #ffffff; background-color: #121212; } }";
+      " body { color: #ffffff; background-color: #121212; }" +
+      ` :root:root { ${INFORM_DARK_FIXES} } }`;
   } else if (page.invertWhenDark) {
     colours =
       light +
@@ -379,6 +415,7 @@ export class PagePanel {
       search,
       hash,
       invertWhenDark: this.site.invertWhenDark?.() ?? false,
+      keepLight: this.site.invertWhenDark?.() === false,
     });
     const title = /<title>([^<]*)<\/title>/i.exec(html)?.[1].trim();
     this.panel.title =

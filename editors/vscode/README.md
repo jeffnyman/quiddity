@@ -39,7 +39,7 @@ Quiddity's language server, `quiddity-lsp`, compiles your story with Quiddity's 
 | `quiddity.externalPath` | A folder of your own extensions shared by every project, such as the `Inform` folder in your Documents |
 | `quiddity.internalPath` | Another copy of Inform's built-in resources, in place of the one beside `quiddity-lsp` |
 | `quiddity.languageServer.enabled` | Whether to run the server at all |
-| `quiddity.documentation.colorTheme` | `followTheme` (the default) shows the manuals inverted in a dark theme; `light` keeps them black on white |
+| `quiddity.documentation.colorTheme` | `followTheme` (the default) shows the manuals and extension pages dark in a dark theme; `light` keeps them black on white |
 
 The extension also sets some editor defaults for Inform files, which your own settings override (for example, under `"[inform7]"` in your user settings):
 
@@ -56,7 +56,7 @@ The story's format, and whether its random numbers are made predictable for test
 
 ## The manuals and the Index
 
-**Quiddity: Open Documentation** (the book in the title bar of an Inform 7 file) opens the manuals' contents beside your source, with *Writing with Inform*, *The Recipe Book*, the General Index and the indexes of examples under **Go to...** in the panel's title bar, and Back and Forward (Alt+Left and Alt+Right, or the mouse's buttons). Links between pages stay in the panel, and web links open in your browser. An example's paste button pastes its code at the cursor of the Inform source you were last editing. The language server makes the pages the first time they are wanted, from the manuals' sources that come with it, which takes a few seconds; in a dark color theme they are shown inverted, unless `quiddity.documentation.colorTheme` is `light`.
+**Quiddity: Open Documentation** (the book in the title bar of an Inform 7 file) opens the manuals' contents beside your source, with *Writing with Inform*, *The Recipe Book*, the General Index and the indexes of examples under **Go to...** in the panel's title bar, and Back and Forward (Alt+Left and Alt+Right, or the mouse's buttons). Links between pages stay in the panel, and web links open in your browser. An example's paste button pastes its code at the cursor of the Inform source you were last editing. The language server makes the pages the first time they are wanted, from the manuals' sources that come with it, which takes a few seconds; in a dark color theme they are shown in Inform's own dark colors, unless `quiddity.documentation.colorTheme` is `light`.
 
 **Quiddity: Open Index** (the tree beside it) shows the Index of the project, as written by its last build: Welcome, Contents, Actions, Kinds, Phrasebook, Rules, Scenes and World, under **Go to...**. It is shown again after each build. Its paste buttons paste into your source, its links to a line of the source open the source there, its "?" links open the manuals at the section they name, and its links to an extension open that extension's documentation.
 
