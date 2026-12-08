@@ -34,7 +34,11 @@ internal sealed partial class Server
     /// <summary>
     /// <c>quiddity/play/open</c>: starts playing a story file, a Glulx or Z-machine story or
     /// either in a Blorb. Its params are <c>storyFile</c>, and optionally <c>seed</c> for
-    /// its random numbers and <c>width</c> and <c>height</c>, the screen in characters. The
+    /// its random numbers, <c>width</c> and <c>height</c>, the screen in characters, and
+    /// <c>cellWidth</c> and <c>cellHeight</c>, the size of a character in pixels, which a
+    /// Glulx story's graphics windows and pictures are measured in. A story built in a
+    /// project but not released is played with the pictures and sounds its manifest lists
+    /// (see <see cref="PlaySession.OpenFile"/>). The
     /// story is run until it waits for input, and the result gives the <c>session</c>, the
     /// <c>format</c>, <c>glulx</c> or <c>zmachine</c>, and the <c>pause</c>: what the story
     /// did, and the input it waits for (see <see cref="SessionPause"/>, as JSON).
@@ -58,9 +62,11 @@ internal sealed partial class Server
             RandomSeed = (int?)parameters?["seed"] ?? (isFixed ? 1 : null),
             Width = (int?)parameters?["width"] ?? 80,
             Height = (int?)parameters?["height"] ?? 24,
+            CellWidth = (int?)parameters?["cellWidth"] ?? 1,
+            CellHeight = (int?)parameters?["cellHeight"] ?? 1,
             WorkingDirectory = Path.GetDirectoryName(path),
         };
-        var session = PlaySession.Open(File.ReadAllBytes(path), options);
+        var session = PlaySession.OpenFile(path, options);
         var play = new Play(session);
         int number;
         lock (gate)
@@ -100,9 +106,12 @@ internal sealed partial class Server
     /// until it waits again. Its params are <c>session</c> and <c>input</c>: one of
     /// <c>{"kind": "line", "text", "window"?}</c>, <c>{"kind": "key", "key", "window"?}</c>
     /// (a character, or a special key such as <c>return</c> or <c>up</c>),
-    /// <c>{"kind": "hyperlink", "window", "link"}</c>, <c>{"kind": "timer"}</c>,
-    /// <c>{"kind": "fileName", "name"}</c> (null for none) or <c>{"kind": "continue"}</c>, to
-    /// let a story interrupted run on. The result gives the <c>pause</c>.
+    /// <c>{"kind": "hyperlink", "window", "link"}</c>, <c>{"kind": "click", "window", "x",
+    /// "y"}</c> (a column and row in a grid window, pixels in a graphics window),
+    /// <c>{"kind": "timer"}</c>, <c>{"kind": "fileName", "name"}</c> (null for none),
+    /// <c>{"kind": "resize", "width", "height"}</c> (the screen's new size in characters,
+    /// after which the story waits for the same input again) or <c>{"kind": "continue"}</c>,
+    /// to let a story interrupted run on. The result gives the <c>pause</c>.
     /// </summary>
     private void SendToPlay(JsonNode? id, JsonObject? parameters)
     {
@@ -119,6 +128,11 @@ internal sealed partial class Server
                 : throw new InvalidDataException("No key."),
             "hyperlink" => s => s.SendHyperlink(window ?? throw new InvalidDataException("No window."),
                 (int?)input["link"] ?? throw new InvalidDataException("No link.")),
+            "click" => s => s.SendClick(window ?? throw new InvalidDataException("No window."),
+                (int?)input["x"] ?? throw new InvalidDataException("No x."),
+                (int?)input["y"] ?? throw new InvalidDataException("No y.")),
+            "resize" => s => s.Resize((int?)input["width"] ?? throw new InvalidDataException("No width."),
+                (int?)input["height"] ?? throw new InvalidDataException("No height.")),
             "timer" => s => s.SendTimer(),
             "fileName" => s => s.SendFileName((string?)input["name"]),
             "continue" => RunOn,
@@ -128,6 +142,32 @@ internal sealed partial class Server
         {
             answer(s);
             return new JsonObject { ["pause"] = PauseJson(await s.RunAsync(token).ConfigureAwait(false)) };
+        });
+    }
+
+    /// <summary>
+    /// <c>quiddity/play/resource</c>: a picture or sound of a story being played, as its
+    /// events name them. Its params are <c>session</c>, <c>kind</c> (<c>picture</c> or
+    /// <c>sound</c>) and <c>number</c>. The result gives the <c>mediaType</c>, such as
+    /// <c>image/png</c>, the Blorb <c>chunkType</c>, and the file's <c>data</c> in base64;
+    /// or is null if the story has no such resource.
+    /// </summary>
+    private void PlayResource(JsonNode? id, JsonObject? parameters)
+    {
+        var play = PlayNamed(parameters);
+        var kind = (string?)parameters?["kind"] switch
+        {
+            "picture" => ResourceKind.Picture,
+            "sound" => ResourceKind.Sound,
+            var other => throw new InvalidDataException($"No such kind of resource: {other}."),
+        };
+        var number = (int?)parameters?["number"] ?? throw new InvalidDataException("No number.");
+        var resource = play.Session.GetResource(kind, number);
+        connection.Respond(id, resource is null ? null : new JsonObject
+        {
+            ["mediaType"] = resource.MediaType,
+            ["chunkType"] = resource.ChunkType,
+            ["data"] = Convert.ToBase64String(resource.Data.Span),
         });
     }
 

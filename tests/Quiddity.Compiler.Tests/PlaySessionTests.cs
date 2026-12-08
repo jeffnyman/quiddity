@@ -406,6 +406,64 @@ public sealed class PlaySessionTests
     }
 
     [Fact]
+    public async Task PlaysPicturesOfAProjectNotReleased()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "quiddity-pictures-" + Guid.NewGuid().ToString("N"));
+        var project = Path.Combine(root, "Pics.inform");
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(project, "Source"));
+            Directory.CreateDirectory(Path.Combine(root, "Pics.materials", "Figures"));
+            var picture = File.ReadAllBytes(Path.Combine(Staging.RepositoryRoot, "assets", "quiddity-icon.png"));
+            File.WriteAllBytes(Path.Combine(root, "Pics.materials", "Figures", "logo.png"), picture);
+            File.WriteAllText(Path.Combine(project, "Source", "story.ni"),
+                "\"Pics\" by Tester\n\nFigure of Logo is the file \"logo.png\".\n\nThe Lab is a room.\n\n" +
+                "When play begins: display the Figure of Logo.\n");
+
+            foreach (var release in new[] { false, true })
+            {
+                BuildResult built;
+                Staging.TestKitsLock.EnterReadLock();
+                try
+                {
+                    built = new CompilationContext(new CompilationOptions
+                    {
+                        InternalDirectory = Staging.Slashed(Path.Combine(Staging.Root, "inform7", "Internal")),
+                        Format = StoryFormat.Glulx,
+                        Release = release,
+                    }).Build(Story.FromProject(project));
+                }
+                finally
+                {
+                    Staging.TestKitsLock.ExitReadLock();
+                }
+                Assert.True(built.Succeeded, built.Output);
+
+                // Built only, the story is output.ulx, whose pictures the manifest lists; released,
+                // it is a Blorb holding them
+                var storyFile = release
+                    ? Directory.GetFiles(Path.Combine(project, "Build"), "*.gblorb").Concat(
+                        Directory.GetFiles(Path.Combine(root, "Pics.materials", "Release"), "*.gblorb")).First()
+                    : Path.Combine(project, "Build", "output.ulx");
+                using var session = PlaySession.OpenFile(storyFile, new PlayOptions { WorkingDirectory = root });
+                Assert.NotNull(session.Blorb);
+                var pause = await session.RunAsync();
+                var drawn = Assert.Single(pause.Events.OfType<ImageDrawn>());
+                var resource = session.GetResource(ResourceKind.Picture, drawn.Image);
+                Assert.NotNull(resource);
+                Assert.Equal("image/png", resource.MediaType);
+                Assert.Equal(picture, resource.Data.ToArray());
+                Assert.Null(session.GetResource(ResourceKind.Picture, 999));
+                Assert.Null(session.GetResource(ResourceKind.Sound, drawn.Image));
+            }
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    [Fact]
     public async Task RejectsGlulxMisuse()
     {
         using var session = Open(LabGlulxBuild.Value);

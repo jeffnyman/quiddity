@@ -81,6 +81,21 @@ export function printedText(pause: Pause): string {
 
 const players = new Map<string, Player>();
 
+/** The pane's size in characters, and a character's size in pixels. */
+interface ScreenSize {
+  width: number;
+  height: number;
+  cellWidth: number;
+  cellHeight: number;
+}
+
+/** A picture or sound of the story, as the server gives it. */
+interface Resource {
+  mediaType: string;
+  chunkType: string;
+  data: string;
+}
+
 /** A story file being played in a webview. */
 export class Player {
   private session: number | undefined;
@@ -95,6 +110,10 @@ export class Player {
   lastPause: Pause | undefined;
   /** How it plays: set before it starts. */
   options: PlayOptions = {};
+  /** The pane's size in characters, and a character's in pixels, as it last said. */
+  private size: ScreenSize | undefined;
+  /** A size to tell the story of once its turn is over. */
+  private resizeWhenIdle = false;
 
   constructor(
     readonly panel: vscode.WebviewPanel,
@@ -111,9 +130,15 @@ export class Player {
     this.ready = new Promise((resolve) => (isReady = resolve));
     panel.webview.onDidReceiveMessage((message) => {
       if (message?.type === "ready") {
+        this.size = message.size as ScreenSize | undefined;
         isReady();
       } else if (message?.type === "input") {
         void this.send(message.input as Record<string, unknown>);
+      } else if (message?.type === "size") {
+        this.size = message.size as ScreenSize;
+        void this.resize();
+      } else if (message?.type === "resource") {
+        void this.giveResource(String(message.kind), Number(message.number));
       }
     });
     panel.onDidDispose(() => this.dispose());
@@ -136,6 +161,7 @@ export class Player {
     const opened = await this.request<Opened>("quiddity/play/open", {
       storyFile: this.storyFile,
       fixed: this.options.fixed ?? false,
+      ...(this.size ?? {}),
       ...(commands ? { commands } : {}),
     });
     if (opened) {
@@ -168,6 +194,53 @@ export class Player {
       }
     }
     return result?.pause;
+  }
+
+  /**
+   * Tell the story the pane's new size, if it waits for input; if it is in the middle of
+   * a turn, once the turn is over.
+   */
+  private async resize() {
+    if (this.session === undefined || !this.size || this.ended()) {
+      return;
+    }
+    if (this.turn) {
+      this.resizeWhenIdle = true;
+      return;
+    }
+    this.resizeWhenIdle = false;
+    await this.send({
+      kind: "resize",
+      width: this.size.width,
+      height: this.size.height,
+    });
+  }
+
+  private ended() {
+    return this.lastPause?.reason === "Ended";
+  }
+
+  /** Give the pane a picture or sound it asks for, by kind and number, or null. */
+  private async giveResource(kind: string, number: number) {
+    let resource: Resource | null = null;
+    try {
+      if (this.server && this.session !== undefined) {
+        resource = await this.server.sendRequest<Resource | null>(
+          "quiddity/play/resource",
+          { session: this.session, kind, number },
+        );
+      }
+    } catch {
+      resource = null;
+    }
+    if (!this.disposed) {
+      void this.panel.webview.postMessage({
+        type: "resource",
+        kind,
+        number,
+        resource,
+      });
+    }
   }
 
   /** Stop a story which runs on without asking for input. */
@@ -213,6 +286,9 @@ export class Player {
           "quiddity.storyRunning",
           false,
         );
+        if (this.resizeWhenIdle) {
+          void this.resize();
+        }
       }
     }
   }
@@ -288,7 +364,7 @@ function page(webview: vscode.Webview, media: vscode.Uri): string {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src 'nonce-${nonce}';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; img-src data:; script-src 'nonce-${nonce}';">
 <link rel="stylesheet" href="${css}">
 </head>
 <body>

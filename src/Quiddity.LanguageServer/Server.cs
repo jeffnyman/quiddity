@@ -155,6 +155,9 @@ internal sealed partial class Server
                 case "quiddity/play/close":
                     ClosePlay(id, parameters);
                     return;
+                case "quiddity/play/resource":
+                    PlayResource(id, parameters);
+                    return;
                 case "quiddity/replay":
                     StartReplay(id, parameters);
                     return;
