@@ -4,10 +4,13 @@ import {
   ROOT_COMMAND,
   Skein,
   comparable,
+  isTestCommand,
+  lastStep,
   leaves,
   parseSkein,
   replyTo,
   serializeSkein,
+  splitSteps,
   status,
   thread,
 } from "../skein/skein";
@@ -153,5 +156,155 @@ describe("The Skein", () => {
     assert.strictEqual(status(take), "differs");
     assert.strictEqual(status(take.children[0]), "unblessed");
     assert.strictEqual(status(skein.child(take, "look")), "unplayed");
+  });
+});
+
+// A test's reply, as Inform prints it: each step numbered, its command in bold
+const TEST_REPLY =
+  "(Testing.)\n\n>[1] north\nCave\nDark here.\n\n>[2] take ball\nTaken.\n\n>";
+
+const TEST_SKEIN = `<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">Lab</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">(Testing.)
+
+&gt;[1] north
+Cave
+Dark here.
+
+&gt;[2] take ball
+Taken.
+
+&gt;</result>
+    <commentary xml:space="preserve">(Testing.)
+
+&gt;[1] north
+Cave
+Dark.
+
+&gt;</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">You are carrying a ball.
+
+&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>
+`;
+
+describe("Tests in the Skein", () => {
+  it("tells a test command", () => {
+    assert.ok(isTestCommand("test me"));
+    assert.ok(isTestCommand("TEST ball"));
+    assert.ok(!isTestCommand("test"));
+    assert.ok(!isTestCommand("testing"));
+  });
+
+  it("splits a test's reply at each numbered step", () => {
+    assert.deepStrictEqual(splitSteps(TEST_REPLY), [
+      "(Testing.)\n\n>",
+      " north\nCave\nDark here.\n\n>",
+      " take ball\nTaken.\n\n>",
+    ]);
+    assert.deepStrictEqual(splitSteps(""), []);
+    assert.deepStrictEqual(splitSteps("No such test."), ["No such test."]);
+  });
+
+  it("reads a test as a chain of steps, with what follows under the last", () => {
+    const skein = parseSkein(TEST_SKEIN);
+    const test = skein.root.children[0];
+    assert.strictEqual(test.result, "(Testing.)\n\n>");
+    const north = test.children[0];
+    assert.deepStrictEqual([north.command, north.step], ["north", true]);
+    assert.strictEqual(north.result, "Cave\nDark here.\n\n>");
+    assert.strictEqual(north.expected, "Cave\nDark.\n\n>");
+    assert.strictEqual(status(north), "differs");
+    const take = north.children[0];
+    assert.deepStrictEqual([take.command, take.step], ["take ball", true]);
+    // Expected for fewer steps than were played: the rest are not blessed
+    assert.strictEqual(status(take), "unblessed");
+    assert.strictEqual(lastStep(test), take);
+    const inventory = take.children[0];
+    assert.deepStrictEqual([inventory.command, inventory.step], ["i", false]);
+    assert.deepStrictEqual(thread(inventory), ["test me", "i"]);
+    assert.deepStrictEqual(thread(take), ["test me"]);
+    assert.deepStrictEqual(leaves(skein), [inventory]);
+  });
+
+  it("writes a test as one node, as it was read", () => {
+    // As the Windows app writes it, with a step's command even where nothing
+    // is expected of it; so a file written with each step blessed comes back
+    // as it was
+    const blessed = TEST_SKEIN.replace(
+      "Dark.\n\n&gt;</commentary>",
+      "Dark.\n\n&gt;[2] take ball\nTaken.\n\n&gt;</commentary>",
+    );
+    assert.strictEqual(serializeSkein(parseSkein(blessed)), blessed);
+    const again = parseSkein(serializeSkein(parseSkein(TEST_SKEIN)));
+    assert.deepStrictEqual(
+      [...again.nodes()].map((n) => [n.command, n.step, n.result, n.expected]),
+      [...parseSkein(TEST_SKEIN).nodes()].map((n) => [
+        n.command,
+        n.step,
+        n.result,
+        n.expected,
+      ]),
+    );
+  });
+
+  it("records a test's steps as it is played", () => {
+    const skein = Skein.empty();
+    const test = skein.child(skein.root, "test me");
+    const last = skein.played(test, TEST_REPLY);
+    assert.deepStrictEqual(
+      [...skein.nodes(test)].map((n) => n.command),
+      ["test me", "north", "take ball"],
+    );
+    assert.strictEqual(last.command, "take ball");
+    const inventory = skein.child(last, "i");
+    skein.played(inventory, "You are carrying a ball.\n\n>");
+
+    // Played again the same, the steps are the same nodes
+    assert.strictEqual(skein.played(test, TEST_REPLY), last);
+
+    // With a step more, what followed the test follows the new last step
+    const longer = TEST_REPLY + "[3] wave\nYou wave.\n\n>";
+    const wave = skein.played(test, longer);
+    assert.strictEqual(wave.command, "wave");
+    assert.strictEqual(wave.parent, last);
+    assert.deepStrictEqual(
+      last.children.map((c) => c.command),
+      ["wave"],
+    );
+    assert.deepStrictEqual(wave.children, [inventory]);
+    assert.strictEqual(inventory.parent, wave);
+
+    // A test that plays nothing has no steps, and what followed follows it
+    assert.strictEqual(skein.played(test, "No such test.\n\n>"), test);
+    assert.deepStrictEqual(test.children, [inventory]);
+    assert.deepStrictEqual(thread(inventory), ["test me", "i"]);
+    const written = parseSkein(serializeSkein(skein));
+    assert.deepStrictEqual(
+      [...written.nodes()].map((n) => n.command),
+      ["- start -", "test me", "i"],
+    );
   });
 });

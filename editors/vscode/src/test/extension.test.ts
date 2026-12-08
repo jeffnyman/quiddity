@@ -316,4 +316,52 @@ describe("The Quiddity extension", () => {
       /<command xml:space="preserve">take ball<\/command>/,
     );
   });
+
+  it("records a test's steps in the Skein", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    const project = path.join(scratch, "Steps.inform");
+    const source = path.join(project, "Source", "story.ni");
+    fs.mkdirSync(path.dirname(source), { recursive: true });
+    fs.writeFileSync(
+      source,
+      'The Lab is a room. The ball is in the Lab.\n\nTest me with "take ball / i".\n',
+    );
+
+    const player = await api.playProject(project);
+    assert.ok(player, "the player");
+    const skein = api.skein(project);
+    let line = player.lastPause!.requests.find((r) => r.request === "line")!;
+    await player.send({ kind: "line", text: "test me", window: line.window });
+    // Each step a node under the test, play going on from the last
+    const inventory = skein.current;
+    assert.deepStrictEqual([inventory.command, inventory.step], ["i", true]);
+    assert.match(inventory.result, /You are carrying:\n {2}a ball/);
+    const take = inventory.parent!;
+    assert.deepStrictEqual([take.command, take.step], ["take ball", true]);
+    assert.strictEqual(take.result, "Taken.\n\n>");
+    const test = take.parent!;
+    assert.strictEqual(test.command, "test me");
+    assert.match(test.result, /^\(Testing\.\)/);
+
+    line = player.lastPause!.requests.find((r) => r.request === "line")!;
+    await player.send({ kind: "line", text: "drop ball", window: line.window });
+    const drop = skein.current;
+    assert.strictEqual(drop.parent, inventory);
+    take.expected = take.result;
+    player.panel.dispose();
+
+    // Played again, the test plays its steps, which are not sent as commands
+    assert.deepStrictEqual(await api.playAll(project), {
+      matches: 1,
+      differs: 0,
+    });
+    assert.strictEqual(skein.current, drop);
+    assert.strictEqual(drop.result, "Dropped.\n\n>");
+    const file = fs.readFileSync(path.join(project, "Skein.skein"), "utf8");
+    assert.match(file, /&gt;\[1\] take ball\nTaken\./);
+    assert.match(file, /&gt;\[2\] i\nYou are carrying:/);
+    assert.doesNotMatch(file, /<command xml:space="preserve">take ball</);
+  });
 });

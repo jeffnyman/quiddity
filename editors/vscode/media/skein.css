@@ -171,6 +171,18 @@ ul.tree ul::before {
   font-style: italic;
   color: var(--vscode-descriptionForeground);
 }
+/* A step of a test, played by the test above it rather than typed */
+.node.step {
+  border-style: dashed;
+  border-left-style: solid;
+  font-size: 0.9em;
+  font-style: italic;
+}
+#details .step-of {
+  margin-left: 8px;
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+}
 .node.current {
   font-weight: bold;
   box-shadow: 0 0 0 2px var(--vscode-focusBorder);

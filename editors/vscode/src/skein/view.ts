@@ -8,6 +8,7 @@ import { readyServer } from "../server/client";
 import {
   Skein,
   SkeinNode,
+  commandOf,
   leaves,
   loadSkein,
   replyTo,
@@ -72,7 +73,7 @@ class ProjectSkein {
       if (turn.command !== null) {
         node = this.skein.child(node, turn.command);
       }
-      node.result = replyTo(turn.command, turn.transcript);
+      node = this.skein.played(node, replyTo(turn.command, turn.transcript));
     }
     this.current = node;
   }
@@ -86,6 +87,7 @@ interface NodeJson {
   result: string;
   expected: string;
   current: boolean;
+  step: boolean;
   children: NodeJson[];
 }
 
@@ -98,6 +100,7 @@ function nodeJson(node: SkeinNode, current: SkeinNode): NodeJson {
     result: node.result,
     expected: node.expected,
     current: node === current,
+    step: node.step,
     children: node.children.map((c) => nodeJson(c, current)),
   };
 }
@@ -130,8 +133,7 @@ export function skeinRecorder(projectDir: string): PlayRecorder {
     },
     played(command, printed) {
       const node = ps.skein.child(ps.current, command);
-      node.result = replyTo(command, printed);
-      ps.current = node;
+      ps.current = ps.skein.played(node, replyTo(command, printed));
       ps.changed();
     },
   };
@@ -239,7 +241,11 @@ async function replay(
 
 /** What a node does, asked for from the panel. */
 async function act(ps: ProjectSkein, action: string, id: string) {
-  const node = ps.skein.find(id);
+  let node = ps.skein.find(id);
+  // A step of a test is deleted with its test, as it was played by it
+  if (node && action === "delete") {
+    node = commandOf(node);
+  }
   if (!node && action !== "playAll") {
     return;
   }
@@ -258,6 +264,9 @@ async function act(ps: ProjectSkein, action: string, id: string) {
       ps.changed();
       break;
     case "label": {
+      if (node!.step) {
+        return;
+      }
       const label = await vscode.window.showInputBox({
         title: "Label this node of the Skein",
         prompt: `The label of "${node!.command}" (empty for none)`,
@@ -273,7 +282,7 @@ async function act(ps: ProjectSkein, action: string, id: string) {
       if (!node!.parent) {
         return;
       }
-      const count = [...ps.skein.nodes(node!)].length;
+      const count = [...ps.skein.nodes(node!)].filter((n) => !n.step).length;
       const yes = "Delete";
       const answer = await vscode.window.showWarningMessage(
         count === 1
