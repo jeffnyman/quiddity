@@ -28,6 +28,8 @@ export interface Site {
   /** Folders the page may load resources from, root included. */
   resourceRoots: string[];
   home: string;
+  /** Panel title for the home page, in place of its own <title>. */
+  homeTitle?: string;
   /** Panel title for a page whose <title> is empty. */
   pageTitle?(page: string): string;
   /** Pages offered by Go to... */
@@ -379,7 +381,11 @@ export class PagePanel {
       invertWhenDark: this.site.invertWhenDark?.() ?? false,
     });
     const title = /<title>([^<]*)<\/title>/i.exec(html)?.[1].trim();
-    this.panel.title = title || this.site.pageTitle?.(page) || this.site.title;
+    this.panel.title =
+      (page === this.site.home ? this.site.homeTitle : undefined) ||
+      title ||
+      this.site.pageTitle?.(page) ||
+      this.site.title;
     PagePanel.updateContext();
   }
 

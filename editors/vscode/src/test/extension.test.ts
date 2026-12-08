@@ -170,6 +170,8 @@ describe("The Quiddity extension", () => {
     const docs = await api.documentation();
     assert.ok(docs, "the manuals");
     assert.ok(fs.existsSync(path.join(docs.root, "WI_1_1.html")));
+    // The manuals open at their contents
+    assert.ok(fs.existsSync(path.join(docs.root, "index.html")));
     assert.ok(fs.existsSync(path.join(docs.imagery, "doc_images")));
     await vscode.commands.executeCommand("quiddity.openDocumentation");
     await until("the documentation panel", () =>

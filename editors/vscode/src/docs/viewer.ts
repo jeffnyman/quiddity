@@ -162,7 +162,9 @@ function site(docs: Documentation): Site {
     title: "Inform Documentation",
     root: docs.root,
     resourceRoots: [docs.root, docs.imagery],
-    home: "WI_1_1.html",
+    // The manuals' contents, whose own title ("Contents") says less in a tab
+    home: "index.html",
+    homeTitle: "Inform Documentation",
     contents: CONTENTS,
     invertWhenDark: documentationInverts,
     rewrite: imageryRewrite(docs.imagery),
