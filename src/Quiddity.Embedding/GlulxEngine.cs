@@ -266,9 +266,12 @@ internal sealed class GlulxEngine : ISessionEngine, IGlkHost
 
     public void ChannelDestroyed(int channelId) => session.Emit(new SoundChannelDestroyed(channelId));
 
-    public bool PlaySound(int channelId, GlkResource sound, uint repeats)
+    public bool PlaySound(int channelId, GlkResource sound, uint repeats) => PlaySound(channelId, sound, repeats, false);
+
+    public bool PlaySound(int channelId, GlkResource sound, uint repeats, bool notify)
     {
-        session.Emit(new SoundPlayed(channelId, (int)sound.Number, repeats == uint.MaxValue ? -1 : (int)Math.Min(repeats, int.MaxValue)));
+        session.Emit(new SoundPlayed(channelId, (int)sound.Number, repeats == uint.MaxValue ? -1 : (int)Math.Min(repeats, int.MaxValue),
+            notify));
         return true;
     }
 
@@ -276,8 +279,10 @@ internal sealed class GlulxEngine : ISessionEngine, IGlkHost
 
     public void PauseSound(int channelId, bool paused) => session.Emit(new SoundPaused(channelId, paused));
 
-    public void SetVolume(int channelId, uint volume, uint duration) =>
-        session.Emit(new SoundVolumeChanged(channelId, unchecked((int)volume), (int)Math.Min(duration, int.MaxValue)));
+    public void SetVolume(int channelId, uint volume, uint duration) => SetVolume(channelId, volume, duration, false);
+
+    public void SetVolume(int channelId, uint volume, uint duration, bool notify) =>
+        session.Emit(new SoundVolumeChanged(channelId, unchecked((int)volume), (int)Math.Min(duration, int.MaxValue), notify));
 
     // Files, warnings and input
 

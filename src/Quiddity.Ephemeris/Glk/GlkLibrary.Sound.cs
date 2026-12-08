@@ -106,7 +106,7 @@ public sealed partial class GlkLibrary
 
         if (LoadResource(GiBlorb.giblorb_ID_Snd, snd) is not { } sound)
             return false;
-        if (!Host.PlaySound(channel.Id, sound, repeats))
+        if (!Host.PlaySound(channel.Id, sound, repeats, notify != 0))
             return false;
 
         channel.Playing = snd;
@@ -175,7 +175,7 @@ public sealed partial class GlkLibrary
 
         channel.Volume = vol;
         channel.VolumeNotify = 0;
-        Host.SetVolume(channel.Id, vol, duration);
+        Host.SetVolume(channel.Id, vol, duration, duration != 0 && notify != 0);
         if (duration == 0)
         {
             if (notify != 0)

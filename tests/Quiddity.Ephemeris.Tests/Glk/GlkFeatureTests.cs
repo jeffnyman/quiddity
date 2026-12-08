@@ -160,6 +160,8 @@ public class GlkFeatureTests
         Assert.Equal(1u, glk.SchannelPlayExt(channel, 2, 3, 77));
         Assert.Equal(0u, glk.SchannelPlay(channel, 9));
         Assert.Equal(1u, glk.SchannelPlayExt(channel, 2, 1, 78));
+        Assert.Equal(1u, glk.SchannelPlayExt(channel, 2, 1, 0));
+        Assert.Equal(1u, glk.SchannelPlayExt(channel, 2, 1, 78));
         glk.SchannelPause(channel);
         glk.SchannelUnpause(channel);
         glk.SchannelSetVolumeExt(channel, 0x4000, 0, 5);
@@ -181,12 +183,22 @@ public class GlkFeatureTests
                 "play 2 (OGGV) on 1 repeats 3",
                 "stop 1",
                 "play 2 (OGGV) on 1 repeats 1",
+                "stop 1",
+                "play 2 (OGGV) on 1 repeats 1",
+                "stop 1",
+                "play 2 (OGGV) on 1 repeats 1",
                 "pause 1 True",
                 "pause 1 False",
                 "volume 1 4000 over 0",
                 "volume 1 2000 over 1000",
             ],
             host.Log);
+
+        // The host is told which sounds, and which changes of volume over a time, the story
+        // wants to hear the end of
+        Assert.Equal(
+            ["play 2 True", "play 2 True", "play 2 False", "play 2 True", "volume 4000 False", "volume 2000 True"],
+            host.Notified);
 
         // Without sound, there are no channels.
         var (plain, _) = Library();

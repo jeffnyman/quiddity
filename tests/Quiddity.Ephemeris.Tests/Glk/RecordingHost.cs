@@ -122,6 +122,21 @@ internal sealed class RecordingHost(int width = 40, int height = 10, bool capabl
 
     public void SetVolume(int channelId, uint volume, uint duration) => Log.Add($"volume {channelId} {volume:X} over {duration}");
 
+    /// <summary>Whether the story asked to be told of each sound's end, or each change of volume's, in order.</summary>
+    public List<string> Notified { get; } = [];
+
+    public bool PlaySound(int channelId, GlkResource sound, uint repeats, bool notify)
+    {
+        Notified.Add($"play {sound.Number} {notify}");
+        return PlaySound(channelId, sound, repeats);
+    }
+
+    public void SetVolume(int channelId, uint volume, uint duration, bool notify)
+    {
+        Notified.Add($"volume {volume:X} {notify}");
+        SetVolume(channelId, volume, duration);
+    }
+
     public void SoundLoadHint(GlkResource sound, bool load) => Log.Add($"hint {sound.Number} {load}");
 
     public string? PromptForFile(uint usage, uint fmode)

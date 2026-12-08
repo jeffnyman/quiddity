@@ -169,7 +169,11 @@ public sealed record SoundChannelDestroyed(int Channel) : SessionEvent;
 /// <param name="Channel">The channel's number.</param>
 /// <param name="Sound">The sound's resource number in the story's Blorb.</param>
 /// <param name="Repeats">How many times it plays: -1 for over and over until stopped.</param>
-public sealed record SoundPlayed(int Channel, int Sound, int Repeats) : SessionEvent;
+/// <param name="Notify">
+/// Whether the story asked to be told when it has played to its end
+/// (<see cref="PlaySession.SendSoundEnded"/>); if not, the host need not tell it.
+/// </param>
+public sealed record SoundPlayed(int Channel, int Sound, int Repeats, bool Notify = false) : SessionEvent;
 
 /// <summary>The sound playing on a channel was stopped.</summary>
 /// <param name="Channel">The channel's number.</param>
@@ -184,7 +188,11 @@ public sealed record SoundPaused(int Channel, bool Paused) : SessionEvent;
 /// <param name="Channel">The channel's number.</param>
 /// <param name="Volume">The new volume, where 0x10000 is full volume.</param>
 /// <param name="Duration">Over how many milliseconds the change is made: 0 for at once.</param>
-public sealed record SoundVolumeChanged(int Channel, int Volume, int Duration) : SessionEvent;
+/// <param name="Notify">
+/// Whether the story asked to be told when a change with a duration has been made
+/// (<see cref="PlaySession.SendVolumeChanged"/>); if not, the host need not tell it.
+/// </param>
+public sealed record SoundVolumeChanged(int Channel, int Volume, int Duration, bool Notify = false) : SessionEvent;
 
 /// <summary>One of the Z-machine's two beeps.</summary>
 /// <param name="Number">1 for a high beep, 2 for a low one.</param>
