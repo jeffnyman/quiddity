@@ -109,6 +109,9 @@ internal sealed partial class Server
     /// <c>{"kind": "hyperlink", "window", "link"}</c>, <c>{"kind": "click", "window", "x",
     /// "y"}</c> (a column and row in a grid window, pixels in a graphics window),
     /// <c>{"kind": "timer"}</c>, <c>{"kind": "fileName", "name"}</c> (null for none),
+    /// <c>{"kind": "soundEnded", "channel"}</c> and <c>{"kind": "volumeChanged", "channel"}</c>
+    /// (a sound played to its end, or a change of volume over a time made, as the story asked
+    /// to be told),
     /// <c>{"kind": "resize", "width", "height"}</c> (the screen's new size in characters,
     /// after which the story waits for the same input again) or <c>{"kind": "continue"}</c>,
     /// to let a story interrupted run on. The result gives the <c>pause</c>.
@@ -134,6 +137,8 @@ internal sealed partial class Server
             "resize" => s => s.Resize((int?)input["width"] ?? throw new InvalidDataException("No width."),
                 (int?)input["height"] ?? throw new InvalidDataException("No height.")),
             "timer" => s => s.SendTimer(),
+            "soundEnded" => s => s.SendSoundEnded((int?)input["channel"] ?? throw new InvalidDataException("No channel.")),
+            "volumeChanged" => s => s.SendVolumeChanged((int?)input["channel"] ?? throw new InvalidDataException("No channel.")),
             "fileName" => s => s.SendFileName((string?)input["name"]),
             "continue" => RunOn,
             var kind => throw new InvalidDataException($"No such input: {kind}."),

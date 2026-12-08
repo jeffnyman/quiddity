@@ -205,6 +205,14 @@ public interface IGlkHost
     /// </summary>
     bool PlaySound(int channelId, GlkResource sound, uint repeats) => false;
 
+    /// <summary>
+    /// Starts a sound, as <see cref="PlaySound(int, GlkResource, uint)"/> does, telling the
+    /// host whether the story asked to be told when it ends (with
+    /// <see cref="GlkHostEvent.SoundEnded"/>); a host need not report the end of a sound
+    /// nobody asked about. By default, calls the other overload.
+    /// </summary>
+    bool PlaySound(int channelId, GlkResource sound, uint repeats, bool notify) => PlaySound(channelId, sound, repeats);
+
     /// <summary>Stops a channel's sound.</summary>
     void StopSound(int channelId)
     {
@@ -223,6 +231,13 @@ public interface IGlkHost
     void SetVolume(int channelId, uint volume, uint duration)
     {
     }
+
+    /// <summary>
+    /// Changes a channel's volume, as <see cref="SetVolume(int, uint, uint)"/> does, telling
+    /// the host whether the story asked to be told when a change with a duration completes
+    /// (with <see cref="GlkHostEvent.VolumeChanged"/>). By default, calls the other overload.
+    /// </summary>
+    void SetVolume(int channelId, uint volume, uint duration, bool notify) => SetVolume(channelId, volume, duration);
 
     /// <summary>The story means to play a sound soon, or with false is done with it for now.</summary>
     void SoundLoadHint(GlkResource sound, bool load)

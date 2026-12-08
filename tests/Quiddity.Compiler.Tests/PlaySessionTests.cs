@@ -464,6 +464,101 @@ public sealed class PlaySessionTests
     }
 
     [Fact]
+    public async Task PlaysSoundsAndSaysWhichEndsTheStoryWants()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "quiddity-sounds-" + Guid.NewGuid().ToString("N"));
+        var project = Path.Combine(root, "Noises.inform");
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(project, "Source"));
+            var sounds = Path.Combine(root, "Noises.materials", "Sounds");
+            Directory.CreateDirectory(sounds);
+            var ogg = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Data", "media", "tone.ogg"));
+            var aiff = Aiff(22050, [0, 1000, -1000, 0]);
+            File.WriteAllBytes(Path.Combine(sounds, "tone.ogg"), ogg);
+            File.WriteAllBytes(Path.Combine(sounds, "tick.aiff"), aiff);
+            // Inform's own phrase never asks to hear of a sound's end; this one does
+            File.WriteAllText(Path.Combine(project, "Source", "story.ni"),
+                "\"Noises\" by Tester\n\nSound of Tone is the file \"tone.ogg\".\nSound of Tick is the file \"tick.aiff\".\n\n" +
+                "To play (SFX - sound name) and hear of its end: (- glk_schannel_play_ext(gg_foregroundchan, " +
+                "ResourceIDsOfSounds-->{SFX}, 1, 7); -).\n\nThe Lab is a room.\n\n" +
+                "When play begins:\n\tplay Sound of Tone;\n\tplay Sound of Tick and hear of its end.\n");
+
+            BuildResult built;
+            Staging.TestKitsLock.EnterReadLock();
+            try
+            {
+                built = new CompilationContext(new CompilationOptions
+                {
+                    InternalDirectory = Staging.Slashed(Path.Combine(Staging.Root, "inform7", "Internal")),
+                    Format = StoryFormat.Glulx,
+                }).Build(Story.FromProject(project));
+            }
+            finally
+            {
+                Staging.TestKitsLock.ExitReadLock();
+            }
+            Assert.True(built.Succeeded, built.Output);
+
+            using var session = PlaySession.OpenFile(Path.Combine(project, "Build", "output.ulx"),
+                new PlayOptions { WorkingDirectory = root });
+            var pause = await session.RunAsync();
+            var played = pause.Events.OfType<SoundPlayed>().ToList();
+            Assert.Equal(2, played.Count);
+            Assert.False(played[0].Notify);
+            Assert.True(played[1].Notify);
+            Assert.Equal(played[0].Channel, played[1].Channel);
+
+            var tone = session.GetResource(ResourceKind.Sound, played[0].Sound);
+            Assert.NotNull(tone);
+            Assert.Equal(("OGGV", "audio/ogg"), (tone.ChunkType, tone.MediaType));
+            Assert.Equal(ogg, tone.Data.ToArray());
+            var tick = session.GetResource(ResourceKind.Sound, played[1].Sound);
+            Assert.NotNull(tick);
+            Assert.Equal(("FORM", "audio/aiff"), (tick.ChunkType, tick.MediaType));
+            Assert.Equal(aiff, tick.Data.ToArray());
+
+            // Told that the sound has ended, the story takes the event and waits as before
+            Assert.Equal(PauseReason.AwaitingInput, pause.Reason);
+            session.SendSoundEnded(played[1].Channel);
+            pause = await session.RunAsync();
+            Assert.Equal(PauseReason.AwaitingInput, pause.Reason);
+            Assert.Contains(pause.Requests, r => r is LineRequest);
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    /// <summary>A mono 16-bit AIFF file of some samples.</summary>
+    private static byte[] Aiff(int rate, short[] samples)
+    {
+        var bytes = new List<byte>();
+        void Word(int n) => bytes.AddRange([(byte)(n >> 24), (byte)(n >> 16), (byte)(n >> 8), (byte)n]);
+        void Half(int n) => bytes.AddRange([(byte)(n >> 8), (byte)n]);
+        bytes.AddRange("FORM"u8.ToArray());
+        Word(4 + 26 + 16 + 2 * samples.Length);
+        bytes.AddRange("AIFFCOMM"u8.ToArray());
+        Word(18);
+        Half(1);
+        Word(samples.Length);
+        Half(16);
+        // The rate as an 80-bit extended float: an exponent, then a mantissa with its top bit set
+        var shift = 63 - (31 - System.Numerics.BitOperations.LeadingZeroCount((uint)rate));
+        Half(16383 + 63 - shift);
+        var mantissa = (ulong)rate << shift;
+        Word((int)(mantissa >> 32));
+        Word((int)mantissa);
+        bytes.AddRange("SSND"u8.ToArray());
+        Word(8 + 2 * samples.Length);
+        Word(0);
+        Word(0);
+        foreach (var sample in samples) Half(sample);
+        return [.. bytes];
+    }
+
+    [Fact]
     public async Task RejectsGlulxMisuse()
     {
         using var session = Open(LabGlulxBuild.Value);

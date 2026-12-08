@@ -29,6 +29,8 @@
   const pictures = new Map();
   /** What waits for a resource the extension is asked for, by "kind:number". */
   const resourceWaiters = new Map();
+  /** Answers about sounds to give the story once it waits again: { kind, channel }. */
+  const pendingAnswers = [];
 
   function styleClass(style) {
     const s = style || {};
@@ -351,6 +353,29 @@
             win.text.appendChild(brk);
           }
           break;
+        case "soundChannelCreated":
+          channelOpened(e.channel, e.volume);
+          break;
+        case "soundChannelDestroyed":
+          channelClosed(e.channel);
+          break;
+        case "soundPlayed":
+          soundPlayed(e);
+          break;
+        case "soundStopped": {
+          const channel = channels.get(e.channel);
+          if (channel) silence(channel);
+          break;
+        }
+        case "soundPaused":
+          soundPaused(e);
+          break;
+        case "soundVolumeChanged":
+          volumeChanged(e);
+          break;
+        case "beepSounded":
+          beep(e.number);
+          break;
         case "runtimeWarning": {
           const main = mainWindow();
           if (main) main.text.appendChild(styleSpan("[" + e.message + "]\n", { style: "Alert" }));
@@ -378,7 +403,11 @@
 
   /** Offer the input the story waits for. */
   function prompt() {
+    // What the player was typing survives a pause the story made without taking the line,
+    // as when it was told a sound had ended
+    let typed = null;
     if (lineInput) {
+      typed = { window: lineInput.window, text: lineInput.element.textContent };
       lineInput.element.remove();
       lineInput = null;
     }
@@ -396,11 +425,15 @@
         input.className = "input glk-input";
         input.contentEditable = "plaintext-only";
         input.spellcheck = false;
-        input.textContent = line.initialText || "";
+        input.textContent =
+          typed && typed.window === line.window && !line.initialText ? typed.text : line.initialText || "";
         win.text.appendChild(input);
         lineInput = { element: input, window: line.window };
         input.addEventListener("keydown", lineKey);
-        setTimeout(() => input.focus(), 0);
+        setTimeout(() => {
+          input.focus();
+          placeCaretAtEnd(input);
+        }, 0);
       }
     }
     if (main) scrollDown(main);
@@ -411,6 +444,8 @@
     if (!input) return;
     if (event.key === "Enter") {
       event.preventDefault();
+      // The story is busy for a moment, as when told a sound has ended: the line waits
+      if (running) return;
       const text = input.element.textContent.replace(/\n/g, "");
       if (text) history.push(text);
       historyAt = history.length;
@@ -492,6 +527,7 @@
     switch (message.type) {
       case "start":
         windows.clear();
+        stopAllSound();
         pictures.clear();
         resourceWaiters.clear();
         // As the player told the story when it opened it
@@ -504,10 +540,12 @@
       case "pause":
         running = false;
         apply(message.pause);
+        answerPending();
         break;
       case "interrupted":
         running = false;
         requests = [];
+        stopAllSound();
         setNotice("The story was stopped. Restart it to play again.", true);
         break;
       case "resource": {
@@ -524,6 +562,264 @@
         break;
     }
   });
+
+  // Sound. Each of the story's channels is a gain node, through which its sound plays as
+  // an AudioBufferSourceNode, made anew for each play, and on a pause, for the resumption
+  // from where it was. Ogg is decoded by the browser, AIFF here (the browser cannot), and
+  // MOD is not played.
+  let audio = null;
+  const channels = new Map();
+  /** Sounds asked for, by number: a promise of an AudioBuffer, or of null. */
+  const sounds = new Map();
+  let warnedMod = false;
+
+  function audioContext() {
+    if (!audio) audio = new AudioContext();
+    return audio;
+  }
+
+  // A browser lets sound start only after the user has done something in the page
+  for (const kind of ["keydown", "mousedown"]) {
+    document.addEventListener(kind, () => {
+      if (audio && audio.state === "suspended") void audio.resume();
+    });
+  }
+
+  function sound(number) {
+    if (!sounds.has(number)) {
+      sounds.set(
+        number,
+        new Promise((resolve) => {
+          resourceWaiters.set("sound:" + number, (resource) => {
+            if (!resource) return resolve(null);
+            const bytes = Uint8Array.from(atob(resource.data), (c) => c.charCodeAt(0));
+            if (resource.chunkType === "FORM") {
+              resolve(decodeAiff(bytes));
+            } else if (resource.chunkType === "OGGV") {
+              audioContext()
+                .decodeAudioData(bytes.buffer)
+                .then(resolve, () => resolve(null));
+            } else {
+              if (!warnedMod) {
+                warnedMod = true;
+                const main = mainWindow();
+                if (main) {
+                  main.text.appendChild(
+                    styleSpan("[This story's music is in MOD files, which cannot be played here.]\n", { style: "Alert" }),
+                  );
+                }
+              }
+              resolve(null);
+            }
+          });
+          vscode.postMessage({ type: "resource", kind: "sound", number });
+        }),
+      );
+    }
+    return sounds.get(number);
+  }
+
+  /** An AIFF (or uncompressed AIFF-C) file as an AudioBuffer, or null. */
+  function decodeAiff(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const tag = (at) => String.fromCharCode(bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]);
+    if (bytes.length < 12 || tag(0) !== "FORM") return null;
+    const form = tag(8);
+    if (form !== "AIFF" && form !== "AIFC") return null;
+    let channelCount = 0, frames = 0, bits = 0, rate = 0, littleEndian = false, samples = -1;
+    for (let at = 12; at + 8 <= bytes.length; ) {
+      const id = tag(at);
+      const size = view.getUint32(at + 4);
+      const body = at + 8;
+      if (id === "COMM") {
+        channelCount = view.getInt16(body);
+        frames = view.getUint32(body + 2);
+        bits = view.getInt16(body + 6);
+        // The sample rate, an 80-bit extended float
+        const exponent = view.getUint16(body + 8) & 0x7fff;
+        const mantissa = view.getUint32(body + 10) * 2 ** 32 + view.getUint32(body + 14);
+        rate = mantissa * 2 ** (exponent - 16383 - 63);
+        if (form === "AIFC" && size >= 22) {
+          const compression = tag(body + 18);
+          if (compression === "sowt") littleEndian = true;
+          else if (compression !== "NONE") return null;
+        }
+      } else if (id === "SSND") {
+        samples = body + 8 + view.getUint32(body);
+      }
+      at = body + size + (size & 1);
+    }
+    if (samples < 0 || channelCount < 1 || frames < 1 || rate < 1 || bits < 1 || bits > 32) return null;
+    const width = Math.ceil(bits / 8);
+    frames = Math.min(frames, Math.floor((bytes.length - samples) / (width * channelCount)));
+    if (frames < 1) return null;
+    const buffer = audioContext().createBuffer(channelCount, frames, Math.round(rate));
+    const scale = 2 ** (8 * width - 1);
+    for (let c = 0; c < channelCount; c++) {
+      const out = buffer.getChannelData(c);
+      for (let f = 0; f < frames; f++) {
+        const at = samples + (f * channelCount + c) * width;
+        let value = 0;
+        for (let b = 0; b < width; b++) {
+          value = value * 256 + bytes[littleEndian ? at + width - 1 - b : at + b];
+        }
+        if (value >= scale) value -= 2 * scale;
+        out[f] = value / scale;
+      }
+    }
+    return buffer;
+  }
+
+  function channelOpened(number, volume) {
+    const context = audioContext();
+    const gain = context.createGain();
+    gain.gain.value = volume / 0x10000;
+    gain.connect(context.destination);
+    channels.set(number, { gain, source: null, play: null, paused: false });
+  }
+
+  /** Stop what a channel plays, without telling the story it ended. */
+  function silence(channel) {
+    channel.play = null;
+    if (channel.source) {
+      channel.source.onended = null;
+      try {
+        channel.source.stop();
+      } catch {
+        // It had not started
+      }
+      channel.source = null;
+    }
+  }
+
+  /** Start, or carry on, a channel's play: a sound, how many plays are left, and where in it. */
+  function startPlay(number, channel, play) {
+    if (channel.play !== play || channel.paused || !play.buffer) return;
+    const context = audioContext();
+    const source = context.createBufferSource();
+    source.buffer = play.buffer;
+    source.loop = play.remaining < 0;
+    source.connect(channel.gain);
+    play.startedAt = context.currentTime - play.offset;
+    source.onended = () => {
+      if (channel.play !== play || channel.paused) return;
+      channel.source = null;
+      play.offset = 0;
+      if (play.remaining > 1) {
+        play.remaining--;
+        startPlay(number, channel, play);
+      } else {
+        channel.play = null;
+        if (play.notify) answer({ kind: "soundEnded", channel: number });
+      }
+    };
+    source.start(0, play.offset % play.buffer.duration);
+    channel.source = source;
+  }
+
+  function soundPlayed(e) {
+    const channel = channels.get(e.channel);
+    if (!channel) return;
+    silence(channel);
+    const play = { remaining: e.repeats, notify: e.notify, offset: 0, buffer: null, startedAt: 0 };
+    channel.play = play;
+    sound(e.sound).then((buffer) => {
+      if (channel.play !== play) return;
+      if (!buffer) {
+        // A sound that cannot be played has ended, as far as the story knows
+        channel.play = null;
+        if (play.notify) answer({ kind: "soundEnded", channel: e.channel });
+        return;
+      }
+      play.buffer = buffer;
+      startPlay(e.channel, channel, play);
+    });
+  }
+
+  function soundPaused(e) {
+    const channel = channels.get(e.channel);
+    if (!channel || channel.paused === e.paused) return;
+    channel.paused = e.paused;
+    const play = channel.play;
+    if (e.paused) {
+      if (play && channel.source) {
+        play.offset = audioContext().currentTime - play.startedAt;
+        channel.source.onended = null;
+        channel.source.stop();
+        channel.source = null;
+      }
+    } else if (play) {
+      startPlay(e.channel, channel, play);
+    }
+  }
+
+  function volumeChanged(e) {
+    const channel = channels.get(e.channel);
+    if (!channel) return;
+    const gain = channel.gain.gain;
+    const now = audioContext().currentTime;
+    const target = e.volume / 0x10000;
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(gain.value, now);
+    if (e.duration > 0) {
+      gain.linearRampToValueAtTime(target, now + e.duration / 1000);
+      const change = (channel.change = {});
+      if (e.notify) {
+        setTimeout(() => {
+          if (channel.change === change && channels.get(e.channel) === channel) {
+            answer({ kind: "volumeChanged", channel: e.channel });
+          }
+        }, e.duration);
+      }
+    } else {
+      channel.change = null;
+      gain.setValueAtTime(target, now);
+    }
+  }
+
+  function channelClosed(number) {
+    const channel = channels.get(number);
+    if (!channel) return;
+    silence(channel);
+    channel.gain.disconnect();
+    channels.delete(number);
+    for (let i = pendingAnswers.length - 1; i >= 0; i--) {
+      if (pendingAnswers[i].channel === number) pendingAnswers.splice(i, 1);
+    }
+  }
+
+  function stopAllSound() {
+    for (const number of [...channels.keys()]) channelClosed(number);
+    sounds.clear();
+    pendingAnswers.length = 0;
+    warnedMod = false;
+  }
+
+  /** One of the Z-machine's beeps: high, or low. */
+  function beep(number) {
+    const context = audioContext();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.frequency.value = number === 1 ? 880 : 220;
+    gain.gain.value = 0.15;
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + 0.12);
+  }
+
+  /** Tell the story about a sound, now if it waits for input, or else once it does. */
+  function answer(input) {
+    pendingAnswers.push(input);
+    answerPending();
+  }
+
+  function answerPending() {
+    if (running || ended || pendingAnswers.length === 0) return;
+    const input = pendingAnswers.shift();
+    if (!channels.has(input.channel)) return answerPending();
+    send(input);
+  }
 
   /**
    * The pane's size in characters of the text's font, and a character's size in pixels,
