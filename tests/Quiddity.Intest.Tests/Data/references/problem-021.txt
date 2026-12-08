@@ -1,0 +1,112 @@
+--- text
+Discrepancy on problem 1 (PM_CantAssertAdjective):
+      >--> In the sentence 'Depot is adjacent' (source text, line 5), you ask me to
+       <inserted:the> arrange for something to be 'adjacent' at the start of play. There are some
+        adjectives ('open' or 'dark', for instance) which I can fix, but others are
+        just too vague. For example, saying 'Peter is visible.' isn't allowed,
+        because it doesn't tell me where Peter is. Like 'visible', being 'adjacent'
+        is something I can test during play at any time, but not something I can
+        arrange at the start.
+Unexpected problem 2 (PM_Something not PM_CantAssertAdjective):
+  >--> In the sentence 'Laboratory is not green' (source text, line 7), you ask
+    me to arrange for something not to be 'green' at the start of play. This is
+    only possible when an adjective talks about an either/or property, like
+    'open'/'closed' - if there are three or more possibilities then it's
+    ambiguous. Even if there are only two possibilities, I can't always fix
+    them just on your request - 'visible'/'invisible', for instance, is
+    something I can test during play at any time, but not something I can
+  Taken.  arrange at the start.
+Missing problem (PM_CantAssertAdjective):
+  >--> In the sentence 'Laboratory is not green' (source text, line 7), you ask
+    me to arrange for something not to be 'green' at the start of play. This is
+    only possible when an adjective talks about an either/or property, like
+    'open'/'closed' - if there are three or more possibilities then it's
+    ambiguous. Even if there are only two possibilities, I can't always fix
+    them just on your request - 'visible'/'invisible', for instance, is
+    something I can test during play at any time, but not something I can
+    arrange at the start.
+--- rv 1
+--- actual
+[1] PM_CantAssertAdjective (format 1)
+  >--> In the sentence 'Depot is adjacent' (source text, line 5), you ask me to
+   the arrange for something to be 'adjacent' at the start of play. There are some
+    adjectives ('open' or 'dark', for instance) which I can fix, but others are
+    just too vague. For example, saying 'Peter is visible.' isn't allowed,
+    because it doesn't tell me where Peter is. Like 'visible', being 'adjacent'
+    is something I can test during play at any time, but not something I can
+    arrange at the start.
+[end]
+[2] PM_Something (format 1)
+  >--> In the sentence 'Laboratory is not green' (source text, line 7), you ask
+    me to arrange for something not to be 'green' at the start of play. This is
+    only possible when an adjective talks about an either/or property, like
+    'open'/'closed' - if there are three or more possibilities then it's
+    ambiguous. Even if there are only two possibilities, I can't always fix
+    them just on your request - 'visible'/'invisible', for instance, is
+    something I can test during play at any time, but not something I can
+  Taken.  arrange at the start.
+[end]
+--- ideal
+[1] PM_CantAssertAdjective (format 1)
+  >--> In the sentence 'Depot is adjacent' (source text, line 5), you ask me to
+    arrange for something to be 'adjacent' at the start of play. There are some
+    adjectives ('open' or 'dark', for instance) which I can fix, but others are
+    just too vague. For example, saying 'Peter is visible.' isn't allowed,
+    because it doesn't tell me where Peter is. Like 'visible', being 'adjacent'
+    is something I can test during play at any time, but not something I can
+    arrange at the start.
+[end]
+[2] PM_CantAssertAdjective (format 1)
+  >--> In the sentence 'Laboratory is not green' (source text, line 7), you ask
+    me to arrange for something not to be 'green' at the start of play. This is
+    only possible when an adjective talks about an either/or property, like
+    'open'/'closed' - if there are three or more possibilities then it's
+    ambiguous. Even if there are only two possibilities, I can't always fix
+    them just on your request - 'visible'/'invisible', for instance, is
+    something I can test during play at any time, but not something I can
+    arrange at the start.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_CantAssertAdjective):
+      >--> In the sentence 'Depot is adjacent' (source text, line 5), you ask me to
+       [32mthe[0m arrange for something to be 'adjacent' at the start of play. There are some
+        adjectives ('open' or 'dark', for instance) which I can fix, but others are
+        just too vague. For example, saying 'Peter is visible.' isn't allowed,
+        because it doesn't tell me where Peter is. Like 'visible', being 'adjacent'
+        is something I can test during play at any time, but not something I can
+        arrange at the start.
+Unexpected problem 2 (PM_Something not PM_CantAssertAdjective):
+  >--> In the sentence 'Laboratory is not green' (source text, line 7), you ask
+    me to arrange for something not to be 'green' at the start of play. This is
+    only possible when an adjective talks about an either/or property, like
+    'open'/'closed' - if there are three or more possibilities then it's
+    ambiguous. Even if there are only two possibilities, I can't always fix
+    them just on your request - 'visible'/'invisible', for instance, is
+    something I can test during play at any time, but not something I can
+  Taken.  arrange at the start.
+Missing problem (PM_CantAssertAdjective):
+  >--> In the sentence 'Laboratory is not green' (source text, line 7), you ask
+    me to arrange for something not to be 'green' at the start of play. This is
+    only possible when an adjective talks about an either/or property, like
+    'open'/'closed' - if there are three or more possibilities then it's
+    ambiguous. Even if there are only two possibilities, I can't always fix
+    them just on your request - 'visible'/'invisible', for instance, is
+    something I can test during play at any time, but not something I can
+    arrange at the start.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_CantAssertAdjective):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; In the sentence 'Depot is adjacent' (source text, line 5), you ask me to<br>   <span class="insertion">the</span> arrange for something to be 'adjacent' at the start of play. There are some<br>    adjectives ('open' or 'dark', for instance) which I can fix, but others are<br>    just too vague. For example, saying 'Peter is visible.' isn't allowed,<br>    because it doesn't tell me where Peter is. Like 'visible', being 'adjacent'<br>    is something I can test during play at any time, but not something I can<br>    arrange at the start.<br></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected problem 2 (PM_Something not PM_CantAssertAdjective):
+</p>
+<p class="node">  &gt;--&gt; In the sentence 'Laboratory is not green' (source text, line 7), you ask<br>    me to arrange for something not to be 'green' at the start of play. This is<br>    only possible when an adjective talks about an either/or property, like<br>    'open'/'closed' - if there are three or more possibilities then it's<br>    ambiguous. Even if there are only two possibilities, I can't always fix<br>    them just on your request - 'visible'/'invisible', for instance, is<br>    something I can test during play at any time, but not something I can<br>  Taken.  arrange at the start.</p>
+<p class="skeinerror">Missing problem (PM_CantAssertAdjective):
+</p>
+<p class="node">  &gt;--&gt; In the sentence 'Laboratory is not green' (source text, line 7), you ask<br>    me to arrange for something not to be 'green' at the start of play. This is<br>    only possible when an adjective talks about an either/or property, like<br>    'open'/'closed' - if there are three or more possibilities then it's<br>    ambiguous. Even if there are only two possibilities, I can't always fix<br>    them just on your request - 'visible'/'invisible', for instance, is<br>    something I can test during play at any time, but not something I can<br>    arrange at the start.</p>
+--- rv 1

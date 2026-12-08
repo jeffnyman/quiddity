@@ -1,0 +1,57 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <deleted: >Home
+    This is a Z-machine game.
+
+    Welcome
+    An Interactive Fiction<deleted:
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD>
+
+    Home
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+Home
+This is a Z-machine game.
+
+Welcome
+An Interactive Fiction
+
+Home
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+This is a Z-machine game.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [31m [0mHome
+    This is a Z-machine game.
+
+    Welcome
+    An Interactive Fiction[31m
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD[0m
+
+    Home
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion"> </span>Home<br>This is a Z-machine game.<br><br>Welcome<br>An Interactive Fiction<span class="deletion"><br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD</span><br><br>Home<br><br></p>
+</body>
+</html>
+--- rv 1

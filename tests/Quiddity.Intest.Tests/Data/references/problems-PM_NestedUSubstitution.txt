@@ -1,0 +1,25 @@
+--- text
+Missing problem (PM_NestedUSubstitution):
+  >--> You wrote 'say "NEW YORK. 1832.[[unicode 182]]I had just..."' (source
+    text, line 3): but the text here contains one substitution '[...]' inside
+    another, which is not allowed. Actually, it looks as if you might have got
+    into this by typing an exotic character as part of the name of a text
+    substitution - those get rewritten automatically as '[unicode N]' for the
+    appropriate Unicode character code number N. Either way - this isn't
+    allowed.
+--- rv 1
+--- colour
+Missing problem (PM_NestedUSubstitution):
+  >--> You wrote 'say "NEW YORK. 1832.[[unicode 182]]I had just..."' (source
+    text, line 3): but the text here contains one substitution '[...]' inside
+    another, which is not allowed. Actually, it looks as if you might have got
+    into this by typing an exotic character as part of the name of a text
+    substitution - those get rewritten automatically as '[unicode N]' for the
+    appropriate Unicode character code number N. Either way - this isn't
+    allowed.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_NestedUSubstitution):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'say "NEW YORK. 1832.[[unicode 182]]I had just..."' (source<br>    text, line 3): but the text here contains one substitution '[...]' inside<br>    another, which is not allowed. Actually, it looks as if you might have got<br>    into this by typing an exotic character as part of the name of a text<br>    substitution - those get rewritten automatically as '[unicode N]' for the<br>    appropriate Unicode character code number N. Either way - this isn't<br>    allowed.</p>
+--- rv 1

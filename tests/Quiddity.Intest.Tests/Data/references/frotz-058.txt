@@ -1,0 +1,113 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Place
+    Welcome
+    <deleted:An >Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 build 9Z99 (I6/v6.34) SD
+
+    Place
+    <deleted:You >can see an inventory here.
+
+    (Testing.)<inserted:
+
+    INV!>
+
+Unexpected turn 1 (reply to "get all" not reply to "inv"):
+(the inventory)
+GET!
+
+Missing turn (reply to "inv"):
+INV!
+
+Missing turn (reply to "get all"):
+(the inventory)
+GET!
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Place
+Welcome
+Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 build 9Z99 (I6/v6.34) SD
+
+Place
+can see an inventory here.
+
+(Testing.)
+
+INV!
+
+[end]
+[2] reply to "get all" (format 4)
+(the inventory)
+GET!
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Place
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 build 9Z99 (I6/v6.34) SD
+
+Place
+You can see an inventory here.
+
+(Testing.)
+
+[end]
+[2] reply to "inv" (format 4)
+INV!
+
+[end]
+[3] reply to "get all" (format 4)
+(the inventory)
+GET!
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Place
+    Welcome
+    [31mAn [0mInteractive Fiction
+    Release 1 / Serial number 160428 / Inform 7 build 9Z99 (I6/v6.34) SD
+
+    Place
+    [31mYou [0mcan see an inventory here.
+
+    (Testing.)[32m
+
+    INV![0m
+
+Unexpected turn 1 (reply to "get all" not reply to "inv"):
+(the inventory)
+GET!
+
+Missing turn (reply to "inv"):
+INV!
+
+Missing turn (reply to "get all"):
+(the inventory)
+GET!
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Place<br>Welcome<br><span class="deletion">An </span>Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 build 9Z99 (I6/v6.34) SD<br><br>Place<br><span class="deletion">You </span>can see an inventory here.<br><br>(Testing.)<span class="insertion"><br><br>INV!</span><br><br></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected turn 1 (reply to "get all" not reply to "inv"):
+</p>
+<p class="node">(the inventory)<br>GET!<br></p>
+<p class="skeinerror">Missing turn (reply to "inv"):
+</p>
+<p class="node">INV!<br></p>
+<p class="skeinerror">Missing turn (reply to "get all"):
+</p>
+<p class="node">(the inventory)<br>GET!<br></p>
+--- rv 1

@@ -1,0 +1,120 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Stage
+    AAA -> BBB - count = 1
+    BBB -> AAA - count = 1
+    CCC -> DDD - count = 1
+    DDD -> CCC - count = 1
+    <inserted:über 
+    mp über Laboratory can't>
+    Stepping Through Changed Reciprocal V-to-V Relation
+    An Interactive Fiction
+    <deleted:Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    ><inserted:
+    ken. thing. the
+    aboratory  >Stage
+    <deleted:
+    ><inserted:] Laboratory see
+
+    Taken. >(Testing.)
+
+Discrepancy on turn 1 (reply to "relations"):
+    <inserted:ïve  >Linking relates things to each other:
+      BBB  <=>  AAA
+      DDD  <=> <deleted: CCC>
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Stage
+AAA -> BBB - count = 1
+BBB -> AAA - count = 1
+CCC -> DDD - count = 1
+DDD -> CCC - count = 1
+über 
+mp über Laboratory can't
+Stepping Through Changed Reciprocal V-to-V Relation
+An Interactive Fiction
+
+ken. thing. the
+aboratory  Stage
+] Laboratory see
+
+Taken. (Testing.)
+
+[end]
+[2] reply to "relations" (format 4)
+ïve  Linking relates things to each other:
+  BBB  <=>  AAA
+  DDD  <=> 
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Stage
+AAA -> BBB - count = 1
+BBB -> AAA - count = 1
+CCC -> DDD - count = 1
+DDD -> CCC - count = 1
+
+Stepping Through Changed Reciprocal V-to-V Relation
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Stage
+
+(Testing.)
+
+[end]
+[2] reply to "relations" (format 4)
+Linking relates things to each other:
+  BBB  <=>  AAA
+  DDD  <=>  CCC
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Stage
+    AAA -> BBB - count = 1
+    BBB -> AAA - count = 1
+    CCC -> DDD - count = 1
+    DDD -> CCC - count = 1
+    [32müber 
+    mp über Laboratory can't[0m
+    Stepping Through Changed Reciprocal V-to-V Relation
+    An Interactive Fiction
+    [31mRelease 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    [0m[32m
+    ken. thing. the
+    aboratory  [0mStage
+    [31m
+    [0m[32m] Laboratory see
+
+    Taken. [0m(Testing.)
+
+Discrepancy on turn 1 (reply to "relations"):
+    [32mïve  [0mLinking relates things to each other:
+      BBB  <=>  AAA
+      DDD  <=> [31m CCC[0m
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Stage<br>AAA -&gt; BBB - count = 1<br>BBB -&gt; AAA - count = 1<br>CCC -&gt; DDD - count = 1<br>DDD -&gt; CCC - count = 1<br><span class="insertion">über <br>mp über Laboratory can't</span><br>Stepping Through Changed Reciprocal V-to-V Relation<br>An Interactive Fiction<br><span class="deletion">Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br></span><span class="insertion"><br>ken. thing. the<br>aboratory  </span>Stage<br><span class="deletion"><br></span><span class="insertion">] Laboratory see<br><br>Taken. </span>(Testing.)<br><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 1 (reply to "relations"):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">ïve  </span>Linking relates things to each other:<br>  BBB  &lt;=&gt;  AAA<br>  DDD  &lt;=&gt; <span class="deletion"> CCC</span><br><br></p>
+</body>
+</html>
+--- rv 1

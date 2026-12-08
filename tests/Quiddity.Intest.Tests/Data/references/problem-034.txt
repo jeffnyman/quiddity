@@ -1,0 +1,52 @@
+--- text
+Unexpected problem 1 (PM_Something not PM_Unassertable2):
+  >--> You wrote 'The hook is joined to the line' (source text, line 6): but
+    the relationship you describe is not exact enough, so that I do not know
+    how to make this assertion come true. For instance, saying 'The Study is
+    adjacent to the Hallway.' is not good enough because I need to know in what
+    direction: is it east of the Hallway, perhaps, or west?
+Missing problem (PM_Unassertable2):
+  >--> You wrote 'The hook is joined to the line' (source text, line 6): but
+    the relationship you describe is not exact enough, so that I do not know
+    how to make this assertion come true. For instance, saying 'The Study is
+    adjacent to the Hallway.' is not good enough because I need to know in what
+    direction: is it east of the Hallway, perhaps, or west?
+--- rv 1
+--- actual
+[1] PM_Something (format 1)
+  >--> You wrote 'The hook is joined to the line' (source text, line 6): but
+    the relationship you describe is not exact enough, so that I do not know
+    how to make this assertion come true. For instance, saying 'The Study is
+    adjacent to the Hallway.' is not good enough because I need to know in what
+    direction: is it east of the Hallway, perhaps, or west?
+[end]
+--- ideal
+[1] PM_Unassertable2 (format 1)
+  >--> You wrote 'The hook is joined to the line' (source text, line 6): but
+    the relationship you describe is not exact enough, so that I do not know
+    how to make this assertion come true. For instance, saying 'The Study is
+    adjacent to the Hallway.' is not good enough because I need to know in what
+    direction: is it east of the Hallway, perhaps, or west?
+[end]
+--- colour
+Unexpected problem 1 (PM_Something not PM_Unassertable2):
+  >--> You wrote 'The hook is joined to the line' (source text, line 6): but
+    the relationship you describe is not exact enough, so that I do not know
+    how to make this assertion come true. For instance, saying 'The Study is
+    adjacent to the Hallway.' is not good enough because I need to know in what
+    direction: is it east of the Hallway, perhaps, or west?
+Missing problem (PM_Unassertable2):
+  >--> You wrote 'The hook is joined to the line' (source text, line 6): but
+    the relationship you describe is not exact enough, so that I do not know
+    how to make this assertion come true. For instance, saying 'The Study is
+    adjacent to the Hallway.' is not good enough because I need to know in what
+    direction: is it east of the Hallway, perhaps, or west?
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected problem 1 (PM_Something not PM_Unassertable2):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'The hook is joined to the line' (source text, line 6): but<br>    the relationship you describe is not exact enough, so that I do not know<br>    how to make this assertion come true. For instance, saying 'The Study is<br>    adjacent to the Hallway.' is not good enough because I need to know in what<br>    direction: is it east of the Hallway, perhaps, or west?</p>
+<p class="skeinerror">Missing problem (PM_Unassertable2):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'The hook is joined to the line' (source text, line 6): but<br>    the relationship you describe is not exact enough, so that I do not know<br>    how to make this assertion come true. For instance, saying 'The Study is<br>    adjacent to the Hallway.' is not good enough because I need to know in what<br>    direction: is it east of the Hallway, perhaps, or west?</p>
+--- rv 1

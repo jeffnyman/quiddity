@@ -1,0 +1,132 @@
+--- text
+Discrepancy at line 2:
+    Inform 7 build <inserted:and >6L26 has started.
+Discrepancy at line 3:
+    I've now read your <deleted:source >text, which is 16 words long.
+Discrepancy at line 14:
+    <inserted:such naïve>
+Extra line 15:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build and 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your text, which is 16 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_AdjacentTokens
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'To amalgamate (N - a number) (M - a number)' (source text, line 3):
+[end]
+[7] line 8 (format 7)
+    but phrases can't be defined so that they have two bracketed varying
+[end]
+[8] line 9 (format 7)
+    elements immediately next to each other, but instead need at least one
+[end]
+[9] line 10 (format 7)
+    fixed word in between. Thus 'To combine (X - a number) (Y - a number)' is
+[end]
+[10] line 11 (format 7)
+    not allowed, but 'To combine (X - a number) with (Y - a number)' works
+[end]
+[11] line 12 (format 7)
+    because of the 'with' dividing the bracketed terms X and Y.
+[end]
+[12] line 13 (format 7)
+Inform 7 has finished: 19 centiseconds used.
+[end]
+[13] line 14 (format 7)
+such naïve
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 16 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_AdjacentTokens
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'To amalgamate (N - a number) (M - a number)' (source text, line 3):
+[end]
+[7] line 8 (format 7)
+    but phrases can't be defined so that they have two bracketed varying
+[end]
+[8] line 9 (format 7)
+    elements immediately next to each other, but instead need at least one
+[end]
+[9] line 10 (format 7)
+    fixed word in between. Thus 'To combine (X - a number) (Y - a number)' is
+[end]
+[10] line 11 (format 7)
+    not allowed, but 'To combine (X - a number) with (Y - a number)' works
+[end]
+[11] line 12 (format 7)
+    because of the 'with' dividing the bracketed terms X and Y.
+[end]
+[12] line 13 (format 7)
+Inform 7 has finished: 19 centiseconds used.
+[end]
+[13] line 14 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    Inform 7 build [32mand [0m6L26 has started.
+Discrepancy at line 3:
+    I've now read your [31msource [0mtext, which is 16 words long.
+Discrepancy at line 14:
+    [32msuch naïve[0m
+Extra line 15:
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 7 build <span class="insertion">and </span>6L26 has started.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I've now read your <span class="deletion">source </span>text, which is 16 words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 14:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">such naïve</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Extra line 15:
+</p>
+<p class="node"></p>
+--- rv 1

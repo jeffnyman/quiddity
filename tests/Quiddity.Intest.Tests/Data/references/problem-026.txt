@@ -1,0 +1,27 @@
+--- text
+Missing problem (PM_NonconstantEvent):
+  >--> You wrote 'K at 10:11 AM' (source text, line 5), but 'K' isn't the name
+    of any timed event that I know of. (These need to be set up in a special
+    way, like so - 'At the time when stuff happens: ...' creates a timed event
+    called 'stuff happens'.)
+--- rv 1
+--- actual
+--- ideal
+[1] PM_NonconstantEvent (format 1)
+  >--> You wrote 'K at 10:11 AM' (source text, line 5), but 'K' isn't the name
+    of any timed event that I know of. (These need to be set up in a special
+    way, like so - 'At the time when stuff happens: ...' creates a timed event
+    called 'stuff happens'.)
+[end]
+--- colour
+Missing problem (PM_NonconstantEvent):
+  >--> You wrote 'K at 10:11 AM' (source text, line 5), but 'K' isn't the name
+    of any timed event that I know of. (These need to be set up in a special
+    way, like so - 'At the time when stuff happens: ...' creates a timed event
+    called 'stuff happens'.)
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_NonconstantEvent):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'K at 10:11 AM' (source text, line 5), but 'K' isn't the name<br>    of any timed event that I know of. (These need to be set up in a special<br>    way, like so - 'At the time when stuff happens: ...' creates a timed event<br>    called 'stuff happens'.)</p>
+--- rv 1

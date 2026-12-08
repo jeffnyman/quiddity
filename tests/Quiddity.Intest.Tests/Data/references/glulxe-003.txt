@@ -1,0 +1,253 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    Articulation
+    <inserted:the north and über
+    >An Interactive Fiction by Zed Lopez
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Lab
+    You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** l
+    Lab
+    You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** l
+    Lab
+    You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** l
+    Lab
+    You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+    <inserted:café>
+    >** l
+    Lab
+    You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** l
+    Lab
+    You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** review
+    In review:
+    yourself: [ singular-named ; proper-named ; indefinite article: '']
+      You | You | You | yourself | yourself | yourself
+    green traffic signal: [ singular-named ; improper-named ; indefinite article: '']
+      The amber traffic signal | A red traffic signal | A green traffic signal | the amber traffic signal | a red traffic signal | a green traffic signal
+    open book: [ singular-named ; improper-named ; indefinite article: '']
+      The open book | An open book | An open book | the open book | an open book | an open book
+    ostrich: [ singular-named ; improper-named ; indefinite article: '']
+      The ostrich | An ostrich | An ostrich | the ostrich | an ostrich | an ostrich
+    cat: [ singular-named ; improper-named ; indefinite article: '']
+      The cat | A cat | A cat | the cat | a cat | a cat
+    eggs: [ plural-named ; improper-named ; indefinite article: '']
+      The eggs | Some eggs | Some eggs | the eggs | some eggs | some eggs
+    magic beans: [ plural-named ; improper-named ; indefinite article: '']
+      The magic beans | Some magic beans | Some magic beans | the magic beans | some magic beans | some magic beans
+    The Man with No Name: [ singular-named ; proper-named ; indefinite article: '']
+      The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name
+    Les Misérables: [ plural-named ; proper-named ; indefinite article: '']
+      Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables
+    water: [ singular-named ; improper-named ; indefinite article: 'some']
+      The water | Some water | Some water | the water | some water | some water
+
+    >
+    <end of input>
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+Articulation
+the north and über
+An Interactive Fiction by Zed Lopez
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Lab
+You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** l
+Lab
+You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** l
+Lab
+You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** l
+Lab
+You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+café
+>** l
+Lab
+You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** l
+Lab
+You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** review
+In review:
+yourself: [ singular-named ; proper-named ; indefinite article: '']
+  You | You | You | yourself | yourself | yourself
+green traffic signal: [ singular-named ; improper-named ; indefinite article: '']
+  The amber traffic signal | A red traffic signal | A green traffic signal | the amber traffic signal | a red traffic signal | a green traffic signal
+open book: [ singular-named ; improper-named ; indefinite article: '']
+  The open book | An open book | An open book | the open book | an open book | an open book
+ostrich: [ singular-named ; improper-named ; indefinite article: '']
+  The ostrich | An ostrich | An ostrich | the ostrich | an ostrich | an ostrich
+cat: [ singular-named ; improper-named ; indefinite article: '']
+  The cat | A cat | A cat | the cat | a cat | a cat
+eggs: [ plural-named ; improper-named ; indefinite article: '']
+  The eggs | Some eggs | Some eggs | the eggs | some eggs | some eggs
+magic beans: [ plural-named ; improper-named ; indefinite article: '']
+  The magic beans | Some magic beans | Some magic beans | the magic beans | some magic beans | some magic beans
+The Man with No Name: [ singular-named ; proper-named ; indefinite article: '']
+  The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name
+Les Misérables: [ plural-named ; proper-named ; indefinite article: '']
+  Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables
+water: [ singular-named ; improper-named ; indefinite article: 'some']
+  The water | Some water | Some water | the water | some water | some water
+
+>
+<end of input>
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+Articulation
+An Interactive Fiction by Zed Lopez
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Lab
+You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** l
+Lab
+You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** l
+Lab
+You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** l
+Lab
+You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** l
+Lab
+You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** l
+Lab
+You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+>** review
+In review:
+yourself: [ singular-named ; proper-named ; indefinite article: '']
+  You | You | You | yourself | yourself | yourself
+green traffic signal: [ singular-named ; improper-named ; indefinite article: '']
+  The amber traffic signal | A red traffic signal | A green traffic signal | the amber traffic signal | a red traffic signal | a green traffic signal
+open book: [ singular-named ; improper-named ; indefinite article: '']
+  The open book | An open book | An open book | the open book | an open book | an open book
+ostrich: [ singular-named ; improper-named ; indefinite article: '']
+  The ostrich | An ostrich | An ostrich | the ostrich | an ostrich | an ostrich
+cat: [ singular-named ; improper-named ; indefinite article: '']
+  The cat | A cat | A cat | the cat | a cat | a cat
+eggs: [ plural-named ; improper-named ; indefinite article: '']
+  The eggs | Some eggs | Some eggs | the eggs | some eggs | some eggs
+magic beans: [ plural-named ; improper-named ; indefinite article: '']
+  The magic beans | Some magic beans | Some magic beans | the magic beans | some magic beans | some magic beans
+The Man with No Name: [ singular-named ; proper-named ; indefinite article: '']
+  The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name
+Les Misérables: [ plural-named ; proper-named ; indefinite article: '']
+  Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables
+water: [ singular-named ; improper-named ; indefinite article: 'some']
+  The water | Some water | Some water | the water | some water | some water
+
+>
+<end of input>
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    Articulation
+    [32mthe north and über
+    [0mAn Interactive Fiction by Zed Lopez
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Lab
+    You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** l
+    Lab
+    You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** l
+    Lab
+    You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** l
+    Lab
+    You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+    [32mcafé[0m
+    >** l
+    Lab
+    You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** l
+    Lab
+    You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.
+
+    >** review
+    In review:
+    yourself: [ singular-named ; proper-named ; indefinite article: '']
+      You | You | You | yourself | yourself | yourself
+    green traffic signal: [ singular-named ; improper-named ; indefinite article: '']
+      The amber traffic signal | A red traffic signal | A green traffic signal | the amber traffic signal | a red traffic signal | a green traffic signal
+    open book: [ singular-named ; improper-named ; indefinite article: '']
+      The open book | An open book | An open book | the open book | an open book | an open book
+    ostrich: [ singular-named ; improper-named ; indefinite article: '']
+      The ostrich | An ostrich | An ostrich | the ostrich | an ostrich | an ostrich
+    cat: [ singular-named ; improper-named ; indefinite article: '']
+      The cat | A cat | A cat | the cat | a cat | a cat
+    eggs: [ plural-named ; improper-named ; indefinite article: '']
+      The eggs | Some eggs | Some eggs | the eggs | some eggs | some eggs
+    magic beans: [ plural-named ; improper-named ; indefinite article: '']
+      The magic beans | Some magic beans | Some magic beans | the magic beans | some magic beans | some magic beans
+    The Man with No Name: [ singular-named ; proper-named ; indefinite article: '']
+      The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name
+    Les Misérables: [ plural-named ; proper-named ; indefinite article: '']
+      Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables
+    water: [ singular-named ; improper-named ; indefinite article: 'some']
+      The water | Some water | Some water | the water | some water | some water
+
+    >
+    <end of input>
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><br>Articulation<br><span class="insertion">the north and über<br></span>An Interactive Fiction by Zed Lopez<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Lab<br>You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.<br><br>&gt;** l<br>Lab<br>You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.<br><br>&gt;** l<br>Lab<br>You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.<br><br>&gt;** l<br>Lab<br>You can see a green traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.<br><span class="insertion">café</span><br>&gt;** l<br>Lab<br>You can see an amber traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.<br><br>&gt;** l<br>Lab<br>You can see a red traffic signal, an open book, an ostrich, a cat, some eggs, some magic beans, The Man with No Name, Les Misérables, and some water here.<br><br>&gt;** review<br>In review:<br>yourself: [ singular-named ; proper-named ; indefinite article: '']<br>  You | You | You | yourself | yourself | yourself<br>green traffic signal: [ singular-named ; improper-named ; indefinite article: '']<br>  The amber traffic signal | A red traffic signal | A green traffic signal | the amber traffic signal | a red traffic signal | a green traffic signal<br>open book: [ singular-named ; improper-named ; indefinite article: '']<br>  The open book | An open book | An open book | the open book | an open book | an open book<br>ostrich: [ singular-named ; improper-named ; indefinite article: '']<br>  The ostrich | An ostrich | An ostrich | the ostrich | an ostrich | an ostrich<br>cat: [ singular-named ; improper-named ; indefinite article: '']<br>  The cat | A cat | A cat | the cat | a cat | a cat<br>eggs: [ plural-named ; improper-named ; indefinite article: '']<br>  The eggs | Some eggs | Some eggs | the eggs | some eggs | some eggs<br>magic beans: [ plural-named ; improper-named ; indefinite article: '']<br>  The magic beans | Some magic beans | Some magic beans | the magic beans | some magic beans | some magic beans<br>The Man with No Name: [ singular-named ; proper-named ; indefinite article: '']<br>  The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name | The Man with No Name<br>Les Misérables: [ plural-named ; proper-named ; indefinite article: '']<br>  Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables | Les Misérables<br>water: [ singular-named ; improper-named ; indefinite article: 'some']<br>  The water | Some water | Some water | the water | some water | some water<br><br>&gt;<br>&lt;end of input&gt;<br><br></p>
+</body>
+</html>
+--- rv 1

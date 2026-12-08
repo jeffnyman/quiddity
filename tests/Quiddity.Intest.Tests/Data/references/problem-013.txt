@@ -1,0 +1,52 @@
+--- text
+Unexpected problem 1 (PM_Something not PM_ValueCantHaveVProperties2):
+  >--> You wrote 'An action name has a number called difficulty' (source text, line 3):
+    but this is a kind of value which is not allowed to have properties of its
+    own, because this would cause confusion with variables, which are more
+    useful in most cases. (See the Kinds index for which kinds can have
+    properties.)
+Missing problem (PM_ValueCantHaveVProperties2):
+  >--> You wrote 'An action name has a number called difficulty' (source text, line 3):
+    but this is a kind of value which is not allowed to have properties of its
+    own, because this would cause confusion with variables, which are more
+    useful in most cases. (See the Kinds index for which kinds can have
+    properties.)
+--- rv 1
+--- actual
+[1] PM_Something (format 1)
+  >--> You wrote 'An action name has a number called difficulty' (source text, line 3):
+    but this is a kind of value which is not allowed to have properties of its
+    own, because this would cause confusion with variables, which are more
+    useful in most cases. (See the Kinds index for which kinds can have
+    properties.)
+[end]
+--- ideal
+[1] PM_ValueCantHaveVProperties2 (format 1)
+  >--> You wrote 'An action name has a number called difficulty' (source text, line 3):
+    but this is a kind of value which is not allowed to have properties of its
+    own, because this would cause confusion with variables, which are more
+    useful in most cases. (See the Kinds index for which kinds can have
+    properties.)
+[end]
+--- colour
+Unexpected problem 1 (PM_Something not PM_ValueCantHaveVProperties2):
+  >--> You wrote 'An action name has a number called difficulty' (source text, line 3):
+    but this is a kind of value which is not allowed to have properties of its
+    own, because this would cause confusion with variables, which are more
+    useful in most cases. (See the Kinds index for which kinds can have
+    properties.)
+Missing problem (PM_ValueCantHaveVProperties2):
+  >--> You wrote 'An action name has a number called difficulty' (source text, line 3):
+    but this is a kind of value which is not allowed to have properties of its
+    own, because this would cause confusion with variables, which are more
+    useful in most cases. (See the Kinds index for which kinds can have
+    properties.)
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected problem 1 (PM_Something not PM_ValueCantHaveVProperties2):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'An action name has a number called difficulty' (source text, line 3):<br>    but this is a kind of value which is not allowed to have properties of its<br>    own, because this would cause confusion with variables, which are more<br>    useful in most cases. (See the Kinds index for which kinds can have<br>    properties.)</p>
+<p class="skeinerror">Missing problem (PM_ValueCantHaveVProperties2):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'An action name has a number called difficulty' (source text, line 3):<br>    but this is a kind of value which is not allowed to have properties of its<br>    own, because this would cause confusion with variables, which are more<br>    useful in most cases. (See the Kinds index for which kinds can have<br>    properties.)</p>
+--- rv 1

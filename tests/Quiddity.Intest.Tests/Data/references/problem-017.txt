@@ -1,0 +1,37 @@
+--- text
+Unexpected problem 1 (PM_Something not PM_CantAssertNegatedRelations):
+  >--> You wrote 'Daphne is a woman who does not like Peter' (source text, line 6):
+    too vague. You must make positive assertions.
+Missing problem (PM_CantAssertNegatedRelations):
+  >--> You wrote 'Daphne is a woman who does not like Peter' (source text, line 6):
+    but that seems to make a negative statement about a relationship, which is
+    too vague. You must make positive assertions.
+--- rv 1
+--- actual
+[1] PM_Something (format 1)
+  >--> You wrote 'Daphne is a woman who does not like Peter' (source text, line 6):
+    too vague. You must make positive assertions.
+[end]
+--- ideal
+[1] PM_CantAssertNegatedRelations (format 1)
+  >--> You wrote 'Daphne is a woman who does not like Peter' (source text, line 6):
+    but that seems to make a negative statement about a relationship, which is
+    too vague. You must make positive assertions.
+[end]
+--- colour
+Unexpected problem 1 (PM_Something not PM_CantAssertNegatedRelations):
+  >--> You wrote 'Daphne is a woman who does not like Peter' (source text, line 6):
+    too vague. You must make positive assertions.
+Missing problem (PM_CantAssertNegatedRelations):
+  >--> You wrote 'Daphne is a woman who does not like Peter' (source text, line 6):
+    but that seems to make a negative statement about a relationship, which is
+    too vague. You must make positive assertions.
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected problem 1 (PM_Something not PM_CantAssertNegatedRelations):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Daphne is a woman who does not like Peter' (source text, line 6):<br>    too vague. You must make positive assertions.</p>
+<p class="skeinerror">Missing problem (PM_CantAssertNegatedRelations):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Daphne is a woman who does not like Peter' (source text, line 6):<br>    but that seems to make a negative statement about a relationship, which is<br>    too vague. You must make positive assertions.</p>
+--- rv 1

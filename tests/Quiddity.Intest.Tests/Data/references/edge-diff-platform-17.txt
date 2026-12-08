@@ -1,0 +1,14 @@
+--- edits 6
+--- text
+<inserted:zero >one two three<deleted: four> five six seven<inserted: eight>
+
+--- colour
+[32mzero [0mone two three[31m four[0m five six seven[32m eight[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+<span class="insertion">zero </span>one two three<span class="deletion"> four</span> five six seven<span class="insertion"> eight</span><br></p>
+</body>
+</html>

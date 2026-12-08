@@ -1,0 +1,42 @@
+--- text
+Missing problem (PM_BareKindVariable):
+  >--> The sentence 'if M is K' (source text, line 4) seems to use a kind
+    variable by its letter alone in the context of a noun, which Inform doesn't
+    allow. It's fine to say 'if the noun is a K', for example, but not 'if K is
+    number'. By putting 'a' or 'an' in front of the kind variable, you make
+    clear that I'm supposed to perform matching against a description.
+    I was trying to match this phrase:
+      if (m is k - a condition): 
+    I recognised:
+    m is k = a condition
+--- rv 1
+--- actual
+--- ideal
+[1] PM_BareKindVariable (format 1)
+  >--> The sentence 'if M is K' (source text, line 4) seems to use a kind
+    variable by its letter alone in the context of a noun, which Inform doesn't
+    allow. It's fine to say 'if the noun is a K', for example, but not 'if K is
+    number'. By putting 'a' or 'an' in front of the kind variable, you make
+    clear that I'm supposed to perform matching against a description.
+    I was trying to match this phrase:
+      if (m is k - a condition): 
+    I recognised:
+    m is k = a condition
+[end]
+--- colour
+Missing problem (PM_BareKindVariable):
+  >--> The sentence 'if M is K' (source text, line 4) seems to use a kind
+    variable by its letter alone in the context of a noun, which Inform doesn't
+    allow. It's fine to say 'if the noun is a K', for example, but not 'if K is
+    number'. By putting 'a' or 'an' in front of the kind variable, you make
+    clear that I'm supposed to perform matching against a description.
+    I was trying to match this phrase:
+      if (m is k - a condition): 
+    I recognised:
+    m is k = a condition
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_BareKindVariable):
+</p>
+<p class="node">  &gt;--&gt; The sentence 'if M is K' (source text, line 4) seems to use a kind<br>    variable by its letter alone in the context of a noun, which Inform doesn't<br>    allow. It's fine to say 'if the noun is a K', for example, but not 'if K is<br>    number'. By putting 'a' or 'an' in front of the kind variable, you make<br>    clear that I'm supposed to perform matching against a description.<br>    I was trying to match this phrase:<br>      if (m is k - a condition): <br>    I recognised:<br>    m is k = a condition</p>
+--- rv 1

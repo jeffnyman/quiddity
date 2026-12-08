@@ -1,0 +1,298 @@
+--- text
+Discrepancy on turn 0 (---------):
+    """"""""""""""""
+    """"""""""""""""
+    <inserted:"""""""""""""""""
+    """"""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    >Discrepancy on turn 1 (ttttttt):
+
+
+
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    <deleted:AAAAAAAAAAAAAAAAAAAAAA
+    >RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    KKKKKKK
+    YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+    >>>>
+
+    >>>
+    YYYYYYYYYYYYYYYYY
+Discrepancy on turn 4 (xxxxxx):
+
+
+
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    <inserted:RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+    >
+    KKKKKKK
+    YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+    >>>>
+
+    >>>
+    YYYYYYYYYYYYYYYYY
+             
+
+    <inserted:>>>>>
+    ΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕ
+Discrepancy on turn 5 (ttttttt):
+    <inserted:
+
+
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    KKKKKKK
+    YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+    >--- rv 1
+--- actual
+[1] --------- (format 6)
+""""""""""""""""
+""""""""""""""""
+"""""""""""""""""
+""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+[end]
+[2] ttttttt (format 6)
+
+
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+KKKKKKK
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+>>>>
+
+>>>
+YYYYYYYYYYYYYYYYY
+[end]
+[3] i (format 6)
+
+
+
+LLLLLLLLLLLLLLLLLLLL
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+[end]
+[4] i (format 6)
+"""""""""""""""""
+""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+[end]
+[5] xxxxxx (format 6)
+
+
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+KKKKKKK
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+>>>>
+
+>>>
+YYYYYYYYYYYYYYYYY
+         
+
+>>>>
+ΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕ
+[end]
+[6] ttttttt (format 6)
+
+
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+KKKKKKK
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+[end]
+--- ideal
+[1] --------- (format 6)
+""""""""""""""""
+""""""""""""""""
+[end]
+[2] ttttttt (format 6)
+
+
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+KKKKKKK
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+>>>>
+
+>>>
+YYYYYYYYYYYYYYYYY
+[end]
+[3] i (format 6)
+
+
+
+LLLLLLLLLLLLLLLLLLLL
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+[end]
+[4] i (format 6)
+"""""""""""""""""
+""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+"""""""""""""""""
+[end]
+[5] xxxxxx (format 6)
+
+
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+
+KKKKKKK
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+>>>>
+
+>>>
+YYYYYYYYYYYYYYYYY
+         
+
+>>>
+ΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕ
+[end]
+[6] ttttttt (format 6)
+[end]
+--- colour
+Discrepancy on turn 0 (---------):
+    """"""""""""""""
+    """"""""""""""""
+    [32m"""""""""""""""""
+    """"""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    """""""""""""""""
+    [0mDiscrepancy on turn 1 (ttttttt):
+
+
+
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    [31mAAAAAAAAAAAAAAAAAAAAAA
+    [0mRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    KKKKKKK
+    YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+    >>>>
+
+    >>>
+    YYYYYYYYYYYYYYYYY
+Discrepancy on turn 4 (xxxxxx):
+
+
+
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    [32mRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+    [0m
+    KKKKKKK
+    YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+    >>>>
+
+    >>>
+    YYYYYYYYYYYYYYYYY
+             
+
+    [32m>[0m>>>
+    ΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕ
+Discrepancy on turn 5 (ttttttt):
+    [32m
+
+
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    KKKKKKK
+    YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (---------):
+</p>
+<html>
+<body>
+<p class="node">
+""""""""""""""""<br>""""""""""""""""<br><span class="insertion">"""""""""""""""""<br>""""""""""""""""<br>"""""""""""""""""<br>"""""""""""""""""<br>"""""""""""""""""<br>"""""""""""""""""<br>"""""""""""""""""<br>"""""""""""""""""<br>"""""""""""""""""<br>"""""""""""""""""<br>"""""""""""""""""<br></span></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 1 (ttttttt):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br>WWWWWWW<br>AAAAAAAAAAAAAAAAAAAAAA<br><span class="deletion">AAAAAAAAAAAAAAAAAAAAAA<br></span>RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR<br><br>KKKKKKK<br>YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY<br><br>&gt;&gt;&gt;&gt;<br><br>&gt;&gt;&gt;<br>YYYYYYYYYYYYYYYYY<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 4 (xxxxxx):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br>WWWWWWW<br>AAAAAAAAAAAAAAAAAAAAAA<br><span class="insertion">RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR<br></span><br>KKKKKKK<br>YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY<br><br>&gt;&gt;&gt;&gt;<br><br>&gt;&gt;&gt;<br>YYYYYYYYYYYYYYYYY<br>         <br><br><span class="insertion">&gt;</span>&gt;&gt;&gt;<br>ΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕΕ<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 5 (ttttttt):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion"><br><br><br>WWWWWWW<br>AAAAAAAAAAAAAAAAAAAAAA<br>RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR<br><br>KKKKKKK<br>YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY<br></span></p>
+</body>
+</html>
+--- rv 1

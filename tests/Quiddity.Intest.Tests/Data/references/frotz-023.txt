@@ -1,0 +1,78 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    Welcome
+    An Interactive Fiction
+    Release 1 <deleted:/><inserted:y> Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+    You can see an armchair and a table here.
+
+    (Testing.)
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 y Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+You can see an armchair and a table here.
+
+(Testing.)
+
+[end]
+[2] reply to "sit down on armchair" (format 4)
+That's something you can sit on.
+
+[end]
+[3] reply to "sit down on table" (format 4)
+That's not something you can sit on.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+You can see an armchair and a table here.
+
+(Testing.)
+
+[end]
+[2] reply to "sit down on armchair" (format 4)
+That's something you can sit on.
+
+[end]
+[3] reply to "sit down on table" (format 4)
+That's not something you can sit on.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    Welcome
+    An Interactive Fiction
+    Release 1 [31m/[0m[32my[0m Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+    You can see an armchair and a table here.
+
+    (Testing.)
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br>Welcome<br>An Interactive Fiction<br>Release 1 <span class="deletion">/</span><span class="insertion">y</span> Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Home<br>You can see an armchair and a table here.<br><br>(Testing.)<br><br></p>
+</body>
+</html>
+--- rv 1

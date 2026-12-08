@@ -1,0 +1,57 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    "a list of numbers produced by the tabulating rulebook" = list of numbers: {}
+    "number produced by the summing rulebook for { 1, 2, 3 }" = number: 0
+    Welcome
+    An Interactive Fiction
+    <deleted:Release 1 / Serial number 160428 / Inform 7 build 9Z99 (I6/v6.34 lib 6/12N) SD
+    >
+    Home
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+"a list of numbers produced by the tabulating rulebook" = list of numbers: {}
+"number produced by the summing rulebook for { 1, 2, 3 }" = number: 0
+Welcome
+An Interactive Fiction
+
+Home
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+"a list of numbers produced by the tabulating rulebook" = list of numbers: {}
+"number produced by the summing rulebook for { 1, 2, 3 }" = number: 0
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 build 9Z99 (I6/v6.34 lib 6/12N) SD
+
+Home
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    "a list of numbers produced by the tabulating rulebook" = list of numbers: {}
+    "number produced by the summing rulebook for { 1, 2, 3 }" = number: 0
+    Welcome
+    An Interactive Fiction
+    [31mRelease 1 / Serial number 160428 / Inform 7 build 9Z99 (I6/v6.34 lib 6/12N) SD
+    [0m
+    Home
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br>"a list of numbers produced by the tabulating rulebook" = list of numbers: {}<br>"number produced by the summing rulebook for { 1, 2, 3 }" = number: 0<br>Welcome<br>An Interactive Fiction<br><span class="deletion">Release 1 / Serial number 160428 / Inform 7 build 9Z99 (I6/v6.34 lib 6/12N) SD<br></span><br>Home<br><br></p>
+</body>
+</html>
+--- rv 1

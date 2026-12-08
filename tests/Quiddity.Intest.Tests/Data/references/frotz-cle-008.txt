@@ -1,0 +1,98 @@
+--- text
+Unexpected turn 1 (reply to "thing." not reply to "beetlejuice"):
+Wash you mouth out with soap.
+
+"Hey, don't say that three times in a row.  Bad things happen."
+
+Discrepancy on turn 2 (reply to "beetlejuice"):
+    Wash you<inserted:r> mouth out with <deleted:soap><inserted:soup>.
+
+    "Hey, <deleted:don't say that three times in a row.  Bad things happen><inserted:doubly so>."
+
+Missing turn (reply to "beetlejuice"):
+Wash your mouth out with soup.
+
+"Hey, doubly so."
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ room
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 999999 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+room
+
+(Testing.)
+
+[end]
+[2] reply to "thing." (format 4)
+Wash you mouth out with soap.
+
+"Hey, don't say that three times in a row.  Bad things happen."
+
+[end]
+[3] reply to "beetlejuice" (format 4)
+Wash your mouth out with soup.
+
+"Hey, doubly so."
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ room
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+room
+
+(Testing.)
+
+[end]
+[2] reply to "beetlejuice" (format 4)
+Wash you mouth out with soap.
+
+"Hey, don't say that three times in a row.  Bad things happen."
+
+[end]
+[3] reply to "beetlejuice" (format 4)
+Wash your mouth out with soup.
+
+"Hey, doubly so."
+
+[end]
+--- colour
+Unexpected turn 1 (reply to "thing." not reply to "beetlejuice"):
+Wash you mouth out with soap.
+
+"Hey, don't say that three times in a row.  Bad things happen."
+
+Discrepancy on turn 2 (reply to "beetlejuice"):
+    Wash you[32mr[0m mouth out with [31msoap[0m[32msoup[0m.
+
+    "Hey, [31mdon't say that three times in a row.  Bad things happen[0m[32mdoubly so[0m."
+
+Missing turn (reply to "beetlejuice"):
+Wash your mouth out with soup.
+
+"Hey, doubly so."
+
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected turn 1 (reply to "thing." not reply to "beetlejuice"):
+</p>
+<p class="node">Wash you mouth out with soap.<br><br>"Hey, don't say that three times in a row.  Bad things happen."<br></p>
+<p class="skeinerror">Discrepancy on turn 2 (reply to "beetlejuice"):
+</p>
+<html>
+<body>
+<p class="node">
+Wash you<span class="insertion">r</span> mouth out with <span class="deletion">soap</span><span class="insertion">soup</span>.<br><br>"Hey, <span class="deletion">don't say that three times in a row.  Bad things happen</span><span class="insertion">doubly so</span>."<br><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "beetlejuice"):
+</p>
+<p class="node">Wash your mouth out with soup.<br><br>"Hey, doubly so."<br></p>
+--- rv 1

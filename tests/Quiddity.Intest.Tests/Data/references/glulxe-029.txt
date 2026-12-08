@@ -1,0 +1,77 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <inserted:the > thing. such >
+    >
+
+
+
+    64.
+    64.
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Foo
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+the > thing. such >
+
+
+
+
+64.
+64.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v9.9.9 / D
+
+Foo
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+64.
+64.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+Foo
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [32mthe > thing. such >
+    [0m
+
+
+
+    64.
+    64.
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Foo
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">the &gt; thing. such &gt;<br></span><br><br><br><br>64.<br>64.<br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D<br><br>Foo<br><br></p>
+</body>
+</html>
+--- rv 1

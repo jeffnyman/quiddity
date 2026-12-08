@@ -1,0 +1,36 @@
+--- edits 14
+--- text
+<deleted:Inform><inserted:énform> 7 build 6L26 has started.
+<inserted:lamp
+>I've now <deleted:read><inserted:über> your source text, which is 77 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597<deleted: words long.
+I've also read English Language by Graham Nelson, which is 2288> words long.
+Problem__ PM_PrepositionLong
+  >--> You wrote 'The verb to be very long preposition 4 5 6 7 8 9 10 11 12 13
+    14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 implies the
+    concealment relation' (source <deleted:text, >line 4): but prepositions can be very<inserted: a/b/c>
+    long indeed in today's Inform, but not as long as this.
+Inform 7 has finished: 13 centiseconds used.
+
+
+--- colour
+[31mInform[0m[32ménform[0m 7 build 6L26 has started.
+[32mlamp
+[0mI've now [31mread[0m[32müber[0m your source text, which is 77 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597[31m words long.
+I've also read English Language by Graham Nelson, which is 2288[0m words long.
+Problem__ PM_PrepositionLong
+  >--> You wrote 'The verb to be very long preposition 4 5 6 7 8 9 10 11 12 13
+    14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 implies the
+    concealment relation' (source [31mtext, [0mline 4): but prepositions can be very[32m a/b/c[0m
+    long indeed in today's Inform, but not as long as this.
+Inform 7 has finished: 13 centiseconds used.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform</span><span class="insertion">énform</span> 7 build 6L26 has started.<br><span class="insertion">lamp<br></span>I've now <span class="deletion">read</span><span class="insertion">über</span> your source text, which is 77 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42597<span class="deletion"> words long.<br>I've also read English Language by Graham Nelson, which is 2288</span> words long.<br>Problem__ PM_PrepositionLong<br>  &gt;--&gt; You wrote 'The verb to be very long preposition 4 5 6 7 8 9 10 11 12 13<br>    14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 implies the<br>    concealment relation' (source <span class="deletion">text, </span>line 4): but prepositions can be very<span class="insertion"> a/b/c</span><br>    long indeed in today's Inform, but not as long as this.<br>Inform 7 has finished: 13 centiseconds used.<br><br></p>
+</body>
+</html>

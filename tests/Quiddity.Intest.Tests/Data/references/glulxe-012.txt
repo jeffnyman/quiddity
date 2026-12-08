@@ -1,0 +1,73 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    @shiftl:  87654321 << 0  = 87654321 (expected 87654321) 
+    @shiftl:  87654321 << 16 = 43210000 (expected 43210000) 
+    @shiftl:  87654321 << 32 = 00000000 (expected 00000000)
+
+    @ushiftr: 87654321 >> 0  = 87654321 (expected 87654321) 
+    @ushiftr: 87654321 >> 16 = 00008765 (expected 00008765) 
+    @ushiftr: 87654321 >> <inserted:16 = 00008765 (expected 00008765) 
+    @ushiftr: 87654321 >> >32 = 00000000 (expected 00000000)
+
+    @sshiftr: 87654321 >> 0  = 87654321 (expected 87654321) 
+    @sshiftr: 87654321 >> 16 = FFFF8765 (expected FFFF8765) 
+    @sshiftr: 87654321 >> 32 = FFFFFFFF (expected FFFFFFFF) 
+    @sshiftr: 00000000 >> 32 = 00000000 (expected 00000000)
+--- rv 1
+--- actual
+[1] opening text (format 5)
+@shiftl:  87654321 << 0  = 87654321 (expected 87654321) 
+@shiftl:  87654321 << 16 = 43210000 (expected 43210000) 
+@shiftl:  87654321 << 32 = 00000000 (expected 00000000)
+
+@ushiftr: 87654321 >> 0  = 87654321 (expected 87654321) 
+@ushiftr: 87654321 >> 16 = 00008765 (expected 00008765) 
+@ushiftr: 87654321 >> 16 = 00008765 (expected 00008765) 
+@ushiftr: 87654321 >> 32 = 00000000 (expected 00000000)
+
+@sshiftr: 87654321 >> 0  = 87654321 (expected 87654321) 
+@sshiftr: 87654321 >> 16 = FFFF8765 (expected FFFF8765) 
+@sshiftr: 87654321 >> 32 = FFFFFFFF (expected FFFFFFFF) 
+@sshiftr: 00000000 >> 32 = 00000000 (expected 00000000)
+[end]
+--- ideal
+[1] opening text (format 5)
+@shiftl:  87654321 << 0  = 87654321 (expected 87654321) 
+@shiftl:  87654321 << 16 = 43210000 (expected 43210000) 
+@shiftl:  87654321 << 32 = 00000000 (expected 00000000)
+
+@ushiftr: 87654321 >> 0  = 87654321 (expected 87654321) 
+@ushiftr: 87654321 >> 16 = 00008765 (expected 00008765) 
+@ushiftr: 87654321 >> 32 = 00000000 (expected 00000000)
+
+@sshiftr: 87654321 >> 0  = 87654321 (expected 87654321) 
+@sshiftr: 87654321 >> 16 = FFFF8765 (expected FFFF8765) 
+@sshiftr: 87654321 >> 32 = FFFFFFFF (expected FFFFFFFF) 
+@sshiftr: 00000000 >> 32 = 00000000 (expected 00000000)
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    @shiftl:  87654321 << 0  = 87654321 (expected 87654321) 
+    @shiftl:  87654321 << 16 = 43210000 (expected 43210000) 
+    @shiftl:  87654321 << 32 = 00000000 (expected 00000000)
+
+    @ushiftr: 87654321 >> 0  = 87654321 (expected 87654321) 
+    @ushiftr: 87654321 >> 16 = 00008765 (expected 00008765) 
+    @ushiftr: 87654321 >> [32m16 = 00008765 (expected 00008765) 
+    @ushiftr: 87654321 >> [0m32 = 00000000 (expected 00000000)
+
+    @sshiftr: 87654321 >> 0  = 87654321 (expected 87654321) 
+    @sshiftr: 87654321 >> 16 = FFFF8765 (expected FFFF8765) 
+    @sshiftr: 87654321 >> 32 = FFFFFFFF (expected FFFFFFFF) 
+    @sshiftr: 00000000 >> 32 = 00000000 (expected 00000000)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+@shiftl:  87654321 &lt;&lt; 0  = 87654321 (expected 87654321) <br>@shiftl:  87654321 &lt;&lt; 16 = 43210000 (expected 43210000) <br>@shiftl:  87654321 &lt;&lt; 32 = 00000000 (expected 00000000)<br><br>@ushiftr: 87654321 &gt;&gt; 0  = 87654321 (expected 87654321) <br>@ushiftr: 87654321 &gt;&gt; 16 = 00008765 (expected 00008765) <br>@ushiftr: 87654321 &gt;&gt; <span class="insertion">16 = 00008765 (expected 00008765) <br>@ushiftr: 87654321 &gt;&gt; </span>32 = 00000000 (expected 00000000)<br><br>@sshiftr: 87654321 &gt;&gt; 0  = 87654321 (expected 87654321) <br>@sshiftr: 87654321 &gt;&gt; 16 = FFFF8765 (expected FFFF8765) <br>@sshiftr: 87654321 &gt;&gt; 32 = FFFFFFFF (expected FFFFFFFF) <br>@sshiftr: 00000000 &gt;&gt; 32 = 00000000 (expected 00000000)<br></p>
+</body>
+</html>
+--- rv 1

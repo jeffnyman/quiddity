@@ -1,0 +1,123 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <deleted: Home><inserted::\d>
+    Welcome
+    <deleted:An><inserted:mp [1]
+    n> Interactive Fiction<deleted:
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+
+    (Testing.)
+    >
+Missing turn (reply to "x air"):
+You see nothing special about the air.
+
+Missing turn (reply to "x ground"):
+You see nothing special about the ground.
+
+Missing turn (reply to "e"):
+
+Garden
+
+Missing turn (reply to "x air"):
+You see nothing special about the air.
+
+Missing turn (reply to "x ground"):
+You see nothing special about the ground.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+:\d
+Welcome
+mp [1]
+n Interactive Fiction
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+
+(Testing.)
+
+[end]
+[2] reply to "x air" (format 4)
+You see nothing special about the air.
+
+[end]
+[3] reply to "x ground" (format 4)
+You see nothing special about the ground.
+
+[end]
+[4] reply to "e" (format 4)
+
+Garden
+
+[end]
+[5] reply to "x air" (format 4)
+You see nothing special about the air.
+
+[end]
+[6] reply to "x ground" (format 4)
+You see nothing special about the ground.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [31m Home[0m[32m:\d[0m
+    Welcome
+    [31mAn[0m[32mmp [1]
+    n[0m Interactive Fiction[31m
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+
+    (Testing.)
+    [0m
+Missing turn (reply to "x air"):
+You see nothing special about the air.
+
+Missing turn (reply to "x ground"):
+You see nothing special about the ground.
+
+Missing turn (reply to "e"):
+
+Garden
+
+Missing turn (reply to "x air"):
+You see nothing special about the air.
+
+Missing turn (reply to "x ground"):
+You see nothing special about the ground.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion"> Home</span><span class="insertion">:\d</span><br>Welcome<br><span class="deletion">An</span><span class="insertion">mp [1]<br>n</span> Interactive Fiction<span class="deletion"><br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Home<br><br>(Testing.)<br></span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "x air"):
+</p>
+<p class="node">You see nothing special about the air.<br></p>
+<p class="skeinerror">Missing turn (reply to "x ground"):
+</p>
+<p class="node">You see nothing special about the ground.<br></p>
+<p class="skeinerror">Missing turn (reply to "e"):
+</p>
+<p class="node"><br>Garden<br></p>
+<p class="skeinerror">Missing turn (reply to "x air"):
+</p>
+<p class="node">You see nothing special about the air.<br></p>
+<p class="skeinerror">Missing turn (reply to "x ground"):
+</p>
+<p class="node">You see nothing special about the ground.<br></p>
+--- rv 1

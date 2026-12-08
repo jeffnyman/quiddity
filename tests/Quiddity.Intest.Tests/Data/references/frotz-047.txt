@@ -1,0 +1,69 @@
+--- text
+Discrepancy on turn 1 (reply to "z"):
+    Tomorrow's colour is black.
+
+    The signpost is still slightly crooked, but who knows for how long?
+
+    <inserted:
+    >--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+Today's colour is magenta.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+You can see a slightly crooked signpost here.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Tomorrow's colour is black.
+
+The signpost is still slightly crooked, but who knows for how long?
+
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+Today's colour is magenta.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+You can see a slightly crooked signpost here.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Tomorrow's colour is black.
+
+The signpost is still slightly crooked, but who knows for how long?
+
+[end]
+--- colour
+Discrepancy on turn 1 (reply to "z"):
+    Tomorrow's colour is black.
+
+    The signpost is still slightly crooked, but who knows for how long?
+
+    [32m
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 1 (reply to "z"):
+</p>
+<html>
+<body>
+<p class="node">
+Tomorrow's colour is black.<br><br>The signpost is still slightly crooked, but who knows for how long?<br><br><span class="insertion"><br></span></p>
+</body>
+</html>
+--- rv 1

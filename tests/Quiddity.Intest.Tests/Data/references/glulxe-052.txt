@@ -1,0 +1,61 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    "tally" = number: 0
+    "tally" = number: 7
+    "whether or not the apple is ripe" = truth state: false
+    "whether or not the pear is ripe" = truth state: false
+    "whether or not the orange is ripe" = truth state: false
+    "whether or not the apple is ripe" = truth state: true
+    "whether or not the pear is ripe" = truth state: true
+    <inserted:[1]
+    >"whether or not the orange is ripe" = truth state: true
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+"tally" = number: 0
+"tally" = number: 7
+"whether or not the apple is ripe" = truth state: false
+"whether or not the pear is ripe" = truth state: false
+"whether or not the orange is ripe" = truth state: false
+"whether or not the apple is ripe" = truth state: true
+"whether or not the pear is ripe" = truth state: true
+[1]
+"whether or not the orange is ripe" = truth state: true
+
+[end]
+--- ideal
+[1] opening text (format 5)
+"tally" = number: 0
+"tally" = number: 7
+"whether or not the apple is ripe" = truth state: false
+"whether or not the pear is ripe" = truth state: false
+"whether or not the orange is ripe" = truth state: false
+"whether or not the apple is ripe" = truth state: true
+"whether or not the pear is ripe" = truth state: true
+"whether or not the orange is ripe" = truth state: true
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    "tally" = number: 0
+    "tally" = number: 7
+    "whether or not the apple is ripe" = truth state: false
+    "whether or not the pear is ripe" = truth state: false
+    "whether or not the orange is ripe" = truth state: false
+    "whether or not the apple is ripe" = truth state: true
+    "whether or not the pear is ripe" = truth state: true
+    [32m[1]
+    [0m"whether or not the orange is ripe" = truth state: true
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+"tally" = number: 0<br>"tally" = number: 7<br>"whether or not the apple is ripe" = truth state: false<br>"whether or not the pear is ripe" = truth state: false<br>"whether or not the orange is ripe" = truth state: false<br>"whether or not the apple is ripe" = truth state: true<br>"whether or not the pear is ripe" = truth state: true<br><span class="insertion">[1]<br></span>"whether or not the orange is ripe" = truth state: true<br><br></p>
+</body>
+</html>
+--- rv 1

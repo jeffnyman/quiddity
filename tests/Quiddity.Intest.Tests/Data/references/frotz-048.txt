@@ -1,0 +1,121 @@
+--- text
+Discrepancy on turn 1 (reply to "look"):
+    Moon
+    You can see Neil Armstrong and Buzz Aldrin here.
+
+    Neil Armstrong and Buzz Aldrin are carrying nothing.
+    In other words: Neil Armstrong and Buzz Aldrin are empty-handed.
+    <inserted:such >
+Discrepancy on turn 3 (reply to "look"):
+    Moon
+    <deleted:You can see Neil Armstrong and Buzz Aldrin here.
+    >
+    Neil Armstrong are carrying nothing.
+    In other words: Neil Armstrong are empty-handed.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Moon
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Moon
+You can see Neil Armstrong and Buzz Aldrin here.
+
+Neil Armstrong and Buzz Aldrin are carrying nothing.
+In other words: Neil Armstrong and Buzz Aldrin are empty-handed.
+
+(Testing.)
+
+[end]
+[2] reply to "look" (format 4)
+Moon
+You can see Neil Armstrong and Buzz Aldrin here.
+
+Neil Armstrong and Buzz Aldrin are carrying nothing.
+In other words: Neil Armstrong and Buzz Aldrin are empty-handed.
+such 
+[end]
+[3] reply to "z" (format 4)
+Buzz picks up a rock.
+
+[end]
+[4] reply to "look" (format 4)
+Moon
+
+Neil Armstrong are carrying nothing.
+In other words: Neil Armstrong are empty-handed.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Moon
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Moon
+You can see Neil Armstrong and Buzz Aldrin here.
+
+Neil Armstrong and Buzz Aldrin are carrying nothing.
+In other words: Neil Armstrong and Buzz Aldrin are empty-handed.
+
+(Testing.)
+
+[end]
+[2] reply to "look" (format 4)
+Moon
+You can see Neil Armstrong and Buzz Aldrin here.
+
+Neil Armstrong and Buzz Aldrin are carrying nothing.
+In other words: Neil Armstrong and Buzz Aldrin are empty-handed.
+
+[end]
+[3] reply to "z" (format 4)
+Buzz picks up a rock.
+
+[end]
+[4] reply to "look" (format 4)
+Moon
+You can see Neil Armstrong and Buzz Aldrin here.
+
+Neil Armstrong are carrying nothing.
+In other words: Neil Armstrong are empty-handed.
+
+[end]
+--- colour
+Discrepancy on turn 1 (reply to "look"):
+    Moon
+    You can see Neil Armstrong and Buzz Aldrin here.
+
+    Neil Armstrong and Buzz Aldrin are carrying nothing.
+    In other words: Neil Armstrong and Buzz Aldrin are empty-handed.
+    [32msuch [0m
+Discrepancy on turn 3 (reply to "look"):
+    Moon
+    [31mYou can see Neil Armstrong and Buzz Aldrin here.
+    [0m
+    Neil Armstrong are carrying nothing.
+    In other words: Neil Armstrong are empty-handed.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 1 (reply to "look"):
+</p>
+<html>
+<body>
+<p class="node">
+Moon<br>You can see Neil Armstrong and Buzz Aldrin here.<br><br>Neil Armstrong and Buzz Aldrin are carrying nothing.<br>In other words: Neil Armstrong and Buzz Aldrin are empty-handed.<br><span class="insertion">such </span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 3 (reply to "look"):
+</p>
+<html>
+<body>
+<p class="node">
+Moon<br><span class="deletion">You can see Neil Armstrong and Buzz Aldrin here.<br></span><br>Neil Armstrong are carrying nothing.<br>In other words: Neil Armstrong are empty-handed.<br><br></p>
+</body>
+</html>
+--- rv 1

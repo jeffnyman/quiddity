@@ -1,0 +1,24 @@
+--- text
+Missing problem (PM_CantTranslateIntoEnglish):
+  >--> You wrote 'A direction translates into English as a route' (source text, line 3):
+    but you can't translate from a language into itself, only from the current
+    language to a different one.
+--- rv 1
+--- actual
+--- ideal
+[1] PM_CantTranslateIntoEnglish (format 1)
+  >--> You wrote 'A direction translates into English as a route' (source text, line 3):
+    but you can't translate from a language into itself, only from the current
+    language to a different one.
+[end]
+--- colour
+Missing problem (PM_CantTranslateIntoEnglish):
+  >--> You wrote 'A direction translates into English as a route' (source text, line 3):
+    but you can't translate from a language into itself, only from the current
+    language to a different one.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_CantTranslateIntoEnglish):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'A direction translates into English as a route' (source text, line 3):<br>    but you can't translate from a language into itself, only from the current<br>    language to a different one.</p>
+--- rv 1

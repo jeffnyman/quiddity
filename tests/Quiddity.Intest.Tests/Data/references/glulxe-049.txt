@@ -1,0 +1,170 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Kitchen
+    You can see a sign here.
+    <inserted:north >
+    >(Testing.)
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v9.9.9 / D
+
+Kitchen
+You can see a sign here.
+north 
+>(Testing.)
+
+[end]
+[2] reply to "x sign" (format 5)
+Bananas: 2.5 € is 2.5 €.
+
+[end]
+[3] reply to "count 1.5 €" (format 5)
+You count 1.5 €.
+
+[end]
+[4] reply to "count 2€" (format 5)
+You count 2.0 €.
+
+[end]
+[5] reply to "count 1.0x10^2 €" (format 5)
+You count 100.0 €.
+
+[end]
+[6] reply to "count 34x10^-1€" (format 5)
+You count 3.4 €.
+
+[end]
+[7] reply to "resist 1Ω" (format 5)
+The resistance is 1.0Ω.
+
+[end]
+[8] reply to "resist 2000mΩ" (format 5)
+The resistance is 2.0Ω.
+
+[end]
+[9] reply to "resist 1mΩ" (format 5)
+The resistance is 1.0mΩ.
+
+[end]
+[10] reply to "resist 1000μΩ" (format 5)
+The resistance is 1.0mΩ.
+
+[end]
+[11] reply to "resist 0.3mΩ" (format 5)
+The resistance is 300.0μΩ, which is useless.
+
+[end]
+[12] reply to "resist 300μΩ" (format 5)
+The resistance is 300.0μΩ, which is useless.
+
+[end]
+[13] reply to "resist 2μΩ" (format 5)
+The resistance is 2.0μΩ, which is useless.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+You can see a sign here.
+
+>(Testing.)
+
+[end]
+[2] reply to "x sign" (format 5)
+Bananas: 2.5 € is 2.5 €.
+
+[end]
+[3] reply to "count 1.5 €" (format 5)
+You count 1.5 €.
+
+[end]
+[4] reply to "count 2€" (format 5)
+You count 2.0 €.
+
+[end]
+[5] reply to "count 1.0x10^2 €" (format 5)
+You count 100.0 €.
+
+[end]
+[6] reply to "count 34x10^-1€" (format 5)
+You count 3.4 €.
+
+[end]
+[7] reply to "resist 1Ω" (format 5)
+The resistance is 1.0Ω.
+
+[end]
+[8] reply to "resist 2000mΩ" (format 5)
+The resistance is 2.0Ω.
+
+[end]
+[9] reply to "resist 1mΩ" (format 5)
+The resistance is 1.0mΩ.
+
+[end]
+[10] reply to "resist 1000μΩ" (format 5)
+The resistance is 1.0mΩ.
+
+[end]
+[11] reply to "resist 0.3mΩ" (format 5)
+The resistance is 300.0μΩ, which is useless.
+
+[end]
+[12] reply to "resist 300μΩ" (format 5)
+The resistance is 300.0μΩ, which is useless.
+
+[end]
+[13] reply to "resist 2μΩ" (format 5)
+The resistance is 2.0μΩ, which is useless.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Kitchen
+    You can see a sign here.
+    [32mnorth [0m
+    >(Testing.)
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Kitchen<br>You can see a sign here.<br><span class="insertion">north </span><br>&gt;(Testing.)<br><br></p>
+</body>
+</html>
+--- rv 1

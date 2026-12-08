@@ -1,0 +1,174 @@
+--- text
+Discrepancy at line 7:
+    <deleted:  >--> The phrase or rule definition 'When play begins' (source text, line 3)><inserted:Problem__ PM_RunOnsInTabbedRoutine>
+Discrepancy at line 8:
+      <deleted:  is written using the 'colon and indentation' syntax for its 'if's,><inserted:>--> The phrase or rule definition 'When play begins' (source text, line 3)>
+Discrepancy at line 9:
+        <deleted:'repeat's><inserted:is written using the 'colon> and <deleted:'while's, but that's only allowed if each phrase in the><inserted:indentation' syntax for its 'if's,>
+Discrepancy at line 10:
+        <deleted:definition occurs on its own line. So><inserted:'repeat's and 'while's, but that's only allowed if each> phra<deleted:ses like 'say "IO"' (source text, line 5),><inserted:se in the>
+Discrepancy at line 11:
+        <deleted:which follow directly on from the previous><inserted:definition occurs on its own line. So> phrase<deleted:, aren't allowed.><inserted:s like 'say "IO"' (source text, line 5),>
+Discrepancy at line 12:
+    <deleted:Inform 7 has finished: 14 centiseconds used><inserted:    which follow directly on from the previous phrase, aren't allowed>.
+Discrepancy at line 13:
+    <inserted:Inform 7 has finished: 14 centiseconds used.>
+Extra line 14:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 15 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_RunOnsInTabbedRoutine
+[end]
+[6] line 7 (format 7)
+Problem__ PM_RunOnsInTabbedRoutine
+[end]
+[7] line 8 (format 7)
+  >--> The phrase or rule definition 'When play begins' (source text, line 3)
+[end]
+[8] line 9 (format 7)
+    is written using the 'colon and indentation' syntax for its 'if's,
+[end]
+[9] line 10 (format 7)
+    'repeat's and 'while's, but that's only allowed if each phrase in the
+[end]
+[10] line 11 (format 7)
+    definition occurs on its own line. So phrases like 'say "IO"' (source text, line 5),
+[end]
+[11] line 12 (format 7)
+    which follow directly on from the previous phrase, aren't allowed.
+[end]
+[12] line 13 (format 7)
+Inform 7 has finished: 14 centiseconds used.
+[end]
+[13] line 14 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 15 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_RunOnsInTabbedRoutine
+[end]
+[6] line 7 (format 7)
+  >--> The phrase or rule definition 'When play begins' (source text, line 3)
+[end]
+[7] line 8 (format 7)
+    is written using the 'colon and indentation' syntax for its 'if's,
+[end]
+[8] line 9 (format 7)
+    'repeat's and 'while's, but that's only allowed if each phrase in the
+[end]
+[9] line 10 (format 7)
+    definition occurs on its own line. So phrases like 'say "IO"' (source text, line 5),
+[end]
+[10] line 11 (format 7)
+    which follow directly on from the previous phrase, aren't allowed.
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished: 14 centiseconds used.
+[end]
+[12] line 13 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 7:
+    [31m  >--> The phrase or rule definition 'When play begins' (source text, line 3)[0m[32mProblem__ PM_RunOnsInTabbedRoutine[0m
+Discrepancy at line 8:
+      [31m  is written using the 'colon and indentation' syntax for its 'if's,[0m[32m>--> The phrase or rule definition 'When play begins' (source text, line 3)[0m
+Discrepancy at line 9:
+        [31m'repeat's[0m[32mis written using the 'colon[0m and [31m'while's, but that's only allowed if each phrase in the[0m[32mindentation' syntax for its 'if's,[0m
+Discrepancy at line 10:
+        [31mdefinition occurs on its own line. So[0m[32m'repeat's and 'while's, but that's only allowed if each[0m phra[31mses like 'say "IO"' (source text, line 5),[0m[32mse in the[0m
+Discrepancy at line 11:
+        [31mwhich follow directly on from the previous[0m[32mdefinition occurs on its own line. So[0m phrase[31m, aren't allowed.[0m[32ms like 'say "IO"' (source text, line 5),[0m
+Discrepancy at line 12:
+    [31mInform 7 has finished: 14 centiseconds used[0m[32m    which follow directly on from the previous phrase, aren't allowed[0m.
+Discrepancy at line 13:
+    [32mInform 7 has finished: 14 centiseconds used.[0m
+Extra line 14:
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; The phrase or rule definition 'When play begins' (source text, line 3)</span><span class="insertion">Problem__ PM_RunOnsInTabbedRoutine</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  is written using the 'colon and indentation' syntax for its 'if's,</span><span class="insertion">&gt;--&gt; The phrase or rule definition 'When play begins' (source text, line 3)</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">'repeat's</span><span class="insertion">is written using the 'colon</span> and <span class="deletion">'while's, but that's only allowed if each phrase in the</span><span class="insertion">indentation' syntax for its 'if's,</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">definition occurs on its own line. So</span><span class="insertion">'repeat's and 'while's, but that's only allowed if each</span> phra<span class="deletion">ses like 'say "IO"' (source text, line 5),</span><span class="insertion">se in the</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">which follow directly on from the previous</span><span class="insertion">definition occurs on its own line. So</span> phrase<span class="deletion">, aren't allowed.</span><span class="insertion">s like 'say "IO"' (source text, line 5),</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 14 centiseconds used</span><span class="insertion">    which follow directly on from the previous phrase, aren't allowed</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">Inform 7 has finished: 14 centiseconds used.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Extra line 14:
+</p>
+<p class="node"></p>
+--- rv 1

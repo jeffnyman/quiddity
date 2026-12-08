@@ -1,0 +1,78 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    <inserted:ing.   >Welcome
+    <deleted:An><inserted:n> Interactive<inserted: see
+    n Interactive Laboratory> Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+    <deleted:
+    (Testing.)
+
+    >Missing turn (reply to "good"):
+Reporting 12.
+Missing turn (reply to "bad"):
+Reporting 13.
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+ing.   Welcome
+n Interactive see
+n Interactive Laboratory Fiction
+Release 1 / Serial number 999999 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+
+(Testing.)
+
+[end]
+[2] reply to "good" (format 4)
+Reporting 12.
+[end]
+[3] reply to "bad" (format 4)
+Reporting 13.
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    [32ming.   [0mWelcome
+    [31mAn[0m[32mn[0m Interactive[32m see
+    n Interactive Laboratory[0m Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+    [31m
+    (Testing.)
+
+    [0mMissing turn (reply to "good"):
+Reporting 12.
+Missing turn (reply to "bad"):
+Reporting 13.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br><span class="insertion">ing.   </span>Welcome<br><span class="deletion">An</span><span class="insertion">n</span> Interactive<span class="insertion"> see<br>n Interactive Laboratory</span> Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Home<br><span class="deletion"><br>(Testing.)<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "good"):
+</p>
+<p class="node">Reporting 12.</p>
+<p class="skeinerror">Missing turn (reply to "bad"):
+</p>
+<p class="node">Reporting 13.</p>
+--- rv 1

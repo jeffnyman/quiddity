@@ -1,0 +1,657 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+    Welcome
+    An Interactive Fiction
+    <deleted:Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+    >
+    Ferris: "May I offer you an ice cream?"
+
+    (1) Vanilla Bean
+    (2) French Vanilla
+    (3) Chocolate
+    (4) Chocolate Chip
+    (5) Mint Chip
+    (6) Rocky Road
+    (7) Strawberry
+    (8) Neapolitan
+    (9) Pistachio
+    (10) Hazelnut Ripple
+    (11) Brownie Chunk
+    (12) Lemon Sorbet
+    (13) Orange Sorbet
+    (14) Raspberry Sorbet
+    (15) Daiquiri
+    (16) Ginger
+    (17) Rum Raisin
+    (18) Creme De Menthe
+
+    Vanilla Bean
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Chocolate
+    (3) Chocolate Chip
+    (4) Mint Chip
+    (5) Rocky Road
+    (6) Strawberry
+    (7) Neapolitan
+    (8) Pistachio
+    (9) Hazelnut Ripple
+    (10) Brownie Chunk
+    (11) Lemon Sorbet
+    (12) Orange Sorbet
+    (13) Raspberry Sorbet
+    (14) Daiquiri
+    (15) Ginger
+    (16) Rum Raisin
+    (17) Creme De Menthe
+
+    Chocolate
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Chocolate Chip
+    (3) Mint Chip
+    (4) Rocky Road
+    (5) Strawberry
+    (6) Neapolitan
+    (7) Pistachio
+    (8) Hazelnut Ripple
+    (9) Brownie Chunk
+    (10) Lemon Sorbet
+    (11) Orange Sorbet
+    (12) Raspberry Sorbet
+    (13) Daiquiri
+    (14) Ginger
+    (15) Rum Raisin
+    (16) Creme De Menthe
+
+    Mint Chip
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Chocolate Chip
+    (3) Rocky Road
+    (4) Strawberry
+    (5) Neapolitan
+    (6) Pistachio
+    (7) Hazelnut Ripple
+    (8) Brownie Chunk
+    (9) Lemon Sorbet
+    (10) Orange Sorbet
+    (11) Raspberry Sorbet
+    (12) Daiquiri
+    (13) Ginger
+    (14) Rum Raisin
+    (15) Creme De Menthe
+
+    Chocolate Chip
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Rocky Road
+    (3) Strawberry
+    (4) Neapolitan
+    (5) Pistachio
+    (6) Hazelnut Ripple
+    (7) Brownie Chunk
+    (8) Lemon Sorbet
+    (9) Orange Sorbet
+    (10) Raspberry Sorbet
+    (11) Daiquiri
+    (12) Ginger
+    (13) Rum Raisin
+    (14) Creme De Menthe
+
+    Rocky Road
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Strawberry
+    (3) Neapolitan
+    (4) Pistachio
+    (5) Hazelnut Ripple
+    (6) Brownie Chunk
+    (7) Lemon Sorbet
+    (8) Orange Sorbet
+    (9) Raspberry Sorbet
+    (10) Daiquiri
+    (11) Ginger
+    (12) Rum Raisin
+    (13) Creme De Menthe
+
+    French Vanilla
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) Strawberry
+    (2) Neapolitan
+    (3) Pistachio
+    (4) Hazelnut Ripple
+    (5) Brownie Chunk
+    (6) Lemon Sorbet
+    (7) Orange Sorbet
+    (8) Raspberry Sorbet
+    (9) Daiquiri
+    (10) Ginger
+    (11) Rum Raisin
+    (12) Creme De Menthe
+
+    Ginger
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) Strawberry
+    (2) Neapolitan
+    (3) Pistachio
+    (4) Hazelnut Ripple
+    (5) Brownie Chunk
+    (6) Lemon Sorbet
+    (7) Orange Sorbet
+    (8) Raspberry Sorbet
+    (9) Daiquiri
+    (10) Rum Raisin
+    (11) Creme De Menthe
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+
+Welcome
+An Interactive Fiction
+
+Ferris: "May I offer you an ice cream?"
+
+(1) Vanilla Bean
+(2) French Vanilla
+(3) Chocolate
+(4) Chocolate Chip
+(5) Mint Chip
+(6) Rocky Road
+(7) Strawberry
+(8) Neapolitan
+(9) Pistachio
+(10) Hazelnut Ripple
+(11) Brownie Chunk
+(12) Lemon Sorbet
+(13) Orange Sorbet
+(14) Raspberry Sorbet
+(15) Daiquiri
+(16) Ginger
+(17) Rum Raisin
+(18) Creme De Menthe
+
+Vanilla Bean
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Chocolate
+(3) Chocolate Chip
+(4) Mint Chip
+(5) Rocky Road
+(6) Strawberry
+(7) Neapolitan
+(8) Pistachio
+(9) Hazelnut Ripple
+(10) Brownie Chunk
+(11) Lemon Sorbet
+(12) Orange Sorbet
+(13) Raspberry Sorbet
+(14) Daiquiri
+(15) Ginger
+(16) Rum Raisin
+(17) Creme De Menthe
+
+Chocolate
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Chocolate Chip
+(3) Mint Chip
+(4) Rocky Road
+(5) Strawberry
+(6) Neapolitan
+(7) Pistachio
+(8) Hazelnut Ripple
+(9) Brownie Chunk
+(10) Lemon Sorbet
+(11) Orange Sorbet
+(12) Raspberry Sorbet
+(13) Daiquiri
+(14) Ginger
+(15) Rum Raisin
+(16) Creme De Menthe
+
+Mint Chip
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Chocolate Chip
+(3) Rocky Road
+(4) Strawberry
+(5) Neapolitan
+(6) Pistachio
+(7) Hazelnut Ripple
+(8) Brownie Chunk
+(9) Lemon Sorbet
+(10) Orange Sorbet
+(11) Raspberry Sorbet
+(12) Daiquiri
+(13) Ginger
+(14) Rum Raisin
+(15) Creme De Menthe
+
+Chocolate Chip
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Rocky Road
+(3) Strawberry
+(4) Neapolitan
+(5) Pistachio
+(6) Hazelnut Ripple
+(7) Brownie Chunk
+(8) Lemon Sorbet
+(9) Orange Sorbet
+(10) Raspberry Sorbet
+(11) Daiquiri
+(12) Ginger
+(13) Rum Raisin
+(14) Creme De Menthe
+
+Rocky Road
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Strawberry
+(3) Neapolitan
+(4) Pistachio
+(5) Hazelnut Ripple
+(6) Brownie Chunk
+(7) Lemon Sorbet
+(8) Orange Sorbet
+(9) Raspberry Sorbet
+(10) Daiquiri
+(11) Ginger
+(12) Rum Raisin
+(13) Creme De Menthe
+
+French Vanilla
+
+Ferris: "May I offer you another ice cream?"
+
+(1) Strawberry
+(2) Neapolitan
+(3) Pistachio
+(4) Hazelnut Ripple
+(5) Brownie Chunk
+(6) Lemon Sorbet
+(7) Orange Sorbet
+(8) Raspberry Sorbet
+(9) Daiquiri
+(10) Ginger
+(11) Rum Raisin
+(12) Creme De Menthe
+
+Ginger
+
+Ferris: "May I offer you another ice cream?"
+
+(1) Strawberry
+(2) Neapolitan
+(3) Pistachio
+(4) Hazelnut Ripple
+(5) Brownie Chunk
+(6) Lemon Sorbet
+(7) Orange Sorbet
+(8) Raspberry Sorbet
+(9) Daiquiri
+(10) Rum Raisin
+(11) Creme De Menthe
+
+[end]
+--- ideal
+[1] opening text (format 4)
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Ferris: "May I offer you an ice cream?"
+
+(1) Vanilla Bean
+(2) French Vanilla
+(3) Chocolate
+(4) Chocolate Chip
+(5) Mint Chip
+(6) Rocky Road
+(7) Strawberry
+(8) Neapolitan
+(9) Pistachio
+(10) Hazelnut Ripple
+(11) Brownie Chunk
+(12) Lemon Sorbet
+(13) Orange Sorbet
+(14) Raspberry Sorbet
+(15) Daiquiri
+(16) Ginger
+(17) Rum Raisin
+(18) Creme De Menthe
+
+Vanilla Bean
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Chocolate
+(3) Chocolate Chip
+(4) Mint Chip
+(5) Rocky Road
+(6) Strawberry
+(7) Neapolitan
+(8) Pistachio
+(9) Hazelnut Ripple
+(10) Brownie Chunk
+(11) Lemon Sorbet
+(12) Orange Sorbet
+(13) Raspberry Sorbet
+(14) Daiquiri
+(15) Ginger
+(16) Rum Raisin
+(17) Creme De Menthe
+
+Chocolate
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Chocolate Chip
+(3) Mint Chip
+(4) Rocky Road
+(5) Strawberry
+(6) Neapolitan
+(7) Pistachio
+(8) Hazelnut Ripple
+(9) Brownie Chunk
+(10) Lemon Sorbet
+(11) Orange Sorbet
+(12) Raspberry Sorbet
+(13) Daiquiri
+(14) Ginger
+(15) Rum Raisin
+(16) Creme De Menthe
+
+Mint Chip
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Chocolate Chip
+(3) Rocky Road
+(4) Strawberry
+(5) Neapolitan
+(6) Pistachio
+(7) Hazelnut Ripple
+(8) Brownie Chunk
+(9) Lemon Sorbet
+(10) Orange Sorbet
+(11) Raspberry Sorbet
+(12) Daiquiri
+(13) Ginger
+(14) Rum Raisin
+(15) Creme De Menthe
+
+Chocolate Chip
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Rocky Road
+(3) Strawberry
+(4) Neapolitan
+(5) Pistachio
+(6) Hazelnut Ripple
+(7) Brownie Chunk
+(8) Lemon Sorbet
+(9) Orange Sorbet
+(10) Raspberry Sorbet
+(11) Daiquiri
+(12) Ginger
+(13) Rum Raisin
+(14) Creme De Menthe
+
+Rocky Road
+
+Ferris: "May I offer you another ice cream?"
+
+(1) French Vanilla
+(2) Strawberry
+(3) Neapolitan
+(4) Pistachio
+(5) Hazelnut Ripple
+(6) Brownie Chunk
+(7) Lemon Sorbet
+(8) Orange Sorbet
+(9) Raspberry Sorbet
+(10) Daiquiri
+(11) Ginger
+(12) Rum Raisin
+(13) Creme De Menthe
+
+French Vanilla
+
+Ferris: "May I offer you another ice cream?"
+
+(1) Strawberry
+(2) Neapolitan
+(3) Pistachio
+(4) Hazelnut Ripple
+(5) Brownie Chunk
+(6) Lemon Sorbet
+(7) Orange Sorbet
+(8) Raspberry Sorbet
+(9) Daiquiri
+(10) Ginger
+(11) Rum Raisin
+(12) Creme De Menthe
+
+Ginger
+
+Ferris: "May I offer you another ice cream?"
+
+(1) Strawberry
+(2) Neapolitan
+(3) Pistachio
+(4) Hazelnut Ripple
+(5) Brownie Chunk
+(6) Lemon Sorbet
+(7) Orange Sorbet
+(8) Raspberry Sorbet
+(9) Daiquiri
+(10) Rum Raisin
+(11) Creme De Menthe
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+    Welcome
+    An Interactive Fiction
+    [31mRelease 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+    [0m
+    Ferris: "May I offer you an ice cream?"
+
+    (1) Vanilla Bean
+    (2) French Vanilla
+    (3) Chocolate
+    (4) Chocolate Chip
+    (5) Mint Chip
+    (6) Rocky Road
+    (7) Strawberry
+    (8) Neapolitan
+    (9) Pistachio
+    (10) Hazelnut Ripple
+    (11) Brownie Chunk
+    (12) Lemon Sorbet
+    (13) Orange Sorbet
+    (14) Raspberry Sorbet
+    (15) Daiquiri
+    (16) Ginger
+    (17) Rum Raisin
+    (18) Creme De Menthe
+
+    Vanilla Bean
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Chocolate
+    (3) Chocolate Chip
+    (4) Mint Chip
+    (5) Rocky Road
+    (6) Strawberry
+    (7) Neapolitan
+    (8) Pistachio
+    (9) Hazelnut Ripple
+    (10) Brownie Chunk
+    (11) Lemon Sorbet
+    (12) Orange Sorbet
+    (13) Raspberry Sorbet
+    (14) Daiquiri
+    (15) Ginger
+    (16) Rum Raisin
+    (17) Creme De Menthe
+
+    Chocolate
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Chocolate Chip
+    (3) Mint Chip
+    (4) Rocky Road
+    (5) Strawberry
+    (6) Neapolitan
+    (7) Pistachio
+    (8) Hazelnut Ripple
+    (9) Brownie Chunk
+    (10) Lemon Sorbet
+    (11) Orange Sorbet
+    (12) Raspberry Sorbet
+    (13) Daiquiri
+    (14) Ginger
+    (15) Rum Raisin
+    (16) Creme De Menthe
+
+    Mint Chip
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Chocolate Chip
+    (3) Rocky Road
+    (4) Strawberry
+    (5) Neapolitan
+    (6) Pistachio
+    (7) Hazelnut Ripple
+    (8) Brownie Chunk
+    (9) Lemon Sorbet
+    (10) Orange Sorbet
+    (11) Raspberry Sorbet
+    (12) Daiquiri
+    (13) Ginger
+    (14) Rum Raisin
+    (15) Creme De Menthe
+
+    Chocolate Chip
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Rocky Road
+    (3) Strawberry
+    (4) Neapolitan
+    (5) Pistachio
+    (6) Hazelnut Ripple
+    (7) Brownie Chunk
+    (8) Lemon Sorbet
+    (9) Orange Sorbet
+    (10) Raspberry Sorbet
+    (11) Daiquiri
+    (12) Ginger
+    (13) Rum Raisin
+    (14) Creme De Menthe
+
+    Rocky Road
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) French Vanilla
+    (2) Strawberry
+    (3) Neapolitan
+    (4) Pistachio
+    (5) Hazelnut Ripple
+    (6) Brownie Chunk
+    (7) Lemon Sorbet
+    (8) Orange Sorbet
+    (9) Raspberry Sorbet
+    (10) Daiquiri
+    (11) Ginger
+    (12) Rum Raisin
+    (13) Creme De Menthe
+
+    French Vanilla
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) Strawberry
+    (2) Neapolitan
+    (3) Pistachio
+    (4) Hazelnut Ripple
+    (5) Brownie Chunk
+    (6) Lemon Sorbet
+    (7) Orange Sorbet
+    (8) Raspberry Sorbet
+    (9) Daiquiri
+    (10) Ginger
+    (11) Rum Raisin
+    (12) Creme De Menthe
+
+    Ginger
+
+    Ferris: "May I offer you another ice cream?"
+
+    (1) Strawberry
+    (2) Neapolitan
+    (3) Pistachio
+    (4) Hazelnut Ripple
+    (5) Brownie Chunk
+    (6) Lemon Sorbet
+    (7) Orange Sorbet
+    (8) Raspberry Sorbet
+    (9) Daiquiri
+    (10) Rum Raisin
+    (11) Creme De Menthe
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br>Welcome<br>An Interactive Fiction<br><span class="deletion">Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br></span><br>Ferris: "May I offer you an ice cream?"<br><br>(1) Vanilla Bean<br>(2) French Vanilla<br>(3) Chocolate<br>(4) Chocolate Chip<br>(5) Mint Chip<br>(6) Rocky Road<br>(7) Strawberry<br>(8) Neapolitan<br>(9) Pistachio<br>(10) Hazelnut Ripple<br>(11) Brownie Chunk<br>(12) Lemon Sorbet<br>(13) Orange Sorbet<br>(14) Raspberry Sorbet<br>(15) Daiquiri<br>(16) Ginger<br>(17) Rum Raisin<br>(18) Creme De Menthe<br><br>Vanilla Bean<br><br>Ferris: "May I offer you another ice cream?"<br><br>(1) French Vanilla<br>(2) Chocolate<br>(3) Chocolate Chip<br>(4) Mint Chip<br>(5) Rocky Road<br>(6) Strawberry<br>(7) Neapolitan<br>(8) Pistachio<br>(9) Hazelnut Ripple<br>(10) Brownie Chunk<br>(11) Lemon Sorbet<br>(12) Orange Sorbet<br>(13) Raspberry Sorbet<br>(14) Daiquiri<br>(15) Ginger<br>(16) Rum Raisin<br>(17) Creme De Menthe<br><br>Chocolate<br><br>Ferris: "May I offer you another ice cream?"<br><br>(1) French Vanilla<br>(2) Chocolate Chip<br>(3) Mint Chip<br>(4) Rocky Road<br>(5) Strawberry<br>(6) Neapolitan<br>(7) Pistachio<br>(8) Hazelnut Ripple<br>(9) Brownie Chunk<br>(10) Lemon Sorbet<br>(11) Orange Sorbet<br>(12) Raspberry Sorbet<br>(13) Daiquiri<br>(14) Ginger<br>(15) Rum Raisin<br>(16) Creme De Menthe<br><br>Mint Chip<br><br>Ferris: "May I offer you another ice cream?"<br><br>(1) French Vanilla<br>(2) Chocolate Chip<br>(3) Rocky Road<br>(4) Strawberry<br>(5) Neapolitan<br>(6) Pistachio<br>(7) Hazelnut Ripple<br>(8) Brownie Chunk<br>(9) Lemon Sorbet<br>(10) Orange Sorbet<br>(11) Raspberry Sorbet<br>(12) Daiquiri<br>(13) Ginger<br>(14) Rum Raisin<br>(15) Creme De Menthe<br><br>Chocolate Chip<br><br>Ferris: "May I offer you another ice cream?"<br><br>(1) French Vanilla<br>(2) Rocky Road<br>(3) Strawberry<br>(4) Neapolitan<br>(5) Pistachio<br>(6) Hazelnut Ripple<br>(7) Brownie Chunk<br>(8) Lemon Sorbet<br>(9) Orange Sorbet<br>(10) Raspberry Sorbet<br>(11) Daiquiri<br>(12) Ginger<br>(13) Rum Raisin<br>(14) Creme De Menthe<br><br>Rocky Road<br><br>Ferris: "May I offer you another ice cream?"<br><br>(1) French Vanilla<br>(2) Strawberry<br>(3) Neapolitan<br>(4) Pistachio<br>(5) Hazelnut Ripple<br>(6) Brownie Chunk<br>(7) Lemon Sorbet<br>(8) Orange Sorbet<br>(9) Raspberry Sorbet<br>(10) Daiquiri<br>(11) Ginger<br>(12) Rum Raisin<br>(13) Creme De Menthe<br><br>French Vanilla<br><br>Ferris: "May I offer you another ice cream?"<br><br>(1) Strawberry<br>(2) Neapolitan<br>(3) Pistachio<br>(4) Hazelnut Ripple<br>(5) Brownie Chunk<br>(6) Lemon Sorbet<br>(7) Orange Sorbet<br>(8) Raspberry Sorbet<br>(9) Daiquiri<br>(10) Ginger<br>(11) Rum Raisin<br>(12) Creme De Menthe<br><br>Ginger<br><br>Ferris: "May I offer you another ice cream?"<br><br>(1) Strawberry<br>(2) Neapolitan<br>(3) Pistachio<br>(4) Hazelnut Ripple<br>(5) Brownie Chunk<br>(6) Lemon Sorbet<br>(7) Orange Sorbet<br>(8) Raspberry Sorbet<br>(9) Daiquiri<br>(10) Rum Raisin<br>(11) Creme De Menthe<br><br></p>
+</body>
+</html>
+--- rv 1

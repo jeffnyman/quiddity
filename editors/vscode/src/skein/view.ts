@@ -9,6 +9,7 @@ import {
   Skein,
   SkeinNode,
   commandOf,
+  comparable,
   leaves,
   loadSkein,
   replyTo,
@@ -350,9 +351,51 @@ export async function openSkein(given?: vscode.Uri) {
       ps.show();
     } else if (message?.type === "action") {
       void act(ps, String(message.action), String(message.id ?? ""));
+    } else if (message?.type === "differences") {
+      void showDifferences(ps, String(message.id ?? ""));
     }
   });
   panel.onDidDispose(() => (ps.panel = undefined));
+}
+
+/** A piece of a node's latest reply: as expected, added to it, or removed from it. */
+export interface DifferencePiece {
+  kind: "same" | "added" | "removed";
+  text: string;
+}
+
+/**
+ * How a node's latest reply differs from what is expected of it, a word at a
+ * time, as Inform's intest shows it, worked out by the language server; the
+ * two are compared as the node's status compares them. Empty if they match,
+ * or there is no server.
+ */
+export async function differencesOf(
+  node: SkeinNode,
+): Promise<DifferencePiece[]> {
+  const server = await readyServer();
+  if (!server || !node.result || !node.expected) {
+    return [];
+  }
+  const [expected, actual] = comparable(node.expected, node.result);
+  const answer = await server.sendRequest<{ pieces: DifferencePiece[] }>(
+    "quiddity/differences",
+    { expected, actual },
+  );
+  return answer.pieces;
+}
+
+async function showDifferences(ps: ProjectSkein, id: string) {
+  const node = ps.skein.find(id);
+  if (!node) {
+    return;
+  }
+  try {
+    const pieces = await differencesOf(node);
+    void ps.panel?.webview.postMessage({ type: "differences", id, pieces });
+  } catch {
+    // The panel shows the reply unmarked
+  }
 }
 
 function page(webview: vscode.Webview, media: vscode.Uri): string {

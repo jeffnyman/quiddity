@@ -1,0 +1,319 @@
+--- text
+Discrepancy on turn 1 (tttttttttttttttttttttttttt):
+    <inserted:vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    HHHHHHHHHHHHHHHHHHHHH
+    HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+    ppppppppppppppppppppppp
+    >Discrepancy on turn 2 (ttttttt):
+
+
+
+    ccccccccccccccccccccccccccccccc
+    """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+    """""""""""""""""""""""""""""""""""""""""""""""""""""""
+    """""""""""""""""""""""""""""""""""""
+    YYYYYYYYYYYYY
+    YYYYYYYYYYYY
+    YYYYYYYYYYYYY
+    TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    RRRRRRRRRRR
+    <inserted:
+    >>>>>>>>>
+    >Discrepancy on turn 3 (ttttttt):
+    vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv<inserted:vvvvvvvvvvv>
+    vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    HHHHHHHHHHHHHHHHHHHHH
+    HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+    ppppppppppppppppppppppp
+    pppppppppppppppppppppppppppppp
+    pppppppppppppppppppp
+    pppppppppppppppppppppppppp
+    ppppppppppppppppppppppppppp
+    ppppppppppppppppppppppppppppppp
+    pppppppppppppppppppppppppppppppp
+    pppppppppppppppppppppppppppppppppppp
+    fffffffffffffffffffffffff
+    fffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff
+    ssssssssssssssssssssssssssssss
+    sssssssssssssssssssssssssssssssssssss
+    ttttttttttttttttttttttttttttttt
+    tttttttttttttttttttttttttttttttttttttt
+    fffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffff
+    ssssssssssssssssssssssssssss
+--- rv 1
+--- actual
+[1] --------- (format 6)
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+HHHHHHHHHHHHHHHHHHHHH
+HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+ppppppppppppppppppppppp
+pppppppppppppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppppppppp
+ppppppppppppppppppppppppppp
+ppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppppppp
+fffffffffffffffffffffffff
+fffffffffffffffffffffffffffff
+fffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffff
+ssssssssssssssssssssssssssssss
+[end]
+[2] tttttttttttttttttttttttttt (format 6)
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+HHHHHHHHHHHHHHHHHHHHH
+HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+ppppppppppppppppppppppp
+[end]
+[3] ttttttt (format 6)
+
+
+
+ccccccccccccccccccccccccccccccc
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""
+YYYYYYYYYYYYY
+YYYYYYYYYYYY
+YYYYYYYYYYYYY
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+RRRRRRRRRRR
+
+>>>>>>>>>
+[end]
+[4] ttttttt (format 6)
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+HHHHHHHHHHHHHHHHHHHHH
+HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+ppppppppppppppppppppppp
+pppppppppppppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppppppppp
+ppppppppppppppppppppppppppp
+ppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppppppp
+fffffffffffffffffffffffff
+fffffffffffffffffffffffffffff
+fffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffff
+ssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssssssss
+ttttttttttttttttttttttttttttttt
+tttttttttttttttttttttttttttttttttttttt
+fffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffff
+ssssssssssssssssssssssssssss
+[end]
+[5] tttttttttttttttttttttttttt (format 6)
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+HHHHHHHHHHHHHHHHHHHHH
+HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+ppppppppppppppppppppppp
+[end]
+[6] xxxxxx (format 6)
+
+
+
+ccccccccccccccccccccccccccccccc
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""
+YYYYYYYYYYYYY
+YYYYYYYYYYYY
+YYYYYYYYYYYYY
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+RRRRRRRRRRR
+
+>>>>>>>>>
+[end]
+--- ideal
+[1] --------- (format 6)
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+HHHHHHHHHHHHHHHHHHHHH
+HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+ppppppppppppppppppppppp
+pppppppppppppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppppppppp
+ppppppppppppppppppppppppppp
+ppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppppppp
+fffffffffffffffffffffffff
+fffffffffffffffffffffffffffff
+fffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffff
+ssssssssssssssssssssssssssssss
+[end]
+[2] tttttttttttttttttttttttttt (format 6)
+[end]
+[3] ttttttt (format 6)
+
+
+
+ccccccccccccccccccccccccccccccc
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""
+YYYYYYYYYYYYY
+YYYYYYYYYYYY
+YYYYYYYYYYYYY
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+RRRRRRRRRRR
+[end]
+[4] ttttttt (format 6)
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+HHHHHHHHHHHHHHHHHHHHH
+HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+ppppppppppppppppppppppp
+pppppppppppppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppppppppp
+ppppppppppppppppppppppppppp
+ppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppppppp
+fffffffffffffffffffffffff
+fffffffffffffffffffffffffffff
+fffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffff
+ssssssssssssssssssssssssssssss
+sssssssssssssssssssssssssssssssssssss
+ttttttttttttttttttttttttttttttt
+tttttttttttttttttttttttttttttttttttttt
+fffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffff
+ssssssssssssssssssssssssssss
+[end]
+[5] tttttttttttttttttttttttttt (format 6)
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+HHHHHHHHHHHHHHHHHHHHH
+HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+ppppppppppppppppppppppp
+[end]
+[6] xxxxxx (format 6)
+
+
+
+ccccccccccccccccccccccccccccccc
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""""""""""""""""""""""""""""
+YYYYYYYYYYYYY
+YYYYYYYYYYYY
+YYYYYYYYYYYYY
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+RRRRRRRRRRR
+
+>>>>>>>>>
+[end]
+--- colour
+Discrepancy on turn 1 (tttttttttttttttttttttttttt):
+    [32mvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    HHHHHHHHHHHHHHHHHHHHH
+    HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+    ppppppppppppppppppppppp
+    [0mDiscrepancy on turn 2 (ttttttt):
+
+
+
+    ccccccccccccccccccccccccccccccc
+    """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+    """""""""""""""""""""""""""""""""""""""""""""""""""""""
+    """""""""""""""""""""""""""""""""""""
+    YYYYYYYYYYYYY
+    YYYYYYYYYYYY
+    YYYYYYYYYYYYY
+    TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    RRRRRRRRRRR
+    [32m
+    >>>>>>>>>
+    [0mDiscrepancy on turn 3 (ttttttt):
+    vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[32mvvvvvvvvvvv[0m
+    vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    HHHHHHHHHHHHHHHHHHHHH
+    HHHHHHHHHHHHHHHHHHHHHHHHHHHH
+    ppppppppppppppppppppppp
+    pppppppppppppppppppppppppppppp
+    pppppppppppppppppppp
+    pppppppppppppppppppppppppp
+    ppppppppppppppppppppppppppp
+    ppppppppppppppppppppppppppppppp
+    pppppppppppppppppppppppppppppppp
+    pppppppppppppppppppppppppppppppppppp
+    fffffffffffffffffffffffff
+    fffffffffffffffffffffffffffff
+    fffffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffffff
+    ssssssssssssssssssssssssssssss
+    sssssssssssssssssssssssssssssssssssss
+    ttttttttttttttttttttttttttttttt
+    tttttttttttttttttttttttttttttttttttttt
+    fffffffffffffffffffffffffff
+    ffffffffffffffffffffffffffffffffff
+    ssssssssssssssssssssssssssss
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 1 (tttttttttttttttttttttttttt):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv<br>vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv<br>HHHHHHHHHHHHHHHHHHHHH<br>HHHHHHHHHHHHHHHHHHHHHHHHHHHH<br>ppppppppppppppppppppppp<br></span></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 2 (ttttttt):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br>ccccccccccccccccccccccccccccccc<br>"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""<br>"""""""""""""""""""""""""""""""""""""""""""""""""""""""<br>"""""""""""""""""""""""""""""""""""""<br>YYYYYYYYYYYYY<br>YYYYYYYYYYYY<br>YYYYYYYYYYYYY<br>TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT<br>WWWWWWW<br>AAAAAAAAAAAAAAAAAAAAAA<br>RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR<br><br>RRRRRRRRRRR<br><span class="insertion"><br>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<br></span></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 3 (ttttttt):
+</p>
+<html>
+<body>
+<p class="node">
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv<span class="insertion">vvvvvvvvvvv</span><br>vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv<br>HHHHHHHHHHHHHHHHHHHHH<br>HHHHHHHHHHHHHHHHHHHHHHHHHHHH<br>ppppppppppppppppppppppp<br>pppppppppppppppppppppppppppppp<br>pppppppppppppppppppp<br>pppppppppppppppppppppppppp<br>ppppppppppppppppppppppppppp<br>ppppppppppppppppppppppppppppppp<br>pppppppppppppppppppppppppppppppp<br>pppppppppppppppppppppppppppppppppppp<br>fffffffffffffffffffffffff<br>fffffffffffffffffffffffffffff<br>fffffffffffffffffffffffffffff<br>ffffffffffffffffffffffffffffffffffff<br>ssssssssssssssssssssssssssssss<br>sssssssssssssssssssssssssssssssssssss<br>ttttttttttttttttttttttttttttttt<br>tttttttttttttttttttttttttttttttttttttt<br>fffffffffffffffffffffffffff<br>ffffffffffffffffffffffffffffffffff<br>ssssssssssssssssssssssssssss<br></p>
+</body>
+</html>
+--- rv 1

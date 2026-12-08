@@ -1,0 +1,27 @@
+--- text
+Missing problem (PM_AmbiguousPerformanceStyle):
+  >--> The sentence 'Spoken after somebody else is a performance style' (source
+    text, line 5) creates a performance style which would have to be used by
+    marking a line as '(after somebody else)', but that already has a meaning
+    as a line annotation, so this would be ambiguous. Call it something else?
+--- rv 1
+--- actual
+--- ideal
+[1] PM_AmbiguousPerformanceStyle (format 1)
+  >--> The sentence 'Spoken after somebody else is a performance style' (source
+    text, line 5) creates a performance style which would have to be used by
+    marking a line as '(after somebody else)', but that already has a meaning
+    as a line annotation, so this would be ambiguous. Call it something else?
+[end]
+--- colour
+Missing problem (PM_AmbiguousPerformanceStyle):
+  >--> The sentence 'Spoken after somebody else is a performance style' (source
+    text, line 5) creates a performance style which would have to be used by
+    marking a line as '(after somebody else)', but that already has a meaning
+    as a line annotation, so this would be ambiguous. Call it something else?
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_AmbiguousPerformanceStyle):
+</p>
+<p class="node">  &gt;--&gt; The sentence 'Spoken after somebody else is a performance style' (source<br>    text, line 5) creates a performance style which would have to be used by<br>    marking a line as '(after somebody else)', but that already has a meaning<br>    as a line annotation, so this would be ambiguous. Call it something else?</p>
+--- rv 1

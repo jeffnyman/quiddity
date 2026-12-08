@@ -1,0 +1,122 @@
+--- text
+Discrepancy at line 15:
+          if (player is out of play - a condition): <inserted: a\\b>
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L49 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 20 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42523 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_OutOfPlay
+[end]
+[6] line 7 (format 7)
+  >--> In the sentence 'if the player is out of play' (source text, line 4), I
+[end]
+[7] line 8 (format 7)
+    was expecting to read a condition, but instead found some text that I
+[end]
+[8] line 9 (format 7)
+    couldn't understand - 'player is out of play'. People sometimes say that
+[end]
+[9] line 10 (format 7)
+    things or people removed from all rooms are 'out of play', but Inform uses
+[end]
+[10] line 11 (format 7)
+    the adjective 'off-stage' - for instance, 'if the ball is off-stage'. If
+[end]
+[11] line 12 (format 7)
+    you would like 'out of play' to work, you could always write 'Definition: A
+[end]
+[12] line 13 (format 7)
+    thing is out of play if it is off-stage.' Then the two would be equivalent.
+[end]
+[13] line 14 (format 7)
+    I was trying to match this phrase:
+[end]
+[14] line 15 (format 7)
+      if (player is out of play - a condition):  a\\b
+[end]
+[15] line 16 (format 7)
+    But I didn't recognise 'player is out of play'.
+[end]
+[16] line 17 (format 7)
+Inform 7 has finished: 51 centiseconds used.
+[end]
+[17] line 18 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L49 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 20 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42523 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_OutOfPlay
+[end]
+[6] line 7 (format 7)
+  >--> In the sentence 'if the player is out of play' (source text, line 4), I
+[end]
+[7] line 8 (format 7)
+    was expecting to read a condition, but instead found some text that I
+[end]
+[8] line 9 (format 7)
+    couldn't understand - 'player is out of play'. People sometimes say that
+[end]
+[9] line 10 (format 7)
+    things or people removed from all rooms are 'out of play', but Inform uses
+[end]
+[10] line 11 (format 7)
+    the adjective 'off-stage' - for instance, 'if the ball is off-stage'. If
+[end]
+[11] line 12 (format 7)
+    you would like 'out of play' to work, you could always write 'Definition: A
+[end]
+[12] line 13 (format 7)
+    thing is out of play if it is off-stage.' Then the two would be equivalent.
+[end]
+[13] line 14 (format 7)
+    I was trying to match this phrase:
+[end]
+[14] line 15 (format 7)
+      if (player is out of play - a condition): 
+[end]
+[15] line 16 (format 7)
+    But I didn't recognise 'player is out of play'.
+[end]
+[16] line 17 (format 7)
+Inform 7 has finished: 51 centiseconds used.
+[end]
+[17] line 18 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 15:
+          if (player is out of play - a condition): [32m a\\b[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 15:
+</p>
+<html>
+<body>
+<p class="node">
+      if (player is out of play - a condition): <span class="insertion"> a\\b</span><br></p>
+</body>
+</html>
+--- rv 1

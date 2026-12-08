@@ -1,0 +1,38 @@
+--- edits 5
+--- text
+Inform 7 v10.1.0 has started.
+I've now read your source text, which is 22 words long.
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+I've also read English Language by Graham Nelson, which is 2328 words long.
+I've also read Standard Rules by Graham Nelson, which is 32067 words long.
+Problem__ PM_BadUnderstandPropertyAs
+  >--> You wrote 'Understand the transparent property as referring to the White
+<inserted:123
+>    Mouse' (source text, line 3): but I don't understand what single thing or
+    kind of thing that refers to, but it does need to be an object (or kind of
+    object).
+Inform 7 has finished.
+<inserted:such  a\\b>
+
+--- colour
+Inform 7 v10.1.0 has started.
+I've now read your source text, which is 22 words long.
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+I've also read English Language by Graham Nelson, which is 2328 words long.
+I've also read Standard Rules by Graham Nelson, which is 32067 words long.
+Problem__ PM_BadUnderstandPropertyAs
+  >--> You wrote 'Understand the transparent property as referring to the White
+[32m123
+[0m    Mouse' (source text, line 3): but I don't understand what single thing or
+    kind of thing that refers to, but it does need to be an object (or kind of
+    object).
+Inform 7 has finished.
+[32msuch  a\\b[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.1.0 has started.<br>I've now read your source text, which is 22 words long.<br>I've also read Basic Inform by Graham Nelson, which is 7687 words long.<br>I've also read English Language by Graham Nelson, which is 2328 words long.<br>I've also read Standard Rules by Graham Nelson, which is 32067 words long.<br>Problem__ PM_BadUnderstandPropertyAs<br>  &gt;--&gt; You wrote 'Understand the transparent property as referring to the White<br><span class="insertion">123<br></span>    Mouse' (source text, line 3): but I don't understand what single thing or<br>    kind of thing that refers to, but it does need to be an object (or kind of<br>    object).<br>Inform 7 has finished.<br><span class="insertion">such  a\\b</span><br></p>
+</body>
+</html>

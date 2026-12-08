@@ -1,0 +1,33 @@
+--- text
+Discrepancy on problem 1 (PM_DefaultCaseNotLast):
+      >--> You wrote '21' (source text, line 7): but 'otherwise' must be the last
+        clause if an 'if ... is:', and in particular it has to come after all the
+    <deleted:    '-- V:' case values supplied.
+    >--- rv 1
+--- actual
+[1] PM_DefaultCaseNotLast (format 1)
+  >--> You wrote '21' (source text, line 7): but 'otherwise' must be the last
+    clause if an 'if ... is:', and in particular it has to come after all the
+[end]
+--- ideal
+[1] PM_DefaultCaseNotLast (format 1)
+  >--> You wrote '21' (source text, line 7): but 'otherwise' must be the last
+    clause if an 'if ... is:', and in particular it has to come after all the
+    '-- V:' case values supplied.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_DefaultCaseNotLast):
+      >--> You wrote '21' (source text, line 7): but 'otherwise' must be the last
+        clause if an 'if ... is:', and in particular it has to come after all the
+    [31m    '-- V:' case values supplied.
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_DefaultCaseNotLast):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote '21' (source text, line 7): but 'otherwise' must be the last<br>    clause if an 'if ... is:', and in particular it has to come after all the<br><span class="deletion">    '-- V:' case values supplied.<br></span></p>
+</body>
+</html>
+--- rv 1

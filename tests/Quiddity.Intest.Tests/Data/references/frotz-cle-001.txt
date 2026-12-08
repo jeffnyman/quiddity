@@ -1,0 +1,45 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <deleted:Case >1: true.
+    Case 2<deleted:: true.
+    Case 3>: true.
+    Case 4: true.
+    Case 5: true.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+1: true.
+Case 2: true.
+Case 4: true.
+Case 5: true.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+Case 1: true.
+Case 2: true.
+Case 3: true.
+Case 4: true.
+Case 5: true.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [31mCase [0m1: true.
+    Case 2[31m: true.
+    Case 3[0m: true.
+    Case 4: true.
+    Case 5: true.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Case </span>1: true.<br>Case 2<span class="deletion">: true.<br>Case 3</span>: true.<br>Case 4: true.<br>Case 5: true.<br><br></p>
+</body>
+</html>
+--- rv 1

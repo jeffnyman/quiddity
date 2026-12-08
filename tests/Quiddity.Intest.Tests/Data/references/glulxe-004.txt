@@ -1,0 +1,97 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    country code: Saint Helena code
+    "list of country codes" = list of country codes: {Saint Helena code, New Caledonia code, Montserrat code, Svalbard code, Neverland code, Cloud Nine code}
+    "a random country code" = country code: Montserrat code
+    "number of country codes" = number: 6
+    You dial 1664
+    You dial 290
+    You dial 4779
+    The phone does feel a little chilly.
+    Welcome
+    An Interactive Fiction
+    <inserted:123 any thing.
+    >Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Reform Club
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+country code: Saint Helena code
+"list of country codes" = list of country codes: {Saint Helena code, New Caledonia code, Montserrat code, Svalbard code, Neverland code, Cloud Nine code}
+"a random country code" = country code: Montserrat code
+"number of country codes" = number: 6
+You dial 1664
+You dial 290
+You dial 4779
+The phone does feel a little chilly.
+Welcome
+An Interactive Fiction
+123 any thing.
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+country code: Saint Helena code
+"list of country codes" = list of country codes: {Saint Helena code, New Caledonia code, Montserrat code, Svalbard code, Neverland code, Cloud Nine code}
+"a random country code" = country code: Montserrat code
+"number of country codes" = number: 6
+You dial 1664
+You dial 290
+You dial 4779
+The phone does feel a little chilly.
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    country code: Saint Helena code
+    "list of country codes" = list of country codes: {Saint Helena code, New Caledonia code, Montserrat code, Svalbard code, Neverland code, Cloud Nine code}
+    "a random country code" = country code: Montserrat code
+    "number of country codes" = number: 6
+    You dial 1664
+    You dial 290
+    You dial 4779
+    The phone does feel a little chilly.
+    Welcome
+    An Interactive Fiction
+    [32m123 any thing.
+    [0mRelease 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Reform Club
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><br>country code: Saint Helena code<br>"list of country codes" = list of country codes: {Saint Helena code, New Caledonia code, Montserrat code, Svalbard code, Neverland code, Cloud Nine code}<br>"a random country code" = country code: Montserrat code<br>"number of country codes" = number: 6<br>You dial 1664<br>You dial 290<br>You dial 4779<br>The phone does feel a little chilly.<br>Welcome<br>An Interactive Fiction<br><span class="insertion">123 any thing.<br></span>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Reform Club<br><br></p>
+</body>
+</html>
+--- rv 1

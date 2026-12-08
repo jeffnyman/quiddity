@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">"M" = number: 2
+"M" = number: 3
+"M" = number: 4
+"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+"K" = number: 4
+"K" = number: 6
+"K" = number: 7
+</result>
+    <commentary xml:space="preserve">"M" = number: 2
+"M" = number: 3
+"M" = number: 4
+"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+"K" = number: 4
+"K" = number: 6
+"K" = number: 7
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">x café</command>
+    <result xml:space="preserve">"whether or not 31 pleases us" = truth state: true
+"whether or not -417 displeases us" = truth state: false
+"whether or not a fruit is tasty" = truth state: true
+I begin.
+</result>
+    <commentary xml:space="preserve">"whether or not 31 pleases us" = truth state: true
+"whether or not -417 displeases us" = truth state: false
+"whether or not a fruit is tasty" = truth state: true
+I begin.
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">"M" = number: 2
+"M" = number: 3
+"M" = number: 4
+"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+"K" = number: 4
+"K" = number: 6
+"K" = number: 7
+</result>
+    <commentary xml:space="preserve">"M" = number: 2
+"M" = number: 3
+"M" = number: 4
+"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+"K" = number: 4
+"K" = number: 6
+"K" = number: 7
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-3"/>
+    </children>
+  </item>
+  <item nodeId="node-3">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">"whether or not -417 displeases us" = truth state: false
+"whether or not a fruit is tasty" = truth state: true
+I begin.
+</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-4"/>
+    </children>
+  </item>
+  <item nodeId="node-4">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">"whether or not -417 displeases us" = truth state: false
+"whether or not a fruit is tasty" = truth state: true
+I begin.
+</result>
+    <commentary xml:space="preserve">"whether or not -417 displeases us" = truth state: false
+"whether or not a fruit is tasty" = truth state: true
+I begin.
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-5"/>
+    </children>
+  </item>
+  <item nodeId="node-5">
+    <command xml:space="preserve">x café</command>
+    <result xml:space="preserve">
+1.5 hr = 1.5 hr = 5400.0s = 90.0 min.
+1.5 hr = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+90s = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+1.5 min = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+60 min = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+1 hr = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+90 min = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+12 hr = 12.0 hr = 43200.0s = 720.0 min = 12.0 hr = 0.5 days.
+1.5 days = 1.5 days = 129600.0s = 2160.0 min = 36.0 hr = 1.5 days.
+18 hr = 18.0 hr = 64800.0s = 1080.0 min = 18.0 hr = 0.75 days.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+Lab
+
+&gt;Are you sure you want to quit? </result>
+    <commentary xml:space="preserve">
+1.5 hr = 1.5 hr = 5400.0s = 90.0 min.
+1.5 hr = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+90s = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+1.5 min x 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+60 min = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+1 hr = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+90 min = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+12 hr = 12.0 hr = 43200.0s = 720.0 min = 12.0 hr = 0.5 days.
+1.5 days = 1.5 days = 129600.0s = 2160.0 min = 36.0 hr = 1.5 days.
+18 hr = 18.0 hr = 64800.0s = 1080.0 min = 18.0 hr = 0.75 days.
+
+Laboratory
+An Interactive Fiction
+
+Lab
+
+&gt;Are you sure you want to quit? </commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

@@ -1,0 +1,27 @@
+--- text
+Missing problem (PM_ZMachineOverflow2):
+  >--> You wrote '1km (in metric units, in km) or 1 km (in metric units, in km)
+    or 1 kilometer (in kilometers, singular) or 1 kilometre (in kilometres,
+    singular) or 2 kilometers (in kilometers, plural) or 2 kilometres (in
+    kilometres, plural) specifies a length scaled up by 1000' (source text, line 13):
+    but you've set up literal specifications needing a range of values too
+    broad to be stored at run-time, at least with the Settings for this project
+    as they currently are. (Change to Glulx to be allowed to use much larger
+    numbers; or for really enormous values, use real arithmetic.)
+--- rv 1
+--- colour
+Missing problem (PM_ZMachineOverflow2):
+  >--> You wrote '1km (in metric units, in km) or 1 km (in metric units, in km)
+    or 1 kilometer (in kilometers, singular) or 1 kilometre (in kilometres,
+    singular) or 2 kilometers (in kilometers, plural) or 2 kilometres (in
+    kilometres, plural) specifies a length scaled up by 1000' (source text, line 13):
+    but you've set up literal specifications needing a range of values too
+    broad to be stored at run-time, at least with the Settings for this project
+    as they currently are. (Change to Glulx to be allowed to use much larger
+    numbers; or for really enormous values, use real arithmetic.)
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_ZMachineOverflow2):
+</p>
+<p class="node">  &gt;--&gt; You wrote '1km (in metric units, in km) or 1 km (in metric units, in km)<br>    or 1 kilometer (in kilometers, singular) or 1 kilometre (in kilometres,<br>    singular) or 2 kilometers (in kilometers, plural) or 2 kilometres (in<br>    kilometres, plural) specifies a length scaled up by 1000' (source text, line 13):<br>    but you've set up literal specifications needing a range of values too<br>    broad to be stored at run-time, at least with the Settings for this project<br>    as they currently are. (Change to Glulx to be allowed to use much larger<br>    numbers; or for really enormous values, use real arithmetic.)</p>
+--- rv 1

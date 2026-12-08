@@ -1,0 +1,143 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    Glk version: v0.7.5
+    Graphics window mouse input: false
+    Grid window mouse input: false
+    Timers: false
+    Glk graphics: false
+    Buffer window images: false
+    Graphics window images: false
+    Basic sounds: false
+    Sound volume: false
+    Sound notifications: false
+    Hyperlinks: false
+    Buffer window hyperlinks: false
+    Grid window hyperlinks: false
+    MOD sounds: false
+    PNG transparency: false
+    Glk unicode: true
+    <deleted:Unicode normalization: true
+    Line input echo suppression: false
+    Line input terminators: false
+    System clock: true
+    Extended sounds: false
+    Resource streams: true
+    Graphics window character input: false
+    Text formatting: false
+    Glulx version: v3.1.3
+    Interpreter version: v0.6.1
+    Memory resizing: true
+    Undo: true
+    Glulx unicode: true
+    Memory copying: true
+    Glulx acceleration: true
+    Real numbers: true
+    Extended undo: true
+    Double precision real numbers: true
+
+    >--- rv 1
+--- actual
+[1] opening text (format 5)
+Glk version: v0.7.5
+Graphics window mouse input: false
+Grid window mouse input: false
+Timers: false
+Glk graphics: false
+Buffer window images: false
+Graphics window images: false
+Basic sounds: false
+Sound volume: false
+Sound notifications: false
+Hyperlinks: false
+Buffer window hyperlinks: false
+Grid window hyperlinks: false
+MOD sounds: false
+PNG transparency: false
+Glk unicode: true
+[end]
+--- ideal
+[1] opening text (format 5)
+Glk version: v0.7.5
+Graphics window mouse input: false
+Grid window mouse input: false
+Timers: false
+Glk graphics: false
+Buffer window images: false
+Graphics window images: false
+Basic sounds: false
+Sound volume: false
+Sound notifications: false
+Hyperlinks: false
+Buffer window hyperlinks: false
+Grid window hyperlinks: false
+MOD sounds: false
+PNG transparency: false
+Glk unicode: true
+Unicode normalization: true
+Line input echo suppression: false
+Line input terminators: false
+System clock: true
+Extended sounds: false
+Resource streams: true
+Graphics window character input: false
+Text formatting: false
+Glulx version: v3.1.3
+Interpreter version: v0.6.1
+Memory resizing: true
+Undo: true
+Glulx unicode: true
+Memory copying: true
+Glulx acceleration: true
+Real numbers: true
+Extended undo: true
+Double precision real numbers: true
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    Glk version: v0.7.5
+    Graphics window mouse input: false
+    Grid window mouse input: false
+    Timers: false
+    Glk graphics: false
+    Buffer window images: false
+    Graphics window images: false
+    Basic sounds: false
+    Sound volume: false
+    Sound notifications: false
+    Hyperlinks: false
+    Buffer window hyperlinks: false
+    Grid window hyperlinks: false
+    MOD sounds: false
+    PNG transparency: false
+    Glk unicode: true
+    [31mUnicode normalization: true
+    Line input echo suppression: false
+    Line input terminators: false
+    System clock: true
+    Extended sounds: false
+    Resource streams: true
+    Graphics window character input: false
+    Text formatting: false
+    Glulx version: v3.1.3
+    Interpreter version: v0.6.1
+    Memory resizing: true
+    Undo: true
+    Glulx unicode: true
+    Memory copying: true
+    Glulx acceleration: true
+    Real numbers: true
+    Extended undo: true
+    Double precision real numbers: true
+
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+Glk version: v0.7.5<br>Graphics window mouse input: false<br>Grid window mouse input: false<br>Timers: false<br>Glk graphics: false<br>Buffer window images: false<br>Graphics window images: false<br>Basic sounds: false<br>Sound volume: false<br>Sound notifications: false<br>Hyperlinks: false<br>Buffer window hyperlinks: false<br>Grid window hyperlinks: false<br>MOD sounds: false<br>PNG transparency: false<br>Glk unicode: true<br><span class="deletion">Unicode normalization: true<br>Line input echo suppression: false<br>Line input terminators: false<br>System clock: true<br>Extended sounds: false<br>Resource streams: true<br>Graphics window character input: false<br>Text formatting: false<br>Glulx version: v3.1.3<br>Interpreter version: v0.6.1<br>Memory resizing: true<br>Undo: true<br>Glulx unicode: true<br>Memory copying: true<br>Glulx acceleration: true<br>Real numbers: true<br>Extended undo: true<br>Double precision real numbers: true<br><br></span></p>
+</body>
+</html>
+--- rv 1

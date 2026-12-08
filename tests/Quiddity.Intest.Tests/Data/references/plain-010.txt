@@ -1,0 +1,52 @@
+--- text
+Extra line 6:
+any north can't
+Extra line 7:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in development)
+[end]
+[2] line 3 (format 7)
+"", line 0: Error:  "WORDSIZE" is a name already in use and may not be used as a new symbol (Defined constant "WORDSIZE" was defined at compiler setup)
+[end]
+[3] line 4 (format 7)
+Compiled with 1 error (no output)
+[end]
+[4] line 5 (format 7)
+
+[end]
+[5] line 6 (format 7)
+any north can't
+[end]
+[6] line 7 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 6.45 for MacOS (in development)
+[end]
+[2] line 3 (format 7)
+"", line 0: Error:  "WORDSIZE" is a name already in use and may not be used as a new symbol (Defined constant "WORDSIZE" was defined at compiler setup)
+[end]
+[3] line 4 (format 7)
+Compiled with 1 error (no output)
+[end]
+[4] line 5 (format 7)
+
+[end]
+--- colour
+Extra line 6:
+any north can't
+Extra line 7:
+
+--- rv 1
+--- html
+<p class="skeinerror">Extra line 6:
+</p>
+<p class="node">any north can't</p>
+<p class="skeinerror">Extra line 7:
+</p>
+<p class="node"></p>
+--- rv 1

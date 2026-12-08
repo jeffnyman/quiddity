@@ -1,0 +1,20 @@
+--- text
+--- rv 0
+--- actual
+[1] PM_RelationDomainWrongKind (format 1)
+  >--> You wrote 'showme the vehicle that relates to s1 by the regard relation'
+    (source text, line 10), but the kinds here do not quite match: what we have
+    is a relation of containers to supporters, and a container is not
+    necessarily a vehicle.
+[end]
+--- ideal
+[1] PM_RelationDomainWrongKind (format 1)
+  >--> You wrote 'showme the vehicle that relates to s1 by the regard relation'
+    (source text, line 10), but the kinds here do not quite match: what we have
+    is a relation of containers to supporters, and a container is not
+    necessarily a vehicle.
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

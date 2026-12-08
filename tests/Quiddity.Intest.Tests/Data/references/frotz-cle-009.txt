@@ -1,0 +1,162 @@
+--- text
+Discrepancy on turn 4 (reply to "z"):
+    Time passes.
+
+    The pebble has been examined for three turns.
+
+    <inserted:Time passes.
+
+    The pebble has been examined for many turns.
+
+    Time passes.
+
+    The pebble has been examined for many turns.
+
+    >Missing turn (reply to "z"):
+Time passes.
+
+The pebble has been examined for many turns.
+
+Missing turn (reply to "z"):
+Time passes.
+
+The pebble has been examined for many turns.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Noplace
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Noplace
+You can see a pebble here.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Time passes.
+
+The pebble has been examined for less than one turn.
+The pebble has been examined for zero turns.
+
+[end]
+[3] reply to "x pebble" (format 4)
+You see nothing special about the pebble.
+
+The pebble has been examined for one turns.
+
+[end]
+[4] reply to "z" (format 4)
+Time passes.
+
+The pebble has been examined for two turns.
+
+[end]
+[5] reply to "z" (format 4)
+Time passes.
+
+The pebble has been examined for three turns.
+
+Time passes.
+
+The pebble has been examined for many turns.
+
+Time passes.
+
+The pebble has been examined for many turns.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Noplace
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Noplace
+You can see a pebble here.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Time passes.
+
+The pebble has been examined for less than one turn.
+The pebble has been examined for zero turns.
+
+[end]
+[3] reply to "x pebble" (format 4)
+You see nothing special about the pebble.
+
+The pebble has been examined for one turns.
+
+[end]
+[4] reply to "z" (format 4)
+Time passes.
+
+The pebble has been examined for two turns.
+
+[end]
+[5] reply to "z" (format 4)
+Time passes.
+
+The pebble has been examined for three turns.
+
+[end]
+[6] reply to "z" (format 4)
+Time passes.
+
+The pebble has been examined for many turns.
+
+[end]
+[7] reply to "z" (format 4)
+Time passes.
+
+The pebble has been examined for many turns.
+
+[end]
+--- colour
+Discrepancy on turn 4 (reply to "z"):
+    Time passes.
+
+    The pebble has been examined for three turns.
+
+    [32mTime passes.
+
+    The pebble has been examined for many turns.
+
+    Time passes.
+
+    The pebble has been examined for many turns.
+
+    [0mMissing turn (reply to "z"):
+Time passes.
+
+The pebble has been examined for many turns.
+
+Missing turn (reply to "z"):
+Time passes.
+
+The pebble has been examined for many turns.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 4 (reply to "z"):
+</p>
+<html>
+<body>
+<p class="node">
+Time passes.<br><br>The pebble has been examined for three turns.<br><br><span class="insertion">Time passes.<br><br>The pebble has been examined for many turns.<br><br>Time passes.<br><br>The pebble has been examined for many turns.<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "z"):
+</p>
+<p class="node">Time passes.<br><br>The pebble has been examined for many turns.<br></p>
+<p class="skeinerror">Missing turn (reply to "z"):
+</p>
+<p class="node">Time passes.<br><br>The pebble has been examined for many turns.<br></p>
+--- rv 1

@@ -1,0 +1,32 @@
+--- edits 12
+--- text
+Inform 7 build 6L26 has started.
+I've now read your source text, which <deleted:is><inserted:lamp> 4 words long.
+I've also read Standard Rules by Graham Nelson, which <deleted:is><inserted:zs> 42597 words long.
+I've also read<inserted: see> English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_ActionAdjective
+  >--> You wrote 'Dropping something is closed' (source text, line 1): but that
+    is already the name of a property, so it will only confuse things if we use
+    it for a kind of action.<deleted:
+Inform 7 has finished: 16 centiseconds used.
+><inserted: x//y>
+
+--- colour
+Inform 7 build 6L26 has started.
+I've now read your source text, which [31mis[0m[32mlamp[0m 4 words long.
+I've also read Standard Rules by Graham Nelson, which [31mis[0m[32mzs[0m 42597 words long.
+I've also read[32m see[0m English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_ActionAdjective
+  >--> You wrote 'Dropping something is closed' (source text, line 1): but that
+    is already the name of a property, so it will only confuse things if we use
+    it for a kind of action.[31m
+Inform 7 has finished: 16 centiseconds used.
+[0m[32m x//y[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 has started.<br>I've now read your source text, which <span class="deletion">is</span><span class="insertion">lamp</span> 4 words long.<br>I've also read Standard Rules by Graham Nelson, which <span class="deletion">is</span><span class="insertion">zs</span> 42597 words long.<br>I've also read<span class="insertion"> see</span> English Language by Graham Nelson, which is 2288 words long.<br>Problem__ PM_ActionAdjective<br>  &gt;--&gt; You wrote 'Dropping something is closed' (source text, line 1): but that<br>    is already the name of a property, so it will only confuse things if we use<br>    it for a kind of action.<span class="deletion"><br>Inform 7 has finished: 16 centiseconds used.<br></span><span class="insertion"> x//y</span><br></p>
+</body>
+</html>

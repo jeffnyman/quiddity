@@ -1,0 +1,45 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    21 is clearly just plain 21.
+    fishslice is <inserted:such >evidently just plain fishslice.
+    true is markedly just plain true.<inserted:
+    b the north>
+    56 is clearly just plain 56.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+21 is clearly just plain 21.
+fishslice is such evidently just plain fishslice.
+true is markedly just plain true.
+b the north
+56 is clearly just plain 56.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+21 is clearly just plain 21.
+fishslice is evidently just plain fishslice.
+true is markedly just plain true.
+56 is clearly just plain 56.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    21 is clearly just plain 21.
+    fishslice is [32msuch [0mevidently just plain fishslice.
+    true is markedly just plain true.[32m
+    b the north[0m
+    56 is clearly just plain 56.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+21 is clearly just plain 21.<br>fishslice is <span class="insertion">such </span>evidently just plain fishslice.<br>true is markedly just plain true.<span class="insertion"><br>b the north</span><br>56 is clearly just plain 56.<br><br></p>
+</body>
+</html>
+--- rv 1

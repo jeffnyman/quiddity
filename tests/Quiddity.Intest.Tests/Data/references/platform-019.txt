@@ -1,0 +1,195 @@
+--- text
+Discrepancy at line 2:
+    <deleted:Inform >7 build 6L48 has started.
+Discrepancy at line 3:
+    I've now read your source <inserted:can't >text, which is 19 words long.
+Discrepancy at line 4:
+    I've <deleted:also><inserted:now> read <deleted:Standard Rules by Graham Nelson><inserted:your source can't text>, which is <deleted:4256><inserted:1>9 words long.
+Discrepancy at line 5:
+    I've also read <deleted:English Language><inserted:Standard Rules> by Graham Nelson, which is <deleted:2288 words><inserted:42569> long.
+Discrepancy at line 6:
+    <deleted:Problem__ PM_CalledInRepeat><inserted:I've also read English Language by Graham Nelson, which is 2288 words long.>
+Discrepancy at line 7:
+    <deleted:  >--> You wrote 'repeat with R running through rooms (called domain)' (source><inserted:über Problem__ PM_CalledInRepeat>
+Discrepancy at line 8:
+      <deleted:  text, line 4): but this tries to use '><inserted:>--> You wrote 'repeat with R running through rooms >(called <deleted:...)' to give names to values><inserted:domain)' (source a\\b>
+Discrepancy at line 9:
+    <deleted:    arising in the course of working out what to repeat through, but this is><inserted:c:\d Taken.>
+Discrepancy at line 10:
+        <deleted:not allowed. (Sorry: it's too hard><inserted:text, line 4): but this tries any to use '(called ...)'> to g<deleted:et right.)><inserted:ive names to values a\b\c>
+Discrepancy at line 11:
+    <deleted:Inform 7 has finished: 49 centiseconds used.><inserted:    not allowed. (Sorry: it's too hard to get right.)>
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+7 build 6L48 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source can't text, which is 19 words long.
+[end]
+[3] line 4 (format 7)
+I've now read your source can't text, which is 19 words long.
+[end]
+[4] line 5 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42569 long.
+[end]
+[5] line 6 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[6] line 7 (format 7)
+über Problem__ PM_CalledInRepeat
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'repeat with R running through rooms (called domain)' (source a\\b
+[end]
+[8] line 9 (format 7)
+c:\d Taken.
+[end]
+[9] line 10 (format 7)
+    text, line 4): but this tries any to use '(called ...)' to give names to values a\b\c
+[end]
+[10] line 11 (format 7)
+    not allowed. (Sorry: it's too hard to get right.)
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L48 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 19 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42569 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_CalledInRepeat
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'repeat with R running through rooms (called domain)' (source
+[end]
+[7] line 8 (format 7)
+    text, line 4): but this tries to use '(called ...)' to give names to values
+[end]
+[8] line 9 (format 7)
+    arising in the course of working out what to repeat through, but this is
+[end]
+[9] line 10 (format 7)
+    not allowed. (Sorry: it's too hard to get right.)
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 49 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    [31mInform [0m7 build 6L48 has started.
+Discrepancy at line 3:
+    I've now read your source [32mcan't [0mtext, which is 19 words long.
+Discrepancy at line 4:
+    I've [31malso[0m[32mnow[0m read [31mStandard Rules by Graham Nelson[0m[32myour source can't text[0m, which is [31m4256[0m[32m1[0m9 words long.
+Discrepancy at line 5:
+    I've also read [31mEnglish Language[0m[32mStandard Rules[0m by Graham Nelson, which is [31m2288 words[0m[32m42569[0m long.
+Discrepancy at line 6:
+    [31mProblem__ PM_CalledInRepeat[0m[32mI've also read English Language by Graham Nelson, which is 2288 words long.[0m
+Discrepancy at line 7:
+    [31m  >--> You wrote 'repeat with R running through rooms (called domain)' (source[0m[32müber Problem__ PM_CalledInRepeat[0m
+Discrepancy at line 8:
+      [31m  text, line 4): but this tries to use '[0m[32m>--> You wrote 'repeat with R running through rooms [0m(called [31m...)' to give names to values[0m[32mdomain)' (source a\\b[0m
+Discrepancy at line 9:
+    [31m    arising in the course of working out what to repeat through, but this is[0m[32mc:\d Taken.[0m
+Discrepancy at line 10:
+        [31mnot allowed. (Sorry: it's too hard[0m[32mtext, line 4): but this tries any to use '(called ...)'[0m to g[31met right.)[0m[32mive names to values a\b\c[0m
+Discrepancy at line 11:
+    [31mInform 7 has finished: 49 centiseconds used.[0m[32m    not allowed. (Sorry: it's too hard to get right.)[0m
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform </span>7 build 6L48 has started.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I've now read your source <span class="insertion">can't </span>text, which is 19 words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+I've <span class="deletion">also</span><span class="insertion">now</span> read <span class="deletion">Standard Rules by Graham Nelson</span><span class="insertion">your source can't text</span>, which is <span class="deletion">4256</span><span class="insertion">1</span>9 words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read <span class="deletion">English Language</span><span class="insertion">Standard Rules</span> by Graham Nelson, which is <span class="deletion">2288 words</span><span class="insertion">42569</span> long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_CalledInRepeat</span><span class="insertion">I've also read English Language by Graham Nelson, which is 2288 words long.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote 'repeat with R running through rooms (called domain)' (source</span><span class="insertion">über Problem__ PM_CalledInRepeat</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  text, line 4): but this tries to use '</span><span class="insertion">&gt;--&gt; You wrote 'repeat with R running through rooms </span>(called <span class="deletion">...)' to give names to values</span><span class="insertion">domain)' (source a\\b</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    arising in the course of working out what to repeat through, but this is</span><span class="insertion">c:\d Taken.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">not allowed. (Sorry: it's too hard</span><span class="insertion">text, line 4): but this tries any to use '(called ...)'</span> to g<span class="deletion">et right.)</span><span class="insertion">ive names to values a\b\c</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 49 centiseconds used.</span><span class="insertion">    not allowed. (Sorry: it's too hard to get right.)</span><br></p>
+</body>
+</html>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

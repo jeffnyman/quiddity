@@ -1,0 +1,346 @@
+--- text
+Discrepancy on turn 4 (reply to "s"):
+
+    Beach
+    A further sandy room.
+
+    <inserted:[5] n
+
+    Foreshore
+    This is the Foreshore.
+
+    You can see a bucket, a ball and a starfish here.
+
+    >Unexpected turn 5 (reply to "take all" not reply to "n"):
+bucket: Taken.
+ball: It bounces up to your hand.
+starfish: Taken.
+
+Unexpected turn 6 (reply to "s" not reply to "n"):
+
+Beach
+A further sandy room.
+
+Unexpected turn 7 (reply to "s" not reply to "n"):
+
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+Unexpected turn 8 (reply to "wait" not reply to "n"):
+Time passes.
+
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+Unexpected turn 9 (reply to "look" not reply to "n"):
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+Missing turn (reply to "n"):
+
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+Missing turn (reply to "take all"):
+bucket: Taken.
+ball: It bounces up to your hand.
+starfish: Taken.
+
+Missing turn (reply to "s"):
+
+Beach
+A further sandy room.
+
+Missing turn (reply to "s"):
+
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Foreshore
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+(Testing.)
+
+[end]
+[2] reply to "look" (format 4)
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+[end]
+[3] reply to "s" (format 4)
+
+Beach
+A further sandy room.
+
+[end]
+[4] reply to "n" (format 4)
+
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+[end]
+[5] reply to "s" (format 4)
+
+Beach
+A further sandy room.
+
+[5] n
+
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+[end]
+[6] reply to "take all" (format 4)
+bucket: Taken.
+ball: It bounces up to your hand.
+starfish: Taken.
+
+[end]
+[7] reply to "s" (format 4)
+
+Beach
+A further sandy room.
+
+[end]
+[8] reply to "s" (format 4)
+
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+[end]
+[9] reply to "wait" (format 4)
+Time passes.
+
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+[end]
+[10] reply to "look" (format 4)
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Foreshore
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+(Testing.)
+
+[end]
+[2] reply to "look" (format 4)
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+[end]
+[3] reply to "s" (format 4)
+
+Beach
+A further sandy room.
+
+[end]
+[4] reply to "n" (format 4)
+
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+[end]
+[5] reply to "s" (format 4)
+
+Beach
+A further sandy room.
+
+[end]
+[6] reply to "n" (format 4)
+
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+[end]
+[7] reply to "take all" (format 4)
+bucket: Taken.
+ball: It bounces up to your hand.
+starfish: Taken.
+
+[end]
+[8] reply to "s" (format 4)
+
+Beach
+A further sandy room.
+
+[end]
+[9] reply to "s" (format 4)
+
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+[end]
+[10] reply to "wait" (format 4)
+Time passes.
+
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+[end]
+[11] reply to "look" (format 4)
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+[end]
+--- colour
+Discrepancy on turn 4 (reply to "s"):
+
+    Beach
+    A further sandy room.
+
+    [32m[5] n
+
+    Foreshore
+    This is the Foreshore.
+
+    You can see a bucket, a ball and a starfish here.
+
+    [0mUnexpected turn 5 (reply to "take all" not reply to "n"):
+bucket: Taken.
+ball: It bounces up to your hand.
+starfish: Taken.
+
+Unexpected turn 6 (reply to "s" not reply to "n"):
+
+Beach
+A further sandy room.
+
+Unexpected turn 7 (reply to "s" not reply to "n"):
+
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+Unexpected turn 8 (reply to "wait" not reply to "n"):
+Time passes.
+
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+Unexpected turn 9 (reply to "look" not reply to "n"):
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+Missing turn (reply to "n"):
+
+Foreshore
+This is the Foreshore.
+
+You can see a bucket, a ball and a starfish here.
+
+Missing turn (reply to "take all"):
+bucket: Taken.
+ball: It bounces up to your hand.
+starfish: Taken.
+
+Missing turn (reply to "s"):
+
+Beach
+A further sandy room.
+
+Missing turn (reply to "s"):
+
+Sea
+The wave washes up to your feet.
+
+A crab scuttles by.
+
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 4 (reply to "s"):
+</p>
+<html>
+<body>
+<p class="node">
+<br>Beach<br>A further sandy room.<br><br><span class="insertion">[5] n<br><br>Foreshore<br>This is the Foreshore.<br><br>You can see a bucket, a ball and a starfish here.<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected turn 5 (reply to "take all" not reply to "n"):
+</p>
+<p class="node">bucket: Taken.<br>ball: It bounces up to your hand.<br>starfish: Taken.<br></p>
+<p class="skeinerror">Unexpected turn 6 (reply to "s" not reply to "n"):
+</p>
+<p class="node"><br>Beach<br>A further sandy room.<br></p>
+<p class="skeinerror">Unexpected turn 7 (reply to "s" not reply to "n"):
+</p>
+<p class="node"><br>Sea<br>The wave washes up to your feet.<br><br>A crab scuttles by.<br></p>
+<p class="skeinerror">Unexpected turn 8 (reply to "wait" not reply to "n"):
+</p>
+<p class="node">Time passes.<br><br>The wave washes up to your feet.<br><br>A crab scuttles by.<br></p>
+<p class="skeinerror">Unexpected turn 9 (reply to "look" not reply to "n"):
+</p>
+<p class="node">Sea<br>The wave washes up to your feet.<br><br>A crab scuttles by.<br></p>
+<p class="skeinerror">Missing turn (reply to "n"):
+</p>
+<p class="node"><br>Foreshore<br>This is the Foreshore.<br><br>You can see a bucket, a ball and a starfish here.<br></p>
+<p class="skeinerror">Missing turn (reply to "take all"):
+</p>
+<p class="node">bucket: Taken.<br>ball: It bounces up to your hand.<br>starfish: Taken.<br></p>
+<p class="skeinerror">Missing turn (reply to "s"):
+</p>
+<p class="node"><br>Beach<br>A further sandy room.<br></p>
+<p class="skeinerror">Missing turn (reply to "s"):
+</p>
+<p class="node"><br>Sea<br>The wave washes up to your feet.<br><br>A crab scuttles by.<br></p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

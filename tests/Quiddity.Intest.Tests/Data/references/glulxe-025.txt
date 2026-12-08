@@ -1,0 +1,148 @@
+--- text
+Unexpected turn 1 (reply to "123" not reply to "i"):
+𝑰nventory: nothing.
+
+Unexpected turn 2 (reply to "get all" not reply to "i"):
+ö: Taken.
+αβγδε: Taken.
+ბგ: Taken.
+笼: Taken.
+ꚢꛄ: Taken.
+𐊨: Taken.
+🜁: Taken.
+
+Discrepancy on turn 3 (reply to "i"):
+    𝑰nventory: <deleted:nothing><inserted:🜁, 𐊨, ꚢꛄ, 笼, ბგ, αβγδε and ö>.
+
+Missing turn (reply to "get all"):
+ö: Taken.
+αβγδε: Taken.
+ბგ: Taken.
+笼: Taken.
+ꚢꛄ: Taken.
+𐊨: Taken.
+🜁: Taken.
+
+Missing turn (reply to "i"):
+𝑰nventory: 🜁, 𐊨, ꚢꛄ, 笼, ბგ, αβγδε and ö.
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+You can see a ö, a αβγδε, a ბგ, a 笼, a ꚢꛄ, a 𐊨 and a 🜁 here.
+
+>(Testing.)
+
+[end]
+[2] reply to "123" (format 5)
+𝑰nventory: nothing.
+
+[end]
+[3] reply to "get all" (format 5)
+ö: Taken.
+αβγδε: Taken.
+ბგ: Taken.
+笼: Taken.
+ꚢꛄ: Taken.
+𐊨: Taken.
+🜁: Taken.
+
+[end]
+[4] reply to "i" (format 5)
+𝑰nventory: 🜁, 𐊨, ꚢꛄ, 笼, ბგ, αβγδε and ö.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+You can see a ö, a αβγδε, a ბგ, a 笼, a ꚢꛄ, a 𐊨 and a 🜁 here.
+
+>(Testing.)
+
+[end]
+[2] reply to "i" (format 5)
+𝑰nventory: nothing.
+
+[end]
+[3] reply to "get all" (format 5)
+ö: Taken.
+αβγδε: Taken.
+ბგ: Taken.
+笼: Taken.
+ꚢꛄ: Taken.
+𐊨: Taken.
+🜁: Taken.
+
+[end]
+[4] reply to "i" (format 5)
+𝑰nventory: 🜁, 𐊨, ꚢꛄ, 笼, ბგ, αβγδε and ö.
+
+[end]
+--- colour
+Unexpected turn 1 (reply to "123" not reply to "i"):
+𝑰nventory: nothing.
+
+Unexpected turn 2 (reply to "get all" not reply to "i"):
+ö: Taken.
+αβγδε: Taken.
+ბგ: Taken.
+笼: Taken.
+ꚢꛄ: Taken.
+𐊨: Taken.
+🜁: Taken.
+
+Discrepancy on turn 3 (reply to "i"):
+    𝑰nventory: [31mnothing[0m[32m🜁, 𐊨, ꚢꛄ, 笼, ბგ, αβγδε and ö[0m.
+
+Missing turn (reply to "get all"):
+ö: Taken.
+αβγδε: Taken.
+ბგ: Taken.
+笼: Taken.
+ꚢꛄ: Taken.
+𐊨: Taken.
+🜁: Taken.
+
+Missing turn (reply to "i"):
+𝑰nventory: 🜁, 𐊨, ꚢꛄ, 笼, ბგ, αβγδε and ö.
+
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected turn 1 (reply to "123" not reply to "i"):
+</p>
+<p class="node">𝑰nventory: nothing.<br></p>
+<p class="skeinerror">Unexpected turn 2 (reply to "get all" not reply to "i"):
+</p>
+<p class="node">ö: Taken.<br>αβγδε: Taken.<br>ბგ: Taken.<br>笼: Taken.<br>ꚢꛄ: Taken.<br>𐊨: Taken.<br>🜁: Taken.<br></p>
+<p class="skeinerror">Discrepancy on turn 3 (reply to "i"):
+</p>
+<html>
+<body>
+<p class="node">
+𝑰nventory: <span class="deletion">nothing</span><span class="insertion">🜁, 𐊨, ꚢꛄ, 笼, ბგ, αβγδε and ö</span>.<br><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "get all"):
+</p>
+<p class="node">ö: Taken.<br>αβγδε: Taken.<br>ბგ: Taken.<br>笼: Taken.<br>ꚢꛄ: Taken.<br>𐊨: Taken.<br>🜁: Taken.<br></p>
+<p class="skeinerror">Missing turn (reply to "i"):
+</p>
+<p class="node">𝑰nventory: 🜁, 𐊨, ꚢꛄ, 笼, ბგ, αβγδε and ö.<br></p>
+--- rv 1

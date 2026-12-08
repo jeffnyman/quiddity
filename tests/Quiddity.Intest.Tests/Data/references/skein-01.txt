@@ -1,0 +1,303 @@
+--- text
+Discrepancy on turn 0 (---------):
+    <deleted:[[[>
+    666
+    666
+
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    FFF
+
+    >>>>>>>>>
+Discrepancy on turn 1 (i):
+    <inserted:YYYYYYYYYYYYYYYYYYYYYYYYY
+    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+    >Discrepancy on turn 2 (tttttttttttttttttttttttttt):
+
+
+    """""""""""""""""""""
+    """""""""""""""""""""""
+    """""""""""""""""""
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+    <inserted:
+    RRRRRRRRRRR
+
+    >>>>>>>>>
+    >Discrepancy on turn 4 (tttttttttttttttttttttttttt):
+    666
+    666
+
+    WWWWWWW
+    AAAAAAAAAA<inserted:AAAAAAAAAAAA>
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    FFF
+    <deleted:üüüü>
+    >>>>>>>>>
+Discrepancy on turn 5 (i):
+
+
+
+    666
+    666
+
+    WWWWWWW
+    <deleted:ssssssssssssssssssssssssss><inserted:AAAAAAAAAAAAAAAAAAAAAA>
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    FFF
+
+    >>>>>>>>>
+--- rv 1
+--- actual
+[1] --------- (format 6)
+
+666
+666
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+FFF
+
+>>>>>>>>>
+[end]
+[2] i (format 6)
+YYYYYYYYYYYYYYYYYYYYYYYYY
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+[end]
+[3] tttttttttttttttttttttttttt (format 6)
+
+
+"""""""""""""""""""""
+"""""""""""""""""""""""
+"""""""""""""""""""
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+RRRRRRRRRRR
+
+>>>>>>>>>
+[end]
+[4] xxxxxx (format 6)
+666
+666
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+FFF
+
+>>>>>>>>>
+[end]
+[5] tttttttttttttttttttttttttt (format 6)
+666
+666
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+FFF
+
+>>>>>>>>>
+[end]
+[6] i (format 6)
+
+
+
+666
+666
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+FFF
+
+>>>>>>>>>
+[end]
+--- ideal
+[1] --------- (format 6)
+[[[
+666
+666
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+FFF
+
+>>>>>>>>>
+[end]
+[2] i (format 6)
+[end]
+[3] tttttttttttttttttttttttttt (format 6)
+
+
+"""""""""""""""""""""
+"""""""""""""""""""""""
+"""""""""""""""""""
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+[end]
+[4] xxxxxx (format 6)
+666
+666
+
+WWWWWWW
+AAAAAAAAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+FFF
+
+>>>>>>>>>
+[end]
+[5] tttttttttttttttttttttttttt (format 6)
+666
+666
+
+WWWWWWW
+AAAAAAAAAA
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+FFF
+üüüü
+>>>>>>>>>
+[end]
+[6] i (format 6)
+
+
+
+666
+666
+
+WWWWWWW
+ssssssssssssssssssssssssss
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+FFF
+
+>>>>>>>>>
+[end]
+--- colour
+Discrepancy on turn 0 (---------):
+    [31m[[[[0m
+    666
+    666
+
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    FFF
+
+    >>>>>>>>>
+Discrepancy on turn 1 (i):
+    [32mYYYYYYYYYYYYYYYYYYYYYYYYY
+    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+    [0mDiscrepancy on turn 2 (tttttttttttttttttttttttttt):
+
+
+    """""""""""""""""""""
+    """""""""""""""""""""""
+    """""""""""""""""""
+    WWWWWWW
+    AAAAAAAAAAAAAAAAAAAAAA
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+    [32m
+    RRRRRRRRRRR
+
+    >>>>>>>>>
+    [0mDiscrepancy on turn 4 (tttttttttttttttttttttttttt):
+    666
+    666
+
+    WWWWWWW
+    AAAAAAAAAA[32mAAAAAAAAAAAA[0m
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    FFF
+    [31müüüü[0m
+    >>>>>>>>>
+Discrepancy on turn 5 (i):
+
+
+
+    666
+    666
+
+    WWWWWWW
+    [31mssssssssssssssssssssssssss[0m[32mAAAAAAAAAAAAAAAAAAAAAA[0m
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+    FFF
+
+    >>>>>>>>>
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (---------):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">[[[</span><br>666<br>666<br><br>WWWWWWW<br>AAAAAAAAAAAAAAAAAAAAAA<br>RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR<br><br>FFF<br><br>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 1 (i):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">YYYYYYYYYYYYYYYYYYYYYYYYY<br>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn<br>GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG<br>GGGGGGGGGGGGGGGGGG<br>GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG<br>GGGGGGGGGGGGGGGGGG<br>GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG<br></span></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 2 (tttttttttttttttttttttttttt):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br>"""""""""""""""""""""<br>"""""""""""""""""""""""<br>"""""""""""""""""""<br>WWWWWWW<br>AAAAAAAAAAAAAAAAAAAAAA<br>RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR<br><span class="insertion"><br>RRRRRRRRRRR<br><br>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<br></span></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 4 (tttttttttttttttttttttttttt):
+</p>
+<html>
+<body>
+<p class="node">
+666<br>666<br><br>WWWWWWW<br>AAAAAAAAAA<span class="insertion">AAAAAAAAAAAA</span><br>RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR<br><br>FFF<br><span class="deletion">üüüü</span><br>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy on turn 5 (i):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br>666<br>666<br><br>WWWWWWW<br><span class="deletion">ssssssssssssssssssssssssss</span><span class="insertion">AAAAAAAAAAAAAAAAAAAAAA</span><br>RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR<br><br>FFF<br><br>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;<br></p>
+</body>
+</html>
+--- rv 1

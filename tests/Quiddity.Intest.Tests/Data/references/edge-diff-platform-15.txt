@@ -1,0 +1,20 @@
+--- edits 8
+--- text
+before<inserted:!>
+Release 1 / Serial number 1 / Inform 7 v1
+after <deleted:one><inserted:two>
+
+
+--- colour
+before[32m![0m
+Release 1 / Serial number 1 / Inform 7 v1
+after [31mone[0m[32mtwo[0m
+
+
+--- html
+<html>
+<body>
+<p class="node">
+before<span class="insertion">!</span><br>Release 1 / Serial number 1 / Inform 7 v1<br>after <span class="deletion">one</span><span class="insertion">two</span><br><br></p>
+</body>
+</html>

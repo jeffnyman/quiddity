@@ -19,6 +19,8 @@ python3 tools/gen-characters-unicode.py "../inweb/foundation-module/Chapter 4/Ch
 
 `ephemeris/capture-play.sh` records what the reference interpreters print when they play the stories of the compiler's test corpus, for `tests/Quiddity.Compiler.Tests/PlayCases.cs` (see the script for its arguments). `ephemeris/capture-example-play.sh` does the same for the examples of Inform's documentation, extracting and compiling each itself, for `ExamplePlayCases.cs`. `ephemeris/capture-terminal.sh` records the experiments behind `docs/ephemeris/terminal-output.md`, in `tests/Quiddity.Ephemeris.Tests/Data/terminal`.
 
+`intest/corpus.py` makes the corpus on which `src/Quiddity.Intest` is checked against intest: every playthrough and problem capture of the compiler's tests against its blessed ideal, mutations of those ideals, and Skein files (`tests/Quiddity.Intest.Tests/Data/cases.tsv`). `intest/capture.sh`, run in WSL beside the reference build, compiles `intest/probe.c` with intest's own tangled C and records what intest prints for each comparison in `Data/references`.
+
 The analysis tool for the module graph is `oracle/modgraph.cs`; see `docs/architecture/module-graph.md`.
 
 `upstream-changes.cs` lists what has changed upstream since the snapshot, and which of Quiddity's files port each changed section, as the first step of an update (see [docs/upstream-updates.md](../docs/upstream-updates.md)): `dotnet run tools/upstream-changes.cs -- --inform ../inform --inweb ../inweb --inform6 ../Inform6 --out changes.md`.

@@ -1,0 +1,56 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Place
+    "plot device of the overall plot" = plot device: prologue
+    <deleted:Welcome
+    An><inserted:elcome
+    n> Interactive Fiction
+    Release 1 / Serial number 150616 / Inform 7 build 6M34 (I6/v6.33 lib 6/12N) SD
+
+    Place
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Place
+"plot device of the overall plot" = plot device: prologue
+elcome
+n Interactive Fiction
+Release 1 / Serial number 150616 / Inform 7 build 6M34 (I6/v6.33 lib 6/12N) SD
+
+Place
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Place
+"plot device of the overall plot" = plot device: prologue
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150616 / Inform 7 build 6M34 (I6/v6.33 lib 6/12N) SD
+
+Place
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Place
+    "plot device of the overall plot" = plot device: prologue
+    [31mWelcome
+    An[0m[32melcome
+    n[0m Interactive Fiction
+    Release 1 / Serial number 150616 / Inform 7 build 6M34 (I6/v6.33 lib 6/12N) SD
+
+    Place
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Place<br>"plot device of the overall plot" = plot device: prologue<br><span class="deletion">Welcome<br>An</span><span class="insertion">elcome<br>n</span> Interactive Fiction<br>Release 1 / Serial number 150616 / Inform 7 build 6M34 (I6/v6.33 lib 6/12N) SD<br><br>Place<br><br></p>
+</body>
+</html>
+--- rv 1

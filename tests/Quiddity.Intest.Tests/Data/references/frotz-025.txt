@@ -1,0 +1,80 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Formless Void
+    Welcome
+    An Interactive Fiction
+    <deleted:Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    >
+    Formless Void
+    This is where I do dangerous coding.
+
+    (Testing.)<inserted:
+
+    You jump to the maximum safe height of 28'06".>
+
+Missing turn (reply to "jump"):
+You jump to the maximum safe height of 28'06".
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Formless Void
+Welcome
+An Interactive Fiction
+
+Formless Void
+This is where I do dangerous coding.
+
+(Testing.)
+
+You jump to the maximum safe height of 28'06".
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Formless Void
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Formless Void
+This is where I do dangerous coding.
+
+(Testing.)
+
+[end]
+[2] reply to "jump" (format 4)
+You jump to the maximum safe height of 28'06".
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Formless Void
+    Welcome
+    An Interactive Fiction
+    [31mRelease 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [0m
+    Formless Void
+    This is where I do dangerous coding.
+
+    (Testing.)[32m
+
+    You jump to the maximum safe height of 28'06".[0m
+
+Missing turn (reply to "jump"):
+You jump to the maximum safe height of 28'06".
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Formless Void<br>Welcome<br>An Interactive Fiction<br><span class="deletion">Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br></span><br>Formless Void<br>This is where I do dangerous coding.<br><br>(Testing.)<span class="insertion"><br><br>You jump to the maximum safe height of 28'06".</span><br><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "jump"):
+</p>
+<p class="node">You jump to the maximum safe height of 28'06".<br></p>
+--- rv 1

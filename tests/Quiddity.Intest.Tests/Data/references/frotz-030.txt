@@ -1,0 +1,77 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    The pots are: a red pot and a blue pot.
+    The blank pots are: a blue pot.
+    Pot red pot has label Poison.
+    Pot blue pot has label .
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    <inserted:
+    >Home
+    You can see a red pot and a blue pot here.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+The pots are: a red pot and a blue pot.
+The blank pots are: a blue pot.
+Pot red pot has label Poison.
+Pot blue pot has label .
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+
+Home
+You can see a red pot and a blue pot here.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+The pots are: a red pot and a blue pot.
+The blank pots are: a blue pot.
+Pot red pot has label Poison.
+Pot blue pot has label .
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+You can see a red pot and a blue pot here.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    The pots are: a red pot and a blue pot.
+    The blank pots are: a blue pot.
+    Pot red pot has label Poison.
+    Pot blue pot has label .
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    [32m
+    [0mHome
+    You can see a red pot and a blue pot here.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br>The pots are: a red pot and a blue pot.<br>The blank pots are: a blue pot.<br>Pot red pot has label Poison.<br>Pot blue pot has label .<br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br><span class="insertion"><br></span>Home<br>You can see a red pot and a blue pot here.<br><br></p>
+</body>
+</html>
+--- rv 1

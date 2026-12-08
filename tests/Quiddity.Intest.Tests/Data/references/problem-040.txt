@@ -1,0 +1,40 @@
+--- text
+Unexpected problem 1 (lamp PM_CantAssertNonKind not PM_CantAssertNonKind):
+  >--> You wrote 'There is a banana which is something which is not a door' (source
+    text, line 3): but that seems to say what kind something doesn't have,
+    which is too vague. You must say what kind it does have.
+Missing problem (PM_CantAssertNonKind):
+  >--> You wrote 'There is a banana which is something which is not a door' (source
+    text, line 3): but that seems to say what kind something doesn't have,
+    which is too vague. You must say what kind it does have.
+--- rv 1
+--- actual
+[1] lamp PM_CantAssertNonKind (format 1)
+  >--> You wrote 'There is a banana which is something which is not a door' (source
+    text, line 3): but that seems to say what kind something doesn't have,
+    which is too vague. You must say what kind it does have.
+[end]
+--- ideal
+[1] PM_CantAssertNonKind (format 1)
+  >--> You wrote 'There is a banana which is something which is not a door' (source
+    text, line 3): but that seems to say what kind something doesn't have,
+    which is too vague. You must say what kind it does have.
+[end]
+--- colour
+Unexpected problem 1 (lamp PM_CantAssertNonKind not PM_CantAssertNonKind):
+  >--> You wrote 'There is a banana which is something which is not a door' (source
+    text, line 3): but that seems to say what kind something doesn't have,
+    which is too vague. You must say what kind it does have.
+Missing problem (PM_CantAssertNonKind):
+  >--> You wrote 'There is a banana which is something which is not a door' (source
+    text, line 3): but that seems to say what kind something doesn't have,
+    which is too vague. You must say what kind it does have.
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected problem 1 (lamp PM_CantAssertNonKind not PM_CantAssertNonKind):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'There is a banana which is something which is not a door' (source<br>    text, line 3): but that seems to say what kind something doesn't have,<br>    which is too vague. You must say what kind it does have.</p>
+<p class="skeinerror">Missing problem (PM_CantAssertNonKind):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'There is a banana which is something which is not a door' (source<br>    text, line 3): but that seems to say what kind something doesn't have,<br>    which is too vague. You must say what kind it does have.</p>
+--- rv 1

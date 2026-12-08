@@ -1,0 +1,143 @@
+--- text
+Discrepancy at line 3:
+    I<deleted:'ve now read your source text, which is 14 words long><inserted:nform 7 build 6L26 has started>.
+Discrepancy at line 4:
+    <deleted:Problem__ PM_UnexpectedSemicolon><inserted:I've now read your source text, which is 14 words>
+Missing line 5:
+  >--> The text 'Refrigtop is a room' (source text, line 3) is followed by a
+Missing line 6:
+    semicolon ';', which only makes sense to me inside a rule or phrase (where
+Missing line 7:
+    there's a heading, then a colon, then a list of instructions divided by
+Missing line 8:
+    semicolons). Perhaps you want a full stop '.' instead?
+Missing line 9:
+Problem__ PM_UnexpectedSemicolon
+Missing line 10:
+  >--> The text '"f"' (source text, line 3) is followed by a semicolon ';',
+Missing line 11:
+    which only makes sense to me inside a rule or phrase (where there's a
+Missing line 12:
+    heading, then a colon, then a list of instructions divided by semicolons).
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[3] line 4 (format 7)
+I've now read your source text, which is 14 words
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 14 words long.
+[end]
+[3] line 4 (format 7)
+Problem__ PM_UnexpectedSemicolon
+[end]
+[4] line 5 (format 7)
+  >--> The text 'Refrigtop is a room' (source text, line 3) is followed by a
+[end]
+[5] line 6 (format 7)
+    semicolon ';', which only makes sense to me inside a rule or phrase (where
+[end]
+[6] line 7 (format 7)
+    there's a heading, then a colon, then a list of instructions divided by
+[end]
+[7] line 8 (format 7)
+    semicolons). Perhaps you want a full stop '.' instead?
+[end]
+[8] line 9 (format 7)
+Problem__ PM_UnexpectedSemicolon
+[end]
+[9] line 10 (format 7)
+  >--> The text '"f"' (source text, line 3) is followed by a semicolon ';',
+[end]
+[10] line 11 (format 7)
+    which only makes sense to me inside a rule or phrase (where there's a
+[end]
+[11] line 12 (format 7)
+    heading, then a colon, then a list of instructions divided by semicolons).
+[end]
+[12] line 13 (format 7)
+    Perhaps you want a full stop '.' instead?
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished: 3 centiseconds used.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 3:
+    I[31m've now read your source text, which is 14 words long[0m[32mnform 7 build 6L26 has started[0m.
+Discrepancy at line 4:
+    [31mProblem__ PM_UnexpectedSemicolon[0m[32mI've now read your source text, which is 14 words[0m
+Missing line 5:
+  >--> The text 'Refrigtop is a room' (source text, line 3) is followed by a
+Missing line 6:
+    semicolon ';', which only makes sense to me inside a rule or phrase (where
+Missing line 7:
+    there's a heading, then a colon, then a list of instructions divided by
+Missing line 8:
+    semicolons). Perhaps you want a full stop '.' instead?
+Missing line 9:
+Problem__ PM_UnexpectedSemicolon
+Missing line 10:
+  >--> The text '"f"' (source text, line 3) is followed by a semicolon ';',
+Missing line 11:
+    which only makes sense to me inside a rule or phrase (where there's a
+Missing line 12:
+    heading, then a colon, then a list of instructions divided by semicolons).
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I<span class="deletion">'ve now read your source text, which is 14 words long</span><span class="insertion">nform 7 build 6L26 has started</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_UnexpectedSemicolon</span><span class="insertion">I've now read your source text, which is 14 words</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 5:
+</p>
+<p class="node">  &gt;--&gt; The text 'Refrigtop is a room' (source text, line 3) is followed by a</p>
+<p class="skeinerror">Missing line 6:
+</p>
+<p class="node">    semicolon ';', which only makes sense to me inside a rule or phrase (where</p>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">    there's a heading, then a colon, then a list of instructions divided by</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">    semicolons). Perhaps you want a full stop '.' instead?</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">Problem__ PM_UnexpectedSemicolon</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">  &gt;--&gt; The text '"f"' (source text, line 3) is followed by a semicolon ';',</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">    which only makes sense to me inside a rule or phrase (where there's a</p>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node">    heading, then a colon, then a list of instructions divided by semicolons).</p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

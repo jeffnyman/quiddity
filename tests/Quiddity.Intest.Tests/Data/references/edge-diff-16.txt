@@ -1,0 +1,14 @@
+--- edits 10
+--- text
+The quick <deleted:brown><inserted:red> fox <deleted:jumps><inserted:leaps> over the lazy <deleted:dog><inserted:cat>.
+
+--- colour
+The quick [31mbrown[0m[32mred[0m fox [31mjumps[0m[32mleaps[0m over the lazy [31mdog[0m[32mcat[0m.
+
+--- html
+<html>
+<body>
+<p class="node">
+The quick <span class="deletion">brown</span><span class="insertion">red</span> fox <span class="deletion">jumps</span><span class="insertion">leaps</span> over the lazy <span class="deletion">dog</span><span class="insertion">cat</span>.<br></p>
+</body>
+</html>

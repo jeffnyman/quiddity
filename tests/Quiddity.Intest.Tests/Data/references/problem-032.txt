@@ -1,0 +1,36 @@
+--- text
+Discrepancy on problem 1 (PM_UnopenedSubstitution):
+      >--> You wrote 'say "foo the player] bar"' (source text, line 5): but the
+        text here uses a close square bracket ']', which closes a substitution in
+    <deleted:    the text, but never actually opened it, with a matching '['. (If you just
+        wanted a literal close square bracket, use '[close bracket]'.)
+    >--- rv 1
+--- actual
+[1] PM_UnopenedSubstitution (format 1)
+  >--> You wrote 'say "foo the player] bar"' (source text, line 5): but the
+    text here uses a close square bracket ']', which closes a substitution in
+[end]
+--- ideal
+[1] PM_UnopenedSubstitution (format 1)
+  >--> You wrote 'say "foo the player] bar"' (source text, line 5): but the
+    text here uses a close square bracket ']', which closes a substitution in
+    the text, but never actually opened it, with a matching '['. (If you just
+    wanted a literal close square bracket, use '[close bracket]'.)
+[end]
+--- colour
+Discrepancy on problem 1 (PM_UnopenedSubstitution):
+      >--> You wrote 'say "foo the player] bar"' (source text, line 5): but the
+        text here uses a close square bracket ']', which closes a substitution in
+    [31m    the text, but never actually opened it, with a matching '['. (If you just
+        wanted a literal close square bracket, use '[close bracket]'.)
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_UnopenedSubstitution):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'say "foo the player] bar"' (source text, line 5): but the<br>    text here uses a close square bracket ']', which closes a substitution in<br><span class="deletion">    the text, but never actually opened it, with a matching '['. (If you just<br>    wanted a literal close square bracket, use '[close bracket]'.)<br></span></p>
+</body>
+</html>
+--- rv 1

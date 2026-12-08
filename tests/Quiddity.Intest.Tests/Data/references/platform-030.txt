@@ -1,0 +1,174 @@
+--- text
+Discrepancy at line 7:
+    <deleted:  >--> You wrote 'A container is a kind of supporter' (source text, line 2):><inserted:thing.>
+Discrepancy at line 8:
+      <deleted:  but '><inserted:>--> You wrote 'A >container<deleted:' and '><inserted: is a kind of >supporter' <deleted:are not allowed to be kinds of each other,><inserted:(source text, line 2):>
+Discrepancy at line 9:
+        <deleted:because they're too fundamental to the way Inform models the physical><inserted:but 'container' and 'supporter' are not allowed to be kinds of each other,>
+Discrepancy at line 10:
+        <deleted:world. Both are kinds of 'thing', but><inserted:because> they<deleted: are different, and no object is><inserted:'re too fundamental to the way Inform models the physical>
+Discrepancy at line 11:
+        <deleted:allowed to belong to both at once.><inserted:world. Both are kinds of 'thing', but they are different, and no object is>
+Discrepancy at line 12:
+    <deleted:Inform 7 has finished: 27 centiseconds used><inserted:    allowed to belong to both at once>.
+Discrepancy at line 13:
+    <inserted:Inform 7 has finished: 27 centiseconds used.>
+Extra line 14:
+the 
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6M41 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 22 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42472 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_ContainerAdrift
+[end]
+[6] line 7 (format 7)
+thing.
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'A container is a kind of supporter' (source text, line 2):
+[end]
+[8] line 9 (format 7)
+    but 'container' and 'supporter' are not allowed to be kinds of each other,
+[end]
+[9] line 10 (format 7)
+    because they're too fundamental to the way Inform models the physical
+[end]
+[10] line 11 (format 7)
+    world. Both are kinds of 'thing', but they are different, and no object is
+[end]
+[11] line 12 (format 7)
+    allowed to belong to both at once.
+[end]
+[12] line 13 (format 7)
+Inform 7 has finished: 27 centiseconds used.
+[end]
+[13] line 14 (format 7)
+the 
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6M41 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 22 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42472 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_ContainerAdrift
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'A container is a kind of supporter' (source text, line 2):
+[end]
+[7] line 8 (format 7)
+    but 'container' and 'supporter' are not allowed to be kinds of each other,
+[end]
+[8] line 9 (format 7)
+    because they're too fundamental to the way Inform models the physical
+[end]
+[9] line 10 (format 7)
+    world. Both are kinds of 'thing', but they are different, and no object is
+[end]
+[10] line 11 (format 7)
+    allowed to belong to both at once.
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished: 27 centiseconds used.
+[end]
+[12] line 13 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 7:
+    [31m  >--> You wrote 'A container is a kind of supporter' (source text, line 2):[0m[32mthing.[0m
+Discrepancy at line 8:
+      [31m  but '[0m[32m>--> You wrote 'A [0mcontainer[31m' and '[0m[32m is a kind of [0msupporter' [31mare not allowed to be kinds of each other,[0m[32m(source text, line 2):[0m
+Discrepancy at line 9:
+        [31mbecause they're too fundamental to the way Inform models the physical[0m[32mbut 'container' and 'supporter' are not allowed to be kinds of each other,[0m
+Discrepancy at line 10:
+        [31mworld. Both are kinds of 'thing', but[0m[32mbecause[0m they[31m are different, and no object is[0m[32m're too fundamental to the way Inform models the physical[0m
+Discrepancy at line 11:
+        [31mallowed to belong to both at once.[0m[32mworld. Both are kinds of 'thing', but they are different, and no object is[0m
+Discrepancy at line 12:
+    [31mInform 7 has finished: 27 centiseconds used[0m[32m    allowed to belong to both at once[0m.
+Discrepancy at line 13:
+    [32mInform 7 has finished: 27 centiseconds used.[0m
+Extra line 14:
+the 
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote 'A container is a kind of supporter' (source text, line 2):</span><span class="insertion">thing.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  but '</span><span class="insertion">&gt;--&gt; You wrote 'A </span>container<span class="deletion">' and '</span><span class="insertion"> is a kind of </span>supporter' <span class="deletion">are not allowed to be kinds of each other,</span><span class="insertion">(source text, line 2):</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">because they're too fundamental to the way Inform models the physical</span><span class="insertion">but 'container' and 'supporter' are not allowed to be kinds of each other,</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">world. Both are kinds of 'thing', but</span><span class="insertion">because</span> they<span class="deletion"> are different, and no object is</span><span class="insertion">'re too fundamental to the way Inform models the physical</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">allowed to belong to both at once.</span><span class="insertion">world. Both are kinds of 'thing', but they are different, and no object is</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 27 centiseconds used</span><span class="insertion">    allowed to belong to both at once</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">Inform 7 has finished: 27 centiseconds used.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Extra line 14:
+</p>
+<p class="node">the </p>
+--- rv 1

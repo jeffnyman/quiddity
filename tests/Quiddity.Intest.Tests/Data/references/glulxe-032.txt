@@ -1,0 +1,77 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+    <deleted:
+    >x is 0.9093.
+    x is 1.41421.
+    x is 0.9093.
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Frog
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+x is 0.9093.
+x is 1.41421.
+x is 0.9093.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v9.9.9 / D
+
+Frog
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+x is 0.9093.
+x is 1.41421.
+x is 0.9093.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+Frog
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+    [31m
+    [0mx is 0.9093.
+    x is 1.41421.
+    x is 0.9093.
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Frog
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><span class="deletion"><br></span>x is 0.9093.<br>x is 1.41421.<br>x is 0.9093.<br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D<br><br>Frog<br><br></p>
+</body>
+</html>
+--- rv 1

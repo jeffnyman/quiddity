@@ -1,0 +1,46 @@
+--- text
+Discrepancy on problem 1 (PM_BadInferenceSubject):
+      >--> You wrote 'The carrying capacity of 10 is 5' (source text, line 3): but
+        this tries to <inserted:and >set a property for a value which can't have properties, and
+        that isn't allowed. For instance, 'The description of the Great Portal is
+        "It's open."' would be fine, if Great Portal were a room, but 'The
+        description of 6 is "Sixish."' would not, because the number 6 isn't
+        allowed to have properties.
+--- rv 1
+--- actual
+[1] PM_BadInferenceSubject (format 1)
+  >--> You wrote 'The carrying capacity of 10 is 5' (source text, line 3): but
+    this tries to and set a property for a value which can't have properties, and
+    that isn't allowed. For instance, 'The description of the Great Portal is
+    "It's open."' would be fine, if Great Portal were a room, but 'The
+    description of 6 is "Sixish."' would not, because the number 6 isn't
+    allowed to have properties.
+[end]
+--- ideal
+[1] PM_BadInferenceSubject (format 1)
+  >--> You wrote 'The carrying capacity of 10 is 5' (source text, line 3): but
+    this tries to set a property for a value which can't have properties, and
+    that isn't allowed. For instance, 'The description of the Great Portal is
+    "It's open."' would be fine, if Great Portal were a room, but 'The
+    description of 6 is "Sixish."' would not, because the number 6 isn't
+    allowed to have properties.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_BadInferenceSubject):
+      >--> You wrote 'The carrying capacity of 10 is 5' (source text, line 3): but
+        this tries to [32mand [0mset a property for a value which can't have properties, and
+        that isn't allowed. For instance, 'The description of the Great Portal is
+        "It's open."' would be fine, if Great Portal were a room, but 'The
+        description of 6 is "Sixish."' would not, because the number 6 isn't
+        allowed to have properties.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_BadInferenceSubject):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'The carrying capacity of 10 is 5' (source text, line 3): but<br>    this tries to <span class="insertion">and </span>set a property for a value which can't have properties, and<br>    that isn't allowed. For instance, 'The description of the Great Portal is<br>    "It's open."' would be fine, if Great Portal were a room, but 'The<br>    description of 6 is "Sixish."' would not, because the number 6 isn't<br>    allowed to have properties.<br></p>
+</body>
+</html>
+--- rv 1

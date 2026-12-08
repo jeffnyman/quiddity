@@ -1,0 +1,73 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    Welcome
+    <inserted:rth such
+    >An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+    You can see a dark stairway here.
+
+    (Testing.)
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+Welcome
+rth such
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+You can see a dark stairway here.
+
+(Testing.)
+
+[end]
+[2] reply to "x stairway" (format 4)
+Looks like any other open door.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+You can see a dark stairway here.
+
+(Testing.)
+
+[end]
+[2] reply to "x stairway" (format 4)
+Looks like any other open door.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    Welcome
+    [32mrth such
+    [0mAn Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Home
+    You can see a dark stairway here.
+
+    (Testing.)
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br>Welcome<br><span class="insertion">rth such<br></span>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Home<br>You can see a dark stairway here.<br><br>(Testing.)<br><br></p>
+</body>
+</html>
+--- rv 1

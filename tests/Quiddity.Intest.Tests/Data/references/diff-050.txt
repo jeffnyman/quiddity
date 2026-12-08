@@ -1,0 +1,34 @@
+--- edits 5
+--- text
+Inform 7 v10.2.0 <deleted:has >started.
+I've now read your source text, which is 42 words long.
+I've also read Basic Inform by Graham Nelson, which is 7772 words long.
+I've also read English<inserted: the> Language by Graham Nelson, which is 2330 words long.
+I've also read Standard Rules by Graham Nelson, which is 34310 words long.
+Problem__ PM_BackdoorInternalFileCreation
+  >--> You wrote 'Outdoors tags internal data file of Glaciers' (source text, line 8):
+    but this is not the way to create a new internal file, which should be done
+    with a special 'The internal data file ... is called ...' sentence.
+Inform 7 has finished.
+
+
+--- colour
+Inform 7 v10.2.0 [31mhas [0mstarted.
+I've now read your source text, which is 42 words long.
+I've also read Basic Inform by Graham Nelson, which is 7772 words long.
+I've also read English[32m the[0m Language by Graham Nelson, which is 2330 words long.
+I've also read Standard Rules by Graham Nelson, which is 34310 words long.
+Problem__ PM_BackdoorInternalFileCreation
+  >--> You wrote 'Outdoors tags internal data file of Glaciers' (source text, line 8):
+    but this is not the way to create a new internal file, which should be done
+    with a special 'The internal data file ... is called ...' sentence.
+Inform 7 has finished.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.2.0 <span class="deletion">has </span>started.<br>I've now read your source text, which is 42 words long.<br>I've also read Basic Inform by Graham Nelson, which is 7772 words long.<br>I've also read English<span class="insertion"> the</span> Language by Graham Nelson, which is 2330 words long.<br>I've also read Standard Rules by Graham Nelson, which is 34310 words long.<br>Problem__ PM_BackdoorInternalFileCreation<br>  &gt;--&gt; You wrote 'Outdoors tags internal data file of Glaciers' (source text, line 8):<br>    but this is not the way to create a new internal file, which should be done<br>    with a special 'The internal data file ... is called ...' sentence.<br>Inform 7 has finished.<br><br></p>
+</body>
+</html>

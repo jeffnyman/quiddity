@@ -364,4 +364,37 @@ describe("The Quiddity extension", () => {
     assert.match(file, /&gt;\[2\] i\nYou are carrying:/);
     assert.doesNotMatch(file, /<command xml:space="preserve">take ball</);
   });
+
+  it("compares transcripts and replies as intest does", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    const expected =
+      "(Testing.)\n\n>[1] take ball\nTaken.\n\n>[2] i\nYou are carrying:\n  a ball\n\n>";
+    assert.deepStrictEqual(await api.matchTranscript(expected, expected), {
+      matches: true,
+      report: "",
+    });
+    const changed = expected.replace("a ball", "a red ball");
+    const match = await api.matchTranscript(changed, expected);
+    assert.strictEqual(match?.matches, false);
+    assert.strictEqual(
+      match?.report,
+      'Discrepancy on turn 2 (reply to "i"):\n' +
+        "    You are carrying:\n      a <inserted:red >ball\n\n    >\n",
+    );
+
+    const project = path.join(scratch, "Steps.inform");
+    const node = api.skein(project).skein.root.children[0];
+    node.expected = "You can see a ball here.\n\n>";
+    node.result = "You can see a brass ball here.\n\n>";
+    assert.deepStrictEqual(await api.differencesOf(node), [
+      { kind: "same", text: "You can see a " },
+      { kind: "added", text: "brass " },
+      // Compared as the node's status compares, without the prompt and white space
+      { kind: "same", text: "ball here." },
+    ]);
+    node.expected = node.result;
+    assert.deepStrictEqual(await api.differencesOf(node), []);
+  });
 });

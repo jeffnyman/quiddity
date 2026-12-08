@@ -1,0 +1,72 @@
+--- text
+Discrepancy on turn 1 (reply to "touch me"):
+    Touching something
+    Touching
+    Touching or pushing
+    <inserted:]  >Not looking or eating
+    Not looking
+    You achieve nothing by this.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Test Room
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Test Room
+
+(Testing.)
+
+[end]
+[2] reply to "touch me" (format 4)
+Touching something
+Touching
+Touching or pushing
+]  Not looking or eating
+Not looking
+You achieve nothing by this.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Test Room
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Test Room
+
+(Testing.)
+
+[end]
+[2] reply to "touch me" (format 4)
+Touching something
+Touching
+Touching or pushing
+Not looking or eating
+Not looking
+You achieve nothing by this.
+
+[end]
+--- colour
+Discrepancy on turn 1 (reply to "touch me"):
+    Touching something
+    Touching
+    Touching or pushing
+    [32m]  [0mNot looking or eating
+    Not looking
+    You achieve nothing by this.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 1 (reply to "touch me"):
+</p>
+<html>
+<body>
+<p class="node">
+Touching something<br>Touching<br>Touching or pushing<br><span class="insertion">]  </span>Not looking or eating<br>Not looking<br>You achieve nothing by this.<br><br></p>
+</body>
+</html>
+--- rv 1

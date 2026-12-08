@@ -1,0 +1,34 @@
+--- edits 3
+--- text
+Inform 7 build 6L26 has started.
+I've now read your source text, which is 65 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_BadConstantListEntry
+  >--> The constant list 'father-of relation, asdfadfaf' (source text, line 10)
+    contains an entry 'asdfadfaf' which isn't any form of constant I'm able to
+    read.Note that lists have to be written with spaces after commas, so I
+    like '{2, 4}' but not '{2,4}', for instance.
+Inform 7 has finished: 55 centiseconds <inserted:north >used.
+
+
+--- colour
+Inform 7 build 6L26 has started.
+I've now read your source text, which is 65 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_BadConstantListEntry
+  >--> The constant list 'father-of relation, asdfadfaf' (source text, line 10)
+    contains an entry 'asdfadfaf' which isn't any form of constant I'm able to
+    read.Note that lists have to be written with spaces after commas, so I
+    like '{2, 4}' but not '{2,4}', for instance.
+Inform 7 has finished: 55 centiseconds [32mnorth [0mused.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 has started.<br>I've now read your source text, which is 65 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42597 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br>Problem__ PM_BadConstantListEntry<br>  &gt;--&gt; The constant list 'father-of relation, asdfadfaf' (source text, line 10)<br>    contains an entry 'asdfadfaf' which isn't any form of constant I'm able to<br>    read.Note that lists have to be written with spaces after commas, so I<br>    like '{2, 4}' but not '{2,4}', for instance.<br>Inform 7 has finished: 55 centiseconds <span class="insertion">north </span>used.<br><br></p>
+</body>
+</html>

@@ -18,7 +18,12 @@ import {
   registerExtensions,
 } from "./extensions/viewer";
 import { registerIndex } from "./index/viewer";
-import { playAll, projectSkein, registerSkein } from "./skein/view";
+import {
+  differencesOf,
+  playAll,
+  projectSkein,
+  registerSkein,
+} from "./skein/view";
 import { Player, play, playStoryFile, registerPlayer } from "./play/player";
 import {
   onServerRunning,
@@ -27,6 +32,7 @@ import {
 } from "./server/client";
 import {
   TestsResult,
+  matchTranscript,
   registerTesting,
   runProjectTests,
 } from "./testing/controller";
@@ -60,6 +66,10 @@ export interface QuiddityApi {
   skein(project: string): ReturnType<typeof projectSkein>;
   /** Play every thread of a project's Skein again. */
   playAll(project: string): ReturnType<typeof playAll>;
+  /** Compare a test's transcript with what is expected of it, as intest does. */
+  matchTranscript: typeof matchTranscript;
+  /** How a Skein node's latest reply differs from what is expected of it. */
+  differencesOf: typeof differencesOf;
 }
 
 export function activate(context: vscode.ExtensionContext): QuiddityApi {
@@ -107,6 +117,8 @@ export function activate(context: vscode.ExtensionContext): QuiddityApi {
       play(context, vscode.Uri.file(project), commands),
     skein: projectSkein,
     playAll,
+    matchTranscript,
+    differencesOf,
   };
 }
 

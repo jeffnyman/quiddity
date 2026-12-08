@@ -1,0 +1,86 @@
+--- text
+Discrepancy at line 2:
+    Inform 7 build <deleted:6L26 >has started.
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 11 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_AdjectiveIsObject
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'Lighted is the Winter Palace' (source text, line 3): but that
+[end]
+[7] line 8 (format 7)
+    seems to say that an adjective is a noun, like saying 'Open are the doubled
+[end]
+[8] line 9 (format 7)
+    doors': which I'm picky about, preferring it written the other way about
+[end]
+[9] line 10 (format 7)
+    ('The doubled doors are open'). Less poetic, but clearer style.
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 16 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 11 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_AdjectiveIsObject
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'Lighted is the Winter Palace' (source text, line 3): but that
+[end]
+[7] line 8 (format 7)
+    seems to say that an adjective is a noun, like saying 'Open are the doubled
+[end]
+[8] line 9 (format 7)
+    doors': which I'm picky about, preferring it written the other way about
+[end]
+[9] line 10 (format 7)
+    ('The doubled doors are open'). Less poetic, but clearer style.
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 16 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    Inform 7 build [31m6L26 [0mhas started.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 7 build <span class="deletion">6L26 </span>has started.<br></p>
+</body>
+</html>
+--- rv 1

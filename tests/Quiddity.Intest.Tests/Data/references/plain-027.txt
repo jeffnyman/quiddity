@@ -1,0 +1,104 @@
+--- text
+Discrepancy at line 13:
+        details]'.<inserted: x//y>
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 39 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7691 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32130 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_SayOverComplex
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'say "[first time][first time][first tim [...]
+[end]
+[8] line 9 (format 7)
+    ly][only][only][only][only][only]."' (source text, line 3): but this is too
+[end]
+[9] line 10 (format 7)
+    complex a text substitution, and needs to be simplified. You might find it
+[end]
+[10] line 11 (format 7)
+    helpful to define a new text substitution of your own ('To say fiddly
+[end]
+[11] line 12 (format 7)
+    details: ...') and then use it in this text by including the '[fiddly
+[end]
+[12] line 13 (format 7)
+    details]'. x//y
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 39 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7691 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32130 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_SayOverComplex
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'say "[first time][first time][first tim [...]
+[end]
+[8] line 9 (format 7)
+    ly][only][only][only][only][only]."' (source text, line 3): but this is too
+[end]
+[9] line 10 (format 7)
+    complex a text substitution, and needs to be simplified. You might find it
+[end]
+[10] line 11 (format 7)
+    helpful to define a new text substitution of your own ('To say fiddly
+[end]
+[11] line 12 (format 7)
+    details: ...') and then use it in this text by including the '[fiddly
+[end]
+[12] line 13 (format 7)
+    details]'.
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 13:
+        details]'.[32m x//y[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+    details]'.<span class="insertion"> x//y</span><br></p>
+</body>
+</html>
+--- rv 1

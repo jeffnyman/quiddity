@@ -1,0 +1,97 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Heart of the Sun
+    People...
+    There's yourself.
+    Things...
+    There's yourself.
+    There's fish.
+    There's fowl.
+    Colours...
+    There's red.
+    There's blue.
+    There's purple.
+
+    Welcome
+    An Interactive Fiction
+    <deleted:Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    >
+    Heart of the Sun
+    You can see a fish and a fowl here.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Heart of the Sun
+People...
+There's yourself.
+Things...
+There's yourself.
+There's fish.
+There's fowl.
+Colours...
+There's red.
+There's blue.
+There's purple.
+
+Welcome
+An Interactive Fiction
+
+Heart of the Sun
+You can see a fish and a fowl here.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Heart of the Sun
+People...
+There's yourself.
+Things...
+There's yourself.
+There's fish.
+There's fowl.
+Colours...
+There's red.
+There's blue.
+There's purple.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Heart of the Sun
+You can see a fish and a fowl here.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Heart of the Sun
+    People...
+    There's yourself.
+    Things...
+    There's yourself.
+    There's fish.
+    There's fowl.
+    Colours...
+    There's red.
+    There's blue.
+    There's purple.
+
+    Welcome
+    An Interactive Fiction
+    [31mRelease 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [0m
+    Heart of the Sun
+    You can see a fish and a fowl here.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Heart of the Sun<br>People...<br>There's yourself.<br>Things...<br>There's yourself.<br>There's fish.<br>There's fowl.<br>Colours...<br>There's red.<br>There's blue.<br>There's purple.<br><br>Welcome<br>An Interactive Fiction<br><span class="deletion">Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br></span><br>Heart of the Sun<br>You can see a fish and a fowl here.<br><br></p>
+</body>
+</html>
+--- rv 1

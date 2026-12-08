@@ -1,0 +1,193 @@
+--- text
+Discrepancy at line 3:
+    I<deleted:'ve now read your source text, which is 10 words long><inserted:nform 7 build 6M39 has started>.
+Discrepancy at line 4:
+    I've <deleted:also><inserted:now> read <deleted:Standard Rules by Graham Nelson><inserted:your source text>, which is <deleted:42506><inserted:10> words long.
+Discrepancy at line 5:
+    I've also read <deleted:English Language><inserted:Standard Rules> by Graham Nelson, which is <deleted:2288><inserted:42506> words long.
+Discrepancy at line 6:
+    <deleted:Problem__ PM_DuplicateColumnName><inserted:I've also read English Language by Graham Nelson, which is 2288 words long.>
+Discrepancy at line 7:
+    <deleted:  >--> In 'Table 1' (source text, line 3), the column name bar cannot be used,><inserted:I've also read English Language by Graham Nelson, which is 2288 words long.>
+Discrepancy at line 8:
+    <deleted:    because there's already a column of the same name. (You can't have two><inserted:Problem__ PM_DuplicateColumnName>
+Discrepancy at line 9:
+      <deleted: ><inserted:>--> In 'Table 1' (source text, line 3), the> colu<deleted:mns with the same><inserted:mn> name <deleted:in the same table.)><inserted:bar cannot be used,>
+Discrepancy at line 10:
+    <deleted:Inform 7 has finished: 23 centiseconds used.><inserted:    because there's already a column of the same name. (You can't have two>
+Discrepancy at line 11:
+    <inserted:    columns with the same nyme in the same table.)>
+Extra line 12:
+Inform 7 has finished: 23 centiseconds used.
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6M39 has started.
+[end]
+[2] line 3 (format 7)
+Inform 7 build 6M39 has started.
+[end]
+[3] line 4 (format 7)
+I've now read your source text, which is 10 words long.
+[end]
+[4] line 5 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42506 words long.
+[end]
+[5] line 6 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[6] line 7 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[7] line 8 (format 7)
+Problem__ PM_DuplicateColumnName
+[end]
+[8] line 9 (format 7)
+  >--> In 'Table 1' (source text, line 3), the column name bar cannot be used,
+[end]
+[9] line 10 (format 7)
+    because there's already a column of the same name. (You can't have two
+[end]
+[10] line 11 (format 7)
+    columns with the same nyme in the same table.)
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished: 23 centiseconds used.
+[end]
+[12] line 13 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6M39 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 10 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42506 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_DuplicateColumnName
+[end]
+[6] line 7 (format 7)
+  >--> In 'Table 1' (source text, line 3), the column name bar cannot be used,
+[end]
+[7] line 8 (format 7)
+    because there's already a column of the same name. (You can't have two
+[end]
+[8] line 9 (format 7)
+    columns with the same name in the same table.)
+[end]
+[9] line 10 (format 7)
+Inform 7 has finished: 23 centiseconds used.
+[end]
+[10] line 11 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 3:
+    I[31m've now read your source text, which is 10 words long[0m[32mnform 7 build 6M39 has started[0m.
+Discrepancy at line 4:
+    I've [31malso[0m[32mnow[0m read [31mStandard Rules by Graham Nelson[0m[32myour source text[0m, which is [31m42506[0m[32m10[0m words long.
+Discrepancy at line 5:
+    I've also read [31mEnglish Language[0m[32mStandard Rules[0m by Graham Nelson, which is [31m2288[0m[32m42506[0m words long.
+Discrepancy at line 6:
+    [31mProblem__ PM_DuplicateColumnName[0m[32mI've also read English Language by Graham Nelson, which is 2288 words long.[0m
+Discrepancy at line 7:
+    [31m  >--> In 'Table 1' (source text, line 3), the column name bar cannot be used,[0m[32mI've also read English Language by Graham Nelson, which is 2288 words long.[0m
+Discrepancy at line 8:
+    [31m    because there's already a column of the same name. (You can't have two[0m[32mProblem__ PM_DuplicateColumnName[0m
+Discrepancy at line 9:
+      [31m [0m[32m>--> In 'Table 1' (source text, line 3), the[0m colu[31mmns with the same[0m[32mmn[0m name [31min the same table.)[0m[32mbar cannot be used,[0m
+Discrepancy at line 10:
+    [31mInform 7 has finished: 23 centiseconds used.[0m[32m    because there's already a column of the same name. (You can't have two[0m
+Discrepancy at line 11:
+    [32m    columns with the same nyme in the same table.)[0m
+Extra line 12:
+Inform 7 has finished: 23 centiseconds used.
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I<span class="deletion">'ve now read your source text, which is 10 words long</span><span class="insertion">nform 7 build 6M39 has started</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+I've <span class="deletion">also</span><span class="insertion">now</span> read <span class="deletion">Standard Rules by Graham Nelson</span><span class="insertion">your source text</span>, which is <span class="deletion">42506</span><span class="insertion">10</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read <span class="deletion">English Language</span><span class="insertion">Standard Rules</span> by Graham Nelson, which is <span class="deletion">2288</span><span class="insertion">42506</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_DuplicateColumnName</span><span class="insertion">I've also read English Language by Graham Nelson, which is 2288 words long.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; In 'Table 1' (source text, line 3), the column name bar cannot be used,</span><span class="insertion">I've also read English Language by Graham Nelson, which is 2288 words long.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    because there's already a column of the same name. (You can't have two</span><span class="insertion">Problem__ PM_DuplicateColumnName</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion"> </span><span class="insertion">&gt;--&gt; In 'Table 1' (source text, line 3), the</span> colu<span class="deletion">mns with the same</span><span class="insertion">mn</span> name <span class="deletion">in the same table.)</span><span class="insertion">bar cannot be used,</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 23 centiseconds used.</span><span class="insertion">    because there's already a column of the same name. (You can't have two</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">    columns with the same nyme in the same table.)</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Extra line 12:
+</p>
+<p class="node">Inform 7 has finished: 23 centiseconds used.</p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

@@ -1,0 +1,46 @@
+--- edits 14
+--- text
+Inform 7 build 6L26 <deleted:has><inserted:123> started.
+I've now read your source text, which is 49 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.<inserted: a/b/c>
+I've also read English Language by Graham Nelson, which is 2288 words long.<inserted: a\\b>
+Problem__ PM_InstanceContradiction
+  >--> You wrote 'The Closet is cramped' (source text, line 5), but in another
+    sentence 'A room is always roomy' (source text, line 3): Closet therefore
+    has to have two contradictory states of the same property at once, which is
+    impossible. When a kind's definition says that something is 'always' true,
+    there is no way to override that for particular things of the kind.
+Problem__ PM_InstanceContradiction
+ <deleted: >>--> You wrote 'Green is drab' (source text, line<inserted: naïve> 8), but in another sentence
+    'A colour is always vivid' (source text, line 8): again, green therefore
+    has to have two contradictory states of the same property at once.<inserted:
+can't such >>
+Inform 7 has finished: 17 centiseconds used.
+
+
+--- colour
+Inform 7 build 6L26 [31mhas[0m[32m123[0m started.
+I've now read your source text, which is 49 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.[32m a/b/c[0m
+I've also read English Language by Graham Nelson, which is 2288 words long.[32m a\\b[0m
+Problem__ PM_InstanceContradiction
+  >--> You wrote 'The Closet is cramped' (source text, line 5), but in another
+    sentence 'A room is always roomy' (source text, line 3): Closet therefore
+    has to have two contradictory states of the same property at once, which is
+    impossible. When a kind's definition says that something is 'always' true,
+    there is no way to override that for particular things of the kind.
+Problem__ PM_InstanceContradiction
+ [31m [0m>--> You wrote 'Green is drab' (source text, line[32m naïve[0m 8), but in another sentence
+    'A colour is always vivid' (source text, line 8): again, green therefore
+    has to have two contradictory states of the same property at once.[32m
+can't such >[0m
+Inform 7 has finished: 17 centiseconds used.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 <span class="deletion">has</span><span class="insertion">123</span> started.<br>I've now read your source text, which is 49 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42597 words long.<span class="insertion"> a/b/c</span><br>I've also read English Language by Graham Nelson, which is 2288 words long.<span class="insertion"> a\\b</span><br>Problem__ PM_InstanceContradiction<br>  &gt;--&gt; You wrote 'The Closet is cramped' (source text, line 5), but in another<br>    sentence 'A room is always roomy' (source text, line 3): Closet therefore<br>    has to have two contradictory states of the same property at once, which is<br>    impossible. When a kind's definition says that something is 'always' true,<br>    there is no way to override that for particular things of the kind.<br>Problem__ PM_InstanceContradiction<br> <span class="deletion"> </span>&gt;--&gt; You wrote 'Green is drab' (source text, line<span class="insertion"> naïve</span> 8), but in another sentence<br>    'A colour is always vivid' (source text, line 8): again, green therefore<br>    has to have two contradictory states of the same property at once.<span class="insertion"><br>can't such &gt;</span><br>Inform 7 has finished: 17 centiseconds used.<br><br></p>
+</body>
+</html>

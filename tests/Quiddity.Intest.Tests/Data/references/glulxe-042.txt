@@ -1,0 +1,97 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    ""Pie!" as optional" = optional texts: Pie!
+    "Q" = optional real numbers: no value
+    "whether or not Q exists" = truth state: false
+    "Q" = optional real numbers: 3.14159
+    "whether or not Q exists" = truth state: true
+    "Q as value" = real number: 3.14159
+    "e as optional as value" = real number: 2.71828
+    "first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+    "first entry of L" = optional numbers: no value
+    <deleted:Welcome
+    >An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Reform Club
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159
+"whether or not Q exists" = truth state: true
+"Q as value" = real number: 3.14159
+"e as optional as value" = real number: 2.71828
+"first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+"first entry of L" = optional numbers: no value
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 D
+
+Reform Club
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159
+"whether or not Q exists" = truth state: true
+"Q as value" = real number: 3.14159
+"e as optional as value" = real number: 2.71828
+"first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+"first entry of L" = optional numbers: no value
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    ""Pie!" as optional" = optional texts: Pie!
+    "Q" = optional real numbers: no value
+    "whether or not Q exists" = truth state: false
+    "Q" = optional real numbers: 3.14159
+    "whether or not Q exists" = truth state: true
+    "Q as value" = real number: 3.14159
+    "e as optional as value" = real number: 2.71828
+    "first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+    "first entry of L" = optional numbers: no value
+    [31mWelcome
+    [0mAn Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Reform Club
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><br>""Pie!" as optional" = optional texts: Pie!<br>"Q" = optional real numbers: no value<br>"whether or not Q exists" = truth state: false<br>"Q" = optional real numbers: 3.14159<br>"whether or not Q exists" = truth state: true<br>"Q as value" = real number: 3.14159<br>"e as optional as value" = real number: 2.71828<br>"first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha<br>"first entry of L" = optional numbers: no value<br><span class="deletion">Welcome<br></span>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Reform Club<br><br></p>
+</body>
+</html>
+--- rv 1

@@ -1,0 +1,162 @@
+--- text
+Discrepancy at line 5:
+    <deleted:I've also read English Language by Graham Nelson, which is 2288 words long.><inserted:Problem__ PM_PluralOfQuoted>
+Discrepancy at line 6:
+    <deleted:Problem__ PM_PluralOfQuoted><inserted:  >--> You wrote 'The plural of "coin" is monies' (source text, line 5): but>
+Discrepancy at line 7:
+      <deleted:>--> You wrote 'The><inserted:  declares a> plural <deleted:of "coin" is monies' (source><inserted:for a phrase containing quoted> text, <deleted:line 5): but><inserted:which is forbidden.>
+Discrepancy at line 8:
+        <inserted:Sentences like this are supposed to >decla<deleted:res a><inserted:re> plural<deleted: for a phrase containing><inserted:s without> quot<deleted:ed text, which is forbidden.><inserted:ation>
+Discrepancy at line 9:
+        <deleted:Sentences like this are supposed to declare><inserted:marks: for instance, 'The> plur<deleted:als without quotation><inserted:al of attorney general is attorneys general.'>
+Discrepancy at line 10:
+    <deleted:    marks: for instance, 'The plural of attorney general is attorneys general.'><inserted:Inform 7 has finished: 13 centiseconds used.>
+Discrepancy at line 11:
+    <deleted:Inform 7 has finished: 13 centiseconds used><inserted:thing>.
+Missing line 12:
+
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 18 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+Problem__ PM_PluralOfQuoted
+[end]
+[5] line 6 (format 7)
+  >--> You wrote 'The plural of "coin" is monies' (source text, line 5): but
+[end]
+[6] line 7 (format 7)
+    declares a plural for a phrase containing quoted text, which is forbidden.
+[end]
+[7] line 8 (format 7)
+    Sentences like this are supposed to declare plurals without quotation
+[end]
+[8] line 9 (format 7)
+    marks: for instance, 'The plural of attorney general is attorneys general.'
+[end]
+[9] line 10 (format 7)
+Inform 7 has finished: 13 centiseconds used.
+[end]
+[10] line 11 (format 7)
+thing.
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 18 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_PluralOfQuoted
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The plural of "coin" is monies' (source text, line 5): but
+[end]
+[7] line 8 (format 7)
+    declares a plural for a phrase containing quoted text, which is forbidden.
+[end]
+[8] line 9 (format 7)
+    Sentences like this are supposed to declare plurals without quotation
+[end]
+[9] line 10 (format 7)
+    marks: for instance, 'The plural of attorney general is attorneys general.'
+[end]
+[10] line 11 (format 7)
+Inform 7 has finished: 13 centiseconds used.
+[end]
+[11] line 12 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 5:
+    [31mI've also read English Language by Graham Nelson, which is 2288 words long.[0m[32mProblem__ PM_PluralOfQuoted[0m
+Discrepancy at line 6:
+    [31mProblem__ PM_PluralOfQuoted[0m[32m  >--> You wrote 'The plural of "coin" is monies' (source text, line 5): but[0m
+Discrepancy at line 7:
+      [31m>--> You wrote 'The[0m[32m  declares a[0m plural [31mof "coin" is monies' (source[0m[32mfor a phrase containing quoted[0m text, [31mline 5): but[0m[32mwhich is forbidden.[0m
+Discrepancy at line 8:
+        [32mSentences like this are supposed to [0mdecla[31mres a[0m[32mre[0m plural[31m for a phrase containing[0m[32ms without[0m quot[31med text, which is forbidden.[0m[32mation[0m
+Discrepancy at line 9:
+        [31mSentences like this are supposed to declare[0m[32mmarks: for instance, 'The[0m plur[31mals without quotation[0m[32mal of attorney general is attorneys general.'[0m
+Discrepancy at line 10:
+    [31m    marks: for instance, 'The plural of attorney general is attorneys general.'[0m[32mInform 7 has finished: 13 centiseconds used.[0m
+Discrepancy at line 11:
+    [31mInform 7 has finished: 13 centiseconds used[0m[32mthing[0m.
+Missing line 12:
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">I've also read English Language by Graham Nelson, which is 2288 words long.</span><span class="insertion">Problem__ PM_PluralOfQuoted</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_PluralOfQuoted</span><span class="insertion">  &gt;--&gt; You wrote 'The plural of "coin" is monies' (source text, line 5): but</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">&gt;--&gt; You wrote 'The</span><span class="insertion">  declares a</span> plural <span class="deletion">of "coin" is monies' (source</span><span class="insertion">for a phrase containing quoted</span> text, <span class="deletion">line 5): but</span><span class="insertion">which is forbidden.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="insertion">Sentences like this are supposed to </span>decla<span class="deletion">res a</span><span class="insertion">re</span> plural<span class="deletion"> for a phrase containing</span><span class="insertion">s without</span> quot<span class="deletion">ed text, which is forbidden.</span><span class="insertion">ation</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">Sentences like this are supposed to declare</span><span class="insertion">marks: for instance, 'The</span> plur<span class="deletion">als without quotation</span><span class="insertion">al of attorney general is attorneys general.'</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    marks: for instance, 'The plural of attorney general is attorneys general.'</span><span class="insertion">Inform 7 has finished: 13 centiseconds used.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 has finished: 13 centiseconds used</span><span class="insertion">thing</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node"></p>
+--- rv 1

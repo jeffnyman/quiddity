@@ -1,0 +1,54 @@
+--- edits 2
+--- text
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 15 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10706 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35507 words long.
+<deleted:Problem__ PM_SeparateDeprecated
+  >--> You asked to release along with 'separate figures' (source text, line 1).
+    The old instruction 'Release along with separate figures', and similarly
+    'sounds', has now been withdrawn. The new way to do this is to 'Release
+    along with separated resources', which does both figures and sounds, and
+    also provides some conveniences to interpreter tools making use of the
+    released data.
+Problem__ PM_SeparateDeprecated
+  >--> You asked to release along with 'separate sounds' (source text, line 3).
+    The old instruction 'Release along with separate figures', and similarly
+    'sounds', has now been withdrawn. The new way to do this is to 'Release
+    along with separated resources', which does both figures and sounds, and
+    also provides some conveniences to interpreter tools making use of the
+    released data.
+Inform 7 has finished.
+
+>
+--- colour
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 15 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10706 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35507 words long.
+[31mProblem__ PM_SeparateDeprecated
+  >--> You asked to release along with 'separate figures' (source text, line 1).
+    The old instruction 'Release along with separate figures', and similarly
+    'sounds', has now been withdrawn. The new way to do this is to 'Release
+    along with separated resources', which does both figures and sounds, and
+    also provides some conveniences to interpreter tools making use of the
+    released data.
+Problem__ PM_SeparateDeprecated
+  >--> You asked to release along with 'separate sounds' (source text, line 3).
+    The old instruction 'Release along with separate figures', and similarly
+    'sounds', has now been withdrawn. The new way to do this is to 'Release
+    along with separated resources', which does both figures and sounds, and
+    also provides some conveniences to interpreter tools making use of the
+    released data.
+Inform 7 has finished.
+
+[0m
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.2.0 has started.<br>I've now read your source text, which is 15 words long.<br>I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10706 words long.<br>I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.<br>I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35507 words long.<br><span class="deletion">Problem__ PM_SeparateDeprecated<br>  &gt;--&gt; You asked to release along with 'separate figures' (source text, line 1).<br>    The old instruction 'Release along with separate figures', and similarly<br>    'sounds', has now been withdrawn. The new way to do this is to 'Release<br>    along with separated resources', which does both figures and sounds, and<br>    also provides some conveniences to interpreter tools making use of the<br>    released data.<br>Problem__ PM_SeparateDeprecated<br>  &gt;--&gt; You asked to release along with 'separate sounds' (source text, line 3).<br>    The old instruction 'Release along with separate figures', and similarly<br>    'sounds', has now been withdrawn. The new way to do this is to 'Release<br>    along with separated resources', which does both figures and sounds, and<br>    also provides some conveniences to interpreter tools making use of the<br>    released data.<br>Inform 7 has finished.<br><br></span></p>
+</body>
+</html>

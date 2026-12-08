@@ -1,0 +1,122 @@
+--- text
+Discrepancy at line 7:
+      >--> You wrote 'More than three people are in the Dining <deleted:Room'><inserted:can't> (source text, line 1):
+Discrepancy at line 15:
+    Inform 7 has finished: <deleted:1><inserted:x>6 centiseconds used.
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 15 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_ComplexDeterminer
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'More than three people are in the Dining can't (source text, line 1):
+[end]
+[7] line 8 (format 7)
+    but complicated determiners are not allowed in assertions, so for instance
+[end]
+[8] line 9 (format 7)
+    'More than three people are in the Dining Room' or 'None of the containers
+[end]
+[9] line 10 (format 7)
+    is open' will be rejected. Only simple numbers will be allowed, as in
+[end]
+[10] line 11 (format 7)
+    examples like 'Three people are in the Dining Room.'
+[end]
+[11] line 12 (format 7)
+Problem__ PM_ComplexDeterminer
+[end]
+[12] line 13 (format 7)
+  >--> You wrote 'None of the doors is open' (source text, line 3): again,
+[end]
+[13] line 14 (format 7)
+    complicated determiners are not allowed in assertions.
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished: x6 centiseconds used.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 15 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_ComplexDeterminer
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'More than three people are in the Dining Room' (source text, line 1):
+[end]
+[7] line 8 (format 7)
+    but complicated determiners are not allowed in assertions, so for instance
+[end]
+[8] line 9 (format 7)
+    'More than three people are in the Dining Room' or 'None of the containers
+[end]
+[9] line 10 (format 7)
+    is open' will be rejected. Only simple numbers will be allowed, as in
+[end]
+[10] line 11 (format 7)
+    examples like 'Three people are in the Dining Room.'
+[end]
+[11] line 12 (format 7)
+Problem__ PM_ComplexDeterminer
+[end]
+[12] line 13 (format 7)
+  >--> You wrote 'None of the doors is open' (source text, line 3): again,
+[end]
+[13] line 14 (format 7)
+    complicated determiners are not allowed in assertions.
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished: 16 centiseconds used.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 7:
+      >--> You wrote 'More than three people are in the Dining [31mRoom'[0m[32mcan't[0m (source text, line 1):
+Discrepancy at line 15:
+    Inform 7 has finished: [31m1[0m[32mx[0m6 centiseconds used.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'More than three people are in the Dining <span class="deletion">Room'</span><span class="insertion">can't</span> (source text, line 1):<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 15:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 7 has finished: <span class="deletion">1</span><span class="insertion">x</span>6 centiseconds used.<br></p>
+</body>
+</html>
+--- rv 1

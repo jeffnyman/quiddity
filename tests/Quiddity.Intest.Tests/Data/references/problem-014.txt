@@ -1,0 +1,49 @@
+--- text
+Discrepancy on problem 1 (PM_AssemblyLoop):
+      >--> Making a new woman seems to result in an assembly which can never end,
+        or which at any rate led to some 500 further constructions before I
+        panicked. This problem tends to occur if instructions are given which cause
+        kinds to create each other forever: for instance, 'Every device is on a
+       <deleted: >supporter. Every supporter is in a container. Every container is part of a
+        device.'<inserted:
+    a/b café the>
+--- rv 1
+--- actual
+[1] PM_AssemblyLoop (format 1)
+  >--> Making a new woman seems to result in an assembly which can never end,
+    or which at any rate led to some 500 further constructions before I
+    panicked. This problem tends to occur if instructions are given which cause
+    kinds to create each other forever: for instance, 'Every device is on a
+   supporter. Every supporter is in a container. Every container is part of a
+    device.'
+a/b café the
+[end]
+--- ideal
+[1] PM_AssemblyLoop (format 1)
+  >--> Making a new woman seems to result in an assembly which can never end,
+    or which at any rate led to some 500 further constructions before I
+    panicked. This problem tends to occur if instructions are given which cause
+    kinds to create each other forever: for instance, 'Every device is on a
+    supporter. Every supporter is in a container. Every container is part of a
+    device.'
+[end]
+--- colour
+Discrepancy on problem 1 (PM_AssemblyLoop):
+      >--> Making a new woman seems to result in an assembly which can never end,
+        or which at any rate led to some 500 further constructions before I
+        panicked. This problem tends to occur if instructions are given which cause
+        kinds to create each other forever: for instance, 'Every device is on a
+       [31m [0msupporter. Every supporter is in a container. Every container is part of a
+        device.'[32m
+    a/b café the[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_AssemblyLoop):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; Making a new woman seems to result in an assembly which can never end,<br>    or which at any rate led to some 500 further constructions before I<br>    panicked. This problem tends to occur if instructions are given which cause<br>    kinds to create each other forever: for instance, 'Every device is on a<br>   <span class="deletion"> </span>supporter. Every supporter is in a container. Every container is part of a<br>    device.'<span class="insertion"><br>a/b café the</span><br></p>
+</body>
+</html>
+--- rv 1

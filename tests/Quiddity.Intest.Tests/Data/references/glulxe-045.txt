@@ -1,0 +1,263 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Kitchen
+    You can see a sack (empty), a ruby and an emerald here.
+
+    >(Testing.)
+
+    <inserted:You are carrying:
+      επ coin
+
+    >Unexpected turn 1 (reply to "x coin" not reply to "i"):
+Επ coin has an unusual article in this country.
+
+Unexpected turn 2 (reply to "x red gem" not reply to "i"):
+The gem is red.
+
+Unexpected turn 3 (reply to "x γrëēɲ γεм" not reply to "i"):
+The gem is γrëēɲ.
+
+Unexpected turn 4 (reply to "get gem" not reply to "i"):
+Which do you mean, the ruby or the emerald?
+
+Unexpected turn 5 (reply to "γrëēɲ" not reply to "i"):
+Taken.
+
+Unexpected turn 6 (reply to "x it" not reply to "i"):
+The gem is γrëēɲ.
+
+Unexpected turn 7 (reply to "drop all" not reply to "i"):
+emerald: Dropped.
+coin: Dropped.
+
+Unexpected turn 8 (reply to "їпσεяτ red gem їп sack" not reply to "i"):
+(first taking the ruby)
+You put the ruby into the sack.
+
+Unexpected turn 9 (reply to "їпσεяτ γrëēɲ gem" not reply to "i"):
+What do you want to їпσεяτ the emerald їп?
+
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+You can see a sack (empty), a ruby and an emerald here.
+
+>(Testing.)
+
+You are carrying:
+  επ coin
+
+[end]
+[2] reply to "x coin" (format 5)
+Επ coin has an unusual article in this country.
+
+[end]
+[3] reply to "x red gem" (format 5)
+The gem is red.
+
+[end]
+[4] reply to "x γrëēɲ γεм" (format 5)
+The gem is γrëēɲ.
+
+[end]
+[5] reply to "get gem" (format 5)
+Which do you mean, the ruby or the emerald?
+
+[end]
+[6] reply to "γrëēɲ" (format 5)
+Taken.
+
+[end]
+[7] reply to "x it" (format 5)
+The gem is γrëēɲ.
+
+[end]
+[8] reply to "drop all" (format 5)
+emerald: Dropped.
+coin: Dropped.
+
+[end]
+[9] reply to "їпσεяτ red gem їп sack" (format 5)
+(first taking the ruby)
+You put the ruby into the sack.
+
+[end]
+[10] reply to "їпσεяτ γrëēɲ gem" (format 5)
+What do you want to їпσεяτ the emerald їп?
+
+[end]
+[11] reply to "sack" (format 5)
+(first taking the emerald)
+You put the emerald into the sack.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Kitchen
+You can see a sack (empty), a ruby and an emerald here.
+
+>(Testing.)
+
+[end]
+[2] reply to "i" (format 5)
+You are carrying:
+  επ coin
+
+[end]
+[3] reply to "x coin" (format 5)
+Επ coin has an unusual article in this country.
+
+[end]
+[4] reply to "x red gem" (format 5)
+The gem is red.
+
+[end]
+[5] reply to "x γrëēɲ γεм" (format 5)
+The gem is γrëēɲ.
+
+[end]
+[6] reply to "get gem" (format 5)
+Which do you mean, the ruby or the emerald?
+
+[end]
+[7] reply to "γrëēɲ" (format 5)
+Taken.
+
+[end]
+[8] reply to "x it" (format 5)
+The gem is γrëēɲ.
+
+[end]
+[9] reply to "drop all" (format 5)
+emerald: Dropped.
+coin: Dropped.
+
+[end]
+[10] reply to "їпσεяτ red gem їп sack" (format 5)
+(first taking the ruby)
+You put the ruby into the sack.
+
+[end]
+[11] reply to "їпσεяτ γrëēɲ gem" (format 5)
+What do you want to їпσεяτ the emerald їп?
+
+[end]
+[12] reply to "sack" (format 5)
+(first taking the emerald)
+You put the emerald into the sack.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Kitchen
+    You can see a sack (empty), a ruby and an emerald here.
+
+    >(Testing.)
+
+    [32mYou are carrying:
+      επ coin
+
+    [0mUnexpected turn 1 (reply to "x coin" not reply to "i"):
+Επ coin has an unusual article in this country.
+
+Unexpected turn 2 (reply to "x red gem" not reply to "i"):
+The gem is red.
+
+Unexpected turn 3 (reply to "x γrëēɲ γεм" not reply to "i"):
+The gem is γrëēɲ.
+
+Unexpected turn 4 (reply to "get gem" not reply to "i"):
+Which do you mean, the ruby or the emerald?
+
+Unexpected turn 5 (reply to "γrëēɲ" not reply to "i"):
+Taken.
+
+Unexpected turn 6 (reply to "x it" not reply to "i"):
+The gem is γrëēɲ.
+
+Unexpected turn 7 (reply to "drop all" not reply to "i"):
+emerald: Dropped.
+coin: Dropped.
+
+Unexpected turn 8 (reply to "їпσεяτ red gem їп sack" not reply to "i"):
+(first taking the ruby)
+You put the ruby into the sack.
+
+Unexpected turn 9 (reply to "їпσεяτ γrëēɲ gem" not reply to "i"):
+What do you want to їпσεяτ the emerald їп?
+
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Kitchen<br>You can see a sack (empty), a ruby and an emerald here.<br><br>&gt;(Testing.)<br><br><span class="insertion">You are carrying:<br>  επ coin<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected turn 1 (reply to "x coin" not reply to "i"):
+</p>
+<p class="node">Επ coin has an unusual article in this country.<br></p>
+<p class="skeinerror">Unexpected turn 2 (reply to "x red gem" not reply to "i"):
+</p>
+<p class="node">The gem is red.<br></p>
+<p class="skeinerror">Unexpected turn 3 (reply to "x γrëēɲ γεм" not reply to "i"):
+</p>
+<p class="node">The gem is γrëēɲ.<br></p>
+<p class="skeinerror">Unexpected turn 4 (reply to "get gem" not reply to "i"):
+</p>
+<p class="node">Which do you mean, the ruby or the emerald?<br></p>
+<p class="skeinerror">Unexpected turn 5 (reply to "γrëēɲ" not reply to "i"):
+</p>
+<p class="node">Taken.<br></p>
+<p class="skeinerror">Unexpected turn 6 (reply to "x it" not reply to "i"):
+</p>
+<p class="node">The gem is γrëēɲ.<br></p>
+<p class="skeinerror">Unexpected turn 7 (reply to "drop all" not reply to "i"):
+</p>
+<p class="node">emerald: Dropped.<br>coin: Dropped.<br></p>
+<p class="skeinerror">Unexpected turn 8 (reply to "їпσεяτ red gem їп sack" not reply to "i"):
+</p>
+<p class="node">(first taking the ruby)<br>You put the ruby into the sack.<br></p>
+<p class="skeinerror">Unexpected turn 9 (reply to "їпσεяτ γrëēɲ gem" not reply to "i"):
+</p>
+<p class="node">What do you want to їпσεяτ the emerald їп?<br></p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

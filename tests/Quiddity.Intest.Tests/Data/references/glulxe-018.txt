@@ -1,0 +1,44 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    "default value of number" = number: 0
+    <deleted:"default value of colour" = colour: red
+    "default value of fruit" = fruit: apple
+    "default value of truth state" = truth state: false
+    "default value of text" = text: 
+    "default value of distance" = distance: 0km
+
+    >--- rv 1
+--- actual
+[1] opening text (format 5)
+"default value of number" = number: 0
+[end]
+--- ideal
+[1] opening text (format 5)
+"default value of number" = number: 0
+"default value of colour" = colour: red
+"default value of fruit" = fruit: apple
+"default value of truth state" = truth state: false
+"default value of text" = text: 
+"default value of distance" = distance: 0km
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    "default value of number" = number: 0
+    [31m"default value of colour" = colour: red
+    "default value of fruit" = fruit: apple
+    "default value of truth state" = truth state: false
+    "default value of text" = text: 
+    "default value of distance" = distance: 0km
+
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+"default value of number" = number: 0<br><span class="deletion">"default value of colour" = colour: red<br>"default value of fruit" = fruit: apple<br>"default value of truth state" = truth state: false<br>"default value of text" = text: <br>"default value of distance" = distance: 0km<br><br></span></p>
+</body>
+</html>
+--- rv 1

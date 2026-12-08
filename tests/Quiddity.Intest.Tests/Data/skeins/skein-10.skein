@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159
+"whether or not Q exists" = truth state: true
+"Q as value" = real number: 3.14159
+"e as optional as value" = real number: 2.71828
+"first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+"first entry of L" = optional numbers: no value
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+&gt;Are you sure you want to quit? </result>
+    <commentary xml:space="preserve">""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159
+"whether or not Q exists" = truth state: true
+"Q as value" = real number: 3.14159
+"e as optional as value" = real number: 2.71828
+"first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+"first entry of L" = optional numbers: no value
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+and Club
+
+&gt;Are you sure you want to quit? </commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">x café</command>
+    <result xml:space="preserve">"whether or not "fish" is in lower case" = truth state: true
+"whether or not "fish" is in upper case" = truth state: false
+"whether or not "FISH" is in lower case" = truth state: false
+"whether or not "FISH" is in upper case" = truth state: true
+"whether or not "Fry" is in lower case" = truth state: false
+"whether or not "Fry" is in upper case" = truth state: false
+"T in lower case" = text: a shilling life will give you all the facts
+"T in upper case" = text: A SHILLING LIFE WILL GIVE YOU ALL THE FACTS
+"T in title case" = text: A Shilling Life Will Give You All The Facts
+"T in sentence case" = text: A shilling life will give you all the facts
+</result>
+    <commentary xml:space="preserve">"whether or not "fish" is in lower case" = truth state: true
+"whether or not "fish" is in upper case" = truth state: false
+"whether or not "FISH" is in lower case" = truth state: false
+"whether or not "FISH" is in upper case" = truth state: true
+"whether or not "Fry" is in lower case" = truth state: false
+"whether or not "Fry" is in upper case" = truth state: false
+"T in lower case" = text: a shilling life will give you all the facts
+"T in upper case" = text: A SHILLING LIFE WILL GIVE YOU ALL THE FACTS
+"T in title case" = text: A Shilling Life Will Give You All The Facts
+"T in sentence case" = text: A shilling life will give you all the facts
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">"whether or not "fish" is in upper case" = truth state: false
+"whether or not "FISH" is in lower case" = truth state: false
+"whether or not "FISH" is in upper case" = truth state: true
+"whether or not "Fry" is in lower case" = truth state: false
+"whether or not "Fry" is in upper case" = truth state: false
+"T in lower case" = text: a shilling life will give you all the facts
+"T in upper case" = text: A SHILLING LIFE WILL GIVE YOU ALL THE FACTS
+"T in title case" = text: A Shilling Life Will Give You All The Facts
+"T in sentence case" = text: A shilling life will give you all the facts
+</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-3"/>
+    </children>
+  </item>
+  <item nodeId="node-3">
+    <command xml:space="preserve">look</command>
+    <result xml:space="preserve">
+
+
+
+""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159
+"whether or not Q exists" = truth state: true
+"Q as value" = real number: 3.14159
+"e as optional as value" = real number: 2.71828</result>
+    <commentary xml:space="preserve">
+
+
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-4"/>
+    </children>
+  </item>
+  <item nodeId="node-4">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">
+
+
+
+""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159
+"whether or not Q exists" = truth state: true
+"Q as value" = real number: 3.14159
+"e as optional as value" = real number: 2.71828
+"first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+"first entry of L" = optional numbers: no value
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+&gt;Are you sure you want to quit? </result>
+    <commentary xml:space="preserve">
+
+
+
+""Pie!" as optional" = optional texts: Pie!
+"Q" = optional real numbers: no value
+"whether or not Q exists" = truth state: false
+"Q" = optional real numbers: 3.14159
+"whether or not Q exists" = truth state: true
+"Q as value" = real number: 3.14159
+"e as optional as value" = real number: 2.71828
+"first entry of { "alpha", "beta", "gamma" }" = optional texts: alpha
+"first entry of L" = optional numbers: no value
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+&gt;Are you sure you want to quit? </commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-5"/>
+    </children>
+  </item>
+  <item nodeId="node-5">
+    <command xml:space="preserve">look</command>
+    <result xml:space="preserve">
+You watch some paint dry.
+numbers based rulebook: Grading rulebook
+Grading 1: There's something odd about 1.
+Grading 2: Just 2.
+Grading 3: There's something odd about 3.
+Grading 4: Just 4.
+Grading 5: It's five. What can I say?
+Grading 6: Just 6.
+Grading 7: There's something odd about 7.
+Grading 8: Just 8.
+Grading 9: There's something odd about 9.
+Grading 10: Just 10.
+nothing based rulebook producing texts: strange behavior rulebook
+"text produced by the strange behavior rules" = text: Shazam!
+numbers based rulebook producing texts: even stranger behavior rulebook
+"text produced by the even stranger behavior rules for 31" = text: Shazam! There are thirty-one puffs of smoke.</result>
+    <commentary xml:space="preserve">
+You watch some paint dry.
+numbers based rulebook: Grading rulebook
+Grading 1: There's something odd about 1.
+Grading 2: Just 2.
+Grading 3: There's something odd about 3.
+Grading 4: Just 4.
+Grading 5: It's five. What can I say?
+Grading 6: Just 6.
+Grading 7: There's something odd about 7.
+Grading 8: Just 8.
+Grading 9: There's something odd about 9.
+nothing based rulebook producing texts: strange behavior rulebook
+"text produced by the strange behavior rules" = text: Shazam!
+numbers based rulebook producing texts: even stranger behavior rulebook
+"text produced by the even stranger behavior rules for 31" = text: Shazam! There are thirty-one puffs of smoke.</commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

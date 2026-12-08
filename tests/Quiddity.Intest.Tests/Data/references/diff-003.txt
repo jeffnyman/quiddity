@@ -1,0 +1,34 @@
+--- edits 2
+--- text
+Inform 7 build 6L26 has started.
+I've now read your source text, which is 17 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_PastActionCalled
+  >--> You wrote 'Every turn when we have taken a container (called the bag)' (source
+<deleted:    text, line 3): but a description of an action cannot both refer to past
+    history and also use '(called ...)', because that would require Inform in
+    general to remember too much information about past events.
+Inform 7 has finished: 19 centiseconds used.
+
+>
+--- colour
+Inform 7 build 6L26 has started.
+I've now read your source text, which is 17 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_PastActionCalled
+  >--> You wrote 'Every turn when we have taken a container (called the bag)' (source
+[31m    text, line 3): but a description of an action cannot both refer to past
+    history and also use '(called ...)', because that would require Inform in
+    general to remember too much information about past events.
+Inform 7 has finished: 19 centiseconds used.
+
+[0m
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 has started.<br>I've now read your source text, which is 17 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42597 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br>Problem__ PM_PastActionCalled<br>  &gt;--&gt; You wrote 'Every turn when we have taken a container (called the bag)' (source<br><span class="deletion">    text, line 3): but a description of an action cannot both refer to past<br>    history and also use '(called ...)', because that would require Inform in<br>    general to remember too much information about past events.<br>Inform 7 has finished: 19 centiseconds used.<br><br></span></p>
+</body>
+</html>

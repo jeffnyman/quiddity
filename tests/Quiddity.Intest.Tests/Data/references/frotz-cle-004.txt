@@ -1,0 +1,50 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Egyptian Tomb
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    <deleted:
+    Egyptian Tomb
+    You can see False Door here.
+
+    >--- rv 1
+--- actual
+[1] opening text (format 4)
+ Egyptian Tomb
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+[end]
+--- ideal
+[1] opening text (format 4)
+ Egyptian Tomb
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Egyptian Tomb
+You can see False Door here.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Egyptian Tomb
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [31m
+    Egyptian Tomb
+    You can see False Door here.
+
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Egyptian Tomb<br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><span class="deletion"><br>Egyptian Tomb<br>You can see False Door here.<br><br></span></p>
+</body>
+</html>
+--- rv 1

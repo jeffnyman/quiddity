@@ -1,0 +1,105 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    Table of <deleted:Selected><inserted:>> Numbers
+    (row 1)  | 4 | four |
+    (row 2)  | 3 | three |
+    (row 3)  | 154 | one hundred and fifty-four |
+    (row 4)  | 27 | twenty-seven |
+    (row 5) <deleted: >| 9 | nine <deleted:|
+    (row 6)  | --  -- ><inserted:é>
+    (row 7)  | --  -- 
+    (row 8)  | --  -- 
+    (row 9)  | --  <deleted:-><inserted:x>- 
+    Table of Reselected Numbers
+    (row 1) <inserted:the> | 4 | four |
+    (row 2)  | 3 | three |
+    (row 3)  | 154 | one hundred and fifty-four |
+    (row 4)  | 27 | twenty-seven |
+    <deleted:(row 5)  | 9 | nine |><inserted:north naïve>
+    (row 6)  | --  -- 
+    (row 7)  | --  -- 
+    (row 8)  | --  -- 
+    (row 9)  | --  -- 
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+Table of > Numbers
+(row 1)  | 4 | four |
+(row 2)  | 3 | three |
+(row 3)  | 154 | one hundred and fifty-four |
+(row 4)  | 27 | twenty-seven |
+(row 5) | 9 | nine é
+(row 7)  | --  -- 
+(row 8)  | --  -- 
+(row 9)  | --  x- 
+Table of Reselected Numbers
+(row 1) the | 4 | four |
+(row 2)  | 3 | three |
+(row 3)  | 154 | one hundred and fifty-four |
+(row 4)  | 27 | twenty-seven |
+north naïve
+(row 6)  | --  -- 
+(row 7)  | --  -- 
+(row 8)  | --  -- 
+(row 9)  | --  -- 
+
+[end]
+--- ideal
+[1] opening text (format 5)
+Table of Selected Numbers
+(row 1)  | 4 | four |
+(row 2)  | 3 | three |
+(row 3)  | 154 | one hundred and fifty-four |
+(row 4)  | 27 | twenty-seven |
+(row 5)  | 9 | nine |
+(row 6)  | --  -- 
+(row 7)  | --  -- 
+(row 8)  | --  -- 
+(row 9)  | --  -- 
+Table of Reselected Numbers
+(row 1)  | 4 | four |
+(row 2)  | 3 | three |
+(row 3)  | 154 | one hundred and fifty-four |
+(row 4)  | 27 | twenty-seven |
+(row 5)  | 9 | nine |
+(row 6)  | --  -- 
+(row 7)  | --  -- 
+(row 8)  | --  -- 
+(row 9)  | --  -- 
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    Table of [31mSelected[0m[32m>[0m Numbers
+    (row 1)  | 4 | four |
+    (row 2)  | 3 | three |
+    (row 3)  | 154 | one hundred and fifty-four |
+    (row 4)  | 27 | twenty-seven |
+    (row 5) [31m [0m| 9 | nine [31m|
+    (row 6)  | --  -- [0m[32mé[0m
+    (row 7)  | --  -- 
+    (row 8)  | --  -- 
+    (row 9)  | --  [31m-[0m[32mx[0m- 
+    Table of Reselected Numbers
+    (row 1) [32mthe[0m | 4 | four |
+    (row 2)  | 3 | three |
+    (row 3)  | 154 | one hundred and fifty-four |
+    (row 4)  | 27 | twenty-seven |
+    [31m(row 5)  | 9 | nine |[0m[32mnorth naïve[0m
+    (row 6)  | --  -- 
+    (row 7)  | --  -- 
+    (row 8)  | --  -- 
+    (row 9)  | --  -- 
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+Table of <span class="deletion">Selected</span><span class="insertion">&gt;</span> Numbers<br>(row 1)  | 4 | four |<br>(row 2)  | 3 | three |<br>(row 3)  | 154 | one hundred and fifty-four |<br>(row 4)  | 27 | twenty-seven |<br>(row 5) <span class="deletion"> </span>| 9 | nine <span class="deletion">|<br>(row 6)  | --  -- </span><span class="insertion">é</span><br>(row 7)  | --  -- <br>(row 8)  | --  -- <br>(row 9)  | --  <span class="deletion">-</span><span class="insertion">x</span>- <br>Table of Reselected Numbers<br>(row 1) <span class="insertion">the</span> | 4 | four |<br>(row 2)  | 3 | three |<br>(row 3)  | 154 | one hundred and fifty-four |<br>(row 4)  | 27 | twenty-seven |<br><span class="deletion">(row 5)  | 9 | nine |</span><span class="insertion">north naïve</span><br>(row 6)  | --  -- <br>(row 7)  | --  -- <br>(row 8)  | --  -- <br>(row 9)  | --  -- <br><br></p>
+</body>
+</html>
+--- rv 1

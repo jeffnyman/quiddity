@@ -123,9 +123,34 @@
     details.appendChild(head);
     const columns = document.createElement("div");
     columns.className = "columns";
-    columns.appendChild(text("Latest", node.result || "(not played)", node.status));
+    const latest = text("Latest", node.result || "(not played)", node.status);
+    latest.id = "latest";
+    columns.appendChild(latest);
     columns.appendChild(text("Expected", node.expected || "(not blessed)", ""));
     details.appendChild(columns);
+    // What differs is marked when the extension has worked it out, as intest marks it
+    if (node.status === "differs") vscode.postMessage({ type: "differences", id: node.id });
+  }
+
+  // The latest reply of the node chosen, marked with what was added to and removed from
+  // what was expected
+  function showDifferences(id, pieces) {
+    const latest = document.getElementById("latest");
+    if (id !== chosen || !latest || !pieces.length) return;
+    latest.querySelector("h3").textContent = "Latest, with what changed";
+    const pre = latest.querySelector("pre");
+    pre.textContent = "";
+    for (const piece of pieces) {
+      if (piece.kind === "same") {
+        pre.appendChild(document.createTextNode(piece.text));
+      } else {
+        const mark = document.createElement(piece.kind === "added" ? "ins" : "del");
+        mark.className = piece.kind;
+        mark.title = piece.kind === "added" ? "Not expected" : "Expected, but not said";
+        mark.textContent = piece.text;
+        pre.appendChild(mark);
+      }
+    }
   }
 
   // Each node's parent, for the delete button's test
@@ -143,6 +168,8 @@
       linkParents(root, null);
       if (chosen && !find(root, chosen)) chosen = null;
       draw();
+    } else if (message.type === "differences") {
+      showDifferences(message.id, message.pieces);
     }
   });
 

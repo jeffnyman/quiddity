@@ -1,0 +1,44 @@
+--- edits 17
+--- text
+<deleted:Inform 7 build 6L26 has started.
+>I've now read your source text, which is 16 words long.
+I<deleted:'><inserted:z>ve also read<deleted: Standard> Rules by Graham Nelson, which is 42597 words <deleted:long><inserted:loég>.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+<inserted:Laboratory >Problem__ PM_WhenThePlay<inserted:
+  >--> You wrote 'When the play begins' (source text, line 3): but there's no
+123 c:\d lamp c:\d>
+  >--> You wrote 'When the play begins' (source text, line 3): but there's no
+    scene called 'the play', so I think you need to remove 'the' - Inform has<deleted:
+    two special rulebooks, 'When play begins' and 'When play ends', and I think
+    you probably mean to refer to one of those.
+Problem__ PM_WhenThePlay
+  >--> You wrote 'When the play ends' (source text, line 5): again, there's no
+    scene called 'the play'.
+Inform 7 has finished: 19 centiseconds used.
+>
+
+--- colour
+[31mInform 7 build 6L26 has started.
+[0mI've now read your source text, which is 16 words long.
+I[31m'[0m[32mz[0mve also read[31m Standard[0m Rules by Graham Nelson, which is 42597 words [31mlong[0m[32mloég[0m.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[32mLaboratory [0mProblem__ PM_WhenThePlay[32m
+  >--> You wrote 'When the play begins' (source text, line 3): but there's no
+123 c:\d lamp c:\d[0m
+  >--> You wrote 'When the play begins' (source text, line 3): but there's no
+    scene called 'the play', so I think you need to remove 'the' - Inform has[31m
+    two special rulebooks, 'When play begins' and 'When play ends', and I think
+    you probably mean to refer to one of those.
+Problem__ PM_WhenThePlay
+  >--> You wrote 'When the play ends' (source text, line 5): again, there's no
+    scene called 'the play'.
+Inform 7 has finished: 19 centiseconds used.
+[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform 7 build 6L26 has started.<br></span>I've now read your source text, which is 16 words long.<br>I<span class="deletion">'</span><span class="insertion">z</span>ve also read<span class="deletion"> Standard</span> Rules by Graham Nelson, which is 42597 words <span class="deletion">long</span><span class="insertion">loég</span>.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br><span class="insertion">Laboratory </span>Problem__ PM_WhenThePlay<span class="insertion"><br>  &gt;--&gt; You wrote 'When the play begins' (source text, line 3): but there's no<br>123 c:\d lamp c:\d</span><br>  &gt;--&gt; You wrote 'When the play begins' (source text, line 3): but there's no<br>    scene called 'the play', so I think you need to remove 'the' - Inform has<span class="deletion"><br>    two special rulebooks, 'When play begins' and 'When play ends', and I think<br>    you probably mean to refer to one of those.<br>Problem__ PM_WhenThePlay<br>  &gt;--&gt; You wrote 'When the play ends' (source text, line 5): again, there's no<br>    scene called 'the play'.<br>Inform 7 has finished: 19 centiseconds used.<br></span><br></p>
+</body>
+</html>

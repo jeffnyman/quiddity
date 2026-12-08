@@ -1,0 +1,24 @@
+--- text
+Discrepancy on problem 1 (PM_BadTitleSentence):
+      >--> The opening bibliographic sentence can only be a title in double-quotes,
+        possibly followed with 'by' and the name of the author, without using any
+        punctuation.
+    <deleted:Inform 7 v10.2.0 has started.
+    >--- rv 1
+--- colour
+Discrepancy on problem 1 (PM_BadTitleSentence):
+      >--> The opening bibliographic sentence can only be a title in double-quotes,
+        possibly followed with 'by' and the name of the author, without using any
+        punctuation.
+    [31mInform 7 v10.2.0 has started.
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_BadTitleSentence):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; The opening bibliographic sentence can only be a title in double-quotes,<br>    possibly followed with 'by' and the name of the author, without using any<br>    punctuation.<br><span class="deletion">Inform 7 v10.2.0 has started.<br></span></p>
+</body>
+</html>
+--- rv 1

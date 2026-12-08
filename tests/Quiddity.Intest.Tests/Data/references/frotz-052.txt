@@ -1,0 +1,52 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Kitchen
+    Welcome
+    An <deleted:Interactive >Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Kitchen
+    <deleted:You can see an sack (in which is a rock) here.
+
+    >--- rv 1
+--- actual
+[1] opening text (format 4)
+ Kitchen
+Welcome
+An Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Kitchen
+[end]
+--- ideal
+[1] opening text (format 4)
+ Kitchen
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Kitchen
+You can see an sack (in which is a rock) here.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Kitchen
+    Welcome
+    An [31mInteractive [0mFiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    Kitchen
+    [31mYou can see an sack (in which is a rock) here.
+
+    [0m--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Kitchen<br>Welcome<br>An <span class="deletion">Interactive </span>Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br>Kitchen<br><span class="deletion">You can see an sack (in which is a rock) here.<br><br></span></p>
+</body>
+</html>
+--- rv 1

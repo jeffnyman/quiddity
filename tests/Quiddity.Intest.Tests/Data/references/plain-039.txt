@@ -1,0 +1,157 @@
+--- text
+Missing line 5:
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+Missing line 6:
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+Missing line 7:
+Problem__ PM_ProtectedFromLet
+Missing line 8:
+  >--> In 'let x be 1000' (source text, line 3), it looks as if you want to use
+Missing line 9:
+    'let' to change the value of the temporary variable 'x'. Ordinarily that
+Missing line 10:
+    would be fine, but it's not allowed when the variable is used as the
+Missing line 11:
+    counter in a 'repeat' loop, or has some other do-not-disturb purpose - this
+Missing line 12:
+    could cause chaotic effects. The rule is: you can only change an existing
+Missing line 13:
+    value with 'let' if it was created by 'let' in the first place.
+Missing line 14:
+    I was trying to match one of these phrases:
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 28 words long.
+[end]
+[3] line 4 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10687 words long.
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 28 words long.
+[end]
+[3] line 4 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_ProtectedFromLet
+[end]
+[7] line 8 (format 7)
+  >--> In 'let x be 1000' (source text, line 3), it looks as if you want to use
+[end]
+[8] line 9 (format 7)
+    'let' to change the value of the temporary variable 'x'. Ordinarily that
+[end]
+[9] line 10 (format 7)
+    would be fine, but it's not allowed when the variable is used as the
+[end]
+[10] line 11 (format 7)
+    counter in a 'repeat' loop, or has some other do-not-disturb purpose - this
+[end]
+[11] line 12 (format 7)
+    could cause chaotic effects. The rule is: you can only change an existing
+[end]
+[12] line 13 (format 7)
+    value with 'let' if it was created by 'let' in the first place.
+[end]
+[13] line 14 (format 7)
+    I was trying to match one of these phrases:
+[end]
+[14] line 15 (format 7)
+    1.  let (x - a new name) be (1000 - description of relations of Ks to
+[end]
+[15] line 16 (format 7)
+    Ls) 
+[end]
+[16] line 17 (format 7)
+    2.  let (x - a new name) be (1000 - name of kind) 
+[end]
+[17] line 18 (format 7)
+    3.  let (x - a new name) be (1000 - value) 
+[end]
+[18] line 19 (format 7)
+    4.  let (x - a temporary named value) be (1000 - value) 
+[end]
+[19] line 20 (format 7)
+    I recognised:
+[end]
+[20] line 21 (format 7)
+    x = a temporary named value, holding a number
+[end]
+[21] line 22 (format 7)
+Inform 7 has finished.
+[end]
+[22] line 23 (format 7)
+
+[end]
+--- colour
+Missing line 5:
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+Missing line 6:
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+Missing line 7:
+Problem__ PM_ProtectedFromLet
+Missing line 8:
+  >--> In 'let x be 1000' (source text, line 3), it looks as if you want to use
+Missing line 9:
+    'let' to change the value of the temporary variable 'x'. Ordinarily that
+Missing line 10:
+    would be fine, but it's not allowed when the variable is used as the
+Missing line 11:
+    counter in a 'repeat' loop, or has some other do-not-disturb purpose - this
+Missing line 12:
+    could cause chaotic effects. The rule is: you can only change an existing
+Missing line 13:
+    value with 'let' if it was created by 'let' in the first place.
+Missing line 14:
+    I was trying to match one of these phrases:
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Missing line 5:
+</p>
+<p class="node">I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.</p>
+<p class="skeinerror">Missing line 6:
+</p>
+<p class="node">I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.</p>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">Problem__ PM_ProtectedFromLet</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">  &gt;--&gt; In 'let x be 1000' (source text, line 3), it looks as if you want to use</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">    'let' to change the value of the temporary variable 'x'. Ordinarily that</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    would be fine, but it's not allowed when the variable is used as the</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">    counter in a 'repeat' loop, or has some other do-not-disturb purpose - this</p>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node">    could cause chaotic effects. The rule is: you can only change an existing</p>
+<p class="skeinerror">Missing line 13:
+</p>
+<p class="node">    value with 'let' if it was created by 'let' in the first place.</p>
+<p class="skeinerror">Missing line 14:
+</p>
+<p class="node">    I was trying to match one of these phrases:</p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

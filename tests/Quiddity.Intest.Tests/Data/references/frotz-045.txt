@@ -1,0 +1,57 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    I now apply blob to 1, 17 and 2.
+    It's a list, anyway.
+    I now apply blob to 2 and 4.
+    It's the magic one!
+    It's a list, anyway.
+    I now apply blob to .
+    It's <deleted:empty!
+    It's >a list, anyway.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+I now apply blob to 1, 17 and 2.
+It's a list, anyway.
+I now apply blob to 2 and 4.
+It's the magic one!
+It's a list, anyway.
+I now apply blob to .
+It's a list, anyway.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+I now apply blob to 1, 17 and 2.
+It's a list, anyway.
+I now apply blob to 2 and 4.
+It's the magic one!
+It's a list, anyway.
+I now apply blob to .
+It's empty!
+It's a list, anyway.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    I now apply blob to 1, 17 and 2.
+    It's a list, anyway.
+    I now apply blob to 2 and 4.
+    It's the magic one!
+    It's a list, anyway.
+    I now apply blob to .
+    It's [31mempty!
+    It's [0ma list, anyway.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+I now apply blob to 1, 17 and 2.<br>It's a list, anyway.<br>I now apply blob to 2 and 4.<br>It's the magic one!<br>It's a list, anyway.<br>I now apply blob to .<br>It's <span class="deletion">empty!<br>It's </span>a list, anyway.<br><br></p>
+</body>
+</html>
+--- rv 1

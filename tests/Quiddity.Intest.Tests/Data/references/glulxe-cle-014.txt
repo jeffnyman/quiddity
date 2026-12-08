@@ -1,0 +1,69 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    "whether or not "fish" is in lower case" = truth state: true
+    "whether or not "fish" is in upper case" = truth state: false
+    "whether or not "FISH" is in lower case" = truth state: false
+    "whether or not "FISH" is in upper case" = truth state: true
+    "whether or not "Fry" is in lower case" = truth state: false
+    "whether or not "Fry" is in upper case" = truth state: false
+    "T in lower case" = text: a shilling life <deleted:will >give you all the facts
+    "T in upper case" = text: A SHILLING LIFE WILL GIVE YOU ALL THE FACTS
+    "T in title case" = text: A Shilling Life Will Give You All The Facts<inserted:
+    "T in sentence case" = text: A shilling life will give you all the facts>
+    "T in sentence case" = text: A shilling life will give you all the facts
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+"whether or not "fish" is in lower case" = truth state: true
+"whether or not "fish" is in upper case" = truth state: false
+"whether or not "FISH" is in lower case" = truth state: false
+"whether or not "FISH" is in upper case" = truth state: true
+"whether or not "Fry" is in lower case" = truth state: false
+"whether or not "Fry" is in upper case" = truth state: false
+"T in lower case" = text: a shilling life give you all the facts
+"T in upper case" = text: A SHILLING LIFE WILL GIVE YOU ALL THE FACTS
+"T in title case" = text: A Shilling Life Will Give You All The Facts
+"T in sentence case" = text: A shilling life will give you all the facts
+"T in sentence case" = text: A shilling life will give you all the facts
+
+[end]
+--- ideal
+[1] opening text (format 5)
+"whether or not "fish" is in lower case" = truth state: true
+"whether or not "fish" is in upper case" = truth state: false
+"whether or not "FISH" is in lower case" = truth state: false
+"whether or not "FISH" is in upper case" = truth state: true
+"whether or not "Fry" is in lower case" = truth state: false
+"whether or not "Fry" is in upper case" = truth state: false
+"T in lower case" = text: a shilling life will give you all the facts
+"T in upper case" = text: A SHILLING LIFE WILL GIVE YOU ALL THE FACTS
+"T in title case" = text: A Shilling Life Will Give You All The Facts
+"T in sentence case" = text: A shilling life will give you all the facts
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    "whether or not "fish" is in lower case" = truth state: true
+    "whether or not "fish" is in upper case" = truth state: false
+    "whether or not "FISH" is in lower case" = truth state: false
+    "whether or not "FISH" is in upper case" = truth state: true
+    "whether or not "Fry" is in lower case" = truth state: false
+    "whether or not "Fry" is in upper case" = truth state: false
+    "T in lower case" = text: a shilling life [31mwill [0mgive you all the facts
+    "T in upper case" = text: A SHILLING LIFE WILL GIVE YOU ALL THE FACTS
+    "T in title case" = text: A Shilling Life Will Give You All The Facts[32m
+    "T in sentence case" = text: A shilling life will give you all the facts[0m
+    "T in sentence case" = text: A shilling life will give you all the facts
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+"whether or not "fish" is in lower case" = truth state: true<br>"whether or not "fish" is in upper case" = truth state: false<br>"whether or not "FISH" is in lower case" = truth state: false<br>"whether or not "FISH" is in upper case" = truth state: true<br>"whether or not "Fry" is in lower case" = truth state: false<br>"whether or not "Fry" is in upper case" = truth state: false<br>"T in lower case" = text: a shilling life <span class="deletion">will </span>give you all the facts<br>"T in upper case" = text: A SHILLING LIFE WILL GIVE YOU ALL THE FACTS<br>"T in title case" = text: A Shilling Life Will Give You All The Facts<span class="insertion"><br>"T in sentence case" = text: A shilling life will give you all the facts</span><br>"T in sentence case" = text: A shilling life will give you all the facts<br><br></p>
+</body>
+</html>
+--- rv 1

@@ -1,0 +1,18 @@
+--- edits 2
+--- text
+<deleted:Release 1 / Serial number 1 / Inform 7 v1
+>Hello
+
+
+--- colour
+[31mRelease 1 / Serial number 1 / Inform 7 v1
+[0mHello
+
+
+--- html
+<html>
+<body>
+<p class="node">
+<span class="deletion">Release 1 / Serial number 1 / Inform 7 v1<br></span>Hello<br><br></p>
+</body>
+</html>

@@ -1,0 +1,149 @@
+--- text
+Discrepancy at line 4:
+    <deleted:I've also read Standard Rules by Graham Nelson, which is 42597 words long.><inserted:a/b>
+Discrepancy at line 5:
+    I've also read <deleted:English Language><inserted:Standard Rules> by Graham Nelson, which is <deleted:2288><inserted:42597> words long.
+Missing line 6:
+Problem__ PM_RelationWithBadProperty
+Missing line 7:
+  >--> You wrote 'The verb to be read implies the printed text property' (source
+Missing line 8:
+    text, line 3): but that doesn't seem to be a property, perhaps because you
+Missing line 9:
+    haven't defined it yet?
+Missing line 10:
+Problem__ PM_UnknownPropertyType
+Missing line 11:
+  >--> In the sentence 'The verb to be read implies the printed text property' (source
+Missing line 12:
+    text, line 3), it looks as if you intend 'The verb to be read implies the
+Missing line 13:
+    printed text property' to be asserting something, but that tries to set the
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 17 words long.
+[end]
+[3] line 4 (format 7)
+a/b
+[end]
+[4] line 5 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 17 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_RelationWithBadProperty
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The verb to be read implies the printed text property' (source
+[end]
+[7] line 8 (format 7)
+    text, line 3): but that doesn't seem to be a property, perhaps because you
+[end]
+[8] line 9 (format 7)
+    haven't defined it yet?
+[end]
+[9] line 10 (format 7)
+Problem__ PM_UnknownPropertyType
+[end]
+[10] line 11 (format 7)
+  >--> In the sentence 'The verb to be read implies the printed text property' (source
+[end]
+[11] line 12 (format 7)
+    text, line 3), it looks as if you intend 'The verb to be read implies the
+[end]
+[12] line 13 (format 7)
+    printed text property' to be asserting something, but that tries to set the
+[end]
+[13] line 14 (format 7)
+    value of an unknown property to a text.
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 4:
+    [31mI've also read Standard Rules by Graham Nelson, which is 42597 words long.[0m[32ma/b[0m
+Discrepancy at line 5:
+    I've also read [31mEnglish Language[0m[32mStandard Rules[0m by Graham Nelson, which is [31m2288[0m[32m42597[0m words long.
+Missing line 6:
+Problem__ PM_RelationWithBadProperty
+Missing line 7:
+  >--> You wrote 'The verb to be read implies the printed text property' (source
+Missing line 8:
+    text, line 3): but that doesn't seem to be a property, perhaps because you
+Missing line 9:
+    haven't defined it yet?
+Missing line 10:
+Problem__ PM_UnknownPropertyType
+Missing line 11:
+  >--> In the sentence 'The verb to be read implies the printed text property' (source
+Missing line 12:
+    text, line 3), it looks as if you intend 'The verb to be read implies the
+Missing line 13:
+    printed text property' to be asserting something, but that tries to set the
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">I've also read Standard Rules by Graham Nelson, which is 42597 words long.</span><span class="insertion">a/b</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read <span class="deletion">English Language</span><span class="insertion">Standard Rules</span> by Graham Nelson, which is <span class="deletion">2288</span><span class="insertion">42597</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 6:
+</p>
+<p class="node">Problem__ PM_RelationWithBadProperty</p>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">  &gt;--&gt; You wrote 'The verb to be read implies the printed text property' (source</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">    text, line 3): but that doesn't seem to be a property, perhaps because you</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">    haven't defined it yet?</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">Problem__ PM_UnknownPropertyType</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">  &gt;--&gt; In the sentence 'The verb to be read implies the printed text property' (source</p>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node">    text, line 3), it looks as if you intend 'The verb to be read implies the</p>
+<p class="skeinerror">Missing line 13:
+</p>
+<p class="node">    printed text property' to be asserting something, but that tries to set the</p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

@@ -1,0 +1,39 @@
+--- text
+Missing problem (PM_InlineFunctionApplication):
+  >--> You wrote 'go awry 21' (source text, line 8), which I read as making use
+    of the phrase 'To go awry (N - a number)' (source text, line 3). This in
+    turn has what's called an 'inline' definition, written in a technical
+    notation usually needed only by the Standard Rules or other low-level
+    extensions. The definition here is
+    '{-primitive-definition:function-application};' but it seems to be broken.
+    A function application only makes sense if the first token, '21', is a
+    phrase: here it isn't.
+--- rv 1
+--- actual
+--- ideal
+[1] PM_InlineFunctionApplication (format 1)
+  >--> You wrote 'go awry 21' (source text, line 8), which I read as making use
+    of the phrase 'To go awry (N - a number)' (source text, line 3). This in
+    turn has what's called an 'inline' definition, written in a technical
+    notation usually needed only by the Standard Rules or other low-level
+    extensions. The definition here is
+    '{-primitive-definition:function-application};' but it seems to be broken.
+    A function application only makes sense if the first token, '21', is a
+    phrase: here it isn't.
+[end]
+--- colour
+Missing problem (PM_InlineFunctionApplication):
+  >--> You wrote 'go awry 21' (source text, line 8), which I read as making use
+    of the phrase 'To go awry (N - a number)' (source text, line 3). This in
+    turn has what's called an 'inline' definition, written in a technical
+    notation usually needed only by the Standard Rules or other low-level
+    extensions. The definition here is
+    '{-primitive-definition:function-application};' but it seems to be broken.
+    A function application only makes sense if the first token, '21', is a
+    phrase: here it isn't.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_InlineFunctionApplication):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'go awry 21' (source text, line 8), which I read as making use<br>    of the phrase 'To go awry (N - a number)' (source text, line 3). This in<br>    turn has what's called an 'inline' definition, written in a technical<br>    notation usually needed only by the Standard Rules or other low-level<br>    extensions. The definition here is<br>    '{-primitive-definition:function-application};' but it seems to be broken.<br>    A function application only makes sense if the first token, '21', is a<br>    phrase: here it isn't.</p>
+--- rv 1

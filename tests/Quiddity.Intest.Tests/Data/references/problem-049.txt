@@ -1,0 +1,30 @@
+--- text
+--- rv 0
+--- actual
+[1] PM_EntireGameHardwired (format 1)
+  >--> You wrote 'The entire game begins when Act I ends' (source text, line 5):
+    but the special 'Entire Game' scene cannot have its start or end modified,
+    because it is a built-in scene designed to be going on whenever there is
+    play going on in the story.
+[end]
+[2] PM_EntireGameHardwired (format 1)
+  >--> You wrote 'The entire game ends when Act I ends' (source text, line 7):
+    again, the special 'Entire Game' scene cannot have its start or end
+    modified.
+[end]
+--- ideal
+[1] PM_EntireGameHardwired (format 1)
+  >--> You wrote 'The entire game begins when Act I ends' (source text, line 5):
+    but the special 'Entire Game' scene cannot have its start or end modified,
+    because it is a built-in scene designed to be going on whenever there is
+    play going on in the story.
+[end]
+[2] PM_EntireGameHardwired (format 1)
+  >--> You wrote 'The entire game ends when Act I ends' (source text, line 7):
+    again, the special 'Entire Game' scene cannot have its start or end
+    modified.
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

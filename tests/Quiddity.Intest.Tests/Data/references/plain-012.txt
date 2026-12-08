@@ -1,0 +1,249 @@
+--- text
+Discrepancy at line 7:
+    <deleted:Problem__ PM_Unknown><inserted:  >--> In the sentence 'decide on N+7' (source text, line 5), I was expecting>
+Discrepancy at line 8:
+      <deleted:>--> In the sentence 'decide on N+7' (source><inserted:  to read a value, but instead found some> text<deleted:, line 5), I was expecting><inserted: that I couldn't understand ->
+Discrepancy at line 9:
+        <deleted:to read a value, but instead found some text that I couldn't understand -><inserted:'N+7'.>
+Discrepancy at line 10:
+        <deleted:'N+7'.><inserted:I was trying to match this phrase:>
+Discrepancy at line 11:
+        <deleted:I was trying to match this phrase:><inserted:  decide on (n+7 - value) >
+Discrepancy at line 12:
+        <deleted:  decide on (n+7 - value) ><inserted:But I didn't recognise 'n+7'.>
+Discrepancy at line 13:
+    <deleted:    But I didn't recognise 'n+7'.><inserted:Problem__ PM_EquationInsoluble>
+Discrepancy at line 14:
+    <deleted:Problem__ PM_EquationInsoluble><inserted:  >--> In 'let F be given by m = wibble F' (source text, line 10), you asked to>
+Discrepancy at line 15:
+      <deleted:>--> In '><inserted:  >let F be given by <inserted:the equation '>m = wibble F'<deleted: (source text, line 10), you asked to><inserted:, but I am unable to rearrange>
+Discrepancy at line 16:
+        <deleted:let F be given by >the equation <deleted:'m = wibble F', but I am unable to rearrange><inserted:in any simple way so that it sets 'F' equal to something else.>
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 45 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32067 words long.
+[end]
+[6] line 7 (format 7)
+  >--> In the sentence 'decide on N+7' (source text, line 5), I was expecting
+[end]
+[7] line 8 (format 7)
+    to read a value, but instead found some text that I couldn't understand -
+[end]
+[8] line 9 (format 7)
+    'N+7'.
+[end]
+[9] line 10 (format 7)
+    I was trying to match this phrase:
+[end]
+[10] line 11 (format 7)
+      decide on (n+7 - value) 
+[end]
+[11] line 12 (format 7)
+    But I didn't recognise 'n+7'.
+[end]
+[12] line 13 (format 7)
+Problem__ PM_EquationInsoluble
+[end]
+[13] line 14 (format 7)
+  >--> In 'let F be given by m = wibble F' (source text, line 10), you asked to
+[end]
+[14] line 15 (format 7)
+    let F be given by the equation 'm = wibble F', but I am unable to rearrange
+[end]
+[15] line 16 (format 7)
+    the equation in any simple way so that it sets 'F' equal to something else.
+[end]
+[16] line 17 (format 7)
+    Maybe you could write a more explicit equation? (You're certainly better at
+[end]
+[17] line 18 (format 7)
+    maths than I am; I can only make easy deductions.)
+[end]
+[18] line 19 (format 7)
+Inform 7 has finished.
+[end]
+[19] line 20 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 45 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32067 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_Unknown
+[end]
+[7] line 8 (format 7)
+  >--> In the sentence 'decide on N+7' (source text, line 5), I was expecting
+[end]
+[8] line 9 (format 7)
+    to read a value, but instead found some text that I couldn't understand -
+[end]
+[9] line 10 (format 7)
+    'N+7'.
+[end]
+[10] line 11 (format 7)
+    I was trying to match this phrase:
+[end]
+[11] line 12 (format 7)
+      decide on (n+7 - value) 
+[end]
+[12] line 13 (format 7)
+    But I didn't recognise 'n+7'.
+[end]
+[13] line 14 (format 7)
+Problem__ PM_EquationInsoluble
+[end]
+[14] line 15 (format 7)
+  >--> In 'let F be given by m = wibble F' (source text, line 10), you asked to
+[end]
+[15] line 16 (format 7)
+    let F be given by the equation 'm = wibble F', but I am unable to rearrange
+[end]
+[16] line 17 (format 7)
+    the equation in any simple way so that it sets 'F' equal to something else.
+[end]
+[17] line 18 (format 7)
+    Maybe you could write a more explicit equation? (You're certainly better at
+[end]
+[18] line 19 (format 7)
+    maths than I am; I can only make easy deductions.)
+[end]
+[19] line 20 (format 7)
+Inform 7 has finished.
+[end]
+[20] line 21 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 7:
+    [31mProblem__ PM_Unknown[0m[32m  >--> In the sentence 'decide on N+7' (source text, line 5), I was expecting[0m
+Discrepancy at line 8:
+      [31m>--> In the sentence 'decide on N+7' (source[0m[32m  to read a value, but instead found some[0m text[31m, line 5), I was expecting[0m[32m that I couldn't understand -[0m
+Discrepancy at line 9:
+        [31mto read a value, but instead found some text that I couldn't understand -[0m[32m'N+7'.[0m
+Discrepancy at line 10:
+        [31m'N+7'.[0m[32mI was trying to match this phrase:[0m
+Discrepancy at line 11:
+        [31mI was trying to match this phrase:[0m[32m  decide on (n+7 - value) [0m
+Discrepancy at line 12:
+        [31m  decide on (n+7 - value) [0m[32mBut I didn't recognise 'n+7'.[0m
+Discrepancy at line 13:
+    [31m    But I didn't recognise 'n+7'.[0m[32mProblem__ PM_EquationInsoluble[0m
+Discrepancy at line 14:
+    [31mProblem__ PM_EquationInsoluble[0m[32m  >--> In 'let F be given by m = wibble F' (source text, line 10), you asked to[0m
+Discrepancy at line 15:
+      [31m>--> In '[0m[32m  [0mlet F be given by [32mthe equation '[0mm = wibble F'[31m (source text, line 10), you asked to[0m[32m, but I am unable to rearrange[0m
+Discrepancy at line 16:
+        [31mlet F be given by [0mthe equation [31m'm = wibble F', but I am unable to rearrange[0m[32min any simple way so that it sets 'F' equal to something else.[0m
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_Unknown</span><span class="insertion">  &gt;--&gt; In the sentence 'decide on N+7' (source text, line 5), I was expecting</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">&gt;--&gt; In the sentence 'decide on N+7' (source</span><span class="insertion">  to read a value, but instead found some</span> text<span class="deletion">, line 5), I was expecting</span><span class="insertion"> that I couldn't understand -</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">to read a value, but instead found some text that I couldn't understand -</span><span class="insertion">'N+7'.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">'N+7'.</span><span class="insertion">I was trying to match this phrase:</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">I was trying to match this phrase:</span><span class="insertion">  decide on (n+7 - value) </span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">  decide on (n+7 - value) </span><span class="insertion">But I didn't recognise 'n+7'.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    But I didn't recognise 'n+7'.</span><span class="insertion">Problem__ PM_EquationInsoluble</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 14:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_EquationInsoluble</span><span class="insertion">  &gt;--&gt; In 'let F be given by m = wibble F' (source text, line 10), you asked to</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 15:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">&gt;--&gt; In '</span><span class="insertion">  </span>let F be given by <span class="insertion">the equation '</span>m = wibble F'<span class="deletion"> (source text, line 10), you asked to</span><span class="insertion">, but I am unable to rearrange</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 16:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">let F be given by </span>the equation <span class="deletion">'m = wibble F', but I am unable to rearrange</span><span class="insertion">in any simple way so that it sets 'F' equal to something else.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

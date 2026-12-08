@@ -1,0 +1,240 @@
+--- text
+Discrepancy at line 2:
+    Inform 7 v1<deleted:0><inserted:é>.2.0 has started.
+Discrepancy at line 3:
+    I<deleted:'ve now read your source text, which is 18 words long><inserted:nform 7 v1é.2.0 has started>.
+Discrepancy at line 4:
+    I've <deleted:also><inserted:now> read <deleted:version 10.2.0 of Basic Inform by Graham Nelson,><inserted:your source Taken.> which is 1<deleted:0687><inserted:8> words long.
+Discrepancy at line 5:
+    I've also read version 10.2.0 of <deleted:English Language><inserted:Basic Inform> by Graham Nelson, which is <deleted:2330><inserted:10687> words long.
+Discrepancy at line 6:
+    I've also read version 10.2.0 of <deleted:Standard Rules by><inserted:English a\\b Language xy> Graham Nelson, which is <deleted:35524><inserted:2330> words long.
+Discrepancy at line 7:
+    <deleted:Problem__ PM_EntryOfNonList><inserted:I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.>
+Discrepancy at line 8:
+      <deleted:>--> You wrote 'let N be><inserted:  doesn't make sense to me as a list entry, since the> entry <deleted:3 of K' (source text, line 5): but that><inserted:is taken from>
+Discrepancy at line 9:
+        <deleted:doesn't make sense to me as><inserted:something which isn't> a list<deleted: entry, since the entry is taken from><inserted:.>
+Discrepancy at line 10:
+     <deleted:   something which isn't a list.><inserted:über   I was trying to match one of these phrases:>
+Discrepancy at line 11:
+        <deleted:I was trying to match one of these phrases:><inserted:1.  let (n - a new name) be (entry 3 of k - description of relations of Ks to>
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 v1é.2.0 has started.
+[end]
+[2] line 3 (format 7)
+Inform 7 v1é.2.0 has started.
+[end]
+[3] line 4 (format 7)
+I've now read your source Taken. which is 18 words long.
+[end]
+[4] line 5 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10687 words long.
+[end]
+[5] line 6 (format 7)
+I've also read version 10.2.0 of English a\\b Language xy Graham Nelson, which is 2330 words long.
+[end]
+[6] line 7 (format 7)
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+[end]
+[7] line 8 (format 7)
+    doesn't make sense to me as a list entry, since the entry is taken from
+[end]
+[8] line 9 (format 7)
+    something which isn't a list.
+[end]
+[9] line 10 (format 7)
+ über   I was trying to match one of these phrases:
+[end]
+[10] line 11 (format 7)
+    1.  let (n - a new name) be (entry 3 of k - description of relations of Ks to
+[end]
+[11] line 12 (format 7)
+    Ls) 
+[end]
+[12] line 13 (format 7)
+    2.  let (n - a new name) be (entry 3 of k - name of kind) 
+[end]
+[13] line 14 (format 7)
+  >   3.  let (n - a new name) be (entry 3 of k - value) 
+[end]
+[14] line 15 (format 7)
+    4.  let (n - a temporary named value) be (entry 3 of k - value) 
+[end]
+[15] line 16 (format 7)
+    I recognised:
+[end]
+[16] line 17 (format 7)
+    entry 3 of k = a list entry, holding a value
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 18 words long.
+[end]
+[3] line 4 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_EntryOfNonList
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'let N be entry 3 of K' (source text, line 5): but that
+[end]
+[8] line 9 (format 7)
+    doesn't make sense to me as a list entry, since the entry is taken from
+[end]
+[9] line 10 (format 7)
+    something which isn't a list.
+[end]
+[10] line 11 (format 7)
+    I was trying to match one of these phrases:
+[end]
+[11] line 12 (format 7)
+    1.  let (n - a new name) be (entry 3 of k - description of relations of Ks to
+[end]
+[12] line 13 (format 7)
+    Ls) 
+[end]
+[13] line 14 (format 7)
+    2.  let (n - a new name) be (entry 3 of k - name of kind) 
+[end]
+[14] line 15 (format 7)
+    3.  let (n - a new name) be (entry 3 of k - value) 
+[end]
+[15] line 16 (format 7)
+    4.  let (n - a temporary named value) be (entry 3 of k - value) 
+[end]
+[16] line 17 (format 7)
+    I recognised:
+[end]
+[17] line 18 (format 7)
+    entry 3 of k = a list entry, holding a value
+[end]
+[18] line 19 (format 7)
+    The name 'n' doesn't yet exist.
+[end]
+[19] line 20 (format 7)
+Inform 7 has finished.
+[end]
+[20] line 21 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    Inform 7 v1[31m0[0m[32mé[0m.2.0 has started.
+Discrepancy at line 3:
+    I[31m've now read your source text, which is 18 words long[0m[32mnform 7 v1é.2.0 has started[0m.
+Discrepancy at line 4:
+    I've [31malso[0m[32mnow[0m read [31mversion 10.2.0 of Basic Inform by Graham Nelson,[0m[32myour source Taken.[0m which is 1[31m0687[0m[32m8[0m words long.
+Discrepancy at line 5:
+    I've also read version 10.2.0 of [31mEnglish Language[0m[32mBasic Inform[0m by Graham Nelson, which is [31m2330[0m[32m10687[0m words long.
+Discrepancy at line 6:
+    I've also read version 10.2.0 of [31mStandard Rules by[0m[32mEnglish a\\b Language xy[0m Graham Nelson, which is [31m35524[0m[32m2330[0m words long.
+Discrepancy at line 7:
+    [31mProblem__ PM_EntryOfNonList[0m[32mI've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.[0m
+Discrepancy at line 8:
+      [31m>--> You wrote 'let N be[0m[32m  doesn't make sense to me as a list entry, since the[0m entry [31m3 of K' (source text, line 5): but that[0m[32mis taken from[0m
+Discrepancy at line 9:
+        [31mdoesn't make sense to me as[0m[32msomething which isn't[0m a list[31m entry, since the entry is taken from[0m[32m.[0m
+Discrepancy at line 10:
+     [31m   something which isn't a list.[0m[32müber   I was trying to match one of these phrases:[0m
+Discrepancy at line 11:
+        [31mI was trying to match one of these phrases:[0m[32m1.  let (n - a new name) be (entry 3 of k - description of relations of Ks to[0m
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 7 v1<span class="deletion">0</span><span class="insertion">é</span>.2.0 has started.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 3:
+</p>
+<html>
+<body>
+<p class="node">
+I<span class="deletion">'ve now read your source text, which is 18 words long</span><span class="insertion">nform 7 v1é.2.0 has started</span>.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+I've <span class="deletion">also</span><span class="insertion">now</span> read <span class="deletion">version 10.2.0 of Basic Inform by Graham Nelson,</span><span class="insertion">your source Taken.</span> which is 1<span class="deletion">0687</span><span class="insertion">8</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read version 10.2.0 of <span class="deletion">English Language</span><span class="insertion">Basic Inform</span> by Graham Nelson, which is <span class="deletion">2330</span><span class="insertion">10687</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read version 10.2.0 of <span class="deletion">Standard Rules by</span><span class="insertion">English a\\b Language xy</span> Graham Nelson, which is <span class="deletion">35524</span><span class="insertion">2330</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_EntryOfNonList</span><span class="insertion">I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">&gt;--&gt; You wrote 'let N be</span><span class="insertion">  doesn't make sense to me as a list entry, since the</span> entry <span class="deletion">3 of K' (source text, line 5): but that</span><span class="insertion">is taken from</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">doesn't make sense to me as</span><span class="insertion">something which isn't</span> a list<span class="deletion"> entry, since the entry is taken from</span><span class="insertion">.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+ <span class="deletion">   something which isn't a list.</span><span class="insertion">über   I was trying to match one of these phrases:</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">I was trying to match one of these phrases:</span><span class="insertion">1.  let (n - a new name) be (entry 3 of k - description of relations of Ks to</span><br></p>
+</body>
+</html>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

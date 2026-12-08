@@ -1,0 +1,47 @@
+--- text
+Discrepancy on problem 1 (PM_LPTooManyElements):
+    <deleted:  >--> You wrote '2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2 specifies a weight' (source
+        text, line 5): but that specification contains too many numerical elements,
+        and is too complicated for Inform to handle.
+    >Unexpected problem 2 (PM_LPTooManyElements):
+  >--> You wrote '2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2 specifies a weight' (source
+    text, line 5): but that specification contains too many numerical elements,
+    and is too complicated for Inform to handle.
+--- rv 1
+--- actual
+[1] PM_LPTooManyElements (format 1)
+[end]
+[2] PM_LPTooManyElements (format 1)
+  >--> You wrote '2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2 specifies a weight' (source
+    text, line 5): but that specification contains too many numerical elements,
+    and is too complicated for Inform to handle.
+[end]
+--- ideal
+[1] PM_LPTooManyElements (format 1)
+  >--> You wrote '2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2 specifies a weight' (source
+    text, line 5): but that specification contains too many numerical elements,
+    and is too complicated for Inform to handle.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_LPTooManyElements):
+    [31m  >--> You wrote '2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2 specifies a weight' (source
+        text, line 5): but that specification contains too many numerical elements,
+        and is too complicated for Inform to handle.
+    [0mUnexpected problem 2 (PM_LPTooManyElements):
+  >--> You wrote '2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2 specifies a weight' (source
+    text, line 5): but that specification contains too many numerical elements,
+    and is too complicated for Inform to handle.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_LPTooManyElements):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote '2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2 specifies a weight' (source<br>    text, line 5): but that specification contains too many numerical elements,<br>    and is too complicated for Inform to handle.<br></span></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected problem 2 (PM_LPTooManyElements):
+</p>
+<p class="node">  &gt;--&gt; You wrote '2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2 specifies a weight' (source<br>    text, line 5): but that specification contains too many numerical elements,<br>    and is too complicated for Inform to handle.</p>
+--- rv 1

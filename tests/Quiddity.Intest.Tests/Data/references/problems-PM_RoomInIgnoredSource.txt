@@ -1,0 +1,32 @@
+--- text
+Unexpected problem 1 (Untestable not PM_RoomInIgnoredSource):
+  >--> You wrote 'existing story file' (source text, line 1): but existing
+    story files can only be used with the Z-machine, not with the Glulx
+    setting.
+Missing problem (PM_RoomInIgnoredSource):
+  >--> This is supposed to be a source text which only contains release
+    instructions to bind up an existing story file (for instance, one produced
+    using Inform 6). That's because the instruction 'Release along with an
+    existing story file' is present. So the source text must not contain rooms
+    or other game design - these would be ignored.
+--- rv 1
+--- colour
+Unexpected problem 1 (Untestable not PM_RoomInIgnoredSource):
+  >--> You wrote 'existing story file' (source text, line 1): but existing
+    story files can only be used with the Z-machine, not with the Glulx
+    setting.
+Missing problem (PM_RoomInIgnoredSource):
+  >--> This is supposed to be a source text which only contains release
+    instructions to bind up an existing story file (for instance, one produced
+    using Inform 6). That's because the instruction 'Release along with an
+    existing story file' is present. So the source text must not contain rooms
+    or other game design - these would be ignored.
+--- rv 1
+--- html
+<p class="skeinerror">Unexpected problem 1 (Untestable not PM_RoomInIgnoredSource):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'existing story file' (source text, line 1): but existing<br>    story files can only be used with the Z-machine, not with the Glulx<br>    setting.</p>
+<p class="skeinerror">Missing problem (PM_RoomInIgnoredSource):
+</p>
+<p class="node">  &gt;--&gt; This is supposed to be a source text which only contains release<br>    instructions to bind up an existing story file (for instance, one produced<br>    using Inform 6). That's because the instruction 'Release along with an<br>    existing story file' is present. So the source text must not contain rooms<br>    or other game design - these would be ignored.</p>
+--- rv 1

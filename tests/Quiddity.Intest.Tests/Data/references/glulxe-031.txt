@@ -1,0 +1,77 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    "M" = number: 1
+    "M" = number: 2
+    "M" = number: 3
+    "M" = number: 4
+    "M" = number: 6
+    "M" = number: 7
+    "K" = number: 1
+    "K" = number: 2
+    "K" = number: 3
+    "K" = number: 4
+    "K" = number: <inserted:4
+    "K" = number: >6
+    "K" = number: 7
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+"M" = number: 1
+"M" = number: 2
+"M" = number: 3
+"M" = number: 4
+"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+"K" = number: 4
+"K" = number: 4
+"K" = number: 6
+"K" = number: 7
+
+[end]
+--- ideal
+[1] opening text (format 5)
+"M" = number: 1
+"M" = number: 2
+"M" = number: 3
+"M" = number: 4
+"M" = number: 6
+"M" = number: 7
+"K" = number: 1
+"K" = number: 2
+"K" = number: 3
+"K" = number: 4
+"K" = number: 6
+"K" = number: 7
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    "M" = number: 1
+    "M" = number: 2
+    "M" = number: 3
+    "M" = number: 4
+    "M" = number: 6
+    "M" = number: 7
+    "K" = number: 1
+    "K" = number: 2
+    "K" = number: 3
+    "K" = number: 4
+    "K" = number: [32m4
+    "K" = number: [0m6
+    "K" = number: 7
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+"M" = number: 1<br>"M" = number: 2<br>"M" = number: 3<br>"M" = number: 4<br>"M" = number: 6<br>"M" = number: 7<br>"K" = number: 1<br>"K" = number: 2<br>"K" = number: 3<br>"K" = number: 4<br>"K" = number: <span class="insertion">4<br>"K" = number: </span>6<br>"K" = number: 7<br><br></p>
+</body>
+</html>
+--- rv 1

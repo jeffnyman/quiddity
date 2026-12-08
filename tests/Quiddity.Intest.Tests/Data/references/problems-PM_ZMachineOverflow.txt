@@ -1,0 +1,70 @@
+--- text
+Missing problem (PM_ZMachineOverflow):
+  >--> You wrote 'Scarlet is 255-0-0' (source text, line 9): but you use a
+    literal specification to make a value which is too large, at least with the
+    Settings for this project as they currently are. (Change to Glulx to be
+    allowed to use much larger numbers; meanwhile, you can see the size limits
+    for each way of writing a value on the Kinds page of the Index.)
+Missing problem (PM_ZMachineOverflow):
+  >--> You wrote 'Black is 1-0-0' (source text, line 10): again, you use a
+    literal specification to make a value which is too large.
+Missing problem (PM_ZMachineOverflow):
+  >--> You wrote 'Green is 0-128-0' (source text, line 12): again, you use a
+    literal specification to make a value which is too large.
+Missing problem (PM_LiteralOverflow):
+  >--> You wrote 'The canary count is 32768' (source text, line 20): but you
+    use a number which is too large, at least with the Settings for this
+    project as they currently are. (Change to Glulx to be allowed to use much
+    larger numbers.)
+Missing problem (PM_LiteralOverflow):
+  >--> You wrote 'The dragon count is -32769' (source text, line 21): again,
+    you use a number which is too large.
+Missing problem (PM_LiteralOverflow):
+  >--> You wrote 'The eggbox count is 100000' (source text, line 21): again,
+    you use a number which is too large.
+--- rv 1
+--- colour
+Missing problem (PM_ZMachineOverflow):
+  >--> You wrote 'Scarlet is 255-0-0' (source text, line 9): but you use a
+    literal specification to make a value which is too large, at least with the
+    Settings for this project as they currently are. (Change to Glulx to be
+    allowed to use much larger numbers; meanwhile, you can see the size limits
+    for each way of writing a value on the Kinds page of the Index.)
+Missing problem (PM_ZMachineOverflow):
+  >--> You wrote 'Black is 1-0-0' (source text, line 10): again, you use a
+    literal specification to make a value which is too large.
+Missing problem (PM_ZMachineOverflow):
+  >--> You wrote 'Green is 0-128-0' (source text, line 12): again, you use a
+    literal specification to make a value which is too large.
+Missing problem (PM_LiteralOverflow):
+  >--> You wrote 'The canary count is 32768' (source text, line 20): but you
+    use a number which is too large, at least with the Settings for this
+    project as they currently are. (Change to Glulx to be allowed to use much
+    larger numbers.)
+Missing problem (PM_LiteralOverflow):
+  >--> You wrote 'The dragon count is -32769' (source text, line 21): again,
+    you use a number which is too large.
+Missing problem (PM_LiteralOverflow):
+  >--> You wrote 'The eggbox count is 100000' (source text, line 21): again,
+    you use a number which is too large.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_ZMachineOverflow):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Scarlet is 255-0-0' (source text, line 9): but you use a<br>    literal specification to make a value which is too large, at least with the<br>    Settings for this project as they currently are. (Change to Glulx to be<br>    allowed to use much larger numbers; meanwhile, you can see the size limits<br>    for each way of writing a value on the Kinds page of the Index.)</p>
+<p class="skeinerror">Missing problem (PM_ZMachineOverflow):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Black is 1-0-0' (source text, line 10): again, you use a<br>    literal specification to make a value which is too large.</p>
+<p class="skeinerror">Missing problem (PM_ZMachineOverflow):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Green is 0-128-0' (source text, line 12): again, you use a<br>    literal specification to make a value which is too large.</p>
+<p class="skeinerror">Missing problem (PM_LiteralOverflow):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'The canary count is 32768' (source text, line 20): but you<br>    use a number which is too large, at least with the Settings for this<br>    project as they currently are. (Change to Glulx to be allowed to use much<br>    larger numbers.)</p>
+<p class="skeinerror">Missing problem (PM_LiteralOverflow):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'The dragon count is -32769' (source text, line 21): again,<br>    you use a number which is too large.</p>
+<p class="skeinerror">Missing problem (PM_LiteralOverflow):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'The eggbox count is 100000' (source text, line 21): again,<br>    you use a number which is too large.</p>
+--- rv 1

@@ -1,0 +1,38 @@
+--- edits 18
+--- text
+Inform 7 <deleted:build >6L26 has start<deleted:ed><inserted:yd>.
+I've now read your source text, <deleted:which><inserted:a\\b is 4 words long.
+I've now read your source text, a\\b> is 4 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+<deleted:Problem__ PM_MultiplyVague
+  >><inserted:  x>--> You wrote 'Five rooms are lighted' (source text, line <deleted:1):><inserted:Taken.> but multiple<deleted:
+    objects can only be put into relationships, by saying something like 'In
+    the Drawing Room are two women.', and all other assertions with multiple
+    objects are disallowed: so 'Three doors are open.' is rejected - I can't
+    tell which three.
+Inform 7 has finished: 17 centiseconds used.
+>
+
+--- colour
+Inform 7 [31mbuild [0m6L26 has start[31med[0m[32myd[0m.
+I've now read your source text, [31mwhich[0m[32ma\\b is 4 words long.
+I've now read your source text, a\\b[0m is 4 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[31mProblem__ PM_MultiplyVague
+  >[0m[32m  x[0m--> You wrote 'Five rooms are lighted' (source text, line [31m1):[0m[32mTaken.[0m but multiple[31m
+    objects can only be put into relationships, by saying something like 'In
+    the Drawing Room are two women.', and all other assertions with multiple
+    objects are disallowed: so 'Three doors are open.' is rejected - I can't
+    tell which three.
+Inform 7 has finished: 17 centiseconds used.
+[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 <span class="deletion">build </span>6L26 has start<span class="deletion">ed</span><span class="insertion">yd</span>.<br>I've now read your source text, <span class="deletion">which</span><span class="insertion">a\\b is 4 words long.<br>I've now read your source text, a\\b</span> is 4 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42597 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br><span class="deletion">Problem__ PM_MultiplyVague<br>  &gt;</span><span class="insertion">  x</span>--&gt; You wrote 'Five rooms are lighted' (source text, line <span class="deletion">1):</span><span class="insertion">Taken.</span> but multiple<span class="deletion"><br>    objects can only be put into relationships, by saying something like 'In<br>    the Drawing Room are two women.', and all other assertions with multiple<br>    objects are disallowed: so 'Three doors are open.' is rejected - I can't<br>    tell which three.<br>Inform 7 has finished: 17 centiseconds used.<br></span><br></p>
+</body>
+</html>

@@ -1,0 +1,152 @@
+--- text
+Discrepancy on turn 5 (reply to "x tightly sealed box"):
+    <deleted:You see nothing special about the box.
+
+    >Unexpected turn 6 (reply to "x tightly sealed box" not reply to "open box"):
+You see nothing special about the box.
+
+Discrepancy on turn 9 (reply to "x open box"):
+    The box is empty.
+
+    <inserted:The box is empty.
+
+    >Missing turn (reply to "x opened box"):
+The box is empty.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+
+(Testing.)
+
+[end]
+[2] reply to "x open box" (format 4)
+You can't see any such thing.
+
+[end]
+[3] reply to "x closed box" (format 4)
+You see nothing special about the box.
+
+[end]
+[4] reply to "x shut box" (format 4)
+You see nothing special about the box.
+
+[end]
+[5] reply to "x sealed box" (format 4)
+You see nothing special about the box.
+
+[end]
+[6] reply to "x tightly sealed box" (format 4)
+[end]
+[7] reply to "x tightly sealed box" (format 4)
+You see nothing special about the box.
+
+[end]
+[8] reply to "open box" (format 4)
+You open the box.
+
+[end]
+[9] reply to "x shut box" (format 4)
+You can't see any such thing.
+
+[end]
+[10] reply to "x open box" (format 4)
+The box is empty.
+
+The box is empty.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+
+(Testing.)
+
+[end]
+[2] reply to "x open box" (format 4)
+You can't see any such thing.
+
+[end]
+[3] reply to "x closed box" (format 4)
+You see nothing special about the box.
+
+[end]
+[4] reply to "x shut box" (format 4)
+You see nothing special about the box.
+
+[end]
+[5] reply to "x sealed box" (format 4)
+You see nothing special about the box.
+
+[end]
+[6] reply to "x tightly sealed box" (format 4)
+You see nothing special about the box.
+
+[end]
+[7] reply to "open box" (format 4)
+You open the box.
+
+[end]
+[8] reply to "x shut box" (format 4)
+You can't see any such thing.
+
+[end]
+[9] reply to "x open box" (format 4)
+The box is empty.
+
+[end]
+[10] reply to "x opened box" (format 4)
+The box is empty.
+
+[end]
+--- colour
+Discrepancy on turn 5 (reply to "x tightly sealed box"):
+    [31mYou see nothing special about the box.
+
+    [0mUnexpected turn 6 (reply to "x tightly sealed box" not reply to "open box"):
+You see nothing special about the box.
+
+Discrepancy on turn 9 (reply to "x open box"):
+    The box is empty.
+
+    [32mThe box is empty.
+
+    [0mMissing turn (reply to "x opened box"):
+The box is empty.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 5 (reply to "x tightly sealed box"):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">You see nothing special about the box.<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected turn 6 (reply to "x tightly sealed box" not reply to "open box"):
+</p>
+<p class="node">You see nothing special about the box.<br></p>
+<p class="skeinerror">Discrepancy on turn 9 (reply to "x open box"):
+</p>
+<html>
+<body>
+<p class="node">
+The box is empty.<br><br><span class="insertion">The box is empty.<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "x opened box"):
+</p>
+<p class="node">The box is empty.<br></p>
+--- rv 1

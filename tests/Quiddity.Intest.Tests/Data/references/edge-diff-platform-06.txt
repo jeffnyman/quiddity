@@ -1,0 +1,14 @@
+--- edits 3
+--- text
+<deleted:abc><inserted:abd>
+
+--- colour
+[31mabc[0m[32mabd[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+<span class="deletion">abc</span><span class="insertion">abd</span><br></p>
+</body>
+</html>

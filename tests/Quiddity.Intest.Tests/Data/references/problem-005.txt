@@ -1,0 +1,24 @@
+--- text
+Missing problem (PM_UnderstandAsBadValue):
+  >--> You wrote 'Understand "look frog" as the instead rules' (source text, line 3):
+    but 'understand ... as ...' gives text meaning a value whose kind is not
+    allowed, and should be a value such as 100.
+--- rv 1
+--- actual
+--- ideal
+[1] PM_UnderstandAsBadValue (format 1)
+  >--> You wrote 'Understand "look frog" as the instead rules' (source text, line 3):
+    but 'understand ... as ...' gives text meaning a value whose kind is not
+    allowed, and should be a value such as 100.
+[end]
+--- colour
+Missing problem (PM_UnderstandAsBadValue):
+  >--> You wrote 'Understand "look frog" as the instead rules' (source text, line 3):
+    but 'understand ... as ...' gives text meaning a value whose kind is not
+    allowed, and should be a value such as 100.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_UnderstandAsBadValue):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Understand "look frog" as the instead rules' (source text, line 3):<br>    but 'understand ... as ...' gives text meaning a value whose kind is not<br>    allowed, and should be a value such as 100.</p>
+--- rv 1

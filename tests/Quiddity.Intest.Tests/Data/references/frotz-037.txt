@@ -1,0 +1,205 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Square One
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Square One
+    You can see an elegant jacket and a top hat here.
+
+    (Testing.)
+
+    <inserted:Actions listing on.
+
+    >Unexpected turn 1 (reply to "wear jacket" not reply to "actions"):
+[wearing the elegant jacket]
+(first taking the elegant jacket)
+[(1) taking the elegant jacket - silently]
+The jacket resists!
+[(1) taking the elegant jacket - silently - failed]
+
+[wearing the elegant jacket - failed the can't wear what's not held rule]
+
+Unexpected turn 2 (reply to "wear hat" not reply to "actions"):
+[wearing the top hat]
+(first taking the top hat)
+[(1) taking the top hat - silently]
+The top hat resists!
+[(1) taking the top hat - silently - failed]
+
+[wearing the top hat - failed the can't wear what's not held rule]
+
+Missing turn (reply to "actions"):
+Actions listing on.
+
+Missing turn (reply to "wear jacket"):
+[wearing the elegant jacket]
+(first taking the elegant jacket)
+[(1) taking the elegant jacket - silently]
+The jacket resists!
+[(1) taking the elegant jacket - silently - failed]
+
+[wearing the elegant jacket - failed the can't wear what's not held rule]
+
+Missing turn (reply to "wear hat"):
+[wearing the top hat]
+(first taking the top hat)
+[(1) taking the top hat - silently]
+The top hat resists!
+[(1) taking the top hat - silently - failed]
+
+[wearing the top hat - failed the can't wear what's not held rule]
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Square One
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Square One
+You can see an elegant jacket and a top hat here.
+
+(Testing.)
+
+Actions listing on.
+
+[end]
+[2] reply to "wear jacket" (format 4)
+[wearing the elegant jacket]
+(first taking the elegant jacket)
+[(1) taking the elegant jacket - silently]
+The jacket resists!
+[(1) taking the elegant jacket - silently - failed]
+
+[wearing the elegant jacket - failed the can't wear what's not held rule]
+
+[end]
+[3] reply to "wear hat" (format 4)
+[wearing the top hat]
+(first taking the top hat)
+[(1) taking the top hat - silently]
+The top hat resists!
+[(1) taking the top hat - silently - failed]
+
+[wearing the top hat - failed the can't wear what's not held rule]
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Square One
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Square One
+You can see an elegant jacket and a top hat here.
+
+(Testing.)
+
+[end]
+[2] reply to "actions" (format 4)
+Actions listing on.
+
+[end]
+[3] reply to "wear jacket" (format 4)
+[wearing the elegant jacket]
+(first taking the elegant jacket)
+[(1) taking the elegant jacket - silently]
+The jacket resists!
+[(1) taking the elegant jacket - silently - failed]
+
+[wearing the elegant jacket - failed the can't wear what's not held rule]
+
+[end]
+[4] reply to "wear hat" (format 4)
+[wearing the top hat]
+(first taking the top hat)
+[(1) taking the top hat - silently]
+The top hat resists!
+[(1) taking the top hat - silently - failed]
+
+[wearing the top hat - failed the can't wear what's not held rule]
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Square One
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+    Square One
+    You can see an elegant jacket and a top hat here.
+
+    (Testing.)
+
+    [32mActions listing on.
+
+    [0mUnexpected turn 1 (reply to "wear jacket" not reply to "actions"):
+[wearing the elegant jacket]
+(first taking the elegant jacket)
+[(1) taking the elegant jacket - silently]
+The jacket resists!
+[(1) taking the elegant jacket - silently - failed]
+
+[wearing the elegant jacket - failed the can't wear what's not held rule]
+
+Unexpected turn 2 (reply to "wear hat" not reply to "actions"):
+[wearing the top hat]
+(first taking the top hat)
+[(1) taking the top hat - silently]
+The top hat resists!
+[(1) taking the top hat - silently - failed]
+
+[wearing the top hat - failed the can't wear what's not held rule]
+
+Missing turn (reply to "actions"):
+Actions listing on.
+
+Missing turn (reply to "wear jacket"):
+[wearing the elegant jacket]
+(first taking the elegant jacket)
+[(1) taking the elegant jacket - silently]
+The jacket resists!
+[(1) taking the elegant jacket - silently - failed]
+
+[wearing the elegant jacket - failed the can't wear what's not held rule]
+
+Missing turn (reply to "wear hat"):
+[wearing the top hat]
+(first taking the top hat)
+[(1) taking the top hat - silently]
+The top hat resists!
+[(1) taking the top hat - silently - failed]
+
+[wearing the top hat - failed the can't wear what's not held rule]
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Square One<br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D<br><br>Square One<br>You can see an elegant jacket and a top hat here.<br><br>(Testing.)<br><br><span class="insertion">Actions listing on.<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected turn 1 (reply to "wear jacket" not reply to "actions"):
+</p>
+<p class="node">[wearing the elegant jacket]<br>(first taking the elegant jacket)<br>[(1) taking the elegant jacket - silently]<br>The jacket resists!<br>[(1) taking the elegant jacket - silently - failed]<br><br>[wearing the elegant jacket - failed the can't wear what's not held rule]<br></p>
+<p class="skeinerror">Unexpected turn 2 (reply to "wear hat" not reply to "actions"):
+</p>
+<p class="node">[wearing the top hat]<br>(first taking the top hat)<br>[(1) taking the top hat - silently]<br>The top hat resists!<br>[(1) taking the top hat - silently - failed]<br><br>[wearing the top hat - failed the can't wear what's not held rule]<br></p>
+<p class="skeinerror">Missing turn (reply to "actions"):
+</p>
+<p class="node">Actions listing on.<br></p>
+<p class="skeinerror">Missing turn (reply to "wear jacket"):
+</p>
+<p class="node">[wearing the elegant jacket]<br>(first taking the elegant jacket)<br>[(1) taking the elegant jacket - silently]<br>The jacket resists!<br>[(1) taking the elegant jacket - silently - failed]<br><br>[wearing the elegant jacket - failed the can't wear what's not held rule]<br></p>
+<p class="skeinerror">Missing turn (reply to "wear hat"):
+</p>
+<p class="node">[wearing the top hat]<br>(first taking the top hat)<br>[(1) taking the top hat - silently]<br>The top hat resists!<br>[(1) taking the top hat - silently - failed]<br><br>[wearing the top hat - failed the can't wear what's not held rule]<br></p>
+--- rv 1

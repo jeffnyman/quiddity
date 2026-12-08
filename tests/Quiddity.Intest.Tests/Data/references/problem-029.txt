@@ -1,0 +1,24 @@
+--- text
+Missing problem (PM_PropertyKindClashes):
+  >--> You wrote 'A container has some text called bogosity' (source text, line 2),
+    but 'text' contradicts what I previously thought about the property
+    bogosity, which was that it was a number.
+--- rv 1
+--- actual
+--- ideal
+[1] PM_PropertyKindClashes (format 1)
+  >--> You wrote 'A container has some text called bogosity' (source text, line 2),
+    but 'text' contradicts what I previously thought about the property
+    bogosity, which was that it was a number.
+[end]
+--- colour
+Missing problem (PM_PropertyKindClashes):
+  >--> You wrote 'A container has some text called bogosity' (source text, line 2),
+    but 'text' contradicts what I previously thought about the property
+    bogosity, which was that it was a number.
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_PropertyKindClashes):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'A container has some text called bogosity' (source text, line 2),<br>    but 'text' contradicts what I previously thought about the property<br>    bogosity, which was that it was a number.</p>
+--- rv 1

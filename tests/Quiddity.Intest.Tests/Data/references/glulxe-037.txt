@@ -1,0 +1,81 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <deleted:This><inserted:and
+    This> has a
+    sudden line break.
+    There's no skipped line above this one. And we didn't break a line just then.
+    But here's a paragraph break.
+
+    And here I resume.
+    There wasn't a para break before this line.
+
+    But there was before this line.
+
+
+    "whether or not a paragraph break is pending" = truth state: false
+    Now I say something, and "whether or not a paragraph break is pending" = truth state: true
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+and
+This has a
+sudden line break.
+There's no skipped line above this one. And we didn't break a line just then.
+But here's a paragraph break.
+
+And here I resume.
+There wasn't a para break before this line.
+
+But there was before this line.
+
+
+"whether or not a paragraph break is pending" = truth state: false
+Now I say something, and "whether or not a paragraph break is pending" = truth state: true
+
+[end]
+--- ideal
+[1] opening text (format 5)
+This has a
+sudden line break.
+There's no skipped line above this one. And we didn't break a line just then.
+But here's a paragraph break.
+
+And here I resume.
+There wasn't a para break before this line.
+
+But there was before this line.
+
+
+"whether or not a paragraph break is pending" = truth state: false
+Now I say something, and "whether or not a paragraph break is pending" = truth state: true
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [31mThis[0m[32mand
+    This[0m has a
+    sudden line break.
+    There's no skipped line above this one. And we didn't break a line just then.
+    But here's a paragraph break.
+
+    And here I resume.
+    There wasn't a para break before this line.
+
+    But there was before this line.
+
+
+    "whether or not a paragraph break is pending" = truth state: false
+    Now I say something, and "whether or not a paragraph break is pending" = truth state: true
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">This</span><span class="insertion">and<br>This</span> has a<br>sudden line break.<br>There's no skipped line above this one. And we didn't break a line just then.<br>But here's a paragraph break.<br><br>And here I resume.<br>There wasn't a para break before this line.<br><br>But there was before this line.<br><br><br>"whether or not a paragraph break is pending" = truth state: false<br>Now I say something, and "whether or not a paragraph break is pending" = truth state: true<br><br></p>
+</body>
+</html>
+--- rv 1

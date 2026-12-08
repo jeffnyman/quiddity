@@ -1,0 +1,36 @@
+--- edits 6
+--- text
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is <deleted:10><inserted:naïve> words long.
+I've also read version 2 of Basic Inform by Graham Nelson, which is 8488 words long.
+I've also read version 2 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 7 of Standard Rules by Graham Nelson, which is 35135 words long.
+Problem__ PM_BadOriginURL
+  >--> You wrote 'The origin URL for this story is "Emily's Home Page"' (source
+    text, line 1): but tries to give an invalid origin URL, which must begin
+    'http://' or 'https://'.<inserted:
+such north naïve Laboratory>
+Inform 7 has finished.
+
+
+--- colour
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is [31m10[0m[32mnaïve[0m words long.
+I've also read version 2 of Basic Inform by Graham Nelson, which is 8488 words long.
+I've also read version 2 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 7 of Standard Rules by Graham Nelson, which is 35135 words long.
+Problem__ PM_BadOriginURL
+  >--> You wrote 'The origin URL for this story is "Emily's Home Page"' (source
+    text, line 1): but tries to give an invalid origin URL, which must begin
+    'http://' or 'https://'.[32m
+such north naïve Laboratory[0m
+Inform 7 has finished.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.2.0 has started.<br>I've now read your source text, which is <span class="deletion">10</span><span class="insertion">naïve</span> words long.<br>I've also read version 2 of Basic Inform by Graham Nelson, which is 8488 words long.<br>I've also read version 2 of English Language by Graham Nelson, which is 2330 words long.<br>I've also read version 7 of Standard Rules by Graham Nelson, which is 35135 words long.<br>Problem__ PM_BadOriginURL<br>  &gt;--&gt; You wrote 'The origin URL for this story is "Emily's Home Page"' (source<br>    text, line 1): but tries to give an invalid origin URL, which must begin<br>    'http://' or 'https://'.<span class="insertion"><br>such north naïve Laboratory</span><br>Inform 7 has finished.<br><br></p>
+</body>
+</html>

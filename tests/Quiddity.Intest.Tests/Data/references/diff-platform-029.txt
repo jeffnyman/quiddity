@@ -1,0 +1,58 @@
+--- edits 4
+--- text
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 487 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11029 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35493 words long.
+Problem__ PM_PlainOtherwiseAfterIfComma
+  >--> You wrote 'To demonstrate the bug' (source text, line 17), but
+    'otherwise' cannot be used on its own immediately after an 'if ..., ...'
+    which combines condition and outcome in a single instruction. 'otherwise
+    ...', where an alternative course of action is given, is okay, so that we
+    then have two consecutive lines giving what to do in each case. But
+    'otherwise' on its own should only be part of a larger, multi-instruction
+    'if'.
+Problem__ PM_PlainOtherwiseAfterIfComma
+  >--> You wrote 'To demonstrate an even worse side effect of the bug' (source
+    text, line 41), but 'otherwise' cannot be used on its own immediately after
+    an 'if ..., ...' which combines condition and outcome in <deleted:a><inserted:z> single
+    instruction. 'otherwise ...', where an alternative course of action is
+    given, is okay, so that we then have two consecutive lines giving what to
+    do in each case. But 'otherwise' on its own should only be part of a
+    larger, multi-instruction 'if'.
+Inform 7 has finished.
+
+
+--- colour
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 487 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11029 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35493 words long.
+Problem__ PM_PlainOtherwiseAfterIfComma
+  >--> You wrote 'To demonstrate the bug' (source text, line 17), but
+    'otherwise' cannot be used on its own immediately after an 'if ..., ...'
+    which combines condition and outcome in a single instruction. 'otherwise
+    ...', where an alternative course of action is given, is okay, so that we
+    then have two consecutive lines giving what to do in each case. But
+    'otherwise' on its own should only be part of a larger, multi-instruction
+    'if'.
+Problem__ PM_PlainOtherwiseAfterIfComma
+  >--> You wrote 'To demonstrate an even worse side effect of the bug' (source
+    text, line 41), but 'otherwise' cannot be used on its own immediately after
+    an 'if ..., ...' which combines condition and outcome in [31ma[0m[32mz[0m single
+    instruction. 'otherwise ...', where an alternative course of action is
+    given, is okay, so that we then have two consecutive lines giving what to
+    do in each case. But 'otherwise' on its own should only be part of a
+    larger, multi-instruction 'if'.
+Inform 7 has finished.
+
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 v10.2.0 has started.<br>I've now read your source text, which is 487 words long.<br>I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11029 words long.<br>I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.<br>I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35493 words long.<br>Problem__ PM_PlainOtherwiseAfterIfComma<br>  &gt;--&gt; You wrote 'To demonstrate the bug' (source text, line 17), but<br>    'otherwise' cannot be used on its own immediately after an 'if ..., ...'<br>    which combines condition and outcome in a single instruction. 'otherwise<br>    ...', where an alternative course of action is given, is okay, so that we<br>    then have two consecutive lines giving what to do in each case. But<br>    'otherwise' on its own should only be part of a larger, multi-instruction<br>    'if'.<br>Problem__ PM_PlainOtherwiseAfterIfComma<br>  &gt;--&gt; You wrote 'To demonstrate an even worse side effect of the bug' (source<br>    text, line 41), but 'otherwise' cannot be used on its own immediately after<br>    an 'if ..., ...' which combines condition and outcome in <span class="deletion">a</span><span class="insertion">z</span> single<br>    instruction. 'otherwise ...', where an alternative course of action is<br>    given, is okay, so that we then have two consecutive lines giving what to<br>    do in each case. But 'otherwise' on its own should only be part of a<br>    larger, multi-instruction 'if'.<br>Inform 7 has finished.<br><br></p>
+</body>
+</html>

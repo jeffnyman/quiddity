@@ -1,0 +1,158 @@
+--- text
+Discrepancy at line 5:
+    <deleted:I've also read English Language by Graham Nelson, which is 2288 words long.><inserted:über>
+Discrepancy at line 6:
+    <deleted:Problem__ PM_TableValueBelowKind><inserted:I've also read English Language by Graham Nelson, which is 2288 words long.>
+Discrepancy at line 7:
+    <deleted:  >--> In '><inserted:Problem__ PM_>Table<deleted: of Whoops' (source text, line 5), column 1 (fruit), the entry><inserted:ValueBelowKind>
+Discrepancy at line 8:
+       <deleted: >'pear' (source text, line 8) (row 2) is a genuine, non-blank entry: it's a
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 24 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+über
+[end]
+[5] line 6 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_TableValueBelowKind
+[end]
+[7] line 8 (format 7)
+   'pear' (source text, line 8) (row 2) is a genuine, non-blank entry: it's a
+[end]
+[8] line 9 (format 7)
+    specific value. That's fine, of course - the whole idea of a table is to
+[end]
+[9] line 10 (format 7)
+    contain values - but this is a column which already contains a name of a
+[end]
+[10] line 11 (format 7)
+    kind: 'thing' (source text, line 7). Names of kinds are only allowed at
+[end]
+[11] line 12 (format 7)
+    the top of otherwise blank columns: they tell me what might eventually go
+[end]
+[12] line 13 (format 7)
+    there. So the kind name has to go. You can replace it with a blank '--',
+[end]
+[13] line 14 (format 7)
+    and then either let me deduce the kind by myself, working it out from the
+[end]
+[14] line 15 (format 7)
+    actual values in the column, or you can put the kind in brackets after the
+[end]
+[15] line 16 (format 7)
+    column's name, at the top.)
+[end]
+[16] line 17 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[17] line 18 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 24 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_TableValueBelowKind
+[end]
+[6] line 7 (format 7)
+  >--> In 'Table of Whoops' (source text, line 5), column 1 (fruit), the entry
+[end]
+[7] line 8 (format 7)
+    'pear' (source text, line 8) (row 2) is a genuine, non-blank entry: it's a
+[end]
+[8] line 9 (format 7)
+    specific value. That's fine, of course - the whole idea of a table is to
+[end]
+[9] line 10 (format 7)
+    contain values - but this is a column which already contains a name of a
+[end]
+[10] line 11 (format 7)
+    kind: 'thing' (source text, line 7). Names of kinds are only allowed at
+[end]
+[11] line 12 (format 7)
+    the top of otherwise blank columns: they tell me what might eventually go
+[end]
+[12] line 13 (format 7)
+    there. So the kind name has to go. You can replace it with a blank '--',
+[end]
+[13] line 14 (format 7)
+    and then either let me deduce the kind by myself, working it out from the
+[end]
+[14] line 15 (format 7)
+    actual values in the column, or you can put the kind in brackets after the
+[end]
+[15] line 16 (format 7)
+    column's name, at the top.)
+[end]
+[16] line 17 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[17] line 18 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 5:
+    [31mI've also read English Language by Graham Nelson, which is 2288 words long.[0m[32müber[0m
+Discrepancy at line 6:
+    [31mProblem__ PM_TableValueBelowKind[0m[32mI've also read English Language by Graham Nelson, which is 2288 words long.[0m
+Discrepancy at line 7:
+    [31m  >--> In '[0m[32mProblem__ PM_[0mTable[31m of Whoops' (source text, line 5), column 1 (fruit), the entry[0m[32mValueBelowKind[0m
+Discrepancy at line 8:
+       [31m [0m'pear' (source text, line 8) (row 2) is a genuine, non-blank entry: it's a
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">I've also read English Language by Graham Nelson, which is 2288 words long.</span><span class="insertion">über</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_TableValueBelowKind</span><span class="insertion">I've also read English Language by Graham Nelson, which is 2288 words long.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; In '</span><span class="insertion">Problem__ PM_</span>Table<span class="deletion"> of Whoops' (source text, line 5), column 1 (fruit), the entry</span><span class="insertion">ValueBelowKind</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+   <span class="deletion"> </span>'pear' (source text, line 8) (row 2) is a genuine, non-blank entry: it's a<br></p>
+</body>
+</html>
+--- rv 1

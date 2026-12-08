@@ -1,0 +1,158 @@
+--- text
+Discrepancy at line 17:
+    Problem__ PM_TableDefiningNothing<inserted: a\b\c>
+Discrepancy at line 21:
+    Inform 7 has finished: <deleted:36 >centiseconds used.
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7.10.1 build 6M92 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 32 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42662 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2297 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_NameWithText
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'Some ships are defined by Table 1' (source text, line 1)
+[end]
+[7] line 8 (format 7)
+    (which asserts that 'b "v"' (source text, line 7) is\are 'Some ships' (source
+[end]
+[8] line 9 (format 7)
+    text, line 1)): but this seems to give something a name which contains
+[end]
+[9] line 10 (format 7)
+    double-quoted text, which is not allowed. If you do need quotes in a name,
+[end]
+[10] line 11 (format 7)
+    one option would be to write something like 'In the Saloon is 'Black'
+[end]
+[11] line 12 (format 7)
+    Jacques Bernoulli.'; but this problem message is often caused by an
+[end]
+[12] line 13 (format 7)
+    accident in punctuation, in which case you never intended to create an
+[end]
+[13] line 14 (format 7)
+    object - you thought that the text ended a sentence because it finished
+[end]
+[14] line 15 (format 7)
+    with sentence-ending punctuation, when in fact it didn't, so that I read
+[end]
+[15] line 16 (format 7)
+    the next words as following on.
+[end]
+[16] line 17 (format 7)
+Problem__ PM_TableDefiningNothing a\b\c
+[end]
+[17] line 18 (format 7)
+  >--> In row 2 of 'Table 1 - Vessels' (source text, line 4), the entry 'b "v"'
+[end]
+[18] line 19 (format 7)
+    (source text, line 7) seems not to have defined a thing there, so perhaps
+[end]
+[19] line 20 (format 7)
+    the first column did not consist of new names?
+[end]
+[20] line 21 (format 7)
+Inform 7 has finished: centiseconds used.
+[end]
+[21] line 22 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7.10.1 build 6M92 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 32 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42662 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2297 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_NameWithText
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'Some ships are defined by Table 1' (source text, line 1)
+[end]
+[7] line 8 (format 7)
+    (which asserts that 'b "v"' (source text, line 7) is/are 'Some ships' (source
+[end]
+[8] line 9 (format 7)
+    text, line 1)): but this seems to give something a name which contains
+[end]
+[9] line 10 (format 7)
+    double-quoted text, which is not allowed. If you do need quotes in a name,
+[end]
+[10] line 11 (format 7)
+    one option would be to write something like 'In the Saloon is 'Black'
+[end]
+[11] line 12 (format 7)
+    Jacques Bernoulli.'; but this problem message is often caused by an
+[end]
+[12] line 13 (format 7)
+    accident in punctuation, in which case you never intended to create an
+[end]
+[13] line 14 (format 7)
+    object - you thought that the text ended a sentence because it finished
+[end]
+[14] line 15 (format 7)
+    with sentence-ending punctuation, when in fact it didn't, so that I read
+[end]
+[15] line 16 (format 7)
+    the next words as following on.
+[end]
+[16] line 17 (format 7)
+Problem__ PM_TableDefiningNothing
+[end]
+[17] line 18 (format 7)
+  >--> In row 2 of 'Table 1 - Vessels' (source text, line 4), the entry 'b "v"'
+[end]
+[18] line 19 (format 7)
+    (source text, line 7) seems not to have defined a thing there, so perhaps
+[end]
+[19] line 20 (format 7)
+    the first column did not consist of new names?
+[end]
+[20] line 21 (format 7)
+Inform 7 has finished: 36 centiseconds used.
+[end]
+[21] line 22 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 17:
+    Problem__ PM_TableDefiningNothing[32m a\b\c[0m
+Discrepancy at line 21:
+    Inform 7 has finished: [31m36 [0mcentiseconds used.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 17:
+</p>
+<html>
+<body>
+<p class="node">
+Problem__ PM_TableDefiningNothing<span class="insertion"> a\b\c</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 21:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 7 has finished: <span class="deletion">36 </span>centiseconds used.<br></p>
+</body>
+</html>
+--- rv 1

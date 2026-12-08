@@ -1,0 +1,75 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    <inserted: Home
+    >Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    <deleted:
+    Home
+
+    (Testing.)
+
+    >Missing turn (reply to "z"):
+Time passes.
+
+Oh, 5 bricks smashed.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 999999 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Time passes.
+
+Oh, 5 bricks smashed.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    [32m Home
+    [0mWelcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [31m
+    Home
+
+    (Testing.)
+
+    [0mMissing turn (reply to "z"):
+Time passes.
+
+Oh, 5 bricks smashed.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br><span class="insertion"> Home<br></span>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><span class="deletion"><br>Home<br><br>(Testing.)<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "z"):
+</p>
+<p class="node">Time passes.<br><br>Oh, 5 bricks smashed.<br></p>
+--- rv 1

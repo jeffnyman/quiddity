@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">(row 3)  | 9 | nine |
+(row 4)  | 27 | twenty-seven |
+(row 5)  | 154 | one hundred and fifty-four |
+(row 6)  | --  -- 
+(row 7)  | --  -- 
+(row 8)  | --  -- 
+(row 9)  | --  -- 
+Table of Selected Numbers
+(row 1)  | 27 | twenty-seven |
+(row 2)  | 3 | three |
+(row 3)  | 154 | one hundred and fifty-four |
+(row 4)  | 9 | nine |</result>
+    <commentary xml:space="preserve">(row 3)  | 9 | nine |
+(row 4)  | 27 | twenty-seven |
+(row 5)  | 154 | one hundred and fifty-four |
+(row 6)  | --  -- 
+(row 7)  | --  -- 
+(row 8)  | --  -- 
+(row 9)  | --  -- 
+Table of Selected Numbers
+(row 1)  | 27 | twenty-seven |
+(row 2)  | 3 | three |
+(row 3)  | 154 z one hundred and fifty-four |
+(row 4)  | 9 | nine |</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">take &lt;lamp&gt; &amp; go</command>
+    <result xml:space="preserve">"paint colour" = text: Cerulean Blue
+"colour number" = number: 117
+"colour number" = number: 41
+"palette" = list of numbers: {}
+"Q" = number: 4
+"Q" = number: 2
+"correspondence" = relation of numbers to texts: anonymous relation
+</result>
+    <commentary xml:space="preserve">"paint colour" = text: Cerulean Blue
+"colour number" = number: 117
+"colour number" = number: 41
+"palette" = list of numbers: {}
+"Q" = number: 4
+"Q" = number: 2
+"correspondence" thing. = relation of numbers to texts: anonymous relation
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">take &lt;lamp&gt; &amp; go</command>
+    <result xml:space="preserve">"Q" = number: 4
+"Q" = number: 2
+"correspondence" = relation of numbers to texts: anonymous relation
+</result>
+    <commentary xml:space="preserve">"Q" = number: 4
+"Q" = number: 2
+"correspondence" = relation of numbers to texts: anonymous relation
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-3"/>
+    </children>
+  </item>
+  <item nodeId="node-3">
+    <command xml:space="preserve">look</command>
+    <result xml:space="preserve">"colour number" = number: 117
+"colour number" = number: 41
+"palette" = list of numbers: {}
+"Q" = number: 4
+"Q" = number: 2
+"correspondence" = relation of numbers to texts: anonymous relation
+</result>
+    <commentary xml:space="preserve">"colour number" = number: 117
+"colour number" = number: 41
+"palette" = list of numbers: {}
+"Q" = number: 2
+"correspondence" = relation of numbers to texts: anonymous relation
+Taken. </commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-4"/>
+    </children>
+  </item>
+  <item nodeId="node-4">
+    <command xml:space="preserve">look</command>
+    <result xml:space="preserve">"colour number" = number: 117
+"colour number" = number: 41
+"palette" = list of numbers: {}
+"Q" = number: 4
+"Q" = number: 2
+"correspondence" = relation of numbers to texts: anonymous relation
+</result>
+    <commentary xml:space="preserve">"colour number" = number: 117
+"colour number" = number: 41
+"palette" = list of numbers: {}</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-5"/>
+    </children>
+  </item>
+  <item nodeId="node-5">
+    <command xml:space="preserve">take &lt;lamp&gt; &amp; go</command>
+    <result xml:space="preserve">"colour number" = number: 41
+"palette" = list of numbers: {}
+"Q" = number: 4
+"Q" = number: 2
+"correspondence" = relation of numbers to texts: anonymous relation
+</result>
+    <commentary xml:space="preserve">"colour number" = number: 41
+"palette" = list of numbers: {}
+"Q" = number: 4
+"Q" = number: 2
+"Q" = number: 2
+"correspondence" = relation of numbers to texts: anonymous relation
+</commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

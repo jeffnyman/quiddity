@@ -1,0 +1,42 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    Apple rules...
+    I like fruit!
+    Banana activity...
+    I like fruit!
+    <inserted:fé >
+--- rv 1
+--- actual
+[1] opening text (format 4)
+Apple rules...
+I like fruit!
+Banana activity...
+I like fruit!
+fé 
+[end]
+--- ideal
+[1] opening text (format 4)
+Apple rules...
+I like fruit!
+Banana activity...
+I like fruit!
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    Apple rules...
+    I like fruit!
+    Banana activity...
+    I like fruit!
+    [32mfé [0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+Apple rules...<br>I like fruit!<br>Banana activity...<br>I like fruit!<br><span class="insertion">fé </span><br></p>
+</body>
+</html>
+--- rv 1

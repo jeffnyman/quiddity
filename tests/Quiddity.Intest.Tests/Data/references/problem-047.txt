@@ -1,0 +1,24 @@
+--- text
+Missing problem (PM_WrongEnd):
+  >--> You wrote 'end while' (source text, line 7), but the end I was expecting
+    next was 'end if', finishing the block you began with 'if in darkness
+    begin' (source text, line 4).
+--- rv 1
+--- actual
+--- ideal
+[1] PM_WrongEnd (format 1)
+  >--> You wrote 'end while' (source text, line 7), but the end I was expecting
+    next was 'end if', finishing the block you began with 'if in darkness
+    begin' (source text, line 4).
+[end]
+--- colour
+Missing problem (PM_WrongEnd):
+  >--> You wrote 'end while' (source text, line 7), but the end I was expecting
+    next was 'end if', finishing the block you began with 'if in darkness
+    begin' (source text, line 4).
+--- rv 1
+--- html
+<p class="skeinerror">Missing problem (PM_WrongEnd):
+</p>
+<p class="node">  &gt;--&gt; You wrote 'end while' (source text, line 7), but the end I was expecting<br>    next was 'end if', finishing the block you began with 'if in darkness<br>    begin' (source text, line 4).</p>
+--- rv 1

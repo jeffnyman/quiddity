@@ -1,0 +1,92 @@
+--- text
+Discrepancy at line 12:
+    Inform 7 has finished: 14 centiseconds used.<inserted: a\b\c>
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 30 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_MisarrangedOtherwise
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'otherwise if 1 is 3' (source text, line 8): but this seems to
+[end]
+[7] line 8 (format 7)
+    be misplaced since it is out of sequence within its 'if', with an
+[end]
+[8] line 9 (format 7)
+    'otherwise if...' coming after the more general 'otherwise' rather than
+[end]
+[9] line 10 (format 7)
+    before. (Note that an 'otherwise' or 'otherwise if' must be vertically
+[end]
+[10] line 11 (format 7)
+    underneath the 'if' to which it corresponds, at the same indentation.
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished: 14 centiseconds used. a\b\c
+[end]
+[12] line 13 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 30 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_MisarrangedOtherwise
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'otherwise if 1 is 3' (source text, line 8): but this seems to
+[end]
+[7] line 8 (format 7)
+    be misplaced since it is out of sequence within its 'if', with an
+[end]
+[8] line 9 (format 7)
+    'otherwise if...' coming after the more general 'otherwise' rather than
+[end]
+[9] line 10 (format 7)
+    before. (Note that an 'otherwise' or 'otherwise if' must be vertically
+[end]
+[10] line 11 (format 7)
+    underneath the 'if' to which it corresponds, at the same indentation.
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished: 14 centiseconds used.
+[end]
+[12] line 13 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 12:
+    Inform 7 has finished: 14 centiseconds used.[32m a\b\c[0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+Inform 7 has finished: 14 centiseconds used.<span class="insertion"> a\b\c</span><br></p>
+</body>
+</html>
+--- rv 1

@@ -1,0 +1,126 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    "glk version number" = version number: v0.7.5
+    timers feature: false.
+    graphics feature: false.
+    basic sounds feature: false.
+    sound volume feature: false.
+    sound notifications feature: false.
+    hyperlinks feature: false.
+    MOD sounds feature: false.
+    PNG transparency feature: false.
+    glk unicode feature: true.
+    unicode normalization feature: true.
+    line input echo suppression feature: false.
+    line input terminators feature: false.
+    system <deleted:clock >feature: true.
+    extended sounds feature: false.
+    resource streams feature: true.
+    graphics window character input feature: false.
+    extended graphics feature: false.
+    text formatting feature: false.
+    buffer window graphics feature: false.
+    graphics window graphics feature: false.
+    buffer window hyperlinks feature: false.
+    grid window hyperlinks feature: false.
+    graphics window mouse input feature: false.
+    grid window mouse input feature: false.
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+"glk version number" = version number: v0.7.5
+timers feature: false.
+graphics feature: false.
+basic sounds feature: false.
+sound volume feature: false.
+sound notifications feature: false.
+hyperlinks feature: false.
+MOD sounds feature: false.
+PNG transparency feature: false.
+glk unicode feature: true.
+unicode normalization feature: true.
+line input echo suppression feature: false.
+line input terminators feature: false.
+system feature: true.
+extended sounds feature: false.
+resource streams feature: true.
+graphics window character input feature: false.
+extended graphics feature: false.
+text formatting feature: false.
+buffer window graphics feature: false.
+graphics window graphics feature: false.
+buffer window hyperlinks feature: false.
+grid window hyperlinks feature: false.
+graphics window mouse input feature: false.
+grid window mouse input feature: false.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+"glk version number" = version number: v0.7.5
+timers feature: false.
+graphics feature: false.
+basic sounds feature: false.
+sound volume feature: false.
+sound notifications feature: false.
+hyperlinks feature: false.
+MOD sounds feature: false.
+PNG transparency feature: false.
+glk unicode feature: true.
+unicode normalization feature: true.
+line input echo suppression feature: false.
+line input terminators feature: false.
+system clock feature: true.
+extended sounds feature: false.
+resource streams feature: true.
+graphics window character input feature: false.
+extended graphics feature: false.
+text formatting feature: false.
+buffer window graphics feature: false.
+graphics window graphics feature: false.
+buffer window hyperlinks feature: false.
+grid window hyperlinks feature: false.
+graphics window mouse input feature: false.
+grid window mouse input feature: false.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    "glk version number" = version number: v0.7.5
+    timers feature: false.
+    graphics feature: false.
+    basic sounds feature: false.
+    sound volume feature: false.
+    sound notifications feature: false.
+    hyperlinks feature: false.
+    MOD sounds feature: false.
+    PNG transparency feature: false.
+    glk unicode feature: true.
+    unicode normalization feature: true.
+    line input echo suppression feature: false.
+    line input terminators feature: false.
+    system [31mclock [0mfeature: true.
+    extended sounds feature: false.
+    resource streams feature: true.
+    graphics window character input feature: false.
+    extended graphics feature: false.
+    text formatting feature: false.
+    buffer window graphics feature: false.
+    graphics window graphics feature: false.
+    buffer window hyperlinks feature: false.
+    grid window hyperlinks feature: false.
+    graphics window mouse input feature: false.
+    grid window mouse input feature: false.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+"glk version number" = version number: v0.7.5<br>timers feature: false.<br>graphics feature: false.<br>basic sounds feature: false.<br>sound volume feature: false.<br>sound notifications feature: false.<br>hyperlinks feature: false.<br>MOD sounds feature: false.<br>PNG transparency feature: false.<br>glk unicode feature: true.<br>unicode normalization feature: true.<br>line input echo suppression feature: false.<br>line input terminators feature: false.<br>system <span class="deletion">clock </span>feature: true.<br>extended sounds feature: false.<br>resource streams feature: true.<br>graphics window character input feature: false.<br>extended graphics feature: false.<br>text formatting feature: false.<br>buffer window graphics feature: false.<br>graphics window graphics feature: false.<br>buffer window hyperlinks feature: false.<br>grid window hyperlinks feature: false.<br>graphics window mouse input feature: false.<br>grid window mouse input feature: false.<br><br></p>
+</body>
+</html>
+--- rv 1

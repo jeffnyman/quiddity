@@ -1,0 +1,92 @@
+--- text
+Discrepancy at line 9:
+        expecting that 'monetary' would be <deleted:an >optional note about one of the parts:
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 27 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_BadLPPartOption
+[end]
+[6] line 7 (format 7)
+  >--> In the specification '$1.99 specifies a price with parts dollars and
+[end]
+[7] line 8 (format 7)
+    cents (optional, preamble optional, monetary)' (source text, line 3), I was
+[end]
+[8] line 9 (format 7)
+    expecting that 'monetary' would be optional note about one of the parts:
+[end]
+[9] line 10 (format 7)
+    it should have been one of 'optional', 'preamble optional' or 'without
+[end]
+[10] line 11 (format 7)
+    leading zeros'.
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished: 16 centiseconds used.
+[end]
+[12] line 13 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 27 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_BadLPPartOption
+[end]
+[6] line 7 (format 7)
+  >--> In the specification '$1.99 specifies a price with parts dollars and
+[end]
+[7] line 8 (format 7)
+    cents (optional, preamble optional, monetary)' (source text, line 3), I was
+[end]
+[8] line 9 (format 7)
+    expecting that 'monetary' would be an optional note about one of the parts:
+[end]
+[9] line 10 (format 7)
+    it should have been one of 'optional', 'preamble optional' or 'without
+[end]
+[10] line 11 (format 7)
+    leading zeros'.
+[end]
+[11] line 12 (format 7)
+Inform 7 has finished: 16 centiseconds used.
+[end]
+[12] line 13 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 9:
+        expecting that 'monetary' would be [31man [0moptional note about one of the parts:
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+    expecting that 'monetary' would be <span class="deletion">an </span>optional note about one of the parts:<br></p>
+</body>
+</html>
+--- rv 1

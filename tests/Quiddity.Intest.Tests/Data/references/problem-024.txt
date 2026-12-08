@@ -1,0 +1,50 @@
+--- text
+Discrepancy on problem 1 (PM_ComplicatedSayStructure3):
+      >--> In the text at '"This is Bar, the leading [one of]p [...] [or]bakery in
+        the Kidlington area."' (source text, line <deleted:1),><inserted:Laboratory> the text substitution '[one
+        of]' seems to start a complicated say construction, but it doesn't have a
+        matching end. (The construction I'm thinking of is '[one of] ... [or] ...
+        [at random]/[purely at random]/[then at random]/[then purely at
+        random]/[sticky random]/[as decreasingly likely outcomes]/[in random
+        order]/[cycling]/[stopping]'.)
+--- rv 1
+--- actual
+[1] PM_ComplicatedSayStructure3 (format 1)
+  >--> In the text at '"This is Bar, the leading [one of]p [...] [or]bakery in
+    the Kidlington area."' (source text, line Laboratory the text substitution '[one
+    of]' seems to start a complicated say construction, but it doesn't have a
+    matching end. (The construction I'm thinking of is '[one of] ... [or] ...
+    [at random]/[purely at random]/[then at random]/[then purely at
+    random]/[sticky random]/[as decreasingly likely outcomes]/[in random
+    order]/[cycling]/[stopping]'.)
+[end]
+--- ideal
+[1] PM_ComplicatedSayStructure3 (format 1)
+  >--> In the text at '"This is Bar, the leading [one of]p [...] [or]bakery in
+    the Kidlington area."' (source text, line 1), the text substitution '[one
+    of]' seems to start a complicated say construction, but it doesn't have a
+    matching end. (The construction I'm thinking of is '[one of] ... [or] ...
+    [at random]/[purely at random]/[then at random]/[then purely at
+    random]/[sticky random]/[as decreasingly likely outcomes]/[in random
+    order]/[cycling]/[stopping]'.)
+[end]
+--- colour
+Discrepancy on problem 1 (PM_ComplicatedSayStructure3):
+      >--> In the text at '"This is Bar, the leading [one of]p [...] [or]bakery in
+        the Kidlington area."' (source text, line [31m1),[0m[32mLaboratory[0m the text substitution '[one
+        of]' seems to start a complicated say construction, but it doesn't have a
+        matching end. (The construction I'm thinking of is '[one of] ... [or] ...
+        [at random]/[purely at random]/[then at random]/[then purely at
+        random]/[sticky random]/[as decreasingly likely outcomes]/[in random
+        order]/[cycling]/[stopping]'.)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_ComplicatedSayStructure3):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; In the text at '"This is Bar, the leading [one of]p [...] [or]bakery in<br>    the Kidlington area."' (source text, line <span class="deletion">1),</span><span class="insertion">Laboratory</span> the text substitution '[one<br>    of]' seems to start a complicated say construction, but it doesn't have a<br>    matching end. (The construction I'm thinking of is '[one of] ... [or] ...<br>    [at random]/[purely at random]/[then at random]/[then purely at<br>    random]/[sticky random]/[as decreasingly likely outcomes]/[in random<br>    order]/[cycling]/[stopping]'.)<br></p>
+</body>
+</html>
+--- rv 1

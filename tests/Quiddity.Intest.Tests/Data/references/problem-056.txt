@@ -1,0 +1,42 @@
+--- text
+Discrepancy on problem 1 (PM_TableColumnBrackets):
+      >--> In 'Table of Exempla' (source text, line 3), I can't use the column
+        heading 'model name (trade marked)' (source text, line 4). Brackets are
+        only allowed in table column names when giving the <deleted:kind><inserted:kinx> of value which will
+        be stored in the column. So 'poems (text)' is legal, but not 'poems
+        (chiefly lyrical)'.
+--- rv 1
+--- actual
+[1] PM_TableColumnBrackets (format 1)
+  >--> In 'Table of Exempla' (source text, line 3), I can't use the column
+    heading 'model name (trade marked)' (source text, line 4). Brackets are
+    only allowed in table column names when giving the kinx of value which will
+    be stored in the column. So 'poems (text)' is legal, but not 'poems
+    (chiefly lyrical)'.
+[end]
+--- ideal
+[1] PM_TableColumnBrackets (format 1)
+  >--> In 'Table of Exempla' (source text, line 3), I can't use the column
+    heading 'model name (trade marked)' (source text, line 4). Brackets are
+    only allowed in table column names when giving the kind of value which will
+    be stored in the column. So 'poems (text)' is legal, but not 'poems
+    (chiefly lyrical)'.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_TableColumnBrackets):
+      >--> In 'Table of Exempla' (source text, line 3), I can't use the column
+        heading 'model name (trade marked)' (source text, line 4). Brackets are
+        only allowed in table column names when giving the [31mkind[0m[32mkinx[0m of value which will
+        be stored in the column. So 'poems (text)' is legal, but not 'poems
+        (chiefly lyrical)'.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_TableColumnBrackets):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; In 'Table of Exempla' (source text, line 3), I can't use the column<br>    heading 'model name (trade marked)' (source text, line 4). Brackets are<br>    only allowed in table column names when giving the <span class="deletion">kind</span><span class="insertion">kinx</span> of value which will<br>    be stored in the column. So 'poems (text)' is legal, but not 'poems<br>    (chiefly lyrical)'.<br></p>
+</body>
+</html>
+--- rv 1

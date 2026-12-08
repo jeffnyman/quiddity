@@ -1,0 +1,71 @@
+--- text
+Discrepancy on turn 1 (reply to "jump"):
+    You're about to jump!
+
+    <inserted:rth any
+    >You're about to jump in the Lounge.
+
+    You jump on the spot.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Lounge
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Lounge
+
+(Testing.)
+
+[end]
+[2] reply to "jump" (format 4)
+You're about to jump!
+
+rth any
+You're about to jump in the Lounge.
+
+You jump on the spot.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Lounge
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Lounge
+
+(Testing.)
+
+[end]
+[2] reply to "jump" (format 4)
+You're about to jump!
+
+You're about to jump in the Lounge.
+
+You jump on the spot.
+
+[end]
+--- colour
+Discrepancy on turn 1 (reply to "jump"):
+    You're about to jump!
+
+    [32mrth any
+    [0mYou're about to jump in the Lounge.
+
+    You jump on the spot.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 1 (reply to "jump"):
+</p>
+<html>
+<body>
+<p class="node">
+You're about to jump!<br><br><span class="insertion">rth any<br></span>You're about to jump in the Lounge.<br><br>You jump on the spot.<br><br></p>
+</body>
+</html>
+--- rv 1

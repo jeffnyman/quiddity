@@ -37,6 +37,7 @@
     <ProjectReference Include="..\Quiddity.Cli\Quiddity.Cli.csproj" PrivateAssets="all" />
     <ProjectReference Include="..\Quiddity.InbuildTool\Quiddity.InbuildTool.csproj" PrivateAssets="all" />
     <ProjectReference Include="..\Quiddity.Ephemeris\Quiddity.Ephemeris.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Quiddity.Intest\Quiddity.Intest.csproj" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

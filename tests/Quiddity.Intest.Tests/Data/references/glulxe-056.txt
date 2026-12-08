@@ -1,0 +1,24 @@
+--- text
+--- rv 0
+--- actual
+[1] opening text (format 5)
+"magic number" = number: 417
+"whether or not 31 pleases us" = truth state: true
+"whether or not -417 displeases us" = truth state: false
+"whether or not a fruit is tasty" = truth state: true
+I begin.
+
+[end]
+--- ideal
+[1] opening text (format 5)
+"magic number" = number: 417
+"whether or not 31 pleases us" = truth state: true
+"whether or not -417 displeases us" = truth state: false
+"whether or not a fruit is tasty" = truth state: true
+I begin.
+
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

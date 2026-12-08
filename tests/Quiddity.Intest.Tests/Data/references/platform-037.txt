@@ -1,0 +1,255 @@
+--- text
+Discrepancy at line 8:
+    <deleted:  >--> In the sentence 'let X be 0.004kg' (source text, line 8), you use the><inserted:a/b a/b naïve can't >>
+Discrepancy at line 9:
+      <deleted:  notation '><inserted:>--> In the sentence 'let X be >0.004kg' <deleted:to write a constant value. But to store that, I would><inserted:(source text, line 8), you use the>
+Discrepancy at line 10:
+        <deleted:need greater accuracy than this kind of><inserted:notation '0.004kg' to write a constant> value<deleted: has - see the Kinds page of><inserted:. But to store that, I would>
+Discrepancy at line 11:
+        <deleted:the Index for><inserted:need greater accuracy than this kind of value has - see> the <deleted:range it has.><inserted:Kinds page of>
+Discrepancy at line 12:
+        <deleted:I was trying to match one of these phrases:><inserted:the Index for the range it has.>
+Discrepancy at line 13:
+        <deleted:1.  let (x - a new name) be (0.004kg - description of relations of Ks to><inserted:I was trying to match one of these phrases:>
+Discrepancy at line 14:
+        <deleted:Ls) ><inserted:1.  let (x - a new name) be (0.004kg - description of relations of Ks to>
+Discrepancy at line 15:
+        <deleted:2.  let (x - a new name) be (0.004kg - name of kind><inserted:Ls>) 
+Discrepancy at line 16:
+        <deleted:3><inserted:2>.  let (x - a new name) be (0.004kg - <deleted:value><inserted:name of kind>) 
+Discrepancy at line 17:
+        <deleted:4><inserted:3>.  let (x - a <deleted:temporary><inserted:new> name<deleted:d value>) be (0.004kg - value) 
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 25 words long.
+[end]
+[3] line 4 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_LPTooLittleAccuracy
+[end]
+[7] line 8 (format 7)
+a/b a/b naïve can't >
+[end]
+[8] line 9 (format 7)
+  >--> In the sentence 'let X be 0.004kg' (source text, line 8), you use the
+[end]
+[9] line 10 (format 7)
+    notation '0.004kg' to write a constant value. But to store that, I would
+[end]
+[10] line 11 (format 7)
+    need greater accuracy than this kind of value has - see the Kinds page of
+[end]
+[11] line 12 (format 7)
+    the Index for the range it has.
+[end]
+[12] line 13 (format 7)
+    I was trying to match one of these phrases:
+[end]
+[13] line 14 (format 7)
+    1.  let (x - a new name) be (0.004kg - description of relations of Ks to
+[end]
+[14] line 15 (format 7)
+    Ls) 
+[end]
+[15] line 16 (format 7)
+    2.  let (x - a new name) be (0.004kg - name of kind) 
+[end]
+[16] line 17 (format 7)
+    3.  let (x - a new name) be (0.004kg - value) 
+[end]
+[17] line 18 (format 7)
+    4.  let (x - a temporary named value) be (0.004kg - value) 
+[end]
+[18] line 19 (format 7)
+    But I didn't recognise '0.004kg'.
+[end]
+[19] line 20 (format 7)
+    The name 'x' doesn't yet exist.
+[end]
+[20] line 21 (format 7)
+Inform 7 has finished.
+[end]
+[21] line 22 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.2.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 25 words long.
+[end]
+[3] line 4 (format 7)
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 10687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+[end]
+[5] line 6 (format 7)
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35524 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_LPTooLittleAccuracy
+[end]
+[7] line 8 (format 7)
+  >--> In the sentence 'let X be 0.004kg' (source text, line 8), you use the
+[end]
+[8] line 9 (format 7)
+    notation '0.004kg' to write a constant value. But to store that, I would
+[end]
+[9] line 10 (format 7)
+    need greater accuracy than this kind of value has - see the Kinds page of
+[end]
+[10] line 11 (format 7)
+    the Index for the range it has.
+[end]
+[11] line 12 (format 7)
+    I was trying to match one of these phrases:
+[end]
+[12] line 13 (format 7)
+    1.  let (x - a new name) be (0.004kg - description of relations of Ks to
+[end]
+[13] line 14 (format 7)
+    Ls) 
+[end]
+[14] line 15 (format 7)
+    2.  let (x - a new name) be (0.004kg - name of kind) 
+[end]
+[15] line 16 (format 7)
+    3.  let (x - a new name) be (0.004kg - value) 
+[end]
+[16] line 17 (format 7)
+    4.  let (x - a temporary named value) be (0.004kg - value) 
+[end]
+[17] line 18 (format 7)
+    But I didn't recognise '0.004kg'.
+[end]
+[18] line 19 (format 7)
+    The name 'x' doesn't yet exist.
+[end]
+[19] line 20 (format 7)
+Inform 7 has finished.
+[end]
+[20] line 21 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 8:
+    [31m  >--> In the sentence 'let X be 0.004kg' (source text, line 8), you use the[0m[32ma/b a/b naïve can't >[0m
+Discrepancy at line 9:
+      [31m  notation '[0m[32m>--> In the sentence 'let X be [0m0.004kg' [31mto write a constant value. But to store that, I would[0m[32m(source text, line 8), you use the[0m
+Discrepancy at line 10:
+        [31mneed greater accuracy than this kind of[0m[32mnotation '0.004kg' to write a constant[0m value[31m has - see the Kinds page of[0m[32m. But to store that, I would[0m
+Discrepancy at line 11:
+        [31mthe Index for[0m[32mneed greater accuracy than this kind of value has - see[0m the [31mrange it has.[0m[32mKinds page of[0m
+Discrepancy at line 12:
+        [31mI was trying to match one of these phrases:[0m[32mthe Index for the range it has.[0m
+Discrepancy at line 13:
+        [31m1.  let (x - a new name) be (0.004kg - description of relations of Ks to[0m[32mI was trying to match one of these phrases:[0m
+Discrepancy at line 14:
+        [31mLs) [0m[32m1.  let (x - a new name) be (0.004kg - description of relations of Ks to[0m
+Discrepancy at line 15:
+        [31m2.  let (x - a new name) be (0.004kg - name of kind[0m[32mLs[0m) 
+Discrepancy at line 16:
+        [31m3[0m[32m2[0m.  let (x - a new name) be (0.004kg - [31mvalue[0m[32mname of kind[0m) 
+Discrepancy at line 17:
+        [31m4[0m[32m3[0m.  let (x - a [31mtemporary[0m[32mnew[0m name[31md value[0m) be (0.004kg - value) 
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; In the sentence 'let X be 0.004kg' (source text, line 8), you use the</span><span class="insertion">a/b a/b naïve can't &gt;</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  notation '</span><span class="insertion">&gt;--&gt; In the sentence 'let X be </span>0.004kg' <span class="deletion">to write a constant value. But to store that, I would</span><span class="insertion">(source text, line 8), you use the</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">need greater accuracy than this kind of</span><span class="insertion">notation '0.004kg' to write a constant</span> value<span class="deletion"> has - see the Kinds page of</span><span class="insertion">. But to store that, I would</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">the Index for</span><span class="insertion">need greater accuracy than this kind of value has - see</span> the <span class="deletion">range it has.</span><span class="insertion">Kinds page of</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">I was trying to match one of these phrases:</span><span class="insertion">the Index for the range it has.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 13:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">1.  let (x - a new name) be (0.004kg - description of relations of Ks to</span><span class="insertion">I was trying to match one of these phrases:</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 14:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">Ls) </span><span class="insertion">1.  let (x - a new name) be (0.004kg - description of relations of Ks to</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 15:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">2.  let (x - a new name) be (0.004kg - name of kind</span><span class="insertion">Ls</span>) <br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 16:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">3</span><span class="insertion">2</span>.  let (x - a new name) be (0.004kg - <span class="deletion">value</span><span class="insertion">name of kind</span>) <br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 17:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">4</span><span class="insertion">3</span>.  let (x - a <span class="deletion">temporary</span><span class="insertion">new</span> name<span class="deletion">d value</span>) be (0.004kg - value) <br></p>
+</body>
+</html>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

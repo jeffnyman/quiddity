@@ -1,0 +1,14 @@
+--- edits 4
+--- text
+x<deleted:/y/><inserted:\y\>z
+
+--- colour
+x[31m/y/[0m[32m\y\[0mz
+
+--- html
+<html>
+<body>
+<p class="node">
+x<span class="deletion">/y/</span><span class="insertion">\y\</span>z<br></p>
+</body>
+</html>

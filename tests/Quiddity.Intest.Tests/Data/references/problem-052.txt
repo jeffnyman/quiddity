@@ -1,0 +1,20 @@
+--- text
+--- rv 0
+--- actual
+[1] PM_TableContinuationContradicts (format 1)
+  >--> The table 'Table 21 - Selected Elements (continued)' (source text, line 11)
+    says that it should have a blank row for each person, but the original
+    'Table 21 - Selected Elements' (source text, line 3) already says it has a
+    blank for each thing. It can only be specified once.
+[end]
+--- ideal
+[1] PM_TableContinuationContradicts (format 1)
+  >--> The table 'Table 21 - Selected Elements (continued)' (source text, line 11)
+    says that it should have a blank row for each person, but the original
+    'Table 21 - Selected Elements' (source text, line 3) already says it has a
+    blank for each thing. It can only be specified once.
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

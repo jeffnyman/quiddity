@@ -1,0 +1,122 @@
+--- text
+--- rv 0
+--- actual
+[1] opening text (format 4)
+ Beach
+Well, assuming this is a logical universe, you should have just enough time to finish this ark.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Beach
+You can see a pile of lumber and a hammer here.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Time passes.
+
+Water level: -10 cubits.
+
+[end]
+[3] reply to "z" (format 4)
+Time passes.
+
+Water level: -8 cubits.
+
+[end]
+[4] reply to "z" (format 4)
+Time passes.
+
+Water level: -6 cubits.
+
+[end]
+[5] reply to "z" (format 4)
+Time passes.
+
+Water level: -4 cubits.
+
+[end]
+[6] reply to "z" (format 4)
+Time passes.
+
+Water level: -2 cubits.
+
+[end]
+[7] reply to "z" (format 4)
+Time passes.
+
+Water level: 0 cubits.
+
+
+
+    *** Somehow are you not surprised ***
+
+
+
+Would you like to RESTART, RESTORE a saved game, QUIT or UNDO the last command?
+[end]
+--- ideal
+[1] opening text (format 4)
+ Beach
+Well, assuming this is a logical universe, you should have just enough time to finish this ark.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Beach
+You can see a pile of lumber and a hammer here.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Time passes.
+
+Water level: -10 cubits.
+
+[end]
+[3] reply to "z" (format 4)
+Time passes.
+
+Water level: -8 cubits.
+
+[end]
+[4] reply to "z" (format 4)
+Time passes.
+
+Water level: -6 cubits.
+
+[end]
+[5] reply to "z" (format 4)
+Time passes.
+
+Water level: -4 cubits.
+
+[end]
+[6] reply to "z" (format 4)
+Time passes.
+
+Water level: -2 cubits.
+
+[end]
+[7] reply to "z" (format 4)
+Time passes.
+
+Water level: 0 cubits.
+
+
+
+    *** Somehow are you not surprised ***
+
+
+
+Would you like to RESTART, RESTORE a saved game, QUIT or UNDO the last command?
+[end]
+--- colour
+--- rv 0
+--- html
+--- rv 0

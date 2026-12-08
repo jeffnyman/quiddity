@@ -1,0 +1,93 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Darkness
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    <inserted:Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    ch  >
+    Darkness
+    It is pitch dark, and you can't see a thing.
+
+    (Testing.)
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Darkness
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+ch  
+Darkness
+It is pitch dark, and you can't see a thing.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Robin can see it.
+
+[end]
+[3] reply to "s" (format 4)
+
+One Hour Photo
+You can see Robin and a cash register here.
+
+[end]
+[4] reply to "z" (format 4)
+Robin can see it.
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Darkness
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Darkness
+It is pitch dark, and you can't see a thing.
+
+(Testing.)
+
+[end]
+[2] reply to "z" (format 4)
+Robin can see it.
+
+[end]
+[3] reply to "s" (format 4)
+
+One Hour Photo
+You can see Robin and a cash register here.
+
+[end]
+[4] reply to "z" (format 4)
+Robin can see it.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Darkness
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [32mRelease 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    ch  [0m
+    Darkness
+    It is pitch dark, and you can't see a thing.
+
+    (Testing.)
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Darkness<br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><span class="insertion">Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br>ch  </span><br>Darkness<br>It is pitch dark, and you can't see a thing.<br><br>(Testing.)<br><br></p>
+</body>
+</html>
+--- rv 1

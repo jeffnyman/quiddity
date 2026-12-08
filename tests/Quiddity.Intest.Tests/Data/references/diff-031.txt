@@ -1,0 +1,44 @@
+--- edits 6
+--- text
+Inform 7 build 6L26 has started.
+I've now read <deleted:your><inserted:éour> source text, which is 32 words long.<deleted:
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_TSWithPunctuation
+  >--> You wrote 'say "Hello [.]"' (source text, line 3): but a substitution
+    contains a '.', ':' or ';', which suggests that a close square bracket ']'
+    may have gone astray.
+Problem__ PM_TSWithPunctuation
+  >--> You wrote 'say "Goodbye [;] and"' (source text, line 3): again, a
+    substitution contains a '.', ':' or ';'.
+Problem__ PM_TSWithPunctuation
+  >--> You wrote 'say "Farewell [:]"' (source text, line 3): again, a
+    substitution contains a '.', ':' or ';'.
+Inform 7 has finished: 43 centiseconds used.
+>
+
+--- colour
+Inform 7 build 6L26 has started.
+I've now read [31myour[0m[32méour[0m source text, which is 32 words long.[31m
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_TSWithPunctuation
+  >--> You wrote 'say "Hello [.]"' (source text, line 3): but a substitution
+    contains a '.', ':' or ';', which suggests that a close square bracket ']'
+    may have gone astray.
+Problem__ PM_TSWithPunctuation
+  >--> You wrote 'say "Goodbye [;] and"' (source text, line 3): again, a
+    substitution contains a '.', ':' or ';'.
+Problem__ PM_TSWithPunctuation
+  >--> You wrote 'say "Farewell [:]"' (source text, line 3): again, a
+    substitution contains a '.', ':' or ';'.
+Inform 7 has finished: 43 centiseconds used.
+[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform 7 build 6L26 has started.<br>I've now read <span class="deletion">your</span><span class="insertion">éour</span> source text, which is 32 words long.<span class="deletion"><br>I've also read Standard Rules by Graham Nelson, which is 42597 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br>Problem__ PM_TSWithPunctuation<br>  &gt;--&gt; You wrote 'say "Hello [.]"' (source text, line 3): but a substitution<br>    contains a '.', ':' or ';', which suggests that a close square bracket ']'<br>    may have gone astray.<br>Problem__ PM_TSWithPunctuation<br>  &gt;--&gt; You wrote 'say "Goodbye [;] and"' (source text, line 3): again, a<br>    substitution contains a '.', ':' or ';'.<br>Problem__ PM_TSWithPunctuation<br>  &gt;--&gt; You wrote 'say "Farewell [:]"' (source text, line 3): again, a<br>    substitution contains a '.', ':' or ';'.<br>Inform 7 has finished: 43 centiseconds used.<br></span><br></p>
+</body>
+</html>

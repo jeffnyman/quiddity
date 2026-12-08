@@ -1,0 +1,236 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    Table of Neptune's Moons
+    (row 1)  | Nereid | utterly unknown |
+    (row 2)  | Triton | cryovolcanic ridges |
+    (row 3)  | Proteus | highly irregular and sooty |
+    (row 4)  | --  -- 
+    The surface of <deleted:Triton><inserted:can't> is cryovolcanic ridges.
+    We <deleted:seem><inserted:seém> to find (row 3)  | Proteus | highly irregular and sooty |.
+    The surface of Proteus is highly irregular and sooty.
+    "whether or not the sought value is a surface listed in the Table of Neptune's Moons" = truth state: true
+    "moon entry" = text: Nereid
+    "surface entry" = text: utterly unknown
+    "moon entry" = text: Triton
+    "surface entry" = text: cryovolcanic ridges
+    "number of rows in the Table of Neptune's Moons" = number: 4
+    "number of blank rows in the Table of Neptune's Moons" = number: 1
+    "number of filled rows in the Table of Neptune's Moons" = number: 3
+    Table of Neptune's Moons
+    (row 1)  | Nereid | utterly unknown |
+    (row 2)  | Triton | cryovolcanic ridges |
+    (row 3)  | Proteus | highly irregular and sooty |
+    (row 4)  | Dolcelatte | surprisingly aromatic |
+    "number of rows in the Table of Neptune's Moons" = number: 4
+    "number of blank rows in the Table of Neptune's Moons" = number: 0
+    "number of filled rows in the Table of Neptune's Moons" = number: 4
+    "whether or not there is a moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: true
+    "whether or not there is a moon of "Dione" in the Table of Neptune's Moons" = truth state: false
+    "whether or not there is no moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: false
+    "whether or not there is no moon of "<inserted:Dolcelatte" in the Table of Neptune's Moons" = truth state: false
+    "whether or not there is no moon of ">Dione" in the Table of Neptune's Moons" = truth state: true
+    "surface corresponding to a moon of "Proteus" in the Table of Neptune's Moons" = text: highly irregular and sooty
+    Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.
+    Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.
+    Column 2 looks like utterly unknown, cryovolcanic ridges, highly irregular and sooty, surprisingly aromatic.
+    Table of Neptune's Moons
+    (row 1)  | Nereid | utterly unknown |
+    (row 2)  | Triton | cryovolcanic ridges |
+    (row 3)  | Proteus | -- 
+    (row 4)  | Dolcelatte | surprisingly aromatic |
+    Table of Neptune's Moons
+    (row 1)  | Nereid | utterly unknown |
+    (row 2)  | Triton | cryovolcanic ridges |
+    (row 3)  | --  -- 
+    (row 4)  | Dolcelatte | surprisingly aromatic |
+    Table of Neptune's Moons
+    (row 1) <inserted:see> | --  utterly unknown |
+    (row 2)  | --  cryovolcanic ridges |
+    (row 3)  | --  -- 
+    (row 4)  | --  surprisingly aromatic |
+    Table of Neptune's Moons
+    (row 1)  | --  -- 
+    (row 2)  | --  -- 
+    (row 3<deleted:)  | --  -- 
+    (row 4>)  | --  -- 
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+Table of Neptune's Moons
+(row 1)  | Nereid | utterly unknown |
+(row 2)  | Triton | cryovolcanic ridges |
+(row 3)  | Proteus | highly irregular and sooty |
+(row 4)  | --  -- 
+The surface of can't is cryovolcanic ridges.
+We seém to find (row 3)  | Proteus | highly irregular and sooty |.
+The surface of Proteus is highly irregular and sooty.
+"whether or not the sought value is a surface listed in the Table of Neptune's Moons" = truth state: true
+"moon entry" = text: Nereid
+"surface entry" = text: utterly unknown
+"moon entry" = text: Triton
+"surface entry" = text: cryovolcanic ridges
+"number of rows in the Table of Neptune's Moons" = number: 4
+"number of blank rows in the Table of Neptune's Moons" = number: 1
+"number of filled rows in the Table of Neptune's Moons" = number: 3
+Table of Neptune's Moons
+(row 1)  | Nereid | utterly unknown |
+(row 2)  | Triton | cryovolcanic ridges |
+(row 3)  | Proteus | highly irregular and sooty |
+(row 4)  | Dolcelatte | surprisingly aromatic |
+"number of rows in the Table of Neptune's Moons" = number: 4
+"number of blank rows in the Table of Neptune's Moons" = number: 0
+"number of filled rows in the Table of Neptune's Moons" = number: 4
+"whether or not there is a moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: true
+"whether or not there is a moon of "Dione" in the Table of Neptune's Moons" = truth state: false
+"whether or not there is no moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: false
+"whether or not there is no moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: false
+"whether or not there is no moon of "Dione" in the Table of Neptune's Moons" = truth state: true
+"surface corresponding to a moon of "Proteus" in the Table of Neptune's Moons" = text: highly irregular and sooty
+Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.
+Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.
+Column 2 looks like utterly unknown, cryovolcanic ridges, highly irregular and sooty, surprisingly aromatic.
+Table of Neptune's Moons
+(row 1)  | Nereid | utterly unknown |
+(row 2)  | Triton | cryovolcanic ridges |
+(row 3)  | Proteus | -- 
+(row 4)  | Dolcelatte | surprisingly aromatic |
+Table of Neptune's Moons
+(row 1)  | Nereid | utterly unknown |
+(row 2)  | Triton | cryovolcanic ridges |
+(row 3)  | --  -- 
+(row 4)  | Dolcelatte | surprisingly aromatic |
+Table of Neptune's Moons
+(row 1) see | --  utterly unknown |
+(row 2)  | --  cryovolcanic ridges |
+(row 3)  | --  -- 
+(row 4)  | --  surprisingly aromatic |
+Table of Neptune's Moons
+(row 1)  | --  -- 
+(row 2)  | --  -- 
+(row 3)  | --  -- 
+
+[end]
+--- ideal
+[1] opening text (format 5)
+Table of Neptune's Moons
+(row 1)  | Nereid | utterly unknown |
+(row 2)  | Triton | cryovolcanic ridges |
+(row 3)  | Proteus | highly irregular and sooty |
+(row 4)  | --  -- 
+The surface of Triton is cryovolcanic ridges.
+We seem to find (row 3)  | Proteus | highly irregular and sooty |.
+The surface of Proteus is highly irregular and sooty.
+"whether or not the sought value is a surface listed in the Table of Neptune's Moons" = truth state: true
+"moon entry" = text: Nereid
+"surface entry" = text: utterly unknown
+"moon entry" = text: Triton
+"surface entry" = text: cryovolcanic ridges
+"number of rows in the Table of Neptune's Moons" = number: 4
+"number of blank rows in the Table of Neptune's Moons" = number: 1
+"number of filled rows in the Table of Neptune's Moons" = number: 3
+Table of Neptune's Moons
+(row 1)  | Nereid | utterly unknown |
+(row 2)  | Triton | cryovolcanic ridges |
+(row 3)  | Proteus | highly irregular and sooty |
+(row 4)  | Dolcelatte | surprisingly aromatic |
+"number of rows in the Table of Neptune's Moons" = number: 4
+"number of blank rows in the Table of Neptune's Moons" = number: 0
+"number of filled rows in the Table of Neptune's Moons" = number: 4
+"whether or not there is a moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: true
+"whether or not there is a moon of "Dione" in the Table of Neptune's Moons" = truth state: false
+"whether or not there is no moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: false
+"whether or not there is no moon of "Dione" in the Table of Neptune's Moons" = truth state: true
+"surface corresponding to a moon of "Proteus" in the Table of Neptune's Moons" = text: highly irregular and sooty
+Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.
+Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.
+Column 2 looks like utterly unknown, cryovolcanic ridges, highly irregular and sooty, surprisingly aromatic.
+Table of Neptune's Moons
+(row 1)  | Nereid | utterly unknown |
+(row 2)  | Triton | cryovolcanic ridges |
+(row 3)  | Proteus | -- 
+(row 4)  | Dolcelatte | surprisingly aromatic |
+Table of Neptune's Moons
+(row 1)  | Nereid | utterly unknown |
+(row 2)  | Triton | cryovolcanic ridges |
+(row 3)  | --  -- 
+(row 4)  | Dolcelatte | surprisingly aromatic |
+Table of Neptune's Moons
+(row 1)  | --  utterly unknown |
+(row 2)  | --  cryovolcanic ridges |
+(row 3)  | --  -- 
+(row 4)  | --  surprisingly aromatic |
+Table of Neptune's Moons
+(row 1)  | --  -- 
+(row 2)  | --  -- 
+(row 3)  | --  -- 
+(row 4)  | --  -- 
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    Table of Neptune's Moons
+    (row 1)  | Nereid | utterly unknown |
+    (row 2)  | Triton | cryovolcanic ridges |
+    (row 3)  | Proteus | highly irregular and sooty |
+    (row 4)  | --  -- 
+    The surface of [31mTriton[0m[32mcan't[0m is cryovolcanic ridges.
+    We [31mseem[0m[32mseém[0m to find (row 3)  | Proteus | highly irregular and sooty |.
+    The surface of Proteus is highly irregular and sooty.
+    "whether or not the sought value is a surface listed in the Table of Neptune's Moons" = truth state: true
+    "moon entry" = text: Nereid
+    "surface entry" = text: utterly unknown
+    "moon entry" = text: Triton
+    "surface entry" = text: cryovolcanic ridges
+    "number of rows in the Table of Neptune's Moons" = number: 4
+    "number of blank rows in the Table of Neptune's Moons" = number: 1
+    "number of filled rows in the Table of Neptune's Moons" = number: 3
+    Table of Neptune's Moons
+    (row 1)  | Nereid | utterly unknown |
+    (row 2)  | Triton | cryovolcanic ridges |
+    (row 3)  | Proteus | highly irregular and sooty |
+    (row 4)  | Dolcelatte | surprisingly aromatic |
+    "number of rows in the Table of Neptune's Moons" = number: 4
+    "number of blank rows in the Table of Neptune's Moons" = number: 0
+    "number of filled rows in the Table of Neptune's Moons" = number: 4
+    "whether or not there is a moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: true
+    "whether or not there is a moon of "Dione" in the Table of Neptune's Moons" = truth state: false
+    "whether or not there is no moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: false
+    "whether or not there is no moon of "[32mDolcelatte" in the Table of Neptune's Moons" = truth state: false
+    "whether or not there is no moon of "[0mDione" in the Table of Neptune's Moons" = truth state: true
+    "surface corresponding to a moon of "Proteus" in the Table of Neptune's Moons" = text: highly irregular and sooty
+    Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.
+    Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.
+    Column 2 looks like utterly unknown, cryovolcanic ridges, highly irregular and sooty, surprisingly aromatic.
+    Table of Neptune's Moons
+    (row 1)  | Nereid | utterly unknown |
+    (row 2)  | Triton | cryovolcanic ridges |
+    (row 3)  | Proteus | -- 
+    (row 4)  | Dolcelatte | surprisingly aromatic |
+    Table of Neptune's Moons
+    (row 1)  | Nereid | utterly unknown |
+    (row 2)  | Triton | cryovolcanic ridges |
+    (row 3)  | --  -- 
+    (row 4)  | Dolcelatte | surprisingly aromatic |
+    Table of Neptune's Moons
+    (row 1) [32msee[0m | --  utterly unknown |
+    (row 2)  | --  cryovolcanic ridges |
+    (row 3)  | --  -- 
+    (row 4)  | --  surprisingly aromatic |
+    Table of Neptune's Moons
+    (row 1)  | --  -- 
+    (row 2)  | --  -- 
+    (row 3[31m)  | --  -- 
+    (row 4[0m)  | --  -- 
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+Table of Neptune's Moons<br>(row 1)  | Nereid | utterly unknown |<br>(row 2)  | Triton | cryovolcanic ridges |<br>(row 3)  | Proteus | highly irregular and sooty |<br>(row 4)  | --  -- <br>The surface of <span class="deletion">Triton</span><span class="insertion">can't</span> is cryovolcanic ridges.<br>We <span class="deletion">seem</span><span class="insertion">seém</span> to find (row 3)  | Proteus | highly irregular and sooty |.<br>The surface of Proteus is highly irregular and sooty.<br>"whether or not the sought value is a surface listed in the Table of Neptune's Moons" = truth state: true<br>"moon entry" = text: Nereid<br>"surface entry" = text: utterly unknown<br>"moon entry" = text: Triton<br>"surface entry" = text: cryovolcanic ridges<br>"number of rows in the Table of Neptune's Moons" = number: 4<br>"number of blank rows in the Table of Neptune's Moons" = number: 1<br>"number of filled rows in the Table of Neptune's Moons" = number: 3<br>Table of Neptune's Moons<br>(row 1)  | Nereid | utterly unknown |<br>(row 2)  | Triton | cryovolcanic ridges |<br>(row 3)  | Proteus | highly irregular and sooty |<br>(row 4)  | Dolcelatte | surprisingly aromatic |<br>"number of rows in the Table of Neptune's Moons" = number: 4<br>"number of blank rows in the Table of Neptune's Moons" = number: 0<br>"number of filled rows in the Table of Neptune's Moons" = number: 4<br>"whether or not there is a moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: true<br>"whether or not there is a moon of "Dione" in the Table of Neptune's Moons" = truth state: false<br>"whether or not there is no moon of "Dolcelatte" in the Table of Neptune's Moons" = truth state: false<br>"whether or not there is no moon of "<span class="insertion">Dolcelatte" in the Table of Neptune's Moons" = truth state: false<br>"whether or not there is no moon of "</span>Dione" in the Table of Neptune's Moons" = truth state: true<br>"surface corresponding to a moon of "Proteus" in the Table of Neptune's Moons" = text: highly irregular and sooty<br>Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.<br>Row 2 looks like (row 2)  | Triton | cryovolcanic ridges |.<br>Column 2 looks like utterly unknown, cryovolcanic ridges, highly irregular and sooty, surprisingly aromatic.<br>Table of Neptune's Moons<br>(row 1)  | Nereid | utterly unknown |<br>(row 2)  | Triton | cryovolcanic ridges |<br>(row 3)  | Proteus | -- <br>(row 4)  | Dolcelatte | surprisingly aromatic |<br>Table of Neptune's Moons<br>(row 1)  | Nereid | utterly unknown |<br>(row 2)  | Triton | cryovolcanic ridges |<br>(row 3)  | --  -- <br>(row 4)  | Dolcelatte | surprisingly aromatic |<br>Table of Neptune's Moons<br>(row 1) <span class="insertion">see</span> | --  utterly unknown |<br>(row 2)  | --  cryovolcanic ridges |<br>(row 3)  | --  -- <br>(row 4)  | --  surprisingly aromatic |<br>Table of Neptune's Moons<br>(row 1)  | --  -- <br>(row 2)  | --  -- <br>(row 3<span class="deletion">)  | --  -- <br>(row 4</span>)  | --  -- <br><br></p>
+</body>
+</html>
+--- rv 1

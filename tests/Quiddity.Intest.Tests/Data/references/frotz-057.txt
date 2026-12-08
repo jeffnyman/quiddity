@@ -1,0 +1,125 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Home
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    <deleted:Home
+    You can see a generic foobar and a special foobar here.
+
+    (Testing.)
+
+    >Missing turn (reply to "x generic foobar"):
+The generic foobar is unsatisfied.
+
+Missing turn (reply to "x special foobar"):
+The special foobar is satisfied.
+
+Missing turn (reply to "take all"):
+generic foobar: Taken.
+special foobar: Taken.
+
+Missing turn (reply to "x generic foobar"):
+The generic foobar is satisfied.
+
+Missing turn (reply to "x special foobar"):
+The special foobar is unsatisfied.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 999999 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+[end]
+--- ideal
+[1] opening text (format 4)
+ Home
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Home
+You can see a generic foobar and a special foobar here.
+
+(Testing.)
+
+[end]
+[2] reply to "x generic foobar" (format 4)
+The generic foobar is unsatisfied.
+
+[end]
+[3] reply to "x special foobar" (format 4)
+The special foobar is satisfied.
+
+[end]
+[4] reply to "take all" (format 4)
+generic foobar: Taken.
+special foobar: Taken.
+
+[end]
+[5] reply to "x generic foobar" (format 4)
+The generic foobar is satisfied.
+
+[end]
+[6] reply to "x special foobar" (format 4)
+The special foobar is unsatisfied.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Home
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+    [31mHome
+    You can see a generic foobar and a special foobar here.
+
+    (Testing.)
+
+    [0mMissing turn (reply to "x generic foobar"):
+The generic foobar is unsatisfied.
+
+Missing turn (reply to "x special foobar"):
+The special foobar is satisfied.
+
+Missing turn (reply to "take all"):
+generic foobar: Taken.
+special foobar: Taken.
+
+Missing turn (reply to "x generic foobar"):
+The generic foobar is satisfied.
+
+Missing turn (reply to "x special foobar"):
+The special foobar is unsatisfied.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Home<br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br><br><span class="deletion">Home<br>You can see a generic foobar and a special foobar here.<br><br>(Testing.)<br><br></span></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "x generic foobar"):
+</p>
+<p class="node">The generic foobar is unsatisfied.<br></p>
+<p class="skeinerror">Missing turn (reply to "x special foobar"):
+</p>
+<p class="node">The special foobar is satisfied.<br></p>
+<p class="skeinerror">Missing turn (reply to "take all"):
+</p>
+<p class="node">generic foobar: Taken.<br>special foobar: Taken.<br></p>
+<p class="skeinerror">Missing turn (reply to "x generic foobar"):
+</p>
+<p class="node">The generic foobar is satisfied.<br></p>
+<p class="skeinerror">Missing turn (reply to "x special foobar"):
+</p>
+<p class="node">The special foobar is unsatisfied.<br></p>
+--- rv 1

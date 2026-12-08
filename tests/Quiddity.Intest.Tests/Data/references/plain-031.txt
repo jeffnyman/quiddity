@@ -1,0 +1,135 @@
+--- text
+Discrepancy at line 2:
+    Inform <deleted:7><inserted:x> v10.1.0 has started.<inserted: c:\d>
+Missing line 4:
+I've also read Basic Inform by Graham Nelson, which is 7691 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2328 words long.
+Missing line 6:
+I've also read Standard Rules by Graham Nelson, which is 32130 words long.
+Missing line 7:
+Problem__ PM_IncludeInsteadOf
+Missing line 8:
+  >--> You wrote 'Include (- [ SquareRoot num; "Nobody cares about square
+Missing line 9:
+    roots, son."; ]; -) instead of "Mathematics.i6t"' (source text, line 3):
+Missing line 10:
+    but this syntax was withdrawn in April 2022, in favour of a more finely
+Missing line 11:
+    controlled inclusion command. See the manual, but you can probably get what
+Missing line 12:
+    you want using 'replacing "SomeFunctionName".' rather than 'instead of
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform x v10.1.0 has started. c:\d
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 12 words long.
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 12 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7691 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32130 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_IncludeInsteadOf
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'Include (- [ SquareRoot num; "Nobody cares about square
+[end]
+[8] line 9 (format 7)
+    roots, son."; ]; -) instead of "Mathematics.i6t"' (source text, line 3):
+[end]
+[9] line 10 (format 7)
+    but this syntax was withdrawn in April 2022, in favour of a more finely
+[end]
+[10] line 11 (format 7)
+    controlled inclusion command. See the manual, but you can probably get what
+[end]
+[11] line 12 (format 7)
+    you want using 'replacing "SomeFunctionName".' rather than 'instead of
+[end]
+[12] line 13 (format 7)
+    ...'.
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    Inform [31m7[0m[32mx[0m v10.1.0 has started.[32m c:\d[0m
+Missing line 4:
+I've also read Basic Inform by Graham Nelson, which is 7691 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2328 words long.
+Missing line 6:
+I've also read Standard Rules by Graham Nelson, which is 32130 words long.
+Missing line 7:
+Problem__ PM_IncludeInsteadOf
+Missing line 8:
+  >--> You wrote 'Include (- [ SquareRoot num; "Nobody cares about square
+Missing line 9:
+    roots, son."; ]; -) instead of "Mathematics.i6t"' (source text, line 3):
+Missing line 10:
+    but this syntax was withdrawn in April 2022, in favour of a more finely
+Missing line 11:
+    controlled inclusion command. See the manual, but you can probably get what
+Missing line 12:
+    you want using 'replacing "SomeFunctionName".' rather than 'instead of
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+Inform <span class="deletion">7</span><span class="insertion">x</span> v10.1.0 has started.<span class="insertion"> c:\d</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing line 4:
+</p>
+<p class="node">I've also read Basic Inform by Graham Nelson, which is 7691 words long.</p>
+<p class="skeinerror">Missing line 5:
+</p>
+<p class="node">I've also read English Language by Graham Nelson, which is 2328 words long.</p>
+<p class="skeinerror">Missing line 6:
+</p>
+<p class="node">I've also read Standard Rules by Graham Nelson, which is 32130 words long.</p>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">Problem__ PM_IncludeInsteadOf</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">  &gt;--&gt; You wrote 'Include (- [ SquareRoot num; "Nobody cares about square</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">    roots, son."; ]; -) instead of "Mathematics.i6t"' (source text, line 3):</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    but this syntax was withdrawn in April 2022, in favour of a more finely</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">    controlled inclusion command. See the manual, but you can probably get what</p>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node">    you want using 'replacing "SomeFunctionName".' rather than 'instead of</p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

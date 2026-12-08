@@ -1,0 +1,71 @@
+--- text
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    10.19804m"real square root of 4 sq m" = length: 2.0m
+    "real square root of 2" = real number: 1.41421
+
+    Welcome
+    An Interactive <deleted:Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    room><inserted:Fictxon>
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+
+
+
+
+10.19804m"real square root of 4 sq m" = length: 2.0m
+"real square root of 2" = real number: 1.41421
+
+Welcome
+An Interactive Fictxon
+
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+10.19804m"real square root of 4 sq m" = length: 2.0m
+"real square root of 2" = real number: 1.41421
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+room
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+
+
+
+
+    10.19804m"real square root of 4 sq m" = length: 2.0m
+    "real square root of 2" = real number: 1.41421
+
+    Welcome
+    An Interactive [31mFiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    room[0m[32mFictxon[0m
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<br><br><br><br>10.19804m"real square root of 4 sq m" = length: 2.0m<br>"real square root of 2" = real number: 1.41421<br><br>Welcome<br>An Interactive <span class="deletion">Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D<br><br>room</span><span class="insertion">Fictxon</span><br><br></p>
+</body>
+</html>
+--- rv 1

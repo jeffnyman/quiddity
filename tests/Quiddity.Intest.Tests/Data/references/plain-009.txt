@@ -1,0 +1,130 @@
+--- text
+Missing line 3:
+I've now read your source text, which is 34 words long.
+Missing line 4:
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2328 words long.
+Missing line 6:
+I've also read Standard Rules by Graham Nelson, which is 32067 words long.
+Missing line 7:
+Problem__ PM_LocalMismatch
+Missing line 8:
+  >--> You wrote 'award tally points' (source text, line 10), but 'tally' is a
+Missing line 9:
+    temporary name for a text (created by 'let' or 'repeat'), whereas I was
+Missing line 10:
+    expecting to find a number there.
+Missing line 11:
+    I was trying to match this phrase:
+Missing line 12:
+      award (tally - number) points 
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 34 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32067 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_LocalMismatch
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'award tally points' (source text, line 10), but 'tally' is a
+[end]
+[8] line 9 (format 7)
+    temporary name for a text (created by 'let' or 'repeat'), whereas I was
+[end]
+[9] line 10 (format 7)
+    expecting to find a number there.
+[end]
+[10] line 11 (format 7)
+    I was trying to match this phrase:
+[end]
+[11] line 12 (format 7)
+      award (tally - number) points 
+[end]
+[12] line 13 (format 7)
+    I recognised:
+[end]
+[13] line 14 (format 7)
+    tally = a temporary named value, holding a text
+[end]
+[14] line 15 (format 7)
+Inform 7 has finished.
+[end]
+[15] line 16 (format 7)
+
+[end]
+--- colour
+Missing line 3:
+I've now read your source text, which is 34 words long.
+Missing line 4:
+I've also read Basic Inform by Graham Nelson, which is 7687 words long.
+Missing line 5:
+I've also read English Language by Graham Nelson, which is 2328 words long.
+Missing line 6:
+I've also read Standard Rules by Graham Nelson, which is 32067 words long.
+Missing line 7:
+Problem__ PM_LocalMismatch
+Missing line 8:
+  >--> You wrote 'award tally points' (source text, line 10), but 'tally' is a
+Missing line 9:
+    temporary name for a text (created by 'let' or 'repeat'), whereas I was
+Missing line 10:
+    expecting to find a number there.
+Missing line 11:
+    I was trying to match this phrase:
+Missing line 12:
+      award (tally - number) points 
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Missing line 3:
+</p>
+<p class="node">I've now read your source text, which is 34 words long.</p>
+<p class="skeinerror">Missing line 4:
+</p>
+<p class="node">I've also read Basic Inform by Graham Nelson, which is 7687 words long.</p>
+<p class="skeinerror">Missing line 5:
+</p>
+<p class="node">I've also read English Language by Graham Nelson, which is 2328 words long.</p>
+<p class="skeinerror">Missing line 6:
+</p>
+<p class="node">I've also read Standard Rules by Graham Nelson, which is 32067 words long.</p>
+<p class="skeinerror">Missing line 7:
+</p>
+<p class="node">Problem__ PM_LocalMismatch</p>
+<p class="skeinerror">Missing line 8:
+</p>
+<p class="node">  &gt;--&gt; You wrote 'award tally points' (source text, line 10), but 'tally' is a</p>
+<p class="skeinerror">Missing line 9:
+</p>
+<p class="node">    temporary name for a text (created by 'let' or 'repeat'), whereas I was</p>
+<p class="skeinerror">Missing line 10:
+</p>
+<p class="node">    expecting to find a number there.</p>
+<p class="skeinerror">Missing line 11:
+</p>
+<p class="node">    I was trying to match this phrase:</p>
+<p class="skeinerror">Missing line 12:
+</p>
+<p class="node">      award (tally - number) points </p>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

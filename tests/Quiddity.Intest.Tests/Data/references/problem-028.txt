@@ -1,0 +1,44 @@
+--- text
+Discrepancy on problem 1 (PM_NamedAPWithActor):
+      >--> You wrote 'Kubla Khan trying taking something is Imperial behaviour' (source
+        text, line 3): but behaviour characterised by named action patterns can
+        only specify the action, not the actor: as a result, it cannot include
+        requests to other people <deleted:to >do things.<inserted:
+    Inform x has finished: 16 centiseconds used.
+    >
+--- rv 1
+--- actual
+[1] PM_NamedAPWithActor (format 1)
+  >--> You wrote 'Kubla Khan trying taking something is Imperial behaviour' (source
+    text, line 3): but behaviour characterised by named action patterns can
+    only specify the action, not the actor: as a result, it cannot include
+    requests to other people do things.
+Inform x has finished: 16 centiseconds used.
+
+[end]
+--- ideal
+[1] PM_NamedAPWithActor (format 1)
+  >--> You wrote 'Kubla Khan trying taking something is Imperial behaviour' (source
+    text, line 3): but behaviour characterised by named action patterns can
+    only specify the action, not the actor: as a result, it cannot include
+    requests to other people to do things.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_NamedAPWithActor):
+      >--> You wrote 'Kubla Khan trying taking something is Imperial behaviour' (source
+        text, line 3): but behaviour characterised by named action patterns can
+        only specify the action, not the actor: as a result, it cannot include
+        requests to other people [31mto [0mdo things.[32m
+    Inform x has finished: 16 centiseconds used.
+    [0m
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_NamedAPWithActor):
+</p>
+<html>
+<body>
+<p class="node">
+  &gt;--&gt; You wrote 'Kubla Khan trying taking something is Imperial behaviour' (source<br>    text, line 3): but behaviour characterised by named action patterns can<br>    only specify the action, not the actor: as a result, it cannot include<br>    requests to other people <span class="deletion">to </span>do things.<span class="insertion"><br>Inform x has finished: 16 centiseconds used.<br></span><br></p>
+</body>
+</html>
+--- rv 1

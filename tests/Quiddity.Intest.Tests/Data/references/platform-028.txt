@@ -1,0 +1,116 @@
+--- text
+Discrepancy at line 15:
+       <deleted: or><inserted:café xr> where it is seen from, try using text substitutions.)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 36 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_OverspecifiedSpec
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The description of the power line in the Train Yard is "This
+[end]
+[7] line 8 (format 7)
+    is a power line."' (source text, line 5): but this tries to set a property
+[end]
+[8] line 9 (format 7)
+    for something more complicated than a single thing named without
+[end]
+[9] line 10 (format 7)
+    qualifications, and that isn't allowed. For instance, 'The description of
+[end]
+[10] line 11 (format 7)
+    the Great Portal is "It's open."' is fine, but 'The description of the
+[end]
+[11] line 12 (format 7)
+    Great Portal in the Palace is "It's open."' is not allowed, because it
+[end]
+[12] line 13 (format 7)
+    tries to qualify 'Great Portal' with the extra clause 'in the Palace'. (If
+[end]
+[13] line 14 (format 7)
+    you need to make a description which changes based on where something is,
+[end]
+[14] line 15 (format 7)
+   café xr where it is seen from, try using text substitutions.)
+[end]
+[15] line 16 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[16] line 17 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 build 6L26 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 36 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2288 words long.
+[end]
+[5] line 6 (format 7)
+Problem__ PM_OverspecifiedSpec
+[end]
+[6] line 7 (format 7)
+  >--> You wrote 'The description of the power line in the Train Yard is "This
+[end]
+[7] line 8 (format 7)
+    is a power line."' (source text, line 5): but this tries to set a property
+[end]
+[8] line 9 (format 7)
+    for something more complicated than a single thing named without
+[end]
+[9] line 10 (format 7)
+    qualifications, and that isn't allowed. For instance, 'The description of
+[end]
+[10] line 11 (format 7)
+    the Great Portal is "It's open."' is fine, but 'The description of the
+[end]
+[11] line 12 (format 7)
+    Great Portal in the Palace is "It's open."' is not allowed, because it
+[end]
+[12] line 13 (format 7)
+    tries to qualify 'Great Portal' with the extra clause 'in the Palace'. (If
+[end]
+[13] line 14 (format 7)
+    you need to make a description which changes based on where something is,
+[end]
+[14] line 15 (format 7)
+    or where it is seen from, try using text substitutions.)
+[end]
+[15] line 16 (format 7)
+Inform 7 has finished: 17 centiseconds used.
+[end]
+[16] line 17 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 15:
+       [31m or[0m[32mcafé xr[0m where it is seen from, try using text substitutions.)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 15:
+</p>
+<html>
+<body>
+<p class="node">
+   <span class="deletion"> or</span><span class="insertion">café xr</span> where it is seen from, try using text substitutions.)<br></p>
+</body>
+</html>
+--- rv 1

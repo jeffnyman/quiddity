@@ -1,0 +1,101 @@
+--- text
+Discrepancy on turn 0 (opening text):
+     Kitchen
+    Welcome
+    An Interactive Fiction
+    <deleted:Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    >
+    Kitchen
+    <inserted:ou >Just a small kitchen.<deleted:
+    >
+    You can see a candle and a match here.
+
+    (Testing.)
+
+Unexpected turn 1 (reply to "light candle any match" not reply to "light candle with match"):
+Missing turn (reply to "light candle with match"):
+You light the candle with the match.
+
+Missing turn (reply to "burn candle with match"):
+The candle is already lit.
+
+--- rv 1
+--- actual
+[1] opening text (format 4)
+ Kitchen
+Welcome
+An Interactive Fiction
+
+Kitchen
+ou Just a small kitchen.
+You can see a candle and a match here.
+
+(Testing.)
+
+[end]
+[2] reply to "light candle any match" (format 4)
+[end]
+--- ideal
+[1] opening text (format 4)
+ Kitchen
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+
+Kitchen
+Just a small kitchen.
+
+You can see a candle and a match here.
+
+(Testing.)
+
+[end]
+[2] reply to "light candle with match" (format 4)
+You light the candle with the match.
+
+[end]
+[3] reply to "burn candle with match" (format 4)
+The candle is already lit.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+     Kitchen
+    Welcome
+    An Interactive Fiction
+    [31mRelease 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD
+    [0m
+    Kitchen
+    [32mou [0mJust a small kitchen.[31m
+    [0m
+    You can see a candle and a match here.
+
+    (Testing.)
+
+Unexpected turn 1 (reply to "light candle any match" not reply to "light candle with match"):
+Missing turn (reply to "light candle with match"):
+You light the candle with the match.
+
+Missing turn (reply to "burn candle with match"):
+The candle is already lit.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+ Kitchen<br>Welcome<br>An Interactive Fiction<br><span class="deletion">Release 1 / Serial number 150512 / Inform 7 build 6M22 (I6/v6.33 lib 6/12N) SD<br></span><br>Kitchen<br><span class="insertion">ou </span>Just a small kitchen.<span class="deletion"><br></span><br>You can see a candle and a match here.<br><br>(Testing.)<br><br></p>
+</body>
+</html>
+<p class="skeinerror">Unexpected turn 1 (reply to "light candle any match" not reply to "light candle with match"):
+</p>
+<p class="node"></p>
+<p class="skeinerror">Missing turn (reply to "light candle with match"):
+</p>
+<p class="node">You light the candle with the match.<br></p>
+<p class="skeinerror">Missing turn (reply to "burn candle with match"):
+</p>
+<p class="node">The candle is already lit.<br></p>
+--- rv 1

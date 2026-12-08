@@ -1,0 +1,40 @@
+--- edits 21
+--- text
+Inform <deleted:7 >build<deleted: 6L26> has started.
+I've now read your source text,<inserted: Laboratory> which is 11 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_APWithNoParticiple
+<inserted:Problem__ PM_APWithNoParticiple
+>  >--> You wrote 'Instead of arfle barfle gloop' (source text, line 3), which<inserted:
+c:\d Taken. Taken. Laboratory Taken.>
+    seems to introduce a rule taking effect only 'arfle barfle gloop'. But this<inserted: a\b\c>
+    <deleted:does not look like an action, since there is no sign of a participle ending
+    '-ing' (as in '><inserted:seems to introduce a rule >taking <deleted:the brick', say) - which makes me think I have badly
+    misunderstood what you intended.><inserted:effect only 'arfle barfle gloop'. But this a\b\c>
+Inform 7 has finished: 19 centiseconds used.<deleted:
+>
+
+--- colour
+Inform [31m7 [0mbuild[31m 6L26[0m has started.
+I've now read your source text,[32m Laboratory[0m which is 11 words long.
+I've also read Standard Rules by Graham Nelson, which is 42597 words long.
+I've also read English Language by Graham Nelson, which is 2288 words long.
+Problem__ PM_APWithNoParticiple
+[32mProblem__ PM_APWithNoParticiple
+[0m  >--> You wrote 'Instead of arfle barfle gloop' (source text, line 3), which[32m
+c:\d Taken. Taken. Laboratory Taken.[0m
+    seems to introduce a rule taking effect only 'arfle barfle gloop'. But this[32m a\b\c[0m
+    [31mdoes not look like an action, since there is no sign of a participle ending
+    '-ing' (as in '[0m[32mseems to introduce a rule [0mtaking [31mthe brick', say) - which makes me think I have badly
+    misunderstood what you intended.[0m[32meffect only 'arfle barfle gloop'. But this a\b\c[0m
+Inform 7 has finished: 19 centiseconds used.[31m
+[0m
+
+--- html
+<html>
+<body>
+<p class="node">
+Inform <span class="deletion">7 </span>build<span class="deletion"> 6L26</span> has started.<br>I've now read your source text,<span class="insertion"> Laboratory</span> which is 11 words long.<br>I've also read Standard Rules by Graham Nelson, which is 42597 words long.<br>I've also read English Language by Graham Nelson, which is 2288 words long.<br>Problem__ PM_APWithNoParticiple<br><span class="insertion">Problem__ PM_APWithNoParticiple<br></span>  &gt;--&gt; You wrote 'Instead of arfle barfle gloop' (source text, line 3), which<span class="insertion"><br>c:\d Taken. Taken. Laboratory Taken.</span><br>    seems to introduce a rule taking effect only 'arfle barfle gloop'. But this<span class="insertion"> a\b\c</span><br>    <span class="deletion">does not look like an action, since there is no sign of a participle ending<br>    '-ing' (as in '</span><span class="insertion">seems to introduce a rule </span>taking <span class="deletion">the brick', say) - which makes me think I have badly<br>    misunderstood what you intended.</span><span class="insertion">effect only 'arfle barfle gloop'. But this a\b\c</span><br>Inform 7 has finished: 19 centiseconds used.<span class="deletion"><br></span><br></p>
+</body>
+</html>

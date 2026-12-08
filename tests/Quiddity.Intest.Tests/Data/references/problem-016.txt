@@ -1,0 +1,41 @@
+--- text
+Discrepancy on problem 1 (PM_TableNameDuplicate):
+    <inserted:café a/b and
+    >  >--> I can't create 'Table of Craziness' (source text, line 5) because its
+        name overlaps with one that already exists: 'Table of Craziness' (source
+        text, line 1). It's possible to continue the existing one, if you just
+        want to add more rows, by writing 'Table of Craziness (continued)' here.
+--- rv 1
+--- actual
+[1] PM_TableNameDuplicate (format 1)
+café a/b and
+  >--> I can't create 'Table of Craziness' (source text, line 5) because its
+    name overlaps with one that already exists: 'Table of Craziness' (source
+    text, line 1). It's possible to continue the existing one, if you just
+    want to add more rows, by writing 'Table of Craziness (continued)' here.
+[end]
+--- ideal
+[1] PM_TableNameDuplicate (format 1)
+  >--> I can't create 'Table of Craziness' (source text, line 5) because its
+    name overlaps with one that already exists: 'Table of Craziness' (source
+    text, line 1). It's possible to continue the existing one, if you just
+    want to add more rows, by writing 'Table of Craziness (continued)' here.
+[end]
+--- colour
+Discrepancy on problem 1 (PM_TableNameDuplicate):
+    [32mcafé a/b and
+    [0m  >--> I can't create 'Table of Craziness' (source text, line 5) because its
+        name overlaps with one that already exists: 'Table of Craziness' (source
+        text, line 1). It's possible to continue the existing one, if you just
+        want to add more rows, by writing 'Table of Craziness (continued)' here.
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on problem 1 (PM_TableNameDuplicate):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="insertion">café a/b and<br></span>  &gt;--&gt; I can't create 'Table of Craziness' (source text, line 5) because its<br>    name overlaps with one that already exists: 'Table of Craziness' (source<br>    text, line 1). It's possible to continue the existing one, if you just<br>    want to add more rows, by writing 'Table of Craziness (continued)' here.<br></p>
+</body>
+</html>
+--- rv 1

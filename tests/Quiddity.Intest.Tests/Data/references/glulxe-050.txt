@@ -1,0 +1,97 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    "cosine of 2" = real number: -0.41615
+    "cosine of 2.0" = real number: -0.41615
+    "sine of 0" = real number: 0.0
+    <inserted:You > see Taken. >
+    >"sine of 45 degrees" = real number: 0.70711
+    "sine of (pi divided by 4)" = real number: 0.70711
+    "sine of (pi divided by 2)" = real number: 1.0
+    "sine of pi" = real number: -8.74228 × 10^-8
+    "cosine of 0" = real number: 1.0
+    "cosine of 45 degrees" = real number: 0.70711
+    "cosine of (pi divided by 4)" = real number: 0.70711
+    "cosine of (pi divided by 2)" = real number: -4.37114 × 10^-8
+    "cosine of pi" = real number: -1.0
+    "tangent of 0" = real number: 0.0
+    "tangent of 45 degrees" = real number: 1.0
+    "tangent of (pi divided by 4)" = real number: 1.0
+    "tangent of (pi divided by 2)" = real number: -2.28773 × 10^7
+    cos x = -1: "x" = real number: 3.14159
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+"cosine of 2" = real number: -0.41615
+"cosine of 2.0" = real number: -0.41615
+"sine of 0" = real number: 0.0
+You > see Taken. >
+"sine of 45 degrees" = real number: 0.70711
+"sine of (pi divided by 4)" = real number: 0.70711
+"sine of (pi divided by 2)" = real number: 1.0
+"sine of pi" = real number: -8.74228 × 10^-8
+"cosine of 0" = real number: 1.0
+"cosine of 45 degrees" = real number: 0.70711
+"cosine of (pi divided by 4)" = real number: 0.70711
+"cosine of (pi divided by 2)" = real number: -4.37114 × 10^-8
+"cosine of pi" = real number: -1.0
+"tangent of 0" = real number: 0.0
+"tangent of 45 degrees" = real number: 1.0
+"tangent of (pi divided by 4)" = real number: 1.0
+"tangent of (pi divided by 2)" = real number: -2.28773 × 10^7
+cos x = -1: "x" = real number: 3.14159
+
+[end]
+--- ideal
+[1] opening text (format 5)
+"cosine of 2" = real number: -0.41615
+"cosine of 2.0" = real number: -0.41615
+"sine of 0" = real number: 0.0
+"sine of 45 degrees" = real number: 0.70711
+"sine of (pi divided by 4)" = real number: 0.70711
+"sine of (pi divided by 2)" = real number: 1.0
+"sine of pi" = real number: -8.74228 × 10^-8
+"cosine of 0" = real number: 1.0
+"cosine of 45 degrees" = real number: 0.70711
+"cosine of (pi divided by 4)" = real number: 0.70711
+"cosine of (pi divided by 2)" = real number: -4.37114 × 10^-8
+"cosine of pi" = real number: -1.0
+"tangent of 0" = real number: 0.0
+"tangent of 45 degrees" = real number: 1.0
+"tangent of (pi divided by 4)" = real number: 1.0
+"tangent of (pi divided by 2)" = real number: -2.28773 × 10^7
+cos x = -1: "x" = real number: 3.14159
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    "cosine of 2" = real number: -0.41615
+    "cosine of 2.0" = real number: -0.41615
+    "sine of 0" = real number: 0.0
+    [32mYou > see Taken. >
+    [0m"sine of 45 degrees" = real number: 0.70711
+    "sine of (pi divided by 4)" = real number: 0.70711
+    "sine of (pi divided by 2)" = real number: 1.0
+    "sine of pi" = real number: -8.74228 × 10^-8
+    "cosine of 0" = real number: 1.0
+    "cosine of 45 degrees" = real number: 0.70711
+    "cosine of (pi divided by 4)" = real number: 0.70711
+    "cosine of (pi divided by 2)" = real number: -4.37114 × 10^-8
+    "cosine of pi" = real number: -1.0
+    "tangent of 0" = real number: 0.0
+    "tangent of 45 degrees" = real number: 1.0
+    "tangent of (pi divided by 4)" = real number: 1.0
+    "tangent of (pi divided by 2)" = real number: -2.28773 × 10^7
+    cos x = -1: "x" = real number: 3.14159
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+"cosine of 2" = real number: -0.41615<br>"cosine of 2.0" = real number: -0.41615<br>"sine of 0" = real number: 0.0<br><span class="insertion">You &gt; see Taken. &gt;<br></span>"sine of 45 degrees" = real number: 0.70711<br>"sine of (pi divided by 4)" = real number: 0.70711<br>"sine of (pi divided by 2)" = real number: 1.0<br>"sine of pi" = real number: -8.74228 × 10^-8<br>"cosine of 0" = real number: 1.0<br>"cosine of 45 degrees" = real number: 0.70711<br>"cosine of (pi divided by 4)" = real number: 0.70711<br>"cosine of (pi divided by 2)" = real number: -4.37114 × 10^-8<br>"cosine of pi" = real number: -1.0<br>"tangent of 0" = real number: 0.0<br>"tangent of 45 degrees" = real number: 1.0<br>"tangent of (pi divided by 4)" = real number: 1.0<br>"tangent of (pi divided by 2)" = real number: -2.28773 × 10^7<br>cos x = -1: "x" = real number: 3.14159<br><br></p>
+</body>
+</html>
+--- rv 1

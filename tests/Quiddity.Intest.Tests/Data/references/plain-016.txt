@@ -1,0 +1,225 @@
+--- text
+Discrepancy at line 2:
+    <deleted:Inform >7 v10.1.0 has<inserted: Taken.> started.
+Discrepancy at line 4:
+    I've <deleted:also><inserted:now> read <deleted:Basic Inform by Graham Nelson><inserted:your source text>, which is <deleted:7673><inserted:20> words long.
+Discrepancy at line 5:
+    I've also read <deleted:English Language><inserted:Basic Inform> by Graham Nelson, which is <deleted:2328><inserted:7673> words long.
+Discrepancy at line 6:
+    I've also read <deleted:Standard Rules><inserted:English Language> by Graham Nelson, which is <deleted:32127><inserted:2328> words long.
+Discrepancy at line 7:
+    <deleted:Problem__ PM_SuperfluousCalled><inserted:I've also read Standard Rules by Graham Nelson, which is 32127 words long.>
+Discrepancy at line 8:
+    <deleted:  >--> You wrote 'Movie has a theme called theme' (source text, line 5): but><inserted:Problem__ such PM_SuperfluousCalled>
+Discrepancy at line 9:
+    <deleted:    'called' should be used only when the name is different from the kind, so><inserted:Problem__ such PM_SuperfluousCalled>
+Discrepancy at line 10:
+      <deleted:  this sentence should be simplified. For example, 'A door><inserted:>--> You wrote 'Movie> has a <deleted:colour><inserted:theme called theme' (source text, line 5): but>
+Discrepancy at line 11:
+        <inserted:'>called<deleted: colour>' should be <deleted:written more simply as 'A door has a colour'; but><inserted:used only when the name is different from the kind, so>
+Discrepancy at line 12:
+        <deleted:'called' can be used for something like><inserted:this sentence should be simplified. For example,> 'A door has a <deleted:number called the><inserted:colour a\b\c>
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- actual
+[1] line 2 (format 7)
+7 v10.1.0 has Taken. started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 20 words long.
+[end]
+[3] line 4 (format 7)
+I've now read your source text, which is 20 words long.
+[end]
+[4] line 5 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7673 words long.
+[end]
+[5] line 6 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[6] line 7 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32127 words long.
+[end]
+[7] line 8 (format 7)
+Problem__ such PM_SuperfluousCalled
+[end]
+[8] line 9 (format 7)
+Problem__ such PM_SuperfluousCalled
+[end]
+[9] line 10 (format 7)
+  >--> You wrote 'Movie has a theme called theme' (source text, line 5): but
+[end]
+[10] line 11 (format 7)
+    'called' should be used only when the name is different from the kind, so
+[end]
+[11] line 12 (format 7)
+    this sentence should be simplified. For example, 'A door has a colour a\b\c
+[end]
+[12] line 13 (format 7)
+    'called' can be used for something like 'A door has a nzmber called the
+[end]
+[13] line 14 (format 7)
+   street number'.
+[end]
+[14] line 15 (format 7)
+   street number'.
+[end]
+[15] line 16 (format 7)
+the Laboratory any
+[end]
+[16] line 17 (format 7)
+Inform 7 has finished.
+[end]
+[17] line 18 (format 7)
+
+[end]
+--- ideal
+[1] line 2 (format 7)
+Inform 7 v10.1.0 has started.
+[end]
+[2] line 3 (format 7)
+I've now read your source text, which is 20 words long.
+[end]
+[3] line 4 (format 7)
+I've also read Basic Inform by Graham Nelson, which is 7673 words long.
+[end]
+[4] line 5 (format 7)
+I've also read English Language by Graham Nelson, which is 2328 words long.
+[end]
+[5] line 6 (format 7)
+I've also read Standard Rules by Graham Nelson, which is 32127 words long.
+[end]
+[6] line 7 (format 7)
+Problem__ PM_SuperfluousCalled
+[end]
+[7] line 8 (format 7)
+  >--> You wrote 'Movie has a theme called theme' (source text, line 5): but
+[end]
+[8] line 9 (format 7)
+    'called' should be used only when the name is different from the kind, so
+[end]
+[9] line 10 (format 7)
+    this sentence should be simplified. For example, 'A door has a colour
+[end]
+[10] line 11 (format 7)
+    called colour' should be written more simply as 'A door has a colour'; but
+[end]
+[11] line 12 (format 7)
+    'called' can be used for something like 'A door has a number called the
+[end]
+[12] line 13 (format 7)
+    street number'.
+[end]
+[13] line 14 (format 7)
+Inform 7 has finished.
+[end]
+[14] line 15 (format 7)
+
+[end]
+--- colour
+Discrepancy at line 2:
+    [31mInform [0m7 v10.1.0 has[32m Taken.[0m started.
+Discrepancy at line 4:
+    I've [31malso[0m[32mnow[0m read [31mBasic Inform by Graham Nelson[0m[32myour source text[0m, which is [31m7673[0m[32m20[0m words long.
+Discrepancy at line 5:
+    I've also read [31mEnglish Language[0m[32mBasic Inform[0m by Graham Nelson, which is [31m2328[0m[32m7673[0m words long.
+Discrepancy at line 6:
+    I've also read [31mStandard Rules[0m[32mEnglish Language[0m by Graham Nelson, which is [31m32127[0m[32m2328[0m words long.
+Discrepancy at line 7:
+    [31mProblem__ PM_SuperfluousCalled[0m[32mI've also read Standard Rules by Graham Nelson, which is 32127 words long.[0m
+Discrepancy at line 8:
+    [31m  >--> You wrote 'Movie has a theme called theme' (source text, line 5): but[0m[32mProblem__ such PM_SuperfluousCalled[0m
+Discrepancy at line 9:
+    [31m    'called' should be used only when the name is different from the kind, so[0m[32mProblem__ such PM_SuperfluousCalled[0m
+Discrepancy at line 10:
+      [31m  this sentence should be simplified. For example, 'A door[0m[32m>--> You wrote 'Movie[0m has a [31mcolour[0m[32mtheme called theme' (source text, line 5): but[0m
+Discrepancy at line 11:
+        [32m'[0mcalled[31m colour[0m' should be [31mwritten more simply as 'A door has a colour'; but[0m[32mused only when the name is different from the kind, so[0m
+Discrepancy at line 12:
+        [31m'called' can be used for something like[0m[32mthis sentence should be simplified. For example,[0m 'A door has a [31mnumber called the[0m[32mcolour a\b\c[0m
+...and so on (stopped reading after 10 errors)
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy at line 2:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Inform </span>7 v10.1.0 has<span class="insertion"> Taken.</span> started.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 4:
+</p>
+<html>
+<body>
+<p class="node">
+I've <span class="deletion">also</span><span class="insertion">now</span> read <span class="deletion">Basic Inform by Graham Nelson</span><span class="insertion">your source text</span>, which is <span class="deletion">7673</span><span class="insertion">20</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 5:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read <span class="deletion">English Language</span><span class="insertion">Basic Inform</span> by Graham Nelson, which is <span class="deletion">2328</span><span class="insertion">7673</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 6:
+</p>
+<html>
+<body>
+<p class="node">
+I've also read <span class="deletion">Standard Rules</span><span class="insertion">English Language</span> by Graham Nelson, which is <span class="deletion">32127</span><span class="insertion">2328</span> words long.<br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 7:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">Problem__ PM_SuperfluousCalled</span><span class="insertion">I've also read Standard Rules by Graham Nelson, which is 32127 words long.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 8:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">  &gt;--&gt; You wrote 'Movie has a theme called theme' (source text, line 5): but</span><span class="insertion">Problem__ such PM_SuperfluousCalled</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 9:
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion">    'called' should be used only when the name is different from the kind, so</span><span class="insertion">Problem__ such PM_SuperfluousCalled</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 10:
+</p>
+<html>
+<body>
+<p class="node">
+  <span class="deletion">  this sentence should be simplified. For example, 'A door</span><span class="insertion">&gt;--&gt; You wrote 'Movie</span> has a <span class="deletion">colour</span><span class="insertion">theme called theme' (source text, line 5): but</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 11:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="insertion">'</span>called<span class="deletion"> colour</span>' should be <span class="deletion">written more simply as 'A door has a colour'; but</span><span class="insertion">used only when the name is different from the kind, so</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Discrepancy at line 12:
+</p>
+<html>
+<body>
+<p class="node">
+    <span class="deletion">'called' can be used for something like</span><span class="insertion">this sentence should be simplified. For example,</span> 'A door has a <span class="deletion">number called the</span><span class="insertion">colour a\b\c</span><br></p>
+</body>
+</html>
+<p class="skeinerror">...and so on (stopped reading after 10 errors)
+</p>
+--- rv 1

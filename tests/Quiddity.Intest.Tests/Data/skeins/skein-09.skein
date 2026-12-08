@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">1.5 hr = 1.5 hr = 5400.0s = 90.0 min.
+1.5 hr = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+90s = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+1.5 min = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+60 min = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+1 hr = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+90 min = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+12 hr = 12.0 hr = 43200.0s = 720.0 min = 12.0 hr = 0.5 days.
+1.5 days = 1.5 days = 129600.0s = 2160.0 min = 36.0 hr = 1.5 days.
+18 hr = 18.0 hr = 64800.0s = 1080.0 min = 18.0 hr = 0.75 days.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+Lab
+
+&gt;Are you sure you want to quit? </result>
+    <commentary xml:space="preserve">1.5 hr = 1.5 hr = 5400.0s = 90.0 min.
+1.5 hr = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+90s = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+1.5 min = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+1.5 min = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+60 min = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+1 hr = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+90 min = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+12 hr = 12.0 hr = 43200.0s = 720.0 min = 12.0 hr = 0.5 days.
+1.5 days = 1.5 days = 129600.0s = 2160.0 min = 36.0 hr = 1.5 days.
+18 hr = 18.0 hr = 64800.0s = 1080.0 min = 18.0 hr = 0.75 days.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 999999 / Inform 7 v10.1.0 / D
+
+Lab
+
+&gt;Are you sure you want to quit? </commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">
+
+
+country code: Saint Helena code
+"list of country codes" = list of country codes: {Saint Helena code, New Caledonia code, Montserrat code, Svalbard code, Neverland code, Cloud Nine code}
+"a random country code" = country code: Montserrat code
+"number of country codes" = number: 6
+You dial 1664
+You dial 290
+You dial 4779
+The phone does feel a little chilly.
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+&gt;Are you sure you want to quit? </result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">look</command>
+    <result xml:space="preserve">
+
+"header" = memory address: $00000000
+"header plus 4 bytes" = memory address: $00000004
+"address of the serial code" = memory address: $00000036
+At the serial code, $00000036: 31 36 30 34 32 38 "160428".
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+&gt;Are you sure you want to quit? </result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-3"/>
+    </children>
+  </item>
+  <item nodeId="node-3">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">
+
+"header" = memory address: $00000000
+"header plus 4 bytes" = memory address: $00000004
+"address of the serial code" = memory address: $00000036
+At the serial code, $00000036: 31 36 30 34 32 38 "160428".
+</result>
+    <commentary xml:space="preserve">
+
+
+"header" = memory address: $00000000
+"header plus 4 bytes" = memory address: $00000004
+"address of the serial code" = memory address: $00000036
+At the serial code, $00000036: 31 36 30 34 32 38 "160428".
+</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-4"/>
+    </children>
+  </item>
+  <item nodeId="node-4">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">
+1.5 hr = 1.5 hr = 5400.0s = 90.0 min.
+1.5 hr = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+90s = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+1.5 min = 1.5 min = 90.0s = 1.5 min = 0.025 hr = 0.00104 days.
+60 min = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+1 hr = 1.0 hr = 3600.0s = 60.0 min = 1.0 hr = 0.04167 days.
+90 min = 1.5 hr = 5400.0s = 90.0 min = 1.5 hr = 0.0625 days.
+12 hr = 12.0 hr = 43200.0s = 720.0 min = 12.0 hr = 0.5 days.
+1.5 days = 1.5 days = 129600.0s = 2160.0 min = 36.0 hr = 1.5 days.
+18 hr = 18.0 hr = 64800.0s = 1080.0 min = 18.0 hr = 0.75 days.
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+Lab
+
+&gt;Are you sure you want to quit? </result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-5"/>
+    </children>
+  </item>
+  <item nodeId="node-5">
+    <command xml:space="preserve">x café</command>
+    <result xml:space="preserve">
+
+
+country code: Saint Helena code
+"list of country codes" = list of country codes: {Saint Helena code, New Caledonia code, Montserrat code, Svalbard code, Neverland code, Cloud Nine code}
+"a random country code" = country code: Montserrat code
+"number of country codes" = number: 6
+You dial 1664
+You dial 290
+You dial 4779
+The phone does feel a little chilly.
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+
+Reform Club
+
+&gt;Are you sure you want to quit? </result>
+    <commentary xml:space="preserve">
+
+
+country code: Saint Helena code
+"list of country codes" = list of country codes: {Saint Helena code, New Caledonia code, Montserrat code, Svalbard code, Neverland code, Cloud Nine code}
+"a random country code" = country code: Montserrat code
+"number of country codes" = number: 6
+You dial 1664
+You dial 290
+You dial 4779
+The phone does feel a little chilly.</commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

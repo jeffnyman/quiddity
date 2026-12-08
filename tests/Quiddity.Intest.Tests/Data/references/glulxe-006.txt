@@ -1,0 +1,145 @@
+--- text
+Discrepancy on turn 0 (opening text):
+    <deleted:
+
+
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Counting House
+    You can see an abacus and the King here.
+
+    >(Testing.)
+    ><inserted:c:\d café naïve
+
+    Taken.>
+Missing turn (reply to "showme"):
+Counting House - room
+    yourself - person
+    abacus
+    King - man
+        crown (worn)
+
+Missing turn (reply to "examine me"):
+As good-looking as ever.
+
+Missing turn (reply to "examine abacus"):
+You see nothing special about the abacus.
+
+Missing turn (reply to "examine king"):
+You see nothing special about the King.
+
+Missing turn (reply to "examine crown"):
+You see nothing special about the crown.
+
+--- rv 1
+--- actual
+[1] opening text (format 5)
+c:\d café naïve
+
+Taken.
+[end]
+--- ideal
+[1] opening text (format 5)
+
+
+
+
+Welcome
+An Interactive Fiction
+Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+Counting House
+You can see an abacus and the King here.
+
+>(Testing.)
+
+[end]
+[2] reply to "showme" (format 5)
+Counting House - room
+    yourself - person
+    abacus
+    King - man
+        crown (worn)
+
+[end]
+[3] reply to "examine me" (format 5)
+As good-looking as ever.
+
+[end]
+[4] reply to "examine abacus" (format 5)
+You see nothing special about the abacus.
+
+[end]
+[5] reply to "examine king" (format 5)
+You see nothing special about the King.
+
+[end]
+[6] reply to "examine crown" (format 5)
+You see nothing special about the crown.
+
+[end]
+--- colour
+Discrepancy on turn 0 (opening text):
+    [31m
+
+
+
+    Welcome
+    An Interactive Fiction
+    Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D
+
+    Counting House
+    You can see an abacus and the King here.
+
+    >(Testing.)
+    [0m[32mc:\d café naïve
+
+    Taken.[0m
+Missing turn (reply to "showme"):
+Counting House - room
+    yourself - person
+    abacus
+    King - man
+        crown (worn)
+
+Missing turn (reply to "examine me"):
+As good-looking as ever.
+
+Missing turn (reply to "examine abacus"):
+You see nothing special about the abacus.
+
+Missing turn (reply to "examine king"):
+You see nothing special about the King.
+
+Missing turn (reply to "examine crown"):
+You see nothing special about the crown.
+
+--- rv 1
+--- html
+<p class="skeinerror">Discrepancy on turn 0 (opening text):
+</p>
+<html>
+<body>
+<p class="node">
+<span class="deletion"><br><br><br><br>Welcome<br>An Interactive Fiction<br>Release 1 / Serial number 160428 / Inform 7 v10.1.0 / D<br><br>Counting House<br>You can see an abacus and the King here.<br><br>&gt;(Testing.)<br></span><span class="insertion">c:\d café naïve<br><br>Taken.</span><br></p>
+</body>
+</html>
+<p class="skeinerror">Missing turn (reply to "showme"):
+</p>
+<p class="node">Counting House - room<br>    yourself - person<br>    abacus<br>    King - man<br>        crown (worn)<br></p>
+<p class="skeinerror">Missing turn (reply to "examine me"):
+</p>
+<p class="node">As good-looking as ever.<br></p>
+<p class="skeinerror">Missing turn (reply to "examine abacus"):
+</p>
+<p class="node">You see nothing special about the abacus.<br></p>
+<p class="skeinerror">Missing turn (reply to "examine king"):
+</p>
+<p class="node">You see nothing special about the King.<br></p>
+<p class="skeinerror">Missing turn (reply to "examine crown"):
+</p>
+<p class="node">You see nothing special about the crown.<br></p>
+--- rv 1
