@@ -1,0 +1,29 @@
+--- vm Z
+--- script ZT.sol
+   Scullery
+  Unpeeled
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Scullery
+  
+> >   Scullery
+  (Testing.)
+  
+  >[1] i
+  You are carrying:
+    a sack
+      a single yellow onion
+    a cork
+  
+  >[2] put cork in sack
+  You put the cork into the sack.
+  
+  >[3] i
+  You are carrying:
+    a sack
+      a cork
+      a yellow onion
+  
+> >
+--- exit 0

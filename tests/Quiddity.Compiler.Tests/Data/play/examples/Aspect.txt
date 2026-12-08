@@ -1,0 +1,24 @@
+--- vm Z
+--- script ZT.sol
+   Office
+  Aspect
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Office
+  You can see a widescreen TV and a fifties TV here.
+  
+> >   Office
+  (Testing.)
+  
+  >[1] examine european standard tv
+  The widescreen TV is currently switched off.
+  
+  >[2] x 16:9 tv
+  The widescreen TV is currently switched off.
+  
+  >[3] x 4:3 tv
+  The fifties TV is currently switched off.
+  
+> >
+--- exit 0

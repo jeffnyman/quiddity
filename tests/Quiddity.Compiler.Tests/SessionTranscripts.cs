@@ -63,6 +63,10 @@ internal static class SessionTranscripts
         // A box quotation in the upper window is drawn over rows of the lower window's text,
         // and the recording shows the two run together on one row
         ["cases-fmt/Chapter9"] = "a box quotation drawn over the lower window's text",
+
+        // A line printed in parts, with a wait for a key after each: the terminal shows the
+        // row unfinished at the first wait, and the session has only the finished line
+        ["examples/Blankness"] = "a line shown unfinished at a wait for a key",
     };
 
     public static void AssertMatches(string name, string recording, byte[] story, byte[] script, string build, long fixedTime)

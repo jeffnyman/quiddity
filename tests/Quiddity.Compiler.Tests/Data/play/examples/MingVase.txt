@@ -1,0 +1,29 @@
+--- vm Z
+--- script ZT.sol
+   Cave
+  Ming Vase
+  An Interactive Fiction
+  Release 1 / Serial number 160428 / Inform 7 v10.2.0 / D
+  
+  Cave
+  
+> >   Cave
+  (Testing.)
+  
+  >[1] drop pillow
+  Dropped.
+  
+  >[2] drop vase
+  You set the Ming vase down gently on the pillow.
+  
+  >[3] get vase
+  Taken.
+  
+  >[4] get pillow
+  Taken.
+  
+  >[5] drop vase
+  The Ming vase breaks into thousands of pieces!
+  
+> >
+--- exit 0

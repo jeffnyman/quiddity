@@ -260,7 +260,7 @@ public sealed class CompileCases
     /// Z-machine), and returns what it prints, its exit code and the hash of the story file,
     /// in the form of the recordings in <c>Data/stories</c>.
     /// </summary>
-    private static string RunInform6(string build, bool glulx)
+    internal static string RunInform6(string build, bool glulx)
     {
         var ext = glulx ? "ulx" : "z8";
         var storyFile = Path.Combine(build, "output." + ext);
