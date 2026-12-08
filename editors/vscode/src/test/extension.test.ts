@@ -69,6 +69,34 @@ describe("The Quiddity extension", () => {
     }
   });
 
+  it("sets the editor's defaults for each language", () => {
+    const of = (language: string) =>
+      vscode.workspace.getConfiguration("editor", { languageId: language });
+    for (const language of ["inform7", "inform7extension"]) {
+      // Inform 7 rules are indented with tabs
+      assert.strictEqual(of(language).get("insertSpaces"), false, language);
+      assert.strictEqual(of(language).get("tabSize"), 2, language);
+    }
+    for (const language of [
+      "inform7",
+      "inform7extension",
+      "inform6",
+      "inform6template",
+    ]) {
+      assert.strictEqual(
+        of(language).get("wordWrap"),
+        "wordWrapColumn",
+        language,
+      );
+      assert.strictEqual(of(language).get("wordWrapColumn"), 80, language);
+      assert.deepStrictEqual(
+        of(language).get("quickSuggestions"),
+        { other: "off", comments: "off", strings: "off" },
+        language,
+      );
+    }
+  });
+
   it("outlines Inform 6", async () => {
     const samples = vscode.workspace.workspaceFolders![0].uri;
     const symbols = await symbolsOf(vscode.Uri.joinPath(samples, "sample.inf"));

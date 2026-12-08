@@ -41,6 +41,11 @@ Quiddity's language server, `quiddity-lsp`, compiles your story with Quiddity's 
 | `quiddity.languageServer.enabled` | Whether to run the server at all |
 | `quiddity.documentation.colorTheme` | `followTheme` (the default) shows the manuals inverted in a dark theme; `light` keeps them black on white |
 
+The extension also sets some editor defaults for Inform files, which your own settings override (for example, under `"[inform7]"` in your user settings):
+
+- **Inform 7 source and extensions** are indented with tabs, shown two columns wide. Inform 7 needs tabs for the bodies of rules and phrases.
+- **All four Inform languages** (Inform 7 source, Inform 7 extensions, Inform 6 and Inform 6 templates) wrap long lines at column 80, with the wrapped part indented, and don't pop up word suggestions as you type, since Inform offers none of its own.
+
 ## Projects, building and releasing
 
 **Quiddity: New Project...** asks for a title, an author and a folder, and creates `Title.inform` there, with a `Source/story.ni` that compiles straight away.
