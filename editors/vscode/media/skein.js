@@ -8,6 +8,7 @@
   const tree = document.getElementById("tree");
   const details = document.getElementById("details");
   let root = null;
+  let project = "";
   let chosen = (vscode.getState() || {}).chosen || null;
 
   function find(node, id) {
@@ -50,6 +51,16 @@
     box.className =
       "node " + node.status + (node.step ? " step" : "") + (node.current ? " current" : "") + (node.id === chosen ? " chosen" : "");
     box.dataset.id = node.id;
+    // For the node's context menu, which the extension contributes
+    box.dataset.vscodeContext = JSON.stringify({
+      webviewSection: "skeinNode",
+      preventDefaultContextMenuItems: true,
+      project,
+      nodeId: node.id,
+      skeinRoot: node.parent === null,
+      skeinStep: node.step,
+      skeinOneFollower: followers(node).length <= 1,
+    });
     box.title = node.parent === null ? "" : node.step ? node.status + ", a step of the test above" : node.status;
     if (node.label) {
       const label = document.createElement("div");
@@ -113,6 +124,7 @@
     actions.appendChild(button("Play to Here", "Play this thread from the start, then play on", "play", node.id));
     actions.appendChild(button("Bless", "Expect what this node said last", "bless", node.id));
     actions.appendChild(button("Bless Thread", "Expect what every node to here said last", "blessThread", node.id));
+    if (!node.step && node !== root) actions.appendChild(button("Edit...", "Change this command", "edit", node.id));
     if (!node.step) actions.appendChild(button("Label...", "Label this node", "label", node.id));
     if (node.step) {
       actions.appendChild(button("Delete Test...", "Delete the test this is a step of, and what follows it", "delete", node.id));
@@ -153,6 +165,17 @@
     }
   }
 
+  // What was played after a node: its children, or a test's, under its last step
+  function followers(node) {
+    let at = node;
+    for (;;) {
+      const steps = at.children.filter((c) => c.step);
+      if (steps.length !== 1) break;
+      at = steps[0];
+    }
+    return at.children.filter((c) => !c.step);
+  }
+
   // Each node's parent, for the delete button's test
   function linkParents(node, parent) {
     node.parent = parent;
@@ -165,6 +188,7 @@
     const message = event.data;
     if (message.type === "skein") {
       root = message.root;
+      project = message.project;
       linkParents(root, null);
       if (chosen && !find(root, chosen)) chosen = null;
       draw();

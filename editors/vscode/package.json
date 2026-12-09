@@ -346,6 +346,56 @@
         "command": "quiddity.showLanguageServer",
         "title": "Show Where the Language Server Is",
         "category": "Quiddity"
+      },
+      {
+        "command": "quiddity.skein.play",
+        "title": "Play to Here",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.edit",
+        "title": "Edit Command...",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.insertBefore",
+        "title": "Insert Command Before...",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.insertAfter",
+        "title": "Insert Command After...",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.branch",
+        "title": "Add New Thread...",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.label",
+        "title": "Label...",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.bless",
+        "title": "Bless",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.blessThread",
+        "title": "Bless Thread",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.deleteNode",
+        "title": "Delete This Node Only...",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.delete",
+        "title": "Delete with What Follows...",
+        "category": "Quiddity Skein"
       }
     ],
     "configuration": {
@@ -523,12 +573,104 @@
         {
           "command": "quiddity.stopStory",
           "when": "activeWebviewPanelId == 'quiddity.player' || activeCustomEditorId == 'quiddity.storyFile'"
+        },
+        {
+          "command": "quiddity.skein.play",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.edit",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.insertBefore",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.insertAfter",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.branch",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.label",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.bless",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.blessThread",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.deleteNode",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.delete",
+          "when": "false"
         }
       ],
       "testing/item/context": [
         {
           "command": "quiddity.acceptTestOutput",
           "when": "controllerId == 'quiddity.tests'"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "quiddity.skein.play",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode'",
+          "group": "1_play@1"
+        },
+        {
+          "command": "quiddity.skein.edit",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinRoot && !skeinStep",
+          "group": "2_edit@1"
+        },
+        {
+          "command": "quiddity.skein.insertBefore",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinRoot && !skeinStep",
+          "group": "2_edit@2"
+        },
+        {
+          "command": "quiddity.skein.insertAfter",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && skeinOneFollower && !skeinStep",
+          "group": "2_edit@3"
+        },
+        {
+          "command": "quiddity.skein.branch",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinStep",
+          "group": "2_edit@4"
+        },
+        {
+          "command": "quiddity.skein.label",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinStep",
+          "group": "2_edit@5"
+        },
+        {
+          "command": "quiddity.skein.bless",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode'",
+          "group": "3_bless@1"
+        },
+        {
+          "command": "quiddity.skein.blessThread",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode'",
+          "group": "3_bless@2"
+        },
+        {
+          "command": "quiddity.skein.deleteNode",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinRoot && !skeinStep",
+          "group": "4_delete@1"
+        },
+        {
+          "command": "quiddity.skein.delete",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinRoot",
+          "group": "4_delete@2"
         }
       ]
     },

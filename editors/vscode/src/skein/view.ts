@@ -25,7 +25,9 @@ import {
  * start, then play goes on from there), blessed (what it said becomes what
  * it is expected to say), labelled, or deleted with what follows it; and
  * every thread can be played again at once, showing which nodes no longer
- * say what was expected.
+ * say what was expected. As in the apps, the Skein can be edited too, from
+ * a node's context menu: a command changed, a command put before or after
+ * it, a new thread begun from it, or the node deleted alone.
  *
  * The Skein is kept in the project's Skein.skein, as the apps keep it, and
  * play is recorded in it with the story's clock and random numbers fixed, so
@@ -62,6 +64,7 @@ class ProjectSkein {
   show() {
     void this.panel?.webview.postMessage({
       type: "skein",
+      project: this.projectDir,
       root: nodeJson(this.skein.root, this.current),
       current: this.current.id,
     });
@@ -244,7 +247,7 @@ async function replay(
 async function act(ps: ProjectSkein, action: string, id: string) {
   let node = ps.skein.find(id);
   // A step of a test is deleted with its test, as it was played by it
-  if (node && action === "delete") {
+  if (node && (action === "delete" || action === "deleteNode")) {
     node = commandOf(node);
   }
   if (!node && action !== "playAll") {
@@ -279,6 +282,71 @@ async function act(ps: ProjectSkein, action: string, id: string) {
       }
       break;
     }
+    case "edit": {
+      if (!node!.parent || node!.step) {
+        return;
+      }
+      const command = await askCommand(
+        "Edit this command of the Skein",
+        `The command to play instead of "${node!.command}"`,
+        node!.command,
+      );
+      if (command !== undefined && command !== node!.command) {
+        if (isStepOf(ps.current, node!)) {
+          ps.current = node!;
+        }
+        ps.skein.edit(node!, command);
+        ps.changed();
+      }
+      break;
+    }
+    case "insertBefore":
+    case "insertAfter":
+    case "branch": {
+      const where =
+        action === "insertBefore"
+          ? `before "${node!.command}"`
+          : action === "insertAfter"
+            ? `after "${node!.command}"`
+            : `in a new thread after "${node!.command}"`;
+      const command = await askCommand(
+        "Add a command to the Skein",
+        `The command to play ${where}`,
+        "",
+      );
+      if (command === undefined) {
+        return;
+      }
+      const added =
+        action === "insertBefore"
+          ? ps.skein.insertBefore(node!, command)
+          : action === "insertAfter"
+            ? ps.skein.insertAfter(node!, command)
+            : ps.skein.branch(node!, command);
+      if (added) {
+        ps.changed();
+      }
+      break;
+    }
+    case "deleteNode": {
+      if (!node!.parent) {
+        return;
+      }
+      const yes = "Delete";
+      const answer = await vscode.window.showWarningMessage(
+        `Delete "${node!.command}" from the Skein, keeping what follows it?`,
+        { modal: true },
+        yes,
+      );
+      if (answer === yes) {
+        if (ps.current === node || isStepOf(ps.current, node!)) {
+          ps.current = node!.parent;
+        }
+        ps.skein.removeSingle(node!);
+        ps.changed();
+      }
+      break;
+    }
     case "delete": {
       if (!node!.parent) {
         return;
@@ -308,6 +376,27 @@ async function act(ps: ProjectSkein, action: string, id: string) {
       await reportPlayAll(ps.projectDir);
       break;
   }
+}
+
+/** Whether a node is a step of a test. */
+function isStepOf(node: SkeinNode, test: SkeinNode): boolean {
+  return node.step && commandOf(node) === test;
+}
+
+/** A command asked for, trimmed: undefined if none is given. */
+async function askCommand(
+  title: string,
+  prompt: string,
+  value: string,
+): Promise<string | undefined> {
+  const command = await vscode.window.showInputBox({
+    title,
+    prompt,
+    value,
+    validateInput: (text) =>
+      text.trim() ? undefined : "A command cannot be empty.",
+  });
+  return command?.trim() || undefined;
 }
 
 async function reportPlayAll(projectDir: string) {
@@ -413,6 +502,7 @@ function page(webview: vscode.Webview, media: vscode.Uri): string {
 <div id="toolbar">
   <button id="playAll" title="Play every thread again, from the start">Play All</button>
   <span class="key"><span class="dot matches"></span> as expected <span class="dot differs"></span> differs <span class="dot unblessed"></span> not blessed <span class="dot unplayed"></span> not played</span>
+  <span class="key">Right-click a node to edit the Skein.</span>
 </div>
 <div id="tree"></div>
 <div id="details" hidden></div>
@@ -421,9 +511,33 @@ function page(webview: vscode.Webview, media: vscode.Uri): string {
 </html>`;
 }
 
+/** What can be done with a node from its context menu in the panel. */
+const NODE_ACTIONS = [
+  "play",
+  "edit",
+  "insertBefore",
+  "insertAfter",
+  "branch",
+  "label",
+  "bless",
+  "blessThread",
+  "deleteNode",
+  "delete",
+];
+
 export function registerSkein(context: vscode.ExtensionContext) {
   extensionContext = context;
   context.subscriptions.push(
+    ...NODE_ACTIONS.map((action) =>
+      vscode.commands.registerCommand(
+        `quiddity.skein.${action}`,
+        // The context of the node clicked, as the panel gives it
+        (node?: { project?: string; nodeId?: string }) =>
+          node?.project && node.nodeId
+            ? act(projectSkein(node.project), action, node.nodeId)
+            : undefined,
+      ),
+    ),
     vscode.commands.registerCommand(
       "quiddity.openSkein",
       (given?: vscode.Uri) => openSkein(given),
