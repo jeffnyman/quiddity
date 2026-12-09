@@ -449,6 +449,11 @@
           ],
           "default": "followTheme",
           "markdownDescription": "How the manuals and extension pages look in a dark color theme. The Index always follows the theme."
+        },
+        "quiddity.testActions": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show actions above each `Test ... with` sentence in a project's source: run the test, play it, see how it last ran, accept its output, and open its expected output."
         }
       }
     },
