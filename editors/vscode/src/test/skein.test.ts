@@ -562,3 +562,98 @@ describe("Skeins from the Mac app", () => {
     assert.deepStrictEqual([read.result, read.expected], ["   \n  ", "\n"]);
   });
 });
+
+describe("Moving, copying, locking and trimming the Skein", () => {
+  // The commands of a Skein, as an outline, each child in brackets
+  const outline = (node: { command: string; children: any[] }): string =>
+    node.command +
+    (node.children.length ? `(${node.children.map(outline).join(", ")})` : "");
+
+  it("moves and copies a node with what follows it", () => {
+    const skein = parseSkein(APPS_SKEIN);
+    const take = skein.root.children[0];
+    const inventory = take.children[0];
+    const look = skein.branch(skein.root, "look")!;
+    look.result = "Lab\n\n>";
+    assert.strictEqual(skein.move(take, look), take);
+    assert.strictEqual(outline(skein.root), "- start -(look(take ball(i)))");
+    assert.deepStrictEqual(thread(inventory), ["look", "take ball", "i"]);
+    // In a new thread, what it said is forgotten; what is expected is kept
+    assert.deepStrictEqual([take.result, take.expected], ["", "Taken.\n\n>"]);
+    assert.strictEqual(look.result, "Lab\n\n>");
+
+    const copied = skein.copy(take, skein.root)!;
+    assert.strictEqual(
+      outline(skein.root),
+      "- start -(look(take ball(i)), take ball(i))",
+    );
+    assert.notStrictEqual(copied.id, take.id);
+    assert.notStrictEqual(copied.children[0].id, inventory.id);
+    assert.strictEqual(copied.children[0].parent, copied);
+
+    // Not onto itself, what follows it, or what it already follows
+    assert.strictEqual(skein.move(take, inventory), undefined);
+    assert.strictEqual(skein.move(take, take), undefined);
+    assert.strictEqual(skein.move(take, look), undefined);
+    assert.strictEqual(skein.move(skein.root, look), undefined);
+    const again = parseSkein(serializeSkein(skein));
+    assert.strictEqual(outline(again.root), outline(skein.root));
+  });
+
+  it("moves a test with its steps, and puts what follows a test after its last step", () => {
+    const skein = parseSkein(TEST_SKEIN);
+    const test = skein.root.children[0];
+    const step = test.children[0];
+    const wave = skein.branch(skein.root, "wave")!;
+    // A step is moved with its test
+    assert.strictEqual(skein.move(step, wave), test);
+    assert.strictEqual(test.parent, wave);
+    assert.strictEqual(test.children[0], step);
+    // Onto a test, after its last step; never onto a step
+    const jump = skein.branch(skein.root, "jump")!;
+    skein.move(jump, test);
+    assert.strictEqual(jump.parent, lastStep(test));
+    assert.strictEqual(skein.canMove(wave, step), false);
+  });
+
+  it("locks threads, and trims every node not locked", () => {
+    const skein = parseSkein(APPS_SKEIN);
+    const take = skein.root.children[0];
+    const inventory = take.children[0];
+    const look = skein.branch(skein.root, "look")!;
+    const wait = skein.branch(look, "wait")!;
+    skein.branch(take, "drop ball");
+    skein.lock(inventory);
+    assert.ok(skein.root.locked && take.locked && inventory.locked);
+    assert.ok(!look.locked);
+
+    // Locks are kept in the file, as Zoom kept them
+    const written = serializeSkein(skein);
+    assert.match(written, /<temporary>NO<\/temporary>/);
+    const read = parseSkein(written);
+    assert.deepStrictEqual(
+      [...read.nodes()].filter((n) => n.locked).map((n) => n.command),
+      ["- start -", "take ball", "i"],
+    );
+
+    // The thread being played is kept too
+    assert.strictEqual(skein.trim(wait), 1);
+    assert.strictEqual(
+      outline(skein.root),
+      "- start -(take ball(i), look(wait))",
+    );
+    assert.strictEqual(skein.trim(), 2);
+    assert.strictEqual(outline(skein.root), "- start -(take ball(i))");
+
+    skein.unlock(take);
+    assert.ok(skein.root.locked && !take.locked && !inventory.locked);
+    assert.strictEqual(skein.trim(), 2);
+    assert.strictEqual(outline(skein.root), "- start -");
+  });
+
+  it("reads a node Zoom kept as locked", () => {
+    const skein = parseSkein(ZOOM_SKEIN);
+    assert.ok(skein.root.locked);
+    assert.ok(!skein.root.children[0].locked);
+  });
+});

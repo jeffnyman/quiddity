@@ -37,6 +37,8 @@ export interface SkeinNode {
   changed: boolean;
   /** Whether this is a step of the test command above it, not a command played. */
   step: boolean;
+  /** Whether it is kept when the Skein is trimmed. */
+  locked: boolean;
   children: SkeinNode[];
   parent?: SkeinNode;
 }
@@ -279,6 +281,114 @@ export class Skein {
     node.parent = undefined;
   }
 
+  // --- Moving, copying, locking and trimming -----------------------------------
+  //
+  // As in the Windows app: a node can be moved, or copied, with what follows it, to
+  // follow another node (not one after it), and a thread can be locked, so that
+  // trimming the Skein, which deletes every node not locked, keeps it. Moved or copied
+  // nodes are in a new thread, so their latest replies are forgotten, as after an edit.
+  // A step goes with its test, and what is put after a test goes after its last step.
+  // Locks are kept in the file as Zoom kept them, as nodes not temporary, which the
+  // Inform apps read past.
+
+  /** Whether a node can be moved or copied to follow another. */
+  canMove(node: SkeinNode, to: SkeinNode): boolean {
+    const moving = commandOf(node);
+    if (!moving.parent || to.step) {
+      return false;
+    }
+    for (let at: SkeinNode | undefined = to; at; at = at.parent) {
+      if (at === moving) {
+        return false;
+      }
+    }
+    return lastStep(to) !== moving.parent;
+  }
+
+  /** Move a node, with what follows it, to follow another. */
+  move(node: SkeinNode, to: SkeinNode): SkeinNode | undefined {
+    if (!this.canMove(node, to)) {
+      return undefined;
+    }
+    const moving = commandOf(node);
+    this.remove(moving);
+    return this.attach(moving, to);
+  }
+
+  /** Copy a node, with what follows it, to follow another. */
+  copy(node: SkeinNode, to: SkeinNode): SkeinNode | undefined {
+    if (!this.canMove(node, to)) {
+      return undefined;
+    }
+    return this.attach(this.clone(commandOf(node)), to);
+  }
+
+  private attach(node: SkeinNode, to: SkeinNode): SkeinNode {
+    const at = lastStep(to);
+    node.parent = at;
+    at.children.push(node);
+    forget(node);
+    return node;
+  }
+
+  private clone(node: SkeinNode): SkeinNode {
+    const copy: SkeinNode = {
+      ...node,
+      id: this.newId(),
+      parent: undefined,
+      children: [],
+    };
+    for (const child of node.children) {
+      const c = this.clone(child);
+      c.parent = copy;
+      copy.children.push(c);
+    }
+    return copy;
+  }
+
+  /** Lock a node's thread, from the root to it, so that trimming keeps it. */
+  lock(node: SkeinNode) {
+    for (let at: SkeinNode | undefined = commandOf(node); at; at = at.parent) {
+      at.locked = true;
+    }
+  }
+
+  /** Unlock a node and every node after it. */
+  unlock(node: SkeinNode) {
+    for (const at of this.nodes(commandOf(node))) {
+      at.locked = false;
+    }
+  }
+
+  /** Whether a node is locked: a step, as its test is. */
+  isLocked(node: SkeinNode): boolean {
+    return commandOf(node).locked;
+  }
+
+  /**
+   * Delete every node that is not locked, with what follows it, except those of the
+   * thread to a node to be kept; with how many commands were deleted.
+   */
+  trim(keep?: SkeinNode): number {
+    const kept = new Set<SkeinNode>();
+    for (let at = keep; at; at = at.parent) {
+      kept.add(commandOf(at));
+    }
+    let deleted = 0;
+    const visit = (node: SkeinNode) => {
+      for (const child of [...node.children]) {
+        if (child.step || child.locked || kept.has(child)) {
+          visit(child);
+        } else {
+          deleted += [...this.nodes(child)].filter((n) => !n.step).length;
+          this.remove(child);
+        }
+      }
+    };
+    visit(this.root);
+    return deleted;
+  }
+
   /** What was played after a node: its children, or a test's, under its last step. */
   private followers(node: SkeinNode): SkeinNode[] {
     return lastStep(node).children.filter((c) => !c.step);
@@ -310,6 +420,7 @@ function newNode(id: string, command: string): SkeinNode {
     label: "",
     changed: false,
     step: false,
+    locked: false,
     children: [],
   };
 }
@@ -394,6 +505,8 @@ export function parseSkein(xml: string): Skein {
     node.expected = normalize(element(body, "commentary"));
     node.label = element(body, "annotation");
     node.changed = /^\s*YES\s*$/i.test(element(body, "changed"));
+    // Locked, as Zoom marked a node to be kept: not temporary
+    node.locked = /^\s*NO\s*$/i.test(element(body, "temporary"));
     if (isTestCommand(node.command)) {
       splitTest(node);
     }
@@ -480,6 +593,9 @@ export function serializeSkein(skein: Skein): string {
       `    <commentary xml:space="preserve">${escape(joinSteps(node, (n) => n.expected))}</commentary>`,
       `    <changed>${node.changed ? "YES" : "NO"}</changed>`,
     );
+    if (node.locked) {
+      lines.push("    <temporary>NO</temporary>");
+    }
     if (node.label) {
       lines.push(
         `    <annotation xml:space="preserve">${escape(node.label)}</annotation>`,

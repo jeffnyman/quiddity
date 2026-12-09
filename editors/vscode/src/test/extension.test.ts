@@ -518,5 +518,15 @@ describe("The Quiddity extension", () => {
       look.children.map((c) => [c.command, c.result, c.expected]),
       [["get ball", "", "Taken.\n\n>"]],
     );
+
+    // Locking a thread keeps it, in the file too, when the Skein is trimmed
+    await menu("lock", "node-1");
+    assert.ok(look.locked && skein.find("node-1")!.locked);
+    assert.match(
+      fs.readFileSync(path.join(project, "Skein.skein"), "utf8"),
+      /<temporary>NO<\/temporary>/,
+    );
+    await menu("unlock", look.id);
+    assert.ok(!look.locked && !skein.find("node-1")!.locked);
   });
 });

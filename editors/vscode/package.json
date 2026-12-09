@@ -396,6 +396,16 @@
         "command": "quiddity.skein.delete",
         "title": "Delete with What Follows...",
         "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.lock",
+        "title": "Lock Thread",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.unlock",
+        "title": "Unlock",
+        "category": "Quiddity Skein"
       }
     ],
     "configuration": {
@@ -618,6 +628,14 @@
         {
           "command": "quiddity.skein.delete",
           "when": "false"
+        },
+        {
+          "command": "quiddity.skein.lock",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.unlock",
+          "when": "false"
         }
       ],
       "testing/item/context": [
@@ -676,6 +694,16 @@
           "command": "quiddity.skein.delete",
           "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinRoot",
           "group": "4_delete@2"
+        },
+        {
+          "command": "quiddity.skein.lock",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinRoot && !skeinLocked",
+          "group": "5_lock@1"
+        },
+        {
+          "command": "quiddity.skein.unlock",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinRoot && skeinLocked",
+          "group": "5_lock@2"
         }
       ]
     },

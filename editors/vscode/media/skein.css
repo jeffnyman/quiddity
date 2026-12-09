@@ -233,3 +233,18 @@ ul.tree ul::before {
 .dot.unplayed {
   background-color: var(--vscode-disabledForeground, gray);
 }
+/* A locked node, kept when the Skein is trimmed */
+.node.locked {
+  border-top-width: 2px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+.node.locked .command::before {
+  content: "\1F512\FE0E ";
+  font-size: 0.85em;
+}
+/* A node another is being dragged onto */
+.node.drop-target {
+  outline: 2px dashed var(--vscode-focusBorder);
+  outline-offset: 2px;
+}

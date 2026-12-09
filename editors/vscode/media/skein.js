@@ -49,7 +49,7 @@
     const li = document.createElement("li");
     const box = document.createElement("div");
     box.className =
-      "node " + node.status + (node.step ? " step" : "") + (node.current ? " current" : "") + (node.id === chosen ? " chosen" : "");
+      "node " + node.status + (node.step ? " step" : "") + (node.locked ? " locked" : "") + (node.current ? " current" : "") + (node.id === chosen ? " chosen" : "");
     box.dataset.id = node.id;
     // For the node's context menu, which the extension contributes
     box.dataset.vscodeContext = JSON.stringify({
@@ -60,7 +60,10 @@
       skeinRoot: node.parent === null,
       skeinStep: node.step,
       skeinOneFollower: followers(node).length <= 1,
+      skeinLocked: node.locked,
     });
+    if (node.parent !== null) dragFrom(box, node);
+    dropOn(box, node);
     box.title = node.parent === null ? "" : node.step ? node.status + ", a step of the test above" : node.status;
     if (node.label) {
       const label = document.createElement("div");
@@ -165,6 +168,56 @@
     }
   }
 
+  // Dragging a node onto another moves it there, with what follows it, or with Ctrl
+  // copies it; a step is dragged with its test, as the extension moves it
+  let dragging = null;
+
+  function dragFrom(box, node) {
+    box.draggable = true;
+    box.addEventListener("dragstart", (event) => {
+      dragging = node;
+      event.dataTransfer.effectAllowed = "copyMove";
+      event.dataTransfer.setData("text/plain", node.command);
+    });
+    box.addEventListener("dragend", () => {
+      dragging = null;
+      for (const over of tree.querySelectorAll(".drop-target")) over.classList.remove("drop-target");
+    });
+  }
+
+  function canDrop(node) {
+    if (!dragging || node.step) return false;
+    let moving = dragging;
+    while (moving.step && moving.parent) moving = moving.parent;
+    for (let at = node; at; at = at.parent) if (at === moving) return false;
+    return lastStepOf(node) !== moving.parent;
+  }
+
+  function lastStepOf(node) {
+    let at = node;
+    for (;;) {
+      const steps = at.children.filter((c) => c.step);
+      if (steps.length !== 1) return at;
+      at = steps[0];
+    }
+  }
+
+  function dropOn(box, node) {
+    box.addEventListener("dragover", (event) => {
+      if (!canDrop(node)) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = event.ctrlKey || event.metaKey ? "copy" : "move";
+      box.classList.add("drop-target");
+    });
+    box.addEventListener("dragleave", () => box.classList.remove("drop-target"));
+    box.addEventListener("drop", (event) => {
+      event.preventDefault();
+      box.classList.remove("drop-target");
+      if (!canDrop(node)) return;
+      vscode.postMessage({ type: "drop", id: dragging.id, target: node.id, copy: event.ctrlKey || event.metaKey });
+    });
+  }
+
   // What was played after a node: its children, or a test's, under its last step
   function followers(node) {
     let at = node;
@@ -183,6 +236,7 @@
   }
 
   document.getElementById("playAll").addEventListener("click", () => act("playAll", ""));
+  document.getElementById("trim").addEventListener("click", () => act("trim", ""));
 
   window.addEventListener("message", (event) => {
     const message = event.data;
