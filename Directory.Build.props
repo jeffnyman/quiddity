@@ -14,9 +14,15 @@
     <PackageLicenseExpression>Artistic-2.0</PackageLicenseExpression>
   </PropertyGroup>
 
-  <!-- Libraries and tools under src/ must stay usable with NativeAOT. -->
+  <!--
+    Libraries and tools under src/ must stay usable with NativeAOT. Compiled ahead of time,
+    the tools are optimized for speed rather than size: without the runtime's profile-guided
+    optimization, Ephemeris plays about 40% faster for it (Glulx) at the cost of about 8%
+    in size, and the compiler is no slower (see tools/ephemeris/bench).
+  -->
   <PropertyGroup Condition="$(MSBuildProjectDirectory.Contains('$([System.IO.Path]::DirectorySeparatorChar)src$([System.IO.Path]::DirectorySeparatorChar)'))">
     <IsAotCompatible>true</IsAotCompatible>
+    <OptimizationPreference>Speed</OptimizationPreference>
   </PropertyGroup>
 
 </Project>

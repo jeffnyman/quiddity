@@ -219,6 +219,38 @@ public sealed class Interpreter
         _commandFile = new CommandFile(commands, ExtraCharacters);
     }
 
+    // The arrays operands are evaluated into, one of each length for each depth of
+    // instructions under way: an instruction may run others before it is done with its
+    // own operands (a timed read calls a routine), so each depth has arrays of its own,
+    // used again by the next instruction at that depth. No instruction keeps them.
+    private readonly List<ushort[][]> _argumentArrays = [];
+    private int _stepDepth;
+
+    private ushort[] ArgumentArray(int count)
+    {
+        while (_argumentArrays.Count <= _stepDepth)
+        {
+            _argumentArrays.Add(new ushort[9][]);
+        }
+
+        var arrays = _argumentArrays[_stepDepth];
+        return arrays[count] ??= new ushort[count];
+    }
+
+    // [zm op:je] Whether the first value equals any of the others.
+    private static bool EqualsAnyLater(ushort[] a)
+    {
+        for (var i = 1; i < a.Length; i++)
+        {
+            if (a[i] == a[0])
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /// <summary>
     /// Carries out the instruction at the program counter and returns it.
     /// </summary>
@@ -234,12 +266,14 @@ public sealed class Interpreter
 
         // [zm 4.5.2] Operands are evaluated first to last, which matters
         // when more than one of them is the stack.
-        var arguments = new ushort[instruction.Operands.Count];
+        var operands = instruction.Operands;
+        var arguments = ArgumentArray(operands.Count);
         for (var i = 0; i < arguments.Length; i++)
         {
-            arguments[i] = Evaluate(instruction, instruction.Operands[i]);
+            arguments[i] = Evaluate(instruction, operands[i]);
         }
 
+        _stepDepth++;
         try
         {
             Execute(instruction, arguments);
@@ -251,6 +285,10 @@ public sealed class Interpreter
             // says nothing about where the game was, so it becomes an
             // interpreter error naming the instruction.
             throw Fail(instruction, e.Message);
+        }
+        finally
+        {
+            _stepDepth--;
         }
 
         InstructionsExecuted++;
@@ -454,7 +492,7 @@ public sealed class Interpreter
                     throw Fail(instruction, "je with just one operand is not permitted.");
                 }
 
-                Branch(instruction, a.Skip(1).Any(v => v == a[0]));
+                Branch(instruction, EqualsAnyLater(a));
                 break;
             case Opcode.Jl:
                 // [zm op:jl] Signed.
