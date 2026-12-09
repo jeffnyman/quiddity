@@ -1,6 +1,10 @@
 # Quiddity
 
-[![CI](https://github.com/jeffnyman/quiddity/actions/workflows/ci.yml/badge.svg)](https://github.com/jeffnyman/quiddity/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://github.com/jeffnyman/quiddity/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jeffnyman/quiddity/ci.yml?branch=main&style=for-the-badge&label=ci" alt="CI"></a>
+  <a href="https://www.nuget.org/packages/Quiddity"><img src="https://img.shields.io/nuget/v/Quiddity?style=for-the-badge&label=nuget" alt="NuGet"></a>
+  <a href="https://open-vsx.org/extension/jeffnyman/quiddity"><img src="https://img.shields.io/open-vsx/v/jeffnyman/quiddity?style=for-the-badge&label=open%20vsx" alt="Open VSX"></a>
+</p>
 
 Quiddity is a port of the [Inform 7](https://github.com/ganelson/inform) toolchain to C# on .NET.
 
