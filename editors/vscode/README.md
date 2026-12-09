@@ -95,7 +95,7 @@ A test command, such as `test me`, plays several commands in one turn. As in the
 
 **Play All** (in the panel, or **Quiddity: Play All of the Skein**) builds the project and plays every thread again, then colors each node: green if it says what was blessed, red if it now says something else, orange if nothing is blessed for it, gray if it has not been played. Replies are compared as the Windows app compares them, ignoring the final prompt and white space at either end when both agree on it.
 
-While recording, the story's clock and random numbers are fixed, so a thread plays the same way every time it is replayed. The Skein is kept in the project's `Skein.skein`, in the format the Inform apps use, so it opens in them too.
+While recording, the story's clock and random numbers are fixed, so a thread plays the same way every time it is replayed. The Skein is kept in the project's `Skein.skein`, in the format the Inform apps use, so it opens in them too: a Skein made by the Windows or Mac app, or by Zoom in older projects, opens here, and one kept here opens in either app. Anything a story prints that XML cannot hold, such as a control character, is left out of the file, as the Mac app leaves it out, so that the file can always be read again. (The Mac app keeps only one label, `***`, which marks the winning node; other labels show only in the Windows app and here.)
 
 ## Outline, folding and snippets
 

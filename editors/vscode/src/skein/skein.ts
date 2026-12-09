@@ -15,7 +15,9 @@ import * as path from "node:path";
  * reply), its commentary (the expected reply), whether it has changed, its
  * annotation (the label), and its children, by their node IDs. The apps
  * write a few more elements, which are not needed and are ignored here, and
- * this writes the elements the Windows app writes.
+ * this writes the elements the Windows app writes. The Mac app reads and
+ * writes the same file (without "changed", and keeping only the label "***",
+ * which marks the winning node), as Zoom did before it.
  *
  * A test command ("test me") plays several commands in one turn, numbering
  * each as it goes: "[1] north". As the Windows app does, its reply is split
@@ -358,8 +360,14 @@ function unescape(text: string): string {
   );
 }
 
+/**
+ * Text as XML holds it: without the characters XML 1.0 cannot hold at all,
+ * such as the control characters a story may print, which would stop the
+ * file being read, and which the Mac app leaves out as it writes too.
+ */
 function escape(text: string): string {
   return text
+    .replace(/[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");

@@ -407,3 +407,158 @@ describe("Editing the Skein", () => {
     assert.strictEqual(outline(played.root), "- start -(i)");
   });
 });
+
+// As the Mac app writes a Skein (its own tests' example), and Zoom before it
+const MAC_SKEIN = `
+<Skein rootNode="node-0">
+    <generator>Inform Mac Client (VERSION)</generator>
+    <item nodeId="node-0">
+        <command xml:space="preserve">- start -</command>
+        <result xml:space="preserve">Library
+
+&gt;</result>
+        <commentary xml:space="preserve"></commentary>
+        <children><child nodeId="node-1"></child>
+            <child nodeId="node-2"></child>
+        </children>
+    </item>
+    <item nodeId="node-2">
+        <command xml:space="preserve">test me</command>
+        <result xml:space="preserve">(Testing.)
+
+&gt;[1] jump
+You jump.
+
+&gt;</result>
+        <commentary xml:space="preserve"></commentary>
+        <children></children>
+    </item>
+    <item nodeId="node-1">
+        <command xml:space="preserve">look</command>
+        <result xml:space="preserve">The Library
+
+&gt;</result>
+        <commentary xml:space="preserve">A library
+
+&gt;</commentary>
+        <annotation xml:space="preserve">***</annotation>
+    </item>
+</Skein>`;
+
+const ZOOM_SKEIN = `<?xml version="1.0"?>
+<Skein rootNode="node-0x1" xmlns="http://www.logicalshift.org.uk/IF/Skein">
+  <generator>Zoom</generator>
+  <activeNode nodeId="node-0x3" />
+  <item nodeId="node-0x1">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">Low Pitched Corridor
+
+&gt;</result>
+    <played>YES</played>
+    <changed>NO</changed>
+    <temporary score="5">NO</temporary>
+    <children>
+      <child nodeId="node-0x2" />
+      <child nodeId="node-0x3" />
+    </children>
+  </item>
+  <item nodeId="node-0x2">
+    <command xml:space="preserve">x me</command>
+    <result xml:space="preserve">As good-looking as ever.
+
+&gt;</result>
+    <commentary xml:space="preserve">As handsome as ever.</commentary>
+  </item>
+  <item nodeId="node-0x3">
+    <command xml:space="preserve">north</command>
+    <annotation xml:space="preserve">*** You have won ***</annotation>
+  </item>
+</Skein>
+`;
+
+describe("Skeins from the Mac app", () => {
+  it("reads a Skein as the Mac app writes it", () => {
+    const skein = parseSkein(MAC_SKEIN);
+    assert.strictEqual(skein.root.result, "Library\n\n>");
+    const [look, test] = skein.root.children;
+    assert.deepStrictEqual(
+      [look.command, look.expected, look.label],
+      ["look", "A library\n\n>", "***"],
+    );
+    assert.strictEqual(status(look), "differs");
+    // A test, with nothing blessed, split into its steps
+    assert.strictEqual(test.result, "(Testing.)\n\n>");
+    const jump = test.children[0];
+    assert.deepStrictEqual(
+      [jump.command, jump.step, jump.result, jump.expected],
+      ["jump", true, "You jump.\n\n>", ""],
+    );
+    // Written as the Windows app writes it, and read back the same
+    const again = parseSkein(serializeSkein(skein));
+    assert.deepStrictEqual(
+      [...again.nodes()].map((n) => [n.command, n.result, n.expected, n.label]),
+      [...skein.nodes()].map((n) => [n.command, n.result, n.expected, n.label]),
+    );
+  });
+
+  it("reads a Skein as Zoom wrote it, for older projects", () => {
+    const skein = parseSkein(ZOOM_SKEIN);
+    assert.deepStrictEqual(
+      skein.root.children.map((n) => [n.command, n.expected, n.label]),
+      [
+        ["x me", "As handsome as ever.", ""],
+        ["north", "", "*** You have won ***"],
+      ],
+    );
+    assert.strictEqual(status(skein.root.children[0]), "differs");
+    assert.strictEqual(status(skein.root.children[1]), "unplayed");
+    // New nodes are not given the IDs of nodes read
+    const wait = skein.child(skein.root, "wait");
+    assert.strictEqual(
+      [...skein.nodes()].filter((n) => n.id === wait.id).length,
+      1,
+    );
+  });
+
+  it("makes no node its own descendant, as a damaged file may", () => {
+    const skein = parseSkein(`<?xml version="1.0"?>
+<Skein rootNode="node-1">
+  <item nodeId="node-1"><command>- start -</command><children><child nodeId="node-1" /><child nodeId="node-2" /></children></item>
+  <item nodeId="node-2"><command>north</command><children><child nodeId="node-2" /><child nodeId="node-3" /></children></item>
+  <item nodeId="node-3"><command>south</command><children><child nodeId="node-1" /><child nodeId="node-2" /></children></item>
+</Skein>`);
+    const north = skein.root.children[0];
+    assert.deepStrictEqual(
+      skein.root.children.map((n) => n.command),
+      ["north"],
+    );
+    assert.deepStrictEqual(
+      north.children.map((n) => n.command),
+      ["south"],
+    );
+    assert.strictEqual(north.children[0].children.length, 0);
+  });
+
+  it("leaves out what XML cannot hold, as the Mac app does", () => {
+    const skein = Skein.empty();
+    const look = skein.child(skein.root, "look");
+    look.result = "Bold\u001b[1m text\u000c\u0000\tand a tab\n>";
+    look.expected = "Bell\u0007￾￿ \u{1F600}\n>";
+    skein.child(look, "north").result = "Hall\n>";
+    const written = serializeSkein(skein);
+    assert.ok(!/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/.test(written));
+    const read = parseSkein(written).root.children[0];
+    assert.strictEqual(read.result, "Bold[1m text\tand a tab\n>");
+    assert.strictEqual(read.expected, "Bell \u{1F600}\n>");
+    assert.strictEqual(read.children[0].result, "Hall\n>");
+  });
+
+  it("keeps a reply of only white space", () => {
+    const skein = Skein.empty();
+    const look = skein.child(skein.root, "look");
+    look.result = "   \n  ";
+    look.expected = "\n";
+    const read = parseSkein(serializeSkein(skein)).root.children[0];
+    assert.deepStrictEqual([read.result, read.expected], ["   \n  ", "\n"]);
+  });
+});
