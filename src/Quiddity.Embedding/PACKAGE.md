@@ -1,5 +1,8 @@
 # Quiddity
 
+[![CI](https://img.shields.io/github/actions/workflow/status/jeffnyman/quiddity/ci.yml?branch=main&style=for-the-badge&label=ci)](https://github.com/jeffnyman/quiddity/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/Quiddity?style=for-the-badge&label=nuget)](https://www.nuget.org/packages/Quiddity)
+
 Quiddity is a port of the [Inform 7](https://ganelson.github.io/inform-website/) toolchain to C#: the compiler, Inform 6, and the tools which build a story into a Glulx or Z-machine story file and a Blorb. It matches Inform 10.2 byte for byte. This package runs the toolchain within a .NET program, as a language server, an editor or a game engine might, without starting a process.
 
 To use it: `dotnet add package Quiddity`.
