@@ -78,7 +78,16 @@ Playing a project with **Play Project** records the play in its Skein, as the In
 
 - **Play to Here**: replay its thread from the start, then play on from there (double-clicking a node does this too);
 - **Bless**: expect what it said last, or **Bless Thread**, for every node up to it;
-- **Label...** it, or **Delete...** it with everything after it.
+- **Edit...** its command, **Label...** it, or **Delete...** it with everything after it.
+
+Right-clicking a node edits the Skein further, as the Inform apps do, without playing anything:
+
+- **Edit Command...** changes the node's command;
+- **Insert Command Before...** puts a new command between the node and the one before it, and **Insert Command After...** puts one between it and the one after it (when only one thread goes on from it);
+- **Add New Thread...** begins a new thread from the node, with a command of its own;
+- **Delete This Node Only...** deletes the node, what followed it taking its place, while **Delete with What Follows...** deletes everything after it too.
+
+Once a thread's commands change, what its nodes said no longer stands, so the replies below the change are forgotten (the nodes turn gray) until the thread is played again; what is blessed for each node is kept, so **Play All** shows at once whether the edited threads still say what is expected. A test is edited as one node with its steps: a command put after it goes after its last step.
 
 A test command, such as `test me`, plays several commands in one turn. As in the Windows app, each of its steps gets a node of its own under the test, drawn with a dashed border, so that each step can be blessed and compared by itself, and what is played after the test follows its last step. Steps are played by playing their test, so they are not labeled or deleted by themselves: **Delete Test...** deletes the test they belong to. If the test is changed so that its steps change, what was played after it moves to its new last step. In `Skein.skein` a test is kept as one node, as the Inform apps keep it.
 

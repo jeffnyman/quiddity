@@ -397,4 +397,65 @@ describe("The Quiddity extension", () => {
     node.expected = node.result;
     assert.deepStrictEqual(await api.differencesOf(node), []);
   });
+
+  it("edits the Skein from a node's context menu", async () => {
+    const project = path.join(scratch, "Editing.inform");
+    fs.mkdirSync(project, { recursive: true });
+    fs.writeFileSync(
+      path.join(project, "Skein.skein"),
+      `<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <item nodeId="node-0"><command>- start -</command><result>Lab</result><children><child nodeId="node-1"/></children></item>
+  <item nodeId="node-1"><command>take ball</command><result>Taken.
+
+&gt;</result><children><child nodeId="node-2"/></children></item>
+  <item nodeId="node-2"><command>i</command><result>You are carrying a ball.
+
+&gt;</result></item>
+</Skein>
+`,
+    );
+    const { skein } = api.skein(project);
+    // As the panel gives a node's context to the commands of its menu
+    const menu = (action: string, nodeId: string) =>
+      vscode.commands.executeCommand(`quiddity.skein.${action}`, {
+        webview: "quiddity.skein",
+        webviewSection: "skeinNode",
+        project,
+        nodeId,
+      });
+    const contributed = (
+      vscode.extensions.getExtension(EXTENSION)!.packageJSON.contributes.menus[
+        "webview/context"
+      ] as { command: string }[]
+    ).map((m) => m.command);
+    const registered = await vscode.commands.getCommands(true);
+    for (const command of contributed) {
+      assert.ok(registered.includes(command), command);
+    }
+
+    await menu("bless", "node-1");
+    assert.strictEqual(skein.find("node-1")!.expected, "Taken.\n\n>");
+
+    // What would be typed in the boxes that ask for commands
+    const asked = vscode.window.showInputBox;
+    const answers = ["get ball", "look"];
+    Object.assign(vscode.window, {
+      showInputBox: async () => answers.shift(),
+    });
+    try {
+      await menu("edit", "node-1");
+      await menu("insertBefore", "node-1");
+    } finally {
+      Object.assign(vscode.window, { showInputBox: asked });
+    }
+    const written = fs.readFileSync(path.join(project, "Skein.skein"), "utf8");
+    assert.match(written, /<command xml:space="preserve">get ball<\/command>/);
+    const look = skein.root.children[0];
+    assert.strictEqual(look.command, "look");
+    assert.deepStrictEqual(
+      look.children.map((c) => [c.command, c.result, c.expected]),
+      [["get ball", "", "Taken.\n\n>"]],
+    );
+  });
 });

@@ -308,3 +308,102 @@ describe("Tests in the Skein", () => {
     );
   });
 });
+
+describe("Editing the Skein", () => {
+  // The commands of a Skein, as an outline, each child in brackets
+  const outline = (node: { command: string; children: any[] }): string =>
+    node.command +
+    (node.children.length ? `(${node.children.map(outline).join(", ")})` : "");
+
+  it("changes a command, forgetting what its thread said since", () => {
+    const skein = parseSkein(APPS_SKEIN);
+    const take = skein.root.children[0];
+    const inventory = take.children[0];
+    skein.edit(take, "get ball");
+    assert.deepStrictEqual(thread(inventory), ["get ball", "i"]);
+    assert.deepStrictEqual([take.result, inventory.result], ["", ""]);
+    assert.strictEqual(status(take), "unplayed");
+    assert.strictEqual(take.expected, "Taken.\n\n>");
+    // The root is not a command to change
+    skein.edit(skein.root, "look");
+    assert.strictEqual(skein.root.command, ROOT_COMMAND);
+  });
+
+  it("puts commands before and after others, and begins threads", () => {
+    const skein = parseSkein(APPS_SKEIN);
+    const take = skein.root.children[0];
+    const inventory = take.children[0];
+    const look = skein.insertBefore(take, "look")!;
+    assert.strictEqual(look.parent, skein.root);
+    assert.deepStrictEqual(thread(inventory), ["look", "take ball", "i"]);
+    assert.strictEqual(inventory.result, "");
+    skein.insertAfter(take, "wait");
+    assert.deepStrictEqual(thread(inventory), [
+      "look",
+      "take ball",
+      "wait",
+      "i",
+    ]);
+    const jump = skein.insertAfter(inventory, "jump")!;
+    assert.deepStrictEqual(thread(jump), [
+      "look",
+      "take ball",
+      "wait",
+      "i",
+      "jump",
+    ]);
+    const drop = skein.branch(take, "drop ball")!;
+    assert.strictEqual(
+      outline(skein.root),
+      "- start -(look(take ball(wait(i(jump)), drop ball)))",
+    );
+    // After a node with more than one thread after it, nothing can be inserted
+    assert.strictEqual(skein.insertAfter(take, "sing"), undefined);
+    assert.notStrictEqual(drop.id, jump.id);
+    assert.strictEqual(skein.insertBefore(skein.root, "sing"), undefined);
+    const again = parseSkein(serializeSkein(skein));
+    assert.strictEqual(outline(again.root), outline(skein.root));
+  });
+
+  it("deletes a node alone, what followed it taking its place", () => {
+    const skein = parseSkein(APPS_SKEIN);
+    const take = skein.root.children[0];
+    const inventory = take.children[0];
+    skein.branch(take, "drop ball");
+    skein.insertBefore(take, "look");
+    const look = skein.root.children[0];
+    skein.branch(skein.root, "wait");
+    skein.removeSingle(look);
+    assert.strictEqual(
+      outline(skein.root),
+      "- start -(take ball(i, drop ball), wait)",
+    );
+    skein.removeSingle(take);
+    assert.strictEqual(outline(skein.root), "- start -(i, drop ball, wait)");
+    assert.strictEqual(inventory.parent, skein.root);
+    skein.removeSingle(skein.root);
+    assert.strictEqual(skein.root.children.length, 3);
+  });
+
+  it("edits a test as one node with its steps", () => {
+    const skein = parseSkein(TEST_SKEIN);
+    const test = skein.root.children[0];
+    const inventory = lastStep(test).children[0];
+    // A thread begun after a test begins after its last step
+    const wave = skein.branch(test, "wave")!;
+    assert.strictEqual(wave.parent, lastStep(test));
+    assert.deepStrictEqual(thread(wave), ["test me", "wave"]);
+    // Steps are not edited
+    assert.strictEqual(skein.insertAfter(test.children[0], "sing"), undefined);
+    // A test's command changed, its steps go, until it is played again
+    skein.edit(test, "test ball");
+    assert.deepStrictEqual(test.children, [inventory, wave]);
+    assert.strictEqual(inventory.parent, test);
+    assert.strictEqual(outline(skein.root), "- start -(test ball(i, wave))");
+    // A test deleted alone goes with its steps
+    const played = parseSkein(TEST_SKEIN);
+    const playedTest = played.root.children[0];
+    played.removeSingle(playedTest);
+    assert.strictEqual(outline(played.root), "- start -(i)");
+  });
+});

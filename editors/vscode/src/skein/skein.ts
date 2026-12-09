@@ -194,12 +194,108 @@ export class Skein {
     }
   }
 
+  // --- Editing --------------------------------------------------------------
+  //
+  // As the Windows app edits a Skein: a command can be changed, a command put
+  // before or after another, a new thread begun from a node, and a node
+  // deleted alone, what followed it taking its place. The root and a test's
+  // steps are not edited, but a test's command is, as one node with its steps.
+  // What a thread said no longer stands once a command in it changes, so the
+  // latest replies below an edit are forgotten, as if never played, until the
+  // thread is played again; what is expected of each node is kept.
+
+  /** Change a node's command; a test's steps go with its old command. */
+  edit(node: SkeinNode, command: string) {
+    if (!node.parent || node.step) {
+      return;
+    }
+    const followers = this.followers(node);
+    node.children = followers;
+    for (const child of followers) {
+      child.parent = node;
+    }
+    node.command = command;
+    forget(node);
+  }
+
+  /** Put a new command before a node, between it and its parent. */
+  insertBefore(node: SkeinNode, command: string): SkeinNode | undefined {
+    const parent = node.parent;
+    if (!parent || node.step) {
+      return undefined;
+    }
+    const inserted = newNode(this.newId(), command);
+    inserted.parent = parent;
+    parent.children[parent.children.indexOf(node)] = inserted;
+    node.parent = inserted;
+    inserted.children.push(node);
+    forget(inserted);
+    return inserted;
+  }
+
+  /**
+   * Put a new command after a node, before what follows it, if one command
+   * does; after a test, after its last step.
+   */
+  insertAfter(node: SkeinNode, command: string): SkeinNode | undefined {
+    if (node.step) {
+      return undefined;
+    }
+    const followers = this.followers(node);
+    if (followers.length > 1) {
+      return undefined;
+    }
+    return followers.length === 1
+      ? this.insertBefore(followers[0], command)
+      : this.branch(node, command);
+  }
+
+  /** Begin a new thread after a node, with a command; after a test, after its last step. */
+  branch(node: SkeinNode, command: string): SkeinNode | undefined {
+    if (node.step) {
+      return undefined;
+    }
+    const at = lastStep(node);
+    const added = newNode(this.newId(), command);
+    added.parent = at;
+    at.children.push(added);
+    return added;
+  }
+
+  /** Delete a node alone, or a test with its steps, what followed it taking its place. */
+  removeSingle(node: SkeinNode) {
+    const parent = node.parent;
+    if (!parent || node.step) {
+      return;
+    }
+    const followers = this.followers(node);
+    for (const child of followers) {
+      child.parent = parent;
+    }
+    parent.children.splice(parent.children.indexOf(node), 1, ...followers);
+    node.children = [];
+    node.parent = undefined;
+  }
+
+  /** What was played after a node: its children, or a test's, under its last step. */
+  private followers(node: SkeinNode): SkeinNode[] {
+    return lastStep(node).children.filter((c) => !c.step);
+  }
+
   private newId(): string {
     let id: string;
     do {
       id = `node-${this.next++}`;
     } while (this.find(id));
     return id;
+  }
+}
+
+/** Forget the latest replies of a node and every node after it. */
+function forget(node: SkeinNode) {
+  node.result = "";
+  for (const child of node.children) {
+    forget(child);
   }
 }
 
