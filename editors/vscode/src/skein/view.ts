@@ -27,7 +27,10 @@ import {
  * every thread can be played again at once, showing which nodes no longer
  * say what was expected. As in the apps, the Skein can be edited too, from
  * a node's context menu: a command changed, a command put before or after
- * it, a new thread begun from it, or the node deleted alone.
+ * it, a new thread begun from it, or the node deleted alone. A node can be
+ * dragged to follow another, moving it or (with Ctrl) copying it with what
+ * follows it; and threads can be locked, so that trimming the Skein, which
+ * deletes every node not locked, keeps them.
  *
  * The Skein is kept in the project's Skein.skein, as the apps keep it, and
  * play is recorded in it with the story's clock and random numbers fixed, so
@@ -65,7 +68,7 @@ class ProjectSkein {
     void this.panel?.webview.postMessage({
       type: "skein",
       project: this.projectDir,
-      root: nodeJson(this.skein.root, this.current),
+      root: nodeJson(this.skein.root, this.current, this.skein),
       current: this.current.id,
     });
   }
@@ -92,10 +95,11 @@ interface NodeJson {
   expected: string;
   current: boolean;
   step: boolean;
+  locked: boolean;
   children: NodeJson[];
 }
 
-function nodeJson(node: SkeinNode, current: SkeinNode): NodeJson {
+function nodeJson(node: SkeinNode, current: SkeinNode, skein: Skein): NodeJson {
   return {
     id: node.id,
     command: node.command,
@@ -105,7 +109,8 @@ function nodeJson(node: SkeinNode, current: SkeinNode): NodeJson {
     expected: node.expected,
     current: node === current,
     step: node.step,
-    children: node.children.map((c) => nodeJson(c, current)),
+    locked: skein.isLocked(node),
+    children: node.children.map((c) => nodeJson(c, current, skein)),
   };
 }
 
@@ -250,7 +255,7 @@ async function act(ps: ProjectSkein, action: string, id: string) {
   if (node && (action === "delete" || action === "deleteNode")) {
     node = commandOf(node);
   }
-  if (!node && action !== "playAll") {
+  if (!node && action !== "playAll" && action !== "trim") {
     return;
   }
   switch (action) {
@@ -375,6 +380,49 @@ async function act(ps: ProjectSkein, action: string, id: string) {
     case "playAll":
       await reportPlayAll(ps.projectDir);
       break;
+    case "lock":
+      ps.skein.lock(node!);
+      ps.changed();
+      break;
+    case "unlock":
+      ps.skein.unlock(node!);
+      ps.changed();
+      break;
+    case "trim": {
+      const yes = "Trim";
+      const answer = await vscode.window.showWarningMessage(
+        "Trim the Skein, deleting every node that is not locked?",
+        {
+          modal: true,
+          detail:
+            "Lock a thread first to keep it. The thread being played is kept too. This cannot be undone.",
+        },
+        yes,
+      );
+      if (answer === yes) {
+        const deleted = ps.skein.trim(ps.current);
+        ps.changed();
+        void vscode.window.showInformationMessage(
+          deleted === 1
+            ? "Trimmed the Skein: 1 node was deleted."
+            : `Trimmed the Skein: ${deleted} nodes were deleted.`,
+        );
+      }
+      break;
+    }
+  }
+}
+
+/** Move a node, or copy it, with what follows it, to follow another, as dragged in the panel. */
+function drop(ps: ProjectSkein, id: string, target: string, copy: boolean) {
+  const node = ps.skein.find(id);
+  const to = ps.skein.find(target);
+  if (!node || !to) {
+    return;
+  }
+  const done = copy ? ps.skein.copy(node, to) : ps.skein.move(node, to);
+  if (done) {
+    ps.changed();
   }
 }
 
@@ -440,6 +488,13 @@ export async function openSkein(given?: vscode.Uri) {
       ps.show();
     } else if (message?.type === "action") {
       void act(ps, String(message.action), String(message.id ?? ""));
+    } else if (message?.type === "drop") {
+      drop(
+        ps,
+        String(message.id ?? ""),
+        String(message.target ?? ""),
+        message.copy === true,
+      );
     } else if (message?.type === "differences") {
       void showDifferences(ps, String(message.id ?? ""));
     }
@@ -501,8 +556,9 @@ function page(webview: vscode.Webview, media: vscode.Uri): string {
 <body>
 <div id="toolbar">
   <button id="playAll" title="Play every thread again, from the start">Play All</button>
+  <button id="trim" title="Delete every node that is not locked">Trim...</button>
   <span class="key"><span class="dot matches"></span> as expected <span class="dot differs"></span> differs <span class="dot unblessed"></span> not blessed <span class="dot unplayed"></span> not played</span>
-  <span class="key">Right-click a node to edit the Skein.</span>
+  <span class="key">Right-click a node to edit the Skein; drag it to move it, with Ctrl to copy it.</span>
 </div>
 <div id="tree"></div>
 <div id="details" hidden></div>
@@ -523,6 +579,8 @@ const NODE_ACTIONS = [
   "blessThread",
   "deleteNode",
   "delete",
+  "lock",
+  "unlock",
 ];
 
 export function registerSkein(context: vscode.ExtensionContext) {
