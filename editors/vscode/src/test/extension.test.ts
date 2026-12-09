@@ -276,6 +276,67 @@ describe("The Quiddity extension", () => {
     player.panel.dispose();
   });
 
+  it("runs a test from its sentence in the source", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    const project = path.join(scratch, "Lenses.inform");
+    const source = path.join(project, "Source", "story.ni");
+    fs.mkdirSync(path.dirname(source), { recursive: true });
+    fs.writeFileSync(
+      source,
+      'The Lab is a room. The ball is in the Lab.\n\nTest me with "take ball / i".\n',
+    );
+    const document = await vscode.workspace.openTextDocument(source);
+    await vscode.window.showTextDocument(document);
+    const lenses = async () =>
+      (
+        (await vscode.commands.executeCommand<vscode.CodeLens[]>(
+          "vscode.executeCodeLensProvider",
+          document.uri,
+        )) ?? []
+      )
+        .filter(
+          (l) =>
+            l.command?.command.startsWith("quiddity.") ||
+            l.command?.command === "",
+        )
+        .map((l) => [l.range.start.line, l.command!.title]);
+    const titles = async () => (await lenses()).map(([, title]) => title);
+    assert.deepStrictEqual(await lenses(), [
+      [2, "$(play) Run Test"],
+      [2, "$(debug-start) Play Test"],
+    ]);
+
+    // The first run records what is expected
+    const run = (name: string) =>
+      vscode.commands.executeCommand("quiddity.runTest", project, name);
+    assert.strictEqual(await run("me"), "recorded");
+    const expected = path.join(scratch, "Lenses.materials", "Tests", "me.txt");
+    assert.match(fs.readFileSync(expected, "utf8"), /Taken\./);
+    assert.ok((await titles()).includes("Expected Output"));
+
+    // A test edited, as yet unsaved, is run as it is in the editor
+    const editor = vscode.window.activeTextEditor!;
+    await editor.edit((e) =>
+      e.insert(
+        new vscode.Position(0, 0),
+        'Instead of taking the ball: say "It is stuck.".\n',
+      ),
+    );
+    assert.strictEqual((await lenses())[0][0], 3);
+    assert.strictEqual(await run("me"), "failed");
+    assert.ok((await titles()).includes("Accept Output"));
+    await vscode.commands.executeCommand(
+      "quiddity.acceptTestOutputOf",
+      project,
+      "me",
+    );
+    assert.ok((await titles()).includes("$(pass) output accepted"));
+    assert.strictEqual(await run("me"), "passed");
+    await vscode.commands.executeCommand("workbench.action.closeActiveEditor");
+  });
+
   it("records play in the Skein, and plays it all again", async function () {
     if (!findProgram()) {
       this.skip();
