@@ -227,7 +227,11 @@ public sealed class ObjectTable
     {
         RequireProperty(property);
 
-        foreach (var candidate in Properties(obj))
+        // Walked as Properties walks the list, without an enumerator, since this is
+        // done for nearly every property a story reads or writes
+        for (var address = FirstPropertyAddress(obj);
+             TryReadPropertyBlock(address, out var candidate);
+             address = candidate.DataAddress + candidate.Length)
         {
             if (candidate.Number == property)
             {

@@ -44,6 +44,11 @@ public sealed class GameState
     private readonly List<ushort> _stack = [];
     private readonly List<CallFrame> _frames = [];
 
+    // A frame for each depth of the call stack, used again by each call at that depth:
+    // a frame is never wanted once its routine has returned, so nothing is made for
+    // each call. One here is never on the call stack at the same time.
+    private readonly List<CallFrame> _spareFrames = [];
+
     public GameState(ZMemory memory, StoryHeader header)
     {
         ArgumentNullException.ThrowIfNull(memory);
@@ -291,16 +296,24 @@ public sealed class GameState
         var address = Header.UnpackRoutineAddress(packedAddress);
         var routine = RoutineHeader.Read(Memory, address);
 
-        var locals = new ushort[routine.LocalCount];
+        // [zm 6.3.1] The stack is empty as far as the new routine is
+        // concerned, which the frame records as its base.
+        var depth = _frames.Count;
+        while (_spareFrames.Count <= depth)
+        {
+            _spareFrames.Add(new CallFrame(0, null, [], 0, 0));
+        }
+
+        var frame = _spareFrames[depth];
+        frame.Reuse(returnAddress, storeVariable, routine.LocalCount, arguments.Length, _stack.Count, address);
+        var locals = frame.Locals;
         var supplied = Math.Min(arguments.Length, locals.Length);
         for (var i = 0; i < supplied; i++)
         {
             locals[i] = arguments[i];
         }
 
-        // [zm 6.3.1] The stack is empty as far as the new routine is
-        // concerned, which the frame records as its base.
-        _frames.Add(new CallFrame(returnAddress, storeVariable, locals, arguments.Length, _stack.Count, address));
+        _frames.Add(frame);
         ProgramCounter = routine.CodeAddress;
     }
 

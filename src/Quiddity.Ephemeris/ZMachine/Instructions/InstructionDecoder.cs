@@ -25,6 +25,14 @@ public sealed class InstructionDecoder
     private readonly ZMemory _memory;
     private readonly ZTextDecoder _text;
 
+    // [zm 1.1.2] Static memory, from the base the header gives to the end of the file,
+    // cannot be changed by the game: the interpreter refuses every write there (see
+    // GameState), and restoring or restarting changes only dynamic memory. An
+    // instruction there decodes the same way every time it runs, so it is decoded once
+    // and kept, by its address less the base. Inform compiles all its code there.
+    private readonly int _staticBase;
+    private readonly Instruction?[] _decoded;
+
     public InstructionDecoder(ZMemory memory, ZTextDecoder text)
     {
         ArgumentNullException.ThrowIfNull(memory);
@@ -32,6 +40,8 @@ public sealed class InstructionDecoder
 
         _memory = memory;
         _text = text;
+        _staticBase = Math.Min(memory.ReadWord(0x0E), memory.Length);
+        _decoded = new Instruction?[memory.Length - _staticBase];
     }
 
     /// <summary>
@@ -41,6 +51,22 @@ public sealed class InstructionDecoder
     /// The bytes name an opcode that does not exist in Versions 5 and 8.
     /// </exception>
     public Instruction Decode(int address)
+    {
+        if (address < _staticBase)
+        {
+            return DecodeAt(address);
+        }
+
+        var index = address - _staticBase;
+        if ((uint)index >= (uint)_decoded.Length)
+        {
+            return DecodeAt(address);
+        }
+
+        return _decoded[index] ??= DecodeAt(address);
+    }
+
+    private Instruction DecodeAt(int address)
     {
         var at = address;
         var first = _memory.ReadByte(at++);

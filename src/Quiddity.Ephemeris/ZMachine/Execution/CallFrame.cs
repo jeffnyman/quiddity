@@ -36,32 +36,32 @@ public sealed class CallFrame
     /// <summary>
     /// Where execution resumes when this routine returns.
     /// </summary>
-    public int ReturnAddress { get; }
+    public int ReturnAddress { get; private set; }
 
     /// <summary>
     /// The variable the routine's result goes into, or null when the
     /// result is thrown away, as [zm 6.4.1] the call_vn opcodes do.
     /// </summary>
-    public byte? StoreVariable { get; }
+    public byte? StoreVariable { get; private set; }
 
     /// <summary>
     /// [zm 6.4.4] The routine's local variables, initialized from the
     /// header or to zero and then overwritten by the arguments.
     /// </summary>
-    public ushort[] Locals { get; }
+    public ushort[] Locals { get; private set; }
 
     /// <summary>
     /// [zm 6.4.4.1] How many arguments the caller supplied, which the
     /// locals alone cannot reveal and check_arg_count needs.
     /// </summary>
-    public int ArgumentCount { get; }
+    public int ArgumentCount { get; private set; }
 
     /// <summary>
     /// The depth of the value stack when the routine was entered. The
     /// editor's note on [zm 6.3.1] says it plainly: record the base on
     /// entry and refuse to pop below it.
     /// </summary>
-    public int StackBase { get; }
+    public int StackBase { get; private set; }
 
     /// <summary>
     /// Which routine this frame is running, or null where nothing here
@@ -83,5 +83,31 @@ public sealed class CallFrame
     /// innermost contains the program counter. That is a job for
     /// whatever holds a disassembly, which this does not.
     /// </remarks>
-    public int? RoutineAddress { get; }
+    public int? RoutineAddress { get; private set; }
+
+    // The locals arrays of each length this frame has had, kept for its next use.
+    private ushort[]?[]? _localsByLength;
+
+    /// <summary>
+    /// Makes this frame, no longer on the call stack, the frame of a new call, with
+    /// zeroed locals: frames are used again by <see cref="GameState"/>, one for each
+    /// depth of the call stack, rather than made for every call.
+    /// </summary>
+    internal void Reuse(int returnAddress, byte? storeVariable, int localCount, int argumentCount,
+        int stackBase, int routineAddress)
+    {
+        _localsByLength ??= new ushort[16][];
+        if (Locals.Length != localCount)
+        {
+            _localsByLength[Locals.Length] ??= Locals;
+            Locals = _localsByLength[localCount] ??= new ushort[localCount];
+        }
+
+        Array.Clear(Locals);
+        ReturnAddress = returnAddress;
+        StoreVariable = storeVariable;
+        ArgumentCount = argumentCount;
+        StackBase = stackBase;
+        RoutineAddress = routineAddress;
+    }
 }
