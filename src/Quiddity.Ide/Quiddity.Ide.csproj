@@ -8,6 +8,7 @@
     <QuiddityInstallsDocumentation>true</QuiddityInstallsDocumentation>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\quiddity-icon.ico</ApplicationIcon>
     <Description>A prototype of Quiddity's own IDE for Inform 7 (see docs/ide/design.md).</Description>
   </PropertyGroup>
 
@@ -22,6 +23,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Quiddity.Embedding\Quiddity.Embedding.csproj" />
+  </ItemGroup>
+
+  <!-- The window's icon -->
+  <ItemGroup>
+    <AvaloniaResource Include="..\..\assets\quiddity-icon.png" Link="Assets\quiddity-icon.png" />
   </ItemGroup>
 
   <!-- The same grammars as the VS Code extension's, for the same coloring -->
