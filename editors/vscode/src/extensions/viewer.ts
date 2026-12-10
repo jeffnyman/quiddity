@@ -125,6 +125,51 @@ function extensionIndexPage(
   return found ? path.join(folder, found, "index.html") : undefined;
 }
 
+/**
+ * The page holding an example, with its #fragment, for a link to its page of
+ * its own (eg_1.html, or eg_1.html#egA) which was not written. An extension
+ * whose documentation is in one file has its examples on the pages of their
+ * sections, each beneath an anchor egA, egB and so on, but its pages still
+ * link to eg_N.html for the Nth, as upstream's do.
+ */
+export function examplePage(
+  root: string,
+  page: string,
+  hash: string,
+): string | undefined {
+  const m = /^(.*\/)?eg_([^/]+)\.html$/i.exec(page);
+  if (!m) {
+    return undefined;
+  }
+  const folder = m[1] ?? "";
+  const insignia =
+    /^eg(.+)$/.exec(hash)?.[1] ??
+    (/^\d+$/.test(m[2]) ? lettered(Number(m[2])) : m[2]);
+  const anchor = new RegExp(`\\bid=["']?eg${insignia}["'\\s>]`);
+  let pages: string[];
+  try {
+    pages = fs.readdirSync(path.join(root, folder));
+  } catch {
+    return undefined;
+  }
+  const found = pages
+    .filter((p) => /\.html$/i.test(p))
+    .find((p) =>
+      anchor.test(fs.readFileSync(path.join(root, folder, p), "utf8")),
+    );
+  return found ? `${folder}${found}#eg${insignia}` : undefined;
+}
+
+/** The letters of the Nth example: A to Z, then 2A to 2Z, and so on. */
+function lettered(n: number): string {
+  let p = 1;
+  while (n > 26) {
+    p += 1;
+    n -= 26;
+  }
+  return (p > 1 ? String(p) : "") + String.fromCharCode(64 + n);
+}
+
 function site(project: Project, images: string | undefined): Site {
   const root = extensionPages(project.dir);
   const self: Site = {
@@ -139,6 +184,7 @@ function site(project: Project, images: string | undefined): Site {
     invertWhenDark: documentationInverts,
     rewrite: imageryRewrite(images),
     read: (page) => reports.get(page)?.html,
+    missing: (page, hash) => examplePage(root, page, hash),
     onLink: (href, from) => void followLink(project, href, from),
     onProject: (call, args) => void projectCall(project, call, args),
   };
@@ -153,10 +199,28 @@ async function followLink(project: Project, href: string, from: PagePanel) {
   }
   const source = /^source:(.+)#line(\d+)$/.exec(href);
   if (source) {
-    await showFile(decodeURI(source[1]), Number(source[2]));
+    await showFile(sourceFile(project.dir, source[1]), Number(source[2]));
     return;
   }
   await openDocumentationLink(href);
+}
+
+/**
+ * The file a source: link names. The path is as the build was given it, so a
+ * project built from the command line by a relative path gives its own
+ * extensions relative to where that was: taken here as the folder the project
+ * is in, beside its .materials folder.
+ */
+export function sourceFile(projectDir: string, link: string): string {
+  let file = link;
+  try {
+    file = decodeURI(link);
+  } catch {
+    // Leave it as given
+  }
+  return path.isAbsolute(file) || /^[a-z]:[\\/]/i.test(file)
+    ? file
+    : path.resolve(path.dirname(projectDir), file);
 }
 
 function hashOf(href: string): string {

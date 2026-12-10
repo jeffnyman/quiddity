@@ -43,6 +43,11 @@ export interface Site {
   /** The text of a page which is not a file, such as a report; undefined for the file. */
   read?(page: string): string | undefined;
   /**
+   * Where a link to a page which does not exist should go instead, as a page
+   * with its #fragment; undefined if nowhere.
+   */
+  missing?(page: string, hash: string): string | undefined;
+  /**
    * Whether pages follow a dark theme, by their own dark design or, for
    * light-only pages, inverted; false keeps them light. Asked at each render;
    * without it, pages with a dark design follow the theme and others stay light.
@@ -493,6 +498,17 @@ export class PagePanel {
     }
     if (page.startsWith("..") || !/\.html?$/i.test(page)) {
       return;
+    }
+    if (
+      this.site.missing &&
+      this.site.read?.(page) === undefined &&
+      !fs.existsSync(path.join(this.site.root, page))
+    ) {
+      const instead = this.site.missing(page, hash);
+      if (instead) {
+        this.go(instead);
+        return;
+      }
     }
     this.go(page + search + (hash ? `#${hash}` : ""));
   }
