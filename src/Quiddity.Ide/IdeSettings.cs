@@ -7,7 +7,7 @@ namespace Quiddity.Ide;
 
 /// <summary>
 /// The IDE's settings, kept between runs in a small JSON file in the user's local application
-/// data: for now, the font the source text is shown in and its size.
+/// data: for now, the font the source text is shown in, its size, and the size of the pages.
 /// </summary>
 public sealed class IdeSettings
 {
@@ -20,11 +20,17 @@ public sealed class IdeSettings
     public const double DefaultFontSize = 14;
     public const double SmallestFontSize = 8;
     public const double LargestFontSize = 48;
+    public const int DefaultPagesZoom = 100;
+    public const int SmallestPagesZoom = 50;
+    public const int LargestPagesZoom = 300;
 
     /// <summary>A font family's name, or a list of them separated by commas, the first installed of which is used.</summary>
     public string EditorFont { get; set; } = SerifFonts;
 
     public double EditorFontSize { get; set; } = DefaultFontSize;
+
+    /// <summary>The size the Results, the Index and the manuals are shown at, in percent.</summary>
+    public int PagesZoom { get; set; } = DefaultPagesZoom;
 
     private static string FilePath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Quiddity", "ide-settings.json");
@@ -67,6 +73,7 @@ public sealed class IdeSettings
         EditorFontSize = double.IsFinite(EditorFontSize)
             ? Math.Clamp(EditorFontSize, SmallestFontSize, LargestFontSize)
             : DefaultFontSize;
+        PagesZoom = Math.Clamp(PagesZoom, SmallestPagesZoom, LargestPagesZoom);
     }
 }
 
