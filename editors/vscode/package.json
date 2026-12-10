@@ -398,6 +398,16 @@
         "category": "Quiddity Skein"
       },
       {
+        "command": "quiddity.skein.setWinning",
+        "title": "Set Winning Command",
+        "category": "Quiddity Skein"
+      },
+      {
+        "command": "quiddity.skein.notWinning",
+        "title": "Not the Winning Command",
+        "category": "Quiddity Skein"
+      },
+      {
         "command": "quiddity.skein.lock",
         "title": "Lock Thread",
         "category": "Quiddity Skein"
@@ -630,6 +640,14 @@
           "when": "false"
         },
         {
+          "command": "quiddity.skein.setWinning",
+          "when": "false"
+        },
+        {
+          "command": "quiddity.skein.notWinning",
+          "when": "false"
+        },
+        {
           "command": "quiddity.skein.lock",
           "when": "false"
         },
@@ -674,6 +692,16 @@
           "command": "quiddity.skein.label",
           "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinStep",
           "group": "2_edit@5"
+        },
+        {
+          "command": "quiddity.skein.setWinning",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinRoot && !skeinStep && !skeinWinning",
+          "group": "2_edit@6"
+        },
+        {
+          "command": "quiddity.skein.notWinning",
+          "when": "webviewId == 'quiddity.skein' && webviewSection == 'skeinNode' && !skeinRoot && !skeinStep && skeinWinning",
+          "group": "2_edit@6"
         },
         {
           "command": "quiddity.skein.bless",
