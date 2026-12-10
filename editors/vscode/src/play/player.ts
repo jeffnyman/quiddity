@@ -360,6 +360,7 @@ function page(webview: vscode.Webview, media: vscode.Uri): string {
   const nonce = crypto.randomBytes(16).toString("base64");
   const css = webview.asWebviewUri(vscode.Uri.joinPath(media, "play.css"));
   const js = webview.asWebviewUri(vscode.Uri.joinPath(media, "play.js"));
+  const mod = webview.asWebviewUri(vscode.Uri.joinPath(media, "mod.js"));
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -370,6 +371,7 @@ function page(webview: vscode.Webview, media: vscode.Uri): string {
 <body>
 <div id="screen"></div>
 <div id="notice" hidden></div>
+<script nonce="${nonce}" src="${mod}"></script>
 <script nonce="${nonce}" src="${js}"></script>
 </body>
 </html>`;
