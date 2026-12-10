@@ -1,0 +1,75 @@
+// Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
+
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Quiddity.Ide;
+
+/// <summary>
+/// The IDE's settings, kept between runs in a small JSON file in the user's local application
+/// data: for now, the font the source text is shown in and its size.
+/// </summary>
+public sealed class IdeSettings
+{
+    /// <summary>The fonts tried, in order, when no installed font has been chosen: a serif, as the Inform apps show source text as prose.</summary>
+    public const string SerifFonts = "Georgia, Cambria, Noto Serif, DejaVu Serif, serif";
+
+    /// <summary>The fonts tried for a monospaced editor.</summary>
+    public const string MonospacedFonts = "Cascadia Mono, Consolas, Menlo, SF Mono, DejaVu Sans Mono, Liberation Mono, monospace";
+
+    public const double DefaultFontSize = 14;
+    public const double SmallestFontSize = 8;
+    public const double LargestFontSize = 48;
+
+    /// <summary>A font family's name, or a list of them separated by commas, the first installed of which is used.</summary>
+    public string EditorFont { get; set; } = SerifFonts;
+
+    public double EditorFontSize { get; set; } = DefaultFontSize;
+
+    private static string FilePath =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Quiddity", "ide-settings.json");
+
+    /// <summary>The settings saved last, or the defaults if none were, or if the file cannot be read.</summary>
+    public static IdeSettings Load()
+    {
+        try
+        {
+            if (File.Exists(FilePath) &&
+                JsonSerializer.Deserialize(File.ReadAllText(FilePath), IdeSettingsJson.Default.IdeSettings) is { } saved)
+            {
+                saved.Tidy();
+                return saved;
+            }
+        }
+        catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException)
+        {
+        }
+        return new IdeSettings();
+    }
+
+    /// <summary>Saves the settings; a failure to is not worth interrupting the author for.</summary>
+    public void Save()
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
+            File.WriteAllText(FilePath, JsonSerializer.Serialize(this, IdeSettingsJson.Default.IdeSettings));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+        }
+    }
+
+    /// <summary>Keeps a size within reason and a font named, whatever the file said.</summary>
+    public void Tidy()
+    {
+        if (string.IsNullOrWhiteSpace(EditorFont)) EditorFont = SerifFonts;
+        EditorFontSize = double.IsFinite(EditorFontSize)
+            ? Math.Clamp(EditorFontSize, SmallestFontSize, LargestFontSize)
+            : DefaultFontSize;
+    }
+}
+
+[JsonSourceGenerationOptions(WriteIndented = true)]
+[JsonSerializable(typeof(IdeSettings))]
+internal sealed partial class IdeSettingsJson : JsonSerializerContext;

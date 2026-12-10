@@ -65,13 +65,19 @@ To do: the older `inform:/docN.html` links and `inform://Extensions/...` links (
 - **Extensions**: installing, uninstalling and documentation, through the same calls as the extension's pages.
 - **Settings**: the project's `Settings.plist`, as the apps keep it.
 
+## The IDE's Own Settings
+
+Kept between runs in `ide-settings.json` in the user's local application data (`%LOCALAPPDATA%\Quiddity` on Windows, `~/.local/share/Quiddity` on Linux, `~/Library/Application Support/Quiddity` on macOS). For now, the source text's font and size, chosen in Settings from every font installed on the system (each shown in its own face), or from two lists that fall back across platforms: a serif (the default, as the Inform apps show source text as prose) and a monospaced font. Ctrl (Cmd on a Mac) with + or - changes the size, and with 0 restores it.
+
+The window carries Quiddity's icon (`assets/quiddity-icon.png`); on Windows the program does too (`assets/quiddity-icon.ico`, made from the PNG at 16 to 256 pixels).
+
 ## Distribution
 
 A NativeAOT build for each platform beside the command-line tools in each release, and a Homebrew cask on macOS. An unsigned macOS app meets stricter Gatekeeper warnings than a command-line tool; signing and notarizing needs an Apple Developer account. Open decision.
 
 ## Prototype
 
-`quiddity-ide [PROJECT.inform] [--build] [--page results|index|documentation]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, and shows the Results, the Index and the manuals. Ctrl+S saves; F5 or Ctrl+B builds.
+`quiddity-ide [PROJECT.inform] [--build] [--page results|index|documentation]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, and shows the Results, the Index and the manuals. Ctrl+S saves; F5 or Ctrl+B builds; Settings chooses the editor's font and size.
 
 Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program which behaves the same. Not yet checked: macOS (WKWebView).
 
@@ -79,4 +85,3 @@ Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the
 
 - The application's name (the prototype is `quiddity-ide`).
 - macOS signing.
-- Whether the editor's font is proportional by default (as the Inform apps show source text) or monospaced (as the prototype's tables would prefer).

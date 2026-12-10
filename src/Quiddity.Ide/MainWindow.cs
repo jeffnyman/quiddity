@@ -9,6 +9,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Platform;
 using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -45,6 +46,8 @@ public sealed partial class MainWindow : Window
     private readonly Button build = new() { Content = "Build" };
     private readonly Button cancel = new() { Content = "Cancel", IsEnabled = false };
     private readonly List<OpenFile> open = [];
+    private readonly IdeSettings settings = IdeSettings.Load();
+    private SettingsWindow? settingsWindow;
     private InformGrammars grammars;
     private InformProject? project;
     private CancellationTokenSource? building;
@@ -56,6 +59,7 @@ public sealed partial class MainWindow : Window
         Title = "Quiddity";
         Width = 1400;
         Height = 900;
+        Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://quiddity-ide/Assets/quiddity-icon.png")));
         grammars = new InformGrammars(IsDark ? ThemeName.DarkPlus : ThemeName.LightPlus);
         // The images every page shares: the Results' and the Index's as much as the manuals'
         server.Mount("imagery", Path.Combine(AppContext.BaseDirectory, "Resources", "Imagery"));
@@ -72,8 +76,10 @@ public sealed partial class MainWindow : Window
             Margin = new Thickness(6),
             Children = { openProject, build, cancel, progress, stage },
         };
+        var showSettings = new Button { Content = "Settings..." };
+        showSettings.Click += (_, _) => ShowSettings();
         var panels = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(6) };
-        panels.Children.AddRange([showFiles, showPages, showOutput]);
+        panels.Children.AddRange([showFiles, showPages, showOutput, showSettings]);
         var top = new DockPanel();
         DockPanel.SetDock(panels, Dock.Right);
         top.Children.Add(panels);
@@ -268,9 +274,8 @@ public sealed partial class MainWindow : Window
             Document = new TextDocument(text),
             ShowLineNumbers = true,
             WordWrap = true,
-            FontSize = 14,
-            // Inform's source text is prose: the Inform apps show it in a proportional font
-            FontFamily = new FontFamily("Georgia, Cambria, Noto Serif, DejaVu Serif, serif"),
+            FontSize = settings.EditorFontSize,
+            FontFamily = new FontFamily(settings.EditorFont),
             Padding = new Thickness(4),
         };
         editor.Options.IndentationSize = 4;
@@ -312,6 +317,38 @@ public sealed partial class MainWindow : Window
         o.Editor.TextArea.Caret.Column = 1;
         o.Editor.ScrollTo(at, 1);
         o.Editor.Focus();
+    }
+
+    // Settings
+
+    private void ShowSettings()
+    {
+        if (settingsWindow is not null)
+        {
+            settingsWindow.Activate();
+            return;
+        }
+        settingsWindow = new SettingsWindow(settings, ApplySettings) { Icon = Icon };
+        settingsWindow.Closed += (_, _) => settingsWindow = null;
+        settingsWindow.Show(this);
+    }
+
+    /// <summary>Shows the settings as they now are in every editor, and keeps them for the next run.</summary>
+    private void ApplySettings()
+    {
+        settings.Tidy();
+        foreach (var o in open)
+        {
+            o.Editor.FontFamily = new FontFamily(settings.EditorFont);
+            o.Editor.FontSize = settings.EditorFontSize;
+        }
+        settings.Save();
+    }
+
+    private void Resize(double by)
+    {
+        settings.EditorFontSize = by == 0 ? IdeSettings.DefaultFontSize : settings.EditorFontSize + by;
+        ApplySettings();
     }
 
     private void Recolor()
@@ -515,6 +552,21 @@ public sealed partial class MainWindow : Window
         if (command && e.Key == Key.S)
         {
             SaveAll();
+            e.Handled = true;
+        }
+        else if (command && e.Key is Key.OemPlus or Key.Add)
+        {
+            Resize(1);
+            e.Handled = true;
+        }
+        else if (command && e.Key is Key.OemMinus or Key.Subtract)
+        {
+            Resize(-1);
+            e.Handled = true;
+        }
+        else if (command && e.Key is Key.D0 or Key.NumPad0)
+        {
+            Resize(0);
             e.Handled = true;
         }
         else if (e.Key == Key.F5 || (command && e.Key == Key.B))
