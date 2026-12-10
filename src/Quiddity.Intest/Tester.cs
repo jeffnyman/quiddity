@@ -589,50 +589,50 @@ public sealed class Tester(IntestModule m)
                         () => m.Skeins.FromPlainText(matchingIdeal), false, true);
                     break;
                 case RecipeCommandCode.MatchBinary:
-                {
-                    var command = Str.New();
-                    F.WriteTo(command, "cmp -b ");
-                    Shell.QuoteFile(command, matchingActual, Delia.ShellQuoteCharacter);
-                    Shell.QuoteFile(command, matchingIdeal, Delia.ShellQuoteCharacter);
-                    Shell.Redirect(command, diffOutput, Delia.ShellQuoteCharacter);
-                    rv = F.Shell.Run(command);
-                    break;
-                }
+                    {
+                        var command = Str.New();
+                        F.WriteTo(command, "cmp -b ");
+                        Shell.QuoteFile(command, matchingActual, Delia.ShellQuoteCharacter);
+                        Shell.QuoteFile(command, matchingIdeal, Delia.ShellQuoteCharacter);
+                        Shell.Redirect(command, diffOutput, Delia.ShellQuoteCharacter);
+                        rv = F.Shell.Run(command);
+                        break;
+                    }
                 case RecipeCommandCode.MatchFolder:
-                {
-                    var command = Str.New();
-                    F.WriteTo(command, "diff -arq -x '.DS_Store' ");
-                    Shell.QuoteFile(command, matchingActual, Delia.ShellQuoteCharacter);
-                    Shell.QuoteFile(command, matchingIdeal, Delia.ShellQuoteCharacter);
-                    Shell.Redirect(command, diffOutput, Delia.ShellQuoteCharacter);
-                    rv = F.Shell.Run(command);
-                    break;
-                }
+                    {
+                        var command = Str.New();
+                        F.WriteTo(command, "diff -arq -x '.DS_Store' ");
+                        Shell.QuoteFile(command, matchingActual, Delia.ShellQuoteCharacter);
+                        Shell.QuoteFile(command, matchingIdeal, Delia.ShellQuoteCharacter);
+                        Shell.Redirect(command, diffOutput, Delia.ShellQuoteCharacter);
+                        rv = F.Shell.Run(command);
+                        break;
+                    }
                 case RecipeCommandCode.MatchZTranscript:
-                {
-                    var cle = tc.CommandLineEchoingDetected;
-                    rv = CompareSkeins(diffOutput, () => m.Skeins.FromZTranscript(matchingActual, cle),
-                        () => m.Skeins.FromZTranscript(matchingIdeal, cle), false, false);
-                    break;
-                }
+                    {
+                        var cle = tc.CommandLineEchoingDetected;
+                        rv = CompareSkeins(diffOutput, () => m.Skeins.FromZTranscript(matchingActual, cle),
+                            () => m.Skeins.FromZTranscript(matchingIdeal, cle), false, false);
+                        break;
+                    }
                 case RecipeCommandCode.MatchGTranscript:
-                {
-                    var cle = tc.CommandLineEchoingDetected;
-                    rv = CompareSkeins(diffOutput, () => m.Skeins.FromGTranscript(matchingActual, cle),
-                        () => m.Skeins.FromGTranscript(matchingIdeal, cle), false, false);
-                    break;
-                }
+                    {
+                        var cle = tc.CommandLineEchoingDetected;
+                        rv = CompareSkeins(diffOutput, () => m.Skeins.FromGTranscript(matchingActual, cle),
+                            () => m.Skeins.FromGTranscript(matchingIdeal, cle), false, false);
+                        break;
+                    }
                 case RecipeCommandCode.MatchI6Transcript:
                     rv = CompareSkeins(diffOutput, () => m.Skeins.FromI6ConsoleOutput(matchingActual),
                         () => m.Skeins.FromI6ConsoleOutput(matchingIdeal), false, true);
                     break;
                 case RecipeCommandCode.MatchProblem:
-                {
-                    var cle = tc.CommandLineEchoingDetected;
-                    rv = CompareSkeins(diffOutput, () => m.Skeins.FromI7Problems(matchingActual, cle),
-                        () => m.Skeins.FromI7Problems(matchingIdeal, cle), true, false);
-                    break;
-                }
+                    {
+                        var cle = tc.CommandLineEchoingDetected;
+                        rv = CompareSkeins(diffOutput, () => m.Skeins.FromI7Problems(matchingActual, cle),
+                            () => m.Skeins.FromI7Problems(matchingIdeal, cle), true, false);
+                        break;
+                    }
                 default:
                     F.Errors.InternalError("unknown recipe command");
                     break;
