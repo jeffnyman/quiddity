@@ -34,6 +34,12 @@ Prebuilt copies of `quiddity-inbuild`, for Windows, Linux (x64 and ARM64) and ma
 
 The executables are not signed, so the system may hold back a downloaded copy. On macOS, run `xattr -dr com.apple.quarantine .` in the unpacked folder before running `quiddity-inbuild`. On Windows, SmartScreen may warn about it; `Get-ChildItem -Recurse | Unblock-File`, in PowerShell in the unpacked folder, clears the mark of the download. The `README.txt` in each copy says the same.
 
+On a Mac, or on Linux, [Homebrew](https://brew.sh) can install Quiddity instead, from [the tap](https://github.com/jeffnyman/homebrew-tap). It builds `quiddity-inbuild` and `quiddity-lsp` on your machine, puts them on your PATH, and keeps them up to date with `brew upgrade`, and macOS doesn't hold them back the first time they run. The VS Code extension finds `quiddity-lsp` there.
+
+```
+brew install jeffnyman/tap/quiddity
+```
+
 ### Trying It Out
 
 With the .NET 10 SDK, build the tools from the root of this repository:

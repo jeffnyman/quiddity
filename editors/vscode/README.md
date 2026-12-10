@@ -23,6 +23,8 @@ The highlighting, outlines, folding and snippets work as soon as the extension i
 3. Set `quiddity.path` to that folder, or put the folder on your PATH, and run **Quiddity: Restart the Language Server**.
 4. Open a folder holding an Inform project (an `.inform` folder), or create one with **Quiddity: New Project...**.
 
+On a Mac, or on Linux, [Homebrew](https://brew.sh) can install the language server instead of steps 1 to 3: `brew install jeffnyman/tap/quiddity` builds it on your machine and puts it on your PATH, where the extension finds it.
+
 ## Problems as you write
 
 Quiddity's language server, `quiddity-lsp`, compiles your story with Quiddity's port of the Inform 7 compiler and shows its problems in the Problems panel and on the source, each on the line it refers to, with its code (such as `PM_KindsIncompatible`) and the other places it names.
