@@ -62,6 +62,7 @@ public sealed partial class MainWindow : Window
         Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://quiddity-ide/Assets/quiddity-icon.png")));
         grammars = new InformGrammars(IsDark ? ThemeName.DarkPlus : ThemeName.LightPlus);
         // The images every page shares: the Results' and the Index's as much as the manuals'
+        server.Zoom = settings.PagesZoom;
         server.Mount("imagery", Path.Combine(AppContext.BaseDirectory, "Resources", "Imagery"));
 
         var openProject = new Button { Content = "Open Project..." };
@@ -342,7 +343,25 @@ public sealed partial class MainWindow : Window
             o.Editor.FontFamily = new FontFamily(settings.EditorFont);
             o.Editor.FontSize = settings.EditorFontSize;
         }
+        if (server.Zoom != settings.PagesZoom)
+        {
+            server.Zoom = settings.PagesZoom;
+            foreach (var view in new[] { results, index, manuals }) _ = ZoomAsync(view, settings.PagesZoom);
+        }
         settings.Save();
+    }
+
+    /// <summary>Resizes the page a view shows now; the pages it shows next are served at the new size.</summary>
+    private static async Task ZoomAsync(NativeWebView view, int percent)
+    {
+        try
+        {
+            await view.InvokeScript(PageServer.ZoomScript(percent));
+        }
+        catch (Exception e) when (e is InvalidOperationException or NotSupportedException)
+        {
+            // A view which has shown nothing yet has nothing to resize
+        }
     }
 
     private void Resize(double by)

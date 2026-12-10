@@ -35,6 +35,20 @@ public sealed partial class PageServer : IDisposable
         _ = Task.Run(AcceptAsync);
     }
 
+    /// <summary>The size pages are shown at, in percent: set on each as it is served.</summary>
+    public int Zoom { get; set; } = 100;
+
+    /// <summary>
+    /// The script which shows a page at a size, in percent: zoomed, and narrowed by as much,
+    /// so that, as with a browser's own zoom, it still fits the view and its text rewraps.
+    /// </summary>
+    public static string ZoomScript(int percent)
+    {
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        var width = percent == 100 ? "" : (10000.0 / percent).ToString("0.###", culture) + "vw";
+        return string.Create(culture, $"(function (s) {{ s.zoom = \"{percent}%\"; s.width = \"{width}\"; }})(document.documentElement.style);");
+    }
+
     /// <summary>The address of the server: <c>http://127.0.0.1:PORT/SECRET/</c>.</summary>
     public Uri Base => new($"http://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}/{secret}/");
 
@@ -135,13 +149,13 @@ public sealed partial class PageServer : IDisposable
     private static (HttpStatusCode, string, byte[]) NotFound() =>
         (HttpStatusCode.NotFound, "text/plain", "Not found"u8.ToArray());
 
-    /// <summary>A page as served: its images found on this server, and the apps' hooks ahead of its own scripts.</summary>
+    /// <summary>A page as served: its images found on this server, and the apps' hooks and its size ahead of its own scripts.</summary>
     private string Rewrite(string html)
     {
         html = ImageReference().Replace(html, m => m.Groups[1].Value + "/" + secret + "/imagery/" + m.Groups[2].Value + "/");
         var head = HeadTag().Match(html);
         var at = head.Success ? head.Index + head.Length : 0;
-        return html.Insert(at, "<script>" + BridgeScript + "</script>");
+        return html.Insert(at, "<script>" + BridgeScript + ZoomScript(Zoom) + "</script>");
     }
 
     /// <summary>

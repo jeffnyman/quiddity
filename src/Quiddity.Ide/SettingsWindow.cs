@@ -8,8 +8,9 @@ using Avalonia.Media;
 namespace Quiddity.Ide;
 
 /// <summary>
-/// Chooses the font the source text is shown in, from those installed, and its size. Each
-/// change is shown at once, in the editors as well as in the sample here.
+/// Chooses the font the source text is shown in, from those installed, and its size, and the
+/// size of the pages (the Results, the Index and the manuals). Each change is shown at once,
+/// in the editors and pages as well as in the sample here.
 /// </summary>
 public sealed class SettingsWindow : Window
 {
@@ -25,6 +26,15 @@ public sealed class SettingsWindow : Window
         Maximum = (decimal)IdeSettings.LargestFontSize,
         Increment = 1,
         FormatString = "0",
+        Width = 140,
+        HorizontalAlignment = HorizontalAlignment.Left,
+    };
+    private readonly NumericUpDown pagesZoom = new()
+    {
+        Minimum = IdeSettings.SmallestPagesZoom,
+        Maximum = IdeSettings.LargestPagesZoom,
+        Increment = 10,
+        FormatString = "0'%'",
         Width = 140,
         HorizontalAlignment = HorizontalAlignment.Left,
     };
@@ -48,6 +58,7 @@ public sealed class SettingsWindow : Window
         fonts.SelectedItem = fonts.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag! == settings.EditorFont)
                              ?? fonts.Items[0];
         size.Value = (decimal)settings.EditorFontSize;
+        pagesZoom.Value = settings.PagesZoom;
 
         fonts.SelectionChanged += (_, _) =>
         {
@@ -60,12 +71,18 @@ public sealed class SettingsWindow : Window
             Changed();
         };
 
+        pagesZoom.ValueChanged += (_, _) =>
+        {
+            if (pagesZoom.Value is { } value) settings.PagesZoom = (int)value;
+            Changed();
+        };
+
         var done = new Button { Content = "Done", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true, IsCancel = true };
         done.Click += (_, _) => Close();
         var form = new Grid
         {
             ColumnDefinitions = new ColumnDefinitions("Auto,*"),
-            RowDefinitions = new RowDefinitions("Auto,Auto"),
+            RowDefinitions = new RowDefinitions("Auto,Auto,Auto"),
             ColumnSpacing = 12,
             RowSpacing = 10,
         };
@@ -73,6 +90,8 @@ public sealed class SettingsWindow : Window
         Put(form, fonts, 0, 1);
         Put(form, new TextBlock { Text = "Size", VerticalAlignment = VerticalAlignment.Center }, 1, 0);
         Put(form, size, 1, 1);
+        Put(form, new TextBlock { Text = "Pages", VerticalAlignment = VerticalAlignment.Center }, 2, 0);
+        Put(form, pagesZoom, 2, 1);
         Content = new StackPanel
         {
             Margin = new Thickness(16),

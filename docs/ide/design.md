@@ -69,6 +69,8 @@ To do: the older `inform:/docN.html` links and `inform://Extensions/...` links (
 
 Kept between runs in `ide-settings.json` in the user's local application data (`%LOCALAPPDATA%\Quiddity` on Windows, `~/.local/share/Quiddity` on Linux, `~/Library/Application Support/Quiddity` on macOS). For now, the source text's font and size, chosen in Settings from every font installed on the system (each shown in its own face), or from two lists that fall back across platforms: a serif (the default, as the Inform apps show source text as prose) and a monospaced font. Ctrl (Cmd on a Mac) with + or - changes the size, and with 0 restores it.
 
+Settings also sets the size of the pages (the Results, the Index and the manuals), from 50% to 300%. The browser views offer no zoom of their own on every platform, so the page server sets CSS `zoom` on each page as it serves it, and narrows the page by as much (its width in `vw`, which the zoom enlarges again) so that it still fits the view and its text rewraps, as with a browser's zoom. Pages already shown are resized by script. A page which will not wrap (the manuals' contents heading, for one) is cut off as it would be in a narrower view.
+
 The window carries Quiddity's icon (`assets/quiddity-icon.png`); on Windows the program does too (`assets/quiddity-icon.ico`, made from the PNG at 16 to 256 pixels).
 
 ## Distribution
