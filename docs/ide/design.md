@@ -1,0 +1,82 @@
+# Quiddity's IDE: Design Note
+
+Status: early design, with a prototype in `src/Quiddity.Ide` (`quiddity-ide`).
+
+## Purpose
+
+Inform has two IDEs, the Windows app and the Mac app, each tied to its platform, and no maintained one for Linux. Quiddity already offers the whole toolchain as a library (`Quiddity.Embedding`) and a VS Code extension built on its language server. The IDE is for writers who want an application of its own: one download, nothing to set up, on Windows, macOS and Linux alike.
+
+It is not a copy of the Inform apps. Their behavior is a guide to what writers expect (building, the Index, the manuals, the Skein, testing, extensions), but their layout is not binding, and in places it is better left behind.
+
+## Decisions
+
+- **Avalonia 12** for the user interface: C# like the rest of Quiddity, the same on all three platforms, and able to be compiled ahead of time with NativeAOT.
+- **The toolchain runs in-process.** The IDE calls `Quiddity.Embedding` directly (`CompilationContext`, `PlaySession`, `TranscriptMatcher`), with no language server in between. It is the same API the NuGet package offers, so the IDE also exercises the public API.
+- **Inform's own pages are shown in the system's browser engine**, through Avalonia's `NativeWebView` (MIT): WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux. The Results, the Index, the manuals and extension pages are HTML with scripts, written by upstream for a browser, and they are shown unchanged.
+- **Everything else is native**: the source editor, problems, the story being played, the Skein, testing.
+
+## Layout
+
+There are no two facing pages. The window has panels, each of which can be closed or resized:
+
+| Panel | Holds |
+|---|---|
+| Source (left) | The project's source files, by the headings that name them |
+| Editors (center) | Open source files, one tab each; the only panel that cannot be closed |
+| Pages (right) | Results, Index, Documentation, and later the story, Skein and Testing |
+| Output (bottom) | A build's progress and its problems, each linked to its line |
+
+Later questions: whether pages can move between panels or into windows of their own (a story beside the source and the Index below it, say); whether layouts are saved per project; and a focus mode with only the editor.
+
+## Projects of Several Files
+
+Inform's IE-0003 (implemented upstream, unreleased in the apps) lets a heading say that its text is in a file of its own:
+
+```
+Chapter 7 - Into the Woods (see "woods.i7")
+```
+
+The file is `Source/woods.i7` in the project's materials folder. It must open with the same heading, without the annotation, and hold only lower headings. Quiddity's compiler already supports it, since the port includes it. No IDE supports it yet.
+
+The IDE treats a project as a set of files from the start:
+
+- The Source panel lists `story.ni`, then each file a heading names, in order, with its heading (even if the file does not exist yet), then any other `.i7` file in the materials' Source folder.
+- Opening a named file that does not exist begins it with the heading it must open with.
+- Problems, Index links (`source:` links), and the Results page take you to the right file and line.
+
+Still to design: following a `(see "...")` heading from the editor; a project outline spanning every file (the headings tree as the compiler assembles it); renaming or splitting a chapter out into a file; checking the IE-0003 rules as you type; and search across all of a project's files.
+
+## Pages
+
+The pages are served to the browser view by a small HTTP server on the loopback address (`PageServer`), rather than opened as local files, which each engine restricts differently. Every address begins with a random secret, so no other program can read the project through it. Each HTML page is rewritten as it is served:
+
+- the apps' image addresses (`inform:/doc_images/...` and the like) are pointed at Inform's images on the server;
+- a script ahead of the page's own provides the apps' `window.Project`, whose calls (pasting an example into the source, installing an extension) come to the IDE through the view's `invokeCSharpAction` bridge.
+
+Links the browser cannot follow are caught as navigation starts: `source:` opens the file at its line, `inform:/...html` opens the manuals there, and web links open in the system browser.
+
+To do: the older `inform:/docN.html` links and `inform://Extensions/...` links (the extension's page viewer already maps both), dark versions of the pages (as the extension does), and Back and Forward.
+
+## The Rest, Planned
+
+- **Play**: a native Glk window drawing through Ephemeris' `IGlkHost` (text grid and buffer windows, styles, pictures, graphics windows, sound). The VS Code extension draws in a webview; here native drawing is simpler and faster.
+- **Skein and Transcript**: the Skein model is TypeScript in the extension today. It moves to C# in `Quiddity.Embedding` first, so that the extension (through the language server) and the IDE share one implementation and one file format.
+- **Testing**: `Test me` scenarios and their expected output, as in the extension, and extension tests through `CompilationContext.TestExtension`.
+- **Extensions**: installing, uninstalling and documentation, through the same calls as the extension's pages.
+- **Settings**: the project's `Settings.plist`, as the apps keep it.
+
+## Distribution
+
+A NativeAOT build for each platform beside the command-line tools in each release, and a Homebrew cask on macOS. An unsigned macOS app meets stricter Gatekeeper warnings than a command-line tool; signing and notarizing needs an Apple Developer account. Open decision.
+
+## Prototype
+
+`quiddity-ide [PROJECT.inform] [--build] [--page results|index|documentation]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, and shows the Results, the Index and the manuals. Ctrl+S saves; F5 or Ctrl+B builds.
+
+Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program which behaves the same. Not yet checked: macOS (WKWebView).
+
+## Open Questions
+
+- The application's name (the prototype is `quiddity-ide`).
+- macOS signing.
+- Whether the editor's font is proportional by default (as the Inform apps show source text) or monospaced (as the prototype's tables would prefer).
