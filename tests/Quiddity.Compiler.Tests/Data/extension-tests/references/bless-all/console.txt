@@ -1,0 +1,25 @@
+@ROOT/Sample.materials/Extensions/Test Author/Widgets-v1.i7xd -> examples: 
+[1] Alpha was already blessed: use -rebless to change
+[2] Beta was already blessed: use -rebless to change
+[3] 
+[4] Epsilon failed with Problem message(s)
+Inform 7 v10.2.0 has started.
+I've now read your source text, which is 31 words long.
+I've also read version 10.2.0 of Basic Inform by Graham Nelson, which is 11614 words long.
+I've also read version 10.2.0 of English Language by Graham Nelson, which is 2330 words long.
+I've also read version 10.2.0 of Standard Rules by Graham Nelson, which is 35434 words long.
+I've also read version 1 of Widgets by Test Author, which is 109 words long.
+Problem__ PM_PropertyType
+  >--> In the sentence 'The setting of the steel widget is purple' (source text, line 5),
+    it looks as if you intend 'The setting of the steel widget is purple' to be
+    asserting something, but that tries to set the value of the 'setting'
+    property to an object - which must be wrong because this property has to be
+    a number.
+Inform 7 has finished.
+
+[5] Gamma was already blessed: use -rebless to change
+[6] Zeta was already blessed: use -rebless to change
+@ROOT/Sample.materials/Extensions/Test Author/Widgets-v1.i7xd -> cases: 
+[7] Eta was already blessed: use -rebless to change
+  1 test succeeded but 6 failed (time taken 0:00, 4 simultaneous threads)
+Failed: 1=Alpha 2=Beta 3=Epsilon 4=Gamma 5=Zeta 6=Eta

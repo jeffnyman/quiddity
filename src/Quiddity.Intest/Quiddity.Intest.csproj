@@ -1,11 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Description>Port of the matcher of intest, Inform's test runner: reading transcripts, problem output and text as skeins, and comparing them turn by turn, with word-level differences, as intest judges a test's output against what is blessed for it.</Description>
+    <Description>Port of intest, Inform's test runner: running Delia recipes on test cases, as the Inform apps do to test an extension, and blessing, reblessing and cursing their output; with its matcher, which reads transcripts, problem output and text as skeins and compares them turn by turn, with word-level differences.</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
+    <ProjectReference Include="..\Quiddity.Arch\Quiddity.Arch.csproj" />
   </ItemGroup>
 
 </Project>

@@ -236,6 +236,82 @@ public sealed class CompilationContext
     }
 
     /// <summary>
+    /// Tests the examples and test cases of an extension in directory format, as the
+    /// Inform apps do when asked to from the extension's documentation: by running intest
+    /// in extension mode, with Inform's own recipes (<c>Internal/Delia</c>). Each case is
+    /// compiled, made into a story file and played, all within this process, and its
+    /// transcript compared with the one blessed for it (<c>CASE--I.txt</c> beside it), or
+    /// blessed, reblessed or cursed instead. The examples are those in the extension's
+    /// <c>Documentation/Examples</c>, and the test cases those in <c>Documentation/Tests</c>;
+    /// the extension is found where it is, in the materials or nest which holds it.
+    /// </summary>
+    /// <param name="extension">The extension: an <c>.i7xd</c> directory.</param>
+    /// <param name="action">What to do.</param>
+    /// <param name="testCase">The case, by name (such as <c>Alpha</c>), or <c>all</c>, <c>examples</c> or <c>cases</c>.</param>
+    /// <param name="cancellationToken">Cancels the run between the steps of its cases.</param>
+    public ExtensionTestResult TestExtension(string extension, ExtensionTestAction action, string testCase = "all",
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(extension);
+        ArgumentException.ThrowIfNullOrEmpty(testCase);
+        var scratch = Path.Combine(Path.GetTempPath(), "quiddity-" + Guid.NewGuid().ToString("N"));
+        var workspace = Path.Combine(scratch, "Workspace");
+        var report = Path.Combine(scratch, "Test.html");
+        Directory.CreateDirectory(workspace);
+        try
+        {
+            var args = new List<string>
+            {
+                Slashed(Path.TrimEndingDirectorySeparator(extension)),
+                "-internal", InternalDirectory(), "-results", Slashed(report),
+            };
+            foreach (var setting in IntestPrograms.Settings) args.AddRange(["-set", setting]);
+            args.AddRange(["-workspace", Slashed(workspace), "-threads=" + IntestThreads, "-no-colours"]);
+            args.AddRange([action switch
+            {
+                ExtensionTestAction.Bless => "-bless",
+                ExtensionTestAction.Rebless => "-rebless",
+                ExtensionTestAction.Curse => "-curse",
+                _ => "-test",
+            }, testCase]);
+            var (f, output) = NewFoundation(Intest.IntestModule.Identity, cancellationToken);
+            PrepareFoundation?.Invoke(f);
+            _ = new IntestPrograms(f) { FixedTime = IntestTime, PrepareFoundation = PrepareFoundation };
+            var code = Intest.IntestModule.Run(f, args);
+            return new ExtensionTestResult
+            {
+                Succeeded = code == 0,
+                ExitCode = code,
+                Output = Text(output),
+                Report = File.Exists(report) ? File.ReadAllText(report) : null,
+            };
+        }
+        finally
+        {
+            try
+            {
+                Directory.Delete(scratch, recursive: true);
+            }
+            catch (IOException)
+            {
+            }
+            catch (UnauthorizedAccessException)
+            {
+            }
+        }
+    }
+
+    /// <summary>How many cases <see cref="TestExtension"/> tests at once.</summary>
+    private static int IntestThreads => Math.Clamp(Environment.ProcessorCount / 2, 1, 4);
+
+    /// <summary>
+    /// The time the stories see when <see cref="TestExtension"/> plays them,
+    /// 2025-01-01 00:00:00 UTC, as when Quiddity runs a project's tests, so that a
+    /// transcript does not change from one day to the next.
+    /// </summary>
+    internal const long IntestTime = 1735689600;
+
+    /// <summary>
     /// Makes the manuals the Inform apps show, Writing with Inform and The Recipe Book,
     /// as HTML pages, as upstream's build makes them for the apps (<c>inbuild -document-set
     /// D -document-to T</c>): from the Markdown of a documentation set, such as the
