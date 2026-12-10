@@ -1,0 +1,20 @@
+# Runs of intest on a fresh copy of Sample.materials, recorded by
+# tools/intest/capture-extensions.sh: a name, then intest's action and case.
+test-all -test all
+test-alpha -test Alpha
+test-beta -test Beta
+test-gamma -test Gamma
+test-delta -test Delta
+test-epsilon -test Epsilon
+test-eta -test Eta
+test-examples -test examples
+test-cases -test cases
+bless-all -bless all
+bless-delta -bless Delta
+bless-alpha -bless Alpha
+rebless-gamma -rebless Gamma
+rebless-all -rebless all
+curse-beta -curse Beta
+curse-all -curse all
+test-letter -test A
+test-unknown -test Nonesuch

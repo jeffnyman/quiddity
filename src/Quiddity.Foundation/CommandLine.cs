@@ -253,6 +253,16 @@ public sealed class CommandLine
         return crs.Subs ? NoCommandClsub : NoClsub;
     }
 
+    /// <summary>
+    /// Reads a single switch <paramref name="opt"/> (without its leading dash), with
+    /// <paramref name="arg"/> as its argument if it takes one, as a tool which parses most
+    /// of its command line itself does (upstream's <c>CommandLine::read_pair</c>, called with
+    /// a reader state of its own). Returns how many words were used, or 0 if
+    /// <paramref name="opt"/> is not a switch.
+    /// </summary>
+    public int ReadPair(TextStream? opt, TextStream? arg, SwitchHandler? f) =>
+        ReadPair(new ReaderState { SubcommandSelected = EmptySubcommand, F = f }, opt, arg);
+
     /// <summary>Applies any <c>-locale</c> switch; this must be done before anything is printed.</summary>
     public static void SetLocale(FoundationModule f, IReadOnlyList<string> args)
     {

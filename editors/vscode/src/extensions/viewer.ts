@@ -37,10 +37,10 @@ export interface ExtensionResult {
   output: string;
 }
 
-/** The reports shown, by their page names, and the change each would confirm. */
+/** The reports shown, by their page names, and the change each would confirm, if any. */
 const reports = new Map<
   string,
-  { html: string; project: Project; action: Action; extension: string }
+  { html: string; project: Project; action?: Action; extension?: string }
 >();
 let reportCount = 0;
 
@@ -263,7 +263,7 @@ async function projectCall(project: Project, call: string, args: string[]) {
     case "confirmAction": {
       const shown = PagePanel.get(EXTENSIONS_VIEW_TYPE)?.page;
       const report = shown === undefined ? undefined : reports.get(shown);
-      if (report) {
+      if (report?.action && report.extension) {
         await changeExtension(
           report.project,
           report.action,
@@ -279,9 +279,9 @@ async function projectCall(project: Project, call: string, args: string[]) {
       }
       break;
     case "test":
-      void vscode.window.showInformationMessage(
-        "Quiddity cannot yet run an extension's tests.",
-      );
+      if (args[0] && args[1]) {
+        await testExtension(project, args[0], args[1], args[2] || "all");
+      }
       break;
   }
 }
@@ -328,6 +328,67 @@ export async function changeExtension(
   } else if (!result.succeeded) {
     void vscode.window.showErrorMessage(
       `Quiddity could not ${action} the extension: ${result.output.trim() || "inbuild failed"}`,
+    );
+  }
+  return result;
+}
+
+/**
+ * Test, bless, rebless or curse an extension's examples and test cases with
+ * the language server, as the links of its documentation's testing page ask
+ * (command -test, -bless, -rebless or -curse; testCase a case's name, or
+ * "all"), and show intest's report of what happened, as the apps show it.
+ */
+export async function testExtension(
+  project: Project,
+  extension: string,
+  command: string,
+  testCase: string,
+): Promise<ExtensionResult | undefined> {
+  const server = await readyServer();
+  if (!server) {
+    return undefined;
+  }
+  const what = testCase === "all" ? "all the cases" : testCase;
+  const verb = command.replace(/^-/, "");
+  let result: ExtensionResult;
+  try {
+    result = await vscode.window.withProgress(
+      {
+        location: vscode.ProgressLocation.Notification,
+        title: `Quiddity: ${verb === "test" ? "testing" : verb.replace(/e$/, "") + "ing"} ${what}`,
+        cancellable: true,
+      },
+      (_, token) =>
+        server.sendRequest<ExtensionResult>(
+          "quiddity/extensionTest",
+          {
+            uri: vscode.Uri.file(project.dir).toString(),
+            extension,
+            command,
+            testCase,
+          },
+          token,
+        ),
+    );
+  } catch (e) {
+    void vscode.window.showErrorMessage(
+      `Quiddity could not ${verb} ${what}: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return undefined;
+  }
+  if (result.report) {
+    const page = `quiddity-report-${++reportCount}.html`;
+    reports.set(page, { html: result.report, project });
+    const open = PagePanel.get(EXTENSIONS_VIEW_TYPE);
+    PagePanel.open(
+      site(project, await imagery()),
+      page,
+      open?.panel.viewColumn ?? vscode.ViewColumn.Beside,
+    );
+  } else {
+    void vscode.window.showErrorMessage(
+      `Quiddity could not ${verb} ${what}: ${result.output.trim() || "intest failed"}`,
     );
   }
   return result;

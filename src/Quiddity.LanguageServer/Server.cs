@@ -143,6 +143,9 @@ internal sealed partial class Server
                 case "quiddity/extension":
                     StartExtensionChange(id, parameters);
                     return;
+                case "quiddity/extensionTest":
+                    StartExtensionTest(id, parameters);
+                    return;
                 case "quiddity/test":
                     StartTests(id, parameters);
                     return;
@@ -515,6 +518,61 @@ internal sealed partial class Server
                     ["report"] = result.Report,
                     ["output"] = result.Output,
                 });
+            }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                connection.RespondWithError(id, InternalError, e.Message);
+            }
+        }, new CancellationTokenSource());
+    }
+
+    /// <summary>
+    /// <c>quiddity/extensionTest</c>: tests, blesses, reblesses or curses the examples and
+    /// test cases of an extension in directory format, as the Inform apps do from the
+    /// links of its documentation's testing page (see
+    /// <see cref="CompilationContext.TestExtension"/>). Its params are <c>uri</c>, the
+    /// project whose documentation the links are in; <c>extension</c>, the path of the
+    /// <c>.i7xd</c>; <c>command</c>, <c>-test</c>, <c>-bless</c>, <c>-rebless</c> or
+    /// <c>-curse</c>, as the links give it; and <c>testCase</c>, a case's name or
+    /// <c>all</c>. The result says whether intest <c>succeeded</c>, with its <c>report</c>, an
+    /// HTML page, and its <c>output</c>. A run waits for the project's builds, and they for it.
+    /// </summary>
+    private void StartExtensionTest(JsonNode? id, JsonObject? parameters)
+    {
+        var extension = (string?)parameters?["extension"] ?? throw new InvalidDataException("No extension.");
+        var testCase = (string?)parameters?["testCase"] ?? "all";
+        var action = (string?)parameters?["command"] switch
+        {
+            "-test" or "test" => ExtensionTestAction.Test,
+            "-bless" or "bless" => ExtensionTestAction.Bless,
+            "-rebless" or "rebless" => ExtensionTestAction.Rebless,
+            "-curse" or "curse" => ExtensionTestAction.Curse,
+            var other => throw new InvalidDataException($"No such command: {other}."),
+        };
+        if (ProjectNamed(id, parameters) is not { } project) return;
+        var target = new Target(project, project, null);
+        Schedule(target, TimeSpan.Zero, token =>
+        {
+            try
+            {
+                if (token.IsCancellationRequested)
+                {
+                    connection.RespondWithError(id, RequestCancelled, "The server is shutting down.");
+                    return;
+                }
+                var context = new CompilationContext(OptionsFor(target) with { WorkingDirectory = Path.GetDirectoryName(project) });
+                var result = context.TestExtension(Path.GetFullPath(extension), action, testCase, token);
+                Log(4, $"{action} {testCase} of {extension}: exit code {result.ExitCode}");
+                connection.Respond(id, new JsonObject
+                {
+                    ["succeeded"] = result.Succeeded,
+                    ["report"] = result.Report,
+                    ["output"] = result.Output,
+                });
+            }
+            catch (OperationCanceledException)
+            {
+                connection.RespondWithError(id, RequestCancelled, "The tests were stopped.");
             }
             catch (Exception e) when (e is not OutOfMemoryException)
             {

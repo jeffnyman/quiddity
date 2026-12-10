@@ -16,6 +16,7 @@ import {
   ExtensionResult,
   changeExtension,
   registerExtensions,
+  testExtension,
 } from "./extensions/viewer";
 import { registerIndex } from "./index/viewer";
 import {
@@ -52,6 +53,13 @@ export interface QuiddityApi {
     action: "install" | "uninstall" | "modernise",
     extension: string,
     confirmed?: boolean,
+  ): Promise<ExtensionResult | undefined>;
+  /** Test, bless, rebless or curse an extension's cases (command -test and so on), showing intest's report. */
+  testExtension(
+    project: string,
+    extension: string,
+    command: string,
+    testCase?: string,
   ): Promise<ExtensionResult | undefined>;
   /** Play a story file in a panel. */
   play(storyFile: string): Promise<Player>;
@@ -111,6 +119,13 @@ export function activate(context: vscode.ExtensionContext): QuiddityApi {
     documentation,
     changeExtension: (project, action, extension, confirmed) =>
       changeExtension(loadProject(project), action, extension, confirmed),
+    testExtension: (project, extension, command, testCase) =>
+      testExtension(
+        loadProject(project),
+        extension,
+        command,
+        testCase ?? "all",
+      ),
     play: (storyFile) => playStoryFile(context, storyFile),
     runTests: (project, names) => runProjectTests(project, names),
     playProject: (project, commands) =>

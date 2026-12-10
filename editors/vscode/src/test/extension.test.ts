@@ -239,6 +239,73 @@ describe("The Quiddity extension", () => {
     assert.ok(!fs.existsSync(installed));
   });
 
+  it("tests and blesses an extension's cases from its testing page", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    this.timeout(300000);
+    const samples = vscode.workspace.workspaceFolders![0].uri.fsPath;
+    const corpus = path.resolve(
+      samples,
+      "..",
+      "..",
+      "..",
+      "tests",
+      "Quiddity.Compiler.Tests",
+      "Data",
+      "extension-tests",
+      "Sample.materials",
+    );
+    const project = path.join(scratch, "Workshop.inform");
+    fs.mkdirSync(path.join(project, "Source"), { recursive: true });
+    fs.writeFileSync(
+      path.join(project, "Source", "story.ni"),
+      "The Workshop is a room.\n",
+    );
+    fs.cpSync(corpus, path.join(scratch, "Workshop.materials"), {
+      recursive: true,
+    });
+    const widgets = fs
+      .readdirSync(path.join(scratch, "Workshop.materials", "Extensions"), {
+        recursive: true,
+      })
+      .map(String)
+      .find((p) => p.endsWith(".i7xd"));
+    assert.ok(widgets, "no .i7xd in the sample");
+    const extension = path.join(
+      scratch,
+      "Workshop.materials",
+      "Extensions",
+      widgets,
+    );
+    const ideal = path.join(
+      extension,
+      "Documentation",
+      "Examples",
+      "Alpha--I.txt",
+    );
+    fs.rmSync(ideal, { force: true });
+
+    const blessed = await api.testExtension(
+      project,
+      extension,
+      "-bless",
+      "Alpha",
+    );
+    assert.ok(blessed?.succeeded, blessed?.output);
+    assert.match(blessed.report ?? "", /Blessing the current output/);
+    assert.ok(fs.existsSync(ideal));
+    const tested = await api.testExtension(
+      project,
+      extension,
+      "-test",
+      "Alpha",
+    );
+    assert.ok(tested?.succeeded, tested?.output);
+    assert.match(tested.report ?? "", /Testing to see if/);
+    assert.match(tested.output, /passed/);
+  });
+
   it("runs a project's tests, and plays its story", async function () {
     if (!findProgram()) {
       this.skip();
