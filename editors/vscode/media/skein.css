@@ -243,6 +243,11 @@ ul.tree ul::before {
   content: "\1F512\FE0E ";
   font-size: 0.85em;
 }
+/* The winning node, the end of the walkthrough a release can include */
+.node.winning .command::after {
+  content: " \2605";
+  color: var(--vscode-charts-yellow, goldenrod);
+}
 /* A node another is being dragged onto */
 .node.drop-target {
   outline: 2px dashed var(--vscode-focusBorder);

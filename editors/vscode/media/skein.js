@@ -49,7 +49,7 @@
     const li = document.createElement("li");
     const box = document.createElement("div");
     box.className =
-      "node " + node.status + (node.step ? " step" : "") + (node.locked ? " locked" : "") + (node.current ? " current" : "") + (node.id === chosen ? " chosen" : "");
+      "node " + node.status + (node.step ? " step" : "") + (node.locked ? " locked" : "") + (node.winning ? " winning" : "") + (node.current ? " current" : "") + (node.id === chosen ? " chosen" : "");
     box.dataset.id = node.id;
     // For the node's context menu, which the extension contributes
     box.dataset.vscodeContext = JSON.stringify({
@@ -61,11 +61,13 @@
       skeinStep: node.step,
       skeinOneFollower: followers(node).length <= 1,
       skeinLocked: node.locked,
+      skeinWinning: node.winning,
     });
     if (node.parent !== null) dragFrom(box, node);
     dropOn(box, node);
     box.title = node.parent === null ? "" : node.step ? node.status + ", a step of the test above" : node.status;
-    if (node.label) {
+    // The winning node's label is shown as its star
+    if (node.label && node.label !== "***") {
       const label = document.createElement("div");
       label.className = "label";
       label.textContent = node.label;
@@ -129,6 +131,12 @@
     actions.appendChild(button("Bless Thread", "Expect what every node to here said last", "blessThread", node.id));
     if (!node.step && node !== root) actions.appendChild(button("Edit...", "Change this command", "edit", node.id));
     if (!node.step) actions.appendChild(button("Label...", "Label this node", "label", node.id));
+    if (!node.step && node !== root)
+      actions.appendChild(
+        node.winning
+          ? button("Not Winning", "This is no longer the winning command", "notWinning", node.id)
+          : button("Set Winning", "Make this the winning command, the end of the walkthrough a release can include", "setWinning", node.id),
+      );
     if (node.step) {
       actions.appendChild(button("Delete Test...", "Delete the test this is a step of, and what follows it", "delete", node.id));
     } else if (node !== root) {

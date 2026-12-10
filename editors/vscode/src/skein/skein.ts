@@ -26,6 +26,14 @@ import * as path from "node:path";
  * one node, its reply and expected reply whole, its children those of the
  * last step; steps are never played as commands, but by playing the test.
  */
+/** The label which marks the winning node. */
+export const WINNING_LABEL = "***";
+
+/** Whether a node is marked as the winning one. */
+export function isWinning(node: SkeinNode): boolean {
+  return node.label.startsWith(WINNING_LABEL);
+}
+
 export interface SkeinNode {
   id: string;
   command: string;
@@ -338,12 +346,45 @@ export class Skein {
       parent: undefined,
       children: [],
     };
+    // One node wins: the one copied, not its copy
+    if (isWinning(copy)) {
+      copy.label = "";
+    }
     for (const child of node.children) {
       const c = this.clone(child);
       c.parent = copy;
       copy.children.push(c);
     }
     return copy;
+  }
+
+  /**
+   * The winning node: the end of the thread that wins the story, from which a release's
+   * walkthrough (a solution file) is made. The apps mark it with the label "***"; inblorb,
+   * like the Mac app, takes any label beginning so as marking one.
+   */
+  winning(): SkeinNode | undefined {
+    for (const node of this.nodes()) {
+      if (isWinning(node)) {
+        return node;
+      }
+    }
+    return undefined;
+  }
+
+  /** Make a node the winning one, as the only one; or, if it is, no longer. */
+  toggleWinning(node: SkeinNode) {
+    const command = commandOf(node);
+    if (isWinning(command)) {
+      command.label = "";
+      return;
+    }
+    for (const n of this.nodes()) {
+      if (isWinning(n)) {
+        n.label = "";
+      }
+    }
+    command.label = WINNING_LABEL;
   }
 
   /** Lock a node's thread, from the root to it, so that trimming keeps it. */

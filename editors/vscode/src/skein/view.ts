@@ -9,6 +9,7 @@ import {
   Skein,
   SkeinNode,
   commandOf,
+  isWinning,
   comparable,
   leaves,
   loadSkein,
@@ -96,6 +97,7 @@ interface NodeJson {
   current: boolean;
   step: boolean;
   locked: boolean;
+  winning: boolean;
   children: NodeJson[];
 }
 
@@ -110,6 +112,7 @@ function nodeJson(node: SkeinNode, current: SkeinNode, skein: Skein): NodeJson {
     current: node === current,
     step: node.step,
     locked: skein.isLocked(node),
+    winning: isWinning(node),
     children: node.children.map((c) => nodeJson(c, current, skein)),
   };
 }
@@ -380,6 +383,17 @@ async function act(ps: ProjectSkein, action: string, id: string) {
     case "playAll":
       await reportPlayAll(ps.projectDir);
       break;
+    case "setWinning":
+    case "notWinning":
+      // As the Windows app does, each a toggle, though only the one that applies is offered
+      if (
+        node!.parent &&
+        isWinning(commandOf(node!)) === (action === "notWinning")
+      ) {
+        ps.skein.toggleWinning(node!);
+        ps.changed();
+      }
+      break;
     case "lock":
       ps.skein.lock(node!);
       ps.changed();
@@ -579,6 +593,8 @@ const NODE_ACTIONS = [
   "blessThread",
   "deleteNode",
   "delete",
+  "setWinning",
+  "notWinning",
   "lock",
   "unlock",
 ];

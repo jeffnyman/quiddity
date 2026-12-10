@@ -5,6 +5,7 @@ import {
   Skein,
   comparable,
   isTestCommand,
+  isWinning,
   lastStep,
   leaves,
   parseSkein,
@@ -655,5 +656,61 @@ describe("Moving, copying, locking and trimming the Skein", () => {
     const skein = parseSkein(ZOOM_SKEIN);
     assert.ok(skein.root.locked);
     assert.ok(!skein.root.children[0].locked);
+  });
+});
+
+describe("The winning node of the Skein", () => {
+  it("marks one node as winning, with the label the apps give it", () => {
+    const skein = parseSkein(APPS_SKEIN);
+    const take = skein.root.children[0];
+    const inventory = take.children[0];
+    assert.strictEqual(skein.winning(), undefined);
+    skein.toggleWinning(inventory);
+    assert.strictEqual(skein.winning(), inventory);
+    assert.match(
+      serializeSkein(skein),
+      /<annotation xml:space="preserve">\*\*\*<\/annotation>/,
+    );
+    // Only one node wins: marking another unmarks the first, replacing its label
+    skein.toggleWinning(take);
+    assert.strictEqual(skein.winning(), take);
+    assert.strictEqual(inventory.label, "");
+    assert.strictEqual(take.label, "***");
+    assert.strictEqual(
+      parseSkein(serializeSkein(skein)).winning()?.command,
+      "take ball",
+    );
+    // And marking it again unmarks it
+    skein.toggleWinning(take);
+    assert.strictEqual(skein.winning(), undefined);
+    assert.strictEqual(take.label, "");
+  });
+
+  it("takes a label beginning with three asterisks as winning, as inblorb and the Mac app do", () => {
+    const skein = parseSkein(APPS_SKEIN);
+    const take = skein.root.children[0];
+    take.label = "*** the end";
+    assert.ok(isWinning(take));
+    assert.strictEqual(
+      parseSkein(serializeSkein(skein)).winning()?.command,
+      "take ball",
+    );
+  });
+
+  it("keeps the mark on the node copied, not on its copy", () => {
+    const skein = parseSkein(APPS_SKEIN);
+    const take = skein.root.children[0];
+    skein.toggleWinning(take.children[0]);
+    const look = skein.branch(skein.root, "look")!;
+    const copied = skein.copy(take, look)!;
+    assert.ok(!isWinning(copied.children[0]));
+    assert.strictEqual(skein.winning(), take.children[0]);
+  });
+
+  it("marks a test, not one of its steps", () => {
+    const skein = parseSkein(TEST_SKEIN);
+    const test = skein.root.children[0];
+    skein.toggleWinning(test.children[0]);
+    assert.strictEqual(skein.winning(), test);
   });
 });
