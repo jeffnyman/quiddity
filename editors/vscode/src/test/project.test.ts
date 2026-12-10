@@ -12,7 +12,12 @@ import {
 } from "../compile/project";
 import { preparePage } from "../common/pages";
 import { documentationPage, sections } from "../docs/viewer";
-import { extensionPage, extensionPages } from "../extensions/viewer";
+import {
+  examplePage,
+  extensionPage,
+  extensionPages,
+  sourceFile,
+} from "../extensions/viewer";
 import { expectedFile, judge } from "../testing/controller";
 import { findTests } from "../testing/tests";
 
@@ -144,6 +149,66 @@ describe("Extension pages", () => {
     } finally {
       fs.rmSync(parent, { recursive: true, force: true });
     }
+  });
+
+  it("sends a link to an example's own page to the page holding it", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "quiddity-eg-"));
+    try {
+      const lamps = path.join(root, "Jo Tester", "Lamp Things-v1");
+      fs.mkdirSync(lamps, { recursive: true });
+      fs.writeFileSync(
+        path.join(lamps, "index.html"),
+        '<a href="eg_1.html#egA">',
+      );
+      fs.writeFileSync(
+        path.join(lamps, "chapter1.html"),
+        '<span id=egA><span class="extensionexampleletter">A</span></span>',
+      );
+      fs.writeFileSync(path.join(lamps, "chapter2.html"), '<span id="egB">');
+      const folder = "Jo Tester/Lamp Things-v1/";
+      assert.strictEqual(
+        examplePage(root, folder + "eg_1.html", "egA"),
+        folder + "chapter1.html#egA",
+      );
+      assert.strictEqual(
+        examplePage(root, folder + "eg_1.html", ""),
+        folder + "chapter1.html#egA",
+      );
+      assert.strictEqual(
+        examplePage(root, folder + "eg_2.html", ""),
+        folder + "chapter2.html#egB",
+      );
+      assert.strictEqual(
+        examplePage(root, folder + "eg_3.html", ""),
+        undefined,
+      );
+      assert.strictEqual(
+        examplePage(root, folder + "chapter3.html", ""),
+        undefined,
+      );
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("finds the file a source link names, relative to the project's folder", () => {
+    const project = path.join(os.tmpdir(), "Stories", "Lab.inform");
+    assert.strictEqual(
+      sourceFile(
+        project,
+        "Lab.materials/Extensions/Jo%20Tester/Lamp%20Things-v1.i7x",
+      ),
+      path.join(
+        os.tmpdir(),
+        "Stories",
+        "Lab.materials",
+        "Extensions",
+        "Jo Tester",
+        "Lamp Things-v1.i7x",
+      ),
+    );
+    const absolute = path.join(os.tmpdir(), "Internal", "Standard Rules.i7x");
+    assert.strictEqual(sourceFile(project, absolute), absolute);
   });
 });
 
