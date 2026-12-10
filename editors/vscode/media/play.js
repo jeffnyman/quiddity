@@ -566,12 +566,11 @@
   // Sound. Each of the story's channels is a gain node, through which its sound plays as
   // an AudioBufferSourceNode, made anew for each play, and on a pause, for the resumption
   // from where it was. Ogg is decoded by the browser, AIFF here (the browser cannot), and
-  // MOD is not played.
+  // MOD music is rendered by mod.js.
   let audio = null;
   const channels = new Map();
   /** Sounds asked for, by number: a promise of an AudioBuffer, or of null. */
   const sounds = new Map();
-  let warnedMod = false;
 
   function audioContext() {
     if (!audio) audio = new AudioContext();
@@ -599,16 +598,9 @@
               audioContext()
                 .decodeAudioData(bytes.buffer)
                 .then(resolve, () => resolve(null));
+            } else if (resource.chunkType === "MOD ") {
+              resolve(decodeMod(bytes));
             } else {
-              if (!warnedMod) {
-                warnedMod = true;
-                const main = mainWindow();
-                if (main) {
-                  main.text.appendChild(
-                    styleSpan("[This story's music is in MOD files, which cannot be played here.]\n", { style: "Alert" }),
-                  );
-                }
-              }
               resolve(null);
             }
           });
@@ -617,6 +609,17 @@
       );
     }
     return sounds.get(number);
+  }
+
+  /** A MOD module, rendered, as an AudioBuffer, or null. */
+  function decodeMod(bytes) {
+    const context = audioContext();
+    const rendered = window.QuiddityMod ? window.QuiddityMod.render(bytes, context.sampleRate) : null;
+    if (!rendered || rendered.left.length === 0) return null;
+    const buffer = context.createBuffer(2, rendered.left.length, context.sampleRate);
+    buffer.copyToChannel(rendered.left, 0);
+    buffer.copyToChannel(rendered.right, 1);
+    return buffer;
   }
 
   /** An AIFF (or uncompressed AIFF-C) file as an AudioBuffer, or null. */
@@ -792,7 +795,6 @@
     for (const number of [...channels.keys()]) channelClosed(number);
     sounds.clear();
     pendingAnswers.length = 0;
-    warnedMod = false;
   }
 
   /** One of the Z-machine's beeps: high, or low. */
