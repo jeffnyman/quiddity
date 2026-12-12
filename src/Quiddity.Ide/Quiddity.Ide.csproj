@@ -30,6 +30,13 @@
     <AvaloniaResource Include="..\..\assets\quiddity-icon.png" Link="Assets\quiddity-icon.png" />
   </ItemGroup>
 
+  <!-- The VS Code extension's play pane, which stories are played in, and its page here -->
+  <ItemGroup>
+    <None Include="..\..\editors\vscode\media\play.js;..\..\editors\vscode\media\play.css;..\..\editors\vscode\media\mod.js"
+          Link="Play\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Play\play.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <!-- The same grammars as the VS Code extension's, for the same coloring -->
   <ItemGroup>
     <None Include="..\..\editors\vscode\syntaxes\*.json" Link="Syntaxes\%(Filename)%(Extension)"

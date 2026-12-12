@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md. -->
+<!--
+  The page a story is played in: the VS Code extension's own play pane (play.js, play.css
+  and mod.js, copied beside this page), given the colors and fonts VS Code would give it,
+  and a stand-in for VS Code's messaging, through which it talks to the IDE as it would
+  to the extension. The IDE answers by posting messages to the page's window.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --vscode-font-family: system-ui, "Segoe UI", -apple-system, "Helvetica Neue", "Noto Sans", sans-serif;
+    --vscode-editor-font-family: "Cascadia Mono", Consolas, Menlo, "SF Mono", "DejaVu Sans Mono", monospace;
+    --vscode-editor-font-size: 14px;
+    --vscode-editor-background: #ffffff;
+    --vscode-editor-foreground: #1f1f1f;
+    --vscode-descriptionForeground: #6f6f6f;
+    --vscode-editorCursor-foreground: #000000;
+    --vscode-editorWidget-background: #f3f3f3;
+    --vscode-errorForeground: #c72e0f;
+    --vscode-panel-border: rgba(128, 128, 128, 0.35);
+    --vscode-textLink-foreground: #006ab1;
+  }
+  :root.dark {
+    --vscode-editor-background: #1e1e1e;
+    --vscode-editor-foreground: #d4d4d4;
+    --vscode-descriptionForeground: #9d9d9d;
+    --vscode-editorCursor-foreground: #aeafad;
+    --vscode-editorWidget-background: #252526;
+    --vscode-errorForeground: #f48771;
+    --vscode-textLink-foreground: #3794ff;
+  }
+</style>
+<script>
+  (function () {
+    var settings = new URLSearchParams(location.search);
+    var root = document.documentElement;
+    if (settings.get("theme") === "dark") root.classList.add("dark");
+    var size = Number(settings.get("fontSize"));
+    if (size > 0) root.style.setProperty("--vscode-editor-font-size", size + "px");
+    // The IDE's bridge may arrive a moment after the page's first message
+    function deliver(message) {
+      if (typeof invokeCSharpAction === "function") {
+        invokeCSharpAction(JSON.stringify({ type: "play", message: message }));
+      } else {
+        setTimeout(function () { deliver(message); }, 20);
+      }
+    }
+    window.acquireVsCodeApi = function () {
+      return { postMessage: deliver };
+    };
+  })();
+</script>
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<div id="screen"></div>
+<div id="notice" hidden></div>
+<script src="mod.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
