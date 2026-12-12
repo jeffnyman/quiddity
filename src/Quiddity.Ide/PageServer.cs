@@ -142,7 +142,7 @@ public sealed partial class PageServer : IDisposable
         if (!file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal) || !File.Exists(file)) return NotFound();
         var extension = Path.GetExtension(file).ToLowerInvariant();
         if (extension is ".html" or ".htm")
-            return (HttpStatusCode.OK, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Rewrite(File.ReadAllText(file), rest[..slash] != "play")));
+            return (HttpStatusCode.OK, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Rewrite(File.ReadAllText(file), rest[..slash] is not ("play" or "skein"))));
         return (HttpStatusCode.OK, ContentType(extension), File.ReadAllBytes(file));
     }
 

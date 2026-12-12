@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">Lab</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">(Testing.)
+
+&gt;[1] north
+Cave
+Dark here.
+
+&gt;[2] take ball
+Taken.
+
+&gt;</result>
+    <commentary xml:space="preserve">(Testing.)
+
+&gt;[1] north
+Cave
+Dark.
+
+&gt;</commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">You are carrying a ball.
+
+&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

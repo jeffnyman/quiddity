@@ -1,4 +1,6 @@
 import * as assert from "assert";
+import * as fs from "node:fs";
+import * as path from "node:path";
 import { describe, it } from "mocha";
 import {
   ROOT_COMMAND,
@@ -16,50 +18,45 @@ import {
   thread,
 } from "../skein/skein";
 
+// Skeins kept in src/test/data/skeins, which Quiddity's own C# Skein
+// (src/Quiddity.Embedding/Skein.cs) is tested with too, so that the two read
+// and write them alike: each NAME.skein, and NAME.written.skein, the file
+// written for what is read from it.
+const SKEINS = path.resolve(
+  __dirname,
+  "..",
+  "..",
+  "src",
+  "test",
+  "data",
+  "skeins",
+);
+
+function fixture(name: string): string {
+  return fs.readFileSync(path.join(SKEINS, `${name}.skein`), "utf8");
+}
+
 // As the Inform apps write it: items in any order, elements the Windows app
 // does not write (played, temporary), a namespace, and escaped text
-const APPS_SKEIN = `<?xml version="1.0" encoding="UTF-8"?>
-<Skein rootNode="node-0" xmlns="http://www.logicalshift.org.uk/IF/Skein">
-  <generator>Inform 7</generator>
-  <activeNode nodeId="node-2"/>
-  <item nodeId="node-2">
-    <command xml:space="preserve">i</command>
-    <result xml:space="preserve">You are carrying:
-  a ball &amp; a &lt;key&gt;
+const APPS_SKEIN = fixture("apps");
 
-&gt;</result>
-    <commentary xml:space="preserve"></commentary>
-    <played>YES</played>
-    <changed>NO</changed>
-    <temporary score="0">NO</temporary>
-  </item>
-  <item nodeId="node-0">
-    <command xml:space="preserve">- start -</command>
-    <result xml:space="preserve">Lab&#10;&#x41; room.</result>
-    <commentary xml:space="preserve"/>
-    <changed>NO</changed>
-    <children>
-      <child nodeId="node-1"/>
-    </children>
-  </item>
-  <item nodeId="node-1">
-    <command xml:space="preserve">take ball</command>
-    <result xml:space="preserve">Taken.
+// A test played, its expected reply for fewer steps than were played
+const TEST_SKEIN = fixture("test");
 
-&gt;</result>
-    <commentary xml:space="preserve">Taken.
+// As the Mac app writes a Skein (its own tests' example), and Zoom before it
+const MAC_SKEIN = fixture("mac");
+const ZOOM_SKEIN = fixture("zoom");
 
-&gt;</commentary>
-    <changed>YES</changed>
-    <annotation xml:space="preserve">Got it</annotation>
-    <children>
-      <child nodeId="node-2"/>
-      <child nodeId="node-0"/>
-      <child nodeId="node-9"/>
-    </children>
-  </item>
-</Skein>
-`;
+describe("Skein files", () => {
+  for (const name of ["apps", "test", "mac", "zoom"]) {
+    it(`writes ${name}.skein as recorded`, () => {
+      assert.strictEqual(
+        serializeSkein(parseSkein(fixture(name))),
+        fixture(`${name}.written`),
+      );
+    });
+  }
+});
 
 describe("The Skein", () => {
   it("reads a Skein as the Inform apps write it", () => {
@@ -163,53 +160,6 @@ describe("The Skein", () => {
 // A test's reply, as Inform prints it: each step numbered, its command in bold
 const TEST_REPLY =
   "(Testing.)\n\n>[1] north\nCave\nDark here.\n\n>[2] take ball\nTaken.\n\n>";
-
-const TEST_SKEIN = `<?xml version="1.0" encoding="UTF-8"?>
-<Skein rootNode="node-0">
-  <generator>Quiddity</generator>
-  <item nodeId="node-0">
-    <command xml:space="preserve">- start -</command>
-    <result xml:space="preserve">Lab</result>
-    <commentary xml:space="preserve"></commentary>
-    <changed>NO</changed>
-    <children>
-      <child nodeId="node-1"/>
-    </children>
-  </item>
-  <item nodeId="node-1">
-    <command xml:space="preserve">test me</command>
-    <result xml:space="preserve">(Testing.)
-
-&gt;[1] north
-Cave
-Dark here.
-
-&gt;[2] take ball
-Taken.
-
-&gt;</result>
-    <commentary xml:space="preserve">(Testing.)
-
-&gt;[1] north
-Cave
-Dark.
-
-&gt;</commentary>
-    <changed>NO</changed>
-    <children>
-      <child nodeId="node-2"/>
-    </children>
-  </item>
-  <item nodeId="node-2">
-    <command xml:space="preserve">i</command>
-    <result xml:space="preserve">You are carrying a ball.
-
-&gt;</result>
-    <commentary xml:space="preserve"></commentary>
-    <changed>NO</changed>
-  </item>
-</Skein>
-`;
 
 describe("Tests in the Skein", () => {
   it("tells a test command", () => {
@@ -408,74 +358,6 @@ describe("Editing the Skein", () => {
     assert.strictEqual(outline(played.root), "- start -(i)");
   });
 });
-
-// As the Mac app writes a Skein (its own tests' example), and Zoom before it
-const MAC_SKEIN = `
-<Skein rootNode="node-0">
-    <generator>Inform Mac Client (VERSION)</generator>
-    <item nodeId="node-0">
-        <command xml:space="preserve">- start -</command>
-        <result xml:space="preserve">Library
-
-&gt;</result>
-        <commentary xml:space="preserve"></commentary>
-        <children><child nodeId="node-1"></child>
-            <child nodeId="node-2"></child>
-        </children>
-    </item>
-    <item nodeId="node-2">
-        <command xml:space="preserve">test me</command>
-        <result xml:space="preserve">(Testing.)
-
-&gt;[1] jump
-You jump.
-
-&gt;</result>
-        <commentary xml:space="preserve"></commentary>
-        <children></children>
-    </item>
-    <item nodeId="node-1">
-        <command xml:space="preserve">look</command>
-        <result xml:space="preserve">The Library
-
-&gt;</result>
-        <commentary xml:space="preserve">A library
-
-&gt;</commentary>
-        <annotation xml:space="preserve">***</annotation>
-    </item>
-</Skein>`;
-
-const ZOOM_SKEIN = `<?xml version="1.0"?>
-<Skein rootNode="node-0x1" xmlns="http://www.logicalshift.org.uk/IF/Skein">
-  <generator>Zoom</generator>
-  <activeNode nodeId="node-0x3" />
-  <item nodeId="node-0x1">
-    <command xml:space="preserve">- start -</command>
-    <result xml:space="preserve">Low Pitched Corridor
-
-&gt;</result>
-    <played>YES</played>
-    <changed>NO</changed>
-    <temporary score="5">NO</temporary>
-    <children>
-      <child nodeId="node-0x2" />
-      <child nodeId="node-0x3" />
-    </children>
-  </item>
-  <item nodeId="node-0x2">
-    <command xml:space="preserve">x me</command>
-    <result xml:space="preserve">As good-looking as ever.
-
-&gt;</result>
-    <commentary xml:space="preserve">As handsome as ever.</commentary>
-  </item>
-  <item nodeId="node-0x3">
-    <command xml:space="preserve">north</command>
-    <annotation xml:space="preserve">*** You have won ***</annotation>
-  </item>
-</Skein>
-`;
 
 describe("Skeins from the Mac app", () => {
   it("reads a Skein as the Mac app writes it", () => {

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0x1">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0x1">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">Low Pitched Corridor
+
+&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <temporary>NO</temporary>
+    <children>
+      <child nodeId="node-0x2"/>
+      <child nodeId="node-0x3"/>
+    </children>
+  </item>
+  <item nodeId="node-0x2">
+    <command xml:space="preserve">x me</command>
+    <result xml:space="preserve">As good-looking as ever.
+
+&gt;</result>
+    <commentary xml:space="preserve">As handsome as ever.</commentary>
+    <changed>NO</changed>
+  </item>
+  <item nodeId="node-0x3">
+    <command xml:space="preserve">north</command>
+    <result xml:space="preserve"></result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <annotation xml:space="preserve">*** You have won ***</annotation>
+  </item>
+</Skein>

@@ -37,6 +37,13 @@
     <None Update="Play\play.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- The VS Code extension's Skein pane, which shows a project's Skein, and its page here -->
+  <ItemGroup>
+    <None Include="..\..\editors\vscode\media\skein.js;..\..\editors\vscode\media\skein.css"
+          Link="Skein\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Skein\skein.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <!-- The same grammars as the VS Code extension's, for the same coloring -->
   <ItemGroup>
     <None Include="..\..\editors\vscode\syntaxes\*.json" Link="Syntaxes\%(Filename)%(Extension)"

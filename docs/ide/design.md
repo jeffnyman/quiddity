@@ -67,9 +67,19 @@ Cancel stops a story that runs on without asking for input. A story's saved game
 
 Checked by hand on Windows (WebView2): a story with pictures and sounds played, commands typed, a game saved and restored, and a story that runs forever stopped. On Linux through WSLg (WebKitGTK): the same story started, with its picture and the input line. Not yet checked: macOS, where WKWebView may keep sound waiting until the player first types or clicks in the story, as the pane allows for.
 
+## The Skein
+
+The Skein tab shows the project's Skein, as the extension's Skein panel does: the tree of everything played, kept in the project's `Skein.skein` in the Inform apps' format. Play is recorded in it as it goes, with the story's clock and random numbers fixed, so that a thread plays the same way each time; a node can be played to (its thread replayed, then play goes on), blessed, labeled, marked as winning, edited, moved or copied by dragging, locked, or deleted, and every thread played again at once (Play All, which Cancel stops), showing which nodes now say something else, with what changed marked a word at a time.
+
+The model is `Skein` in `Quiddity.Embedding`, a C# port of the extension's TypeScript model, which the extension keeps, so that it edits its Skein without asking the language server at each step. The two are tested with the same Skein files (`editors/vscode/src/test/data/skeins`), each with the exact file each must write for it, so they cannot drift apart unnoticed. The pane is the extension's own (`media/skein.js` and `skein.css`), in a page of the IDE's (`Skein/skein.html`) which, besides the colors and the messaging, draws the context menu VS Code would give each node, with the same commands.
+
+The views of the pages stay in the window when another tab is chosen, only hidden: a browser view taken out of the window loses its page, and so the story being played, or the Skein.
+
+Checked by hand on Windows: play recorded as it went, the file written, a thread blessed, the context menu, Play All, Play to Here, a command edited through its dialog, and Play All then showing the edited node as differing, with what changed marked; and the story still shown after moving to other tabs and back.
+
 ## The Rest, Planned
 
-- **Skein and Transcript**: the Skein model is TypeScript in the extension today. It moves to C# in `Quiddity.Embedding` first, so that the extension (through the language server) and the IDE share one implementation and one file format.
+- **Transcript**: the Inform apps' Transcript, a thread shown as one text beside what is expected of it.
 - **Testing**: `Test me` scenarios and their expected output, as in the extension, and extension tests through `CompilationContext.TestExtension`.
 - **Extensions**: installing, uninstalling and documentation, through the same calls as the extension's pages.
 - **Settings**: the project's `Settings.plist`, as the apps keep it.
@@ -88,7 +98,7 @@ A NativeAOT build for each platform beside the command-line tools in each releas
 
 ## Prototype
 
-`quiddity-ide [PROJECT.inform] [--build | --play] [--page results|index|documentation]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, shows the Results, the Index and the manuals, and plays the story. Ctrl+S saves; F5 or Ctrl+B builds; Ctrl+R plays; Settings chooses the editor's font and size.
+`quiddity-ide [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, shows the Results, the Index and the manuals, plays the story, and keeps its Skein. Ctrl+S saves; F5 or Ctrl+B builds; Ctrl+R plays; Settings chooses the editor's font and size.
 
 Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program which behaves the same. Not yet checked: macOS (WKWebView).
 

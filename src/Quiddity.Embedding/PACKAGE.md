@@ -76,6 +76,24 @@ foreach (var piece in TranscriptMatcher.Differences("a ball", "a red ball"))
 - `Match` takes a transcript turn by turn, a turn beginning with each command a test script echoes (`>[2] i`), and reports each turn that differs, with what changed marked; two Inform banners always match, so a story built on another day still matches.
 - `Differences` compares two texts a word at a time, as intest shows them, for a program to mark what changed; it gives nothing if the two match.
 
+A project's Skein, the tree of everything played in it that the Inform apps keep in its `Skein.skein`, can be read, grown, edited and written:
+
+```csharp
+var skein = Skein.Load(projectFolder);              // an empty Skein if there is none
+var node = skein.Root;
+foreach (var turn in await PlaySession.ReplayAsync(story, ["north", "test me"], options))
+{
+    if (turn.Command is not null) node = skein.Child(node, turn.Command);
+    node = skein.Played(node, SkeinText.ReplyTo(turn.Command, turn.Pause.MainWindowText()));
+}
+Console.WriteLine(node.Status);                      // Unplayed, Unblessed, Matches or Differs
+skein.Save(projectFolder);
+```
+
+- The file is read as the Windows and Mac apps (and Zoom before them) write it, and written as the Windows app writes it. A test command's reply is split into its steps, each a node, as the Windows app shows it.
+- A node can be blessed (`Expected = Result`), labeled, and marked as the winning one, from which a release's walkthrough is made; and the Skein edited as the Windows app edits it: `Edit`, `InsertBefore`, `InsertAfter`, `Branch`, `RemoveSingle`, `Move`, `Copy`, `Lock`, `Unlock` and `Trim`.
+- `Status` compares a node's latest reply with what is expected of it as the Windows app does, without a final prompt and white space at either end which both share.
+
 Inform's built-in resources (Basic Inform, the Standard Rules, English and the kits, already compiled) come with the package, and are copied beside your program as `Internal` when it is built or published. `CompilationOptions.InternalDirectory` can name another copy.
 
 Quiddity is derived from Inform 7 by Graham Nelson, and from Inform 6, by Graham Nelson, maintained by David Kinder and Andrew Plotkin, under the Artistic License 2.0: see `NOTICE` and `LICENSE` in the package, and `CHANGES-FROM-UPSTREAM.md` for how it differs from Inform. Source, issues and command-line tools: [github.com/jeffnyman/quiddity](https://github.com/jeffnyman/quiddity).
