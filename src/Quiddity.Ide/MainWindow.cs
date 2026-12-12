@@ -52,6 +52,8 @@ public sealed partial class MainWindow : Window
     private readonly SkeinPane skein;
     private readonly TabStripItem testsTab = new() { Content = "Tests" };
     private readonly TestsPane tests;
+    private readonly TabStripItem extensionsTab = new() { Content = "Extensions" };
+    private readonly ExtensionsPane extensions;
     private readonly Player player;
     private readonly TextBlock stage = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0) };
     private readonly ProgressBar progress = new() { Minimum = 0, Maximum = 100, Width = 160, IsVisible = false };
@@ -93,6 +95,8 @@ public sealed partial class MainWindow : Window
             line => { if (project is not null) GoTo(project.Story, line); },
             file => Open(new SourceFile(file, Path.GetFileName(file), null)), say => stage.Text = say);
         tests.RunningChanged += ShowRunning;
+        extensions = new ExtensionsPane(server, this, () => building is not null, () => BuildAsync(),
+            (file, line) => GoTo(file, line), say => stage.Text = say);
 
         var openProject = new Button { Content = "Open Project..." };
         openProject.Click += async (_, _) => await ChooseProjectAsync();
@@ -136,9 +140,14 @@ public sealed partial class MainWindow : Window
         pages.Items.Add(storyTab);
         pages.Items.Add(skeinTab);
         pages.Items.Add(testsTab);
+        pages.Items.Add(extensionsTab);
         // Small enough that every tab fits on one line beside the editors
-        foreach (var tab in pages.Items.OfType<TabStripItem>()) tab.FontSize = 16;
-        Control[] views = [results, index, manuals, storyView, skeinView, tests];
+        foreach (var tab in pages.Items.OfType<TabStripItem>())
+        {
+            tab.FontSize = 14;
+            tab.Padding = new Thickness(10, 6);
+        }
+        Control[] views = [results, index, manuals, storyView, skeinView, tests, extensions];
         foreach (var view in views) pageViews.Children.Add(view);
         DockPanel.SetDock(pages, Dock.Top);
         pagesPanel.Children.Add(pages);
@@ -152,7 +161,7 @@ public sealed partial class MainWindow : Window
             if (pages.SelectedItem == skeinTab) OpenSkein();
             if (pages.SelectedItem == testsTab) tests.Refresh();
         };
-        foreach (var view in new[] { results, index, manuals, storyView, skeinView })
+        foreach (var view in new[] { results, index, manuals, storyView, skeinView, extensions.View })
         {
             view.NavigationStarted += OnNavigationStarted;
             view.WebMessageReceived += OnWebMessage;
@@ -171,6 +180,7 @@ public sealed partial class MainWindow : Window
             building?.Cancel();
             player.Dispose();
             skein.Dispose();
+            extensions.Dispose();
             server.Dispose();
         };
         if (projectPath is not null) Load(new InformProject(projectPath));
@@ -185,6 +195,7 @@ public sealed partial class MainWindow : Window
                 case "documentation": await ShowManualsAsync(null); break;
                 case "skein": pages.SelectedItem = skeinTab; break;
                 case "tests": pages.SelectedItem = testsTab; break;
+                case "extensions": pages.SelectedItem = extensionsTab; break;
             }
         };
     }
@@ -303,6 +314,7 @@ public sealed partial class MainWindow : Window
         RefreshFiles();
         skein.Load(loaded.Path);
         tests.Refresh();
+        extensions.Load(loaded.Path);
         Open(loaded.SourceFiles()[0]);
         if (File.Exists(Path.Combine(loaded.IndexFolder, "Welcome.html"))) index.Navigate(server.Address("index", "Welcome.html"));
     }
@@ -601,6 +613,8 @@ public sealed partial class MainWindow : Window
             if (showPages.IsChecked == true) pages.SelectedIndex = 0;
         }
         if (result.Succeeded) index.Navigate(server.Address("index", "Welcome.html"));
+        // A build writes the extension pages anew
+        extensions.Reload();
         if (result.Problems.Count > 0) showOutput.IsChecked = true;
     }
 
@@ -614,13 +628,27 @@ public sealed partial class MainWindow : Window
     private void OnNavigationStarted(object? sender, WebViewNavigationStartingEventArgs e)
     {
         var target = e.Request?.OriginalString ?? "";
+        // An example's page of its own which was not written: the page that holds it
+        if (e.Request is not null && extensions.ExampleAddress(e.Request) is { } example)
+        {
+            e.Cancel = true;
+            Dispatcher.UIThread.Post(() => extensions.View.Navigate(example));
+            return;
+        }
         if (e.Request is null || server.Find(e.Request) is not null || target.StartsWith("about:", StringComparison.Ordinal)) return;
         e.Cancel = true;
         var source = SourceLink().Match(target);
         if (source.Success)
         {
             var file = Uri.UnescapeDataString(source.Groups["file"].Value);
+            // The extension pages name the project's own extensions as the build was given them
+            if (sender == extensions.View) file = extensions.SourceFile(file);
             Dispatcher.UIThread.Post(() => GoTo(file, int.Parse(source.Groups["line"].Value, System.Globalization.CultureInfo.InvariantCulture)));
+            return;
+        }
+        if (extensions.Follow(target))
+        {
+            Dispatcher.UIThread.Post(() => pages.SelectedItem = extensionsTab);
             return;
         }
         var manual = ManualLink().Match(target);
@@ -661,7 +689,11 @@ public sealed partial class MainWindow : Window
             var args = root.GetProperty("args").EnumerateArray().Select(a => a.GetString() ?? "").ToArray();
             Dispatcher.UIThread.Post(() =>
             {
-                if (call == "pasteCode" && args.Length > 0 && editors.SelectedItem is TabItem tab &&
+                if (call is not null && extensions.Call(call, args))
+                {
+                    pages.SelectedItem = extensionsTab;
+                }
+                else if (call == "pasteCode" && args.Length > 0 && editors.SelectedItem is TabItem tab &&
                     open.Find(o => o.Tab == tab) is { } o)
                 {
                     o.Editor.Document.Insert(o.Editor.CaretOffset, DecodePasteCode(args[0]));

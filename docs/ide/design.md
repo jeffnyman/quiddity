@@ -23,7 +23,7 @@ There are no two facing pages. The window has panels, each of which can be close
 |---|---|
 | Source (left) | The project's source files, by the headings that name them |
 | Editors (center) | Open source files, one tab each; the only panel that cannot be closed |
-| Pages (right) | Results, Index, Documentation, Story, Skein and Tests |
+| Pages (right) | Results, Index, Documentation, Story, Skein, Tests and Extensions |
 | Output (bottom) | A build's progress and its problems, each linked to its line |
 
 Later questions: whether pages can move between panels or into windows of their own (a story beside the source and the Index below it, say); whether layouts are saved per project; and a focus mode with only the editor.
@@ -85,11 +85,15 @@ Every build now follows the project's `Settings.plist` as the Inform apps do (it
 
 Checked by hand on Windows: two tests listed from the source, both recorded on a first Run All, one made to differ by changing its expected file and then reported with intest's marks, and its output accepted.
 
+## Extensions
+
+The Extensions tab shows the pages a build writes into the project's `.materials/Extensions/Reserved/Documentation`, as the extension's Extensions view does: the extensions the project has and uses, and each one's documentation. Their buttons call the apps' `window.Project` (install, uninstall, modernise, confirm, open a file, and test), which the IDE answers through `CompilationContext`: a change is first reported, as a page shown in the tab, and made only when that page's button confirms it, as in the apps; an extension's testing page runs intest on its examples and cases (test, bless, rebless, curse) and shows intest's report. The reports are served from a folder of the IDE's own. Install Extension and Install Extension Folder choose an `.i7x` (or a zip) or an `.i7xd` to install. The Index's links to an extension's documentation (`inform://Extensions/...`) open it in the tab, and a link to an example's page that a one-file extension's documentation never wrote goes to the page that holds the example. A build shows the list again, unless a report is being read.
+
+Checked by hand on Windows: the list of a project's extensions, an extension installed (asked, then confirmed) and listed after a build, an Index link to Basic Inform's documentation, an extension uninstalled through the list's own links (moved to the project's trash), and an `.i7xd` extension's cases tested from its testing page, with intest's report.
+
 ## The Rest, Planned
 
 - **Transcript**: the Inform apps' Transcript, a thread shown as one text beside what is expected of it.
-- **Testing extensions**: an extension's own tests, through `CompilationContext.TestExtension`, as the extension runs them.
-- **Extensions**: installing, uninstalling and documentation, through the same calls as the extension's pages.
 - **Settings**: changing the project's `Settings.plist` (its format, Blorb and testing settings), as the apps do; builds already follow it.
 
 ## The IDE's Own Settings
@@ -106,7 +110,7 @@ A NativeAOT build for each platform beside the command-line tools in each releas
 
 ## Prototype
 
-`quiddity-ide [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein|tests]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, shows the Results, the Index and the manuals, plays the story, keeps its Skein, and runs its tests. Ctrl+S saves; F5 or Ctrl+B builds; Ctrl+R plays; Settings chooses the editor's font and size.
+`quiddity-ide [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein|tests|extensions]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, shows the Results, the Index and the manuals, plays the story, keeps its Skein, runs its tests, and manages its extensions. Ctrl+S saves; F5 or Ctrl+B builds; Ctrl+R plays; Settings chooses the editor's font and size.
 
 Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program which behaves the same. Not yet checked: macOS (WKWebView).
 
