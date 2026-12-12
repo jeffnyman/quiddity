@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0">
+  <generator>Quiddity</generator>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">Library
+
+&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+      <child nodeId="node-2"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">look</command>
+    <result xml:space="preserve">The Library
+
+&gt;</result>
+    <commentary xml:space="preserve">A library
+
+&gt;</commentary>
+    <changed>NO</changed>
+    <annotation xml:space="preserve">***</annotation>
+  </item>
+  <item nodeId="node-2">
+    <command xml:space="preserve">test me</command>
+    <result xml:space="preserve">(Testing.)
+
+&gt;[1] jump
+You jump.
+
+&gt;</result>
+    <commentary xml:space="preserve">[1] jump
+</commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>

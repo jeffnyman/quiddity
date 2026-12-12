@@ -15,9 +15,26 @@ namespace Quiddity.Ide;
 /// view shows the extension's own play pane (see Play/play.html), which draws what the story
 /// did from each pause, plays its sounds, and sends back what the player types; this class
 /// answers it in the same messages the extension would.
+/// <para>
+/// As the extension plays a project, the story is played with its clock and random numbers
+/// fixed, so that it plays the same way every time, and what is played is recorded, as a
+/// Skein records it.
+/// </para>
 /// </summary>
 public sealed class Player : IDisposable
 {
+    /// <summary>The time a story is told it is when its clock is fixed, as for testing: 2025-01-01 00:00 UTC.</summary>
+    public const long FixedTime = 1735689600;
+
+    /// <summary>Options which play a story the same way every time, with its clock and random numbers fixed, as a Skein needs.</summary>
+    /// <param name="storyFile">The story file: saved games and transcripts go beside it.</param>
+    public static PlayOptions FixedOptions(string storyFile) => new()
+    {
+        FixedTime = FixedTime,
+        RandomSeed = 1,
+        WorkingDirectory = Path.GetDirectoryName(Path.GetFullPath(storyFile)),
+    };
+
     private readonly NativeWebView view;
     private readonly PageServer server;
     private readonly Func<FileNameRequest, Task<string?>> askForName;
@@ -29,6 +46,9 @@ public sealed class Player : IDisposable
     /// <summary>Whether the story waits for input, as its last pause said: only then can it be answered or resized.</summary>
     private bool awaiting;
     private bool disposed;
+    private IPlayRecorder? recorder;
+    /// <summary>Whether the story has had its first turn, its opening, which is recorded as such.</summary>
+    private bool started;
 
     /// <param name="view">The view to play in.</param>
     /// <param name="server">The server of the IDE's pages, on which the play pane is mounted as <c>play</c>.</param>
@@ -57,9 +77,13 @@ public sealed class Player : IDisposable
     /// <param name="storyFile">The story file.</param>
     /// <param name="fontSize">The size of the story's text, in pixels.</param>
     /// <param name="dark">Whether to show it in dark colors.</param>
-    public async Task StartAsync(string storyFile, double fontSize, bool dark)
+    /// <param name="commands">Commands to play first, as a Skein replays a thread, before play goes on; or none.</param>
+    /// <param name="recorder">Told what is played, if anything is to be.</param>
+    public async Task StartAsync(string storyFile, double fontSize, bool dark, IReadOnlyList<string>? commands = null,
+        IPlayRecorder? recorder = null)
     {
         Close();
+        this.recorder = recorder;
         // A fresh page for each story, in the colors and size of the moment
         ready = NewReady();
         var query = string.Create(CultureInfo.InvariantCulture,
@@ -67,14 +91,12 @@ public sealed class Player : IDisposable
         view.Navigate(server.Address("play", query));
         size = await ready.Task;
         if (disposed) return;
-        var options = new PlayOptions
+        var options = FixedOptions(storyFile) with
         {
             Width = Number(size, "width") ?? 80,
             Height = Number(size, "height") ?? 24,
             CellWidth = Number(size, "cellWidth") ?? 1,
             CellHeight = Number(size, "cellHeight") ?? 1,
-            // Saved games and transcripts go beside the story file
-            WorkingDirectory = Path.GetDirectoryName(Path.GetFullPath(storyFile)),
         };
         Post(new JsonObject { ["type"] = "start" });
         try
@@ -86,7 +108,14 @@ public sealed class Player : IDisposable
             Post(new JsonObject { ["type"] = "failed", ["message"] = "The story could not be played: " + e.Message });
             return;
         }
-        await TurnAsync(null);
+        if (commands is { Count: > 0 })
+        {
+            await TurnAsync(null, commands);
+        }
+        else
+        {
+            await TurnAsync(null);
+        }
     }
 
     /// <summary>Stops a story which runs on without asking for input.</summary>
@@ -146,15 +175,19 @@ public sealed class Player : IDisposable
         {
             return;
         }
-        await TurnAsync(answer);
+        await TurnAsync(answer, line: kind == "line" ? Text(input, "text") ?? "" : null);
     }
 
     /// <summary>
     /// Answers the story, if there is an answer, and runs it until it waits again, showing
     /// what it did; then asks the player for a file's name, if that is what it waits for.
+    /// What is played is recorded: the opening, a line typed, or a thread of commands played
+    /// from the start, given instead of an answer.
     /// </summary>
-    private async Task TurnAsync(Action<PlaySession>? answer)
+    private async Task TurnAsync(Action<PlaySession>? answer, IReadOnlyList<string>? thread = null, string? line = null)
     {
+        var opening = answer is null && thread is null && session is not null && !started;
+        started = true;
         var playing = session;
         if (playing is null) return;
         var running = new CancellationTokenSource();
@@ -165,11 +198,23 @@ public sealed class Player : IDisposable
         try
         {
             var token = running.Token;
-            pause = await Task.Run(() =>
+            if (thread is not null)
             {
-                answer?.Invoke(playing);
-                return playing.RunAsync(token);
-            }, CancellationToken.None);
+                var turns = await Task.Run(() => playing.PlayCommandsAsync(thread, token), CancellationToken.None);
+                // What the story did in all of them, shown at once
+                pause = turns[^1].Pause with { Events = [.. turns.SelectMany(t => t.Pause.Events)] };
+                if (session == playing) recorder?.Started(turns);
+            }
+            else
+            {
+                pause = await Task.Run(() =>
+                {
+                    answer?.Invoke(playing);
+                    return playing.RunAsync(token);
+                }, CancellationToken.None);
+                if (session == playing && opening) recorder?.Started([new SessionTurn(null, pause)]);
+                else if (session == playing && line is not null) recorder?.Played(line, pause.MainWindowText());
+            }
         }
         catch (Exception e) when (e is OperationCanceledException || running.IsCancellationRequested)
         {
@@ -280,6 +325,7 @@ public sealed class Player : IDisposable
     private void Close()
     {
         awaiting = false;
+        started = false;
         turn?.Cancel();
         session?.Dispose();
         session = null;
@@ -292,6 +338,16 @@ public sealed class Player : IDisposable
         ready.TrySetResult(null);
         Close();
     }
+}
+
+/// <summary>Told what a <see cref="Player"/> plays, as a Skein records it.</summary>
+public interface IPlayRecorder
+{
+    /// <summary>The story was started from its beginning: the turns played, its opening first, with no command.</summary>
+    void Started(IReadOnlyList<SessionTurn> turns);
+
+    /// <summary>A command was typed, and the story printed this in its main window in reply, the command first.</summary>
+    void Played(string command, string printed);
 }
 
 /// <summary>The JSON of what a story being played did, exactly as the language server writes it for the play pane.</summary>

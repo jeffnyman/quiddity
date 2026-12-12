@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-0" xmlns="http://www.logicalshift.org.uk/IF/Skein">
+  <generator>Inform 7</generator>
+  <activeNode nodeId="node-2"/>
+  <item nodeId="node-2">
+    <command xml:space="preserve">i</command>
+    <result xml:space="preserve">You are carrying:
+  a ball &amp; a &lt;key&gt;
+
+&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <played>YES</played>
+    <changed>NO</changed>
+    <temporary score="0">NO</temporary>
+  </item>
+  <item nodeId="node-0">
+    <command xml:space="preserve">- start -</command>
+    <result xml:space="preserve">Lab&#10;&#x41; room.</result>
+    <commentary xml:space="preserve"/>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-1"/>
+    </children>
+  </item>
+  <item nodeId="node-1">
+    <command xml:space="preserve">take ball</command>
+    <result xml:space="preserve">Taken.
+
+&gt;</result>
+    <commentary xml:space="preserve">Taken.
+
+&gt;</commentary>
+    <changed>YES</changed>
+    <annotation xml:space="preserve">Got it</annotation>
+    <children>
+      <child nodeId="node-2"/>
+      <child nodeId="node-0"/>
+      <child nodeId="node-9"/>
+    </children>
+  </item>
+</Skein>

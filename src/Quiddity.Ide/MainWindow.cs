@@ -33,12 +33,23 @@ public sealed partial class MainWindow : Window
     private readonly Grid body = new();
     private readonly ListBox files = new();
     private readonly TabControl editors = new();
-    private readonly TabControl pages = new();
+    /// <summary>The tabs of the pages; each page's view is in <see cref="pageViews"/>.</summary>
+    private readonly TabStrip pages = new();
+    /// <summary>
+    /// The views of the pages, one above another, only the one chosen visible: never taken out
+    /// of the window, since a browser view taken out loses its page, and with it a story being
+    /// played or a Skein being edited.
+    /// </summary>
+    private readonly Grid pageViews = new();
+    private readonly DockPanel pagesPanel = new();
     private readonly NativeWebView results = new();
     private readonly NativeWebView index = new();
     private readonly NativeWebView manuals = new();
     private readonly NativeWebView storyView = new();
-    private readonly TabItem storyTab = new() { Header = "Story" };
+    private readonly TabStripItem storyTab = new() { Content = "Story" };
+    private readonly NativeWebView skeinView = new();
+    private readonly TabStripItem skeinTab = new() { Content = "Skein" };
+    private readonly SkeinPane skein;
     private readonly Player player;
     private readonly TextBlock stage = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0) };
     private readonly ProgressBar progress = new() { Minimum = 0, Maximum = 100, Width = 160, IsVisible = false };
@@ -72,6 +83,10 @@ public sealed partial class MainWindow : Window
         server.Mount("play", Path.Combine(AppContext.BaseDirectory, "Play"));
         player = new Player(storyView, server, AskForFileNameAsync);
         player.RunningChanged += ShowRunning;
+        // The VS Code extension's Skein pane, which shows the project's Skein
+        server.Mount("skein", Path.Combine(AppContext.BaseDirectory, "Skein"));
+        skein = new SkeinPane(skeinView, server, this, commands => PlayAsync(commands), BuildForStoryAsync, say => stage.Text = say);
+        skein.RunningChanged += ShowRunning;
 
         var openProject = new Button { Content = "Open Project..." };
         openProject.Click += async (_, _) => await ChooseProjectAsync();
@@ -80,6 +95,7 @@ public sealed partial class MainWindow : Window
         cancel.Click += (_, _) =>
         {
             if (building is not null) building.Cancel();
+            else if (skein.IsPlayingAll) skein.CancelPlayAll();
             else player.Interrupt();
         };
         foreach (var toggle in new[] { showFiles, showPages, showOutput }) toggle.IsCheckedChanged += (_, _) => Arrange();
@@ -107,16 +123,25 @@ public sealed partial class MainWindow : Window
         {
             if (problems.SelectedItem is ListBoxItem { Tag: ProblemLocation at }) GoTo(at.File, at.Line);
         };
-        pages.Items.Add(new TabItem { Header = "Results", Content = results });
-        pages.Items.Add(new TabItem { Header = "Index", Content = index });
-        pages.Items.Add(new TabItem { Header = "Documentation", Content = manuals });
-        storyTab.Content = storyView;
+        pages.Items.Add(new TabStripItem { Content = "Results" });
+        pages.Items.Add(new TabStripItem { Content = "Index" });
+        pages.Items.Add(new TabStripItem { Content = "Documentation" });
         pages.Items.Add(storyTab);
+        pages.Items.Add(skeinTab);
+        NativeWebView[] views = [results, index, manuals, storyView, skeinView];
+        foreach (var view in views) pageViews.Children.Add(view);
+        DockPanel.SetDock(pages, Dock.Top);
+        pagesPanel.Children.Add(pages);
+        pagesPanel.Children.Add(pageViews);
+        pages.SelectedIndex = 0;
+        ShowPage(views);
         pages.SelectionChanged += async (_, _) =>
         {
+            ShowPage(views);
             if (pages.SelectedIndex == 2) await ShowManualsAsync(null);
+            if (pages.SelectedItem == skeinTab) OpenSkein();
         };
-        foreach (var view in new[] { results, index, manuals, storyView })
+        foreach (var view in new[] { results, index, manuals, storyView, skeinView })
         {
             view.NavigationStarted += OnNavigationStarted;
             view.WebMessageReceived += OnWebMessage;
@@ -134,6 +159,7 @@ public sealed partial class MainWindow : Window
         {
             building?.Cancel();
             player.Dispose();
+            skein.Dispose();
             server.Dispose();
         };
         if (projectPath is not null) Load(new InformProject(projectPath));
@@ -146,11 +172,18 @@ public sealed partial class MainWindow : Window
                 case "results": pages.SelectedIndex = 0; break;
                 case "index": pages.SelectedIndex = 1; break;
                 case "documentation": await ShowManualsAsync(null); break;
+                case "skein": pages.SelectedItem = skeinTab; break;
             }
         };
     }
 
     private bool IsDark => ActualThemeVariant == ThemeVariant.Dark;
+
+    /// <summary>Shows the view of the page chosen, hiding the rest.</summary>
+    private void ShowPage(NativeWebView[] views)
+    {
+        for (var i = 0; i < views.Length; i++) views[i].IsVisible = i == pages.SelectedIndex;
+    }
 
     private static ToggleButton Toggle(string text) => new() { Content = text, IsChecked = true };
 
@@ -177,7 +210,7 @@ public sealed partial class MainWindow : Window
         var columns = new List<(Control Panel, GridLength Width)>();
         if (showFiles.IsChecked == true) columns.Add((Framed("Source", files), new GridLength(220)));
         columns.Add((editors, new GridLength(1, GridUnitType.Star)));
-        if (showPages.IsChecked == true) columns.Add((pages, new GridLength(1, GridUnitType.Star)));
+        if (showPages.IsChecked == true) columns.Add((pagesPanel, new GridLength(1, GridUnitType.Star)));
         var column = 0;
         for (var i = 0; i < columns.Count; i++)
         {
@@ -256,6 +289,7 @@ public sealed partial class MainWindow : Window
         server.Mount("index", loaded.IndexFolder);
         server.Mount("build", Path.Combine(loaded.Path, "Build"));
         RefreshFiles();
+        skein.Load(loaded.Path);
         Open(loaded.SourceFiles()[0]);
         if (File.Exists(Path.Combine(loaded.IndexFolder, "Welcome.html"))) index.Navigate(server.Address("index", "Welcome.html"));
     }
@@ -364,6 +398,7 @@ public sealed partial class MainWindow : Window
         {
             server.Zoom = settings.PagesZoom;
             foreach (var view in new[] { results, index, manuals }) _ = ZoomAsync(view, settings.PagesZoom);
+            if (pages.SelectedItem == skeinTab) OpenSkein();
         }
         settings.Save();
     }
@@ -391,6 +426,7 @@ public sealed partial class MainWindow : Window
     {
         grammars = new InformGrammars(IsDark ? ThemeName.DarkPlus : ThemeName.LightPlus);
         foreach (var o in open) o.Install(grammars);
+        if (pages.SelectedItem == skeinTab) OpenSkein();
     }
 
     // Building
@@ -435,7 +471,7 @@ public sealed partial class MainWindow : Window
             building = null;
             build.IsEnabled = true;
             play.IsEnabled = true;
-            cancel.IsEnabled = player.IsRunning;
+            cancel.IsEnabled = player.IsRunning || skein.IsPlayingAll;
             progress.IsVisible = false;
         }
         return false;
@@ -443,8 +479,12 @@ public sealed partial class MainWindow : Window
 
     // Playing
 
-    /// <summary>Builds the project and, if it builds, plays the story from its start in the Story tab.</summary>
-    private async Task PlayAsync()
+    /// <summary>
+    /// Builds the project and, if it builds, plays the story from its start in the Story tab,
+    /// recording the play in the project's Skein: first playing a thread of commands, if
+    /// given, as the Skein's Play to Here does.
+    /// </summary>
+    private async Task PlayAsync(IReadOnlyList<string>? commands = null)
     {
         if (project is null || building is not null) return;
         if (!await BuildAsync()) return;
@@ -456,11 +496,26 @@ public sealed partial class MainWindow : Window
         }
         if (showPages.IsChecked != true) showPages.IsChecked = true;
         pages.SelectedItem = storyTab;
-        var starting = player.StartAsync(storyFile, IdeSettings.DefaultFontSize * settings.PagesZoom / 100.0, IsDark);
+        var starting = player.StartAsync(storyFile, IdeSettings.DefaultFontSize * settings.PagesZoom / 100.0, IsDark, commands, skein);
         // The player types into the story, not the source
         storyView.Focus();
         await starting;
     }
+
+    /// <summary>Builds the project, for the story file it makes: null if it did not build.</summary>
+    private async Task<string?> BuildForStoryAsync()
+    {
+        // The build shows its Results; what asked for it stays in front if it builds
+        var shown = pages.SelectedItem;
+        if (project is null || !await BuildAsync()) return null;
+        pages.SelectedItem = shown;
+        var storyFile = StoryFile(project);
+        if (storyFile is null) stage.Text = "The build made no story file to play.";
+        return storyFile;
+    }
+
+    /// <summary>Shows the Skein pane, in the colors and size of the moment.</summary>
+    private void OpenSkein() => skein.Open(13 * settings.PagesZoom / 100.0, IsDark);
 
     /// <summary>The story file the last build made: the newest in the project's Build folder.</summary>
     private static string? StoryFile(InformProject project) =>
@@ -472,7 +527,7 @@ public sealed partial class MainWindow : Window
 
     private void ShowRunning()
     {
-        cancel.IsEnabled = building is not null || player.IsRunning;
+        cancel.IsEnabled = building is not null || player.IsRunning || skein.IsPlayingAll;
     }
 
     private async Task<string?> AskForFileNameAsync(FileNameRequest request)
@@ -556,6 +611,13 @@ public sealed partial class MainWindow : Window
             {
                 var forPlayer = played.Clone();
                 Dispatcher.UIThread.Post(() => player.Receive(forPlayer));
+                return;
+            }
+            if (root.TryGetProperty("type", out var kind) && kind.GetString() == "skein" &&
+                root.TryGetProperty("message", out var shown))
+            {
+                var forSkein = shown.Clone();
+                Dispatcher.UIThread.Post(() => skein.Receive(forSkein));
                 return;
             }
             var call = root.GetProperty("call").GetString();

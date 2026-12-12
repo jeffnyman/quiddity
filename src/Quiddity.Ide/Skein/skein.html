@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md. -->
+<!--
+  The page a project's Skein is shown in: the VS Code extension's own Skein pane (skein.js
+  and skein.css, copied beside this page), given the colors and fonts VS Code would give it,
+  and a stand-in for VS Code's messaging, through which it talks to the IDE as it would to
+  the extension. VS Code gives each node a context menu of its own, from what the pane says
+  of the node; here the page draws that menu itself, with the same commands.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --vscode-font-family: system-ui, "Segoe UI", -apple-system, "Helvetica Neue", "Noto Sans", sans-serif;
+    --vscode-font-size: 13px;
+    --vscode-editor-font-family: "Cascadia Mono", Consolas, Menlo, "SF Mono", "DejaVu Sans Mono", monospace;
+    --vscode-foreground: #1f1f1f;
+    --vscode-editor-background: #ffffff;
+    --vscode-descriptionForeground: #6f6f6f;
+    --vscode-disabledForeground: rgba(97, 97, 97, 0.5);
+    --vscode-button-foreground: #ffffff;
+    --vscode-button-background: #005fb8;
+    --vscode-button-hoverBackground: #0258a8;
+    --vscode-editorWidget-background: #f3f3f3;
+    --vscode-errorForeground: #c72e0f;
+    --vscode-editorWarning-foreground: #bf8803;
+    --vscode-charts-yellow: #bf8803;
+    --vscode-focusBorder: #005fb8;
+    --vscode-panel-border: rgba(128, 128, 128, 0.35);
+    --vscode-list-activeSelectionBackground: #e8e8e8;
+    --vscode-list-activeSelectionForeground: #000000;
+    --vscode-testing-iconPassed: #388a34;
+    --vscode-testing-iconFailed: #f14c4c;
+    --vscode-textCodeBlock-background: #f8f8f8;
+    --vscode-diffEditor-insertedTextBackground: rgba(156, 204, 44, 0.4);
+    --vscode-diffEditor-removedTextBackground: rgba(255, 0, 0, 0.3);
+  }
+  :root.dark {
+    --vscode-foreground: #cccccc;
+    --vscode-editor-background: #1e1e1e;
+    --vscode-descriptionForeground: #9d9d9d;
+    --vscode-disabledForeground: rgba(204, 204, 204, 0.5);
+    --vscode-button-background: #0e639c;
+    --vscode-button-hoverBackground: #1177bb;
+    --vscode-editorWidget-background: #252526;
+    --vscode-errorForeground: #f48771;
+    --vscode-editorWarning-foreground: #cca700;
+    --vscode-charts-yellow: #cca700;
+    --vscode-focusBorder: #007fd4;
+    --vscode-list-activeSelectionBackground: #04395e;
+    --vscode-list-activeSelectionForeground: #ffffff;
+    --vscode-testing-iconPassed: #73c991;
+    --vscode-textCodeBlock-background: #0a0a0a;
+    --vscode-diffEditor-insertedTextBackground: rgba(156, 204, 44, 0.2);
+    --vscode-diffEditor-removedTextBackground: rgba(255, 0, 0, 0.2);
+  }
+  #menu {
+    position: fixed;
+    z-index: 10;
+    min-width: 200px;
+    padding: 4px 0;
+    color: var(--vscode-foreground);
+    background-color: var(--vscode-editorWidget-background);
+    border: 1px solid var(--vscode-panel-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+  }
+  #menu div.item {
+    padding: 4px 20px;
+    cursor: default;
+    white-space: nowrap;
+  }
+  #menu div.item:hover {
+    color: var(--vscode-list-activeSelectionForeground);
+    background-color: var(--vscode-list-activeSelectionBackground);
+  }
+  #menu hr {
+    margin: 4px 0;
+    border: none;
+    border-top: 1px solid var(--vscode-panel-border);
+  }
+</style>
+<script>
+  (function () {
+    var settings = new URLSearchParams(location.search);
+    var root = document.documentElement;
+    if (settings.get("theme") === "dark") root.classList.add("dark");
+    var size = Number(settings.get("fontSize"));
+    if (size > 0) root.style.setProperty("--vscode-font-size", size + "px");
+    // The IDE's bridge may arrive a moment after the page's first message
+    function deliver(message) {
+      if (typeof invokeCSharpAction === "function") {
+        invokeCSharpAction(JSON.stringify({ type: "skein", message: message }));
+      } else {
+        setTimeout(function () { deliver(message); }, 20);
+      }
+    }
+    var state;
+    window.acquireVsCodeApi = function () {
+      return {
+        postMessage: deliver,
+        getState: function () { return state; },
+        setState: function (s) { state = s; },
+      };
+    };
+
+    // Each node's context menu, as the extension contributes it: groups of commands, each
+    // offered when what the pane says of the node allows it
+    var MENU = [
+      [["play", "Play to Here"]],
+      [
+        ["edit", "Edit Command...", function (c) { return !c.skeinRoot && !c.skeinStep; }],
+        ["insertBefore", "Insert Command Before...", function (c) { return !c.skeinRoot && !c.skeinStep; }],
+        ["insertAfter", "Insert Command After...", function (c) { return c.skeinOneFollower && !c.skeinStep; }],
+        ["branch", "Add New Thread...", function (c) { return !c.skeinStep; }],
+        ["label", "Label...", function (c) { return !c.skeinStep; }],
+        ["setWinning", "Set Winning Command", function (c) { return !c.skeinRoot && !c.skeinStep && !c.skeinWinning; }],
+        ["notWinning", "Not the Winning Command", function (c) { return !c.skeinRoot && !c.skeinStep && c.skeinWinning; }],
+      ],
+      [["bless", "Bless"], ["blessThread", "Bless Thread"]],
+      [
+        ["deleteNode", "Delete This Node Only...", function (c) { return !c.skeinRoot && !c.skeinStep; }],
+        ["delete", "Delete with What Follows...", function (c) { return !c.skeinRoot; }],
+      ],
+      [
+        ["lock", "Lock Thread", function (c) { return !c.skeinRoot && !c.skeinLocked; }],
+        ["unlock", "Unlock", function (c) { return !c.skeinRoot && c.skeinLocked; }],
+      ],
+    ];
+
+    function closeMenu() {
+      var open = document.getElementById("menu");
+      if (open) open.remove();
+    }
+
+    document.addEventListener("contextmenu", function (event) {
+      event.preventDefault();
+      closeMenu();
+      var box = event.target.closest ? event.target.closest("[data-vscode-context]") : null;
+      if (!box) return;
+      var context = JSON.parse(box.dataset.vscodeContext);
+      var menu = document.createElement("div");
+      menu.id = "menu";
+      MENU.forEach(function (group) {
+        var items = group.filter(function (entry) { return !entry[2] || entry[2](context); });
+        if (!items.length) return;
+        if (menu.childNodes.length) menu.appendChild(document.createElement("hr"));
+        items.forEach(function (entry) {
+          var item = document.createElement("div");
+          item.className = "item";
+          item.textContent = entry[1];
+          item.addEventListener("click", function () {
+            closeMenu();
+            deliver({ type: "action", action: entry[0], id: context.nodeId });
+          });
+          menu.appendChild(item);
+        });
+      });
+      document.body.appendChild(menu);
+      // Kept inside the page
+      var x = Math.min(event.clientX, window.innerWidth - menu.offsetWidth - 2);
+      var y = Math.min(event.clientY, window.innerHeight - menu.offsetHeight - 2);
+      menu.style.left = Math.max(0, x) + "px";
+      menu.style.top = Math.max(0, y) + "px";
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest("#menu")) closeMenu();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeMenu();
+    });
+    window.addEventListener("blur", closeMenu);
+  })();
+</script>
+<link rel="stylesheet" href="skein.css">
+</head>
+<body>
+<div id="toolbar">
+  <button id="playAll" title="Play every thread again, from the start">Play All</button>
+  <button id="trim" title="Delete every node that is not locked">Trim...</button>
+  <span class="key"><span class="dot matches"></span> as expected <span class="dot differs"></span> differs <span class="dot unblessed"></span> not blessed <span class="dot unplayed"></span> not played</span>
+  <span class="key">Right-click a node to edit the Skein; drag it to move it, with Ctrl to copy it.</span>
+</div>
+<div id="tree"></div>
+<div id="details" hidden></div>
+<script src="skein.js"></script>
+</body>
+</html>
