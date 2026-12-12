@@ -127,6 +127,17 @@ public sealed class LanguageServerTests : IDisposable
         Assert.Equal(new ProjectSettings(StoryFormat.ZMachine, false, true), ProjectSettings.Of(MakeProject(Fixed, ZMachineSettings)));
         File.Delete(Path.Combine(directory, "Lab.inform", "Settings.plist"));
         Assert.Equal(new ProjectSettings(null, true, false), ProjectSettings.Of(Path.Combine(directory, "Lab.inform")));
+
+        // Built as the apps build them: in the project's format, with -rng when asked or for testing, once
+        var given = new CompilationOptions { Format = StoryFormat.Glulx, AdditionalArguments = ["-x"] };
+        var z = new ProjectSettings(StoryFormat.ZMachine, true, true).Options(given);
+        Assert.Equal(StoryFormat.ZMachine, z.Format);
+        Assert.Equal(["-x", "-rng"], z.AdditionalArguments);
+        var plain = new ProjectSettings(null, true, false);
+        Assert.Equal(["-x"], plain.Options(given).AdditionalArguments);
+        Assert.Equal(StoryFormat.Glulx, plain.Options(given).Format);
+        Assert.Equal(["-x", "-rng"], plain.Options(given, forTesting: true).AdditionalArguments);
+        Assert.Equal(["-rng"], plain.Options(new CompilationOptions { AdditionalArguments = ["-rng"] }, forTesting: true).AdditionalArguments);
     }
 
     [Fact]
