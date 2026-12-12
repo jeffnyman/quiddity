@@ -15,11 +15,11 @@ public sealed class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // quiddity-ide [PROJECT] [--build] [--page results|index|documentation]
+            // quiddity-ide [PROJECT] [--build | --play] [--page results|index|documentation]
             var args = desktop.Args ?? [];
             var project = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal) && !IsPageName(args, a));
             var page = Array.IndexOf(args, "--page") is var at and >= 0 && at + 1 < args.Length ? args[at + 1] : null;
-            desktop.MainWindow = new MainWindow(project, args.Contains("--build"), page);
+            desktop.MainWindow = new MainWindow(project, args.Contains("--build"), page, args.Contains("--play"));
         }
         base.OnFrameworkInitializationCompleted();
     }

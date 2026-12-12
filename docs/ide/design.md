@@ -57,9 +57,18 @@ Links the browser cannot follow are caught as navigation starts: `source:` opens
 
 To do: the older `inform:/docN.html` links and `inform://Extensions/...` links (the extension's page viewer already maps both), dark versions of the pages (as the extension does), and Back and Forward.
 
+## Playing
+
+**Play** (Ctrl+R, Cmd+R on a Mac) builds the project and plays the story in the Story tab, from its start. The story runs in the IDE, in a `PlaySession`; it is drawn by the VS Code extension's own play pane (`editors/vscode/media/play.js`, `play.css` and `mod.js`, copied beside the IDE), shown in a browser view from the page server, in a page of the IDE's own (`Play/play.html`). That page gives the pane the colors and fonts VS Code would, and a stand-in for VS Code's messaging, so that the pane talks to the IDE (`Player`) in the very messages it exchanges with the extension: the pauses of the session as the language server writes them, input, sizes, and pictures and sounds as they are asked for.
+
+The plan was to draw natively through Ephemeris' `IGlkHost`. The pane does everything that would need: buffer and grid windows with Glk's styles, pictures inline and in the margins, graphics windows, hyperlinks, timers, and sound, through the browser's Web Audio, with AIFF and MOD music decoded by the pane itself. Native drawing would mean writing all of it again, and playing sound natively would need an audio library for each platform. One pane for both editors also keeps their play the same, and fixes in one reach the other.
+
+Cancel stops a story that runs on without asking for input. A story's saved games, transcripts and other files are kept beside the story file, in the project's Build folder, under a name the player is asked for. The pane's text is sized with the pages (Settings), when a story starts.
+
+Checked by hand on Windows (WebView2): a story with pictures and sounds played, commands typed, a game saved and restored, and a story that runs forever stopped. On Linux through WSLg (WebKitGTK): the same story started, with its picture and the input line. Not yet checked: macOS, where WKWebView may keep sound waiting until the player first types or clicks in the story, as the pane allows for.
+
 ## The Rest, Planned
 
-- **Play**: a native Glk window drawing through Ephemeris' `IGlkHost` (text grid and buffer windows, styles, pictures, graphics windows, sound). The VS Code extension draws in a webview; here native drawing is simpler and faster.
 - **Skein and Transcript**: the Skein model is TypeScript in the extension today. It moves to C# in `Quiddity.Embedding` first, so that the extension (through the language server) and the IDE share one implementation and one file format.
 - **Testing**: `Test me` scenarios and their expected output, as in the extension, and extension tests through `CompilationContext.TestExtension`.
 - **Extensions**: installing, uninstalling and documentation, through the same calls as the extension's pages.
@@ -79,7 +88,7 @@ A NativeAOT build for each platform beside the command-line tools in each releas
 
 ## Prototype
 
-`quiddity-ide [PROJECT.inform] [--build] [--page results|index|documentation]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, and shows the Results, the Index and the manuals. Ctrl+S saves; F5 or Ctrl+B builds; Settings chooses the editor's font and size.
+`quiddity-ide [PROJECT.inform] [--build | --play] [--page results|index|documentation]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, shows the Results, the Index and the manuals, and plays the story. Ctrl+S saves; F5 or Ctrl+B builds; Ctrl+R plays; Settings chooses the editor's font and size.
 
 Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program which behaves the same. Not yet checked: macOS (WKWebView).
 

@@ -142,7 +142,7 @@ public sealed partial class PageServer : IDisposable
         if (!file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal) || !File.Exists(file)) return NotFound();
         var extension = Path.GetExtension(file).ToLowerInvariant();
         if (extension is ".html" or ".htm")
-            return (HttpStatusCode.OK, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Rewrite(File.ReadAllText(file))));
+            return (HttpStatusCode.OK, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Rewrite(File.ReadAllText(file), rest[..slash] != "play")));
         return (HttpStatusCode.OK, ContentType(extension), File.ReadAllBytes(file));
     }
 
@@ -150,12 +150,13 @@ public sealed partial class PageServer : IDisposable
         (HttpStatusCode.NotFound, "text/plain", "Not found"u8.ToArray());
 
     /// <summary>A page as served: its images found on this server, and the apps' hooks and its size ahead of its own scripts.</summary>
-    private string Rewrite(string html)
+    private string Rewrite(string html, bool zoom)
     {
         html = ImageReference().Replace(html, m => m.Groups[1].Value + "/" + secret + "/imagery/" + m.Groups[2].Value + "/");
         var head = HeadTag().Match(html);
         var at = head.Success ? head.Index + head.Length : 0;
-        return html.Insert(at, "<script>" + BridgeScript + ZoomScript(Zoom) + "</script>");
+        // The play pane sizes its text itself, and measures it: zoom would upset its measures
+        return html.Insert(at, "<script>" + BridgeScript + (zoom ? ZoomScript(Zoom) : "") + "</script>");
     }
 
     /// <summary>

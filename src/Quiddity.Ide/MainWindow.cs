@@ -37,6 +37,9 @@ public sealed partial class MainWindow : Window
     private readonly NativeWebView results = new();
     private readonly NativeWebView index = new();
     private readonly NativeWebView manuals = new();
+    private readonly NativeWebView storyView = new();
+    private readonly TabItem storyTab = new() { Header = "Story" };
+    private readonly Player player;
     private readonly TextBlock stage = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0) };
     private readonly ProgressBar progress = new() { Minimum = 0, Maximum = 100, Width = 160, IsVisible = false };
     private readonly ListBox problems = new();
@@ -44,6 +47,7 @@ public sealed partial class MainWindow : Window
     private readonly ToggleButton showPages = Toggle("Pages");
     private readonly ToggleButton showOutput = Toggle("Output");
     private readonly Button build = new() { Content = "Build" };
+    private readonly Button play = new() { Content = "Play" };
     private readonly Button cancel = new() { Content = "Cancel", IsEnabled = false };
     private readonly List<OpenFile> open = [];
     private readonly IdeSettings settings = IdeSettings.Load();
@@ -54,7 +58,7 @@ public sealed partial class MainWindow : Window
     private string? manualsFolder;
     private bool manualsShown;
 
-    public MainWindow(string? projectPath, bool buildAtOnce = false, string? page = null)
+    public MainWindow(string? projectPath, bool buildAtOnce = false, string? page = null, bool playAtOnce = false)
     {
         Title = "Quiddity";
         Width = 1400;
@@ -64,18 +68,27 @@ public sealed partial class MainWindow : Window
         // The images every page shares: the Results' and the Index's as much as the manuals'
         server.Zoom = settings.PagesZoom;
         server.Mount("imagery", Path.Combine(AppContext.BaseDirectory, "Resources", "Imagery"));
+        // The VS Code extension's play pane, which stories are played in
+        server.Mount("play", Path.Combine(AppContext.BaseDirectory, "Play"));
+        player = new Player(storyView, server, AskForFileNameAsync);
+        player.RunningChanged += ShowRunning;
 
         var openProject = new Button { Content = "Open Project..." };
         openProject.Click += async (_, _) => await ChooseProjectAsync();
         build.Click += async (_, _) => await BuildAsync();
-        cancel.Click += (_, _) => building?.Cancel();
+        play.Click += async (_, _) => await PlayAsync();
+        cancel.Click += (_, _) =>
+        {
+            if (building is not null) building.Cancel();
+            else player.Interrupt();
+        };
         foreach (var toggle in new[] { showFiles, showPages, showOutput }) toggle.IsCheckedChanged += (_, _) => Arrange();
         var toolbar = new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Spacing = 6,
             Margin = new Thickness(6),
-            Children = { openProject, build, cancel, progress, stage },
+            Children = { openProject, build, play, cancel, progress, stage },
         };
         var showSettings = new Button { Content = "Settings..." };
         showSettings.Click += (_, _) => ShowSettings();
@@ -97,11 +110,13 @@ public sealed partial class MainWindow : Window
         pages.Items.Add(new TabItem { Header = "Results", Content = results });
         pages.Items.Add(new TabItem { Header = "Index", Content = index });
         pages.Items.Add(new TabItem { Header = "Documentation", Content = manuals });
+        storyTab.Content = storyView;
+        pages.Items.Add(storyTab);
         pages.SelectionChanged += async (_, _) =>
         {
             if (pages.SelectedIndex == 2) await ShowManualsAsync(null);
         };
-        foreach (var view in new[] { results, index, manuals })
+        foreach (var view in new[] { results, index, manuals, storyView })
         {
             view.NavigationStarted += OnNavigationStarted;
             view.WebMessageReceived += OnWebMessage;
@@ -118,12 +133,14 @@ public sealed partial class MainWindow : Window
         Closed += (_, _) =>
         {
             building?.Cancel();
+            player.Dispose();
             server.Dispose();
         };
         if (projectPath is not null) Load(new InformProject(projectPath));
         Opened += async (_, _) =>
         {
-            if (buildAtOnce) await BuildAsync();
+            if (playAtOnce) await PlayAsync();
+            else if (buildAtOnce) await BuildAsync();
             switch (page)
             {
                 case "results": pages.SelectedIndex = 0; break;
@@ -378,12 +395,14 @@ public sealed partial class MainWindow : Window
 
     // Building
 
-    private async Task BuildAsync()
+    /// <summary>Builds the project, showing its progress and its problems; true if the build succeeded.</summary>
+    private async Task<bool> BuildAsync()
     {
-        if (project is null || building is not null) return;
+        if (project is null || building is not null) return false;
         SaveAll();
         building = new CancellationTokenSource();
         build.IsEnabled = false;
+        play.IsEnabled = false;
         cancel.IsEnabled = true;
         progress.IsVisible = true;
         progress.Value = 0;
@@ -400,6 +419,7 @@ public sealed partial class MainWindow : Window
         {
             var result = await Task.Run(() => new CompilationContext().Build(story, reporter, token), token);
             ShowResult(result, clock.Elapsed);
+            return result.Succeeded;
         }
         catch (OperationCanceledException)
         {
@@ -414,9 +434,51 @@ public sealed partial class MainWindow : Window
             building.Dispose();
             building = null;
             build.IsEnabled = true;
-            cancel.IsEnabled = false;
+            play.IsEnabled = true;
+            cancel.IsEnabled = player.IsRunning;
             progress.IsVisible = false;
         }
+        return false;
+    }
+
+    // Playing
+
+    /// <summary>Builds the project and, if it builds, plays the story from its start in the Story tab.</summary>
+    private async Task PlayAsync()
+    {
+        if (project is null || building is not null) return;
+        if (!await BuildAsync()) return;
+        var storyFile = StoryFile(project);
+        if (storyFile is null)
+        {
+            stage.Text = "The build made no story file to play.";
+            return;
+        }
+        if (showPages.IsChecked != true) showPages.IsChecked = true;
+        pages.SelectedItem = storyTab;
+        var starting = player.StartAsync(storyFile, IdeSettings.DefaultFontSize * settings.PagesZoom / 100.0, IsDark);
+        // The player types into the story, not the source
+        storyView.Focus();
+        await starting;
+    }
+
+    /// <summary>The story file the last build made: the newest in the project's Build folder.</summary>
+    private static string? StoryFile(InformProject project) =>
+        new[] { "output.ulx", "output.z8", "output.z5" }
+            .Select(name => Path.Combine(project.Path, "Build", name))
+            .Where(File.Exists)
+            .OrderByDescending(File.GetLastWriteTimeUtc)
+            .FirstOrDefault();
+
+    private void ShowRunning()
+    {
+        cancel.IsEnabled = building is not null || player.IsRunning;
+    }
+
+    private async Task<string?> AskForFileNameAsync(FileNameRequest request)
+    {
+        var folder = project is null ? "" : Path.Combine(project.Path, "Build");
+        return await new FileNameWindow(request, folder).ShowDialog<string?>(this);
     }
 
     private void ShowResult(BuildResult result, TimeSpan elapsed)
@@ -479,13 +541,23 @@ public sealed partial class MainWindow : Window
         else stage.Text = "Not yet followed: " + target;
     }
 
-    /// <summary>A call of the pages' <c>window.Project</c>: for now, pasting an example's code into the source.</summary>
+    /// <summary>
+    /// A message from a page: from the play pane, for the player; or a call of the pages'
+    /// <c>window.Project</c>, for now only pasting an example's code into the source.
+    /// </summary>
     private void OnWebMessage(object? sender, WebMessageReceivedEventArgs e)
     {
         try
         {
             using var message = JsonDocument.Parse(e.Body ?? "");
             var root = message.RootElement;
+            if (root.TryGetProperty("type", out var type) && type.GetString() == "play" &&
+                root.TryGetProperty("message", out var played))
+            {
+                var forPlayer = played.Clone();
+                Dispatcher.UIThread.Post(() => player.Receive(forPlayer));
+                return;
+            }
             var call = root.GetProperty("call").GetString();
             var args = root.GetProperty("args").EnumerateArray().Select(a => a.GetString() ?? "").ToArray();
             Dispatcher.UIThread.Post(() =>
@@ -587,6 +659,11 @@ public sealed partial class MainWindow : Window
         {
             Resize(0);
             e.Handled = true;
+        }
+        else if (command && e.Key == Key.R)
+        {
+            e.Handled = true;
+            await PlayAsync();
         }
         else if (e.Key == Key.F5 || (command && e.Key == Key.B))
         {
