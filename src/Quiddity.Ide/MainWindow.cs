@@ -50,6 +50,8 @@ public sealed partial class MainWindow : Window
     private readonly NativeWebView skeinView = new();
     private readonly TabStripItem skeinTab = new() { Content = "Skein" };
     private readonly SkeinPane skein;
+    private readonly TabStripItem testsTab = new() { Content = "Tests" };
+    private readonly TestsPane tests;
     private readonly Player player;
     private readonly TextBlock stage = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0) };
     private readonly ProgressBar progress = new() { Minimum = 0, Maximum = 100, Width = 160, IsVisible = false };
@@ -85,8 +87,12 @@ public sealed partial class MainWindow : Window
         player.RunningChanged += ShowRunning;
         // The VS Code extension's Skein pane, which shows the project's Skein
         server.Mount("skein", Path.Combine(AppContext.BaseDirectory, "Skein"));
-        skein = new SkeinPane(skeinView, server, this, commands => PlayAsync(commands), BuildForStoryAsync, say => stage.Text = say);
+        skein = new SkeinPane(skeinView, server, this, commands => PlayAsync(commands), () => BuildForStoryAsync(), say => stage.Text = say);
         skein.RunningChanged += ShowRunning;
+        tests = new TestsPane(CurrentSource, () => BuildForStoryAsync(true), commands => PlayAsync(commands),
+            line => { if (project is not null) GoTo(project.Story, line); },
+            file => Open(new SourceFile(file, Path.GetFileName(file), null)), say => stage.Text = say);
+        tests.RunningChanged += ShowRunning;
 
         var openProject = new Button { Content = "Open Project..." };
         openProject.Click += async (_, _) => await ChooseProjectAsync();
@@ -96,6 +102,7 @@ public sealed partial class MainWindow : Window
         {
             if (building is not null) building.Cancel();
             else if (skein.IsPlayingAll) skein.CancelPlayAll();
+            else if (tests.IsRunning) tests.Cancel();
             else player.Interrupt();
         };
         foreach (var toggle in new[] { showFiles, showPages, showOutput }) toggle.IsCheckedChanged += (_, _) => Arrange();
@@ -128,7 +135,10 @@ public sealed partial class MainWindow : Window
         pages.Items.Add(new TabStripItem { Content = "Documentation" });
         pages.Items.Add(storyTab);
         pages.Items.Add(skeinTab);
-        NativeWebView[] views = [results, index, manuals, storyView, skeinView];
+        pages.Items.Add(testsTab);
+        // Small enough that every tab fits on one line beside the editors
+        foreach (var tab in pages.Items.OfType<TabStripItem>()) tab.FontSize = 16;
+        Control[] views = [results, index, manuals, storyView, skeinView, tests];
         foreach (var view in views) pageViews.Children.Add(view);
         DockPanel.SetDock(pages, Dock.Top);
         pagesPanel.Children.Add(pages);
@@ -140,6 +150,7 @@ public sealed partial class MainWindow : Window
             ShowPage(views);
             if (pages.SelectedIndex == 2) await ShowManualsAsync(null);
             if (pages.SelectedItem == skeinTab) OpenSkein();
+            if (pages.SelectedItem == testsTab) tests.Refresh();
         };
         foreach (var view in new[] { results, index, manuals, storyView, skeinView })
         {
@@ -173,6 +184,7 @@ public sealed partial class MainWindow : Window
                 case "index": pages.SelectedIndex = 1; break;
                 case "documentation": await ShowManualsAsync(null); break;
                 case "skein": pages.SelectedItem = skeinTab; break;
+                case "tests": pages.SelectedItem = testsTab; break;
             }
         };
     }
@@ -180,7 +192,7 @@ public sealed partial class MainWindow : Window
     private bool IsDark => ActualThemeVariant == ThemeVariant.Dark;
 
     /// <summary>Shows the view of the page chosen, hiding the rest.</summary>
-    private void ShowPage(NativeWebView[] views)
+    private void ShowPage(Control[] views)
     {
         for (var i = 0; i < views.Length; i++) views[i].IsVisible = i == pages.SelectedIndex;
     }
@@ -290,6 +302,7 @@ public sealed partial class MainWindow : Window
         server.Mount("build", Path.Combine(loaded.Path, "Build"));
         RefreshFiles();
         skein.Load(loaded.Path);
+        tests.Refresh();
         Open(loaded.SourceFiles()[0]);
         if (File.Exists(Path.Combine(loaded.IndexFolder, "Welcome.html"))) index.Navigate(server.Address("index", "Welcome.html"));
     }
@@ -354,6 +367,23 @@ public sealed partial class MainWindow : Window
             mainSaved |= project is not null && o.File.Path == project.Story;
         }
         if (mainSaved || open.Count > 0) RefreshFiles();
+        if (pages.SelectedItem == testsTab) tests.Refresh();
+    }
+
+    /// <summary>The project being edited and its story.ni as it now stands, edited or not; null if there is none.</summary>
+    private (string Project, string Source)? CurrentSource()
+    {
+        if (project is null) return null;
+        var editing = open.Find(o => string.Equals(o.File.Path, project.Story, StringComparison.OrdinalIgnoreCase));
+        if (editing is not null) return (project.Path, editing.Editor.Text);
+        try
+        {
+            return (project.Path, File.ReadAllText(project.Story));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     /// <summary>Shows a line of a source file, from a problem or a link: a path, or <c>story.ni</c> and the like.</summary>
@@ -431,8 +461,13 @@ public sealed partial class MainWindow : Window
 
     // Building
 
-    /// <summary>Builds the project, showing its progress and its problems; true if the build succeeded.</summary>
-    private async Task<bool> BuildAsync()
+    /// <summary>
+    /// Builds the project, as its Settings.plist asks (in its format, and with predictable
+    /// random numbers if it asks for them), showing its progress and its problems; true if
+    /// the build succeeded.
+    /// </summary>
+    /// <param name="forTesting">Whether the build is for testing, with predictable random numbers whatever the project asks.</param>
+    private async Task<bool> BuildAsync(bool forTesting = false)
     {
         if (project is null || building is not null) return false;
         SaveAll();
@@ -445,6 +480,7 @@ public sealed partial class MainWindow : Window
         problems.Items.Clear();
         var token = building.Token;
         var story = Story.FromProject(project.Path);
+        var options = ProjectSettings.Of(project.Path).Options(new CompilationOptions(), forTesting);
         var reporter = new Progress<CompilationProgress>(p =>
         {
             stage.Text = p.Stage;
@@ -453,7 +489,7 @@ public sealed partial class MainWindow : Window
         var clock = Stopwatch.StartNew();
         try
         {
-            var result = await Task.Run(() => new CompilationContext().Build(story, reporter, token), token);
+            var result = await Task.Run(() => new CompilationContext(options).Build(story, reporter, token), token);
             ShowResult(result, clock.Elapsed);
             return result.Succeeded;
         }
@@ -471,7 +507,7 @@ public sealed partial class MainWindow : Window
             building = null;
             build.IsEnabled = true;
             play.IsEnabled = true;
-            cancel.IsEnabled = player.IsRunning || skein.IsPlayingAll;
+            cancel.IsEnabled = player.IsRunning || skein.IsPlayingAll || tests.IsRunning;
             progress.IsVisible = false;
         }
         return false;
@@ -503,11 +539,12 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>Builds the project, for the story file it makes: null if it did not build.</summary>
-    private async Task<string?> BuildForStoryAsync()
+    /// <param name="forTesting">Whether the build is for testing (see <see cref="BuildAsync"/>).</param>
+    private async Task<string?> BuildForStoryAsync(bool forTesting = false)
     {
         // The build shows its Results; what asked for it stays in front if it builds
         var shown = pages.SelectedItem;
-        if (project is null || !await BuildAsync()) return null;
+        if (project is null || !await BuildAsync(forTesting)) return null;
         pages.SelectedItem = shown;
         var storyFile = StoryFile(project);
         if (storyFile is null) stage.Text = "The build made no story file to play.";
@@ -527,7 +564,7 @@ public sealed partial class MainWindow : Window
 
     private void ShowRunning()
     {
-        cancel.IsEnabled = building is not null || player.IsRunning || skein.IsPlayingAll;
+        cancel.IsEnabled = building is not null || player.IsRunning || skein.IsPlayingAll || tests.IsRunning;
     }
 
     private async Task<string?> AskForFileNameAsync(FileNameRequest request)

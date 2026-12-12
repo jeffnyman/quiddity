@@ -23,7 +23,7 @@ There are no two facing pages. The window has panels, each of which can be close
 |---|---|
 | Source (left) | The project's source files, by the headings that name them |
 | Editors (center) | Open source files, one tab each; the only panel that cannot be closed |
-| Pages (right) | Results, Index, Documentation, and later the story, Skein and Testing |
+| Pages (right) | Results, Index, Documentation, Story, Skein and Tests |
 | Output (bottom) | A build's progress and its problems, each linked to its line |
 
 Later questions: whether pages can move between panels or into windows of their own (a story beside the source and the Index below it, say); whether layouts are saved per project; and a focus mode with only the editor.
@@ -77,12 +77,20 @@ The views of the pages stay in the window when another tab is chosen, only hidde
 
 Checked by hand on Windows: play recorded as it went, the file written, a thread blessed, the context menu, Play All, Play to Here, a command edited through its dialog, and Play All then showing the edited node as differing, with what changed marked; and the story still shown after moving to other tabs and back.
 
+## Tests
+
+The Tests tab runs a project's tests, as the extension's Testing view and the actions above each test in its source do. Each "Test NAME with ..." sentence in story.ni (as it stands in the editor, saved or not) is a test, listed in the order of the source; double-clicking one shows its sentence. Run (or Run All) builds the project with predictable random numbers and plays each test from the story's start, sending `test NAME` with the clock and random numbers fixed, and compares what it printed with the output expected of it, kept in the project's `.materials/Tests/NAME.txt`, where the extension keeps it, so the two share it. A test's first run records it; later, a difference is judged turn by turn as intest judges it, and the test chosen shows intest's report of each turn that differs, then what it printed. Accept makes the latest output what is expected; Expected opens the file; Play plays the test in the Story tab, recording it in the Skein. Cancel stops a run.
+
+Every build now follows the project's `Settings.plist` as the Inform apps do (its story format, and predictable random numbers if it asks for them), through `ProjectSettings` in `Quiddity.Embedding`, which the language server uses too.
+
+Checked by hand on Windows: two tests listed from the source, both recorded on a first Run All, one made to differ by changing its expected file and then reported with intest's marks, and its output accepted.
+
 ## The Rest, Planned
 
 - **Transcript**: the Inform apps' Transcript, a thread shown as one text beside what is expected of it.
-- **Testing**: `Test me` scenarios and their expected output, as in the extension, and extension tests through `CompilationContext.TestExtension`.
+- **Testing extensions**: an extension's own tests, through `CompilationContext.TestExtension`, as the extension runs them.
 - **Extensions**: installing, uninstalling and documentation, through the same calls as the extension's pages.
-- **Settings**: the project's `Settings.plist`, as the apps keep it.
+- **Settings**: changing the project's `Settings.plist` (its format, Blorb and testing settings), as the apps do; builds already follow it.
 
 ## The IDE's Own Settings
 
@@ -98,7 +106,7 @@ A NativeAOT build for each platform beside the command-line tools in each releas
 
 ## Prototype
 
-`quiddity-ide [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, shows the Results, the Index and the manuals, plays the story, and keeps its Skein. Ctrl+S saves; F5 or Ctrl+B builds; Ctrl+R plays; Settings chooses the editor's font and size.
+`quiddity-ide [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein|tests]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, shows the Results, the Index and the manuals, plays the story, keeps its Skein, and runs its tests. Ctrl+S saves; F5 or Ctrl+B builds; Ctrl+R plays; Settings chooses the editor's font and size.
 
 Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program which behaves the same. Not yet checked: macOS (WKWebView).
 
