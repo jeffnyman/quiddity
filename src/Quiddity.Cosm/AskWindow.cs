@@ -5,7 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>
 /// A small dialog: asks for a line of text, such as a command or a label, closing with the

@@ -2,11 +2,11 @@
 
 using Avalonia;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 internal static class Program
 {
-    /// <summary>Runs the IDE: <c>quiddity-ide [PROJECT.inform]</c>.</summary>
+    /// <summary>Runs the IDE: <c>cosm [PROJECT.inform]</c>.</summary>
     [STAThread]
     public static void Main(string[] args) => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
 

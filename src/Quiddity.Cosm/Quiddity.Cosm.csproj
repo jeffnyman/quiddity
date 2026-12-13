@@ -2,14 +2,14 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <AssemblyName>quiddity-ide</AssemblyName>
-    <RootNamespace>Quiddity.Ide</RootNamespace>
+    <AssemblyName>cosm</AssemblyName>
+    <RootNamespace>Quiddity.Cosm</RootNamespace>
     <QuiddityInstallsResources>true</QuiddityInstallsResources>
     <QuiddityInstallsDocumentation>true</QuiddityInstallsDocumentation>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\quiddity-icon.ico</ApplicationIcon>
-    <Description>A prototype of Quiddity's own IDE for Inform 7 (see docs/ide/design.md).</Description>
+    <Description>Cosm, Quiddity's own IDE for Inform 7 (see docs/cosm/design.md).</Description>
   </PropertyGroup>
 
   <ItemGroup>

@@ -4,7 +4,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>The IDE as an Avalonia application: one window, on the project named on the command line, if any.</summary>
 public sealed class App : Application
@@ -15,7 +15,7 @@ public sealed class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // quiddity-ide [PROJECT] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]
+            // cosm [PROJECT] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]
             var args = desktop.Args ?? [];
             var project = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal) && !IsPageName(args, a));
             var page = Array.IndexOf(args, "--page") is var at and >= 0 && at + 1 < args.Length ? args[at + 1] : null;

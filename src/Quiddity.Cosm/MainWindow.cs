@@ -18,14 +18,14 @@ using AvaloniaEdit.Document;
 using AvaloniaEdit.TextMate;
 using TextMateSharp.Grammars;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>
 /// The IDE's one window: a project's source files on the left, open in tabs in the middle,
 /// its pages (the Results of the last build, its Index, the manuals) on the right. The
 /// Results show a build's problems, each linked to its line. Every panel but the editors can be
 /// closed, and each is sized by dragging its edge: nothing here is bound to the Inform
-/// apps' two facing pages (see docs/ide/design.md).
+/// apps' two facing pages (see docs/cosm/design.md).
 /// </summary>
 public sealed partial class MainWindow : Window
 {
@@ -63,7 +63,7 @@ public sealed partial class MainWindow : Window
     private readonly ToggleButton showFiles = Toggle("Files");
     private readonly ToggleButton showPages = Toggle("Pages");
     // A page of the IDE's own, for a build which fails with no problem in the source
-    private readonly string notes = Path.Combine(Path.GetTempPath(), "quiddity-ide-notes-" + Guid.NewGuid().ToString("N"));
+    private readonly string notes = Path.Combine(Path.GetTempPath(), "cosm-notes-" + Guid.NewGuid().ToString("N"));
     private readonly Button build = new() { Content = "Build" };
     private readonly Button play = new() { Content = "Play" };
     private readonly Button release = new() { Content = "Release" };
@@ -82,9 +82,9 @@ public sealed partial class MainWindow : Window
 
     public MainWindow(string? projectPath, bool buildAtOnce = false, string? page = null, bool playAtOnce = false)
     {
-        Title = "Quiddity";
+        Title = "Cosm";
         PlaceWindow();
-        Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://quiddity-ide/Assets/quiddity-icon.png")));
+        Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://cosm/Assets/quiddity-icon.png")));
         grammars = new InformGrammars(IsDark ? ThemeName.DarkPlus : ThemeName.LightPlus);
         // The images every page shares: the Results' and the Index's as much as the manuals'
         server.Zoom = settings.PagesZoom;
@@ -431,7 +431,7 @@ public sealed partial class MainWindow : Window
             return;
         }
         project = loaded;
-        Title = $"{loaded.Name} - Quiddity";
+        Title = $"{loaded.Name} - Cosm";
         open.Clear();
         editors.Items.Clear();
         server.Mount("index", loaded.IndexFolder);

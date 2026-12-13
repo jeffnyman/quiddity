@@ -6,7 +6,7 @@ using System.Text.Json.Nodes;
 using Avalonia.Controls;
 using Avalonia.Threading;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>
 /// Shows a project's Skein, as the VS Code extension's Skein panel does (and the Inform apps

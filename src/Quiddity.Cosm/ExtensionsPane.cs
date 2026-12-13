@@ -6,7 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Platform.Storage;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>
 /// Shows a project's extensions, as the Inform apps and the VS Code extension do: the pages
@@ -27,7 +27,7 @@ public sealed partial class ExtensionsPane : DockPanel, IDisposable
     private readonly Func<Task<bool>> build;
     private readonly Action<string, int> showSource;
     private readonly Action<string> say;
-    private readonly string reports = Path.Combine(Path.GetTempPath(), "quiddity-ide-" + Guid.NewGuid().ToString("N"));
+    private readonly string reports = Path.Combine(Path.GetTempPath(), "cosm-reports-" + Guid.NewGuid().ToString("N"));
     private readonly Dictionary<string, (string? Action, string? Extension)> reported = new(StringComparer.Ordinal);
     private readonly Button home = new() { Content = "Extensions in this Project" };
     private readonly Button installFile = new() { Content = "Install Extension..." };
