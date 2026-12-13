@@ -59,6 +59,21 @@ public sealed class SkeinPane : IPlayRecorder, IDisposable
     /// <summary>The Skein shown.</summary>
     public Skein Skein => skein;
 
+    /// <summary>The node of the story being played: where play last went on from.</summary>
+    public SkeinNode Current => current;
+
+    /// <summary>Raised on the UI thread whenever the Skein changes, or another is shown.</summary>
+    public event Action? SkeinChanged;
+
+    /// <summary>Raised when a node is to be shown in the Transcript, as its context menu asks.</summary>
+    public event Action<SkeinNode>? ShowInTranscript;
+
+    /// <summary>Saves the Skein, changed elsewhere (as the Transcript blesses its nodes), and shows it again.</summary>
+    public void Save() => Changed();
+
+    /// <summary>Plays a node's thread from the start, then plays on from it.</summary>
+    public Task PlayToAsync(SkeinNode node) => playThread(node.Thread);
+
     /// <summary>Shows the Skein of a project: read from its Skein.skein, or empty if it has none.</summary>
     public void Load(string folder)
     {
@@ -67,6 +82,7 @@ public sealed class SkeinPane : IPlayRecorder, IDisposable
         skein = Skein.Load(folder);
         current = skein.Root;
         Show();
+        SkeinChanged?.Invoke();
     }
 
     /// <summary>Shows the pane in the view, in the colors and size given, if it does not already show it so.</summary>
@@ -138,6 +154,7 @@ public sealed class SkeinPane : IPlayRecorder, IDisposable
             }
         }
         Show();
+        SkeinChanged?.Invoke();
     }
 
     private void Show()
@@ -263,6 +280,9 @@ public sealed class SkeinPane : IPlayRecorder, IDisposable
         {
             case "play":
                 await playThread(node.Thread);
+                break;
+            case "transcript":
+                ShowInTranscript?.Invoke(node);
                 break;
             case "bless":
                 node.Expected = node.Result;

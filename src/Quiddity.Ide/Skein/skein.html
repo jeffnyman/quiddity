@@ -109,7 +109,7 @@
     // Each node's context menu, as the extension contributes it: groups of commands, each
     // offered when what the pane says of the node allows it
     var MENU = [
-      [["play", "Play to Here"]],
+      [["play", "Play to Here"], ["transcript", "Show in Transcript"]],
       [
         ["edit", "Edit Command...", function (c) { return !c.skeinRoot && !c.skeinStep; }],
         ["insertBefore", "Insert Command Before...", function (c) { return !c.skeinRoot && !c.skeinStep; }],

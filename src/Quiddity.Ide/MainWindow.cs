@@ -50,6 +50,8 @@ public sealed partial class MainWindow : Window
     private readonly NativeWebView skeinView = new();
     private readonly TabStripItem skeinTab = new() { Content = "Skein" };
     private readonly SkeinPane skein;
+    private readonly TabStripItem transcriptTab = new() { Content = "Transcript" };
+    private readonly TranscriptPane transcript;
     private readonly TabStripItem testsTab = new() { Content = "Tests" };
     private readonly TestsPane tests;
     private readonly TabStripItem extensionsTab = new() { Content = "Extensions" };
@@ -91,6 +93,12 @@ public sealed partial class MainWindow : Window
         server.Mount("skein", Path.Combine(AppContext.BaseDirectory, "Skein"));
         skein = new SkeinPane(skeinView, server, this, commands => PlayAsync(commands), () => BuildForStoryAsync(), say => stage.Text = say);
         skein.RunningChanged += ShowRunning;
+        transcript = new TranscriptPane(skein);
+        skein.ShowInTranscript += node =>
+        {
+            transcript.Show(node);
+            pages.SelectedItem = transcriptTab;
+        };
         tests = new TestsPane(CurrentSource, () => BuildForStoryAsync(true), commands => PlayAsync(commands),
             line => { if (project is not null) GoTo(project.Story, line); },
             file => Open(new SourceFile(file, Path.GetFileName(file), null)), say => stage.Text = say);
@@ -139,6 +147,7 @@ public sealed partial class MainWindow : Window
         pages.Items.Add(new TabStripItem { Content = "Documentation" });
         pages.Items.Add(storyTab);
         pages.Items.Add(skeinTab);
+        pages.Items.Add(transcriptTab);
         pages.Items.Add(testsTab);
         pages.Items.Add(extensionsTab);
         // Small enough that every tab fits on one line beside the editors
@@ -147,7 +156,7 @@ public sealed partial class MainWindow : Window
             tab.FontSize = 14;
             tab.Padding = new Thickness(10, 6);
         }
-        Control[] views = [results, index, manuals, storyView, skeinView, tests, extensions];
+        Control[] views = [results, index, manuals, storyView, skeinView, transcript, tests, extensions];
         foreach (var view in views) pageViews.Children.Add(view);
         DockPanel.SetDock(pages, Dock.Top);
         pagesPanel.Children.Add(pages);
@@ -194,6 +203,7 @@ public sealed partial class MainWindow : Window
                 case "index": pages.SelectedIndex = 1; break;
                 case "documentation": await ShowManualsAsync(null); break;
                 case "skein": pages.SelectedItem = skeinTab; break;
+                case "transcript": pages.SelectedItem = transcriptTab; break;
                 case "tests": pages.SelectedItem = testsTab; break;
                 case "extensions": pages.SelectedItem = extensionsTab; break;
             }
