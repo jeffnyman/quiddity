@@ -337,6 +337,7 @@ public sealed class CompilationContext
     {
         var args = new List<string> { "-internal", InternalDirectory() };
         if (Options.ExternalDirectory is { } external) args.AddRange(["-external", external]);
+        if (Options.LegacyExtensionsDirectory is { } legacy) args.AddRange(["-deprecated-external", legacy]);
         return args;
     }
 

@@ -83,6 +83,36 @@ public sealed class EmbeddingTests
     }
 
     [Fact]
+    public void FindsExtensionsInTheLegacyExtensionsArea()
+    {
+        var nest = Path.Combine(Path.GetTempPath(), "quiddity-legacy-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(nest, "Extensions", "A Tester"));
+            File.WriteAllText(Path.Combine(nest, "Extensions", "A Tester", "Beakers.i7x"),
+                "Beakers by A Tester begins here.\n\nA beaker is a kind of container.\n\nBeakers ends here.\n");
+            var story = Story.FromSource(Lab.Replace("A beaker is", "Include Beakers by A Tester.\n\nThe flask is a beaker. It is", StringComparison.Ordinal));
+
+            // Without the area the extension is not found
+            Assert.False(Shared(() => Context().Compile(story)).Succeeded);
+
+            // From an external nest it is found quietly; from the legacy area, with upstream's warning
+            var external = Shared(() => new CompilationContext(Context().Options with { ExternalDirectory = Staging.Slashed(nest) }).Compile(story));
+            Assert.True(external.Succeeded, external.Output);
+            Assert.Empty(external.Problems);
+            var legacy = Shared(() => new CompilationContext(Context().Options with { LegacyExtensionsDirectory = Staging.Slashed(nest) }).Compile(story));
+            Assert.True(legacy.Succeeded, legacy.Output);
+            var warning = Assert.Single(legacy.Problems);
+            Assert.Equal(ProblemSeverity.Warning, warning.Severity);
+            Assert.Contains("was included from an external location", warning.Message, StringComparison.Ordinal);
+        }
+        finally
+        {
+            Directory.Delete(nest, true);
+        }
+    }
+
+    [Fact]
     public void BuildsStoryFilesAtOnce()
     {
         // Two runs at once, one for each virtual machine
