@@ -25,6 +25,8 @@ There are no two facing pages. The window has panels, each of which can be close
 | Editors (center) | Open source files, one tab each; the only panel that cannot be closed |
 | Pages (right) | Results, Index, Documentation, Story, Skein, Transcript, Tests and Extensions |
 
+The Source panel's two lists, the project's source files and its extensions, each fold away under their heading (Source, Extensions) and open again when it is clicked.
+
 A build's problems are shown in the Results, as the compiler writes them, each linked to its line; there is no separate list of them. A build that fails with no problem in the source, as when a tool cannot run, shows the last lines it wrote in the Results instead.
 
 Where the panels go is one of the IDE's settings (see below): the source list on the left or the right, the editors and pages side by side or one above the other, and the pages after the editors or before them. Every panel stays in one grid however it is placed, as a browser view taken out of the window loses its page; for the same reason panels are not dragged about freely.
@@ -117,6 +119,8 @@ Checked by hand on Windows: a release bound into a Blorb (copied to `Playground.
 Kept between runs in `ide-settings.json` in the user's local application data (`%LOCALAPPDATA%\Quiddity` on Windows, `~/.local/share/Quiddity` on Linux, `~/Library/Application Support/Quiddity` on macOS). The source text's font and size, chosen in IDE Settings from every font installed on the system (each shown in its own face), or from two lists that fall back across platforms: a serif (the default, as the Inform apps show source text as prose) and a monospaced font. Ctrl (Cmd on a Mac) with + or - changes the size, and with 0 restores it.
 
 IDE Settings also sets the size of the pages (the Results, the Index and the manuals), from 50% to 300%. The browser views offer no zoom of their own on every platform, so the page server sets CSS `zoom` on each page as it serves it, and narrows the page by as much (its width in `vw`, which the zoom enlarges again) so that it still fits the view and its text rewraps, as with a browser's zoom. Pages already shown are resized by script. A page which will not wrap (the manuals' contents heading, for one) is cut off as it would be in a narrower view.
+
+The window's place and size are kept when it closes, and whether it was maximized, and it opens there again. With none kept (the first time), or if that place is no longer on any screen (a screen taken away), it opens centered on the main screen, at 1400 by 900 or nine tenths of a smaller screen. A window opened maximized is given the size kept when it is restored.
 
 And it sets where the panels go: the source files on the left or the right; the editor and pages side by side or one above the other; and the pages after the editor (to its right, or below it) or before it. The window is laid out again as each is chosen.
 
