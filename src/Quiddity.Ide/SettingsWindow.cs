@@ -46,7 +46,7 @@ public sealed class SettingsWindow : Window
     {
         this.settings = settings;
         this.changed = changed;
-        Title = "Settings";
+        Title = "Editor Settings";
         Width = 560;
         SizeToContent = SizeToContent.Height;
         CanResize = false;
