@@ -81,7 +81,7 @@ Checked by hand on Windows: play recorded as it went, the file written, a thread
 
 The Tests tab runs a project's tests, as the extension's Testing view and the actions above each test in its source do. Each "Test NAME with ..." sentence in story.ni (as it stands in the editor, saved or not) is a test, listed in the order of the source; double-clicking one shows its sentence. Run (or Run All) builds the project with predictable random numbers and plays each test from the story's start, sending `test NAME` with the clock and random numbers fixed, and compares what it printed with the output expected of it, kept in the project's `.materials/Tests/NAME.txt`, where the extension keeps it, so the two share it. A test's first run records it; later, a difference is judged turn by turn as intest judges it, and the test chosen shows intest's report of each turn that differs, then what it printed. Accept makes the latest output what is expected; Expected opens the file; Play plays the test in the Story tab, recording it in the Skein. Cancel stops a run.
 
-Every build now follows the project's `Settings.plist` as the Inform apps do (its story format, and predictable random numbers if it asks for them), through `ProjectSettings` in `Quiddity.Embedding`, which the language server uses too.
+Every build now follows the project's `Settings.plist` as the Inform apps do (its story format, and predictable random numbers if it asks for them), through `ProjectSettings` in `Quiddity.Embedding`, which the language server uses too. Project Settings (beside the IDE's own Settings) changes them: the story format (Glulx or the Z-machine, version 8) and predictable random numbers. `ProjectSettings.Save` writes them as the apps keep them, changing a setting where the file has it and adding one it lacks to its `IFOutputSettings`, as the Windows app writes them, and keeping the rest of the file (other settings the apps keep) as it is. Whether a release is bound into a Blorb is kept too, but not offered: the IDE does not release yet, and Quiddity's releases are always Blorbs. Checked by hand on Windows: a project with no `Settings.plist` given one for the Z-machine with predictable random numbers, then built as `output.z8` with `-rng`.
 
 Checked by hand on Windows: two tests listed from the source, both recorded on a first Run All, one made to differ by changing its expected file and then reported with intest's marks, and its output accepted.
 
@@ -99,7 +99,7 @@ Checked by hand on Windows: the list of a project's extensions, an extension ins
 
 ## The Rest, Planned
 
-- **Settings**: changing the project's `Settings.plist` (its format, Blorb and testing settings), as the apps do; builds already follow it.
+- **Release**: releasing a project from the IDE, as the extension does, and with it the Blorb setting (a release that is not bound into a Blorb, as the apps make one).
 
 ## The IDE's Own Settings
 
