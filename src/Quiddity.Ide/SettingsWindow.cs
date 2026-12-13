@@ -8,9 +8,9 @@ using Avalonia.Media;
 namespace Quiddity.Ide;
 
 /// <summary>
-/// Chooses the font the source text is shown in, from those installed, and its size, and the
-/// size of the pages (the Results, the Index and the manuals). Each change is shown at once,
-/// in the editors and pages as well as in the sample here.
+/// Chooses the font the source text is shown in, from those installed, and its size; the
+/// size of the pages (the Results, the Index and the manuals); and where the window's panels
+/// go. Each change is shown at once, in the window as well as in the sample here.
 /// </summary>
 public sealed class SettingsWindow : Window
 {
@@ -39,6 +39,9 @@ public sealed class SettingsWindow : Window
         HorizontalAlignment = HorizontalAlignment.Left,
     };
     private readonly TextBlock sample = new() { Text = Sample, TextWrapping = TextWrapping.Wrap };
+    private readonly ComboBox sourceSide = Choices("On the left", "On the right");
+    private readonly ComboBox arrangement = Choices("Side by side", "One above the other");
+    private readonly ComboBox pagesPlace = Choices("After the editor (right or below)", "Before the editor (left or above)");
 
     /// <param name="settings">The settings to change, in place.</param>
     /// <param name="changed">Called after each change, to show it and save it.</param>
@@ -46,7 +49,7 @@ public sealed class SettingsWindow : Window
     {
         this.settings = settings;
         this.changed = changed;
-        Title = "Editor Settings";
+        Title = "IDE Settings";
         Width = 560;
         SizeToContent = SizeToContent.Height;
         CanResize = false;
@@ -59,6 +62,9 @@ public sealed class SettingsWindow : Window
                              ?? fonts.Items[0];
         size.Value = (decimal)settings.EditorFontSize;
         pagesZoom.Value = settings.PagesZoom;
+        sourceSide.SelectedIndex = settings.SourceOnRight ? 1 : 0;
+        arrangement.SelectedIndex = settings.Stacked ? 1 : 0;
+        pagesPlace.SelectedIndex = settings.PagesFirst ? 1 : 0;
 
         fonts.SelectionChanged += (_, _) =>
         {
@@ -77,12 +83,28 @@ public sealed class SettingsWindow : Window
             Changed();
         };
 
+        sourceSide.SelectionChanged += (_, _) =>
+        {
+            settings.SourceOnRight = sourceSide.SelectedIndex == 1;
+            Changed();
+        };
+        arrangement.SelectionChanged += (_, _) =>
+        {
+            settings.Stacked = arrangement.SelectedIndex == 1;
+            Changed();
+        };
+        pagesPlace.SelectionChanged += (_, _) =>
+        {
+            settings.PagesFirst = pagesPlace.SelectedIndex == 1;
+            Changed();
+        };
+
         var done = new Button { Content = "Done", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true, IsCancel = true };
         done.Click += (_, _) => Close();
         var form = new Grid
         {
             ColumnDefinitions = new ColumnDefinitions("Auto,*"),
-            RowDefinitions = new RowDefinitions("Auto,Auto,Auto"),
+            RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,Auto,Auto"),
             ColumnSpacing = 12,
             RowSpacing = 10,
         };
@@ -90,8 +112,17 @@ public sealed class SettingsWindow : Window
         Put(form, fonts, 0, 1);
         Put(form, new TextBlock { Text = "Size", VerticalAlignment = VerticalAlignment.Center }, 1, 0);
         Put(form, size, 1, 1);
-        Put(form, new TextBlock { Text = "Pages", VerticalAlignment = VerticalAlignment.Center }, 2, 0);
+        Put(form, new TextBlock { Text = "Page size", VerticalAlignment = VerticalAlignment.Center }, 2, 0);
         Put(form, pagesZoom, 2, 1);
+        var layout = new TextBlock { Text = "Layout", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
+        Grid.SetColumnSpan(layout, 2);
+        Put(form, layout, 3, 0);
+        Put(form, new TextBlock { Text = "Source files", VerticalAlignment = VerticalAlignment.Center }, 4, 0);
+        Put(form, sourceSide, 4, 1);
+        Put(form, new TextBlock { Text = "Editor and pages", VerticalAlignment = VerticalAlignment.Center }, 5, 0);
+        Put(form, arrangement, 5, 1);
+        Put(form, new TextBlock { Text = "Pages", VerticalAlignment = VerticalAlignment.Center }, 6, 0);
+        Put(form, pagesPlace, 6, 1);
         Content = new StackPanel
         {
             Margin = new Thickness(16),
@@ -117,6 +148,13 @@ public sealed class SettingsWindow : Window
             },
         };
         ShowSample();
+    }
+
+    private static ComboBox Choices(params string[] labels)
+    {
+        var box = new ComboBox { MinWidth = 320, HorizontalAlignment = HorizontalAlignment.Left };
+        foreach (var label in labels) box.Items.Add(new ComboBoxItem { Content = label });
+        return box;
     }
 
     private static ComboBoxItem Choice(string label, string font) =>

@@ -7,7 +7,8 @@ namespace Quiddity.Ide;
 
 /// <summary>
 /// The IDE's settings, kept between runs in a small JSON file in the user's local application
-/// data: for now, the font the source text is shown in, its size, and the size of the pages.
+/// data: the font the source text is shown in, its size, the size of the pages, and where the
+/// window's panels go.
 /// </summary>
 public sealed class IdeSettings
 {
@@ -31,6 +32,19 @@ public sealed class IdeSettings
 
     /// <summary>The size the Results, the Index and the manuals are shown at, in percent.</summary>
     public int PagesZoom { get; set; } = DefaultPagesZoom;
+
+    /// <summary>Whether the list of source files is on the right of the window, rather than the left.</summary>
+    public bool SourceOnRight { get; set; }
+
+    /// <summary>Whether the editors and the pages are one above the other, rather than side by side.</summary>
+    public bool Stacked { get; set; }
+
+    /// <summary>Whether the pages come before the editors (to their left, or above them), rather than after.</summary>
+    public bool PagesFirst { get; set; }
+
+    /// <summary>Where the panels go, to tell when it changes.</summary>
+    [JsonIgnore]
+    public (bool SourceOnRight, bool Stacked, bool PagesFirst) Layout => (SourceOnRight, Stacked, PagesFirst);
 
     private static string FilePath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Quiddity", "ide-settings.json");
