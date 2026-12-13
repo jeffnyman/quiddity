@@ -398,7 +398,7 @@ public sealed partial class MainWindow : Window
         var panel = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,*") };
         Control[] rows =
         [
-            new TextBlock { Text = "Source", FontWeight = FontWeight.SemiBold, Margin = new Thickness(8, 6) },
+            new DockPanel { Margin = new Thickness(8, 6), Children = { Collapser("Source", files) } },
             files,
             ExtensionsHeading(),
             extensionTree,
@@ -466,8 +466,33 @@ public sealed partial class MainWindow : Window
         ToolTip.SetTip(create, "Begin a new extension in this project's materials folder");
         create.Click += async (_, _) => await NewExtensionAsync();
         DockPanel.SetDock(create, Dock.Right);
-        var heading = new TextBlock { Text = "Extensions", FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
-        return new DockPanel { Margin = new Thickness(8, 12, 8, 6), Children = { create, heading } };
+        return new DockPanel { Margin = new Thickness(8, 12, 8, 6), Children = { create, Collapser("Extensions", extensionTree) } };
+    }
+
+    /// <summary>A section's heading, which hides the section's list and shows it again when clicked.</summary>
+    private static Button Collapser(string title, Control content)
+    {
+        var heading = new Button
+        {
+            Background = Brushes.Transparent,
+            BorderThickness = new Thickness(0),
+            Padding = new Thickness(0),
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        void Show() => heading.Content = new TextBlock
+        {
+            Text = (content.IsVisible ? "\u25BE " : "\u25B8 ") + title,
+            FontWeight = FontWeight.SemiBold,
+        };
+        Show();
+        ToolTip.SetTip(heading, $"Hide or show the {title.ToLowerInvariant()} list");
+        heading.Click += (_, _) =>
+        {
+            content.IsVisible = !content.IsVisible;
+            Show();
+        };
+        return heading;
     }
 
     /// <summary>
