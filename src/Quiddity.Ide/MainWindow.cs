@@ -22,8 +22,8 @@ namespace Quiddity.Ide;
 
 /// <summary>
 /// The IDE's one window: a project's source files on the left, open in tabs in the middle,
-/// its pages (the Results of the last build, its Index, the manuals) on the right, and the
-/// progress and problems of a build along the bottom. Every panel but the editors can be
+/// its pages (the Results of the last build, its Index, the manuals) on the right. The
+/// Results show a build's problems, each linked to its line. Every panel but the editors can be
 /// closed, and each is sized by dragging its edge: nothing here is bound to the Inform
 /// apps' two facing pages (see docs/ide/design.md).
 /// </summary>
@@ -59,11 +59,10 @@ public sealed partial class MainWindow : Window
     private readonly Player player;
     private readonly TextBlock stage = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0) };
     private readonly ProgressBar progress = new() { Minimum = 0, Maximum = 100, Width = 160, IsVisible = false };
-    private readonly ListBox problems = new();
     private readonly ToggleButton showFiles = Toggle("Files");
     private readonly ToggleButton showPages = Toggle("Pages");
-    // Closed until a build has problems to show
-    private readonly ToggleButton showOutput = Toggle("Problems", shown: false);
+    // A page of the IDE's own, for a build which fails with no problem in the source
+    private readonly string notes = Path.Combine(Path.GetTempPath(), "quiddity-ide-notes-" + Guid.NewGuid().ToString("N"));
     private readonly Button build = new() { Content = "Build" };
     private readonly Button play = new() { Content = "Play" };
     private readonly Button release = new() { Content = "Release" };
@@ -122,7 +121,7 @@ public sealed partial class MainWindow : Window
             else if (tests.IsRunning) tests.Cancel();
             else player.Interrupt();
         };
-        foreach (var toggle in new[] { showFiles, showPages, showOutput }) toggle.IsCheckedChanged += (_, _) => Arrange();
+        foreach (var toggle in new[] { showFiles, showPages }) toggle.IsCheckedChanged += (_, _) => Arrange();
         var toolbar = new StackPanel
         {
             Orientation = Orientation.Horizontal,
@@ -137,7 +136,7 @@ public sealed partial class MainWindow : Window
         ToolTip.SetTip(projectSettings, "The project's story format, its release as a Blorb, and whether its random numbers are predictable");
         projectSettings.Click += async (_, _) => await ChangeProjectSettingsAsync();
         var panels = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(6) };
-        panels.Children.AddRange([showFiles, showPages, showOutput, projectSettings, showSettings]);
+        panels.Children.AddRange([showFiles, showPages, projectSettings, showSettings]);
         var top = new DockPanel();
         DockPanel.SetDock(panels, Dock.Right);
         top.Children.Add(panels);
@@ -146,10 +145,6 @@ public sealed partial class MainWindow : Window
         files.SelectionChanged += (_, _) =>
         {
             if (files.SelectedItem is ListBoxItem { Tag: SourceFile file }) Open(file);
-        };
-        problems.DoubleTapped += (_, _) =>
-        {
-            if (problems.SelectedItem is ListBoxItem { Tag: ProblemLocation at }) GoTo(at.File, at.Line);
         };
         pages.Items.Add(new TabStripItem { Content = "Results" });
         pages.Items.Add(new TabStripItem { Content = "Index" });
@@ -200,6 +195,13 @@ public sealed partial class MainWindow : Window
             skein.Dispose();
             extensions.Dispose();
             server.Dispose();
+            try
+            {
+                if (Directory.Exists(notes)) Directory.Delete(notes, true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+            }
         };
         if (projectPath is not null) Load(new InformProject(projectPath));
         Opened += async (_, _) =>
@@ -227,13 +229,13 @@ public sealed partial class MainWindow : Window
         for (var i = 0; i < views.Length; i++) views[i].IsVisible = i == pages.SelectedIndex;
     }
 
-    private static ToggleButton Toggle(string text, bool shown = true) => new() { Content = text, IsChecked = shown };
+    private static ToggleButton Toggle(string text) => new() { Content = text, IsChecked = true };
 
     // The layout
 
     /// <summary>
     /// Lays out the panels shown: the files, editors and pages side by side, each with a
-    /// splitter to size it, above the output. A closed panel takes no room at all.
+    /// splitter to size it. A closed panel takes no room at all.
     /// </summary>
     private void Arrange()
     {
@@ -241,14 +243,6 @@ public sealed partial class MainWindow : Window
         body.ColumnDefinitions.Clear();
         body.RowDefinitions.Clear();
         body.RowDefinitions.Add(new RowDefinition(GridLength.Star));
-        var output = OutputPanel();
-        if (showOutput.IsChecked == true)
-        {
-            body.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            body.RowDefinitions.Add(new RowDefinition(new GridLength(180)));
-            Place(new GridSplitter { ResizeDirection = GridResizeDirection.Rows, Height = 4 }, 1, 0);
-            Place(output, 2, 0);
-        }
         var columns = new List<(Control Panel, GridLength Width)>();
         if (showFiles.IsChecked == true) columns.Add((Framed("Source", files), new GridLength(220)));
         columns.Add((editors, new GridLength(1, GridUnitType.Star)));
@@ -263,10 +257,6 @@ public sealed partial class MainWindow : Window
             }
             body.ColumnDefinitions.Add(new ColumnDefinition(columns[i].Width));
             Place(columns[i].Panel, 0, column++);
-        }
-        if (showOutput.IsChecked == true)
-        {
-            foreach (var child in body.Children.Where(c => Grid.GetRow(c) > 0)) Grid.SetColumnSpan(child, column);
         }
     }
 
@@ -290,24 +280,6 @@ public sealed partial class MainWindow : Window
         panel.Children.Add(heading);
         panel.Children.Add(content);
         return framedFiles = new Border { Child = panel };
-    }
-
-    private DockPanel? outputPanel;
-
-    private DockPanel OutputPanel()
-    {
-        if (outputPanel is not null) return outputPanel;
-        outputPanel = new DockPanel();
-        var title = new TextBlock { Text = "Problems", FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
-        var close = new Button { Content = "\u00D7", Padding = new Thickness(8, 0), FontSize = 16, Background = Brushes.Transparent };
-        ToolTip.SetTip(close, "Close the Problems pane (a build with problems opens it again)");
-        close.Click += (_, _) => showOutput.IsChecked = false;
-        DockPanel.SetDock(close, Dock.Right);
-        var heading = new DockPanel { Margin = new Thickness(8, 4), Children = { close, title } };
-        DockPanel.SetDock(heading, Dock.Top);
-        outputPanel.Children.Add(heading);
-        outputPanel.Children.Add(problems);
-        return outputPanel;
     }
 
     // Projects and files
@@ -531,7 +503,6 @@ public sealed partial class MainWindow : Window
         cancel.IsEnabled = true;
         progress.IsVisible = true;
         progress.Value = 0;
-        problems.Items.Clear();
         var token = building.Token;
         var story = Story.FromProject(project.Path);
         var options = ProjectSettings.Of(project.Path).Options(new CompilationOptions(), forTesting);
@@ -694,27 +665,12 @@ public sealed partial class MainWindow : Window
 
     private void ShowResult(BuildResult result, TimeSpan elapsed)
     {
-        foreach (var problem in result.Problems)
-        {
-            var at = problem.Location;
-            var where = at is null ? "" : $"{Path.GetFileName(at.File)}, line {at.Line}: ";
-            problems.Items.Add(new ListBoxItem
-            {
-                Content = new TextBlock { Text = where + problem.Message, TextWrapping = TextWrapping.Wrap },
-                Tag = at,
-            });
-        }
-        // A build can fail with no problem in the source, as when a tool cannot run: say what it said
-        if (!result.Succeeded && result.Problems.Count == 0)
-        {
-            var said = string.Join('\n', result.Output.Split('\n').TakeLast(12)).Trim();
-            problems.Items.Add(new ListBoxItem { Content = new TextBlock { Text = said, TextWrapping = TextWrapping.Wrap } });
-            showOutput.IsChecked = true;
-        }
         stage.Text = result.Succeeded
             ? $"Built in {elapsed.TotalSeconds:0.0} s"
             : result.Problems.Count > 0 ? $"{result.Problems.Count} problem(s)" : "The build failed";
-        if (File.Exists(Path.Combine(project!.Path, "Build", "Problems.html")))
+        // A build can fail with no problem in the source, as when a tool cannot run: the Results say what it said
+        if (!result.Succeeded && result.Problems.Count == 0) ShowFailure(result.Output);
+        else if (File.Exists(Path.Combine(project!.Path, "Build", "Problems.html")))
         {
             results.Navigate(server.Address("build", "Problems.html"));
             if (showPages.IsChecked == true) pages.SelectedIndex = 0;
@@ -722,7 +678,31 @@ public sealed partial class MainWindow : Window
         if (result.Succeeded) index.Navigate(server.Address("index", "Welcome.html"));
         // A build writes the extension pages anew
         extensions.Reload();
-        if (result.Problems.Count > 0) showOutput.IsChecked = true;
+    }
+
+    /// <summary>Shows in the Results the last lines a failed build wrote, opening the pages if they are closed.</summary>
+    private void ShowFailure(string output)
+    {
+        var said = string.Join('\n', output.Split('\n').TakeLast(12)).Trim();
+        if (said.Length == 0) said = "The build stopped without saying why.";
+        var html = "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>The build failed</title></head>\n" +
+                   "<body style=\"font-family: sans-serif; margin: 1.5em\">\n<h2>The build failed</h2>\n" +
+                   "<p>No problem was found in the source text, but a step of the build could not finish. It said:</p>\n" +
+                   $"<pre style=\"white-space: pre-wrap\">{System.Net.WebUtility.HtmlEncode(said)}</pre>\n</body></html>\n";
+        try
+        {
+            Directory.CreateDirectory(notes);
+            File.WriteAllText(Path.Combine(notes, "Failure.html"), html);
+            server.Mount("notes", notes);
+            results.Navigate(server.Address("notes", "Failure.html"));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            stage.Text = "The build failed: " + said.Split('\n')[^1];
+            return;
+        }
+        if (showPages.IsChecked != true) showPages.IsChecked = true;
+        pages.SelectedIndex = 0;
     }
 
     // Pages

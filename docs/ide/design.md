@@ -13,7 +13,7 @@ It is not a copy of the Inform apps. Their behavior is a guide to what writers e
 - **Avalonia 12** for the user interface: C# like the rest of Quiddity, the same on all three platforms, and able to be compiled ahead of time with NativeAOT.
 - **The toolchain runs in-process.** The IDE calls `Quiddity.Embedding` directly (`CompilationContext`, `PlaySession`, `TranscriptMatcher`), with no language server in between. It is the same API the NuGet package offers, so the IDE also exercises the public API.
 - **Inform's own pages are shown in the system's browser engine**, through Avalonia's `NativeWebView` (MIT): WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux. The Results, the Index, the manuals and extension pages are HTML with scripts, written by upstream for a browser, and they are shown unchanged.
-- **Everything else is native**: the source editor, problems, the story being played, the Skein, testing.
+- **Everything else is native**: the source editor, the story being played, the Skein, testing.
 
 ## Layout
 
@@ -24,7 +24,8 @@ There are no two facing pages. The window has panels, each of which can be close
 | Source (left) | The project's source files, by the headings that name them |
 | Editors (center) | Open source files, one tab each; the only panel that cannot be closed |
 | Pages (right) | Results, Index, Documentation, Story, Skein, Transcript, Tests and Extensions |
-| Problems (bottom) | A build's problems, each linked to its line: closed until a build has problems, and closed again with its × or the Problems button |
+
+A build's problems are shown in the Results, as the compiler writes them, each linked to its line; there is no separate list of them. A build that fails with no problem in the source, as when a tool cannot run, shows the last lines it wrote in the Results instead.
 
 Later questions: whether pages can move between panels or into windows of their own (a story beside the source and the Index below it, say); whether layouts are saved per project; and a focus mode with only the editor.
 
@@ -42,7 +43,7 @@ The IDE treats a project as a set of files from the start:
 
 - The Source panel lists `story.ni`, then each file a heading names, in order, with its heading (even if the file does not exist yet), then any other `.i7` file in the materials' Source folder.
 - Opening a named file that does not exist begins it with the heading it must open with.
-- Problems, Index links (`source:` links), and the Results page take you to the right file and line.
+- The `source:` links of the Results (a problem's line) and the Index take you to the right file and line.
 
 Still to design: following a `(see "...")` heading from the editor; a project outline spanning every file (the headings tree as the compiler assembles it); renaming or splitting a chapter out into a file; checking the IE-0003 rules as you type; and search across all of a project's files.
 
