@@ -62,7 +62,8 @@ public sealed partial class MainWindow : Window
     private readonly ListBox problems = new();
     private readonly ToggleButton showFiles = Toggle("Files");
     private readonly ToggleButton showPages = Toggle("Pages");
-    private readonly ToggleButton showOutput = Toggle("Output");
+    // Closed until a build has problems to show
+    private readonly ToggleButton showOutput = Toggle("Problems", shown: false);
     private readonly Button build = new() { Content = "Build" };
     private readonly Button play = new() { Content = "Play" };
     private readonly Button release = new() { Content = "Release" };
@@ -129,7 +130,8 @@ public sealed partial class MainWindow : Window
             Margin = new Thickness(6),
             Children = { openProject, build, play, release, cancel, progress, stage },
         };
-        var showSettings = new Button { Content = "Settings..." };
+        var showSettings = new Button { Content = "Editor Settings..." };
+        ToolTip.SetTip(showSettings, "The editor's font and size, and the size of the pages");
         showSettings.Click += (_, _) => ShowSettings();
         var projectSettings = new Button { Content = "Project Settings..." };
         ToolTip.SetTip(projectSettings, "The project's story format, its release as a Blorb, and whether its random numbers are predictable");
@@ -225,7 +227,7 @@ public sealed partial class MainWindow : Window
         for (var i = 0; i < views.Length; i++) views[i].IsVisible = i == pages.SelectedIndex;
     }
 
-    private static ToggleButton Toggle(string text) => new() { Content = text, IsChecked = true };
+    private static ToggleButton Toggle(string text, bool shown = true) => new() { Content = text, IsChecked = shown };
 
     // The layout
 
@@ -296,7 +298,12 @@ public sealed partial class MainWindow : Window
     {
         if (outputPanel is not null) return outputPanel;
         outputPanel = new DockPanel();
-        var heading = new TextBlock { Text = "Problems", FontWeight = FontWeight.SemiBold, Margin = new Thickness(8, 6) };
+        var title = new TextBlock { Text = "Problems", FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        var close = new Button { Content = "\u00D7", Padding = new Thickness(8, 0), FontSize = 16, Background = Brushes.Transparent };
+        ToolTip.SetTip(close, "Close the Problems pane (a build with problems opens it again)");
+        close.Click += (_, _) => showOutput.IsChecked = false;
+        DockPanel.SetDock(close, Dock.Right);
+        var heading = new DockPanel { Margin = new Thickness(8, 4), Children = { close, title } };
         DockPanel.SetDock(heading, Dock.Top);
         outputPanel.Children.Add(heading);
         outputPanel.Children.Add(problems);
