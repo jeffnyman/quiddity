@@ -127,8 +127,11 @@ public sealed partial class MainWindow : Window
         };
         var showSettings = new Button { Content = "Settings..." };
         showSettings.Click += (_, _) => ShowSettings();
+        var projectSettings = new Button { Content = "Project Settings..." };
+        ToolTip.SetTip(projectSettings, "The project's story format, and whether its random numbers are predictable");
+        projectSettings.Click += async (_, _) => await ChangeProjectSettingsAsync();
         var panels = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(6) };
-        panels.Children.AddRange([showFiles, showPages, showOutput, showSettings]);
+        panels.Children.AddRange([showFiles, showPages, showOutput, projectSettings, showSettings]);
         var top = new DockPanel();
         DockPanel.SetDock(panels, Dock.Right);
         top.Children.Add(panels);
@@ -424,6 +427,19 @@ public sealed partial class MainWindow : Window
     }
 
     // Settings
+
+    /// <summary>Changes the project's own settings, in its Settings.plist, which the next build follows.</summary>
+    private async Task ChangeProjectSettingsAsync()
+    {
+        if (project is null)
+        {
+            stage.Text = "Open a project to change its settings.";
+            return;
+        }
+        if (await new ProjectSettingsWindow(project.Path) { Icon = Icon }.ShowDialog<ProjectSettings?>(this) is { } saved)
+            stage.Text = $"Saved: the next build makes a {(saved.Format == StoryFormat.ZMachine ? "Z-machine" : "Glulx")} story" +
+                         (saved.PredictableRandom ? ", with predictable random numbers." : ".");
+    }
 
     private void ShowSettings()
     {

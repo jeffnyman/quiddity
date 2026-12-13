@@ -141,6 +141,42 @@ public sealed class LanguageServerTests : IDisposable
     }
 
     [Fact]
+    public void WritesTheSettingsOfAProject()
+    {
+        // A project with none is given a file, which reads back as written
+        var project = MakeProject(Fixed, ZMachineSettings);
+        var file = Path.Combine(project, "Settings.plist");
+        File.Delete(file);
+        new ProjectSettings(StoryFormat.ZMachine, false, true).Save(project);
+        Assert.Equal(new ProjectSettings(StoryFormat.ZMachine, false, true), ProjectSettings.Of(project));
+        Assert.Equal(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+            "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n" +
+            "<plist version=\"1.0\">\n<dict>\n\t<key>IFOutputSettings</key>\n\t<dict>\n" +
+            "\t\t<key>IFSettingCreateBlorb</key>\n\t\t<false/>\n" +
+            "\t\t<key>IFSettingNobbleRng</key>\n\t\t<true/>\n" +
+            "\t\t<key>IFSettingZCodeVersion</key>\n\t\t<integer>8</integer>\n" +
+            "\t</dict>\n</dict>\n</plist>\n", File.ReadAllText(file));
+
+        // Settings already there are changed where they are, and the rest of the file is kept
+        var kept = ZMachineSettings.Replace("<dict>\n\t<key>IFOutputSettings</key>",
+            "<dict>\n\t<key>IFCompilerSettings</key>\n\t<dict>\n\t\t<key>IFSettingNaturalInform</key>\n\t\t<true/>\n\t</dict>\n\t<key>IFOutputSettings</key>",
+            StringComparison.Ordinal);
+        Assert.NotEqual(ZMachineSettings, kept);
+        File.WriteAllText(file, kept);
+        new ProjectSettings(StoryFormat.Glulx, true, false).Save(project);
+        Assert.Equal(new ProjectSettings(StoryFormat.Glulx, true, false), ProjectSettings.Of(project));
+        Assert.Equal(kept.Replace("<integer>8</integer>", "<integer>256</integer>", StringComparison.Ordinal)
+            .Replace("<false/>", "<true/>", StringComparison.Ordinal)
+            .Replace("IFSettingNobbleRng</key>\n\t\t<true/>", "IFSettingNobbleRng</key>\n\t\t<false/>", StringComparison.Ordinal),
+            File.ReadAllText(file));
+
+        // A format not given is left as the file has it, or out of it
+        new ProjectSettings(null, true, true).Save(project);
+        Assert.Equal(StoryFormat.Glulx, ProjectSettings.Of(project).Format);
+    }
+
+    [Fact]
     public void BuildsAProjectInTheFormatOfItsSettings()
     {
         var project = MakeProject(Fixed, ZMachineSettings);
