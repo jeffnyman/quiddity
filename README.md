@@ -26,6 +26,38 @@ Ephemeris (`src/Quiddity.Ephemeris`), Quiddity's own interpreter, is under way, 
 
 The matcher of intest, Inform's test runner, is ported too (`src/Quiddity.Intest`): it compares a test's transcript with its blessed one turn by turn, and shows the words that changed, as intest does. Judged by it, every playthrough of the corpus matches its blessed transcript; on all 2,190 comparisons of its own corpus, it reports exactly what intest reports.
 
+## Cosm, the IDE
+
+Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7, an Avalonia application which runs the whole toolchain in its own process: it edits a project's source (including headings kept in files of their own), builds and releases it, shows the Results, the Index and the manuals, plays the story with Ephemeris, keeps its Skein and Transcript, runs its tests, and manages, opens and begins extensions. Its panels can be closed, resized and placed as the author likes. It is a prototype, checked on Windows and on Linux; [docs/cosm/design.md](docs/cosm/design.md) describes it. To run it from a clone:
+
+```sh
+dotnet run --project src/Quiddity.Cosm -- path/to/Story.inform
+```
+
+Click a picture to see it full size.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-overview.png"><img src="assets/screenshots/thumbs/cosm-overview.png" alt="The source, with a heading kept in a file of its own, the project's extensions, and a build's Results"></a><br>The source, with a heading kept in a file of its own, the project's extensions, and a build's Results</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-story.png"><img src="assets/screenshots/thumbs/cosm-story.png" alt="Playing the story, pictures and all, in the Story tab"></a><br>Playing the story, pictures and all, in the Story tab</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-skein.png"><img src="assets/screenshots/thumbs/cosm-skein.png" alt="The Skein: every thread played, colored by whether it does as blessed"></a><br>The Skein: every thread played, colored by whether it does as blessed</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-transcript.png"><img src="assets/screenshots/thumbs/cosm-transcript.png" alt="The Transcript: what the story says now beside what was blessed, the changed words marked"></a><br>The Transcript: what the story says now beside what was blessed, the changed words marked</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-tests.png"><img src="assets/screenshots/thumbs/cosm-tests.png" alt="Tests: each Test ... with script run and compared with what is expected"></a><br>Tests: each <code>Test ... with</code> script run and compared with what is expected</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-extensions.png"><img src="assets/screenshots/thumbs/cosm-extensions.png" alt="Extensions: the project's and Inform's own, a built-in one open read only, and the extension pages"></a><br>Extensions: the project's and Inform's own, a built-in one open read only, and the extension pages</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-index.png"><img src="assets/screenshots/thumbs/cosm-index.png" alt="The Index, as the compiler writes it"></a><br>The Index, as the compiler writes it</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-documentation.png"><img src="assets/screenshots/thumbs/cosm-documentation.png" alt="The manuals, Writing with Inform and The Recipe Book"></a><br>The manuals, <i>Writing with Inform</i> and <i>The Recipe Book</i></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-layout.png"><img src="assets/screenshots/thumbs/cosm-layout.png" alt="Another layout: the source list on the right, the editor above the pages"></a><br>Another layout: the source list on the right, the editor above the pages</td>
+  </tr>
+</table>
+
 ## Using the Tools
 
 Each upstream tool has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take upstream's command-line options. `quiddity-inbuild` runs the whole chain, from source text to story file or release, calling the other tools within the one process.
