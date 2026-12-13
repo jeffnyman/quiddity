@@ -42,6 +42,28 @@ public sealed class IdeSettings
     /// <summary>Whether the pages come before the editors (to their left, or above them), rather than after.</summary>
     public bool PagesFirst { get; set; }
 
+    /// <summary>
+    /// Whether builds also use extensions from the legacy extensions area (<see cref="LegacyExtensionsFolder"/>),
+    /// the shared folder Inform apps before 10.1 installed extensions into. The IDE never installs there.
+    /// </summary>
+    public bool UseLegacyExtensions { get; set; }
+
+    /// <summary>
+    /// The legacy extensions area, where the Inform apps kept it: <c>Documents\Inform</c> on
+    /// Windows, <c>~/Library/Inform</c> on macOS, <c>~/Inform</c> on Linux. Its extensions are in
+    /// its <c>Extensions</c> folder, by author.
+    /// </summary>
+    public static string LegacyExtensionsFolder
+    {
+        get
+        {
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (OperatingSystem.IsWindows()) return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Inform");
+            if (OperatingSystem.IsMacOS()) return Path.Combine(home, "Library", "Inform");
+            return Path.Combine(home, "Inform");
+        }
+    }
+
     /// <summary>Where the panels go, to tell when it changes.</summary>
     [JsonIgnore]
     public (bool SourceOnRight, bool Stacked, bool PagesFirst) Layout => (SourceOnRight, Stacked, PagesFirst);

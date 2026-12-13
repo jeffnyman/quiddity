@@ -8,7 +8,8 @@ namespace Quiddity.Ide;
 /// <param name="Path">The file's full path.</param>
 /// <param name="Name">How the file is shown: <c>story.ni</c>, or its path within the materials' Source folder.</param>
 /// <param name="Heading">The heading whose text the file holds, for a file a heading names (<c>Chapter 7 - Into the Woods</c>).</param>
-public sealed record SourceFile(string Path, string Name, string? Heading)
+/// <param name="ReadOnly">Whether the file is shown but not edited, as a built-in extension is.</param>
+public sealed record SourceFile(string Path, string Name, string? Heading, bool ReadOnly = false)
 {
     public bool Exists => File.Exists(Path);
 }

@@ -31,7 +31,8 @@ public sealed partial class MainWindow : Window
 {
     private readonly PageServer server = new();
     private readonly Grid body = new();
-    private readonly ListBox files = new();
+    private readonly ListBox files = new() { MaxHeight = 280 };
+    private readonly TreeView extensionTree = new();
     private readonly TabControl editors = new();
     /// <summary>The tabs of the pages; each page's view is in <see cref="pageViews"/>.</summary>
     private readonly TabStrip pages = new();
@@ -71,6 +72,7 @@ public sealed partial class MainWindow : Window
     private readonly IdeSettings settings = IdeSettings.Load();
     private SettingsWindow? settingsWindow;
     private (bool, bool, bool) arranged;
+    private bool usingLegacy;
     private InformGrammars grammars;
     private InformProject? project;
     private string lastOutput = "";
@@ -107,7 +109,8 @@ public sealed partial class MainWindow : Window
             file => Open(new SourceFile(file, Path.GetFileName(file), null)), say => stage.Text = say);
         tests.RunningChanged += ShowRunning;
         extensions = new ExtensionsPane(server, this, () => building is not null, () => BuildAsync(),
-            (file, line) => GoTo(file, line), say => stage.Text = say);
+            (file, line) => GoTo(file, line), say => stage.Text = say, BaseOptions);
+        extensions.ExtensionsChanged += RefreshExtensions;
 
         var openProject = new Button { Content = "Open Project..." };
         openProject.Click += async (_, _) => await ChooseProjectAsync();
@@ -146,6 +149,10 @@ public sealed partial class MainWindow : Window
         files.SelectionChanged += (_, _) =>
         {
             if (files.SelectedItem is ListBoxItem { Tag: SourceFile file }) Open(file);
+        };
+        extensionTree.SelectionChanged += (_, _) =>
+        {
+            if (extensionTree.SelectedItem is TreeViewItem { Tag: SourceFile file }) Open(file);
         };
         pages.Items.Add(new TabStripItem { Content = "Results" });
         pages.Items.Add(new TabStripItem { Content = "Index" });
@@ -187,6 +194,7 @@ public sealed partial class MainWindow : Window
         root.Children.Add(body);
         Content = root;
         arranged = settings.Layout;
+        usingLegacy = settings.UseLegacyExtensions;
         Arrange();
 
         ActualThemeVariantChanged += (_, _) => Recolor();
@@ -267,7 +275,7 @@ public sealed partial class MainWindow : Window
         else columns.AddRange(main.Select(panel => (new[] { panel }, new GridLength(1, GridUnitType.Star))));
         if (showFiles.IsChecked == true)
         {
-            var source = (new[] { Framed("Source", files) }, new GridLength(220));
+            var source = (new[] { SourcePanel() }, new GridLength(240));
             if (settings.SourceOnRight) columns.Add(source);
             else columns.Insert(0, source);
         }
@@ -301,17 +309,26 @@ public sealed partial class MainWindow : Window
         body.Children.Add(control);
     }
 
-    private Border? framedFiles;
+    private Border? sourcePanel;
 
-    private Control Framed(string title, Control content)
+    /// <summary>The project's source files, and below them the extensions its builds can find.</summary>
+    private Control SourcePanel()
     {
-        if (framedFiles is not null) return framedFiles;
-        var panel = new DockPanel();
-        var heading = new TextBlock { Text = title, FontWeight = FontWeight.SemiBold, Margin = new Thickness(8, 6) };
-        DockPanel.SetDock(heading, Dock.Top);
-        panel.Children.Add(heading);
-        panel.Children.Add(content);
-        return framedFiles = new Border { Child = panel };
+        if (sourcePanel is not null) return sourcePanel;
+        var panel = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,*") };
+        Control[] rows =
+        [
+            new TextBlock { Text = "Source", FontWeight = FontWeight.SemiBold, Margin = new Thickness(8, 6) },
+            files,
+            new TextBlock { Text = "Extensions", FontWeight = FontWeight.SemiBold, Margin = new Thickness(8, 12, 8, 6) },
+            extensionTree,
+        ];
+        for (var i = 0; i < rows.Length; i++)
+        {
+            Grid.SetRow(rows[i], i);
+            panel.Children.Add(rows[i]);
+        }
+        return sourcePanel = new Border { Child = panel };
     }
 
     // Projects and files
@@ -340,6 +357,7 @@ public sealed partial class MainWindow : Window
         server.Mount("index", loaded.IndexFolder);
         server.Mount("build", Path.Combine(loaded.Path, "Build"));
         RefreshFiles();
+        RefreshExtensions();
         skein.Load(loaded.Path);
         tests.Refresh();
         extensions.Load(loaded.Path);
@@ -359,6 +377,58 @@ public sealed partial class MainWindow : Window
                 label.Children.Add(new TextBlock { Text = file.Heading, FontSize = 11, Opacity = 0.7, TextTrimming = TextTrimming.CharacterEllipsis });
             files.Items.Add(new ListBoxItem { Content = label, Tag = file });
         }
+    }
+
+    /// <summary>
+    /// Lists the extensions a build of the project can find, where it finds them: the project's
+    /// own (in its materials), those of the legacy extensions area if the settings use it, and
+    /// Inform's built-in ones, which are shown but not edited. An extension written as a folder
+    /// lists the files of its source.
+    /// </summary>
+    private void RefreshExtensions()
+    {
+        if (project is null) return;
+        var places = new List<(string Heading, IReadOnlyList<Extension> Found, bool Expanded)>
+        {
+            ("In this project", ExtensionFiles.In(project.Materials, ExtensionPlace.Project), true),
+        };
+        if (settings.UseLegacyExtensions)
+            places.Add(("Legacy extensions area", ExtensionFiles.In(IdeSettings.LegacyExtensionsFolder, ExtensionPlace.Legacy), false));
+        places.Add(("Built in (read only)", ExtensionFiles.In(ExtensionFiles.BuiltInNest, ExtensionPlace.BuiltIn), false));
+        var expanded = extensionTree.Items.OfType<TreeViewItem>().Where(i => i.IsExpanded).Select(i => i.Header as string).ToHashSet();
+        extensionTree.Items.Clear();
+        foreach (var (heading, found, open) in places)
+        {
+            var place = new TreeViewItem { Header = heading, IsExpanded = expanded.Count > 0 ? expanded.Contains(heading) : open };
+            if (found.Count == 0) place.Items.Add(new TreeViewItem { Header = new TextBlock { Text = "None", FontStyle = FontStyle.Italic, Opacity = 0.7 } });
+            foreach (var extension in found)
+            {
+                var label = new StackPanel { Spacing = 0 };
+                label.Children.Add(new TextBlock { Text = extension.Title, TextTrimming = TextTrimming.CharacterEllipsis });
+                label.Children.Add(new TextBlock { Text = "by " + extension.Author, FontSize = 11, Opacity = 0.7, TextTrimming = TextTrimming.CharacterEllipsis });
+                var item = new TreeViewItem { Header = label };
+                ToolTip.SetTip(item, extension.Path);
+                // An extension of one file opens as it is; one written as a folder, file by file
+                if (extension.Path.EndsWith(".i7x", StringComparison.OrdinalIgnoreCase)) item.Tag = extension.Files[0];
+                else
+                {
+                    foreach (var file in extension.Files)
+                        item.Items.Add(new TreeViewItem { Header = Path.GetFileName(file.Path), Tag = file });
+                }
+                place.Items.Add(item);
+            }
+            extensionTree.Items.Add(place);
+        }
+    }
+
+    /// <summary>The options every run of the toolchain starts from: the legacy extensions area, if the settings use it.</summary>
+    private CompilationOptions BaseOptions()
+    {
+        var legacy = IdeSettings.LegacyExtensionsFolder;
+        return new CompilationOptions
+        {
+            LegacyExtensionsDirectory = settings.UseLegacyExtensions && Directory.Exists(legacy) ? legacy : null,
+        };
     }
 
     /// <summary>
@@ -382,6 +452,7 @@ public sealed partial class MainWindow : Window
             FontSize = settings.EditorFontSize,
             FontFamily = new FontFamily(settings.EditorFont),
             Padding = new Thickness(4),
+            IsReadOnly = file.ReadOnly,
         };
         editor.Options.IndentationSize = 4;
         editor.Options.ConvertTabsToSpaces = false;
@@ -432,7 +503,7 @@ public sealed partial class MainWindow : Window
         if (project is null) return;
         var path = project.Resolve(file);
         var source = project.SourceFiles().FirstOrDefault(f => string.Equals(f.Path, path, StringComparison.OrdinalIgnoreCase))
-                     ?? new SourceFile(path, Path.GetFileName(path), null);
+                     ?? new SourceFile(path, Path.GetFileName(path), null, ExtensionFiles.IsBuiltIn(path));
         var o = Open(source);
         var at = Math.Clamp(line, 1, o.Editor.Document.LineCount);
         o.Editor.TextArea.Caret.Line = at;
@@ -472,6 +543,11 @@ public sealed partial class MainWindow : Window
     private void ApplySettings()
     {
         settings.Tidy();
+        if (settings.UseLegacyExtensions != usingLegacy)
+        {
+            usingLegacy = settings.UseLegacyExtensions;
+            RefreshExtensions();
+        }
         if (settings.Layout != arranged)
         {
             arranged = settings.Layout;
@@ -542,7 +618,7 @@ public sealed partial class MainWindow : Window
         progress.Value = 0;
         var token = building.Token;
         var story = Story.FromProject(project.Path);
-        var options = ProjectSettings.Of(project.Path).Options(new CompilationOptions(), forTesting);
+        var options = ProjectSettings.Of(project.Path).Options(BaseOptions(), forTesting);
         if (forRelease) options = options with { Release = true, AdditionalArguments = [.. options.AdditionalArguments.Where(a => a != "-rng")] };
         var reporter = new Progress<CompilationProgress>(p =>
         {
@@ -715,6 +791,7 @@ public sealed partial class MainWindow : Window
         if (result.Succeeded) index.Navigate(server.Address("index", "Welcome.html"));
         // A build writes the extension pages anew
         extensions.Reload();
+        RefreshExtensions();
     }
 
     /// <summary>Shows in the Results the last lines a failed build wrote, opening the pages if they are closed.</summary>
@@ -950,7 +1027,7 @@ public sealed partial class MainWindow : Window
         public void Saved(bool saved)
         {
             Dirty = !saved;
-            Tab.Header = File.Name + (Dirty ? " •" : "");
+            Tab.Header = File.Name + (File.ReadOnly ? " (read only)" : "") + (Dirty ? " •" : "");
         }
 
         public void Install(InformGrammars grammars)

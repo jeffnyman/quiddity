@@ -36,6 +36,10 @@ public sealed partial class ExtensionsPane : DockPanel, IDisposable
     private string? project;
     private string? shownReport;
     private bool working;
+    private readonly Func<CompilationOptions> baseOptions;
+
+    /// <summary>Raised when an extension has been installed, uninstalled or modernised.</summary>
+    public event Action? ExtensionsChanged;
 
     /// <param name="server">The server of the IDE's pages, on which the extension pages are mounted as <c>extensions</c>, and the reports as <c>reports</c>.</param>
     /// <param name="owner">The window its dialogs belong to.</param>
@@ -43,9 +47,11 @@ public sealed partial class ExtensionsPane : DockPanel, IDisposable
     /// <param name="build">Builds the project; true if it built.</param>
     /// <param name="showSource">Shows a line of a file.</param>
     /// <param name="say">Says how something went, in a line of the IDE's status.</param>
+    /// <param name="baseOptions">The options every run starts from, as the IDE's settings make them.</param>
     public ExtensionsPane(PageServer server, Window owner, Func<bool> isBuilding, Func<Task<bool>> build,
-        Action<string, int> showSource, Action<string> say)
+        Action<string, int> showSource, Action<string> say, Func<CompilationOptions> baseOptions)
     {
+        this.baseOptions = baseOptions;
         this.server = server;
         this.owner = owner;
         this.isBuilding = isBuilding;
@@ -314,7 +320,7 @@ public sealed partial class ExtensionsPane : DockPanel, IDisposable
         var folder = project;
         try
         {
-            var context = new CompilationContext(ProjectSettings.Of(folder).Options(new CompilationOptions
+            var context = new CompilationContext(ProjectSettings.Of(folder).Options(baseOptions() with
             {
                 WorkingDirectory = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(folder)),
             }));
@@ -326,6 +332,7 @@ public sealed partial class ExtensionsPane : DockPanel, IDisposable
                 _ => context.ModerniseExtension(story, extension, confirmed),
             });
             if (result.Report is not null) ShowReport(result.Report, confirmed ? null : action, confirmed ? null : extension);
+            if (confirmed && result.Succeeded) ExtensionsChanged?.Invoke();
             else if (!result.Succeeded) say($"Quiddity could not {action} the extension: " + Tail(result.Output, "inbuild failed"));
         }
         catch (Exception e) when (e is IOException or InvalidOperationException or UnauthorizedAccessException or ArgumentException)
@@ -366,7 +373,7 @@ public sealed partial class ExtensionsPane : DockPanel, IDisposable
         try
         {
             var folder = project;
-            var context = new CompilationContext(ProjectSettings.Of(folder).Options(new CompilationOptions
+            var context = new CompilationContext(ProjectSettings.Of(folder).Options(baseOptions() with
             {
                 WorkingDirectory = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(folder)),
             }));
