@@ -15,7 +15,9 @@ namespace Quiddity.Ide;
 ///
 /// The pages refer to their images through the Inform apps' own scheme
 /// (<c>inform:/doc_images/...</c>), which no browser engine can be taught to load here, so
-/// each page is rewritten as it is served to find them on this server; and a small script is
+/// each page is rewritten as it is served to find them on this server, as are the pictures some
+/// pages link as local files (<c>file://...</c>, as inblorb's report on a release shows its
+/// cover), which a page served over HTTP cannot load; and a small script is
 /// put ahead of the page's own, giving them the apps' <c>window.Project</c>, whose calls (such
 /// as <c>pasteCode</c>, behind the manuals' paste buttons) come back to the IDE as messages.
 /// Every address begins with a secret, so that no other program on the machine can read
@@ -132,6 +134,15 @@ public sealed partial class PageServer : IDisposable
         var prefix = "/" + secret + "/";
         if (!path.StartsWith(prefix, StringComparison.Ordinal)) return NotFound();
         var rest = Uri.UnescapeDataString(path[prefix.Length..]);
+        // A picture a page links as a local file, and nothing else
+        if (rest.StartsWith(LocalPicture, StringComparison.Ordinal))
+        {
+            var picture = rest[LocalPicture.Length..];
+            var kind = Path.GetExtension(picture).ToLowerInvariant();
+            return kind is ".jpg" or ".jpeg" or ".png" or ".gif" && Path.IsPathFullyQualified(picture) && File.Exists(picture)
+                ? (HttpStatusCode.OK, ContentType(kind), File.ReadAllBytes(picture))
+                : NotFound();
+        }
         var slash = rest.IndexOf('/', StringComparison.Ordinal);
         if (slash < 0) return NotFound();
         string? root;
@@ -153,6 +164,13 @@ public sealed partial class PageServer : IDisposable
     private string Rewrite(string html, bool zoom)
     {
         html = ImageReference().Replace(html, m => m.Groups[1].Value + "/" + secret + "/imagery/" + m.Groups[2].Value + "/");
+        html = LocalPictureReference().Replace(html, m =>
+        {
+            // file:///C:/... names a drive on Windows, file:///home/... a folder elsewhere
+            var local = Uri.UnescapeDataString(m.Groups[2].Value);
+            if (local.Length > 2 && local[0] == '/' && local[2] == ':') local = local[1..];
+            return m.Groups[1].Value + "/" + secret + "/" + LocalPicture + Uri.EscapeDataString(local);
+        });
         var head = HeadTag().Match(html);
         var at = head.Success ? head.Index + head.Length : 0;
         // The play pane sizes its text itself, and measures it: zoom would upset its measures
@@ -179,6 +197,12 @@ public sealed partial class PageServer : IDisposable
 
     [GeneratedRegex("""(["'=(])inform:/(doc_images|map_icons|scene_icons|bg_images|outcome_images)/""", RegexOptions.CultureInvariant)]
     private static partial Regex ImageReference();
+
+    // Served under a name no mount can have, as mounts are single words
+    private const string LocalPicture = "local picture/";
+
+    [GeneratedRegex("""(["'=(])file://((?:/?[A-Za-z]:)?/[^"'\s>)]+?\.(?:jpe?g|png|gif))(?=["'\s>)])""", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+    private static partial Regex LocalPictureReference();
 
     [GeneratedRegex("<head[^>]*>", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex HeadTag();

@@ -9,15 +9,16 @@ namespace Quiddity.Ide;
 
 /// <summary>
 /// Changes a project's settings, those the Inform apps keep in its <c>Settings.plist</c> and
-/// builds follow: the story format, and whether the story's random numbers are predictable.
-/// Closes with the settings saved, or with null if cancelled or they could not be saved.
-/// The file's other settings (whether a release is bound into a Blorb, and any the apps keep)
-/// are left as they are.
+/// builds follow: the story format, whether a release is bound into a Blorb, and whether the
+/// story's random numbers are predictable. Closes with the settings saved, or with null if
+/// cancelled or they could not be saved. The file's other settings, which the apps keep, are
+/// left as they are.
 /// </summary>
 public sealed class ProjectSettingsWindow : Window
 {
     private readonly RadioButton glulx = new() { Content = "Glulx (.ulx): the default, for larger stories", GroupName = "format" };
     private readonly RadioButton zMachine = new() { Content = "Z-machine version 8 (.z8): smaller stories, for older interpreters", GroupName = "format" };
+    private readonly CheckBox blorb = new() { Content = "Bind up into a Blorb file on release" };
     private readonly CheckBox predictable = new() { Content = "Make random numbers predictable, as for testing" };
     private readonly TextBlock failed = new() { Foreground = Brushes.IndianRed, TextWrapping = TextWrapping.Wrap, MaxWidth = 480, IsVisible = false };
 
@@ -29,6 +30,7 @@ public sealed class ProjectSettingsWindow : Window
         CanResize = false;
         var settings = ProjectSettings.Of(project);
         (settings.Format == StoryFormat.ZMachine ? zMachine : glulx).IsChecked = true;
+        blorb.IsChecked = settings.CreateBlorb;
         predictable.IsChecked = settings.PredictableRandom;
 
         var save = new Button { Content = "Save", IsDefault = true };
@@ -38,6 +40,7 @@ public sealed class ProjectSettingsWindow : Window
             var changed = settings with
             {
                 Format = zMachine.IsChecked == true ? StoryFormat.ZMachine : StoryFormat.Glulx,
+                CreateBlorb = blorb.IsChecked == true,
                 PredictableRandom = predictable.IsChecked == true,
             };
             try
@@ -62,12 +65,14 @@ public sealed class ProjectSettingsWindow : Window
                 new TextBlock { Text = "Story format", FontWeight = FontWeight.SemiBold },
                 glulx,
                 zMachine,
+                new TextBlock { Text = "Release", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) },
+                blorb,
                 new TextBlock { Text = "Testing", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) },
                 predictable,
                 new TextBlock
                 {
                     Text = "Kept in the project's Settings.plist, as the Inform apps keep them; the next build follows them. " +
-                           "Tests are always built with predictable random numbers.",
+                           "Tests are always built with predictable random numbers, and releases never are.",
                     TextWrapping = TextWrapping.Wrap,
                     MaxWidth = 480,
                     Opacity = 0.75,

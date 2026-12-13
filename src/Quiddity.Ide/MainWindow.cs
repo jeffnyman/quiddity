@@ -65,12 +65,14 @@ public sealed partial class MainWindow : Window
     private readonly ToggleButton showOutput = Toggle("Output");
     private readonly Button build = new() { Content = "Build" };
     private readonly Button play = new() { Content = "Play" };
+    private readonly Button release = new() { Content = "Release" };
     private readonly Button cancel = new() { Content = "Cancel", IsEnabled = false };
     private readonly List<OpenFile> open = [];
     private readonly IdeSettings settings = IdeSettings.Load();
     private SettingsWindow? settingsWindow;
     private InformGrammars grammars;
     private InformProject? project;
+    private string lastOutput = "";
     private CancellationTokenSource? building;
     private string? manualsFolder;
     private bool manualsShown;
@@ -110,6 +112,8 @@ public sealed partial class MainWindow : Window
         openProject.Click += async (_, _) => await ChooseProjectAsync();
         build.Click += async (_, _) => await BuildAsync();
         play.Click += async (_, _) => await PlayAsync();
+        ToolTip.SetTip(release, "Build the story for release, as its Settings.plist and release instructions ask");
+        release.Click += async (_, _) => await ReleaseAsync();
         cancel.Click += (_, _) =>
         {
             if (building is not null) building.Cancel();
@@ -123,12 +127,12 @@ public sealed partial class MainWindow : Window
             Orientation = Orientation.Horizontal,
             Spacing = 6,
             Margin = new Thickness(6),
-            Children = { openProject, build, play, cancel, progress, stage },
+            Children = { openProject, build, play, release, cancel, progress, stage },
         };
         var showSettings = new Button { Content = "Settings..." };
         showSettings.Click += (_, _) => ShowSettings();
         var projectSettings = new Button { Content = "Project Settings..." };
-        ToolTip.SetTip(projectSettings, "The project's story format, and whether its random numbers are predictable");
+        ToolTip.SetTip(projectSettings, "The project's story format, its release as a Blorb, and whether its random numbers are predictable");
         projectSettings.Click += async (_, _) => await ChangeProjectSettingsAsync();
         var panels = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(6) };
         panels.Children.AddRange([showFiles, showPages, showOutput, projectSettings, showSettings]);
@@ -505,13 +509,18 @@ public sealed partial class MainWindow : Window
     /// the build succeeded.
     /// </summary>
     /// <param name="forTesting">Whether the build is for testing, with predictable random numbers whatever the project asks.</param>
-    private async Task<bool> BuildAsync(bool forTesting = false)
+    /// <param name="forRelease">
+    /// Whether the build is a release, which binds the story into a Blorb with the project's
+    /// release materials and never has predictable random numbers, as the apps release.
+    /// </param>
+    private async Task<bool> BuildAsync(bool forTesting = false, bool forRelease = false)
     {
         if (project is null || building is not null) return false;
         SaveAll();
         building = new CancellationTokenSource();
         build.IsEnabled = false;
         play.IsEnabled = false;
+        release.IsEnabled = false;
         cancel.IsEnabled = true;
         progress.IsVisible = true;
         progress.Value = 0;
@@ -519,6 +528,7 @@ public sealed partial class MainWindow : Window
         var token = building.Token;
         var story = Story.FromProject(project.Path);
         var options = ProjectSettings.Of(project.Path).Options(new CompilationOptions(), forTesting);
+        if (forRelease) options = options with { Release = true, AdditionalArguments = [.. options.AdditionalArguments.Where(a => a != "-rng")] };
         var reporter = new Progress<CompilationProgress>(p =>
         {
             stage.Text = p.Stage;
@@ -528,6 +538,7 @@ public sealed partial class MainWindow : Window
         try
         {
             var result = await Task.Run(() => new CompilationContext(options).Build(story, reporter, token), token);
+            lastOutput = result.Output;
             ShowResult(result, clock.Elapsed);
             return result.Succeeded;
         }
@@ -545,11 +556,74 @@ public sealed partial class MainWindow : Window
             building = null;
             build.IsEnabled = true;
             play.IsEnabled = true;
+            release.IsEnabled = true;
             cancel.IsEnabled = player.IsRunning || skein.IsPlayingAll || tests.IsRunning;
             progress.IsVisible = false;
         }
         return false;
     }
+
+    // Releasing
+
+    /// <summary>
+    /// Releases the project as the Inform apps do. Bound into a Blorb (as its Settings.plist
+    /// asks unless it says otherwise), the release is copied where inblorb says, into the
+    /// project's <c>.materials/Release</c> folder with any website or other materials its
+    /// release instructions ask for, or else saved where the author chooses; and inblorb's
+    /// report of it is shown. Not bound into a Blorb, the story file alone is saved where the
+    /// author chooses (the build binds a Blorb all the same, as Quiddity's builds do).
+    /// </summary>
+    private async Task ReleaseAsync()
+    {
+        if (project is null || building is not null) return;
+        var settings = ProjectSettings.Of(project.Path);
+        if (!await BuildAsync(forRelease: true)) return;
+        var z = (settings.Format ?? new CompilationOptions().Format) == StoryFormat.ZMachine;
+        var built = Path.Combine(project.Path, "Build");
+        if (File.Exists(Path.Combine(built, "StatusCblorb.html")))
+        {
+            results.Navigate(server.Address("build", "StatusCblorb.html"));
+            if (showPages.IsChecked != true) showPages.IsChecked = true;
+            pages.SelectedIndex = 0;
+        }
+        if (settings.CreateBlorb && CopiedTo(lastOutput, Path.GetDirectoryName(project.Path)!) is { } copied && File.Exists(copied))
+        {
+            stage.Text = "Released as " + Path.GetRelativePath(Path.GetDirectoryName(project.Path)!, copied).Replace('\\', '/');
+            return;
+        }
+        var made = Path.Combine(built, "output." + (settings.CreateBlorb ? (z ? "zblorb" : "gblorb") : (z ? "z8" : "ulx")));
+        var extension = Path.GetExtension(made)[1..];
+        var saveAt = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = "Save the story for release",
+            SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(
+                Directory.Exists(Path.ChangeExtension(project.Path, ".materials")) ? Path.ChangeExtension(project.Path, ".materials") : Path.GetDirectoryName(project.Path)!),
+            SuggestedFileName = project.Name + "." + extension,
+            DefaultExtension = extension,
+            FileTypeChoices = [new FilePickerFileType((settings.CreateBlorb ? "Blorb" : z ? "Z-machine" : "Glulx") + " story") { Patterns = ["*." + extension] }],
+        });
+        if (saveAt?.TryGetLocalPath() is not { } path)
+        {
+            stage.Text = "Released, but not saved";
+            return;
+        }
+        try
+        {
+            File.Copy(made, path, overwrite: true);
+            stage.Text = "Released as " + path;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            stage.Text = "The release could not be saved: " + e.Message;
+        }
+    }
+
+    /// <summary>Where inblorb copied the Blorb, as it says in its output (<c>Copy blorb to: [[PATH]]</c>), from the folder the build ran in.</summary>
+    private static string? CopiedTo(string output, string from) =>
+        CopiedLine().Match(output) is { Success: true } m ? Path.GetFullPath(m.Groups[1].Value, from) : null;
+
+    [GeneratedRegex(@"Copy blorb to: \[\[(.+?)\]\]")]
+    private static partial Regex CopiedLine();
 
     // Playing
 
