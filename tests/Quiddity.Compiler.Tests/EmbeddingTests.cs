@@ -113,6 +113,34 @@ public sealed class EmbeddingTests
     }
 
     [Fact]
+    public void CompilesHeadingsReadFromAFileBeneathOtherHeadings()
+    {
+        // Upstream halts here: the file's chapters and sections are placed beneath the Part,
+        // two levels below the top, but their indentation counts only one (see CHANGES-FROM-UPSTREAM.md)
+        var folder = Path.Combine(Path.GetTempPath(), "quiddity-see-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(folder, "T.inform", "Source"));
+            Directory.CreateDirectory(Path.Combine(folder, "T.materials", "Source"));
+            File.WriteAllText(Path.Combine(folder, "T.inform", "uuid.txt"), "6A2D51A4-0000-4000-8000-000000000002\n");
+            File.WriteAllText(Path.Combine(folder, "T.inform", "Source", "story.ni"),
+                "\"T\" by \"Tester\"\n\nVolume 1 - World\n\nBook 1 - Places\n\nThe Hall is a room.\n\n" +
+                "Part 2 - Things (see \"things.i7\")\n\nBook 2 - More\n\nVolume 2 - Testing\n\nTest me with \"look\".\n");
+            File.WriteAllText(Path.Combine(folder, "T.materials", "Source", "things.i7"),
+                "Part 2 - Things\n\nChapter 1 - Small\n\nSection 1 - Pebble\n\nA pebble is in the Hall.\n\n" +
+                "Section 2 - Grain\n\nA grain is in the Hall.\n\nChapter 2 - Large\n\nA boulder is in the Hall.\n");
+            var result = Shared(() => Context().Compile(Story.FromProject(Staging.Slashed(Path.Combine(folder, "T.inform")))));
+            Assert.True(result.Succeeded, result.Output);
+            Assert.Empty(result.Problems);
+            Assert.Contains("4 things", result.Output, StringComparison.Ordinal);
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    [Fact]
     public void BuildsStoryFilesAtOnce()
     {
         // Two runs at once, one for each virtual machine

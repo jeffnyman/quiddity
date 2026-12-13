@@ -360,7 +360,9 @@ public static class Headings
                             else
                             {
                                 MoveBelow(h2, h);
-                                h2.Indentation++;
+                                // Upstream adds 1, right only when h is at indentation 1; see
+                                // CHANGES-FROM-UPSTREAM.md
+                                h2.Indentation += h.Indentation;
                             }
                         }
                 }
