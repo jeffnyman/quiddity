@@ -5,7 +5,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>
 /// Serves Inform's pages (the manuals, a project's Index, and the images they share) to the

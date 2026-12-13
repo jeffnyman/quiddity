@@ -1,6 +1,8 @@
-# Quiddity's IDE: Design Note
+# Cosm: Design Note
 
-Status: early design, with a prototype in `src/Quiddity.Ide` (`quiddity-ide`).
+Status: early design, with a prototype in `src/Quiddity.Cosm` (`cosm`).
+
+Cosm is Quiddity's IDE. The names come from Clive Barker's *Books of the Art*: Quiddity is the dream-sea beneath the world (here, the toolchain that does the deep work); Ephemeris is the island in it where dreamers glimpse the Great and Secret Show (the interpreter, where a story is played); and the Cosm is the waking world people live in (the application an author sits down at and works in).
 
 ## Purpose
 
@@ -124,7 +126,7 @@ The window's place and size are kept when it closes, and whether it was maximize
 
 And it sets where the panels go: the source files on the left or the right; the editor and pages side by side or one above the other; and the pages after the editor (to its right, or below it) or before it. The window is laid out again as each is chosen.
 
-The window carries Quiddity's icon (`assets/quiddity-icon.png`); on Windows the program does too (`assets/quiddity-icon.ico`, made from the PNG at 16 to 256 pixels).
+The window carries Quiddity's icon, for now (`assets/quiddity-icon.png`); on Windows the program does too (`assets/quiddity-icon.ico`, made from the PNG at 16 to 256 pixels).
 
 ## Distribution
 
@@ -132,11 +134,10 @@ A NativeAOT build for each platform beside the command-line tools in each releas
 
 ## Prototype
 
-`quiddity-ide [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, lists problems linked to their file and line, shows the Results, the Index and the manuals, plays the story, keeps its Skein and shows its Transcript, runs its tests, and manages its extensions. Ctrl+S saves; F5 or Ctrl+B builds; Ctrl+R plays; Settings chooses the editor's font and size.
+`cosm [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]` opens a project, lists its files (with IE-0003 files under their headings), edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, shows the Results (with a build's problems linked to their file and line), the Index and the manuals, plays the story, keeps its Skein and shows its Transcript, runs its tests, and manages its extensions. Ctrl+S saves; F5 or Ctrl+B builds; Ctrl+R plays; IDE Settings chooses the editor's font and size, the size of the pages and where the panels go.
 
 Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program which behaves the same. Not yet checked: macOS (WKWebView).
 
 ## Open Questions
 
-- The application's name (the prototype is `quiddity-ide`).
 - macOS signing.

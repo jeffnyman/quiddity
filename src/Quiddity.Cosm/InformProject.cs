@@ -2,7 +2,7 @@
 
 using System.Text.RegularExpressions;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>A source file of a project: its main source text, or a file a heading of it names.</summary>
 /// <param name="Path">The file's full path.</param>

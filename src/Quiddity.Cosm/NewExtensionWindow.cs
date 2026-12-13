@@ -6,7 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>
 /// Begins a new extension in a project's materials folder: asks for its title and its

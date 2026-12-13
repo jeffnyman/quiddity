@@ -7,7 +7,7 @@ using System.Text.Json.Serialization;
 using Avalonia.Controls;
 using Avalonia.Threading;
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>
 /// Plays a story in a browser view, as the VS Code extension's player does, but with the

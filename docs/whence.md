@@ -29,6 +29,13 @@ In Clive Barker's *Books of the Art* (*The Great and Secret Show* and *Everville
 
 Inform 7 source text is a lot like that. A story written in plain English sentences ("The Counting House is a room.") is a world described but not yet made. The compiler is what turns that description into something a machine can run: it opens the door, and the world takes shape.
 
+Two more places from the same books name the project's other parts:
+
+| Name | In Barker | In Quiddity |
+|---|---|---|
+| **Ephemeris** | An island in Quiddity, where dreamers land and glimpse the Great and Secret Show itself | The interpreter, where a story is played |
+| **Cosm** | The physical, waking universe that people live in | The IDE, where an author sits down and works |
+
 ## Two Readings, One Job
 
 | Reading | What "Quiddity" means | What the project does |

@@ -1,6 +1,6 @@
 // Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
 
-namespace Quiddity.Ide;
+namespace Quiddity.Cosm;
 
 /// <summary>Where a build finds extensions: the project's materials, the legacy extensions area, or Inform itself.</summary>
 public enum ExtensionPlace
