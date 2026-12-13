@@ -9,8 +9,8 @@ namespace Quiddity.Ide;
 
 /// <summary>
 /// Chooses the font the source text is shown in, from those installed, and its size; the
-/// size of the pages (the Results, the Index and the manuals); and where the window's panels
-/// go. Each change is shown at once, in the window as well as in the sample here.
+/// size of the pages (the Results, the Index and the manuals); where the window's panels
+/// go; and whether builds use the legacy extensions area. Each change is shown at once, in the window as well as in the sample here.
 /// </summary>
 public sealed class SettingsWindow : Window
 {
@@ -41,6 +41,14 @@ public sealed class SettingsWindow : Window
     private readonly TextBlock sample = new() { Text = Sample, TextWrapping = TextWrapping.Wrap };
     private readonly ComboBox sourceSide = Choices("On the left", "On the right");
     private readonly ComboBox arrangement = Choices("Side by side", "One above the other");
+    private readonly CheckBox legacy = new()
+    {
+        Content = new TextBlock
+        {
+            Text = "Also use extensions from the legacy extensions area:\n" + IdeSettings.LegacyExtensionsFolder,
+            TextWrapping = TextWrapping.Wrap,
+        },
+    };
     private readonly ComboBox pagesPlace = Choices("After the editor (right or below)", "Before the editor (left or above)");
 
     /// <param name="settings">The settings to change, in place.</param>
@@ -65,6 +73,7 @@ public sealed class SettingsWindow : Window
         sourceSide.SelectedIndex = settings.SourceOnRight ? 1 : 0;
         arrangement.SelectedIndex = settings.Stacked ? 1 : 0;
         pagesPlace.SelectedIndex = settings.PagesFirst ? 1 : 0;
+        legacy.IsChecked = settings.UseLegacyExtensions;
 
         fonts.SelectionChanged += (_, _) =>
         {
@@ -98,33 +107,50 @@ public sealed class SettingsWindow : Window
             settings.PagesFirst = pagesPlace.SelectedIndex == 1;
             Changed();
         };
+        legacy.IsCheckedChanged += (_, _) =>
+        {
+            settings.UseLegacyExtensions = legacy.IsChecked == true;
+            Changed();
+        };
 
         var done = new Button { Content = "Done", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true, IsCancel = true };
         done.Click += (_, _) => Close();
-        var form = new Grid
-        {
-            ColumnDefinitions = new ColumnDefinitions("Auto,*"),
-            RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,Auto,Auto"),
-            ColumnSpacing = 12,
-            RowSpacing = 10,
-        };
+        // The font's settings above its sample, the rest below; their labels line up
+        var form = Form(2);
+        var more = Form(8);
         Put(form, new TextBlock { Text = "Source text font", VerticalAlignment = VerticalAlignment.Center }, 0, 0);
         Put(form, fonts, 0, 1);
         Put(form, new TextBlock { Text = "Size", VerticalAlignment = VerticalAlignment.Center }, 1, 0);
         Put(form, size, 1, 1);
-        Put(form, new TextBlock { Text = "Page size", VerticalAlignment = VerticalAlignment.Center }, 2, 0);
-        Put(form, pagesZoom, 2, 1);
+        Put(more, new TextBlock { Text = "Page size", VerticalAlignment = VerticalAlignment.Center }, 0, 0);
+        Put(more, pagesZoom, 0, 1);
         var layout = new TextBlock { Text = "Layout", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
         Grid.SetColumnSpan(layout, 2);
-        Put(form, layout, 3, 0);
-        Put(form, new TextBlock { Text = "Source files", VerticalAlignment = VerticalAlignment.Center }, 4, 0);
-        Put(form, sourceSide, 4, 1);
-        Put(form, new TextBlock { Text = "Editor and pages", VerticalAlignment = VerticalAlignment.Center }, 5, 0);
-        Put(form, arrangement, 5, 1);
-        Put(form, new TextBlock { Text = "Pages", VerticalAlignment = VerticalAlignment.Center }, 6, 0);
-        Put(form, pagesPlace, 6, 1);
+        Put(more, layout, 1, 0);
+        Put(more, new TextBlock { Text = "Source files", VerticalAlignment = VerticalAlignment.Center }, 2, 0);
+        Put(more, sourceSide, 2, 1);
+        Put(more, new TextBlock { Text = "Editor and pages", VerticalAlignment = VerticalAlignment.Center }, 3, 0);
+        Put(more, arrangement, 3, 1);
+        Put(more, new TextBlock { Text = "Pages", VerticalAlignment = VerticalAlignment.Center }, 4, 0);
+        Put(more, pagesPlace, 4, 1);
+        var extensionsHeading = new TextBlock { Text = "Extensions", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
+        Grid.SetColumnSpan(extensionsHeading, 2);
+        Put(more, extensionsHeading, 5, 0);
+        Grid.SetColumnSpan(legacy, 2);
+        Put(more, legacy, 6, 0);
+        var legacyNote = new TextBlock
+        {
+            Text = "The shared folder Inform apps before 10.1 installed extensions into. Builds warn when they use one from there; " +
+                   "Quiddity installs extensions only into the project's materials folder.",
+            Opacity = 0.7,
+            FontSize = 12,
+            TextWrapping = TextWrapping.Wrap,
+        };
+        Grid.SetColumnSpan(legacyNote, 2);
+        Put(more, legacyNote, 7, 0);
         Content = new StackPanel
         {
+            [Grid.IsSharedSizeScopeProperty] = true,
             Margin = new Thickness(16),
             Spacing = 14,
             Children =
@@ -144,11 +170,20 @@ public sealed class SettingsWindow : Window
                     FontSize = 12,
                     TextWrapping = TextWrapping.Wrap,
                 },
+                more,
                 done,
             },
         };
         ShowSample();
     }
+
+    private static Grid Form(int rows) => new()
+    {
+        ColumnDefinitions = [new ColumnDefinition(GridLength.Auto) { SharedSizeGroup = "label" }, new ColumnDefinition(GridLength.Star)],
+        RowDefinitions = new RowDefinitions(string.Join(',', Enumerable.Repeat("Auto", rows))),
+        ColumnSpacing = 12,
+        RowSpacing = 10,
+    };
 
     private static ComboBox Choices(params string[] labels)
     {

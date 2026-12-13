@@ -30,6 +30,14 @@ public sealed record CompilationOptions
     public string? ExternalDirectory { get; init; }
 
     /// <summary>
+    /// A legacy extensions area, if any: the shared folder of extensions that Inform apps before
+    /// 10.1 installed into, as upstream's <c>-deprecated-external</c>. Its extensions are found
+    /// as an <see cref="ExternalDirectory"/>'s are, but upstream warns when one is used, since
+    /// extensions now belong in a project's materials folder.
+    /// </summary>
+    public string? LegacyExtensionsDirectory { get; init; }
+
+    /// <summary>
     /// The directory against which relative paths are resolved, and in which the tools run.
     /// By default, the process's current directory, read when a run begins. Runs with
     /// different working directories can be made at once.

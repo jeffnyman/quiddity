@@ -54,6 +54,8 @@ public sealed class InformGrammars : IRegistryOptions
     {
         ".ni" or ".i7" => "source.inform7",
         ".i7x" => "source.inform7.extension",
+        // The sections of an extension written as a folder are Inform source, in literate form
+        ".w" when file.Replace('\\', '/').Contains(".i7xd/", StringComparison.OrdinalIgnoreCase) => "source.inform7.extension",
         ".i6" or ".inf" or ".h" => "source.inform6",
         ".i6t" => "source.inform6.template",
         ".preform" => "source.preform",
