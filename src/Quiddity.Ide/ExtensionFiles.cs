@@ -69,6 +69,61 @@ public static class ExtensionFiles
         return found;
     }
 
+    /// <summary>Upstream's longest title or author's name of an extension, in characters.</summary>
+    public const int LongestName = 51;
+
+    /// <summary>
+    /// What is wrong with a title or an author's name for a new extension, or null if nothing
+    /// is: it must be given, no longer than upstream allows, a single line, and usable as the
+    /// name of a file or folder (each is given trimmed). A title cannot contain "by", which
+    /// would end it.
+    /// </summary>
+    public static string? Problem(string title, string author)
+    {
+        foreach (var (what, name) in new[] { ("title", title), ("author's name", author) })
+        {
+            if (name.Length == 0) return $"The {what} is needed.";
+            if (name.Length > LongestName) return $"The {what} is longer than Inform allows ({LongestName} characters).";
+            if (name.IndexOfAny(NotInNames) >= 0) return $"The {what} cannot contain any of these: \\ / : * ? \" < > | [ ] ( )";
+            if (name.EndsWith('.')) return $"The {what} cannot end with a full stop.";
+        }
+        if (author.Equals("Reserved", StringComparison.OrdinalIgnoreCase))
+            return "The author's name cannot be Reserved: that folder holds the pages a build writes.";
+        if (System.Text.RegularExpressions.Regex.IsMatch(title, @"(^|\s)by(\s|$)", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+            return "The title cannot contain the word \"by\", which Inform reads as the start of the author's name.";
+        return null;
+    }
+
+    private static readonly char[] NotInNames = ['\\', '/', ':', '*', '?', '"', '<', '>', '|', '[', ']', '(', ')', '\n', '\r', '\t'];
+
+    /// <summary>
+    /// Begins a new extension in a project's materials folder, as <c>Extensions/Author/Title.i7x</c>:
+    /// the sentences that begin and end it, as Inform requires, a place for its rules between
+    /// them, and a documentation section after. Its path; it is an error if it exists already.
+    /// </summary>
+    public static string Create(string materials, string title, string author)
+    {
+        if (Problem(title, author) is { } problem) throw new ArgumentException(problem);
+        var folder = System.IO.Path.Combine(materials, "Extensions", author);
+        var file = System.IO.Path.Combine(folder, title + ".i7x");
+        if (File.Exists(file) || Directory.Exists(System.IO.Path.Combine(folder, title + ".i7xd"))) throw new IOException($"The project already has an extension {title} by {author}.");
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(file, Template(title, author));
+        return file;
+    }
+
+    /// <summary>The text a new extension begins with.</summary>
+    public static string Template(string title, string author) =>
+        $"{title} by {author} begins here.\n\n" +
+        "[What the extension defines goes here: kinds, rules, phrases and so on.]\n\n" +
+        $"{title} ends here.\n\n" +
+        "---- DOCUMENTATION ----\n\n" +
+        $"Describe here what {title} does and how to use it. A project uses it by saying:\n\n" +
+        $"\tInclude {title} by {author}.\n";
+
+    /// <summary>The line of a new extension's text on which its rules begin, counting from 1.</summary>
+    public const int TemplateBodyLine = 3;
+
     /// <summary>Whether a file is one of Inform's own, which the IDE shows but does not edit.</summary>
     public static bool IsBuiltIn(string path)
     {

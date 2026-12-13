@@ -320,7 +320,7 @@ public sealed partial class MainWindow : Window
         [
             new TextBlock { Text = "Source", FontWeight = FontWeight.SemiBold, Margin = new Thickness(8, 6) },
             files,
-            new TextBlock { Text = "Extensions", FontWeight = FontWeight.SemiBold, Margin = new Thickness(8, 12, 8, 6) },
+            ExtensionsHeading(),
             extensionTree,
         ];
         for (var i = 0; i < rows.Length; i++)
@@ -377,6 +377,40 @@ public sealed partial class MainWindow : Window
                 label.Children.Add(new TextBlock { Text = file.Heading, FontSize = 11, Opacity = 0.7, TextTrimming = TextTrimming.CharacterEllipsis });
             files.Items.Add(new ListBoxItem { Content = label, Tag = file });
         }
+    }
+
+    /// <summary>The heading of the list of extensions, with a button to begin a new one.</summary>
+    private DockPanel ExtensionsHeading()
+    {
+        var create = new Button { Content = "New...", Padding = new Thickness(8, 2), FontSize = 12 };
+        ToolTip.SetTip(create, "Begin a new extension in this project's materials folder");
+        create.Click += async (_, _) => await NewExtensionAsync();
+        DockPanel.SetDock(create, Dock.Right);
+        var heading = new TextBlock { Text = "Extensions", FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        return new DockPanel { Margin = new Thickness(8, 12, 8, 6), Children = { create, heading } };
+    }
+
+    /// <summary>
+    /// Begins a new extension in the project's materials folder, lists it, and opens it where
+    /// its rules go, saying how the story includes it.
+    /// </summary>
+    private async Task NewExtensionAsync()
+    {
+        if (project is null)
+        {
+            stage.Text = "Open a project first: a new extension is made in its materials folder.";
+            return;
+        }
+        var made = await new NewExtensionWindow(project.Materials, CurrentSource()?.Source) { Icon = Icon }.ShowDialog<string?>(this);
+        if (made is null) return;
+        RefreshExtensions();
+        var o = Open(new SourceFile(made, Path.GetFileName(made), null));
+        o.Editor.TextArea.Caret.Line = ExtensionFiles.TemplateBodyLine;
+        o.Editor.TextArea.Caret.Column = 1;
+        o.Editor.Focus();
+        var name = Path.GetFileNameWithoutExtension(made);
+        var author = Path.GetFileName(Path.GetDirectoryName(made));
+        stage.Text = $"Made {name} by {author}: the story uses it with \"Include {name} by {author}.\"";
     }
 
     /// <summary>
