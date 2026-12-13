@@ -64,6 +64,9 @@ public sealed class IdeSettings
         }
     }
 
+    /// <summary>Where the window was, and its size, when it was last closed; null until it has been.</summary>
+    public WindowPlace? Window { get; set; }
+
     /// <summary>Where the panels go, to tell when it changes.</summary>
     [JsonIgnore]
     public (bool SourceOnRight, bool Stacked, bool PagesFirst) Layout => (SourceOnRight, Stacked, PagesFirst);
@@ -111,6 +114,20 @@ public sealed class IdeSettings
             : DefaultFontSize;
         PagesZoom = Math.Clamp(PagesZoom, SmallestPagesZoom, LargestPagesZoom);
     }
+}
+
+/// <summary>
+/// Where a window is on the desktop and its size, when it is neither maximized nor minimized:
+/// its position in the desktop's pixels, its size in the window's own units; and whether it was
+/// maximized, in which case it opens maximized, and at this place when restored.
+/// </summary>
+public sealed class WindowPlace
+{
+    public int X { get; set; }
+    public int Y { get; set; }
+    public double Width { get; set; }
+    public double Height { get; set; }
+    public bool Maximized { get; set; }
 }
 
 [JsonSourceGenerationOptions(WriteIndented = true)]

@@ -83,8 +83,7 @@ public sealed partial class MainWindow : Window
     public MainWindow(string? projectPath, bool buildAtOnce = false, string? page = null, bool playAtOnce = false)
     {
         Title = "Quiddity";
-        Width = 1400;
-        Height = 900;
+        PlaceWindow();
         Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://quiddity-ide/Assets/quiddity-icon.png")));
         grammars = new InformGrammars(IsDark ? ThemeName.DarkPlus : ThemeName.LightPlus);
         // The images every page shares: the Results' and the Index's as much as the manuals'
@@ -198,6 +197,35 @@ public sealed partial class MainWindow : Window
         Arrange();
 
         ActualThemeVariantChanged += (_, _) => Recolor();
+        PositionChanged += (_, _) => KeepPlace();
+        // A window opened maximized has no place of its own to be restored to: give it the one kept
+        PropertyChanged += (_, e) =>
+        {
+            if (e.Property == WindowStateProperty && e.GetOldValue<WindowState>() == WindowState.Maximized &&
+                e.GetNewValue<WindowState>() == WindowState.Normal)
+            {
+                var (position, size) = (normalPosition, normalSize);
+                Dispatcher.UIThread.Post(() =>
+                {
+                    Position = position;
+                    Width = size.Width;
+                    Height = size.Height;
+                }, DispatcherPriority.Background);
+            }
+        };
+        SizeChanged += (_, _) => KeepPlace();
+        Closing += (_, _) =>
+        {
+            settings.Window = new WindowPlace
+            {
+                X = normalPosition.X,
+                Y = normalPosition.Y,
+                Width = normalSize.Width,
+                Height = normalSize.Height,
+                Maximized = WindowState == WindowState.Maximized,
+            };
+            settings.Save();
+        };
         Closed += (_, _) =>
         {
             building?.Cancel();
@@ -232,6 +260,58 @@ public sealed partial class MainWindow : Window
     }
 
     private bool IsDark => ActualThemeVariant == ThemeVariant.Dark;
+
+    // Where the window is, while it is neither maximized nor minimized, to be kept when it closes
+    private PixelPoint normalPosition;
+    private Size normalSize = new(1400, 900);
+
+    /// <summary>
+    /// Opens the window where it was last closed, at the size it was, if that place is still on
+    /// a screen; otherwise in the middle of the screen, at a size that fits it.
+    /// </summary>
+    private void PlaceWindow()
+    {
+        if (settings.Window is { Width: >= 400, Height: >= 300 } kept && OnAScreen(kept))
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Position = new PixelPoint(kept.X, kept.Y);
+            Width = kept.Width;
+            Height = kept.Height;
+            normalPosition = Position;
+            normalSize = new Size(kept.Width, kept.Height);
+            if (kept.Maximized) WindowState = WindowState.Maximized;
+            return;
+        }
+        WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        Width = 1400;
+        Height = 900;
+        // A screen smaller than that is filled to nine tenths of it
+        if (Screens.Primary is { } screen)
+        {
+            var area = screen.WorkingArea.Size.ToSize(screen.Scaling);
+            Width = Math.Min(Width, area.Width * 0.9);
+            Height = Math.Min(Height, area.Height * 0.9);
+        }
+        normalSize = new Size(Width, Height);
+    }
+
+    /// <summary>Whether enough of a window's title bar, at a place kept, would be on one of the screens to move it by.</summary>
+    private bool OnAScreen(WindowPlace place)
+    {
+        var grip = new PixelRect(place.X + 40, place.Y, 120, 30);
+        return Screens.All.Any(s => s.WorkingArea.Intersects(grip));
+    }
+
+    /// <summary>
+    /// Keeps where the window is, once it has settled: a window being maximized moves and
+    /// grows before it says it is maximized, and that place is not kept.
+    /// </summary>
+    private void KeepPlace() => Dispatcher.UIThread.Post(() =>
+    {
+        if (WindowState != WindowState.Normal || !IsVisible) return;
+        normalPosition = Position;
+        normalSize = ClientSize;
+    }, DispatcherPriority.Background);
 
     /// <summary>Shows the view of the page chosen, hiding the rest.</summary>
     private void ShowPage(Control[] views)
