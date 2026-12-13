@@ -163,6 +163,38 @@ A story is a project on disk or source text alone. The package brings Inform's r
 
 The editor can pass initialization options: `format` (`glulx`, the default, or `zmachine`), `internalDirectory` and `externalDirectory`. Quiddity's extension for Visual Studio Code, in [`editors/vscode`](editors/vscode), runs it: it builds and releases projects, shows the manuals and a project's Index, installs extensions, plays and tests stories, keeps a project's Skein, and adds highlighting, folding and snippets for Inform 7, Inform 6 and Preform.
 
+## Cosm, the IDE
+
+Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7, an Avalonia application which runs the whole toolchain in its own process: it edits a project's source (including headings kept in files of their own), builds and releases it, shows the Results, the Index and the manuals, plays the story with Ephemeris, keeps its Skein and Transcript, runs its tests, and manages, opens and begins extensions. Its panels can be closed, resized and placed as the author likes. It is a prototype, checked on Windows and on Linux; [docs/cosm/design.md](docs/cosm/design.md) describes it. To run it from a clone:
+
+```sh
+dotnet run --project src/Quiddity.Cosm -- path/to/Story.inform
+```
+
+Click a picture to see it full size.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-overview.png"><img src="assets/screenshots/thumbs/cosm-overview.png" alt="The source, with a heading kept in a file of its own, the project's extensions, and a build's Results"></a><br>The source, with a heading kept in a file of its own, the project's extensions, and a build's Results</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-story.png"><img src="assets/screenshots/thumbs/cosm-story.png" alt="Playing the story, pictures and all, in the Story tab"></a><br>Playing the story, pictures and all, in the Story tab</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-skein.png"><img src="assets/screenshots/thumbs/cosm-skein.png" alt="The Skein: every thread played, colored by whether it does as blessed"></a><br>The Skein: every thread played, colored by whether it does as blessed</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-transcript.png"><img src="assets/screenshots/thumbs/cosm-transcript.png" alt="The Transcript: what the story says now beside what was blessed, the changed words marked"></a><br>The Transcript: what the story says now beside what was blessed, the changed words marked</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-tests.png"><img src="assets/screenshots/thumbs/cosm-tests.png" alt="Tests: each Test ... with script run and compared with what is expected"></a><br>Tests: each <code>Test ... with</code> script run and compared with what is expected</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-extensions.png"><img src="assets/screenshots/thumbs/cosm-extensions.png" alt="Extensions: the project's and Inform's own, a built-in one open read only, and the extension pages"></a><br>Extensions: the project's and Inform's own, a built-in one open read only, and the extension pages</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-index.png"><img src="assets/screenshots/thumbs/cosm-index.png" alt="The Index, as the compiler writes it"></a><br>The Index, as the compiler writes it</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-documentation.png"><img src="assets/screenshots/thumbs/cosm-documentation.png" alt="The manuals, Writing with Inform and The Recipe Book"></a><br>The manuals, <i>Writing with Inform</i> and <i>The Recipe Book</i></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-layout.png"><img src="assets/screenshots/thumbs/cosm-layout.png" alt="Another layout: the source list on the right, the editor above the pages"></a><br>Another layout: the source list on the right, the editor above the pages</td>
+  </tr>
+</table>
+
 ## Building
 
 With the .NET 10 SDK:
