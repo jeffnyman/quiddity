@@ -70,6 +70,7 @@ public sealed partial class MainWindow : Window
     private readonly List<OpenFile> open = [];
     private readonly IdeSettings settings = IdeSettings.Load();
     private SettingsWindow? settingsWindow;
+    private (bool, bool, bool) arranged;
     private InformGrammars grammars;
     private InformProject? project;
     private string lastOutput = "";
@@ -129,8 +130,8 @@ public sealed partial class MainWindow : Window
             Margin = new Thickness(6),
             Children = { openProject, build, play, release, cancel, progress, stage },
         };
-        var showSettings = new Button { Content = "Editor Settings..." };
-        ToolTip.SetTip(showSettings, "The editor's font and size, and the size of the pages");
+        var showSettings = new Button { Content = "IDE Settings..." };
+        ToolTip.SetTip(showSettings, "The editor's font and size, the size of the pages, and where the panels go");
         showSettings.Click += (_, _) => ShowSettings();
         var projectSettings = new Button { Content = "Project Settings..." };
         ToolTip.SetTip(projectSettings, "The project's story format, its release as a Blorb, and whether its random numbers are predictable");
@@ -185,6 +186,7 @@ public sealed partial class MainWindow : Window
         root.Children.Add(top);
         root.Children.Add(body);
         Content = root;
+        arranged = settings.Layout;
         Arrange();
 
         ActualThemeVariantChanged += (_, _) => Recolor();
@@ -234,38 +236,68 @@ public sealed partial class MainWindow : Window
     // The layout
 
     /// <summary>
-    /// Lays out the panels shown: the files, editors and pages side by side, each with a
-    /// splitter to size it. A closed panel takes no room at all.
+    /// Lays out the panels shown, as the settings place them: the list of files on the left or
+    /// the right, and the editors and pages side by side or one above the other, in either
+    /// order. Each panel has a splitter to size it, and a closed panel takes no room at all.
+    /// Every panel stays a child of the one grid, however they are placed.
     /// </summary>
     private void Arrange()
     {
         body.Children.Clear();
         body.ColumnDefinitions.Clear();
         body.RowDefinitions.Clear();
-        body.RowDefinitions.Add(new RowDefinition(GridLength.Star));
-        var columns = new List<(Control Panel, GridLength Width)>();
-        if (showFiles.IsChecked == true) columns.Add((Framed("Source", files), new GridLength(220)));
-        columns.Add((editors, new GridLength(1, GridUnitType.Star)));
-        if (showPages.IsChecked == true) columns.Add((pagesPanel, new GridLength(1, GridUnitType.Star)));
+        var main = new List<Control> { editors };
+        if (showPages.IsChecked == true)
+        {
+            if (settings.PagesFirst) main.Insert(0, pagesPanel);
+            else main.Add(pagesPanel);
+        }
+        var stacked = settings.Stacked && main.Count == 2;
+        var rows = stacked ? 3 : 1;
+        if (stacked)
+        {
+            body.RowDefinitions.Add(new RowDefinition(GridLength.Star));
+            body.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            body.RowDefinitions.Add(new RowDefinition(GridLength.Star));
+        }
+        else body.RowDefinitions.Add(new RowDefinition(GridLength.Star));
+        // Each column holds one panel, or, stacked, the editors and pages together
+        var columns = new List<(Control[] Panels, GridLength Width)>();
+        if (stacked) columns.Add(([.. main], new GridLength(1, GridUnitType.Star)));
+        else columns.AddRange(main.Select(panel => (new[] { panel }, new GridLength(1, GridUnitType.Star))));
+        if (showFiles.IsChecked == true)
+        {
+            var source = (new[] { Framed("Source", files) }, new GridLength(220));
+            if (settings.SourceOnRight) columns.Add(source);
+            else columns.Insert(0, source);
+        }
         var column = 0;
         for (var i = 0; i < columns.Count; i++)
         {
             if (i > 0)
             {
                 body.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-                Place(new GridSplitter { ResizeDirection = GridResizeDirection.Columns, Width = 4 }, 0, column++);
+                Place(new GridSplitter { ResizeDirection = GridResizeDirection.Columns, Width = 4 }, 0, column++, rows);
             }
             body.ColumnDefinitions.Add(new ColumnDefinition(columns[i].Width));
-            Place(columns[i].Panel, 0, column++);
+            if (columns[i].Panels is [var first, var second])
+            {
+                Place(first, 0, column);
+                Place(new GridSplitter { ResizeDirection = GridResizeDirection.Rows, Height = 4 }, 1, column);
+                Place(second, 2, column);
+            }
+            else Place(columns[i].Panels[0], 0, column, rows);
+            column++;
         }
     }
 
-    private void Place(Control control, int row, int column)
+    private void Place(Control control, int row, int column, int rowSpan = 1)
     {
         if (control.Parent is Panel parent) parent.Children.Remove(control);
         else if (control.Parent is Decorator decorator) decorator.Child = null;
         Grid.SetRow(control, row);
         Grid.SetColumn(control, column);
+        Grid.SetRowSpan(control, rowSpan);
         body.Children.Add(control);
     }
 
@@ -440,6 +472,11 @@ public sealed partial class MainWindow : Window
     private void ApplySettings()
     {
         settings.Tidy();
+        if (settings.Layout != arranged)
+        {
+            arranged = settings.Layout;
+            Arrange();
+        }
         foreach (var o in open)
         {
             o.Editor.FontFamily = new FontFamily(settings.EditorFont);
