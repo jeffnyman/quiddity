@@ -25,6 +25,8 @@
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);QuiddityPackReferencedAssemblies</TargetsForTfmSpecificBuildOutput>
     <!-- The tools' assemblies are executables, which NuGet would otherwise warn about -->
     <NoWarn>$(NoWarn);NU5100</NoWarn>
+    <!-- The library may use its own experimental records; their users are warned -->
+    <NoWarn>$(NoWarn);QUIDDITY001</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

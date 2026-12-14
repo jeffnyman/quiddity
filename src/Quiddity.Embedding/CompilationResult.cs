@@ -1,5 +1,7 @@
 // Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace Quiddity;
 
 /// <summary>What a run of the compiler made: see <see cref="CompilationContext.Compile"/>.</summary>
@@ -39,6 +41,14 @@ public class CompilationResult
     /// manuals, as the Inform apps expect.
     /// </summary>
     public IReadOnlyDictionary<string, string>? Index { get; init; }
+
+    /// <summary>
+    /// The Index as data, if the run wrote an index: its kinds, instances, actions, rules,
+    /// phrases and the rest, each with the place where it was made (from the
+    /// <c>index.json</c> in <see cref="Index"/>). Experimental: see <see cref="StoryIndex"/>.
+    /// </summary>
+    [Experimental(StoryIndex.Diagnostic)]
+    public StoryIndex? IndexData => Index is not null && Index.TryGetValue("index.json", out var json) ? StoryIndex.Parse(json) : null;
 }
 
 /// <summary>What a build made: see <see cref="CompilationContext.Build"/>.</summary>

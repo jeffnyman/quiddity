@@ -3,6 +3,7 @@
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Quiddity.Bytecode;
 using Quiddity.Foundation;
 using Quiddity.Pipeline;
@@ -11,8 +12,9 @@ using Quiddity.Words;
 namespace Quiddity.Index;
 
 /// <summary>
-/// The Index as data: what its pages show about a story's kinds, instances, actions and
-/// rules, each with where it was made, written as <c>index.json</c> beside the pages
+/// The Index as data: what its pages show about a story's kinds, instances, actions,
+/// rules, phrases, scenes, tables, variables, properties, relations and lexicon, each
+/// with where it was made, written as <c>index.json</c> beside the pages
 /// (see <c>docs/architecture/index-data.md</c>).
 /// </summary>
 /// <remarks>
@@ -23,7 +25,7 @@ namespace Quiddity.Index;
 /// <c>source:</c> links give them. What Inform's own extensions make has none; what other
 /// extensions make has one, though the pages link it only to the extension's documentation.
 /// </remarks>
-public static class IndexData
+public static partial class IndexData
 {
     /// <summary>The version of the file's form, which changes when its form does.</summary>
     public const int Version = 1;
@@ -119,6 +121,115 @@ public static class IndexData
             Rule(w, session, pack);
         w.WriteEndArray();
 
+        Phrases(w, session);
+
+        w.WriteStartArray("scenes");
+        foreach (var scene in Indexing.GetListOfScenes(session))
+        {
+            w.WriteStartObject();
+            w.WriteString("name", Text(scene.Pack, "^name"));
+            Place(w, session, scene.Pack, "^at");
+            // Ends 0 and 1, beginning and ending, have no names; others are named ends
+            w.WriteStartArray("ends");
+            for (var i = 2; i < scene.NoEnds; i++)
+                if (scene.Ends[i] is { } end)
+                {
+                    w.WriteStartObject();
+                    w.WriteString("name", Text(end.EndPack, "^name"));
+                    Place(w, session, end.EndPack, "^at");
+                    w.WriteEndObject();
+                }
+            w.WriteEndArray();
+            w.WriteEndObject();
+        }
+        w.WriteEndArray();
+
+        w.WriteStartArray("tables");
+        foreach (var (pack, _) in IndexUtilities.InventoryPackages(inv.TableNodes))
+        {
+            var name = Text(pack, "^printed_name");
+            if (string.IsNullOrEmpty(name)) continue;
+            var contribution = InterTree.Subpackages(pack, Str.Literal("_table_contribution")).FirstOrDefault();
+            if (contribution is null) continue;
+            w.WriteStartObject();
+            w.WriteString("name", name);
+            w.WriteNumber("rows", Metadata.ReadOptionalNumeric(pack, Str.Literal("^rows")));
+            w.WriteStartArray("columns");
+            foreach (var usage in InterTree.Subpackages(pack, Str.Literal("_table_column_usage")))
+            {
+                var val = ConstantInstruction.Constant(Synoptic.GetDefinition(usage, "column_identity"));
+                var id = InterValuePairs.IsSymbolic(val) ? InterValuePairs.ToSymbolIn(val, usage) : null;
+                w.WriteStringValue(NameOf(id, "^name"));
+            }
+            w.WriteEndArray();
+            Place(w, session, contribution, "^at");
+            w.WriteEndObject();
+        }
+        w.WriteEndArray();
+
+        w.WriteStartArray("variables");
+        foreach (var (pack, _) in IndexUtilities.InventoryPackages(inv.VariableNodes))
+        {
+            if (Metadata.ReadOptionalNumeric(pack, Str.Literal("^indexable")) == 0 ||
+                Metadata.ReadOptionalNumeric(pack, Str.Literal("^understood")) != 0) continue;
+            var name = Text(pack, "^name");
+            if (string.IsNullOrEmpty(name)) continue;
+            w.WriteStartObject();
+            w.WriteString("name", name);
+            w.WriteString("contents", Text(pack, "^contents"));
+            Place(w, session, pack, "^at");
+            w.WriteEndObject();
+        }
+        w.WriteEndArray();
+
+        w.WriteStartArray("properties");
+        foreach (var (pack, _) in IndexUtilities.InventoryPackages(inv.PropertyNodes))
+        {
+            var name = Text(pack, "^name");
+            if (string.IsNullOrEmpty(name)) continue;
+            w.WriteStartObject();
+            w.WriteString("name", name);
+            w.WriteNull("place");
+            w.WriteEndObject();
+        }
+        w.WriteEndArray();
+
+        w.WriteStartArray("relations");
+        foreach (var (pack, _) in IndexUtilities.InventoryPackages(inv.RelationNodes))
+        {
+            var name = Text(pack, "^name");
+            if (string.IsNullOrEmpty(name)) continue;
+            w.WriteStartObject();
+            w.WriteString("name", name);
+            w.WriteString("description", Text(pack, "^description"));
+            Place(w, session, pack, "^at");
+            w.WriteEndObject();
+        }
+        w.WriteEndArray();
+
+        w.WriteStartArray("lexicon");
+        for (var lex = Indexing.GetLexicon(session).First; lex is not null; lex = lex.SortedNext)
+        {
+            w.WriteStartObject();
+            w.WriteString("name", lex.Lemma?.ToString());
+            w.WriteString("partOfSpeech", lex.PartOfSpeech switch
+            {
+                IndexLexicon.CommonNounTlexe => "kind",
+                IndexLexicon.ProperNounTlexe => "object",
+                IndexLexicon.AdjectivalPhraseTlexe => "adjective",
+                IndexLexicon.EnumeratedConstantTlexe => "value",
+                IndexLexicon.MverbTlexe => "meaningless verb",
+                IndexLexicon.PrepTlexe => "preposition",
+                _ => "verb",
+            });
+            if (lex.PartOfSpeech == IndexLexicon.AdjectivalPhraseTlexe)
+                PlaceOfLink(w, session, Text(lex.LexPackage, "^index_entry"));
+            else
+                PlaceOfWord(w, session, lex.LinkTo);
+            w.WriteEndObject();
+        }
+        w.WriteEndArray();
+
         w.WriteEndObject();
     }
 
@@ -132,10 +243,82 @@ public static class IndexData
         w.WriteEndObject();
     }
 
-    /// <summary>The place a package's word number names, or null if it has none or is not in a file.</summary>
-    private static void Place(Utf8JsonWriter w, IndexSession session, InterPackage pack, string key)
+    /// <summary>
+    /// The phrases, from the Phrasebook's entries, which the compiler stores as the HTML the
+    /// page shows: a phrase's text is that of its entry, and its place is that of its
+    /// <c>source:</c> link (which only phrases made in the project's source have).
+    /// </summary>
+    private static void Phrases(Utf8JsonWriter w, IndexSession session)
     {
-        var at = unchecked((int)Metadata.ReadOptionalNumeric(pack, Str.Literal(key)));
+        w.WriteStartArray("phrases");
+        var pack = InterPackage.FromUrl(session.Tree, Str.Literal("/main/completion/phrases"));
+        foreach (var superHeading in InterTree.Subpackages(pack, Str.Literal("_phrasebook_super_heading")))
+            foreach (var heading in InterTree.Subpackages(superHeading, Str.Literal("_phrasebook_heading")))
+                foreach (var entry in InterTree.Subpackages(heading, Str.Literal("_phrasebook_entry")))
+                {
+                    var html = Text(entry, "^text") ?? "";
+                    var cut = html.IndexOf("</p>", StringComparison.Ordinal);
+                    var text = PlainText(cut < 0 ? html : html[..cut]);
+                    if (text.Length == 0) continue;
+                    w.WriteStartObject();
+                    w.WriteString("name", text);
+                    w.WriteString("heading", Text(superHeading, "^text") + ": " + Text(heading, "^text"));
+                    PlaceOfLink(w, session, cut < 0 ? html : html[..cut]);
+                    w.WriteEndObject();
+                }
+        w.WriteEndArray();
+    }
+
+    [GeneratedRegex("<[^>]*>")]
+    private static partial Regex Tag();
+
+    [GeneratedRegex("href=\"source:([^\"?#]*)(?:\\?[^\"#]*)?#line([0-9]+)\"")]
+    private static partial Regex SourceLink();
+
+    /// <summary>HTML as plain text: tags removed, entities decoded, spaces collapsed.</summary>
+    private static string PlainText(string html) =>
+        string.Join(' ', System.Net.WebUtility.HtmlDecode(Tag().Replace(html, ""))
+            .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
+    /// <summary>
+    /// The place of the first <c>source:</c> link in some HTML. Its file is as the pages give
+    /// it: relative to the project (where the link abbreviation path is), with any initial
+    /// <c>Source</c> folder removed.
+    /// </summary>
+    private static void PlaceOfLink(Utf8JsonWriter w, IndexSession session, string? html)
+    {
+        var m = html is null ? Match.Empty : SourceLink().Match(html);
+        string? file = null;
+        if (m.Success)
+        {
+            var name = Uri.UnescapeDataString(m.Groups[1].Value);
+            var abbreviation = session.F.Html.GetLinkAbbreviationPath();
+            if (Path.IsPathRooted(name)) file = name;
+            else if (abbreviation is not null)
+            {
+                var project = session.F.HostPath(abbreviation);
+                file = new[] { Path.Combine(project, "Source", name), Path.Combine(project, name) }
+                    .FirstOrDefault(File.Exists);
+            }
+        }
+        if (file is null)
+        {
+            w.WriteNull("place");
+            return;
+        }
+        w.WriteStartObject("place");
+        w.WriteString("file", Path.GetFullPath(file));
+        w.WriteNumber("line", int.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture));
+        w.WriteEndObject();
+    }
+
+    /// <summary>The place a package's word number names, or null if it has none or is not in a file.</summary>
+    private static void Place(Utf8JsonWriter w, IndexSession session, InterPackage pack, string key) =>
+        PlaceOfWord(w, session, unchecked((int)Metadata.ReadOptionalNumeric(pack, Str.Literal(key))));
+
+    /// <summary>The place of a word, or null if there is none or it is not in a file.</summary>
+    private static void PlaceOfWord(Utf8JsonWriter w, IndexSession session, int at)
+    {
         var sl = at > 0 ? session.WordLocation(at) : default;
         var file = sl.FileOfOrigin is null ? null : TextFromFiles.GetFilename(sl.FileOfOrigin);
         // What Inform's own extensions make has no place

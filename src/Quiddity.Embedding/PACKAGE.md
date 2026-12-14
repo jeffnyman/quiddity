@@ -26,6 +26,7 @@ if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
 - `Build` also returns the story file, and, with `Release = true`, the Blorb.
 - Both take an `IProgress<CompilationProgress>`, told the compiler's percentage and stage, and a `CancellationToken`.
 - The results carry the story's index (its HTML pages and `Headings.xml`), unless `CompilationOptions.Index` is off, which makes compiling quicker.
+- `IndexData` gives the same information as data: the story's kinds, instances, actions, rulebooks and rules, phrases, scenes, tables, variables, properties, relations and lexicon, each with the file and line where it was made. It is experimental, and using it gives the warning `QUIDDITY001`.
 - `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions as the Inform apps do: first reporting, as an HTML page, what would be done, then, once confirmed, doing it.
 - `WriteBrowserIndex` writes a copy of a built project's Index which any web browser can show, its images and its links to the source, the manuals and extensions' documentation all working there, into the project's `.materials/Browser Index`.
 - `MakeDocumentation` makes the manuals the Inform apps show, Writing with Inform and The Recipe Book, as HTML pages, from the Markdown of a documentation set, as upstream's build makes them for the apps.
