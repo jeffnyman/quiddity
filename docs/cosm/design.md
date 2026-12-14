@@ -130,7 +130,9 @@ The window carries Quiddity's icon, for now (`assets/quiddity-icon.png`); on Win
 
 ## Distribution
 
-A NativeAOT build for each platform beside the command-line tools in each release, and a Homebrew cask on macOS. An unsigned macOS app meets stricter Gatekeeper warnings than a command-line tool; signing and notarizing needs an Apple Developer account. Open decision.
+Each release has a NativeAOT build of Cosm for each platform beside the command-line tools, made by `tools/cosm/package.sh` as each system installs an application, as Hexicon's releases are: for Windows an installer made with Inno Setup (`tools/cosm/cosm.iss`), which installs for the user alone with no administrator rights; for macOS (Apple silicon) a disk image holding `Cosm.app`, with the whole program in `Contents/MacOS` (where Cosm finds what it reads beside itself) and an ad hoc signature; for Linux a `.deb`, which names what Cosm loads as it runs (WebKitGTK 4.1 or 4.0, GTK 3, X11, and GStreamer's plugins for sound), and an archive of the same program for other distributions. Each carries Inform's resources with the kits already compiled, taken from the command-line package of the same platform, so Cosm writes nothing where it is installed: the manuals are made into the user's local application data. The release workflow installs each as a user would and checks that the program starts (`cosm --version`).
+
+None is signed: Windows warns before the installer runs, and macOS refuses the app until it is allowed (see the README). Signing and notarizing for macOS needs an Apple Developer account. Open decision. A Homebrew cask could install the macOS app later.
 
 ## Prototype
 

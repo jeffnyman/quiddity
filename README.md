@@ -28,7 +28,20 @@ The matcher of intest, Inform's test runner, is ported too (`src/Quiddity.Intest
 
 ## Cosm, the IDE
 
-Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7, an Avalonia application which runs the whole toolchain in its own process: it edits a project's source (including headings kept in files of their own), builds and releases it, shows the Results, the Index and the manuals, plays the story with Ephemeris, keeps its Skein and Transcript, runs its tests, and manages, opens and begins extensions. Its panels can be closed, resized and placed as the author likes. It is a prototype, checked on Windows and on Linux; [docs/cosm/design.md](docs/cosm/design.md) describes it. To run it from a clone:
+Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7, an Avalonia application which runs the whole toolchain in its own process: it edits a project's source (including headings kept in files of their own), builds and releases it, shows the Results, the Index and the manuals, plays the story with Ephemeris, keeps its Skein and Transcript, runs its tests, and manages, opens and begins extensions. Its panels can be closed, resized and placed as the author likes. It is a prototype, checked on Windows and on Linux but not yet on macOS; [docs/cosm/design.md](docs/cosm/design.md) describes it.
+
+Each [release](https://github.com/jeffnyman/quiddity/releases) has Cosm for each system, with Inform's resources and manuals:
+
+- **Windows:** `cosm-<version>-setup.exe` installs it for you alone, with no administrator rights, and puts it in the Start menu. To uninstall it, use Settings > Apps.
+- **macOS** (Apple silicon): `cosm-<version>-osx-arm64.dmg` holds `Cosm.app`; drag it to Applications.
+- **Linux:** on Debian, Ubuntu and the distributions made from them, `sudo apt install ./cosm_<version>_<arch>.deb` installs it with what it needs (WebKitGTK, GTK and GStreamer), and puts it in the desktop's menus. For other distributions, `cosm-<version>-linux-<arch>.tar.gz` holds the same program, with a README listing what to install.
+
+Cosm is not signed yet, so the first time:
+
+- **Windows** may stop the installer with "Windows protected your PC". To run it anyway, choose **More info**, then **Run anyway**. A browser may also hold the download first, as one not often downloaded; keep it from its list of downloads.
+- **macOS** will not open the app at first, saying that Apple could not check it. Try opening it once, then go to System Settings > Privacy & Security, where Cosm is listed with **Open Anyway**; choose that and confirm. (On macOS 14 and earlier, Control-click the app and choose Open instead.) Or take the mark of the download off the app with `xattr -dr com.apple.quarantine /Applications/Cosm.app`.
+
+To run it from a clone instead:
 
 ```sh
 dotnet run --project src/Quiddity.Cosm -- path/to/Story.inform
