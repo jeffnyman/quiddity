@@ -1,7 +1,10 @@
 name: Release
 
 # Builds Quiddity for each platform with tools/package.sh: quiddity-inbuild compiled
-# ahead of time to a native executable, with Inform's resources and compiled kits; the
+# ahead of time to a native executable, with Inform's resources and compiled kits; Cosm,
+# the IDE, with tools/cosm/package.sh, as each system installs an application (an
+# installer for Windows, a disk image with the app for macOS, a .deb and an archive for
+# Linux), each tested once installed; the
 # NuGet package Quiddity with tools/pack-nuget.sh, tested by tools/test-nuget.sh; and
 # the VS Code extension in editors/vscode, as a .vsix. Pushing a version tag (v1.2.3)
 # attaches the archives, the package and the .vsix to a draft GitHub Release, to be
@@ -19,6 +22,8 @@ on:
     paths:
       - .github/workflows/release.yml
       - tools/package.sh
+      - tools/cosm/**
+      - src/Quiddity.Cosm/**
       - tools/pack-nuget.sh
       - tools/test-nuget.sh
       - tools/nuget-consumer/**
@@ -54,7 +59,10 @@ jobs:
           dotnet-version: 10.0.x
       - name: Install NativeAOT prerequisites
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev dpkg-dev
+      - name: Install Inno Setup, for Cosm's installer
+        if: runner.os == 'Windows'
+        run: choco install innosetup --no-progress -y
       - name: Choose the version
         shell: bash
         run: |
@@ -83,12 +91,43 @@ jobs:
             msg '{"jsonrpc":"2.0","method":"exit"}'; } | "$package/quiddity-lsp" > lsp.log
           grep -q '"documentSymbolProvider":true' lsp.log
           ls Hello.inform/Build/output.ulx Hello.inform/Build/output.gblorb Hello.materials/Release/Hello.gblorb
+      - name: Package Cosm
+        shell: bash
+        env:
+          DEBFULLNAME: ${{ vars.DEBFULLNAME }}
+          DEBEMAIL: ${{ vars.DEBEMAIL }}
+        run: |
+          package="$PWD/dist/quiddity-$VERSION-${{ matrix.rid }}"
+          if [ "$RUNNER_OS" = Windows ]; then attrib -R "$(cygpath -w "$package")\*" /S /D
+          else chmod -R u+w "$package"; fi
+          tools/cosm/package.sh ${{ matrix.rid }} "$VERSION" dist "$package/Internal"
+      - name: Test Cosm, installed
+        shell: bash
+        # As a user would install it; the program then starts and gives its version. (Its
+        # window cannot be shown here.)
+        run: |
+          case "$RUNNER_OS" in
+            Windows)
+              "dist/cosm-$VERSION-setup.exe" //VERYSILENT //CURRENTUSER //SUPPRESSMSGBOXES //NORESTART
+              cosm="$LOCALAPPDATA/Programs/Cosm/cosm.exe" ;;
+            macOS)
+              hdiutil attach -quiet -mountpoint /tmp/cosm "dist/cosm-$VERSION-${{ matrix.rid }}.dmg"
+              cosm=/tmp/cosm/Cosm.app/Contents/MacOS/cosm ;;
+            Linux)
+              sudo apt-get install -y ./dist/cosm_"$VERSION"_*.deb
+              cosm=cosm ;;
+          esac
+          "$cosm" --version | tee cosm.log
+          grep -qx "cosm $VERSION" cosm.log
       - uses: actions/upload-artifact@v7
         with:
           name: quiddity-${{ matrix.rid }}
           path: |
             dist/*.zip
             dist/*.tar.gz
+            dist/*.exe
+            dist/*.dmg
+            dist/*.deb
           if-no-files-found: error
 
   nuget:

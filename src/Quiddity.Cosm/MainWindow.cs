@@ -88,13 +88,13 @@ public sealed partial class MainWindow : Window
         grammars = new InformGrammars(IsDark ? ThemeName.DarkPlus : ThemeName.LightPlus);
         // The images every page shares: the Results' and the Index's as much as the manuals'
         server.Zoom = settings.PagesZoom;
-        server.Mount("imagery", Path.Combine(AppContext.BaseDirectory, "Resources", "Imagery"));
+        server.Mount("imagery", Installed.PathOf("Resources", "Imagery"));
         // The VS Code extension's play pane, which stories are played in
-        server.Mount("play", Path.Combine(AppContext.BaseDirectory, "Play"));
+        server.Mount("play", Installed.PathOf("Play"));
         player = new Player(storyView, server, AskForFileNameAsync);
         player.RunningChanged += ShowRunning;
         // The VS Code extension's Skein pane, which shows the project's Skein
-        server.Mount("skein", Path.Combine(AppContext.BaseDirectory, "Skein"));
+        server.Mount("skein", Installed.PathOf("Skein"));
         skein = new SkeinPane(skeinView, server, this, commands => PlayAsync(commands), () => BuildForStoryAsync(), say => stage.Text = say);
         skein.RunningChanged += ShowRunning;
         transcript = new TranscriptPane(skein);
@@ -566,6 +566,7 @@ public sealed partial class MainWindow : Window
         var legacy = IdeSettings.LegacyExtensionsFolder;
         return new CompilationOptions
         {
+            InternalDirectory = Installed.PathOf("Internal"),
             LegacyExtensionsDirectory = settings.UseLegacyExtensions && Directory.Exists(legacy) ? legacy : null,
         };
     }
@@ -1088,7 +1089,7 @@ public sealed partial class MainWindow : Window
 
     private static string MakeManuals()
     {
-        var resources = Path.Combine(AppContext.BaseDirectory, "Resources");
+        var resources = Installed.PathOf("Resources");
         var set = Path.Combine(resources, "Documentation");
         var manual = Path.Combine(set, "Writing with Inform.md");
         if (!File.Exists(manual)) throw new InvalidOperationException($"The sources of the manuals were not found, in {set}.");
@@ -1100,7 +1101,7 @@ public sealed partial class MainWindow : Window
         var fresh = destination + ".new";
         if (Directory.Exists(fresh)) Directory.Delete(fresh, true);
         Directory.CreateDirectory(fresh);
-        var result = new CompilationContext().MakeDocumentation(set, fresh);
+        var result = new CompilationContext(new CompilationOptions { InternalDirectory = Installed.PathOf("Internal") }).MakeDocumentation(set, fresh);
         if (!result.Succeeded) throw new InvalidOperationException("The manuals could not be made.");
         File.WriteAllText(Path.Combine(fresh, "quiddity-documentation.txt"), stamp);
         if (Directory.Exists(destination)) Directory.Delete(destination, true);
