@@ -1,5 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace Quiddity.Compiler.Tests;
 
@@ -23,8 +25,17 @@ namespace Quiddity.Compiler.Tests;
 /// did. The reference's project was at <c>/tmp/qcase/NAME/Example.inform</c>: the
 /// directory holding the project made here is replaced by <c>/tmp/qcase/NAME</c> in these
 /// two files before they are hashed.
+///
+/// <c>Index/index.json</c>, the Index as data, is Quiddity's own and is not in the
+/// recordings. It is checked against the pages instead: every place it gives in the
+/// project's source for a kind, instance or action must be the target of one of the
+/// pages' <c>source:</c> links. The pages do not link every rule (in Chapter4, an "Every
+/// turn:" rule has none, in the reference as here), so a rule's place must instead be a
+/// line holding the rule's preamble (which may follow other sentences on that line). The pages link what an extension makes to
+/// the extension's documentation, so a place in an extension need only be a line of that
+/// extension; nothing made by Inform's own extensions has a place.
 /// </remarks>
-public sealed class IndexCases
+public sealed partial class IndexCases
 {
     private static readonly string Corpus = Path.Combine(Staging.RepositoryRoot, "tests", "GoldenMaster", "inform7");
 
@@ -87,7 +98,8 @@ public sealed class IndexCases
         var referenceWork = "/tmp/qcase/" + caseName;
         foreach (var file in Directory.GetFiles(project, "*", SearchOption.AllDirectories)
                      .Select(f => Staging.Slashed(Path.GetRelativePath(project, f)))
-                     .Where(f => !f.StartsWith("Source/", StringComparison.Ordinal) && f != "uuid.txt")
+                     .Where(f => !f.StartsWith("Source/", StringComparison.Ordinal) && f != "uuid.txt" &&
+                                 f != "Index/index.json")
                      .Order(StringComparer.Ordinal))
         {
             var bytes = File.ReadAllBytes(Path.Combine(project, file));
@@ -97,5 +109,45 @@ public sealed class IndexCases
             actual.Append(Convert.ToHexStringLower(SHA256.HashData(bytes))).Append(' ').Append(file).Append('\n');
         }
         Assert.Equal(expected, actual.ToString());
+        PlacesAreLinkedFromThePages(project);
+    }
+
+    [GeneratedRegex("href=\"source:([^\"?#]*)(?:\\?[^\"#]*)?#line([0-9]+)\"")]
+    private static partial Regex SourceLink();
+
+    /// <summary>Every place in the project's source in the Index as data is the target of a link in its pages.</summary>
+    private static void PlacesAreLinkedFromThePages(string project)
+    {
+        var index = Path.Combine(project, "Index");
+        var links = new HashSet<(string, int)>();
+        foreach (var page in Directory.GetFiles(index, "*.html", SearchOption.AllDirectories))
+            foreach (Match m in SourceLink().Matches(File.ReadAllText(page)))
+                links.Add((m.Groups[1].Value, int.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture)));
+
+        using var data = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(index, "index.json")));
+        foreach (var category in new[] { "kinds", "instances", "actions", "rules" })
+            foreach (var item in data.RootElement.GetProperty(category).EnumerateArray())
+            {
+                if (item.GetProperty("place") is not { ValueKind: JsonValueKind.Object } place) continue;
+                var file = Staging.Slashed(place.GetProperty("file").GetString()!);
+                var line = place.GetProperty("line").GetInt32();
+                var where = $"{category}: {item.GetProperty("name")} at {file} line {line}";
+                Assert.False(file.Contains("/inform7/Internal/", StringComparison.Ordinal), where + " is built in");
+                if (!file.StartsWith(Staging.Slashed(project) + "/Source/", StringComparison.Ordinal))
+                {
+                    Assert.InRange(line, 1, File.ReadAllLines(file).Length);
+                    continue;
+                }
+                if (category == "rules")
+                {
+                    var text = string.Join(' ', File.ReadAllLines(file)[line - 1].Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+                    if (item.GetProperty("preamble").GetString() is { } preamble)
+                        Assert.True(text.Contains(preamble, StringComparison.OrdinalIgnoreCase),
+                            $"{where} is '{text}', not the rule's preamble '{preamble}'");
+                    continue;
+                }
+                Assert.True(links.Any(l => l.Item2 == line && (file == l.Item1 || file.EndsWith("/" + l.Item1, StringComparison.Ordinal))),
+                    where + " has no link in the Index");
+            }
     }
 }

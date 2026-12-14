@@ -1,0 +1,75 @@
+# The Index as Data
+
+Design note, for review before I write any code as this gets pretty involved.
+
+## Why
+
+The Index is the compiler's account of a story: its kinds, things, actions, rules, phrases, scenes, tables and the rest, each with where it was made. Today that account exists only as HTML pages written for the Inform apps. A program that wants to know "what is the beaker?" or "where was the opening scene made?" has to read those pages.
+
+Offering the same information as data would let:
+
+- the language server answer **go to definition** and **hover**, which need exactly this: names, what they are, and where they were made;
+- any program built on the library make its own view of a story, or ask questions the Index pages don't answer directly.
+
+## Where the information comes from
+
+The Index is not written from the compiler's internal state. The compiler first records everything the Index will need as metadata in the Inter tree, its intermediate representation of the story: one package per kind, instance, action, rule and so on, with keys such as `^name`, `^printed_name`, `^index_kind` and `^at` (the word number where it was defined). Then the index module, a separate stage of the pipeline (`src/Quiddity.Pipeline/Index`), reads only that tree and writes the pages. A word number becomes a file and line through the session's `WordLocation`, which is how each `source:` link is made.
+
+So the data can be made the same way, in the same indexing session, from the same reads of the same tree. That has three consequences:
+
+- **Nothing changes in any output.** The compiler, the tree and the HTML are untouched; the data is read beside them. Parity is not at risk.
+- **The data agrees with the Index.** It is what the pages show, read from the same place.
+- **It can be checked without new reference outputs.** For every story in the index test cases, each place in the story's source should be the target of one of the HTML Index's `source:` links. That is a strong test that costs no WSL captures. (One exception, found in the corpus: the pages don't link every rule. In one case an "Every turn:" rule has no link, in the reference as here, so a rule's place is checked by finding the rule's preamble on that line instead.)
+
+## The shape
+
+A single object on the build's result, `CompilationResult.IndexData` (null when the index is turned off, as `Index` is now), holding plain immutable records in the `Quiddity` namespace, so the library adds no new types from the ported modules to its public surface:
+
+```csharp
+public sealed record StoryIndex(
+    IReadOnlyList<IndexedKind> Kinds,
+    IReadOnlyList<IndexedInstance> Instances,     // things, rooms, and values of kinds like colour
+    IReadOnlyList<IndexedAction> Actions,
+    IReadOnlyList<IndexedRulebook> Rulebooks,     // each with its rules, in order
+    IReadOnlyList<IndexedPhrase> Phrases,
+    IReadOnlyList<IndexedScene> Scenes,
+    IReadOnlyList<IndexedTable> Tables,
+    IReadOnlyList<IndexedVariable> Variables,
+    IReadOnlyList<IndexedProperty> Properties,
+    IReadOnlyList<IndexedRelation> Relations,
+    IReadOnlyList<IndexedTerm> Lexicon);          // every name, adjective and verb, as the Index's lexicon lists them
+
+public sealed record IndexedPlace(string File, int Line);   // Place is null for what Inform's own extensions make
+
+public sealed record IndexedKind(string Name, string? Plural, string? Superkind, IndexedPlace? Place);
+public sealed record IndexedInstance(string Name, string Kind, IndexedPlace? Place, string? Within);
+// ... and so on, one small record per category
+```
+
+Every record has a `Name` and a `Place`, so a caller that only wants "what is defined where" can treat them alike, and that is all go to definition needs. The other fields are what the Index shows about each, not everything the compiler knows. The records are JSON-serializable with a source-generated context, as the play pauses are, so the language server can send them as they are.
+
+A version of the data is also written as `Index/index.json` beside the pages, since a program outside .NET then has it too. (Upstream writes no such file; it would be listed in CHANGES-FROM-UPSTREAM.md, and it would not reach any compared output.)
+
+## How the language server would use it
+
+After each build the server keeps the project's `StoryIndex`. Then:
+
+- **Go to definition:** for the words around the cursor, find the longest name in the lexicon that matches them, and go to its `Place`. Inform names are several words long ("the old oak tree"), so matching is by the longest run of words that names something, not by single identifiers.
+- **Hover:** for the same match, show what it is: "a container, in the Kitchen, made at story.ni line 12".
+- **Completion**, later: offer the names in the lexicon.
+
+The limit to state plainly: this gives **definitions**, not **references**. The data says where the beaker was made, not that a particular "it" on line 40 means the beaker, and the matching is by text. That covers most of what writers want from go to definition and hover. Knowing what each use means would need the compiler to record its parse of every sentence, which is a much bigger change, and not proposed here.
+
+## Steps
+
+1. A reader in the indexing session that writes `Index/index.json`, for kinds, instances, actions, rulebooks and rules. Tests: the corpus check above, in the index test cases.
+2. The rest of the categories, and the records on `CompilationResult.IndexData`, read from that file.
+3. The language server: go to definition and hover. Cosm and the VS Code extension get them through the server, or through the library in Cosm's case.
+
+Each step is its own PR.
+
+## Decisions
+
+1. **Scope:** the categories above, which are what the Index's pages cover, apart from the map, the figures and sounds, the commands and the "innards" (the low-level list of kits and settings). The map (rooms and their exits) is the obvious later addition.
+2. **Stability:** once other programs use these records, changing them breaks those programs. So they are marked experimental at first (.NET's `[Experimental]` attribute makes the compiler warn anyone who uses them), and that mark is dropped once the language server has used them for a while.
+3. **`index.json`:** written, beside the pages in the project's `Index` folder. It's small extra work and makes the data available outside .NET, at the cost of one more file there that upstream doesn't write.

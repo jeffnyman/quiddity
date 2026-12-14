@@ -128,4 +128,11 @@ public sealed class IndexModule
 /// An extension as the index sees it: whether it is standard (built into Inform), and
 /// how to begin and end a link to its documentation.
 /// </summary>
-public sealed record IndexedExtension(bool IsStandard, Action<TextStream?> BeginLink, Action<TextStream?> EndLink);
+public sealed record IndexedExtension(bool IsStandard, Action<TextStream?> BeginLink, Action<TextStream?> EndLink)
+{
+    /// <summary>
+    /// Whether it was found among Inform's own resources rather than the project's or the
+    /// user's (Quiddity's, for the Index as data).
+    /// </summary>
+    public bool BuiltIn { get; init; }
+}
