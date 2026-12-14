@@ -139,6 +139,14 @@ $QI -release -build -project Hello.inform
 
 This also packages a Blorb file and releases what the source asks for into `Hello.materials/Release`: here, `Hello.gblorb` and, because of "Release along with an interpreter", a web page, `play.html`, which plays the story in a browser.
 
+To read the project's Index without an Inform app, in any web browser:
+
+```sh
+$QI -build -project Hello.inform -browser-index
+```
+
+This writes a copy of the Index into `Hello.materials/Browser Index`; open its `index.html`. The compiler writes the Index for the Inform apps, so in a browser its pictures are missing and its links to the source and the manuals go nowhere. In the copy they work: a link to the source shows that line of it, a link to the manuals opens them, and a paste button copies its text, to paste into the source. The manuals for browsers are made the first time they are needed, and kept for every project. `-browser-index` without `-build` copies the Index the last build wrote.
+
 As with upstream's tools, `-internal` gives other resources to use, and a directory holding `inform7/Internal` is used when run from it.
 
 ### Within a Program
