@@ -27,28 +27,32 @@ A single object on the build's result, `CompilationResult.IndexData` (null when 
 
 ```csharp
 public sealed record StoryIndex(
+    int Version,
     IReadOnlyList<IndexedKind> Kinds,
     IReadOnlyList<IndexedInstance> Instances,     // things, rooms, and values of kinds like colour
     IReadOnlyList<IndexedAction> Actions,
     IReadOnlyList<IndexedRulebook> Rulebooks,     // each with its rules, in order
-    IReadOnlyList<IndexedPhrase> Phrases,
-    IReadOnlyList<IndexedScene> Scenes,
+    IReadOnlyList<IndexedRule> Rules,
+    IReadOnlyList<IndexedPhrase> Phrases,         // as the Phrasebook shows them: "polish (thing) carefully"
+    IReadOnlyList<IndexedScene> Scenes,           // each with its named ends
     IReadOnlyList<IndexedTable> Tables,
     IReadOnlyList<IndexedVariable> Variables,
-    IReadOnlyList<IndexedProperty> Properties,
+    IReadOnlyList<IndexedProperty> Properties,    // the Index gives no place for these
     IReadOnlyList<IndexedRelation> Relations,
     IReadOnlyList<IndexedTerm> Lexicon);          // every name, adjective and verb, as the Index's lexicon lists them
 
 public sealed record IndexedPlace(string File, int Line);   // Place is null for what Inform's own extensions make
 
-public sealed record IndexedKind(string Name, string? Plural, string? Superkind, IndexedPlace? Place);
-public sealed record IndexedInstance(string Name, string Kind, IndexedPlace? Place, string? Within);
-// ... and so on, one small record per category
+public sealed record IndexedKind(string Name, string? Plural, string? Superkind, IndexedPlace? Place) : IIndexedItem;
+public sealed record IndexedInstance(string Name, string? Kind, string? Within, IndexedPlace? Place) : IIndexedItem;
+// ... and so on, one small record per category (src/Quiddity.Embedding/StoryIndex.cs)
 ```
 
-Every record has a `Name` and a `Place`, so a caller that only wants "what is defined where" can treat them alike, and that is all go to definition needs. The other fields are what the Index shows about each, not everything the compiler knows. The records are JSON-serializable with a source-generated context, as the play pauses are, so the language server can send them as they are.
+Every record has a `Name` and a `Place` (the interface `IIndexedItem`, and `StoryIndex.Items` lists them all), so a caller that only wants "what is defined where" can treat them alike, and that is all go to definition needs. The other fields are what the Index shows about each, not everything the compiler knows.
 
-A version of the data is also written as `Index/index.json` beside the pages, since a program outside .NET then has it too. (Upstream writes no such file; it would be listed in CHANGES-FROM-UPSTREAM.md, and it would not reach any compared output.)
+Phrases are the one category not read from metadata of their own: the compiler stores each Phrasebook entry as the HTML the page shows, so a phrase's text is that entry's text, and its place is the line of its `source:` link. (Giving the entries metadata of their own would change the Inter tree, which is compared with the reference's.)
+
+The data is written as `Index/index.json` beside the pages, so a program outside .NET has it too, and the library reads the records from that file. (Upstream writes no such file; it is listed in CHANGES-FROM-UPSTREAM.md, and it reaches no compared output.)
 
 ## How the language server would use it
 

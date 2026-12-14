@@ -28,8 +28,8 @@ namespace Quiddity.Compiler.Tests;
 ///
 /// <c>Index/index.json</c>, the Index as data, is Quiddity's own and is not in the
 /// recordings. It is checked against the pages instead: every place it gives in the
-/// project's source for a kind, instance or action must be the target of one of the
-/// pages' <c>source:</c> links. The pages do not link every rule (in Chapter4, an "Every
+/// project's source, of anything but a rule, must be the target of one of the pages'
+/// <c>source:</c> links. The pages do not link every rule (in Chapter4, an "Every
 /// turn:" rule has none, in the reference as here), so a rule's place must instead be a
 /// line holding the rule's preamble (which may follow other sentences on that line). The pages link what an extension makes to
 /// the extension's documentation, so a place in an extension need only be a line of that
@@ -125,29 +125,36 @@ public sealed partial class IndexCases
                 links.Add((m.Groups[1].Value, int.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture)));
 
         using var data = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(index, "index.json")));
-        foreach (var category in new[] { "kinds", "instances", "actions", "rules" })
-            foreach (var item in data.RootElement.GetProperty(category).EnumerateArray())
+        var root = data.RootElement;
+        var items = new[] { "kinds", "instances", "actions", "rulebooks", "rules", "phrases", "scenes", "tables",
+                "variables", "properties", "relations", "lexicon" }
+            .SelectMany(category => root.GetProperty(category).EnumerateArray().Select(item => (category, item)))
+            .Concat(root.GetProperty("rulebooks").EnumerateArray()
+                .SelectMany(book => book.GetProperty("rules").EnumerateArray().Select(item => ("rules", item))))
+            .Concat(root.GetProperty("scenes").EnumerateArray()
+                .SelectMany(scene => scene.GetProperty("ends").EnumerateArray().Select(item => ("scene ends", item))));
+        foreach (var (category, item) in items)
+        {
+            if (item.GetProperty("place") is not { ValueKind: JsonValueKind.Object } place) continue;
+            var file = Staging.Slashed(place.GetProperty("file").GetString()!);
+            var line = place.GetProperty("line").GetInt32();
+            var where = $"{category}: {item.GetProperty("name")} at {file} line {line}";
+            Assert.False(file.Contains("/inform7/Internal/", StringComparison.Ordinal), where + " is built in");
+            if (!file.StartsWith(Staging.Slashed(project) + "/Source/", StringComparison.Ordinal))
             {
-                if (item.GetProperty("place") is not { ValueKind: JsonValueKind.Object } place) continue;
-                var file = Staging.Slashed(place.GetProperty("file").GetString()!);
-                var line = place.GetProperty("line").GetInt32();
-                var where = $"{category}: {item.GetProperty("name")} at {file} line {line}";
-                Assert.False(file.Contains("/inform7/Internal/", StringComparison.Ordinal), where + " is built in");
-                if (!file.StartsWith(Staging.Slashed(project) + "/Source/", StringComparison.Ordinal))
-                {
-                    Assert.InRange(line, 1, File.ReadAllLines(file).Length);
-                    continue;
-                }
-                if (category == "rules")
-                {
-                    var text = string.Join(' ', File.ReadAllLines(file)[line - 1].Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-                    if (item.GetProperty("preamble").GetString() is { } preamble)
-                        Assert.True(text.Contains(preamble, StringComparison.OrdinalIgnoreCase),
-                            $"{where} is '{text}', not the rule's preamble '{preamble}'");
-                    continue;
-                }
-                Assert.True(links.Any(l => l.Item2 == line && (file == l.Item1 || file.EndsWith("/" + l.Item1, StringComparison.Ordinal))),
-                    where + " has no link in the Index");
+                Assert.InRange(line, 1, File.ReadAllLines(file).Length);
+                continue;
             }
+            if (category == "rules")
+            {
+                var text = string.Join(' ', File.ReadAllLines(file)[line - 1].Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+                if (item.GetProperty("preamble").GetString() is { } preamble)
+                    Assert.True(text.Contains(preamble, StringComparison.OrdinalIgnoreCase),
+                        $"{where} is '{text}', not the rule's preamble '{preamble}'");
+                continue;
+            }
+            Assert.True(links.Any(l => l.Item2 == line && (file == l.Item1 || file.EndsWith("/" + l.Item1, StringComparison.Ordinal))),
+                where + " has no link in the Index");
+        }
     }
 }

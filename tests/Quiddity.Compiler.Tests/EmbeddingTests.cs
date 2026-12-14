@@ -209,6 +209,39 @@ public sealed class EmbeddingTests
         Assert.Contains("Welcome.html", build.Index.Keys);
     }
 
+#pragma warning disable QUIDDITY001 // the Index as data is experimental
+    [Fact]
+    public void CarriesTheIndexAsData()
+    {
+        const string source = "\"Lab\" by \"Tester\"\n\nThe Lab is a room.\nA beaker is a kind of container.\n" +
+            "The red beaker is a beaker in the Lab.\n\nTo polish (item - a thing):\n\tsay \"Polished.\"\n\n" +
+            "Instead of taking the red beaker: say \"Fragile.\"\n";
+        var result = Shared(() => Context().Compile(Story.FromSource(source)));
+        Assert.True(result.Succeeded, result.Output);
+        var data = result.IndexData;
+        Assert.NotNull(data);
+
+        var beaker = Assert.Single(data.Kinds, k => k.Name == "beaker");
+        Assert.Equal("container", beaker.Superkind);
+        Assert.Equal(4, beaker.Place?.Line);
+        Assert.EndsWith("story.ni", beaker.Place?.File, StringComparison.Ordinal);
+        var red = Assert.Single(data.Instances, i => i.Name == "red beaker");
+        Assert.Equal(("beaker", "Lab", 5), (red.Kind, red.Within, red.Place?.Line));
+        Assert.Equal(7, Assert.Single(data.Phrases, p => p.Name == "polish (thing)").Place?.Line);
+        Assert.Equal(10, Assert.Single(data.Rules, r => r.Preamble == "Instead of taking the red beaker").Place?.Line);
+        Assert.Contains(data.Lexicon, t => t is { Name: "red beaker", PartOfSpeech: "object" });
+
+        // What Inform's own extensions make has no place
+        Assert.Null(Assert.Single(data.Actions, a => a.Name == "taking").Place);
+        Assert.Contains(data.Items, i => i.Name == "Lab" && i.Place?.Line == 3);
+
+        var unindexed = Shared(() => new CompilationContext(Context().Options with { Index = false }).Compile(Story.FromSource(source)));
+        Assert.Null(unindexed.IndexData);
+        Assert.Null(StoryIndex.Parse("{\"version\": 2}"));
+        Assert.Null(StoryIndex.Parse("not JSON"));
+    }
+#pragma warning restore QUIDDITY001
+
     [Fact]
     public void CanBeCancelled()
     {
