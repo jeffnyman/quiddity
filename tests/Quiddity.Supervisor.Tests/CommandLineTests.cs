@@ -32,8 +32,10 @@ public sealed class CommandLineTests
 
         var (exit, output) = InbuildRunner.Run(args);
 
-        // Quiddity's own switch, -create (see CHANGES-FROM-UPSTREAM.md), is not in the reference's -help
-        output = string.Join('\n', output.Split('\n').Where(l => !l.StartsWith("-create ", StringComparison.Ordinal)));
+        // Quiddity's own switches, -create and -browser-index (see CHANGES-FROM-UPSTREAM.md), are
+        // not in the reference's -help
+        output = string.Join('\n', output.Split('\n').Where(l =>
+            !l.StartsWith("-create ", StringComparison.Ordinal) && !l.StartsWith("-browser-index ", StringComparison.Ordinal)));
         var actual = InbuildRunner.Normalised(output, InbuildRunner.DataDirectory, "") + $"exit {exit}\n";
         var expected = InbuildRunner.ReadText(Path.Combine(InbuildRunner.DataDirectory, "cli", name + ".txt"));
         Assert.Equal(expected, actual);

@@ -93,6 +93,7 @@ public sealed class InbuildTool
     private const int MarkdownModelClsw = 71;
     private const int MarkdownVariationClsw = 72;
     private const int CreateClsw = 73; // Quiddity's
+    private const int BrowserIndexClsw = 74; // Quiddity's
 
     /// <summary>The syntax module's setup in <c>inbuild</c>: its node types, categories and annotations.</summary>
     public static SyntaxSetup SyntaxSetup => new()
@@ -137,6 +138,9 @@ public sealed class InbuildTool
 
     /// <summary>Quiddity's: the project bundle which <c>-create</c> makes, if any.</summary>
     private Pathname? toCreate;
+
+    /// <summary>Quiddity's: whether <c>-browser-index</c> asks for the project's Index for browsers.</summary>
+    private bool browserIndex;
 
     // Markdown settings
     private Filename? markdownFrom;
@@ -256,10 +260,39 @@ public sealed class InbuildTool
         {
             ActOnTheTargets();
         }
+        if (browserIndex && !f.Errors.HaveOccurred) WriteBrowserIndex();
 
         // Shutting down the modules does nothing.
         if (f.Errors.HaveOccurred) return 1;
         return 0;
+    }
+
+    /// <summary>Quiddity's: the work of <c>-browser-index</c>, after any build.</summary>
+    private void WriteBrowserIndex()
+    {
+        var project = Supervisor.Supervisor.ProjectSetAtCommandLine(s);
+        if (project is null)
+        {
+            f.Errors.Fatal("-browser-index needs a project, given with -project");
+            return;
+        }
+        var P = Projects.Path(project)!;
+        var M = Projects.MaterialsPath(project)!;
+        try
+        {
+            var page = BrowserIndex.Write(f.HostPath(P), f.HostPath(M), destination =>
+            {
+                var set = Pathnames.FromText(Str.Literal(Path.Combine(BrowserIndex.ResourcesFolder, "Documentation").Replace('\\', '/')));
+                var cd = DocumentationCompiler.CompileFromPath(s, set!, null, null);
+                if (cd is not null)
+                    DocumentationRenderer.AsHtml(s, Pathnames.FromText(Str.Literal(destination.Replace('\\', '/')))!, cd, null, null);
+            });
+            f.Print("Wrote the Index for browsers: open '%S'\n", Str.Literal(page.Replace('\\', '/')));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            f.Errors.WithText("could not write the Index for browsers: %S", Str.Literal(e.Message));
+        }
     }
 
     private int Methodology() => dryRunMode ? BuildMethodologies.DryRunMethodology : BuildMethodologies.ShellMethodology;
@@ -518,6 +551,8 @@ public sealed class InbuildTool
             "append _v number to destination filenames on -copy-to or -sync-to", true);
         cl.DeclareSwitch(BuildClsw, "build", 1, "incrementally build target(s)");
         cl.DeclareSwitch(CreateClsw, "create", 2, "create a new Inform project X, with source text to begin from");
+        cl.DeclareSwitch(BrowserIndexClsw, "browser-index", 1,
+            "write a copy of the project's Index which a web browser can show, into its materials folder");
         cl.DeclareSwitch(RebuildClsw, "rebuild", 1, "completely rebuild target(s)");
         cl.DeclareSwitch(InspectClsw, "inspect", 1, "show target(s) but take no action");
         cl.DeclareSwitch(GraphClsw, "graph", 1, "show dependency graph of target(s) but take no action");
@@ -616,6 +651,7 @@ public sealed class InbuildTool
             case DocumentClsw: inbuildTask = DocumentTtask; break;
             case ModerniseClsw: inbuildTask = ModerniseTtask; break;
             case CreateClsw: toCreate = Pathnames.FromText(arg); break;
+            case BrowserIndexClsw: browserIndex = true; break;
             case ArchiveToClsw:
                 destinationNest = Nests.New(Pathnames.FromText(arg));
                 inbuildTask = ArchiveToTtask;
