@@ -25,6 +25,8 @@ The analysis tool for the module graph is `oracle/modgraph.cs`; see `docs/archit
 
 `upstream-changes.cs` lists what has changed upstream since the snapshot, and which of Quiddity's files port each changed section, as the first step of an update (see [docs/upstream-updates.md](../docs/upstream-updates.md)): `dotnet run tools/upstream-changes.cs -- --inform ../inform --inweb ../inweb --inform6 ../Inform6 --out changes.md`.
 
+`internal-error-locations.py` keeps the upstream locations of internal errors in step with the oracle: each `InternalErrorException.Raise` and `Errors.InternalError` call names the web file and line that upstream's `internal_error` reports there, and after `oracle/` is regenerated the script moves any that no longer name an `internal_error` with that message to the nearest one in the same file that does (`python3 tools/internal-error-locations.py`, from the repository root). `InternalErrorLocationTests` in `tests/Quiddity.Problems.Tests` checks them all.
+
 `compiler/capture.sh` records the reference build's outputs for the compiler's test corpora (problems, compiles, documentation examples, index, internals) in the layout of `tests/Quiddity.Compiler.Tests/Data`; run on the current reference build, it reproduces the committed recordings exactly.
 
 `pack-index-probe.cs` packs the records of the index probe into the archives its tests read (`tests/Quiddity.Pipeline.Tests/Data/index/*.br`), as described in `index-probe.c` there: `dotnet run tools/pack-index-probe.cs -- STAGE OUTFILE`.
