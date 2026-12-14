@@ -16,7 +16,7 @@ namespace Quiddity.Cosm;
 /// </summary>
 public sealed class InformGrammars : IRegistryOptions
 {
-    private static readonly string Folder = Path.Combine(AppContext.BaseDirectory, "Syntaxes");
+    private static readonly string Folder = Installed.PathOf("Syntaxes");
 
     /// <summary>Each grammar's file, by its scope name.</summary>
     private static readonly Dictionary<string, string> Files = new(StringComparer.Ordinal)

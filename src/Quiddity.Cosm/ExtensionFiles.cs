@@ -26,7 +26,7 @@ public sealed record Extension(string Title, string Author, string Path, Extensi
 public static class ExtensionFiles
 {
     /// <summary>Inform's own extensions: those in the built-in resources installed beside the IDE.</summary>
-    public static string BuiltInNest => System.IO.Path.Combine(AppContext.BaseDirectory, "Internal");
+    public static string BuiltInNest => Installed.PathOf("Internal");
 
     /// <summary>The extensions of a nest, by author and then title; none if it has no Extensions folder.</summary>
     public static IReadOnlyList<Extension> In(string nest, ExtensionPlace place)

@@ -72,8 +72,15 @@ case "$rid" in
   osx-*)
     bundle=$work/Cosm.app
     mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
-    # The whole program in Contents/MacOS, where Cosm finds what it reads beside itself
-    cp -Rp "$app/." "$bundle/Contents/MacOS/"
+    # The program and its libraries in Contents/MacOS, which may hold only code for the app
+    # to be signed; everything else it reads in Contents/Resources, where it looks for them
+    # (Quiddity.Cosm/Installed.cs)
+    for item in "$app"/* "$app"/.[!.]*; do
+      [ -e "$item" ] || continue
+      if [ -f "$item" ] && file -b "$item" | grep -q Mach-O; then cp -p "$item" "$bundle/Contents/MacOS/"
+      else cp -Rp "$item" "$bundle/Contents/Resources/"; fi
+    done
+    ls "$bundle/Contents/MacOS"
     sed "s/@VERSION@/$version/g" "$root/tools/cosm/Info.plist" > "$bundle/Contents/Info.plist"
     printf 'APPL????' > "$bundle/Contents/PkgInfo"
     plutil -lint "$bundle/Contents/Info.plist"
@@ -84,8 +91,13 @@ case "$rid" in
       sips -z $((size * 2)) $((size * 2)) "$root/assets/quiddity-icon.png" --out "$icons/icon_${size}x${size}@2x.png" > /dev/null
     done
     iconutil -c icns "$icons" -o "$bundle/Contents/Resources/cosm.icns"
-    codesign --force --deep --sign - "$bundle"
-    codesign --verify --deep --strict "$bundle"
+    # What is in the app is signed before the app itself, whose signature covers it
+    for code in "$bundle"/Contents/MacOS/*; do
+      if [ "$(basename "$code")" != cosm ]; then codesign --force --sign - "$code"; fi
+    done
+    codesign --force --sign - "$bundle"
+    codesign --verify --strict --verbose=2 "$bundle"
+    "$bundle/Contents/MacOS/cosm" --version
     staging=$work/dmg
     mkdir -p "$staging"
     cp -Rp "$bundle" "$staging/"
