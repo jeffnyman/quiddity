@@ -56,10 +56,10 @@ public sealed class InterSymbolsTable : Allocated
 
     public static InterSymbol? SearchInner(InterSymbolsTable? T, TextStream? name, bool create, uint ID, bool wireFollowing)
     {
-        if (T is null) InternalErrorException.Raise("no symbols table");
+        if (T is null) InternalErrorException.Raise("no symbols table", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 102);
         if (Str.Len(name) == 0)
         {
-            if (create) InternalErrorException.Raise("cannot create a symbol with the empty name");
+            if (create) InternalErrorException.Raise("cannot create a symbol with the empty name", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 111);
             return null;
         }
 
@@ -90,7 +90,7 @@ public sealed class InterSymbolsTable : Allocated
         else if (T.NextFreeSymbolId <= ID) T.NextFreeSymbolId = ID + 1;
         S = InterSymbol.NewForSymbolsTable(name, T, ID);
         var index = (int)ID - (int)SymbolBaseVal;
-        if (index < 0) InternalErrorException.Raise("bad symbol ID index");
+        if (index < 0) InternalErrorException.Raise("bad symbol ID index", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 146);
         if (index >= T.SymbolArraySize)
         {
             var newSize = T.SymbolArraySize;
@@ -100,7 +100,7 @@ public sealed class InterSymbolsTable : Allocated
             T.SymbolArraySize = newSize;
             T.SymbolArray = enlarged;
         }
-        if (index >= T.SymbolArraySize) InternalErrorException.Raise("inter symbols expansion failed");
+        if (index >= T.SymbolArraySize) InternalErrorException.Raise("inter symbols expansion failed", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 162);
         T.SymbolArray[index] = S;
         if (T.SymbolsDictionary is not null)
         {
@@ -208,12 +208,12 @@ public sealed class InterSymbolsTable : Allocated
 
     public static uint IdFromSymbolNotCreating(InterTree I, InterPackage? P, InterSymbol? S)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 338);
         var T = InterPackage.Scope(P) ?? InterTree.GlobalScope(I);
         if (T != S!.OwningTable)
         {
             I.Module.Log("Symbol is $3, owned by $4, but we wanted ID from $4\n", S, S.OwningTable, T);
-            InternalErrorException.Raise("ID not available in this scope");
+            InternalErrorException.Raise("ID not available in this scope", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 343);
         }
         return S.SymbolId;
     }
@@ -222,15 +222,15 @@ public sealed class InterSymbolsTable : Allocated
 
     public static uint IdFromSymbol(InterTree? I, InterPackage? P, InterSymbol? S)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 426);
         var pTable = InterPackage.Scope(P) ?? InterTree.GlobalScope(I!);
         return IdFromSymbolInTable(pTable, S);
     }
 
     public static uint IdFromSymbolInTable(InterSymbolsTable? pTable, InterSymbol? S)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
-        if (pTable is null) InternalErrorException.Raise("no table");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 433);
+        if (pTable is null) InternalErrorException.Raise("no table", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 434);
         var spTable = S!.OwningTable;
         if (pTable != spTable)
         {
@@ -264,7 +264,7 @@ public sealed class InterSymbolsTable : Allocated
         var chain = new List<InterPackage>();
         while (P is not null)
         {
-            if (chain.Count >= InterPackage.MaxUrlSymbolNameDepth) InternalErrorException.Raise("package nesting too deep");
+            if (chain.Count >= InterPackage.MaxUrlSymbolNameDepth) InternalErrorException.Raise("package nesting too deep", "inter/bytecode-module/Chapter 2/Symbols Tables.w", 490);
             chain.Add(P);
             P = InterPackage.Parent(P);
         }

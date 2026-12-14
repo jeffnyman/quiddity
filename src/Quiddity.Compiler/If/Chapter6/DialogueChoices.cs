@@ -181,7 +181,7 @@ public static partial class DialogueChoices
                         failedAlready = true;
                     }
                 }
-                else InternalErrorException.Raise("damaged DIALOGUE_CHOICE_NT subtree");
+                else InternalErrorException.Raise("damaged DIALOGUE_CHOICE_NT subtree", "inform7/if-module/Chapter 6/Dialogue Choices.w", 104);
             }
             if (!failedAlready)
             {
@@ -247,7 +247,7 @@ public static partial class DialogueChoices
         }
         // Create the choice as an instance of the kind dialogue choice
         {
-            if (m.KDialogueChoice is null) InternalErrorException.Raise("DialogueKit has not created K_dialogue_choice");
+            if (m.KDialogueChoice is null) InternalErrorException.Raise("DialogueKit has not created K_dialogue_choice", "inform7/if-module/Chapter 6/Dialogue Choices.w", 257);
             var W = dc.ChoiceName;
             if (Wordings.Empty(W))
             {

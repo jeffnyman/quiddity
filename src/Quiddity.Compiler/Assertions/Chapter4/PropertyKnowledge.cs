@@ -11,7 +11,7 @@ public static partial class AssertionsPropertyKnowledge
 {
     public static void InitialiseGlobalVariable(CompilerModule cm, NonlocalVariable? q, ParseNode? val)
     {
-        if (q is null) InternalErrorException.Raise("tried to initialise null variable");
+        if (q is null) InternalErrorException.Raise("tried to initialise null variable", "inform7/assertions-module/Chapter 4/Property Knowledge.w", 10);
         VariableSubjects.TypecheckInitialValue(cm, q, val, 0);
 
         var var = Lvalues.NewActualNONLOCALVARIABLE(cm, q);

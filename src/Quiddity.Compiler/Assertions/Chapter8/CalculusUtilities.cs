@@ -87,7 +87,7 @@ public static partial class PropositionsAbstract
     public static PcalcProp? ToSetProperty(CompilerModule cm, Property? prn, ParseNode? val)
     {
         if (val is null) return null;
-        if (ValueProperties.GetSettingBp(cm, prn) is null) InternalErrorException.Raise("no BP for this property");
+        if (ValueProperties.GetSettingBp(cm, prn) is null) InternalErrorException.Raise("no BP for this property", "inform7/assertions-module/Chapter 8/Calculus Utilities.w", 100);
         return Atoms.BinaryPredicateNew(ValueProperties.GetSettingBp(cm, prn),
             Terms.NewVariable(cm.Calculus, 0), Terms.NewConstant(val));
     }
@@ -226,7 +226,7 @@ public static partial class PropositionsAbstract
                         // Conjoin atoms to assert from an adjective
                         var negateMe = false;
                         var pred = AssertionsNodeAnnotations.Predicate.Get(p);
-                        if (pred is null) InternalErrorException.Raise("adjective without predicate");
+                        if (pred is null) InternalErrorException.Raise("adjective without predicate", "inform7/assertions-module/Chapter 8/Calculus Utilities.w", 267);
                         if (AdjectivalPredicates.Parity(cm, pred) == 0) negateMe = true;
                         if (AssertionsNodeAnnotations.CreationProposition.Get(p) is not null)
                             prop = Propositions.Conjoin(cm.Calculus, prop, AssertionsNodeAnnotations.CreationProposition.Get(p));

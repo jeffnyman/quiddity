@@ -148,13 +148,13 @@ public static class Stock
     public static void AddFormToUsage(GrammaticalUsage gu, int f)
     {
         if (gu.Used is not null) f = Lcon.SetId(f, 1 + gu.Used.AllocationId);
-        if (gu.NoPossibleForms >= GrammaticalUsage.MaxGuForms) InternalErrorException.Raise("too many forms");
+        if (gu.NoPossibleForms >= GrammaticalUsage.MaxGuForms) InternalErrorException.Raise("too many forms", "services/linguistics-module/Chapter 1/Stock Control.w", 177);
         gu.PossibleForms[gu.NoPossibleForms++] = f;
     }
 
     public static int FirstFormInUsage(GrammaticalUsage gu)
     {
-        if (gu.NoPossibleForms == 0) InternalErrorException.Raise("unformed usage");
+        if (gu.NoPossibleForms == 0) InternalErrorException.Raise("unformed usage", "services/linguistics-module/Chapter 1/Stock Control.w", 182);
         return gu.PossibleForms[0];
     }
 
@@ -202,7 +202,7 @@ public static class Stock
 
     public static void AddToSws(SmallWordSet sws, VocabularyEntry? ve, object? res)
     {
-        if (sws.Used >= sws.Extent) InternalErrorException.Raise("small word set exhausted");
+        if (sws.Used >= sws.Extent) InternalErrorException.Raise("small word set exhausted", "services/linguistics-module/Chapter 1/Stock Control.w", 250);
         sws.WordVe[sws.Used] = ve;
         sws.Results[sws.Used] = res;
         sws.Used++;

@@ -126,7 +126,7 @@ public static partial class AdjectiveAmbiguity
     /// </summary>
     public static void Sort(CompilerModule cm, Adjective? adj)
     {
-        if (adj is null) InternalErrorException.Raise("tried to sort meanings for null adjective");
+        if (adj is null) InternalErrorException.Raise("tried to sort meanings for null adjective", "inform7/assertions-module/Chapter 8/Adjective Ambiguity.w", 161);
         var data = Data(adj!);
         foreach (var am in data.InDefnOrder!)
             AdjectiveMeaningDomains.DetermineIfPossible(cm, am);

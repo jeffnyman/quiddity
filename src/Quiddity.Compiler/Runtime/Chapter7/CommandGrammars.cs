@@ -73,7 +73,7 @@ public static partial class RTCommandGrammars
             case IFModule.CreatureTokenGtc: return Hierarchy.Find(cm, VerbDirectiveCreatureHl);
             case IFModule.TopicTokenGtc: return Hierarchy.Find(cm, VerbDirectiveTopicHl);
             case IFModule.MultiexceptTokenGtc: return Hierarchy.Find(cm, VerbDirectiveMultiexceptHl);
-            default: InternalErrorException.Raise("tried to find inter name for invalid GTC"); break;
+            default: InternalErrorException.Raise("tried to find inter name for invalid GTC", "inform7/runtime-module/Chapter 7/Command Grammars.w", 60); break;
         }
         return null;
     }
@@ -110,7 +110,7 @@ public static partial class RTCommandGrammars
     public static InterName? GetPropertyGPRFnIname(CompilerModule cm, CommandGrammar? cg)
     {
         if (cg is null || cg.CgIs != IFModule.CgIsPropertyName)
-            InternalErrorException.Raise("prn_iname unavailable");
+            InternalErrorException.Raise("prn_iname unavailable", "inform7/runtime-module/Chapter 7/Command Grammars.w", 114);
         if (cg!.CompilationData.PropertyGPRFnIname is null)
             cg.CompilationData.PropertyGPRFnIname =
                 Hierarchy.MakeInameIn(cm, PropertyGprFnHl, Package(cm, cg));
@@ -120,7 +120,7 @@ public static partial class RTCommandGrammars
     public static InterName? GetCgTokenIname(CompilerModule cm, CommandGrammar? cg)
     {
         if (cg is null || cg.CgIs != IFModule.CgIsToken)
-            InternalErrorException.Raise("cg_token_iname unavailable");
+            InternalErrorException.Raise("cg_token_iname unavailable", "inform7/runtime-module/Chapter 7/Command Grammars.w", 128);
         if (cg!.CompilationData.CgTokenIname is null)
         {
             if (Str.Len(cg.CompilationData.CGISTOKENIdentifier) > 0)
@@ -136,14 +136,14 @@ public static partial class RTCommandGrammars
 
     public static void SetCGISTOKENIdentifier(CompilerModule cm, CommandGrammar? cg, Wording W)
     {
-        if (cg!.CompilationData.CgTokenIname is not null) InternalErrorException.Raise("too late to translate");
+        if (cg!.CompilationData.CgTokenIname is not null) InternalErrorException.Raise("too late to translate", "inform7/runtime-module/Chapter 7/Command Grammars.w", 143);
         cm.Foundation.WriteTo(cg.CompilationData.CGISTOKENIdentifier, "%N", Wordings.FirstWn(W));
     }
 
     public static InterName? GetConsultFnIname(CompilerModule cm, CommandGrammar? cg)
     {
         if (cg is null || cg.CgIs != IFModule.CgIsConsult)
-            InternalErrorException.Raise("cg_token_iname unavailable");
+            InternalErrorException.Raise("cg_token_iname unavailable", "inform7/runtime-module/Chapter 7/Command Grammars.w", 152);
         if (cg!.CompilationData.ConsultFnIname is null)
             cg.CompilationData.ConsultFnIname =
                 Hierarchy.MakeInameIn(cm, ConsultFnHl, Package(cm, cg));
@@ -304,7 +304,7 @@ public static partial class RTCommandGrammars
 
     public static void CompileForValueGPR(CompilerModule cm, GprKit? kit, CommandGrammar? cg)
     {
-        if (cg!.CgIs != IFModule.CgIsValue) InternalErrorException.Raise("not CG_IS_VALUE");
+        if (cg!.CgIs != IFModule.CgIsValue) InternalErrorException.Raise("not CG_IS_VALUE", "inform7/runtime-module/Chapter 7/Command Grammars.w", 342);
 
         if (CGLines.ListLength(cm, cg) > 0)
         {
@@ -316,10 +316,10 @@ public static partial class RTCommandGrammars
 
     public static void CompileForSubjectGPR(CompilerModule cm, GprKit? kit, CommandGrammar? cg)
     {
-        if (cg!.CgIs != IFModule.CgIsSubject) InternalErrorException.Raise("not CG_IS_SUBJECT");
+        if (cg!.CgIs != IFModule.CgIsSubject) InternalErrorException.Raise("not CG_IS_SUBJECT", "inform7/runtime-module/Chapter 7/Command Grammars.w", 367);
         var subj = cg.SubjUnderstood;
         if (Data(cm, subj)!.UnderstandAsThisSubject != cg)
-            InternalErrorException.Raise("link between subject and CG broken");
+            InternalErrorException.Raise("link between subject and CG broken", "inform7/runtime-module/Chapter 7/Command Grammars.w", 370);
 
         cm.Foundation.LogIf(IFModule.GrammarDa, "Parse_name content for $j:\n", subj);
         CompileGeneral(cm, kit, Data(cm, subj)!.UnderstandAsThisSubject);

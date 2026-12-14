@@ -154,9 +154,9 @@ public static class Annotations
     /// <summary>Declares an annotation type, with the function which logs it (upstream's <c>Annotations::declare_type</c>).</summary>
     public static void DeclareType(SyntaxModule m, int id, AnnotationWriter f)
     {
-        if (id < 0 || id >= m.MaxAnnotNumber) InternalErrorException.Raise("annot out of range");
-        if (f is null) InternalErrorException.Raise("no logging function");
-        if (m.KnownAnnotationTypes[id] is not null) InternalErrorException.Raise("annot declared twice");
+        if (id < 0 || id >= m.MaxAnnotNumber) InternalErrorException.Raise("annot out of range", "services/syntax-module/Chapter 2/Node Annotations.w", 89);
+        if (f is null) InternalErrorException.Raise("no logging function", "services/syntax-module/Chapter 2/Node Annotations.w", 90);
+        if (m.KnownAnnotationTypes[id] is not null) InternalErrorException.Raise("annot declared twice", "services/syntax-module/Chapter 2/Node Annotations.w", 95);
         m.KnownAnnotationTypes[id] = new ParseNodeAnnotationType { WriterFunction = f! };
     }
 
@@ -168,9 +168,9 @@ public static class Annotations
         for (var pna = pn.Annotations; pna is not null; pna = pna.NextAnnotation)
         {
             var id = pna.AnnotationId;
-            if (id < 0 || id >= m.MaxAnnotNumber) InternalErrorException.Raise("annot out of range");
+            if (id < 0 || id >= m.MaxAnnotNumber) InternalErrorException.Raise("annot out of range", "services/syntax-module/Chapter 2/Node Annotations.w", 105);
             var type = m.KnownAnnotationTypes[id];
-            if (type is null) InternalErrorException.Raise("undeclared annot");
+            if (type is null) InternalErrorException.Raise("undeclared annot", "services/syntax-module/Chapter 2/Node Annotations.w", 106);
             type!.WriterFunction(output, pn);
         }
     }
@@ -178,8 +178,8 @@ public static class Annotations
     /// <summary>A new, unattached annotation of the given type (upstream's <c>Annotations::new</c>).</summary>
     public static ParseNodeAnnotation New(SyntaxModule m, int id)
     {
-        if (id < 0 || id >= m.MaxAnnotNumber) InternalErrorException.Raise("annot out of range");
-        if (m.KnownAnnotationTypes[id] is null) InternalErrorException.Raise("undeclared annot");
+        if (id < 0 || id >= m.MaxAnnotNumber) InternalErrorException.Raise("annot out of range", "services/syntax-module/Chapter 2/Node Annotations.w", 127);
+        if (m.KnownAnnotationTypes[id] is null) InternalErrorException.Raise("undeclared annot", "services/syntax-module/Chapter 2/Node Annotations.w", 128);
         return new ParseNodeAnnotation { AnnotationId = id };
     }
 
@@ -215,7 +215,7 @@ public static class Annotations
     /// <summary>Sets an integer annotation, overwriting any existing annotation with the same ID.</summary>
     public static void WriteInt(ParseNode? pn, int id, int v)
     {
-        if (pn is null) InternalErrorException.Raise("annotated null PN");
+        if (pn is null) InternalErrorException.Raise("annotated null PN", "services/syntax-module/Chapter 2/Node Annotations.w", 194);
         ParseNodeAnnotation? final = null;
         for (var pna = pn!.Annotations; pna is not null; pna = pna.NextAnnotation)
         {
@@ -235,7 +235,7 @@ public static class Annotations
     /// <summary>Sets an object annotation, overwriting any existing annotation with the same ID.</summary>
     public static void WriteObject(ParseNode? pn, int id, object? data)
     {
-        if (pn is null) InternalErrorException.Raise("annotated null PN");
+        if (pn is null) InternalErrorException.Raise("annotated null PN", "services/syntax-module/Chapter 2/Node Annotations.w", 212);
         ParseNodeAnnotation? final = null;
         for (var pna = pn!.Annotations; pna is not null; pna = pna.NextAnnotation)
         {
@@ -305,7 +305,7 @@ public static class Annotations
     /// <summary>Whether nodes of type <paramref name="t"/> may carry annotation <paramref name="annot"/>.</summary>
     public static bool IsAllowed(SyntaxModule m, uint t, int annot)
     {
-        if (annot <= 0 || annot > m.MaxAnnotNumber) InternalErrorException.Raise("annotation number out of range");
+        if (annot <= 0 || annot > m.MaxAnnotNumber) InternalErrorException.Raise("annotation number out of range", "services/syntax-module/Chapter 2/Node Annotations.w", 328);
         if (NodeType.IsEnumerated(m, t)) return m.AnnotationAllowed[t - NodeType.EnumeratedNtBase, annot];
         return false;
     }

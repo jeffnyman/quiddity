@@ -190,7 +190,7 @@ public static partial class ParseInvocations
     /// </summary>
     public static ParseNode? ResultsAsInvocation(CompilerModule cm, IdBody? idb, ParseNode? p)
     {
-        if (p is null) InternalErrorException.Raise("parse against null subtree");
+        if (p is null) InternalErrorException.Raise("parse against null subtree", "inform7/values-module/Chapter 4/Parse Invocations.w", 247);
         var WW = Wordings.EmptyWording;
         var OW = Wordings.EmptyWording;
         var tokenText = new Wording[AssertionsModule.MaxTokensPerPhrase];
@@ -207,7 +207,7 @@ public static partial class ParseInvocations
         {
             if (Node.GetType(p) == NodeType.UnknownNt)
                 tokenText[noTokens++] = Node.GetText(p);
-            else InternalErrorException.Raise("Unexpected production in phrase args");
+            else InternalErrorException.Raise("Unexpected production in phrase args", "inform7/values-module/Chapter 4/Parse Invocations.w", 272);
         }
         if (noTokens > AssertionsModule.MaxTokensPerPhrase)
             LP.Fatal(cm.Problems, "MAX_TOKENS_PER_PHRASE exceeded");

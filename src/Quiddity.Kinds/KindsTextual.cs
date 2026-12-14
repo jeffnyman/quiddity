@@ -319,7 +319,7 @@ public static class KindsTextual
             if (fromC < 0 || fromC >= fullLength || to < 0 || to >= fullLength || to < fromC)
             {
                 f.Log("%W: %d, %d, %d\n", kw, fromC, to, fullLength);
-                InternalErrorException.Raise("constructor form choice failed");
+                InternalErrorException.Raise("constructor form choice failed", "services/kinds-module/Chapter 2/Describing Kinds.w", 665);
             }
 
             // Actually write out the chosen form of the constructor

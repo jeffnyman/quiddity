@@ -150,7 +150,7 @@ public static partial class MainMain
         var f = cm.Foundation;
         var F = Filenames.In(cm.Main.DiagnosticsPath, leafname);
         var diagnosticsFile = Streams.OpenToFile(cm.Foundation, F, TextEncoding.IsoLatin1);
-        if (diagnosticsFile is null) InternalErrorException.Raise("can't open diagnostics file");
+        if (diagnosticsFile is null) InternalErrorException.Raise("can't open diagnostics file", "inform7/Chapter 1/Main.w", 235);
         var saveDL = f.DebugLog;
         f.DebugLog = diagnosticsFile;
         Streams.EnableDebugging(f.DebugLog);

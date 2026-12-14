@@ -51,7 +51,7 @@ public static partial class RTLiteralPatterns
 
     public static PackageRequest? Package(CompilerModule cm, LiteralPattern? lp)
     {
-        if (lp is null) InternalErrorException.Raise("null lp");
+        if (lp is null) InternalErrorException.Raise("null lp", "inform7/runtime-module/Chapter 5/Literal Patterns.w", 33);
         lp!.CompilationData.LpPackage ??=
             Hierarchy.LocalPackageTo(cm, LiteralPatternsHap, lp.CompilationData.WhereCreated);
         return lp.CompilationData.LpPackage;
@@ -598,7 +598,7 @@ public static partial class RTLiteralPatterns
 
                             }
             ; break;
-                        default: InternalErrorException.Raise("unknown literal pattern token type"); break;
+                        default: InternalErrorException.Raise("unknown literal pattern token type", "inform7/runtime-module/Chapter 5/Literal Patterns.w", 116); break;
                     }
                 }
 
@@ -2044,7 +2044,7 @@ public static partial class RTLiteralPatterns
 
                             }
             ; break;
-                        default: InternalErrorException.Raise("unknown literal pattern token type"); break;
+                        default: InternalErrorException.Raise("unknown literal pattern token type", "inform7/runtime-module/Chapter 5/Literal Patterns.w", 441); break;
                     }
                 }
 

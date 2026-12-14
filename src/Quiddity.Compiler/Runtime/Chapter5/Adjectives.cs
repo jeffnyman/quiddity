@@ -504,7 +504,7 @@ public static partial class RTAdjectives
         ParseNode? val = null;
         if (cm.Words.Preform.ParseNtAgainstWordRange(cm.Values.Nonterminals.SLiteral, mdef.RegionThresholdText) != 0)
             val = (ParseNode?)cm.Words.Nonterminals.MostRecentResultP;
-        else InternalErrorException.Raise("literal unreadable");
+        else InternalErrorException.Raise("literal unreadable", "inform7/runtime-module/Chapter 5/Adjectives.w", 572);
         var prop = Atoms.BinaryPredicateNew(
             Measurements.WeakComparisonBp(cm, mdef.RegionShape),
             Terms.NewConstant(evaluatedProp),

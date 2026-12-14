@@ -143,7 +143,7 @@ public static class CObjectModel
     public static CPropertyOwner NewOwner(CodeGeneration gen, int id, TextStream? name, TextStream? className,
         bool isClass)
     {
-        if (Str.Len(name) == 0) InternalErrorException.Raise("nameless property owner");
+        if (Str.Len(name) == 0) InternalErrorException.Raise("nameless property owner", "inter/final-module/Chapter 5/C Object Model.w", 156);
         var co = new CPropertyOwner
         {
             Id = id,
@@ -305,20 +305,20 @@ public static class CObjectModel
         var id = d.OwnerIdCount++;
         var saved = CodeGen.Select(gen, CTarget.CIdsAndMaximaI7cgs);
         var OUT = CodeGen.Current(gen);
-        if (Str.Len(instanceName) == 0) InternalErrorException.Raise("nameless instance");
+        if (Str.Len(instanceName) == 0) InternalErrorException.Raise("nameless instance", "inter/final-module/Chapter 5/C Object Model.w", 405);
         CTarget.W(gen, OUT, "#define "); Generators.Mangle(gen, OUT, instanceName); CTarget.W(gen, OUT, " %d\n", id);
         CodeGen.Deselect(gen, saved);
         var self = NewOwner(gen, id, instanceName, className, false);
         if (acount >= 0)
         {
             // Place this object in the initial object tree
-            if (acount >= MaxCObjectTreeDepth) InternalErrorException.Raise("arrows too deep");
+            if (acount >= MaxCObjectTreeDepth) InternalErrorException.Raise("arrows too deep", "inter/final-module/Chapter 5/C Object Model.w", 414);
             CPropertyOwner? par = null;
             self.InitialParent = null;
             if (acount > 0)
             {
                 par = d.ArrowChain[acount - 1];
-                if (par is null) InternalErrorException.Raise("arrows misaligned");
+                if (par is null) InternalErrorException.Raise("arrows misaligned", "inter/final-module/Chapter 5/C Object Model.w", 419);
             }
             else if (isDir)
             {
@@ -368,7 +368,7 @@ public static class CObjectModel
     public static CProperty ExistingPropertyByName(CodeGeneration gen, TextStream? name)
     {
         var D = CTarget.Data(gen).Objdata.DeclaredProperties;
-        if (Dictionaries.Find(D, name) is null) InternalErrorException.Raise("no such property");
+        if (Dictionaries.Find(D, name) is null) InternalErrorException.Raise("no such property", "inter/final-module/Chapter 5/C Object Model.w", 471);
         return (CProperty)Dictionaries.ReadValue(D, name)!;
     }
 

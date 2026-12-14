@@ -52,7 +52,7 @@ public static class Produce
 
     public static void PushNewCodePositionSaving(InterTree I, InterBookmark newIBM, InterBookmark oldIBM)
     {
-        if (I.Site.CipSp >= MaxCipStackSize) InternalErrorException.Raise("CIP overflow");
+        if (I.Site.CipSp >= MaxCipStackSize) InternalErrorException.Raise("CIP overflow", "inter/building-module/Chapter 3/Produce.w", 78);
         var cip = I.Site.CipStack[I.Site.CipSp++];
         cip.InterLevel = (int)(Baseline(newIBM) + 2);
         cip.NotedSp = 2;
@@ -66,22 +66,22 @@ public static class Produce
 
     public static void PopCodePosition(InterTree I)
     {
-        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP underflow");
+        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP underflow", "inter/building-module/Chapter 3/Produce.w", 94);
         if (I.Site.CipStack[I.Site.CipSp - 1].LevelErrorOccurred && BuildingModule.Of(I).ProblemCount == 0)
-            InternalErrorException.Raise("levelling error in CIP");
+            InternalErrorException.Raise("levelling error in CIP", "inter/building-module/Chapter 3/Produce.w", 97);
         Packaging.SetAt(I, I.Site.CipStack[I.Site.CipSp - 1].SavedBm);
         I.Site.CipSp--;
     }
 
     public static InterBookmark At(InterTree I)
     {
-        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside function");
+        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside function", "inter/building-module/Chapter 3/Produce.w", 106);
         return I.Site.CipStack[I.Site.CipSp - 1].InsertionBm!;
     }
 
     public static int Level(InterTree I)
     {
-        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside function");
+        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside function", "inter/building-module/Chapter 3/Produce.w", 116);
         return I.Site.CipStack[I.Site.CipSp - 1].InterLevel;
     }
 
@@ -91,7 +91,7 @@ public static class Produce
 
     public static void SetLevelToCurrentCodeBlockPlus(InterTree I, int delta)
     {
-        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside routine");
+        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside routine", "inter/building-module/Chapter 3/Produce.w", 149);
         var cip = I.Site.CipStack[I.Site.CipSp - 1];
         if (cip.NotedSp <= 0)
         {
@@ -106,7 +106,7 @@ public static class Produce
 
     public static void NoteLevelOfNewlyOpeningCodeBlock(InterTree I)
     {
-        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside routine");
+        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside routine", "inter/building-module/Chapter 3/Produce.w", 163);
         var cip = I.Site.CipStack[I.Site.CipSp - 1];
         if (cip.NotedSp >= CodeInsertionPoint.MaxNestedNoteworthyLevels) return;
         cip.NotedLevels[cip.NotedSp++] = Level(I);
@@ -114,7 +114,7 @@ public static class Produce
 
     public static void SetLevel(InterTree I, int N)
     {
-        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside function");
+        if (I.Site.CipSp <= 0) InternalErrorException.Raise("CIP level accessed outside function", "inter/building-module/Chapter 3/Produce.w", 170);
         var cip = I.Site.CipStack[I.Site.CipSp - 1];
         if (N < 2)
         {
@@ -139,13 +139,13 @@ public static class Produce
     /// </summary>
     public static InterPackage? FunctionBody(InterTree I, out PackagingState save, InterName iname)
     {
-        if (Packaging.At(I) is null) InternalErrorException.Raise("no inter repository");
+        if (Packaging.At(I) is null) InternalErrorException.Raise("no inter repository", "inter/building-module/Chapter 3/Produce.w", 189);
         save = Packaging.EnterHomeOf(iname);
         var R = InterNames.Location(iname);
         if (R is null || R == LargeScale.MainRequest(I))
         {
             I.Module.Foundation.Log("Routine outside of package: %n\n", iname);
-            InternalErrorException.Raise("routine outside of package");
+            InternalErrorException.Raise("routine outside of package", "inter/building-module/Chapter 3/Produce.w", 195);
         }
         return OpenFunctionBody(I, iname);
     }
@@ -153,7 +153,7 @@ public static class Produce
     /// <summary>Upstream's <c>Produce::function_body</c> with a null <c>save</c>.</summary>
     public static InterPackage? FunctionBody(InterTree I, InterName iname)
     {
-        if (Packaging.At(I) is null) InternalErrorException.Raise("no inter repository");
+        if (Packaging.At(I) is null) InternalErrorException.Raise("no inter repository", "inter/building-module/Chapter 3/Produce.w", 189);
         return OpenFunctionBody(I, iname);
     }
 
@@ -204,7 +204,7 @@ public static class Produce
         if (ERR is not null && m.Foundation.Errors.ProblemCount == 0)
         {
             InterErrors.Issue(m, ERR);
-            InternalErrorException.Raise("inter error");
+            InternalErrorException.Raise("inter error", "inter/building-module/Chapter 3/Produce.w", 272);
         }
     }
 
@@ -347,7 +347,7 @@ public static class Produce
         var b = BuildingModule.Of(I);
         if (iname is null)
         {
-            if (b.ProblemCount == 0) InternalErrorException.Raise("no iname");
+            if (b.ProblemCount == 0) InternalErrorException.Raise("no iname", "inter/building-module/Chapter 3/Produce.w", 465);
             else Val(I, b.KValue, InterValuePairs.Number(0));
         }
         else
@@ -369,7 +369,7 @@ public static class Produce
         if (K is not null && K != b.KValue)
         {
             valKind = KindToSymbol(b, K);
-            if (valKind is null) InternalErrorException.Raise("no kind for val");
+            if (valKind is null) InternalErrorException.Raise("no kind for val", "inter/building-module/Chapter 3/Produce.w", 488);
         }
         Guard(I.Module, ValInstruction.New(At(I), InterTypes.FromTypeName(valKind), Level(I), val, null));
     }
@@ -400,7 +400,7 @@ public static class Produce
         if (K is not null && K != b.KValue)
         {
             valKind = KindToSymbol(b, K);
-            if (valKind is null) InternalErrorException.Raise("no kind for ref");
+            if (valKind is null) InternalErrorException.Raise("no kind for ref", "inter/building-module/Chapter 3/Produce.w", 534);
         }
         Guard(I.Module, RefInstruction.New(At(I), InterTypes.FromTypeName(valKind), Level(I), val, null));
     }
@@ -461,7 +461,7 @@ public static class Produce
     {
         var b = BuildingModule.Of(I);
         if (I.Site.CurrentInterFunction is null)
-            InternalErrorException.Raise("local variable emitted outside function");
+            InternalErrorException.Raise("local variable emitted outside function", "inter/building-module/Chapter 3/Produce.w", 618);
         K ??= b.KValue;
         var localS = NewLocalSymbol(I, lname);
         InterSymbol.MakeLocal(localS);

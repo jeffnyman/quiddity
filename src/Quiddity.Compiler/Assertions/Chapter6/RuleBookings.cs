@@ -95,14 +95,14 @@ public static partial class RuleBookings
                 }
                 else
                 {
-                    InternalErrorException.Raise("Inter-defined rules cannot be automatically placed");
+                    InternalErrorException.Raise("Inter-defined rules cannot be automatically placed", "inform7/assertions-module/Chapter 6/Rule Bookings.w", 113);
                 }
             }
     }
 
     public static int Cmp(CompilerModule cm, Booking? br1, Booking? br2, int logThis)
     {
-        if ((br1 is null) || (br2 is null)) InternalErrorException.Raise("compared null specificity");
+        if ((br1 is null) || (br2 is null)) InternalErrorException.Raise("compared null specificity", "inform7/assertions-module/Chapter 6/Rule Bookings.w", 125);
         if (logThis != 0) cm.Foundation.Log("Comparing specificity of rules:\n(1) $b\n(2) $b\n", br1, br2);
         return Rules.Cmp(cm, br1!.RuleBeingBooked, br2!.RuleBeingBooked, logThis);
     }

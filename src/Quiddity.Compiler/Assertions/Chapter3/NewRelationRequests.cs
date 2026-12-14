@@ -393,7 +393,7 @@ public static partial class RelationRequests
         bool dynamic = false, // use dynamic memory allocation for storage?
             provideprn = false, // allocate the storage property to the kind?
             callingMade = false; // one of the terms has been given a name
-        if (bp is null) InternalErrorException.Raise("BP in relation not initially parsed");
+        if (bp is null) InternalErrorException.Raise("BP in relation not initially parsed", "inform7/assertions-module/Chapter 3/New Relation Requests.w", 354);
         var tf = bp!.TaskFunctions;
 
         // Parse the classification variables and use them to fill in the BP term details

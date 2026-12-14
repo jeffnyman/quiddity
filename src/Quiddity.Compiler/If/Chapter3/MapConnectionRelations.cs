@@ -95,7 +95,7 @@ public static partial class MapRelations
         var m = cm.If;
         var W = Instances.GetName(cm, I, 0);
         if (Wordings.Empty(W) || (Wordings.Length(W) > IFModule.MaxWordsInDirection))
-            InternalErrorException.Raise("bad direction name");
+            InternalErrorException.Raise("bad direction name", "inform7/if-module/Chapter 3/Map Connection Relations.w", 135);
         var bp = m.DirectionRelationsNoticed[m.MmpCallCounter++];
         if (bp is null)
         {

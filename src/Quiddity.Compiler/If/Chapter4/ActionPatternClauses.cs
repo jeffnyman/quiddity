@@ -89,7 +89,7 @@ public static partial class APClauses
         }
         else
         {
-            if (make != 0) InternalErrorException.Raise("cannot make clause in null AP");
+            if (make != 0) InternalErrorException.Raise("cannot make clause in null AP", "inform7/if-module/Chapter 4/Action Pattern Clauses.w", 99);
         }
         return null;
     }
@@ -144,13 +144,13 @@ public static partial class APClauses
 
     public static void SetOpt(CompilerModule cm, ApClause? apoc, int opt)
     {
-        if (apoc is null) InternalErrorException.Raise("no such apoc");
+        if (apoc is null) InternalErrorException.Raise("no such apoc", "inform7/if-module/Chapter 4/Action Pattern Clauses.w", 171);
         if ((apoc!.ClauseOptions & opt) == 0) apoc.ClauseOptions += opt;
     }
 
     public static void ClearOpt(CompilerModule cm, ApClause? apoc, int opt)
     {
-        if (apoc is null) InternalErrorException.Raise("no such apoc");
+        if (apoc is null) InternalErrorException.Raise("no such apoc", "inform7/if-module/Chapter 4/Action Pattern Clauses.w", 176);
         if ((apoc!.ClauseOptions & opt) != 0) apoc.ClauseOptions -= opt;
     }
 
@@ -216,7 +216,7 @@ public static partial class APClauses
 
     public static void SetActionVariableSpec(CompilerModule cm, ActionPattern? ap, SharedVariable? stv, ParseNode? spec)
     {
-        if (stv is null) InternalErrorException.Raise("no shared variable for apoc");
+        if (stv is null) InternalErrorException.Raise("no shared variable for apoc", "inform7/if-module/Chapter 4/Action Pattern Clauses.w", 254);
         var C = ClauseIDForActionVariable(cm, stv);
         var apoc = EnsureClause(cm, ap, C)!;
         apoc.StvToMatch = stv;

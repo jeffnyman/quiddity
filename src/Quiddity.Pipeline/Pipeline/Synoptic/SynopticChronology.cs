@@ -105,7 +105,7 @@ public static class SynopticChronology
             {
                 var pack = PackageInstruction.AtThisHead(ahc.List[i].Node);
                 var fnS = Metadata.RequiredSymbol(pack, Str.Literal("^value"));
-                if (fnS is null) InternalErrorException.Raise("no pap_fn");
+                if (fnS is null) InternalErrorException.Raise("no pap_fn", "inter/pipeline-module/Chapter 5/Chronology.w", 106);
                 Synoptic.SymbolEntry(S, fnS);
             }
             Synoptic.NumericEntry(S, 0);
@@ -255,7 +255,7 @@ public static class SynopticChronology
         {
             var pack = PackageInstruction.AtThisHead(ptc.List[i].Node);
             var fnS = Metadata.RequiredSymbol(pack, Str.Literal("^value"));
-            if (fnS is null) InternalErrorException.Raise("no pcon_fn");
+            if (fnS is null) InternalErrorException.Raise("no pcon_fn", "inter/pipeline-module/Chapter 5/Chronology.w", 290);
             Produce.InvPrimitive(I, CaseBip);
             Produce.Down(I);
             Produce.Val(I, K, InterValuePairs.Number((uint)i));

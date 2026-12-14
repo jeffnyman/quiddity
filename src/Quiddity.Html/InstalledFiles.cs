@@ -61,7 +61,7 @@ public sealed class InstalledFiles(HtmlModule h)
             case CssSetByPlatformIres: return VariedByPlatform(models, Str.Literal("platform.css"));
             case CssForStandardPagesIres: return VariedByPlatform(models, Str.Literal("main.css"));
         }
-        return InternalErrorException.Raise<Filename>("unknown installation resource file");
+        return InternalErrorException.Raise<Filename>("unknown installation resource file", "services/html-module/Chapter 2/Installed Files.w", 74);
     }
 
     /// <summary>

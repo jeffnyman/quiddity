@@ -29,7 +29,7 @@ public static class TemplateManager
     /// <summary>Templates live in the <c>Templates</c> subdirectory of a nest.</summary>
     public static Pathname PathWithinNest(InbuildNest? N)
     {
-        if (N is null) InternalErrorException.Raise("no nest");
+        if (N is null) InternalErrorException.Raise("no nest", "inbuild/supervisor-module/Chapter 4/Template Manager.w", 30);
         return Pathnames.Down(N!.Location, Str.Literal("Templates"));
     }
 

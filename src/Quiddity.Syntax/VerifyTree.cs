@@ -38,7 +38,7 @@ public static class VerifyTree
             {
                 f.Log("Cycle found in parse tree, found %s from:\n$P", way, from);
                 f.Errors.InternalHandler = null;
-                InternalErrorException.Raise("Cycle found in parse tree");
+                InternalErrorException.Raise("Cycle found in parse tree", "services/syntax-module/Chapter 2/Tree Verification.w", 38);
             }
             p.LastSeenOnTraverse = traverseToken;
             var t = Node.GetType(p);
@@ -47,7 +47,7 @@ public static class VerifyTree
             {
                 f.Log("Invalid node type (%08x) found %s from:\n$P", (int)t, way, from);
                 f.Errors.InternalHandler = null;
-                InternalErrorException.Raise("Link broken in parse tree");
+                InternalErrorException.Raise("Link broken in parse tree", "services/syntax-module/Chapter 2/Tree Verification.w", 46);
             }
             if (p.NextAlternative is not null)
                 VerifyIntegrityR(m, p.NextAlternative, p, "alt", depth, traverseToken);
@@ -64,7 +64,7 @@ public static class VerifyTree
         if (t.RootNode is null)
         {
             t.Module.Foundation.Errors.InternalHandler = null;
-            InternalErrorException.Raise("Root of parse tree NULL");
+            InternalErrorException.Raise("Root of parse tree NULL", "services/syntax-module/Chapter 2/Tree Verification.w", 78);
         }
         VerifyStructureFrom(t.Module, t.RootNode);
     }
@@ -77,7 +77,7 @@ public static class VerifyTree
         {
             m.Foundation.Log("[Verification failed: %d node errors]\n", errorsFound);
             m.Foundation.Errors.InternalHandler = null;
-            InternalErrorException.Raise("Parse tree broken");
+            InternalErrorException.Raise("Parse tree broken", "services/syntax-module/Chapter 2/Tree Verification.w", 89);
         }
     }
 
@@ -86,7 +86,7 @@ public static class VerifyTree
         var f = m.Foundation;
         var t = Node.GetType(p);
         var metadata = NodeType.GetMetadata(m, t);
-        if (metadata is null) InternalErrorException.Raise("broken tree should have been reported");
+        if (metadata is null) InternalErrorException.Raise("broken tree should have been reported", "services/syntax-module/Chapter 2/Tree Verification.w", 102);
 
         // Rule (1): no INVALID nodes.
         if (t == NodeType.InvalidNt)

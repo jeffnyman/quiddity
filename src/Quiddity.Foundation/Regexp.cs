@@ -192,7 +192,7 @@ public static class Regexp
             // Extract the character class to match.
             if (At(pattern, at.Ppos) == 0) return -1;
             var chcl = GetCclass(pattern, at.Ppos, out var len, out var rangeFrom, out var rangeTo, out var reverse);
-            if (at.Ppos + len > pattern.Length) InternalErrorException.Raise("Yikes");
+            if (at.Ppos + len > pattern.Length) InternalErrorException.Raise("Yikes", "inweb/foundation-module/Chapter 4/Pattern Matching.w", 273);
             else at.Ppos += len;
 
             if (chcl == BeginContentCharclass)

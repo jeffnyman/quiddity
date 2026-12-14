@@ -49,7 +49,7 @@ public static class SynopticTables
                 var idVal = ConstantInstruction.Constant(ID);
                 if (InterValuePairs.IsSymbolic(idVal))
                     idS = InterValuePairs.ToSymbolAt(idVal, ID);
-                if (idS is null) InternalErrorException.Raise("column_identity not a symbol");
+                if (idS is null) InternalErrorException.Raise("column_identity not a symbol", "inter/pipeline-module/Chapter 5/Tables.w", 21);
                 var IDdef = InterSymbol.Definition(idS);
                 var D = Synoptic.GetDefinition(pack, "column_bits");
                 var DBits = InterValuePairs.ToNumber(ConstantInstruction.Constant(D));

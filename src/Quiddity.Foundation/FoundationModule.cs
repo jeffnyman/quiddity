@@ -26,6 +26,7 @@ public sealed class FoundationModule
     {
         StdOut = stdOut;
         StdErr = stdErr;
+        Writers.ErrorStream = stdErr;
         Tool = tool ?? ToolIdentity.Unnamed;
         Errors = new Errors(this);
         DebuggingLog = new DebuggingLog(this);
@@ -222,7 +223,7 @@ public sealed class FoundationModule
         if (!string.IsNullOrEmpty(value)) return Pathnames.FromText(Str.NewFromWideString(value));
         if (pathToLPResourcesSet) return PathToLPResourcesOverride;
         if (InstallationPathOverride is not null) return InstallationPathOverride;
-        return InternalErrorException.Raise<Pathname?>("unable to locate literate programming resources");
+        return InternalErrorException.Raise<Pathname?>("unable to locate literate programming resources", "inweb/foundation-module/Chapter 3/Pathnames.w", 118);
     }
 
     /// <summary>
@@ -338,7 +339,7 @@ public sealed class FoundationModule
             case InternalErrorException internalError:
                 try
                 {
-                    Errors.InternalError(internalError.Message);
+                    Errors.InternalError(internalError.Message, internalError.File, internalError.Line);
                 }
                 catch (FatalErrorException fatal)
                 {

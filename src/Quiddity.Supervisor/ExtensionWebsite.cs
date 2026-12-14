@@ -57,7 +57,7 @@ public static class ExtensionWebsite
 
     public static Filename? IndexPageFilename(InformProject? proj)
     {
-        if (proj is null) InternalErrorException.Raise("no project");
+        if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 7/The Mini-Website.w", 58);
         var P = PathToSite(proj!.AsCopy.Supervisor.Foundation, proj, false, false);
         if (P is null) return null;
         return Filenames.In(P, Str.Literal("Extensions.html"));
@@ -65,7 +65,7 @@ public static class ExtensionWebsite
 
     public static Filename? CutWayForIndexPage(InformProject? proj)
     {
-        if (proj is null) InternalErrorException.Raise("no project");
+        if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 7/The Mini-Website.w", 65);
         var P = PathToSite(proj!.AsCopy.Supervisor.Foundation, proj, false, true);
         if (P is null) return null;
         return Filenames.In(P, Str.Literal("Extensions.html"));
@@ -81,7 +81,7 @@ public static class ExtensionWebsite
         Pathname? P = null;
         if (!relative)
         {
-            if (proj is null) InternalErrorException.Raise("no project");
+            if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 7/The Mini-Website.w", 79);
             P = Projects.MaterialsPath(proj);
             if (P is null) return null;
         }
@@ -96,7 +96,7 @@ public static class ExtensionWebsite
 
     public static Filename? PageFilename(InformProject? proj, InbuildEdition edition, int egNumber)
     {
-        if (proj is null) InternalErrorException.Raise("no project");
+        if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 7/The Mini-Website.w", 99);
         return PageFilenameInner(proj, edition, egNumber, false, false);
     }
 
@@ -105,7 +105,7 @@ public static class ExtensionWebsite
 
     public static Filename? CutWayForPage(InformProject? proj, InbuildEdition edition, int egNumber)
     {
-        if (proj is null) InternalErrorException.Raise("no project");
+        if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 7/The Mini-Website.w", 110);
         return PageFilenameInner(proj, edition, egNumber, false, true);
     }
 
@@ -131,8 +131,8 @@ public static class ExtensionWebsite
     /// <summary>Writes the documentation pages for one extension, once only in each run.</summary>
     public static void DocumentExtension(InformExtension? E, InformProject? proj)
     {
-        if (E is null) InternalErrorException.Raise("no extension");
-        if (proj is null) InternalErrorException.Raise("no project");
+        if (E is null) InternalErrorException.Raise("no extension", "inbuild/supervisor-module/Chapter 7/The Mini-Website.w", 142);
+        if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 7/The Mini-Website.w", 143);
         if (E!.DocumentedOnThisRun) return;
         var s = E.AsCopy.Supervisor;
         var f = s.Foundation;
@@ -324,7 +324,7 @@ public static class ExtensionWebsite
 
     public static void AddBreadcrumb(SupervisorModule s, TextStream? title, TextStream? URL)
     {
-        if (s.NoExwBreadcrumbs >= 5) InternalErrorException.Raise("too many breadcrumbs");
+        if (s.NoExwBreadcrumbs >= 5) InternalErrorException.Raise("too many breadcrumbs", "inbuild/supervisor-module/Chapter 7/The Mini-Website.w", 362);
         s.ExwBreadcrumbTitles[s.NoExwBreadcrumbs] = Str.Duplicate(title);
         s.ExwBreadcrumbUrls[s.NoExwBreadcrumbs] = Str.Duplicate(URL);
         s.NoExwBreadcrumbs++;

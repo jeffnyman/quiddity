@@ -70,7 +70,7 @@ public static class RTPPages
         model ??= DefaultModel(s);
         variation ??= RtpFlavouredMarkdown(s);
         to ??= Filenames.SetExtension(from!, Str.Literal("html"));
-        if (from is null) InternalErrorException.Raise("required to have a source filename");
+        if (from is null) InternalErrorException.Raise("required to have a source filename", "inbuild/supervisor-module/Chapter 7/Making RTP Pages.w", 77);
         var content = Str.New();
         if (TextFiles.WriteFileContents(f, content, from!) == 0)
             f.Errors.FatalWithFile("no Markdown source", from);
@@ -159,7 +159,7 @@ public static class RTPPages
         Pathname? toFolder, MarkdownVariation? variation)
     {
         var f = s.Foundation;
-        if (fromFolder is null) InternalErrorException.Raise("no directory given to read from");
+        if (fromFolder is null) InternalErrorException.Raise("no directory given to read from", "inbuild/supervisor-module/Chapter 7/Making RTP Pages.w", 167);
         toFolder ??= fromFolder;
         var roster = Filenames.In(fromFolder, Str.Literal("roster.txt"));
         if (TextFiles.Exists(s.Foundation, roster))
@@ -203,7 +203,7 @@ public static class RTPPages
         Pathname? fromFolder, Pathname? toFolder, MarkdownVariation? variation)
     {
         var f = s.Foundation;
-        if (fromFolder is null) InternalErrorException.Raise("no directory given to read from");
+        if (fromFolder is null) InternalErrorException.Raise("no directory given to read from", "inbuild/supervisor-module/Chapter 7/Making RTP Pages.w", 207);
         modelsFolder ??= InternalHtmlPath(s);
         toFolder ??= fromFolder;
         roster ??= Filenames.In(fromFolder, Str.Literal("roster.txt"));

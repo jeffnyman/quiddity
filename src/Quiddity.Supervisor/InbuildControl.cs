@@ -466,7 +466,7 @@ public static class Supervisor
     public static List<InbuildNest> SharedNestList(SupervisorModule s)
     {
         RunOnlyFromPhase(s, NestedInbuildPhase);
-        if (s.SharedNestList is null) InternalErrorException.Raise("nest list never sorted");
+        if (s.SharedNestList is null) InternalErrorException.Raise("nest list never sorted", "inbuild/supervisor-module/Chapter 1/Inbuild Control.w", 512);
         return s.SharedNestList!;
     }
 
@@ -585,7 +585,7 @@ public static class Supervisor
         if (C is not null)
         {
             var proj = Projects.FromCopy(C);
-            if (proj is null) InternalErrorException.Raise("chosen project is not a project");
+            if (proj is null) InternalErrorException.Raise("chosen project is not a project", "inbuild/supervisor-module/Chapter 1/Inbuild Control.w", 645);
             if (F is not null)
             {
                 Projects.SetPrimarySource(proj!, F);

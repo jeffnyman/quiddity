@@ -80,7 +80,7 @@ public static partial class TextSubstitutions
                     Emit.HolsterIname(cm, VH, tin);
                     break;
                 }
-            default: InternalErrorException.Raise("cue in void context"); break;
+            default: InternalErrorException.Raise("cue in void context", "inform7/runtime-module/Chapter 4/Text Substitutions.w", 92); break;
         }
     }
 

@@ -53,13 +53,13 @@ public static class Synoptic
         if (defS is null)
         {
             pack!.Module.Foundation.Log("Unable to find symbol %S in $6\n", name, pack);
-            InternalErrorException.Raise("no symbol");
+            InternalErrorException.Raise("no symbol", "inter/pipeline-module/Chapter 5/Synoptic Utilities.w", 20);
         }
         var D = defS!.DefinitionNode;
         if (D is null)
         {
             pack!.Module.Foundation.Log("Undefined symbol %S in $6\n", name, pack);
-            InternalErrorException.Raise("undefined symbol");
+            InternalErrorException.Raise("undefined symbol", "inter/pipeline-module/Chapter 5/Synoptic Utilities.w", 25);
         }
         return D!;
     }
@@ -74,7 +74,7 @@ public static class Synoptic
         var defS = InterSymbolsTable.SymbolFromName(InterPackage.Scope(pack), name);
         if (defS is null) return null;
         var D = defS.DefinitionNode;
-        if (D is null) InternalErrorException.Raise("undefined symbol");
+        if (D is null) InternalErrorException.Raise("undefined symbol", "inter/pipeline-module/Chapter 5/Synoptic Utilities.w", 42);
         return D;
     }
 
@@ -138,7 +138,7 @@ public static class Synoptic
         if (E is not null)
         {
             InterErrors.Issue(I.Module, E);
-            InternalErrorException.Raise("synoptic array failed verification");
+            InternalErrorException.Raise("synoptic array failed verification", "inter/pipeline-module/Chapter 5/Synoptic Utilities.w", 118);
         }
         NodePlacement.MoveToMovingBookmark(S.SynopticArrayNode, Packaging.At(I));
         Packaging.Exit(I, S.SynopticArrayPs);

@@ -131,9 +131,9 @@ public static partial class Cinders
             {
                 var pdef = cm.Imperative.CurrentPdef;
                 if (pdef is null)
-                    InternalErrorException.Raise("cindered term outside of deferral");
+                    InternalErrorException.Raise("cindered term outside of deferral", "inform7/imperative-module/Chapter 4/Cinders and Deferrals.w", 160);
                 if (pt.Cinder >= ImperativeModule.MaxCindersPerDeferral)
-                    InternalErrorException.Raise("cinder out of range");
+                    InternalErrorException.Raise("cinder out of range", "inform7/imperative-module/Chapter 4/Cinders and Deferrals.w", 162);
                 return pdef!.CinderKinds[pt.Cinder];
             }
             if (Specifications.IsPhrasal(cm, pt.Constant) != 0)

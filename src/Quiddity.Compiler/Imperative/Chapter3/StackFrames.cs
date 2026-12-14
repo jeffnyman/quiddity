@@ -61,7 +61,7 @@ public static partial class Frames
 
     public static void MakeCurrent(CompilerModule cm, StackFrame? frame)
     {
-        if (frame is null) InternalErrorException.Raise("can't select null stack frame");
+        if (frame is null) InternalErrorException.Raise("can't select null stack frame", "inform7/imperative-module/Chapter 3/Stack Frames.w", 36);
         cm.Imperative.CurrentFrame = frame;
     }
 
@@ -71,7 +71,7 @@ public static partial class Frames
     {
         var im = cm.Imperative;
         if (im.NonphrasalStackFrameIsCurrent != 0)
-            InternalErrorException.Raise("can't nest nonphrasal stack frames");
+            InternalErrorException.Raise("can't nest nonphrasal stack frames", "inform7/imperative-module/Chapter 3/Stack Frames.w", 55);
         CopyInto(im.NonphrasalStackFrame, New(cm)!);
         im.NonphrasalStackFrameIsCurrent = 1;
         MakeCurrent(cm, im.NonphrasalStackFrame);
@@ -161,7 +161,7 @@ public static partial class Frames
     public static void DeterminesThePast(CompilerModule cm)
     {
         var frame = CurrentStackFrame(cm);
-        if (frame is null) InternalErrorException.Raise("tried to determine past where no stack frame exists");
+        if (frame is null) InternalErrorException.Raise("tried to determine past where no stack frame exists", "inform7/imperative-module/Chapter 3/Stack Frames.w", 200);
         frame!.DeterminesPastConditions = 1;
         cm.Foundation.LogIf(ImperativeModule.LocalVariablesDa, "Stack frame determines past\n");
     }
@@ -178,14 +178,14 @@ public static partial class Frames
     {
         var frame = CurrentStackFrame(cm);
         if (frame is null)
-            InternalErrorException.Raise("requested formal parameters outside all stack frames");
+            InternalErrorException.Raise("requested formal parameters outside all stack frames", "inform7/imperative-module/Chapter 3/Stack Frames.w", 221);
         if (N > frame!.NoFormalParametersNeeded)
             frame.NoFormalParametersNeeded = N;
     }
 
     public static LocalVariable? EnableIt(CompilerModule cm, StackFrame? frame, Wording W, Kind? K)
     {
-        if (frame is null) InternalErrorException.Raise("no stack frame exists");
+        if (frame is null) InternalErrorException.Raise("no stack frame exists", "inform7/imperative-module/Chapter 3/Stack Frames.w", 232);
         frame!.LocalVariables.ItVariableExists = 1;
         return LocalVariables.NewCallParameter(cm, frame, W, K);
     }
@@ -195,13 +195,13 @@ public static partial class Frames
 
     public static void EnableIts(CompilerModule cm, StackFrame? frame)
     {
-        if (frame is null) InternalErrorException.Raise("no stack frame exists");
+        if (frame is null) InternalErrorException.Raise("no stack frame exists", "inform7/imperative-module/Chapter 3/Stack Frames.w", 247);
         frame!.LocalVariables.ItsFormAllowed = 1;
     }
 
     public static void AliasIt(CompilerModule cm, StackFrame? frame, Wording W)
     {
-        if (frame is null) InternalErrorException.Raise("no stack frame exists");
+        if (frame is null) InternalErrorException.Raise("no stack frame exists", "inform7/imperative-module/Chapter 3/Stack Frames.w", 257);
         frame!.LocalVariables.ItPseudonym = W;
     }
 
@@ -209,7 +209,7 @@ public static partial class Frames
     {
         var frame = CurrentStackFrame(cm);
         if (frame is null)
-            InternalErrorException.Raise("tried to allocate block kind outside all stack frames");
+            InternalErrorException.Raise("tried to allocate block kind outside all stack frames", "inform7/imperative-module/Chapter 3/Stack Frames.w", 280);
         var list = frame!.LocalBlockValues!;
         var last = list.Count > 0 ? list[^1] : null;
         var bv = NewLbv(cm, K, last);

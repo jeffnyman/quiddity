@@ -50,7 +50,7 @@ public static partial class CompletionModule
         }
         {
             var VM = Quiddity.Supervisor.Supervisor.CurrentVM(cm.Supervisor);
-            if (VM is null) InternalErrorException.Raise("target VM not set yet");
+            if (VM is null) InternalErrorException.Raise("target VM not set yet", "inform7/runtime-module/Chapter 3/Completion Module.w", 42);
             var vm = Str.New();
             cm.Arch.TargetVMs.Write(vm, VM);
             var iname = Hierarchy.Find(cm, RuntimeModule.VmMdHl);
@@ -271,7 +271,7 @@ public static partial class CompletionModule
 
     public static InterName? HeadingId(CompilerModule cm, Heading? h)
     {
-        if (Data(h!).HeadingID is null) InternalErrorException.Raise("heading ID not ready");
+        if (Data(h!).HeadingID is null) InternalErrorException.Raise("heading ID not ready", "inform7/runtime-module/Chapter 3/Completion Module.w", 177);
         return Data(h!).HeadingID;
     }
 

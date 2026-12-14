@@ -347,7 +347,7 @@ public static partial class NewUseOptions
     public static void Set(CompilerModule cm, ParsedUseOptionSetting? puos)
     {
         var uo = puos!.ResolvedOption;
-        if (uo is null) InternalErrorException.Raise("tried to set null UO");
+        if (uo is null) InternalErrorException.Raise("tried to set null UO", "inform7/assertions-module/Chapter 3/New Use Option Requests.w", 324);
         var pm = cm.Problems;
         var tree = Task.SyntaxTree(cm);
         if (uo!.IsExplicitlyTextual != 0 && Str.Len(puos.TextualValue) == 0)

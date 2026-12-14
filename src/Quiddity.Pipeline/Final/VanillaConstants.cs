@@ -27,7 +27,7 @@ public static class VanillaConstants
         var conName = InterSymbolsTable.SymbolFromIdAtNode(P, ConstantInstruction.DefnConstIfld);
         if (conName is null)
         {
-            InternalErrorException.Raise("no constant");
+            InternalErrorException.Raise("no constant", "inter/final-module/Chapter 2/Vanilla Constants.w", 13);
             return;
         }
         if (InterSymbol.IsMetadataKey(conName)) return;
@@ -93,7 +93,7 @@ public static class VanillaConstants
                         DeclareListConstant(gen, P, conName);
                         break;
                     }
-                    InternalErrorException.Raise("ungenerated constant format");
+                    InternalErrorException.Raise("ungenerated constant format", "inter/final-module/Chapter 2/Vanilla Constants.w", 37);
                     break;
             }
         }
@@ -234,7 +234,7 @@ public static class VanillaConstants
 
     public static int CompareTlh(TextLiteralHolder? e1, TextLiteralHolder? e2)
     {
-        if (e1 is null || e2 is null) InternalErrorException.Raise("Disaster while sorting text literals");
+        if (e1 is null || e2 is null) InternalErrorException.Raise("Disaster while sorting text literals", "inter/final-module/Chapter 2/Vanilla Constants.w", 257);
         return Str.Cmp(e1!.LiteralContent, e2!.LiteralContent);
     }
 
@@ -298,14 +298,14 @@ public static class VanillaConstants
             if (expocount == 0)
             {
                 f.WriteTo(f.StdErr, "Floating-point literal '%S' must have digits after the 'e'", T);
-                InternalErrorException.Raise("bad floating-point literal");
+                InternalErrorException.Raise("bad floating-point literal", "inter/final-module/Chapter 2/Vanilla Constants.w", 316);
             }
             if (exposign) expo = -expo;
         }
         if (intcount + fraccount == 0)
         {
             f.WriteTo(f.StdErr, "Floating-point literal '%S' must have digits", T);
-            InternalErrorException.Raise("bad floating-point literal");
+            InternalErrorException.Raise("bad floating-point literal", "inter/final-module/Chapter 2/Vanilla Constants.w", 322);
         }
         return RealComponentsToUint32(signbit, intv, fracv, expo);
     }

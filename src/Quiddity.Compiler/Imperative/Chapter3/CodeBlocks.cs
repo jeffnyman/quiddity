@@ -70,9 +70,9 @@ public static partial class CodeBlocks
     public static void BeginCodeBlocks(CompilerModule cm)
     {
         if (Frames.CurrentStackFrame(cm) is null)
-            InternalErrorException.Raise("tried to use blocks outside stack frame");
+            InternalErrorException.Raise("tried to use blocks outside stack frame", "inform7/imperative-module/Chapter 3/Code Blocks.w", 100);
         if (cm.Imperative.BlockBeingCompiled is not null)
-            InternalErrorException.Raise("tried to begin block stack already in use");
+            InternalErrorException.Raise("tried to begin block stack already in use", "inform7/imperative-module/Chapter 3/Code Blocks.w", 102);
         EmptyStack(cm);
         cm.Foundation.LogIf(ImperativeModule.LocalVariablesDa, "Block stack now active\n");
     }
@@ -94,7 +94,7 @@ public static partial class CodeBlocks
         var im = cm.Imperative;
         if (im.CurrentBlockStack.PbSp == ImperativeModule.MaxBlockNesting)
         {
-            if (cm.Foundation.Errors.ProblemCount == 0) InternalErrorException.Raise("block stack overflow");
+            if (cm.Foundation.Errors.ProblemCount == 0) InternalErrorException.Raise("block stack overflow", "inform7/imperative-module/Chapter 3/Code Blocks.w", 135);
             PopStack(cm);
         }
         PrepushStack(cm);
@@ -208,7 +208,7 @@ public static partial class CodeBlocks
                 EmitCode.Up(cm);
                 return;
             }
-        InternalErrorException.Raise("not inside a loop block");
+        InternalErrorException.Raise("not inside a loop block", "inform7/imperative-module/Chapter 3/Code Blocks.w", 268);
     }
 
     public static void SetScopeToCurrentBlock(CompilerModule cm, LocalVariable? lvar)

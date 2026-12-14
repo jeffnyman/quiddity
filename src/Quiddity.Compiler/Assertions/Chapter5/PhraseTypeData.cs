@@ -475,7 +475,7 @@ public static partial class IDTypeData
 
     public static void MakeInline(CompilerModule cm, IdTypeData? idtd)
     {
-        if (idtd is null) InternalErrorException.Raise("null idtd");
+        if (idtd is null) InternalErrorException.Raise("null idtd", "inform7/assertions-module/Chapter 5/Phrase Type Data.w", 644);
         idtd!.AsInline.InvokedInlineNotAsCall = 1;
     }
 

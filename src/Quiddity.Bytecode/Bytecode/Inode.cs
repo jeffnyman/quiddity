@@ -47,8 +47,8 @@ public static class Inode
 
     public static InterTreeNode NewNode(InterWarehouse? warehouse, InterTree? I, int n, InterErrorLocation? eloc, InterPackage? owner)
     {
-        if (warehouse is null) InternalErrorException.Raise("no warehouse");
-        if (I is null) InternalErrorException.Raise("no tree supplied");
+        if (warehouse is null) InternalErrorException.Raise("no warehouse", "inter/bytecode-module/Chapter 2/Inter Nodes.w", 55);
+        if (I is null) InternalErrorException.Raise("no tree supplied", "inter/bytecode-module/Chapter 2/Inter Nodes.w", 56);
         var W = InterWarehouse.MakeFloorSpace(warehouse!, n);
         var itn = new InterTreeNode { Tree = I!, Package = owner, W = W };
         if (eloc is not null) AttachErrorLocation(itn, eloc);
@@ -157,7 +157,7 @@ public static class Inode
 
     public static void SetLevel(InterTreeNode? P, int L)
     {
-        if (P is null) InternalErrorException.Raise("no node");
+        if (P is null) InternalErrorException.Raise("no node", "inter/bytecode-module/Chapter 2/Inter Nodes.w", 389);
         P!.W.Instruction[LevelIfld] = unchecked((uint)L);
     }
 

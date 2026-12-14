@@ -467,7 +467,7 @@ public static partial class MappingHints
                         }
                     }
                     break;
-                default: InternalErrorException.Raise("Unexpected map parameter data type"); break;
+                default: InternalErrorException.Raise("Unexpected map parameter data type", "inform7/if-module/Chapter 3/Mapping Hint Requests.w", 449); break;
             }
             CoreStandardProblems.MapProblemWantedBut(cm, P("PM_MapSettingTypeFailed", 451),
                 p, iWantedA, wn);

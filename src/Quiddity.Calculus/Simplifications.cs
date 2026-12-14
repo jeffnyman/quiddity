@@ -171,7 +171,7 @@ public static class Simplifications
             m.Foundation.LogIf(m.PredicateCalculusWorkingsDA,
                 "Simplifications__prop_ungroup_and_negate_determiner: $D\n", prop);
         }
-        else m.Foundation.Errors.InternalError("not a negate-group-determiner");
+        else m.Foundation.Errors.InternalError("not a negate-group-determiner", "services/calculus-module/Chapter 5/Simplifications.w", 279);
         return prop;
     }
 

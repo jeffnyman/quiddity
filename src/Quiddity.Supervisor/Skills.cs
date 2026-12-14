@@ -43,7 +43,7 @@ public static class InblorbSkill
     {
         var s = skill.Supervisor;
         var project = Projects.FromCopy(S.AssociatedCopy);
-        if (project is null) InternalErrorException.Raise("no project");
+        if (project is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 3/Inblorb Skill.w", 18);
 
         Shell.QuoteFile(command, BM.ToInblorb, s.Quote);
         var blurb = Filenames.In(S.AssociatedCopy!.LocationIfPath, Str.Literal("Release.blurb"));
@@ -73,7 +73,7 @@ public static class Inform6Skill
         Shell.QuoteFile(command, BM.ToInform6, s.Quote);
 
         var project = Projects.FromCopy(S.AssociatedCopy);
-        if (project is null) InternalErrorException.Raise("no project");
+        if (project is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 3/Inform6 Skill.w", 24);
 
         var build = Pathnames.Down(project!.AsCopy.LocationIfPath, Str.Literal("Build"));
         var infF = Filenames.In(build, Str.Literal("auto.inf"));
@@ -117,7 +117,7 @@ public static class Inform7Skill
         var s = skill.Supervisor;
         var f = s.Foundation;
         var project = Projects.FromCopy(S.AssociatedCopy);
-        if (project is null) InternalErrorException.Raise("no project");
+        if (project is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 3/Inform7 Skill.w", 23);
 
         Shell.QuoteFile(command, BM.ToInform7, s.Quote);
 
@@ -135,7 +135,7 @@ public static class Inform7Skill
                     break;
                 case Nests.GenericNestTag: f.WriteTo(command, "-nest "); break;
                 case Nests.InternalNestTag: f.WriteTo(command, "-internal "); break;
-                default: InternalErrorException.Raise("mystery nest"); break;
+                default: InternalErrorException.Raise("mystery nest", "inbuild/supervisor-module/Chapter 3/Inform7 Skill.w", 41); break;
             }
             Shell.QuotePath(command, N.Location, s.Quote);
         }
@@ -154,7 +154,7 @@ public static class Inform7Skill
     {
         var s = skill.Supervisor;
         var project = Projects.FromCopy(S.AssociatedCopy);
-        if (project is null) InternalErrorException.Raise("no project");
+        if (project is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 3/Inform7 Skill.w", 62);
 
         if (S.AssociatedCopy!.Edition.Work.Genre == s.ProjectBundleGenre)
             Pathnames.CreateInFileSystem(s.Foundation, Projects.MaterialsPath(project!));
@@ -185,7 +185,7 @@ public static class InterSkill
     {
         var s = skill.Supervisor;
         var A = S.ForArch;
-        if (A is null) InternalErrorException.Raise("no architecture given");
+        if (A is null) InternalErrorException.Raise("no architecture given", "inbuild/supervisor-module/Chapter 3/Inter Skill.w", 34);
         var kitPath = S.AssociatedCopy!.LocationIfPath;
         Shell.QuoteFile(command, BM.ToInter, s.Quote);
         s.Foundation.WriteTo(command, "-architecture %S ", Architectures.ToCodename(A));
@@ -226,7 +226,7 @@ public static class InterSkill
     {
         var s = skill.Supervisor;
         var project = Projects.FromCopy(S.AssociatedCopy);
-        if (project is null) InternalErrorException.Raise("no project");
+        if (project is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 3/Inter Skill.w", 137);
         if (s.CodeGenerateInternally is not null) return s.CodeGenerateInternally(S, BM, searchList);
         return false;
     }

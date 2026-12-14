@@ -36,7 +36,7 @@ public static partial class PropertyInferences
     public static Inference? New(CompilerModule cm, InferenceSubject? subj, Property? prn, ParseNode? val)
     {
         Inferences.ProtectedModelProcedure(cm);
-        if (prn is null) InternalErrorException.Raise("null property inference");
+        if (prn is null) InternalErrorException.Raise("null property inference", "inform7/knowledge-module/Chapter 5/Property Inferences.w", 31);
         var data = cm.Foundation.Memory.Create<PropertyInferenceData>();
         data.InferredProperty = prn;
         data.InferredPropertyValue = val;

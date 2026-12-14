@@ -281,7 +281,7 @@ public sealed class Wordings(WordsModule w)
                 }
                 break;
             default:
-                InternalErrorException.Raise("bad %W modifier");
+                InternalErrorException.Raise("bad %W modifier", "services/words-module/Chapter 3/Wordings.w", 355);
                 break;
         }
     }

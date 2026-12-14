@@ -341,7 +341,7 @@ public sealed partial class KindsModule
                 f.Errors.WithText("error in Neptune file: %S", text);
                 break;
             default:
-                InternalErrorException.Raise("unimplemented problem message");
+                InternalErrorException.Raise("unimplemented problem message", "services/kinds-module/Chapter 1/Kinds Module.w", 115);
                 break;
         }
     }

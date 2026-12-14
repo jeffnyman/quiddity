@@ -61,7 +61,7 @@ public static partial class PhraseRequests
 
     public static ToPhraseRequest? RequestInner(CompilerModule cm, IdBody? idb, Kind? K, KindVariableDeclaration? kvd, Wording W)
     {
-        if (idb is null || K is null) InternalErrorException.Raise("bad request");
+        if (idb is null || K is null) InternalErrorException.Raise("bad request", "inform7/imperative-module/Chapter 3/Phrase Requests.w", 113);
         if (!KindsBehaviour.Semidefinite(cm.Kinds, K))
         {
             var pm = cm.Problems;
@@ -106,13 +106,13 @@ public static partial class PhraseRequests
 
     public static Kind? KindOfRequest(CompilerModule cm, ToPhraseRequest? req)
     {
-        if (req is null) InternalErrorException.Raise("null request");
+        if (req is null) InternalErrorException.Raise("null request", "inform7/imperative-module/Chapter 3/Phrase Requests.w", 158);
         return req!.ReqKind;
     }
 
     public static Kind?[]? KindVariablesForRequest(CompilerModule cm, ToPhraseRequest? req)
     {
-        if (req is null) InternalErrorException.Raise("null request");
+        if (req is null) InternalErrorException.Raise("null request", "inform7/imperative-module/Chapter 3/Phrase Requests.w", 163);
         return req!.KvInterpretation;
     }
 

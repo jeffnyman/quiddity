@@ -20,7 +20,7 @@ public static partial class CompileAtoms
                 f.LogIf(da, "Compiling 'now': $o\n", atom); break;
             case BinaryPredicateFamilies.NowAtomFalseTask:
                 f.LogIf(da, "Compiling 'now' false: $o\n", atom); break;
-            default: InternalErrorException.Raise("unknown compile task"); break;
+            default: InternalErrorException.Raise("unknown compile task", "inform7/imperative-module/Chapter 4/Compile Atoms.w", 18); break;
         }
         // Reject this if it refers to action variables in a past tense
         var usesAv = false;
@@ -116,7 +116,7 @@ public static partial class CompileAtoms
                                 asch.Pt1 = atom.Terms[1].Function!.FnOf;
                             }
                             if (bpToAssert == rEquality)
-                                InternalErrorException.Raise("contraction of predicate applied to equality");
+                                InternalErrorException.Raise("contraction of predicate applied to equality", "inform7/imperative-module/Chapter 4/Compile Atoms.w", 118);
                         }
                         bpToAssert ??= bp;
                         asch.Schema = BinaryPredicateFamilies.GetSchema(task, bpToAssert, asch);

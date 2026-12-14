@@ -167,7 +167,7 @@ public static partial class CompileImperativeDefn
     public static WideText GetInlineDefinition(CompilerModule cm, IdBody? idb)
     {
         if (idb!.CompilationData.InlineWn < 0)
-            InternalErrorException.Raise("tried to access inline definition of non-inline phrase");
+            InternalErrorException.Raise("tried to access inline definition of non-inline phrase", "inform7/imperative-module/Chapter 3/Compile Imperative Definitions.w", 198);
         return cm.Words.Lexer.WordText(idb.CompilationData.InlineWn);
     }
 
@@ -251,14 +251,14 @@ public static partial class CompileImperativeDefn
     {
         var km = cm.Kinds;
         if (Quiddity.Kinds.Kinds.GetConstruct(kindInThisCompilation) != km.ConPhrase)
-            InternalErrorException.Raise("not a function kind");
+            InternalErrorException.Raise("not a function kind", "inform7/imperative-module/Chapter 3/Compile Imperative Definitions.w", 295);
 
         Quiddity.Kinds.Kinds.BinaryConstructionMaterial(kindInThisCompilation, out var args, out var ret);
 
         int N = IDTypeData.GetNoTokens(cm, idtd);
         for (int i = 0; i < N; i++)
         {
-            if (Quiddity.Kinds.Kinds.GetConstruct(args) != km.ConTupleEntry) InternalErrorException.Raise("bad tupling");
+            if (Quiddity.Kinds.Kinds.GetConstruct(args) != km.ConTupleEntry) InternalErrorException.Raise("bad tupling", "inform7/imperative-module/Chapter 3/Compile Imperative Definitions.w", 302);
             Quiddity.Kinds.Kinds.BinaryConstructionMaterial(args, out var K, out args);
             if (first != 0)
             {

@@ -42,7 +42,7 @@ public static class SentencePropositions
         if (a is null)
         {
             // Handle a THERE subtree, used for "there is/are NP"
-            if (!svNotSn) f.Errors.InternalError("THERE subtree misplaced");
+            if (!svNotSn) f.Errors.InternalError("THERE subtree misplaced", "services/calculus-module/Chapter 5/Sentence Conversions.w", 105);
             var spec = b!.Down;
             sentenceProp = FromSpec(m, spec);
             sentenceProp = Binding.BindExistential(m, sentenceProp, (PcalcTermBox?)null);
@@ -112,7 +112,7 @@ public static class SentencePropositions
                 m.ConvLogDepth, new PcalcTermBox(objectPhraseTerm), objectPhraseProp);
             objectPhraseTerm.Variable =
                 Binding.RenumberBound(m, objectPhraseProp, subjectPhraseProp, objectPhraseTerm.Variable);
-            if (objectPhraseTerm.Variable >= 26) f.Errors.InternalError("bad OP renumbering");
+            if (objectPhraseTerm.Variable >= 26) f.Errors.InternalError("bad OP renumbering", "services/calculus-module/Chapter 5/Sentence Conversions.w", 353);
             f.LogIf(m.PredicateCalculusDA, "[%d] After renumbering of OP: t = $0, phi = $D\n",
                 m.ConvLogDepth, new PcalcTermBox(objectPhraseTerm), objectPhraseProp);
 
@@ -135,7 +135,7 @@ public static class SentencePropositions
         if (!Binding.IsWellFormed(m, sentenceProp, null))
         {
             f.Log("Failed before simplification: $D", sentenceProp);
-            f.Errors.InternalError("tried to simplify proposition which is not well-formed");
+            f.Errors.InternalError("tried to simplify proposition which is not well-formed", "services/calculus-module/Chapter 5/Sentence Conversions.w", 438);
         }
 
         ApplySimp(m, ref sentenceProp, Simplifications.NothingConstant, "Simplifications__nothing_constant");
@@ -287,25 +287,25 @@ public static class SentencePropositions
                     case Atoms.DomainOpenAtom: nq++; break;
                     case Atoms.DomainCloseAtom: nq--; break;
                 }
-            if (nq < 0) f.Errors.InternalError("malformed proposition with too many domain ends");
+            if (nq < 0) f.Errors.InternalError("malformed proposition with too many domain ends", "services/calculus-module/Chapter 5/Sentence Conversions.w", 699);
             for (var i = 1; i <= nq; i++)
                 npProp = Propositions.Concatenate(m, npProp, Atoms.New(Atoms.DomainCloseAtom));
         }
 
         // Verify that the output satisfies the First Rule, throwing internal errors if not
         if (!Binding.IsWellFormed(m, npProp, null))
-            f.Errors.InternalError("malformed NP proposition");
+            f.Errors.InternalError("malformed NP proposition", "services/calculus-module/Chapter 5/Sentence Conversions.w", 515);
         var nf = Binding.NumberFree(m, npProp);
-        if (nf >= 2) f.Errors.InternalError("two or more free variables from NP");
+        if (nf >= 2) f.Errors.InternalError("two or more free variables from NP", "services/calculus-module/Chapter 5/Sentence Conversions.w", 517);
         if (subjectOfNp.Constant is not null)
         {
-            if (npProp is not null) f.Errors.InternalError("constant plus substantive prop from NP");
+            if (npProp is not null) f.Errors.InternalError("constant plus substantive prop from NP", "services/calculus-module/Chapter 5/Sentence Conversions.w", 519);
         }
         else if (nf == 1)
         {
             var v = Terms.VariableUnderlying(subjectOfNp);
             if (Binding.Status(m, npProp, v) != Binding.FreeVst)
-                f.Errors.InternalError("free variable from NP but not the preferred term");
+                f.Errors.InternalError("free variable from NP but not the preferred term", "services/calculus-module/Chapter 5/Sentence Conversions.w", 523);
         }
         f.LogIf(m.PredicateCalculusDA, "[%d] SentencePropositions__NP_subtree: %W --> t = $0, phi = $D\n",
             m.ConvLogDepth, w, new PcalcTermBox(subjectOfNp), npProp);
@@ -354,7 +354,7 @@ public static class SentencePropositions
     public static void Error(CalculusModule m, string plaint)
     {
         if (m.CoreModulePresent) m.SubtreeError?.Invoke(plaint);
-        else m.Foundation.Errors.InternalError(plaint);
+        else m.Foundation.Errors.InternalError(plaint, "services/calculus-module/Chapter 5/Sentence Conversions.w", 780);
     }
 }
 

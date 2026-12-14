@@ -198,7 +198,7 @@ public static partial class Map
     public static void GetMapReferences(CompilerModule cm, Inference? i, ref InferenceSubject? infs1, ref InferenceSubject? infs2)
     {
         if ((i is null) || (i.Family != cm.If.DirectionInf))
-            InternalErrorException.Raise("not a direction inf");
+            InternalErrorException.Raise("not a direction inf", "inform7/if-module/Chapter 3/The Map.w", 148);
         var data = (DirectionInferenceData)i!.Data!;
         infs1 = data.To;
         infs2 = data.Dir;
@@ -376,7 +376,7 @@ public static partial class Map
         if (m.PFoundIn is null)
             m.PFoundIn = ValueProperties.NewNameless(cm, Str.Literal("found_in"), cm.Kinds.KValue);
         if (PropertyInferences.ValueOf(cm, Instances.AsSubject(cm, I), m.PFoundIn) is not null)
-            InternalErrorException.Raise("rival found_in interpretations");
+            InternalErrorException.Raise("rival found_in interpretations", "inform7/if-module/Chapter 3/The Map.w", 423);
         ValueProperties.Assert(cm, m.PFoundIn, Instances.AsSubject(cm, I), val, Certainty.CertainCe);
     }
 
@@ -494,7 +494,7 @@ public static partial class Map
         var goTo = InstanceSubjects.ToObjectInstance(cm, iTo);
         var forwardsDir = InstanceSubjects.ToObjectInstance(cm, iDir);
         if (Instances.OfKind(cm, forwardsDir, m.KDirection) == 0)
-            InternalErrorException.Raise("unknown direction");
+            InternalErrorException.Raise("unknown direction", "inform7/if-module/Chapter 3/The Map.w", 597);
         var reverseDir = GetValueOfOppositeProperty(cm, forwardsDir);
         if (goFrom is null)
         {
@@ -533,7 +533,7 @@ public static partial class Map
     public static void OnewayMapConnection(CompilerModule cm, Instance? goFrom, Instance? goTo, Instance? forwardsDir, int certaintyLevel)
     {
         var bp = MapRelations.GetMappingRelation(cm, forwardsDir);
-        if (bp is null) InternalErrorException.Raise("map connection in non-direction");
+        if (bp is null) InternalErrorException.Raise("map connection in non-direction", "inform7/if-module/Chapter 3/The Map.w", 632);
         var x = cm.Knowledge.PrevailingMood;
         cm.Knowledge.PrevailingMood = certaintyLevel;
         if (goTo is not null)

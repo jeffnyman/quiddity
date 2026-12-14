@@ -241,7 +241,7 @@ public sealed class TextFromFiles(WordsModule w)
 
     public static Filename? GetFilename(SourceFile? sf)
     {
-        if (sf is null) InternalErrorException.Raise("tried to read filename of null source file");
+        if (sf is null) InternalErrorException.Raise("tried to read filename of null source file", "services/words-module/Chapter 3/Text From Files.w", 243);
         return sf!.Name;
     }
 

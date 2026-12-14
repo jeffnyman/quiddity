@@ -37,6 +37,9 @@ public sealed class Writers
     private readonly Category[,] categories = new Category[2, 128];
     private readonly Delegate?[,] escapes = new Delegate?[2, 128];
 
+    /// <summary>Where the details of a bad escape are written before the internal error (upstream's <c>STDERR</c>).</summary>
+    public TextStream? ErrorStream { get; set; }
+
     public Writers()
     {
         foreach (var c in "cdgiswx%$") categories[0, c] = Category.Direct;
@@ -53,9 +56,12 @@ public sealed class Writers
     private void Register(int set, char esc, Delegate f)
     {
         if (esc >= 128 || !(Characters.IsAlpha(esc) || Characters.IsDigit(esc)))
-            InternalErrorException.Raise("nonalphabetic escape");
+            InternalErrorException.Raise("nonalphabetic escape", "inweb/foundation-module/Chapter 2/Writers and Loggers.w", 92);
         if (categories[set, esc] != Category.Vacant)
-            InternalErrorException.Raise($"clash of escapes: {(set == 0 ? '%' : '$')}{esc}");
+        {
+            WriteLiteral(ErrorStream, $"Clashing escape is {(set == 0 ? '%' : '$')}{esc}\n");
+            InternalErrorException.Raise("clash of escapes", "inweb/foundation-module/Chapter 2/Writers and Loggers.w", 95);
+        }
         categories[set, esc] = Category.Registered;
         escapes[set, esc] = f;
     }
@@ -148,7 +154,8 @@ public sealed class Writers
                 Direct(stream, esc, formatString, args, ref next);
                 break;
             default:
-                InternalErrorException.Raise($"Unknown string escape: <{formatString}>");
+                WriteLiteral(ErrorStream, $"*** Bad WRITE escape: <{formatString}> ***\n");
+                InternalErrorException.Raise("Unknown string escape", "inweb/foundation-module/Chapter 2/Writers and Loggers.w", 218);
                 break;
         }
     }

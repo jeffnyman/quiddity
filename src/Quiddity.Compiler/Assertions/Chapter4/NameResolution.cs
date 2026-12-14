@@ -43,7 +43,7 @@ public static partial class NameResolution
 
     public static void Initialise(CompilerModule cm, Noun? N)
     {
-        if (N is null) InternalErrorException.Raise("tried to initialise resolution data for null noun");
+        if (N is null) InternalErrorException.Raise("tried to initialise resolution data for null noun", "inform7/assertions-module/Chapter 4/Name Resolution.w", 26);
         Disturb(cm);
         if (cm.Syntax.CurrentSentence is not null)
         {
@@ -73,7 +73,7 @@ public static partial class NameResolution
     /// </summary>
     public static NameResolutionData? Data(CompilerModule cm, Noun? N)
     {
-        if (N is null) InternalErrorException.Raise("tried to fetch resolution data for null noun");
+        if (N is null) InternalErrorException.Raise("tried to fetch resolution data for null noun", "inform7/assertions-module/Chapter 4/Name Resolution.w", 48);
         N!.NameResolution ??= new NameResolutionData();
         return (NameResolutionData)N.NameResolution;
     }
@@ -121,7 +121,7 @@ public static partial class NameResolution
         {
             // Work out the heading from which we wish to search
             if ((cm.Syntax.CurrentSentence is null) || (Wordings.Empty(Node.GetText(cm.Syntax.CurrentSentence))))
-                InternalErrorException.Raise("cannot establish position P: there is no current sentence");
+                InternalErrorException.Raise("cannot establish position P: there is no current sentence", "inform7/assertions-module/Chapter 4/Name Resolution.w", 203);
             var positionP = cm.Words.Wordings.Location(Node.GetText(cm.Syntax.CurrentSentence));
             h = Headings.OfLocation(cm.Supervisor, positionP);
         }
@@ -175,7 +175,7 @@ public static partial class NameResolution
                 else
                 {
                     if (Data(cm, cm.Assertions.NtSearchFinish)!.NextToSearch is not null)
-                        InternalErrorException.Raise("end of noun search list has frayed somehow");
+                        InternalErrorException.Raise("end of noun search list has frayed somehow", "inform7/assertions-module/Chapter 4/Name Resolution.w", 288);
                     Data(cm, cm.Assertions.NtSearchFinish)!.NextToSearch = nt;
                 }
                 Data(cm, nt)!.NextToSearch = null;

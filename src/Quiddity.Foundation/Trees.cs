@@ -64,10 +64,10 @@ public static class Trees
     /// <summary>A new node, owned by the tree but not yet placed in it.</summary>
     public static TreeNode NewNode(HeterogeneousTree? tree, TreeNodeType type, object? wrapping)
     {
-        if (tree is null) InternalErrorException.Raise("no tree");
-        if (wrapping is null) InternalErrorException.Raise("no reference given");
+        if (tree is null) InternalErrorException.Raise("no tree", "inweb/foundation-module/Chapter 2/Trees.w", 39);
+        if (wrapping is null) InternalErrorException.Raise("no reference given", "inweb/foundation-module/Chapter 2/Trees.w", 41);
         if (type.RequiredType is not null && wrapping!.GetType() != type.RequiredType)
-            InternalErrorException.Raise("wrong reference type");
+            InternalErrorException.Raise("wrong reference type", "inweb/foundation-module/Chapter 2/Trees.w", 44);
         return new TreeNode { Owner = tree!, Type = type, Content = wrapping! };
     }
 
@@ -80,26 +80,26 @@ public static class Trees
 
     public static void MakeRoot(HeterogeneousTree? tree, TreeNode? n)
     {
-        if (tree is null) InternalErrorException.Raise("no tree");
-        if (n is null) InternalErrorException.Raise("no node");
+        if (tree is null) InternalErrorException.Raise("no tree", "inweb/foundation-module/Chapter 2/Trees.w", 111);
+        if (n is null) InternalErrorException.Raise("no node", "inweb/foundation-module/Chapter 2/Trees.w", 112);
         n!.Owner = tree!;
         tree!.Root = n;
         n.Parent = null;
         n.Next = null;
         if (tree.Type.VerifyRoot is { } verify && !verify(n))
-            InternalErrorException.Raise("disallowed node as root");
+            InternalErrorException.Raise("disallowed node as root", "inweb/foundation-module/Chapter 2/Trees.w", 119);
     }
 
     public static void RemoveRoot(HeterogeneousTree? tree)
     {
-        if (tree is null) InternalErrorException.Raise("no tree");
+        if (tree is null) InternalErrorException.Raise("no tree", "inweb/foundation-module/Chapter 2/Trees.w", 123);
         tree!.Root = null;
     }
 
     /// <summary>Makes <paramref name="n"/> the youngest child of <paramref name="of"/>.</summary>
     public static void MakeChild(TreeNode? n, TreeNode? of)
     {
-        if (n is null || of is null) InternalErrorException.Raise("no node");
+        if (n is null || of is null) InternalErrorException.Raise("no node", "inweb/foundation-module/Chapter 2/Trees.w", 131);
         if (n == n!.Owner.Root) RemoveRoot(n.Owner);
         n.Owner = of!.Owner;
         n.Parent = of;
@@ -119,7 +119,7 @@ public static class Trees
     /// <summary>Makes <paramref name="n"/> the eldest child of <paramref name="of"/>.</summary>
     public static void MakeEldestChild(TreeNode? n, TreeNode? of)
     {
-        if (n is null || of is null) InternalErrorException.Raise("no node");
+        if (n is null || of is null) InternalErrorException.Raise("no node", "inweb/foundation-module/Chapter 2/Trees.w", 148);
         if (n == n!.Owner.Root) RemoveRoot(n.Owner);
         n.Owner = of!.Owner;
         n.Parent = of;
@@ -131,9 +131,9 @@ public static class Trees
     /// <summary>Makes <paramref name="n"/> the next sibling of <paramref name="of"/>.</summary>
     public static void MakeSibling(TreeNode? n, TreeNode? of)
     {
-        if (n is null || of is null) InternalErrorException.Raise("no node");
+        if (n is null || of is null) InternalErrorException.Raise("no node", "inweb/foundation-module/Chapter 2/Trees.w", 159);
         if (n == n!.Owner.Root) RemoveRoot(n.Owner);
-        if (of == of!.Owner.Root) InternalErrorException.Raise("nodes cannot be siblings of the root");
+        if (of == of!.Owner.Root) InternalErrorException.Raise("nodes cannot be siblings of the root", "inweb/foundation-module/Chapter 2/Trees.w", 163);
         n.Owner = of.Owner;
         n.Parent = of.Parent;
         n.Next = of.Next;
@@ -144,7 +144,7 @@ public static class Trees
     /// <summary>Removes a node from its tree; it still belongs to that tree.</summary>
     public static void Remove(TreeNode? n)
     {
-        if (n is null) InternalErrorException.Raise("no node");
+        if (n is null) InternalErrorException.Raise("no node", "inweb/foundation-module/Chapter 2/Trees.w", 176);
         if (n == n!.Owner.Root) { RemoveRoot(n.Owner); return; }
         var p = n.Parent!;
         if (p.Child == n)
@@ -163,14 +163,14 @@ public static class Trees
 
     public static bool VerifyChildren(TreeNode? n)
     {
-        if (n is null) InternalErrorException.Raise("no node");
+        if (n is null) InternalErrorException.Raise("no node", "inweb/foundation-module/Chapter 2/Trees.w", 191);
         return n!.Type.VerifyChildren is not { } verify || verify(n);
     }
 
     /// <summary>Visits the whole tree, depth first; a visitor returning false prunes the visit below that node.</summary>
     public static void TraverseTree<TState>(HeterogeneousTree? tree, Func<TreeNode, TState, int, bool> visitor, TState state)
     {
-        if (tree is null) InternalErrorException.Raise("no tree");
+        if (tree is null) InternalErrorException.Raise("no tree", "inweb/foundation-module/Chapter 2/Trees.w", 208);
         TraverseFrom(tree!.Root, visitor, state, 0);
     }
 
@@ -192,7 +192,7 @@ public static class Trees
     /// <summary>Removes every node for which the visitor returns true, along with what lies below it.</summary>
     public static void PruneTree<TState>(HeterogeneousTree? tree, Func<TreeNode, TState, bool> visitor, TState state)
     {
-        if (tree is null) InternalErrorException.Raise("no tree");
+        if (tree is null) InternalErrorException.Raise("no tree", "inweb/foundation-module/Chapter 2/Trees.w", 231);
         PruneFrom(tree!.Root, visitor, state);
     }
 

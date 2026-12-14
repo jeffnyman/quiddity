@@ -196,7 +196,7 @@ public static class Lexicon
     /// <summary>Registers a meaning for the text <paramref name="wd"/>.</summary>
     public static ExcerptMeaning Register(LexiconModule m, uint meaningCode, Wording wd, object? data)
     {
-        if (Wordings.Empty(wd)) InternalErrorException.Raise("tried to register empty excerpt meaning");
+        if (Wordings.Empty(wd)) InternalErrorException.Raise("tried to register empty excerpt meaning", "services/lexicon-module/Chapter 1/Lexicon.w", 10);
         return ExcerptMeanings.Register(m, meaningCode, wd, data);
     }
 

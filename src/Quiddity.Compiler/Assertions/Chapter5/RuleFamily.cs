@@ -861,7 +861,7 @@ public static partial class RuleFamily
 
     public static void SetRulebook(CompilerModule cm, ImperativeDefn? id, Rulebook? rb)
     {
-        if (id!.Family != cm.Assertions.RuleIdf) InternalErrorException.Raise("cannot set rulebook: not a rule");
+        if (id!.Family != cm.Assertions.RuleIdf) InternalErrorException.Raise("cannot set rulebook: not a rule", "inform7/assertions-module/Chapter 5/Rule Family.w", 878);
         Data(id).OwningRulebook = rb;
     }
 

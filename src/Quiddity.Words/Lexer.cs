@@ -183,7 +183,7 @@ public sealed class Lexer(WordsModule w)
                 lexerWord = newLword;
             }
             if (lexerHwm + n + 2 >= lexerWorkspaceEnd)
-                InternalErrorException.Raise("further allocation failed to liberate enough space");
+                InternalErrorException.Raise("further allocation failed to liberate enough space", "services/words-module/Chapter 3/Lexer.w", 310);
         }
     }
 
@@ -239,7 +239,7 @@ public sealed class Lexer(WordsModule w)
 
     public static int BreakCharForIndents(int t)
     {
-        if (t <= 0) InternalErrorException.Raise("bad indentation break");
+        if (t <= 0) InternalErrorException.Raise("bad indentation break", "services/words-module/Chapter 3/Lexer.w", 402);
         if (t >= 26) return 'Z';
         return 'A' + t - 1;
     }
@@ -271,7 +271,7 @@ public sealed class Lexer(WordsModule w)
 
     public void SetWordLocation(int wn, SourceLocation sl)
     {
-        if (wn < 0) InternalErrorException.Raise("can't set word location");
+        if (wn < 0) InternalErrorException.Raise("can't set word location", "services/words-module/Chapter 3/Lexer.w", 441);
         lwArray[wn].Source = sl;
     }
 
@@ -305,7 +305,7 @@ public sealed class Lexer(WordsModule w)
                 if (Streams.UsesUtf8(output)) Streams.DisableXmlEscapes(output);
                 break;
             case 'N': f.WriteTo(output, "%w", lwArray[wn].Text); break;
-            default: InternalErrorException.Raise("bad %N extension"); break;
+            default: InternalErrorException.Raise("bad %N extension", "services/words-module/Chapter 3/Lexer.w", 478); break;
         }
     }
 
@@ -351,7 +351,7 @@ public sealed class Lexer(WordsModule w)
     /// <summary>Begins a feed of characters into the lexer, from the given position.</summary>
     public void FeedBegins(SourceLocation sl)
     {
-        if (lexerFeedStartedAt >= 0) InternalErrorException.Raise("one lexer feeder interrupted another");
+        if (lexerFeedStartedAt >= 0) InternalErrorException.Raise("one lexer feeder interrupted another", "services/words-module/Chapter 3/Lexer.w", 583);
         lexerFeedStartedAt = LexerWordcount;
         LexerPosition = sl;
         ResetLexer();
@@ -361,7 +361,7 @@ public sealed class Lexer(WordsModule w)
     /// <summary>Ends the feed, returning the words it made.</summary>
     public Wording FeedEnds(bool extraPadding, TextStream? problemSourceDescription)
     {
-        if (lexerFeedStartedAt == -1) InternalErrorException.Raise("lexer feeder ended without starting");
+        if (lexerFeedStartedAt == -1) InternalErrorException.Raise("lexer feeder ended without starting", "services/words-module/Chapter 3/Lexer.w", 591);
 
         if (!extraPadding)
         {
@@ -407,7 +407,7 @@ public sealed class Lexer(WordsModule w)
     /// </summary>
     public bool DetectTearOff()
     {
-        if (lexerFeedStartedAt == -1) InternalErrorException.Raise("no feed is active");
+        if (lexerFeedStartedAt == -1) InternalErrorException.Raise("no feed is active", "services/words-module/Chapter 3/Lexer.w", 664);
         if (LexerWordcount < lexerFeedStartedAt + 3) return false;
         if (lwArray[LexerWordcount - 3].Identity != w.Vocabulary.QuadrupleDashV) return false;
         if (lwArray[LexerWordcount - 2].Identity != w.Vocabulary.DocumentationV) return false;
@@ -511,7 +511,7 @@ public sealed class Lexer(WordsModule w)
                     }
                     break;
                 default:
-                    InternalErrorException.Raise("in unknown literal mode");
+                    InternalErrorException.Raise("in unknown literal mode", "services/words-module/Chapter 3/Lexer.w", 1136);
                     break;
             }
             if (!lxsLiteralMode) c = ' ';
@@ -785,7 +785,7 @@ public sealed class Lexer(WordsModule w)
                 f.Errors.WithText("I6 inclusion text never ends: %S", details);
                 break;
             default:
-                InternalErrorException.Raise("unknown lexer error");
+                InternalErrorException.Raise("unknown lexer error", "services/words-module/Chapter 3/Lexer.w", 1280);
                 break;
         }
     }

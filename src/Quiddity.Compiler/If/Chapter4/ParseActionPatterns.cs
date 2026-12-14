@@ -438,7 +438,7 @@ public static partial class ParseActionPatterns
     {
         var m = cm.If;
         // PAP failure reason: no participle
-        if (Wordings.Empty(W)) InternalErrorException.Raise("PAP on illegal word range");
+        if (Wordings.Empty(W)) InternalErrorException.Raise("PAP on illegal word range", "inform7/if-module/Chapter 4/Parse Action Patterns.w", 363);
         if (cm.Words.Lexer.Word(Wordings.FirstWn(W)) == cm.Words.Vocabulary.OpenBraceV) return null;
         var d = cm.Words.Vocabulary.DisjunctionOfFlags(W);
         if (CurrentTense(cm) == Lcon.IsTense &&

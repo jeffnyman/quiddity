@@ -78,7 +78,7 @@ public static partial class ActionVariables
         if (Quiddity.Kinds.Kinds.Eq(K, cm.If.KActionName))
         {
             var an = ARvalues.ToActionName(cm, owner);
-            if (an is null) InternalErrorException.Raise("failed to extract action-name structure");
+            if (an is null) InternalErrorException.Raise("failed to extract action-name structure", "inform7/if-module/Chapter 4/Action Variables.w", 13);
             if (cm.Assertions.GlobalPassState.Pass == 1)
             {
                 var pm = cm.Problems;

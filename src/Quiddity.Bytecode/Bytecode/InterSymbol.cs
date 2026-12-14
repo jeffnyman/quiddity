@@ -54,8 +54,8 @@ public sealed class InterSymbol
 
     public static InterSymbol NewForSymbolsTable(TextStream? name, InterSymbolsTable T, uint ID)
     {
-        if (Str.Len(name) == 0) InternalErrorException.Raise("proposed symbol has empty name");
-        if (ID < InterSymbolsTable.SymbolBaseVal) InternalErrorException.Raise("proposed symbol ID invalid");
+        if (Str.Len(name) == 0) InternalErrorException.Raise("proposed symbol has empty name", "inter/bytecode-module/Chapter 2/Symbols.w", 60);
+        if (ID < InterSymbolsTable.SymbolBaseVal) InternalErrorException.Raise("proposed symbol ID invalid", "inter/bytecode-module/Chapter 2/Symbols.w", 61);
 
         var S = new InterSymbol
         {
@@ -107,31 +107,31 @@ public sealed class InterSymbol
 
     public static bool GetFlag(InterSymbol? S, int f)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 149);
         return (S!.SymbolStatus & f) != 0;
     }
 
     public static void SetFlag(InterSymbol? S, int f)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 154);
         S!.SymbolStatus |= f;
     }
 
     public static void ClearFlag(InterSymbol? S, int f)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 159);
         if ((S!.SymbolStatus & f) != 0) S.SymbolStatus -= f;
     }
 
     public static int GetPersistentFlags(InterSymbol? S)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 168);
         return S!.SymbolStatus & SymbolFlagsStatusMask;
     }
 
     public static void SetPersistentFlags(InterSymbol? S, int x)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 173);
         S!.SymbolStatus = (S.SymbolStatus & ~SymbolFlagsStatusMask) | (x & SymbolFlagsStatusMask);
     }
 
@@ -154,7 +154,7 @@ public sealed class InterSymbol
 
     public static void MakeLabel(InterSymbol S)
     {
-        if (Str.GetFirstChar(Identifier(S)) != '.') InternalErrorException.Raise("not a label name");
+        if (Str.GetFirstChar(Identifier(S)) != '.') InternalErrorException.Raise("not a label name", "inter/bytecode-module/Chapter 2/Symbols.w", 229);
         SetType(S, LabelIsymt);
         S.DefinitionNode = null;
     }
@@ -193,7 +193,7 @@ public sealed class InterSymbol
 
     public static void Define(InterSymbol? S, InterTreeNode? P)
     {
-        if (S is null) InternalErrorException.Raise("tried to define null symbol");
+        if (S is null) InternalErrorException.Raise("tried to define null symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 308);
         S!.DefinitionNode = P;
     }
 
@@ -204,7 +204,7 @@ public sealed class InterSymbol
 
     public static InterTreeNode? Definition(InterSymbol? S)
     {
-        if (S is null) InternalErrorException.Raise("tried to find definition of null symbol");
+        if (S is null) InternalErrorException.Raise("tried to find definition of null symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 317);
         return S!.DefinitionNode;
     }
 
@@ -234,7 +234,7 @@ public sealed class InterSymbol
         var m = S.OwningTable.Module;
         if (P is null) m.Log("Symbol $3 is undefined\n", S);
         m.Log("Symbol $3 cannot be set to %d\n", S, N);
-        InternalErrorException.Raise("unable to set symbol");
+        InternalErrorException.Raise("unable to set symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 359);
     }
 
     public static bool DefinedElsewhere(InterSymbol? S)
@@ -252,14 +252,14 @@ public sealed class InterSymbol
 
     public static void SetTranslate(InterSymbol? S, TextStream? identifier)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 430);
         if (!IsMetadataKey(S))
             SymbolAnnotation.SetT(InterPackage.Tree(Package(S))!, Package(S), S!, SymbolAnnotation.TranslationIann, identifier);
     }
 
     public static TextStream? GetTranslate(InterSymbol? S)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 437);
         return SymbolAnnotation.GetT(S!, InterPackage.Tree(Package(S)), SymbolAnnotation.TranslationIann);
     }
 
@@ -272,27 +272,27 @@ public sealed class InterSymbol
 
     public static void SetReplacement(InterSymbol? S, TextStream? from)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 452);
         if (!IsMetadataKey(S))
             SymbolAnnotation.SetT(InterPackage.Tree(Package(S))!, Package(S), S!, SymbolAnnotation.ReplacingIann, from);
     }
 
     public static TextStream? GetReplacement(InterSymbol? S)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 459);
         return SymbolAnnotation.GetT(S!, InterPackage.Tree(Package(S)), SymbolAnnotation.ReplacingIann);
     }
 
     public static void SetNamespace(InterSymbol? S, TextStream? from)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 468);
         if (!IsMetadataKey(S))
             SymbolAnnotation.SetT(InterPackage.Tree(Package(S))!, Package(S), S!, SymbolAnnotation.NamespaceIann, from);
     }
 
     public static TextStream? GetNamespace(InterSymbol? S)
     {
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 2/Symbols.w", 475);
         return SymbolAnnotation.GetT(S!, InterPackage.Tree(Package(S)), SymbolAnnotation.NamespaceIann);
     }
 

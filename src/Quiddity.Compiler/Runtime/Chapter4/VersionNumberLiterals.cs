@@ -20,7 +20,7 @@ public static partial class VersionNumberLiterals
 
     public static InterName? SmallBlock(CompilerModule cm, SemanticVersionNumber V)
     {
-        if (cm.Kinds.KVersionNumber is null) InternalErrorException.Raise("no version number kind exists");
+        if (cm.Kinds.KVersionNumber is null) InternalErrorException.Raise("no version number kind exists", "inform7/runtime-module/Chapter 4/Version Number Literals.w", 41);
         var smallBlock = Enclosures.NewSmallBlockForConstant(cm);
         var save = EmitArrays.BeginUnchecked(cm, smallBlock);
         TheHeap.EmitBlockValueHeader(cm, cm.Kinds.KVersionNumber, 0, 3);

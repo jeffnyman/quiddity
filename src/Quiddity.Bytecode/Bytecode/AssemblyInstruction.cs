@@ -83,7 +83,7 @@ public static class AssemblyInstruction
     public static uint WhichMarker(InterTreeNode P)
     {
         var which = P.W.Instruction[WhichAssemblyIfld];
-        if (which == 0 || which > AsmNegRfalseAsmmarker) InternalErrorException.Raise("bad assembly marker");
+        if (which == 0 || which > AsmNegRfalseAsmmarker) InternalErrorException.Raise("bad assembly marker", "inter/bytecode-module/Chapter 5/The Assembly Construct.w", 100);
         return which;
     }
 }

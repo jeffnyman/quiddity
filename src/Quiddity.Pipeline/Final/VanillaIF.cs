@@ -181,7 +181,7 @@ public static class VanillaIF
             if (S is null) continue;
             if (Str.EqWideString(InterSymbol.Identifier(S), "VERB_DIRECTIVE_DIVIDER"))
             {
-                if (lines >= MaxLinesInVanillaGrammar) InternalErrorException.Raise("too many lines in grammar");
+                if (lines >= MaxLinesInVanillaGrammar) InternalErrorException.Raise("too many lines in grammar", "inter/final-module/Chapter 2/Vanilla IF.w", 236);
                 lineReverse[lines] = false;
                 lineActions[lines] = null;
                 lines++;
@@ -346,7 +346,7 @@ public static class VanillaIF
     {
         if (!InterValuePairs.IsSymbolic(val)) return null;
         var S = InterValuePairs.ToSymbolAt(val, P);
-        if (S is null) InternalErrorException.Raise("bad symbol in grammar token data");
+        if (S is null) InternalErrorException.Raise("bad symbol in grammar token data", "inter/final-module/Chapter 2/Vanilla IF.w", 444);
         return S;
     }
 

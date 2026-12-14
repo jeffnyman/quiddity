@@ -103,7 +103,7 @@ public static partial class CalculusProblems
                     "%4 cannot be %5, so this must be incorrect.");
                 break;
             default:
-                InternalErrorException.Raise("unknown calculus error");
+                InternalErrorException.Raise("unknown calculus error", "inform7/core-module/Chapter 2/Calculus Problems.w", 97);
                 break;
         }
     }

@@ -85,7 +85,7 @@ public static class SyntaxTree
     public static int PushBud(ParseNodeTree t, ParseNode to)
     {
         var l = t.BudParentSp;
-        if (t.BudParentSp >= ParseNodeTree.MaxBudStackSize) InternalErrorException.Raise("bud stack overflow");
+        if (t.BudParentSp >= ParseNodeTree.MaxBudStackSize) InternalErrorException.Raise("bud stack overflow", "services/syntax-module/Chapter 2/Syntax Trees.w", 59);
         t.BudParentStack[t.BudParentSp++] = to;
         return l;
     }
@@ -95,7 +95,7 @@ public static class SyntaxTree
     /// <summary>Grafts a sentence to the bud position at the top of the stack.</summary>
     public static void GraftSentence(ParseNodeTree t, ParseNode newNode)
     {
-        if (t.BudParentSp == 0) InternalErrorException.Raise("no attachment point");
+        if (t.BudParentSp == 0) InternalErrorException.Raise("no attachment point", "services/syntax-module/Chapter 2/Syntax Trees.w", 72);
         if (Node.GetType(newNode) == NodeType.HeadingNt)
         {
             var headingLevel = Annotations.ReadInt(newNode, Annotations.HeadingLevelAnnot);
@@ -127,8 +127,8 @@ public static class SyntaxTree
     /// </summary>
     public static ParseNode? Graft(ParseNodeTree t, ParseNode? scion, ParseNode? rootstock)
     {
-        if (scion is null) InternalErrorException.Raise("scion is null");
-        if (rootstock is null) InternalErrorException.Raise("rootstock is null");
+        if (scion is null) InternalErrorException.Raise("scion is null", "services/syntax-module/Chapter 2/Syntax Trees.w", 125);
+        if (rootstock is null) InternalErrorException.Raise("rootstock is null", "services/syntax-module/Chapter 2/Syntax Trees.w", 126);
         if (rootstock!.Down is null)
         {
             rootstock.Down = scion;
@@ -154,8 +154,8 @@ public static class SyntaxTree
     /// <summary>Makes <paramref name="scion"/> the last alternative reading beneath <paramref name="rootstock"/>.</summary>
     public static ParseNode? GraftAlternative(ParseNode? scion, ParseNode? rootstock)
     {
-        if (scion is null) InternalErrorException.Raise("scion is null");
-        if (rootstock is null) InternalErrorException.Raise("rootstock is null");
+        if (scion is null) InternalErrorException.Raise("scion is null", "services/syntax-module/Chapter 2/Syntax Trees.w", 150);
+        if (rootstock is null) InternalErrorException.Raise("rootstock is null", "services/syntax-module/Chapter 2/Syntax Trees.w", 151);
         if (rootstock!.Down is null)
         {
             rootstock.Down = scion;

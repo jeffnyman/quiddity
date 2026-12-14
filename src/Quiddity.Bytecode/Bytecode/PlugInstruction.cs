@@ -76,7 +76,7 @@ public static class PlugInstruction
         {
             case InterSymbol.PlugIsymt: Writers.WriteLiteral(OUT, "plug"); break;
             case InterSymbol.SocketIsymt: Writers.WriteLiteral(OUT, "socket"); break;
-            default: InternalErrorException.Raise("not a connector"); break;
+            default: InternalErrorException.Raise("not a connector", "inter/bytecode-module/Chapter 6/The Plug Construct.w", 75); break;
         }
         f.WriteTo(OUT, " %S", InterSymbol.Identifier(S));
         if (Wiring.IsWiredToName(S))

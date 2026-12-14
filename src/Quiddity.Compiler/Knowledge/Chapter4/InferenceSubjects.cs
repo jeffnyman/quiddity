@@ -106,9 +106,9 @@ public static partial class InferenceSubjects
         if (from is null && ++cm.Knowledge.NoRoots > 1)
         {
             LogInfsHierarchy(cm);
-            InternalErrorException.Raise("subject tree now disconnected");
+            InternalErrorException.Raise("subject tree now disconnected", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 149);
         }
-        if (from == infs) InternalErrorException.Raise("made sub-subject of itself");
+        if (from == infs) InternalErrorException.Raise("made sub-subject of itself", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 151);
         infs!.InfsCreatedAt = cm.Syntax.CurrentSentence;
         infs.Represents = gp;
         infs.InfsFamily = family;
@@ -172,19 +172,19 @@ public static partial class InferenceSubjects
     public static void FallsWithin(CompilerModule cm, InferenceSubject? narrow, InferenceSubject? broad)
     {
         if (IsWithin(cm, broad, narrow!.BroaderThan) == 0)
-            InternalErrorException.Raise("subject breadth change leads to inconsistency");
+            InternalErrorException.Raise("subject breadth change leads to inconsistency", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 239);
         narrow.BroaderThan = broad;
     }
 
     public static ParseNode? WhereCreated(CompilerModule cm, InferenceSubject? infs)
     {
-        if (infs is null) InternalErrorException.Raise("null INFS");
+        if (infs is null) InternalErrorException.Raise("null INFS", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 247);
         return infs!.InfsCreatedAt;
     }
 
     public static AssembliesData? GetAssembliesData(CompilerModule cm, InferenceSubject? infs)
     {
-        if (infs is null) InternalErrorException.Raise("tried to fetch assembly data for null subject");
+        if (infs is null) InternalErrorException.Raise("tried to fetch assembly data for null subject", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 252);
         return infs!.Assemblies;
     }
 
@@ -287,7 +287,7 @@ public static partial class InferenceSubjects
 
     public static Wording GetNameText(CompilerModule cm, InferenceSubject? infs)
     {
-        if (infs is null) InternalErrorException.Raise("null INFS");
+        if (infs is null) InternalErrorException.Raise("null INFS", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 375);
         var W = Wordings.EmptyWording;
         var fam = infs!.InfsFamily;
         fam?.Methods?.VoidCall<InfsGetNameTextMethod>(KnowledgeModule.GetNameTextInfsMtid,
@@ -313,7 +313,7 @@ public static partial class InferenceSubjects
 
     public static void NewPermissionGranted(CompilerModule cm, InferenceSubject? infs, PropertyPermission? pp)
     {
-        if (infs is null) InternalErrorException.Raise("null INFS");
+        if (infs is null) InternalErrorException.Raise("null INFS", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 416);
         var fam = infs!.InfsFamily;
         fam?.Methods?.VoidCall<InfsNewPermissionGrantedMethod>(KnowledgeModule.NewPermissionGrantedInfsMtid,
             fn => fn(cm, fam, infs, pp));
@@ -321,7 +321,7 @@ public static partial class InferenceSubjects
 
     public static void MakeAdjConstDomain(CompilerModule cm, InferenceSubject? infs, Instance? nc, Property? prn)
     {
-        if (infs is null) InternalErrorException.Raise("null INFS");
+        if (infs is null) InternalErrorException.Raise("null INFS", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 433);
         var fam = infs!.InfsFamily;
         fam?.Methods?.VoidCall<InfsMakeAdjConstDomainMethod>(KnowledgeModule.MakeAdjConstDomainInfsMtid,
             fn => fn(cm, fam, infs, nc, prn));
@@ -329,7 +329,7 @@ public static partial class InferenceSubjects
 
     public static void CompleteModel(CompilerModule cm, InferenceSubject? infs)
     {
-        if (infs is null) InternalErrorException.Raise("null INFS");
+        if (infs is null) InternalErrorException.Raise("null INFS", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 447);
         var fam = infs!.InfsFamily;
         fam?.Methods?.VoidCall<InfsCompleteModelMethod>(KnowledgeModule.CompleteModelInfsMtid,
             fn => fn(cm, fam, infs));
@@ -337,7 +337,7 @@ public static partial class InferenceSubjects
 
     public static void CheckModel(CompilerModule cm, InferenceSubject? infs)
     {
-        if (infs is null) InternalErrorException.Raise("null INFS");
+        if (infs is null) InternalErrorException.Raise("null INFS", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 460);
         var fam = infs!.InfsFamily;
         fam?.Methods?.VoidCall<InfsCheckModelMethod>(KnowledgeModule.CheckModelInfsMtid,
             fn => fn(cm, fam, infs));
@@ -345,7 +345,7 @@ public static partial class InferenceSubjects
 
     public static void EmitElementOfCondition(CompilerModule cm, InferenceSubject? infs, InterSymbol? t0S)
     {
-        if (infs is null) InternalErrorException.Raise("null INFS");
+        if (infs is null) InternalErrorException.Raise("null INFS", "inform7/knowledge-module/Chapter 4/Inference Subjects.w", 480);
         var fam = infs!.InfsFamily;
         var written = fam?.Methods?.IntCall<InfsEmitElementMethod>(KnowledgeModule.EmitElementInfsMtid,
             fn => fn(cm, fam, infs, t0S)) ?? 0;

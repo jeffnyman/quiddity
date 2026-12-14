@@ -46,7 +46,7 @@ public static partial class RTPropertyPermissions
         var c = perms?.Count ?? 0;
         if (c == 0) return;
         if (RTKindConstructors.IsNonstandardEnumeration(cm, K) != 0)
-            InternalErrorException.Raise("nonstandard enumeration with properties");
+            InternalErrorException.Raise("nonstandard enumeration with properties", "inform7/runtime-module/Chapter 6/Property Permissions.w", 37);
         var save = Packaging.Enter(Home(cm, subj));
         var ownerS = Produce.KindToSymbol(cm.Building, K);
         foreach (var pp in perms!)

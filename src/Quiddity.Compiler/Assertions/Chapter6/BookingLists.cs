@@ -54,13 +54,13 @@ public static partial class BookingLists
         var f = cm.Foundation;
         {
             if ((side != AssertionsModule.InSide) && (refRule is null))
-                InternalErrorException.Raise("tried to add before or after or instead of non-rule");
+                InternalErrorException.Raise("tried to add before or after or instead of non-rule", "inform7/assertions-module/Chapter 6/Booking Lists.w", 103);
             if ((side == AssertionsModule.InSide) && (refRule is not null))
-                InternalErrorException.Raise("tried to add in middle but with ref rule");
+                InternalErrorException.Raise("tried to add in middle but with ref rule", "inform7/assertions-module/Chapter 6/Booking Lists.w", 105);
             if ((side != AssertionsModule.InSide) && (placing != AssertionsModule.MiddlePlacement))
-                InternalErrorException.Raise("tried to add before or after but with non-middle placement");
+                InternalErrorException.Raise("tried to add before or after but with non-middle placement", "inform7/assertions-module/Chapter 6/Booking Lists.w", 107);
             if (L is null)
-                InternalErrorException.Raise("tried to add rule to null list");
+                InternalErrorException.Raise("tried to add rule to null list", "inform7/assertions-module/Chapter 6/Booking Lists.w", 109);
             switch (placing)
             {
                 case AssertionsModule.MiddlePlacement: break;
@@ -68,7 +68,7 @@ public static partial class BookingLists
                 case AssertionsModule.FirstPlacement: f.LogIf(KnowledgeModule.RuleAttachmentsDa, "Placed first\n"); break;
                 case AssertionsModule.LastPlacement: f.LogIf(KnowledgeModule.RuleAttachmentsDa, "Placed last\n"); break;
                 case AssertionsModule.VeryLastPlacement: f.LogIf(KnowledgeModule.RuleAttachmentsDa, "Placed very last\n"); break;
-                default: InternalErrorException.Raise("invalid placing of rule"); break;
+                default: InternalErrorException.Raise("invalid placing of rule", "inform7/assertions-module/Chapter 6/Booking Lists.w", 116); break;
             }
         }
         {
@@ -163,13 +163,13 @@ public static partial class BookingLists
                     foreach (var pos in Bookings(L))
                         if (Rules.Eq(cm, RuleBookings.GetRule(cm, pos), refRule) != 0)
                             endRule = pos;
-                    if (endRule is null) InternalErrorException.Raise("can't find end rule");
+                    if (endRule is null) InternalErrorException.Raise("can't find end rule", "inform7/assertions-module/Chapter 6/Booking Lists.w", 244);
                     break;
                 case AssertionsModule.AfterSide:
                     foreach (var pos in Bookings(L))
                         if (Rules.Eq(cm, RuleBookings.GetRule(cm, pos), refRule) != 0)
                             startRule = pos;
-                    if (startRule == L.ListHead) InternalErrorException.Raise("can't find start rule");
+                    if (startRule == L.ListHead) InternalErrorException.Raise("can't find start rule", "inform7/assertions-module/Chapter 6/Booking Lists.w", 250);
                     break;
             }
             {
@@ -180,7 +180,7 @@ public static partial class BookingLists
                     if ((pos == startRule) && (i == 0)) i = 1;
                     if ((pos == endRule) && (i == 1)) i = 2;
                 }
-                if (i != t) InternalErrorException.Raise("valid rule interval isn't");
+                if (i != t) InternalErrorException.Raise("valid rule interval isn't", "inform7/assertions-module/Chapter 6/Booking Lists.w", 262);
             }
             var insertAfter = startRule;
             {

@@ -149,7 +149,7 @@ public static class KindsBehaviour
 
     public static void SetSuperkindSetAt(Kind? k, ParseNode? s)
     {
-        if (k is null) InternalErrorException.Raise("set_superkind_set_at for null kind");
+        if (k is null) InternalErrorException.Raise("set_superkind_set_at for null kind", "services/kinds-module/Chapter 2/Using Kinds.w", 215);
         k!.Construct.SuperkindSetAt = s;
     }
 
@@ -195,7 +195,7 @@ public static class KindsBehaviour
 
     public static void NowDerived(Kind? k)
     {
-        if (k is null) InternalErrorException.Raise("can't derive null kind");
+        if (k is null) InternalErrorException.Raise("can't derive null kind", "services/kinds-module/Chapter 2/Using Kinds.w", 298);
         k!.Construct.DimensionalFormFixed = true;
     }
 
@@ -288,13 +288,13 @@ public static class KindsBehaviour
     /// <summary>The specification pseudo-property: a little text used only on the index pages.</summary>
     public static void SetSpecificationText(Kind? k, TextStream? desc)
     {
-        if (k is null) InternalErrorException.Raise("can't set specification for null kind");
+        if (k is null) InternalErrorException.Raise("can't set specification for null kind", "services/kinds-module/Chapter 2/Using Kinds.w", 515);
         k!.Construct.SpecificationText = Str.Duplicate(desc);
     }
 
     public static TextStream? GetSpecificationText(Kind? k)
     {
-        if (k is null) InternalErrorException.Raise("can't get specification of null kind");
+        if (k is null) InternalErrorException.Raise("can't get specification of null kind", "services/kinds-module/Chapter 2/Using Kinds.w", 520);
         return k!.Construct.SpecificationText;
     }
 }

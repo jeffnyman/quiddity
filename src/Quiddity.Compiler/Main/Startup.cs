@@ -138,8 +138,8 @@ public static class Startup
         var f = cm.Foundation;
 
         // foundation
-        f.Errors.InternalHandler = message =>
-            StandardProblems.InternalErrorFn(cm.Problems, Task.SyntaxTree(cm), message, "", 0);
+        f.Errors.InternalHandler = (message, file, line) =>
+            StandardProblems.InternalErrorFn(cm.Problems, Task.SyntaxTree(cm), message, file, line);
 
         // words
         cm.Words.PreformUtilities.PreformErrorCallback = (wa, nt, pr, message) =>
@@ -274,7 +274,7 @@ public static class Startup
     {
         var f = cm.Foundation;
         var A = S.ForArch;
-        if (A is null) InternalErrorException.Raise("no architecture given");
+        if (A is null) InternalErrorException.Raise("no architecture given", "inbuild/supervisor-module/Chapter 3/Inter Skill.w", 60);
 
         var kitPath = S.AssociatedCopy!.LocationIfPath;
         var pipelineVars = ParsingPipelines.BasicDictionary(null);

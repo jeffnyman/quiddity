@@ -438,7 +438,7 @@ public static partial class NewPropertyRequests
 
     public static int ListLength(CompilerModule cm, ParseNode? P)
     {
-        if (P is null) InternalErrorException.Raise("Ooops");
+        if (P is null) InternalErrorException.Raise("Ooops", "inform7/assertions-module/Chapter 3/New Property Requests.w", 139);
         if (Node.GetType(P) == Diagrams.AndNt)
             return ListLength(cm, P!.Down) + ListLength(cm, P.Down!.Next);
         return 1;

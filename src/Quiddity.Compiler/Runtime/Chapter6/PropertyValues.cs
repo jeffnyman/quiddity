@@ -33,7 +33,7 @@ public static partial class RTPropertyValues
         {
             // Create the property-value-holding package for this subject
             var iname = RTPropertyPermissions.Owner(cm, subj);
-            if (iname is null) InternalErrorException.Raise("unsupported subject for emission");
+            if (iname is null) InternalErrorException.Raise("unsupported subject for emission", "inform7/runtime-module/Chapter 6/Property Values.w", 43);
             Interventions.MakeForSubject(cm, iname, subj);
         }
         BeginTraverse(cm);

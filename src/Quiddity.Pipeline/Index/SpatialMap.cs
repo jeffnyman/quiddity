@@ -421,7 +421,7 @@ public static class SpatialMap
     /// <summary>A spatial relationship, suppressed between different submaps once components exist.</summary>
     public static FauxInstance? ReadSmap(FauxInstance? from, int dir, IndexSession session)
     {
-        if (from is null) InternalErrorException.Raise("tried to read smap at null room");
+        if (from is null) InternalErrorException.Raise("tried to read smap at null room", "inter/index-module/Chapter 4/Spatial Map.w", 616);
         session.Calc.DrognasSpent++;
         var to = from!.Fimd.SpatialRelationship[dir];
         if (session.Calc.PartitionedIntoComponents && to is not null &&
@@ -432,14 +432,14 @@ public static class SpatialMap
 
     public static FauxInstance? ReadSmapCross(FauxInstance? from, int dir, IndexSession session)
     {
-        if (from is null) InternalErrorException.Raise("tried to read smap at null room");
+        if (from is null) InternalErrorException.Raise("tried to read smap at null room", "inter/index-module/Chapter 4/Spatial Map.w", 627);
         session.Calc.DrognasSpent++;
         return RoomExit(from, dir);
     }
 
     public static FauxInstance? ReadSlock(FauxInstance? from, int dir, IndexSession session)
     {
-        if (from is null) InternalErrorException.Raise("tried to read slock at null room");
+        if (from is null) InternalErrorException.Raise("tried to read slock at null room", "inter/index-module/Chapter 4/Spatial Map.w", 638);
         session.Calc.DrognasSpent++;
         return from!.Fimd.LockExits[dir];
     }
@@ -1190,7 +1190,7 @@ public static class SpatialMap
     public static bool DivideIntoZonesOnecut(ConnectedSubmap sub, FauxInstance R1, FauxInstance R2,
         out int Z1Count, out int Z2Count, int Z1, int Z2, IndexSession session)
     {
-        if (R1 == R2) InternalErrorException.Raise("can't divide");
+        if (R1 == R2) InternalErrorException.Raise("can't divide", "inter/index-module/Chapter 4/Spatial Map.w", 1737);
         foreach (var R in sub.Rooms()) R.Fimd.Zone = 0;
         R1.Fimd.Zone = Z1; R2.Fimd.Zone = Z2;
         Z1Count = 0; Z2Count = 0;
@@ -1969,7 +1969,7 @@ public static class SpatialMap
 
     public static int FindCrossLinkHeat(FauxInstance? R, FauxInstance? S, int dir)
     {
-        if (R is null || S is null) InternalErrorException.Raise("bad room distance");
+        if (R is null || S is null) InternalErrorException.Raise("bad room distance", "inter/index-module/Chapter 4/Spatial Map.w", 2699);
         return ComponentMetric(R!.Fimd.Position, S!.Fimd.Position, dir);
     }
 

@@ -114,7 +114,7 @@ public static class ExcerptMeanings
     public static void HashCodeFromTokenList(ExcerptMeaning em)
     {
         var h = 0;
-        if (em.NoEmTokens == 0) InternalErrorException.Raise("Empty text when registering");
+        if (em.NoEmTokens == 0) InternalErrorException.Raise("Empty text when registering", "services/lexicon-module/Chapter 2/Excerpt Meanings.w", 191);
         if (em.NoEmTokens >= 1 && em.EmTokens[0] is not null)
         {
             var lcf = Vocabulary.GetLowerCaseForm(em.EmTokens[0]!);
@@ -153,7 +153,7 @@ public static class ExcerptMeanings
                 if (v is null)
                 {
                     m.Foundation.Log("Logging meaning: $M with hash %08x\n", em, em.ExcerptHash);
-                    InternalErrorException.Raise("# in registration of subset meaning");
+                    InternalErrorException.Raise("# in registration of subset meaning", "services/lexicon-module/Chapter 2/Excerpt Meanings.w", 350);
                 }
                 if (m.Words.Nti.TestVocabulary(v!, m.LinguisticsNonterminals.Article)) continue;
                 var p = NewEmPnode(m, em);
@@ -202,7 +202,7 @@ public static class ExcerptMeanings
                     ld.MiddleList = p;
                     break;
                 }
-            if (i >= em.NoEmTokens - 1) InternalErrorException.Raise("registered meaning of two or more #s");
+            if (i >= em.NoEmTokens - 1) InternalErrorException.Raise("registered meaning of two or more #s", "services/lexicon-module/Chapter 2/Excerpt Meanings.w", 312);
         }
     }
 
@@ -216,7 +216,7 @@ public static class ExcerptMeanings
     /// <summary>Registers a meaning for the text <paramref name="wd"/>, whose brackets mark blanks.</summary>
     public static ExcerptMeaning Register(LexiconModule m, uint meaningCode, Wording wd, object? data)
     {
-        if (Wordings.Empty(wd)) InternalErrorException.Raise("tried to register empty excerpt meaning");
+        if (Wordings.Empty(wd)) InternalErrorException.Raise("tried to register empty excerpt meaning", "services/lexicon-module/Chapter 2/Excerpt Meanings.w", 409);
 
         if (m.CoreModulePresent) m.RegistrationMarker?.Invoke(meaningCode, wd);
 
@@ -229,7 +229,7 @@ public static class ExcerptMeanings
             {
                 wd = Wordings.TrimFirstWord(wd);
                 if (Wordings.Empty(wd))
-                    InternalErrorException.Raise("registered a meaning which was only an article");
+                    InternalErrorException.Raise("registered a meaning which was only an article", "services/lexicon-module/Chapter 2/Excerpt Meanings.w", 445);
             }
 
         if (m.CaseSensitivityTest is not null && m.CaseSensitivityTest(meaningCode))
@@ -263,7 +263,7 @@ public static class ExcerptMeanings
                     if (i >= Wordings.Length(wd))
                     {
                         m.Foundation.Log("Bad meaning: <%W>\n", wd);
-                        InternalErrorException.Raise("Bracket mismatch when registering");
+                        InternalErrorException.Raise("Bracket mismatch when registering", "services/lexicon-module/Chapter 2/Excerpt Meanings.w", 510);
                     }
                     if (lexer.CompareWord(Wordings.FirstWn(wd) + i, vocabulary.OpenBracketV)) bl++;
                     if (lexer.CompareWord(Wordings.FirstWn(wd) + i, vocabulary.CloseBracketV)) bl--;
@@ -272,7 +272,7 @@ public static class ExcerptMeanings
                 if (i < Wordings.Length(wd) && lexer.CompareWord(Wordings.FirstWn(wd) + i, vocabulary.OpenBracketV))
                 {
                     m.Foundation.Log("Bad meaning: <%W>\n", wd);
-                    InternalErrorException.Raise("Two consecutive bracketed tokens when registering");
+                    InternalErrorException.Raise("Two consecutive bracketed tokens when registering", "services/lexicon-module/Chapter 2/Excerpt Meanings.w", 518);
                 }
                 i--;
             }

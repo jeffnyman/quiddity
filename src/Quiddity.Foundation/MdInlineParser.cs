@@ -1558,7 +1558,7 @@ public sealed class MdInlineParser(Markdown md)
             if (item.CopiedFrom == od.Pos.Md) oi = item;
             if (item.CopiedFrom == cd.Pos.Md) ci = item;
         }
-        if (oi is null || ci is null) InternalErrorException.Raise("copy accident");
+        if (oi is null || ci is null) InternalErrorException.Raise("copy accident", "inweb/foundation-module/Chapter 5/Markdown Phase II.w", 1649);
 
         // Draw the dotted lines where we will cut: trim the delimiters to fit their
         // items, then mark width characters at the inside edge of each.

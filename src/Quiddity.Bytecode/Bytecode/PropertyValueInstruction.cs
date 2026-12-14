@@ -96,7 +96,7 @@ public static class PropertyValueInstruction
         while (owner is not null)
         {
             var FL = TypenameInstruction.PermissionsList(owner);
-            if (FL is null) InternalErrorException.Raise("no permissions list");
+            if (FL is null) InternalErrorException.Raise("no permissions list", "inter/bytecode-module/Chapter 4/The PropertyValue Construct.w", 106);
             foreach (var X in InterNodeList.Nodes(FL))
                 if (PermissionInstruction.Property(X) == propS)
                     return true;

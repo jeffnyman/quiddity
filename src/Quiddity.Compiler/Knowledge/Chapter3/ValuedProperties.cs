@@ -84,7 +84,7 @@ public static partial class ValueProperties
 
     public static Property? NewNameless(CompilerModule cm, TextStream? interIdentifier, Kind? K)
     {
-        if (K is null) InternalErrorException.Raise("new nameless property without kind");
+        if (K is null) InternalErrorException.Raise("new nameless property without kind", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 90);
         var prn = Properties.Create(cm, Wordings.EmptyWording,
             Hierarchy.CompletionPackage(cm, RuntimeModule.PropertiesHap), null, 0, interIdentifier);
         RTProperties.DontShowInIndex(cm, prn);
@@ -94,7 +94,7 @@ public static partial class ValueProperties
 
     public static Property? NewNamelessUsing(CompilerModule cm, Kind? K, PackageRequest? R, InterName? @using)
     {
-        if (K is null) InternalErrorException.Raise("new nameless property without kind");
+        if (K is null) InternalErrorException.Raise("new nameless property without kind", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 100);
         var PR = Hierarchy.PackageWithin(cm, RuntimeModule.KindPropertiesHap, R);
         var prn = Properties.Create(cm, Wordings.EmptyWording, PR, @using, 0, InterNames.ToText(@using));
         MakeNamelessIntoInterLevelOnly(cm, prn, K);
@@ -103,7 +103,7 @@ public static partial class ValueProperties
 
     public static void MakeSettingBp(CompilerModule cm, Property? prn, Wording W)
     {
-        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 121);
         var bp = SettingPropertyRelations.FindSetPropertyBP(cm, W);
         if (bp is null) bp = SettingPropertyRelations.MakeSetPropertyBP(cm, W);
         SettingPropertyRelations.FixPropertyBp(cm, bp);
@@ -113,7 +113,7 @@ public static partial class ValueProperties
 
     public static BinaryPredicate? GetSettingBp(CompilerModule cm, Property? prn)
     {
-        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 130);
         return prn!.ValueData!.SettingBp;
     }
 
@@ -125,8 +125,8 @@ public static partial class ValueProperties
 
     public static void SetKind(CompilerModule cm, Property? prn, Kind? K)
     {
-        if (K is null) InternalErrorException.Raise("tried to set null kind");
-        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        if (K is null) InternalErrorException.Raise("tried to set null kind", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 144);
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 145);
         if (!KindsBehaviour.Definite(cm.Kinds, K) && RTProperties.CanBeCompiled(cm, prn) != 0)
         {
             PM.QuoteWording(cm.Problems, 1, prn!.Name);
@@ -161,7 +161,7 @@ public static partial class ValueProperties
 
     public static void MakeCoincideWithKind(CompilerModule cm, Property? prn, Kind? K)
     {
-        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 182);
         SetKind(cm, prn, K);
         if (KindsK.Eq(K, cm.Kinds.KGrammaticalGender)) cm.Knowledge.PGrammaticalGender = prn;
         prn!.ValueData!.NameCoincidesWithKind = 1;
@@ -171,19 +171,19 @@ public static partial class ValueProperties
 
     public static int CoincidesWithKind(CompilerModule cm, Property? prn)
     {
-        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 191);
         return prn!.ValueData!.NameCoincidesWithKind;
     }
 
     public static void SetStoredRelation(CompilerModule cm, Property? prn, BinaryPredicate? bp)
     {
-        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 200);
         prn!.ValueData!.RelationWhoseStateThisStores = bp;
     }
 
     public static BinaryPredicate? GetStoredRelation(CompilerModule cm, Property? prn)
     {
-        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property");
+        if (prn is null || prn.EitherOrData is not null) InternalErrorException.Raise("non-value property", "inform7/knowledge-module/Chapter 3/Valued Properties.w", 205);
         return prn!.ValueData!.RelationWhoseStateThisStores;
     }
 

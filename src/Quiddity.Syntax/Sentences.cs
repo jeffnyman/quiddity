@@ -255,7 +255,7 @@ public static class Sentences
         var beginsOrEnds = 0; // 1 for "begins here", -1 for "ends here"
         ParseNode newNode;
 
-        if (Wordings.Empty(wd)) InternalErrorException.Raise("empty sentence generated");
+        if (Wordings.Empty(wd)) InternalErrorException.Raise("empty sentence generated", "services/syntax-module/Chapter 3/Sentences.w", 333);
 
         words.Vocabulary.IdentifyWordRange(wd); // a precaution to catch any late unidentified text
 

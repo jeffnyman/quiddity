@@ -140,7 +140,7 @@ public static class TablesElement
             var val = ConstantInstruction.Constant(ID);
             if (InterValuePairs.IsSymbolic(val))
                 idS = InterValuePairs.ToSymbolIn(val, usagePack);
-            if (idS is null) InternalErrorException.Raise("column_identity not specified");
+            if (idS is null) InternalErrorException.Raise("column_identity not specified", "inter/index-module/Chapter 3/Tables Element.w", 128);
             var colPack = InterPackage.Container(idS!.DefinitionNode);
             html.FirstHtmlColumn(OUT, 0);
             f.WriteTo(OUT, "&nbsp;&nbsp;");

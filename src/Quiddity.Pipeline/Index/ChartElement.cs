@@ -312,9 +312,9 @@ public static class ChartElement
         var f = session.F;
         var html = session.Html;
         var D = Indexing.GetLocalisation(session);
-        if (depth == MaxObjectIndexDepth) InternalErrorException.Raise("MAX_OBJECT_INDEX_DEPTH exceeded");
+        if (depth == MaxObjectIndexDepth) InternalErrorException.Raise("MAX_OBJECT_INDEX_DEPTH exceeded", "inter/index-module/Chapter 3/Chart Element.w", 312);
         var classS = Metadata.OptionalSymbol(pack, Str.Literal("^object_class"));
-        if (classS is null) InternalErrorException.Raise("no class for object kind");
+        if (classS is null) InternalErrorException.Raise("no class for object kind", "inter/index-module/Chapter 3/Chart Element.w", 314);
         var anchor = InterSymbol.Identifier(classS);
         var shaded = false;
 

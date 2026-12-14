@@ -50,7 +50,7 @@ public static class InterpretIndex
         else if (Regexp.Match(mr, text, "element (%C+)"))
         {
             var latest = Indexing.LatestPage(session);
-            if (latest is null) InternalErrorException.Raise("element without page");
+            if (latest is null) InternalErrorException.Raise("element without page", "inter/index-module/Chapter 2/Index Interpreter.w", 95);
             var elt = mr.Exp[0];
             var tkey = Str.New();
             var hkey = Str.New();
@@ -95,9 +95,9 @@ public static class InterpretIndex
         TextStream? explanation)
     {
         if (owner is null)
-            InternalErrorException.Raise("template creates index elements improperly");
+            InternalErrorException.Raise("template creates index elements improperly", "inter/index-module/Chapter 2/Index Interpreter.w", 164);
         if (Str.Len(abb) > 2)
-            InternalErrorException.Raise("abbreviation for index element too long");
+            InternalErrorException.Raise("abbreviation for index element too long", "inter/index-module/Chapter 2/Index Interpreter.w", 166);
         var ie = new IndexElement
         {
             OwningPage = owner!,

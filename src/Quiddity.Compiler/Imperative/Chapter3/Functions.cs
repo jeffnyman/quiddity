@@ -58,9 +58,9 @@ public static partial class ImperativeFunctions
     {
         var im = cm.Imperative;
         var cf = im.CurrentFunction;
-        if (iname is null) InternalErrorException.Raise("no iname for function");
+        if (iname is null) InternalErrorException.Raise("no iname for function", "inform7/imperative-module/Chapter 3/Functions.w", 93);
         if (im.FunctionCompilationIsHappeningNow != 0)
-            InternalErrorException.Raise("functions cannot be compiled simultaneously");
+            InternalErrorException.Raise("functions cannot be compiled simultaneously", "inform7/imperative-module/Chapter 3/Functions.w", 95);
         im.FunctionCompilationIsHappeningNow = 1;
 
         if (frame is null)
@@ -96,7 +96,7 @@ public static partial class ImperativeFunctions
         var im = cm.Imperative;
         var cf = im.CurrentFunction;
         if (im.FunctionCompilationIsHappeningNow == 0)
-            InternalErrorException.Raise("function compilation has not started, so cannot end");
+            InternalErrorException.Raise("function compilation has not started, so cannot end", "inform7/imperative-module/Chapter 3/Functions.w", 178);
 
         var frame = cf.FunctionStackFrame!;
         InterName? kernelName = null;
@@ -216,7 +216,7 @@ public static partial class ImperativeFunctions
     public static InterName? FunctionKernel(CompilerModule cm, InterTree? I, InterName? publicName)
     {
         if (!Packaging.HousedInFunction(I!, publicName))
-            InternalErrorException.Raise("routine not housed in function");
+            InternalErrorException.Raise("routine not housed in function", "inform7/imperative-module/Chapter 3/Functions.w", 315);
         var P = InterNames.Location(publicName);
         var kernelName = Packaging.MakeInameWithin(P, Str.Literal("kernel"));
         InterNames.SetFlag(kernelName, InterSymbol.MakeNameUniqueIsymf);

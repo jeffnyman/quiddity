@@ -70,9 +70,9 @@ public static partial class AssertionsAssemblies
         if (Node.GetType(lookFor) == (uint)CoreModule.EveryNt) everyNode = lookFor;
         else if ((lookFor!.Down is not null) && (Node.GetType(lookFor.Down) == (uint)CoreModule.EveryNt))
             everyNode = lookFor.Down;
-        else InternalErrorException.Raise("Generalisation without EVERY node");
+        else InternalErrorException.Raise("Generalisation without EVERY node", "inform7/assertions-module/Chapter 4/Assemblies.w", 112);
         var k = AssertionsNodeAnnotations.Subject.Get(everyNode);
-        if (k is null) InternalErrorException.Raise("Malformed EVERY node");
+        if (k is null) InternalErrorException.Raise("Malformed EVERY node", "inform7/assertions-module/Chapter 4/Assemblies.w", 114);
 
         if ((SubtreeMentionsKind(cm, lookFor, k, 0) != 0) ||
             (SubtreeMentionsKind(cm, whatToMake, k, 0) != 0))

@@ -36,7 +36,7 @@ public static partial class CompileRvalues
                     {
                         case KindConstructors.NoneCcm:
                             cm.Foundation.Log("SP: $P; kind: %u\n", value, kindOfConstant);
-                            InternalErrorException.Raise("Tried to compile CONSTANT SP for a disallowed kind");
+                            InternalErrorException.Raise("Tried to compile CONSTANT SP for a disallowed kind", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 22);
                             return;
                         case KindConstructors.LiteralCcm:
                             {
@@ -54,10 +54,10 @@ public static partial class CompileRvalues
                                     {
                                         var N = RTInstances.ValueIname(cm, I);
                                         if (N is not null) Emit.HolsterIname(cm, VH, N);
-                                        else InternalErrorException.Raise("no iname for instance");
+                                        else InternalErrorException.Raise("no iname for instance", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 52);
                                     }
                                 }
-                                else InternalErrorException.Raise("no instance");
+                                else InternalErrorException.Raise("no instance", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 54);
                                 return;
                             }
                         case KindConstructors.SpecialCcm:
@@ -158,7 +158,7 @@ public static partial class CompileRvalues
         if (con == km.ConProperty)
         {
             var prn = Rvalues.ToProperty(cm, value);
-            if (prn is null) InternalErrorException.Raise("PROPERTY SP with null property");
+            if (prn is null) InternalErrorException.Raise("PROPERTY SP with null property", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 211);
 
             if (Properties.IsEitherOr(cm, prn) != 0)
             {
@@ -240,7 +240,7 @@ public static partial class CompileRvalues
         if (km.KUnderstanding is not null && QKinds.Eq(kindOfConstant, km.KUnderstanding))
         {
             if (Wordings.Empty(Node.GetText(value)))
-                InternalErrorException.Raise("Text no longer available for CONSTANT/UNDERSTANDING");
+                InternalErrorException.Raise("Text no longer available for CONSTANT/UNDERSTANDING", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 170);
             var val = CompileUnderstanding(cm, Node.GetText(value));
             if (Holsters.ValuePairAllowed(VH)) Holsters.HolsterPair(VH, val);
             return;
@@ -268,12 +268,12 @@ public static partial class CompileRvalues
         }
 
         cm.Foundation.Log("Kov is %u\n", kindOfConstant);
-        InternalErrorException.Raise("no special ccm provided");
+        InternalErrorException.Raise("no special ccm provided", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 195);
     }
 
     public static int ActionKinds(CompilerModule cm, ValueHolster? VH, Kind? K, ParseNode? value)
     {
-        if (!Holsters.ValuePairAllowed(VH)) InternalErrorException.Raise("action in void context");
+        if (!Holsters.ValuePairAllowed(VH)) InternalErrorException.Raise("action in void context", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 244);
         if (QKinds.Eq(K, cm.If.KActionName))
         {
             var N = RTActions.DoubleSharp(cm, ARvalues.ToActionName(cm, value));
@@ -317,7 +317,7 @@ public static partial class CompileRvalues
 
     public static void Text(CompilerModule cm, ValueHolster? VH, ParseNode? str)
     {
-        if (!Holsters.ValuePairAllowed(VH)) InternalErrorException.Raise("text in void context");
+        if (!Holsters.ValuePairAllowed(VH)) InternalErrorException.Raise("text in void context", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 293);
         if (Annotations.ReadInt(str, CoreModule.ExplicitLiteralAnnot) != 0)
         {
             var explicitIname = Annotations.ReadObject(str, CoreModule.ExplicitInameAnnot) as InterName;
@@ -325,7 +325,7 @@ public static partial class CompileRvalues
             {
                 if (Holsters.ValuePairAllowed(VH))
                     Emit.HolsterIname(cm, VH, explicitIname);
-                else InternalErrorException.Raise("unvalued SCG");
+                else InternalErrorException.Raise("unvalued SCG", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 323);
             }
             else
             {
@@ -338,7 +338,7 @@ public static partial class CompileRvalues
         {
             var SW = Node.GetText(str);
             int unescaped = Annotations.ReadInt(str, CoreModule.TextUnescapedAnnot);
-            if (Wordings.Empty(SW)) InternalErrorException.Raise("text without wording");
+            if (Wordings.Empty(SW)) InternalErrorException.Raise("text without wording", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 299);
             if (Wordings.Length(SW) >= 2 &&
                 cm.Words.Preform.ParseNtAgainstWordRange(cm.Values.Nonterminals.ResponseLetter,
                     Wordings.OneWord(Wordings.LastWn(SW) - 1)) != 0)
@@ -389,7 +389,7 @@ public static partial class CompileRvalues
                 return Emit.ToValuePair(cm, cu.CuIname);
         var cg = Understand.Consultation(cm, W);
         var iname = RTCommandGrammars.GetConsultFnIname(cm, cg);
-        if (iname is null) InternalErrorException.Raise("no consultation iname");
+        if (iname is null) InternalErrorException.Raise("no consultation iname", "inform7/imperative-module/Chapter 2/Compile Rvalues.w", 379);
         var created = cm.Foundation.Memory.Create<CachedUnderstanding>();
         created.UnderstandingText = W;
         created.CuIname = iname;

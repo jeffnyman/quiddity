@@ -231,7 +231,7 @@ public static partial class RTActionPatterns
 
         void Subcondition(int range)
         {
-            if (count[range] == 0) InternalErrorException.Raise("logic error in AP matcher");
+            if (count[range] == 0) InternalErrorException.Raise("logic error in AP matcher", "inform7/imperative-module/Chapter 2/Matching Action Patterns.w", 456);
             int downs = 0;
             for (int i = 0, done = 0; i < cpmCount; i++)
             {
@@ -571,8 +571,8 @@ public static partial class RTActionPatterns
 
     public static void VariableMatchesSpecification(CompilerModule cm, NonlocalVariable? i6GlobalVariable, ParseNode? spec, Kind? verifyAsKind, int adaptRegion)
     {
-        if (i6GlobalVariable is null) InternalErrorException.Raise("no variable");
-        if (spec is null) InternalErrorException.Raise("no specification");
+        if (i6GlobalVariable is null) InternalErrorException.Raise("no variable", "inform7/imperative-module/Chapter 2/Matching Action Patterns.w", 818);
+        if (spec is null) InternalErrorException.Raise("no specification", "inform7/imperative-module/Chapter 2/Matching Action Patterns.w", 819);
         var val = Lvalues.NewActualNONLOCALVARIABLE(cm, i6GlobalVariable);
         int isParameter = 0;
         if (i6GlobalVariable == NonlocalVariables.ParameterObjectVariable(cm))
@@ -582,14 +582,14 @@ public static partial class RTActionPatterns
 
     public static void ValueMatchesSpecification(CompilerModule cm, ParseNode? val, int isParameter, ParseNode? spec, Kind? verifyAsKind, int adaptRegion)
     {
-        if (val is null) InternalErrorException.Raise("no variable");
+        if (val is null) InternalErrorException.Raise("no variable", "inform7/imperative-module/Chapter 2/Matching Action Patterns.w", 846);
         cm.Foundation.LogIf(IFModule.ActionPatternCompilationDa, "[Value $P matches $P]\n", val, spec);
 
         // Make sure the specification is known and definite
-        if (spec is null) InternalErrorException.Raise("no specification");
+        if (spec is null) InternalErrorException.Raise("no specification", "inform7/imperative-module/Chapter 2/Matching Action Patterns.w", 872);
         if (Node.Is(spec, NodeType.UnknownNt))
         {
-            if (cm.Foundation.Errors.ProblemCount == 0) InternalErrorException.Raise("AP clause specification unknown");
+            if (cm.Foundation.Errors.ProblemCount == 0) InternalErrorException.Raise("AP clause specification unknown", "inform7/imperative-module/Chapter 2/Matching Action Patterns.w", 874);
             return;
         }
         if (!KindsBehaviour.Definite(cm.Kinds, Specifications.ToKind(cm, spec)))
@@ -626,7 +626,7 @@ public static partial class RTActionPatterns
         {
             if (Node.Is(spec, (uint)CoreModule.TableEntryNt))
             {
-                if (Node.NoChildren(spec) != 2) InternalErrorException.Raise("MPE with bad no of args");
+                if (Node.NoChildren(spec) != 2) InternalErrorException.Raise("MPE with bad no of args", "inform7/imperative-module/Chapter 2/Matching Action Patterns.w", 928);
                 LocalVariables.AddTableLookup(cm);
                 var ct0Lv = LocalVariables.FindInternal(cm, Str.Literal("ct_0"));
                 var ct0S = LocalVariables.Declare(cm, ct0Lv);
@@ -709,7 +709,7 @@ public static partial class RTActionPatterns
             PcalcProp? prop = null;
             if (Specifications.IsDescription(cm, spec) != 0) prop = Descriptions.ToProposition(cm, spec);
             if (prop is null) prop = SentencePropositions.FromSpec(calc, spec);
-            if (prop is null) InternalErrorException.Raise("unable to force proposition");
+            if (prop is null) InternalErrorException.Raise("unable to force proposition", "inform7/imperative-module/Chapter 2/Matching Action Patterns.w", 984);
             if (verifyAsKind is not null)
             {
                 prop = Propositions.Concatenate(calc, prop,

@@ -147,7 +147,7 @@ public sealed partial class AssertionsNonterminals
                     // Issue a problem message for a variable as a table entry
                     var pm = cm.Problems;
                     var q = Lvalues.GetNonlocalVariableIfAny(cm, (ParseNode?)rp[1]);
-                    if (q is null) InternalErrorException.Raise("no such variable");
+                    if (q is null) InternalErrorException.Raise("no such variable", "inform7/assertions-module/Chapter 7/Tables.w", 931);
                     var infs = NonlocalVariables.GetAlias(cm, q);
                     var quotedCol = a.TableCellCol + 1;
                     Quiddity.Problems.Problems.QuoteNumber(pm, 4, quotedCol);
@@ -331,8 +331,8 @@ public static partial class Tables
 
     public static ParseNode? CellsInIthColumn(CompilerModule cm, Table? t, int i)
     {
-        if (t is null) InternalErrorException.Raise("no such table");
-        if ((i < 0) || (i >= t!.NoColumns)) InternalErrorException.Raise("column out of range");
+        if (t is null) InternalErrorException.Raise("no such table", "inform7/assertions-module/Chapter 7/Tables.w", 165);
+        if ((i < 0) || (i >= t!.NoColumns)) InternalErrorException.Raise("column out of range", "inform7/assertions-module/Chapter 7/Tables.w", 166);
         return t!.Columns[i].Entries!.Down;
     }
 
@@ -346,7 +346,7 @@ public static partial class Tables
     public static Kind? KindOfIthColumn(CompilerModule cm, Table? t, int i)
     {
         if ((i < 0) || (i >= t!.NoColumns))
-            InternalErrorException.Raise("tcdt for column out of range");
+            InternalErrorException.Raise("tcdt for column out of range", "inform7/assertions-module/Chapter 7/Tables.w", 181);
         return TablesColumns.GetKind(cm, t!.Columns[i].ColumnIdentity);
     }
 
@@ -798,7 +798,7 @@ public static partial class Tables
                     f.Memory.Destroy(t);
                     break;
                 }
-            default: InternalErrorException.Raise("unknown form of table connection"); break;
+            default: InternalErrorException.Raise("unknown form of table connection", "inform7/assertions-module/Chapter 7/Tables.w", 582); break;
         }
     }
 
@@ -1066,14 +1066,14 @@ public static partial class Tables
                 // Find the amendment cell in this column
                 var amendCell = amendments.Columns[col].Entries!.Down;
                 for (var i = 1; (amendCell is not null) && (i < amendRow); i++) amendCell = amendCell.Next;
-                if (amendCell is null) InternalErrorException.Raise("columns in amendments aren't equal in length");
+                if (amendCell is null) InternalErrorException.Raise("columns in amendments aren't equal in length", "inform7/assertions-module/Chapter 7/Tables.w", 1200);
                 if (Annotations.ReadInt(amendCell, CoreModule.TableCellUnspecifiedAnnot) != 0) continue;
                 var onlyRowLeft = -1;
                 // Look for rows which match on this column
                 var amendKey = AssertionsNodeAnnotations.Evaluation.Get(amendCell);
                 f.LogIf(ValuesModule.TablesDa, "Amend row %d, col %d, key $P: $T\n", amendRow, col, amendKey, amendCell);
                 if (!Node.Is(amendKey, (uint)CoreModule.ConstantNt))
-                    InternalErrorException.Raise("bad key in amendments table");
+                    InternalErrorException.Raise("bad key in amendments table", "inform7/assertions-module/Chapter 7/Tables.w", 1215);
                 var matches = 0;
                 {
                     var row = 1;
@@ -1171,13 +1171,13 @@ public static partial class Tables
                 Annotations.WriteInt(cellTo, CoreModule.TableCellUnspecifiedAnnot,
                     Annotations.ReadInt(cellFrom, CoreModule.TableCellUnspecifiedAnnot));
             }
-            else InternalErrorException.Raise("bad table row splice");
+            else InternalErrorException.Raise("bad table row splice", "inform7/assertions-module/Chapter 7/Tables.w", 1322);
         }
     }
 
     public static void UseToDefine(CompilerModule cm, Table? t, int definingObjects, ParseNode? where)
     {
-        if (t is null) InternalErrorException.Raise("no table");
+        if (t is null) InternalErrorException.Raise("no table", "inform7/assertions-module/Chapter 7/Tables.w", 1330);
         if (definingObjects == 0)
         {
             t!.ContainsPropertyValuesAtRunTime = 1;

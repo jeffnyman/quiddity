@@ -99,12 +99,12 @@ public static class Vanilla
 
             case InterInstruction.InvalidIst:
                 InterErrors.Backtrace(gen.Module.Foundation.DebugLog, P!);
-                InternalErrorException.Raise("INVALID node type in Inter tree");
+                InternalErrorException.Raise("INVALID node type in Inter tree", "inter/final-module/Chapter 2/Vanilla.w", 119);
                 break;
 
             default:
                 InterInstruction.WriteConstructText(gen.Module.Foundation.DebugLog, P!);
-                InternalErrorException.Raise("unexpected node type in Inter tree");
+                InternalErrorException.Raise("unexpected node type in Inter tree", "inter/final-module/Chapter 2/Vanilla.w", 123);
                 break;
         }
     }

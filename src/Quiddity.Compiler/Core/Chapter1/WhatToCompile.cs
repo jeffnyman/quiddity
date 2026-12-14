@@ -65,7 +65,7 @@ public static partial class Task
             project = ProjectFileManager.FromCopy(S.AssociatedCopy);
             projectBundleExists = false;
         }
-        if (project is null) InternalErrorException.Raise("no project");
+        if (project is null) InternalErrorException.Raise("no project", "inform7/core-module/Chapter 1/What To Compile.w", 68);
         cm.Core.LatestSyntaxTree = project!.SyntaxTree;
 
         cm.Html.DocReferences.ReadXrefs();
@@ -75,7 +75,7 @@ public static partial class Task
 
         if (cm.Foundation.Errors.ProblemCount > 0) return 0;
 
-        if (cm.Core.Inform7Task is not null) InternalErrorException.Raise("cannot re-enter with new task");
+        if (cm.Core.Inform7Task is not null) InternalErrorException.Raise("cannot re-enter with new task", "inform7/core-module/Chapter 1/What To Compile.w", 78);
         var task = cm.Foundation.Memory.Create<CompileTaskData>();
         cm.Core.Inform7Task = task;
         task.Task = S;
@@ -119,8 +119,8 @@ public static partial class Task
     public static void AdvanceStageTo(CompilerModule cm, int stage, TextStream? name, int X, int debugging, StopwatchTimer? timer)
     {
         var task = CurrentTask(cm);
-        if (stage <= task.StageOfCompilation) InternalErrorException.Raise("not an advance");
-        if (stage >= 20) InternalErrorException.Raise("went too far");
+        if (stage <= task.StageOfCompilation) InternalErrorException.Raise("not an advance", "inform7/core-module/Chapter 1/What To Compile.w", 132);
+        if (stage >= 20) InternalErrorException.Raise("went too far", "inform7/core-module/Chapter 1/What To Compile.w", 133);
         if (task.StageOfCompilation >= 0 && cm.Foundation.Errors.ProblemCount == 0)
             PluginCalls.ProductionLine(cm, task.StageOfCompilation, debugging, timer);
         if (cm.Foundation.Errors.ProblemCount == 0)

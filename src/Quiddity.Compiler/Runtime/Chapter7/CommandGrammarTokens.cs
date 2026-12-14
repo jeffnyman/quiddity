@@ -55,7 +55,7 @@ public static partial class RTCommandGrammarTokens
             return;
         }
 
-        InternalErrorException.Raise("unimplemented token");
+        InternalErrorException.Raise("unimplemented token", "inform7/runtime-module/Chapter 7/Command Grammar Tokens.w", 36);
     }
 
     // Upstream's "Jump to our doom".
@@ -428,7 +428,7 @@ public static partial class RTCommandGrammarTokens
                     EmitCode.Up(cm);
                     ConcludeGeneralSearch(cm, kit, successLabel, failureLabel);
                 }
-                else InternalErrorException.Raise("unimplemented for non-objects");
+                else InternalErrorException.Raise("unimplemented for non-objects", "inform7/runtime-module/Chapter 7/Command Grammar Tokens.w", 573);
                 return;
             }
         }
@@ -530,7 +530,7 @@ public static partial class RTCommandGrammarTokens
                 }
             }
         }
-        InternalErrorException.Raise("unimplemented relation token");
+        InternalErrorException.Raise("unimplemented relation token", "inform7/runtime-module/Chapter 7/Command Grammar Tokens.w", 528);
     }
 
     private static void HandleBuiltInToken(CompilerModule cm, GprKit? kit, CgToken cgt, int codeMode, InterSymbol? failureLabel)
@@ -621,7 +621,7 @@ public static partial class RTCommandGrammarTokens
             return;
         }
 
-        InternalErrorException.Raise("unimplemented description token");
+        InternalErrorException.Raise("unimplemented description token", "inform7/runtime-module/Chapter 7/Command Grammar Tokens.w", 765);
     }
 
     // Upstream's "Handle a qualified description token", "Handle an unqualified common

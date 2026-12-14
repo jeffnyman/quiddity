@@ -33,7 +33,7 @@ public static class VersionNumberRanges
     /// <summary>Writes a range using <c>[</c> and <c>]</c> for closed ends, <c>(</c> and <c>)</c> for open ones.</summary>
     public static void WriteRange(TextStream? output, SemverRange? r)
     {
-        if (r is null) InternalErrorException.Raise("no range");
+        if (r is null) InternalErrorException.Raise("no range", "inweb/foundation-module/Chapter 7/Version Number Ranges.w", 39);
         switch (r!.Lower.EndType)
         {
             case RangeEndType.Closed:

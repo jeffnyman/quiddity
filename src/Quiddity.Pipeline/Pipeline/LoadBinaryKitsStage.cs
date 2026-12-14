@@ -77,7 +77,7 @@ public static class LoadBinaryKitsStage
             if (pack is null)
             {
                 f.WriteTo(f.StdErr, "sought attachment material at: %S\n", req.AttachmentPoint);
-                InternalErrorException.Raise("unable to find attachment point package");
+                InternalErrorException.Raise("unable to find attachment point package", "inter/pipeline-module/Chapter 4/Load Binary Kits Stage.w", 188);
             }
             Transmigration.Move(pack!, LargeScale.MainPackage(I)!, false);
         }
@@ -113,7 +113,7 @@ public static class LoadBinaryKitsStage
         {
             // Override the new definition with the existing one
             if (!InterSymbolsTable.Unname(T, defnName))
-                InternalErrorException.Raise("cannot strike socket name");
+                InternalErrorException.Raise("cannot strike socket name", "inter/pipeline-module/Chapter 4/Load Binary Kits Stage.w", 137);
             var plug = Wiring.Plug(sidecar, defnName);
             DealWithOriginal(step, SymbolAnnotation.GetB(rivalEnd, SymbolAnnotation.KeepingIann),
                 sidecarEnd, sidecar, defnName);
@@ -132,7 +132,7 @@ public static class LoadBinaryKitsStage
             {
                 var MT = InterPackage.Scope(mainConnectors)!;
                 if (!InterSymbolsTable.Unname(MT, defnName))
-                    InternalErrorException.Raise("cannot strike socket name");
+                    InternalErrorException.Raise("cannot strike socket name", "inter/pipeline-module/Chapter 4/Load Binary Kits Stage.w", 157);
             }
             var plug = Wiring.Plug(I, defnName);
             DealWithOriginal(step, SymbolAnnotation.GetB(sidecarEnd, SymbolAnnotation.KeepingIann),

@@ -220,9 +220,9 @@ public sealed class MdBlockParser(Markdown md)
     public static PositionalMarker NewMarkerAt(MdDocState state, int position, int type)
     {
         if (type != Mit.BlockQuote && type != Mit.UnorderedListItem && type != Mit.OrderedListItem && type != Mit.FootnoteBody)
-            InternalErrorException.Raise("bad type for marker stack");
+            InternalErrorException.Raise("bad type for marker stack", "inweb/foundation-module/Chapter 5/Markdown Phase I.w", 286);
         if (position <= 0 || position >= MaxMarkdownContainerDepth)
-            InternalErrorException.Raise("marker out of range");
+            InternalErrorException.Raise("marker out of range", "inweb/foundation-module/Chapter 5/Markdown Phase I.w", 288);
         var marker = state.Markers[position];
         ClearMarker(marker);
         marker.ItemType = type;
@@ -554,7 +554,7 @@ public sealed class MdBlockParser(Markdown md)
     /// <summary>Changes a block's type, keeping the receivers straight; <paramref name="state"/> may be null.</summary>
     public void ChangeType(MdDocState? state, MarkdownItem? block, int t)
     {
-        if (block is null) InternalErrorException.Raise("no block");
+        if (block is null) InternalErrorException.Raise("no block", "inweb/foundation-module/Chapter 5/Markdown Phase I.w", 702);
         if (md.Tracing)
         {
             F.Print("Change type: ");
@@ -816,7 +816,7 @@ public sealed class MdBlockParser(Markdown md)
             }
             else
             {
-                InternalErrorException.Raise("no paragraph is open after all");
+                InternalErrorException.Raise("no paragraph is open after all", "inweb/foundation-module/Chapter 5/Markdown Phase I.w", 1307);
             }
             return;
         }

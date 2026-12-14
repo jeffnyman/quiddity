@@ -95,7 +95,7 @@ public sealed class InterPackage : Allocated
 
     public static void SetScope(InterPackage? P, InterSymbolsTable? T)
     {
-        if (P is null) InternalErrorException.Raise("null package");
+        if (P is null) InternalErrorException.Raise("null package", "inter/bytecode-module/Chapter 2/Packages.w", 154);
         P!.PackageScope = T;
         if (T is not null) T.OwningPackage = P;
     }
@@ -139,31 +139,31 @@ public sealed class InterPackage : Allocated
 
     public static bool GetFlag(InterPackage? P, int f)
     {
-        if (P is null) InternalErrorException.Raise("no package");
+        if (P is null) InternalErrorException.Raise("no package", "inter/bytecode-module/Chapter 2/Packages.w", 220);
         return (P!.PackageFlags & f) != 0;
     }
 
     public static void SetFlag(InterPackage? P, int f)
     {
-        if (P is null) InternalErrorException.Raise("no package");
+        if (P is null) InternalErrorException.Raise("no package", "inter/bytecode-module/Chapter 2/Packages.w", 225);
         P!.PackageFlags |= f;
     }
 
     public static void ClearFlag(InterPackage? P, int f)
     {
-        if (P is null) InternalErrorException.Raise("no package");
+        if (P is null) InternalErrorException.Raise("no package", "inter/bytecode-module/Chapter 2/Packages.w", 230);
         if ((P!.PackageFlags & f) != 0) P.PackageFlags -= f;
     }
 
     public static int GetPersistentFlags(InterPackage? P)
     {
-        if (P is null) InternalErrorException.Raise("no package");
+        if (P is null) InternalErrorException.Raise("no package", "inter/bytecode-module/Chapter 2/Packages.w", 239);
         return P!.PackageFlags & PersistentPackageFlags;
     }
 
     public static void SetPersistentFlags(InterPackage? P, int x)
     {
-        if (P is null) InternalErrorException.Raise("no package");
+        if (P is null) InternalErrorException.Raise("no package", "inter/bytecode-module/Chapter 2/Packages.w", 244);
         P!.PackageFlags = (P.PackageFlags & ~PersistentPackageFlags) | (x & PersistentPackageFlags);
     }
 
@@ -209,7 +209,7 @@ public sealed class InterPackage : Allocated
         var chain = new List<InterPackage>();
         while (P is not null)
         {
-            if (chain.Count >= MaxUrlSymbolNameDepth) InternalErrorException.Raise("package nesting too deep");
+            if (chain.Count >= MaxUrlSymbolNameDepth) InternalErrorException.Raise("package nesting too deep", "inter/bytecode-module/Chapter 2/Packages.w", 314);
             chain.Add(P);
             P = Parent(P);
         }

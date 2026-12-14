@@ -67,7 +67,7 @@ public static partial class Rvalues
     public static ParseNode? FromVerbForm(CompilerModule cm, VerbForm? val)
     {
         if (RTVerbs.VerbFormIsInstance(cm, val) == 0)
-            InternalErrorException.Raise("created rvalue for non-instance verb form");
+            InternalErrorException.Raise("created rvalue for non-instance verb form", "inform7/values-module/Chapter 2/Rvalues.w", 56);
         return ConvFrom(cm, SpecAnnot.ConstantVerbForm, val, cm.Kinds.KVerb);
     }
 
@@ -330,7 +330,7 @@ public static partial class Rvalues
             SpecAnnot.KindOfValue.Set(spec!, KindsOps.UnaryCon(cm.Kinds, cm.Kinds.ConDescription!,
                 Binding.InferKindOfVariable0(cm.Calculus, prop)));
         }
-        else InternalErrorException.Raise("set constant description proposition wrongly");
+        else InternalErrorException.Raise("set constant description proposition wrongly", "inform7/values-module/Chapter 2/Rvalues.w", 393);
     }
 
     public static int IsCONSTANTConstruction(CompilerModule cm, ParseNode? spec, KindConstructor? con)
@@ -444,7 +444,7 @@ public static partial class Rvalues
 
     public static Kind? ToKind(CompilerModule cm, ParseNode? spec)
     {
-        if (spec is null) InternalErrorException.Raise("Rvalues__to_kind on NULL");
+        if (spec is null) InternalErrorException.Raise("Rvalues__to_kind on NULL", "inform7/values-module/Chapter 2/Rvalues.w", 527);
         var km = cm.Kinds;
         switch (Node.GetType(spec))
         {
@@ -507,7 +507,7 @@ public static partial class Rvalues
                     return null;
                 }
         }
-        InternalErrorException.Raise("unknown evaluating VALUE type");
+        InternalErrorException.Raise("unknown evaluating VALUE type", "inform7/values-module/Chapter 2/Rvalues.w", 546);
         return null;
     }
 }

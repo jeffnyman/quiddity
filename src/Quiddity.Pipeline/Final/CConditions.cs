@@ -45,7 +45,7 @@ public static class CConditions
                 ComparisonR(gen, bip, InterTree.FirstChild(P), InterTree.SecondChild(P), InterTree.ThirdChild(P), 0);
                 break;
             case Primitives.AlternativeBip:
-                InternalErrorException.Raise("misplaced !alternative in Inter tree"); break;
+                InternalErrorException.Raise("misplaced !alternative in Inter tree", "inter/final-module/Chapter 5/C Conditions.w", 51); break;
             default: return CProgramControl.NotApplicable;
         }
         return 0;
@@ -96,7 +96,7 @@ public static class CConditions
             case Primitives.LtBip: testOperator = Str.Literal("<"); break;
             case Primitives.LeBip: testOperator = Str.Literal("<="); break;
             case Primitives.PropertyvalueBip: break;
-            default: InternalErrorException.Raise("unsupported condition"); break;
+            default: InternalErrorException.Raise("unsupported condition", "inter/final-module/Chapter 5/C Conditions.w", 116); break;
         }
 
         if (bip == Primitives.PropertyvalueBip)

@@ -195,7 +195,7 @@ public static partial class Translations
                             {
                                 var I = (Instance?)cm.Words.Nonterminals.MostRecentResultP;
                                 var t = Instances.GetNoun(cm, I);
-                                if (t is null) InternalErrorException.Raise("stuck on instance name");
+                                if (t is null) InternalErrorException.Raise("stuck on instance name", "inform7/assertions-module/Chapter 3/Translation Requests.w", 79);
                                 Nouns.SupplyText(cm.Linguistics, t!, OP, L, g, Lcon.SingularNumber, Nouns.AddToLexiconNtopt);
                                 break;
                             }
@@ -203,14 +203,14 @@ public static partial class Translations
                             {
                                 var K = (Kind?)cm.Words.Nonterminals.MostRecentResultP;
                                 var KC = Quiddity.Kinds.Kinds.GetConstruct(K);
-                                if (KC is null) InternalErrorException.Raise("stuck on kind name");
+                                if (KC is null) InternalErrorException.Raise("stuck on kind name", "inform7/assertions-module/Chapter 3/Translation Requests.w", 86);
                                 var t = KindConstructors.GetNoun(KC);
-                                if (t is null) InternalErrorException.Raise("further stuck on kind name");
+                                if (t is null) InternalErrorException.Raise("further stuck on kind name", "inform7/assertions-module/Chapter 3/Translation Requests.w", 88);
                                 Nouns.SupplyText(cm.Linguistics, t!, OP, L, g, Lcon.SingularNumber,
                                     Nouns.AddToLexiconNtopt + Nouns.WithPluralFormsNtopt);
                                 break;
                             }
-                        default: InternalErrorException.Raise("bad translation category"); break;
+                        default: InternalErrorException.Raise("bad translation category", "inform7/assertions-module/Chapter 3/Translation Requests.w", 93); break;
                     }
                     break;
                 }

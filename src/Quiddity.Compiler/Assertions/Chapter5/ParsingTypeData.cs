@@ -358,7 +358,7 @@ public static partial class ParsingIDTypeData
         else
         {
             cm.Foundation.WriteTo(cm.Foundation.StdErr, "XW = %W\n", XW);
-            InternalErrorException.Raise("to phrase without to");
+            InternalErrorException.Raise("to phrase without to", "inform7/assertions-module/Chapter 5/Parsing Type Data.w", 143);
         }
         if (KindsOps.Eq(idtd.ReturnKind, cm.Kinds.KTruthState))
         {

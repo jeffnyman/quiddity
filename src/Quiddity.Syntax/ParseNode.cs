@@ -86,7 +86,7 @@ public static class Node
 
     public static void SetText(ParseNode? pn, Wording wd)
     {
-        if (pn is null) InternalErrorException.Raise("tried to set words for null node");
+        if (pn is null) InternalErrorException.Raise("tried to set words for null node", "services/syntax-module/Chapter 2/Parse Nodes.w", 56);
         pn!.TextParsed = wd;
     }
 
@@ -104,7 +104,7 @@ public static class Node
             if (m.ImmutableNode(from))
             {
                 m.Foundation.Log("$P changed to $N\n", pn, nt);
-                InternalErrorException.Raise("immutable type changed");
+                InternalErrorException.Raise("immutable type changed", "services/syntax-module/Chapter 2/Parse Nodes.w", 83);
             }
         }
         pn.NodeTypeId = nt;
@@ -158,7 +158,7 @@ public static class Node
     /// <summary>Deep-copies a whole subtree.</summary>
     public static void CopySubtree(ParseNode? from, ParseNode? to, int level)
     {
-        if (from is null || to is null) InternalErrorException.Raise("Null deep copy");
+        if (from is null || to is null) InternalErrorException.Raise("Null deep copy", "services/syntax-module/Chapter 2/Parse Nodes.w", 148);
         Copy(to!, from!);
         var m = from!.Module;
         if (from.Down is not null)

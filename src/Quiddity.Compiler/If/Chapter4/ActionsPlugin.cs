@@ -381,7 +381,7 @@ public static partial class ActionsPlugin
 
     public static ActionName? DefaultActionName(CompilerModule cm)
     {
-        if (cm.If.WaitingAction is null) InternalErrorException.Raise("wait action not ready");
+        if (cm.If.WaitingAction is null) InternalErrorException.Raise("wait action not ready", "inform7/if-module/Chapter 4/Actions Plugin.w", 98);
         return cm.If.WaitingAction;
     }
 

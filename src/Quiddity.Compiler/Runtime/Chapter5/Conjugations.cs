@@ -84,7 +84,7 @@ public static partial class RTVerbs
 
     public static PackageRequest? Package(CompilerModule cm, Verb? V, ParseNode? where)
     {
-        if (V is null) InternalErrorException.Raise("no verb identity");
+        if (V is null) InternalErrorException.Raise("no verb identity", "inform7/runtime-module/Chapter 5/Conjugations.w", 46);
         var d = VData(V!);
         d.VerbPackage ??= Hierarchy.LocalPackageTo(cm, VerbsHap, where);
         return d.VerbPackage;

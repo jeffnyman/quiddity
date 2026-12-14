@@ -73,7 +73,7 @@ public sealed class Preform(WordsModule w)
     private int Parse(Nonterminal? nt, Wording wd, int[]? results, object?[]? resultPs, int index)
     {
         var startOfNt = Now();
-        if (nt is null) InternalErrorException.Raise("can't parse a null nonterminal");
+        if (nt is null) InternalErrorException.Raise("can't parse a null nonterminal", "services/words-module/Chapter 4/Preform.w", 34);
         nt!.Ins.NonterminalTries++;
         var successRval = 1;
         failNonterminalQuantum = 0;

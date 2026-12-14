@@ -70,7 +70,7 @@ public static partial class RTActivities
             case 1: return Hierarchy.MakePackageIn(cm, ActivityForRbHl, pack);
             case 2: return Hierarchy.MakePackageIn(cm, ActivityAfterRbHl, pack);
         }
-        InternalErrorException.Raise("bad activity rulebook");
+        InternalErrorException.Raise("bad activity rulebook", "inform7/runtime-module/Chapter 5/Activities.w", 69);
         return null;
     }
 

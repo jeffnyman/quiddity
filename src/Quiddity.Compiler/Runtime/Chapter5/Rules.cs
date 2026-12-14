@@ -108,7 +108,7 @@ public static partial class RTRules
             else
                 return ForeignIname(cm, R);
         }
-        InternalErrorException.Raise("rule is undefined and has no iname");
+        InternalErrorException.Raise("rule is undefined and has no iname", "inform7/runtime-module/Chapter 5/Rules.w", 173);
         return null;
     }
 

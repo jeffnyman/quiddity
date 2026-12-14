@@ -10,7 +10,7 @@ public static partial class GenericModule
     public static void Compile(CompilerModule cm)
     {
         var VM = Task.Vm(cm);
-        if (VM is null) InternalErrorException.Raise("target VM not set yet");
+        if (VM is null) InternalErrorException.Raise("target VM not set yet", "inform7/runtime-module/Chapter 3/Generic Module.w", 8);
         LargeScale.MakeArchitecturalDefinitions(Emit.Tree(cm), TargetVMs.GetArchitecture(VM));
         RTVerbs.CompileGenericConstants(cm);
         RTCommandGrammars.CompileGenericConstants(cm);

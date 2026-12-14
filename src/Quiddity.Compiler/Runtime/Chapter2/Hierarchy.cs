@@ -1809,7 +1809,7 @@ public static partial class Hierarchy
             if (con == rt.KindDefaultsUsed[i])
                 return KindDefault1Hl + i;
         if (rt.NoKindDefaultsUsed >= MaxKindDefaults)
-            InternalErrorException.Raise("too many Neptune file-defined kinds have default values");
+            InternalErrorException.Raise("too many Neptune file-defined kinds have default values", "inform7/runtime-module/Chapter 2/Hierarchy.w", 2132);
         var plug = LocationRequirements.Plug();
         var hl = KindDefault1Hl + rt.NoKindDefaultsUsed;
         rt.KindDefaultsUsed[rt.NoKindDefaultsUsed++] = con;
@@ -1826,7 +1826,7 @@ public static partial class Hierarchy
             case KTimeXpackage: return RTKindConstructors.KindPackage(cm, cm.Values.KTime);
             case KTruthStateXpackage: return RTKindConstructors.KindPackage(cm, cm.Kinds.KTruthState);
         }
-        InternalErrorException.Raise("unknown exotic package");
+        InternalErrorException.Raise("unknown exotic package", "inform7/runtime-module/Chapter 2/Hierarchy.w", 2151);
         return null;
     }
 

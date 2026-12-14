@@ -232,7 +232,7 @@ public static class CAssembly
         {
             if (labelSense == 0) CTarget.W(gen, OUT, " == FALSE");
             CTarget.W(gen, OUT, ") goto ");
-            if (label is null) InternalErrorException.Raise("no branch label");
+            if (label is null) InternalErrorException.Raise("no branch label", "inter/final-module/Chapter 5/C Assembly.w", 273);
             Vanilla.Node(gen, label);
         }
         for (var operand = 1; operand <= operandCount; operand++)
@@ -251,7 +251,7 @@ public static class CAssembly
                 break;
             default:
                 CTarget.W(gen, gen.Module.Foundation.StdErr, "Unsupported assembly marker is '%d'\n", marker);
-                InternalErrorException.Raise("unsupported assembly marker in C");
+                InternalErrorException.Raise("unsupported assembly marker in C", "inter/final-module/Chapter 5/C Assembly.w", 359);
                 break;
         }
     }

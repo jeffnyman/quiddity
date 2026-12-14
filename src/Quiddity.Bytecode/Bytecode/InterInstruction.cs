@@ -237,7 +237,7 @@ public static class InterInstruction
                 f.WriteTo(f.StdErr, " but it is actually in ");
                 InterPackage.WriteUrl(f.StdErr, tls.Package);
                 f.WriteTo(f.StdErr, "\n");
-                InternalErrorException.Raise("node in wrong package");
+                InternalErrorException.Raise("node in wrong package", "inter/bytecode-module/Chapter 3/Inter Constructs.w", 170);
             }
             var E = GetConstruct(C, out var IC);
             if (E is not null) InterErrors.Issue(m, E);
@@ -303,7 +303,7 @@ public static class InterInstruction
                 Streams.PutC(c, regexp);
             }
         }
-        if (Str.Len(regexp) >= MaxRecognitionRegexpLength - 1) InternalErrorException.Raise("too much syntax");
+        if (Str.Len(regexp) >= MaxRecognitionRegexpLength - 1) InternalErrorException.Raise("too much syntax", "inter/bytecode-module/Chapter 3/Inter Constructs.w", 272);
         var pattern = new uint[Str.Len(regexp) + 1];
         for (var j = 0; j < Str.Len(regexp); j++) pattern[j] = Str.GetAt(regexp, j);
         pattern[^1] = 0;
@@ -325,7 +325,7 @@ public static class InterInstruction
             m.InterConstructByIdReady = true;
             Array.Clear(m.InterConstructById);
         }
-        if (ID >= MaxInterConstructs) InternalErrorException.Raise("too many constructs");
+        if (ID >= MaxInterConstructs) InternalErrorException.Raise("too many constructs", "inter/bytecode-module/Chapter 3/Inter Constructs.w", 352);
         m.InterConstructById[ID] = IC;
     }
 

@@ -193,7 +193,7 @@ public static partial class AdjectivalDefinitionFamily
 
                 cm.Syntax.CurrentSentence = q;
                 var am = AdjectiveMeanings.ClaimDefinition(cm, q, theFormat, AW, DNW, CONW, CALLW);
-                if (am is null) InternalErrorException.Raise("unclaimed adjective definition");
+                if (am is null) InternalErrorException.Raise("unclaimed adjective definition", "inform7/assertions-module/Chapter 5/Adjectival Definition Family.w", 196);
                 if (Wordings.Nonempty(NW))
                 {
                     cm.Syntax.CurrentSentence = q;

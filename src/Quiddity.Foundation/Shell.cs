@@ -145,12 +145,12 @@ public sealed class Shell(FoundationModule f)
         if (rv == -1)
         {
             f.WriteTo(f.StdErr, "shell: %S\n", command);
-            InternalErrorException.Raise("OS shell error");
+            InternalErrorException.Raise("OS shell error", "inweb/foundation-module/Chapter 3/Shell.w", 122);
         }
         if (rv == 127)
         {
             f.WriteTo(f.StdErr, "shell: %S\n", command);
-            InternalErrorException.Raise("Execution of the shell failed");
+            InternalErrorException.Raise("Execution of the shell failed", "inweb/foundation-module/Chapter 3/Shell.w", 126);
         }
         return rv;
     }

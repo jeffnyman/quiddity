@@ -51,7 +51,7 @@ public static partial class Measurements
             case KnowledgeModule.MeasureTOrMore: op = cm.Assertions.RNumericallyGreaterThanOrEqualTo; break;
             case KnowledgeModule.MeasureTExactly: op = cm.Calculus.REquality; break;
             case KnowledgeModule.MeasureTOrLess: op = cm.Assertions.RNumericallyLessThanOrEqualTo; break;
-            default: InternalErrorException.Raise("unknown region for weak comparison"); break;
+            default: InternalErrorException.Raise("unknown region for weak comparison", "inform7/knowledge-module/Chapter 3/Measurements.w", 46); break;
         }
         return op;
     }
@@ -63,7 +63,7 @@ public static partial class Measurements
         {
             case KnowledgeModule.MeasureTOrMore: op = ">"; break;
             case KnowledgeModule.MeasureTOrLess: op = "<"; break;
-            default: InternalErrorException.Raise("unknown region for strict comparison"); break;
+            default: InternalErrorException.Raise("unknown region for strict comparison", "inform7/knowledge-module/Chapter 3/Measurements.w", 56); break;
         }
         return op;
     }

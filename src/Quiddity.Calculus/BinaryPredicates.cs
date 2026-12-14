@@ -278,13 +278,13 @@ public static class BinaryPredicates
 
     public static Kind? TermKind(CalculusModule m, BinaryPredicate? bp, int t)
     {
-        if (bp is null) return InternalErrorException.Raise<Kind?>("tried to find kind of null relation");
+        if (bp is null) return InternalErrorException.Raise<Kind?>("tried to find kind of null relation", "services/calculus-module/Chapter 3/Binary Predicates.w", 123);
         return BPTerms.Kind(m, bp.TermDetails[t]);
     }
 
     public static I6Schema? GetTermAsFnOfOther(BinaryPredicate? bp, int t)
     {
-        if (bp is null) return InternalErrorException.Raise<I6Schema?>("tried to find function of null relation");
+        if (bp is null) return InternalErrorException.Raise<I6Schema?>("tried to find function of null relation", "services/calculus-module/Chapter 3/Binary Predicates.w", 127);
         return bp.TermDetails[t].FunctionOfOther;
     }
 
@@ -410,7 +410,7 @@ public static class BinaryPredicates
 
     public static BinaryPredicate? GetReversal(CalculusModule m, BinaryPredicate? bp)
     {
-        if (bp is null) return InternalErrorException.Raise<BinaryPredicate?>("tried to find reversal of null relation");
+        if (bp is null) return InternalErrorException.Raise<BinaryPredicate?>("tried to find reversal of null relation", "services/calculus-module/Chapter 3/Binary Predicates.w", 306);
         return bp.Reversal;
     }
 

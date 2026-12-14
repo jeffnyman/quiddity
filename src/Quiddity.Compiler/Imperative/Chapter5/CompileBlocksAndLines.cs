@@ -34,7 +34,7 @@ public static partial class CompileBlocksAndLines
     {
         if (block is not null)
         {
-            if (Node.GetType(block) != (uint)CoreModule.CodeBlockNt) InternalErrorException.Raise("not a code block");
+            if (Node.GetType(block) != (uint)CoreModule.CodeBlockNt) InternalErrorException.Raise("not a code block", "inform7/imperative-module/Chapter 5/Compile Blocks and Lines.w", 71);
             var svu = cm.Values.Nonterminals.SValueUncached;
             var savedMult = svu.Multiplicitous;
             svu.Multiplicitous = true;
@@ -264,7 +264,7 @@ public static partial class CompileBlocksAndLines
         CodeBlocks.OpenCodeBlock(cm);
         var switchVal = CodeBlocks.SwitchValue(cm);
         var switchKind = Specifications.ToKind(cm, switchVal);
-        if (switchVal is null) InternalErrorException.Raise("no switch value");
+        if (switchVal is null) InternalErrorException.Raise("no switch value", "inform7/imperative-module/Chapter 5/Compile Blocks and Lines.w", 324);
         var downs = 0;
         LocalVariable? swLv = null;
         InterSymbol? swV = null;

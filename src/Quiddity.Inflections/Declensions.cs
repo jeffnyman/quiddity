@@ -84,7 +84,7 @@ public static class Declensions
     public static Wording InCase(InflectionsModule m, Declension d, int c)
     {
         if (c < 0 || c >= NoCases(m, d.WithinLanguage))
-            InternalErrorException.Raise("case out of range");
+            InternalErrorException.Raise("case out of range", "services/inflections-module/Chapter 3/Declensions.w", 75);
         return d.WordingCased[c];
     }
 
@@ -313,6 +313,6 @@ public static class Declensions
         f.WriteTo(f.StdErr, "Declension error in Preform syntax ");
         if (nt is not null) f.WriteTo(f.StdErr, "in the nonterminal '%V'", nt.NonterminalId);
         f.WriteTo(f.StdErr, ": %S\n", err);
-        InternalErrorException.Raise("halted with Preform syntax error");
+        InternalErrorException.Raise("halted with Preform syntax error", "services/inflections-module/Chapter 3/Declensions.w", 307);
     }
 }

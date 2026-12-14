@@ -129,7 +129,7 @@ public sealed class CommandLine
     public void BeginSubcommand(int id, string name)
     {
         if (current is not null && current != EmptySubcommand)
-            InternalErrorException.Raise("must finish declaring one subcommand before starting another");
+            InternalErrorException.Raise("must finish declaring one subcommand before starting another", "inweb/foundation-module/Chapter 3/Command Line Arguments.w", 57);
         current = NewSubcommand(id, name);
     }
 

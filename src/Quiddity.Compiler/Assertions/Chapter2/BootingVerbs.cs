@@ -129,7 +129,7 @@ public static partial class BootVerbs
         VerbUsages.RegisterAllUsagesOfVerb(cm.Linguistics, toMean, false, 3, null);
 
         // Give the verb to mean its special meaning
-        if (toMean is null || meaningOfMean is null) InternalErrorException.Raise("could not make to mean");
+        if (toMean is null || meaningOfMean is null) InternalErrorException.Raise("could not make to mean", "inform7/assertions-module/Chapter 2/Booting Verbs.w", 146);
         Verbs.AddForm(cm.Linguistics, toMean, null, null, VerbMeanings.Special(cm.Linguistics, meaningOfMean), Verbs.SvoFsBit);
     }
 }

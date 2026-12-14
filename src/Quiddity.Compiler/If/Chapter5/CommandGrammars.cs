@@ -148,8 +148,8 @@ public static partial class CommandGrammars
 
     public static void AddAlias(CompilerModule cm, CommandGrammar? cg, Wording W)
     {
-        if (cg is null) InternalErrorException.Raise("add alias to null CG");
-        if (cg!.CgIs != IFModule.CgIsCommand) InternalErrorException.Raise("add alias to non-command CG");
+        if (cg is null) InternalErrorException.Raise("add alias to null CG", "inform7/if-module/Chapter 5/Command Grammars.w", 181);
+        if (cg!.CgIs != IFModule.CgIsCommand) InternalErrorException.Raise("add alias to non-command CG", "inform7/if-module/Chapter 5/Command Grammars.w", 182);
         if (cg.NoAliasedCommands == IFModule.MaxAliasedCommands)
         {
             StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm), P("PM_TooManyAliases", 184),
@@ -169,9 +169,9 @@ public static partial class CommandGrammars
     {
         var f = cm.Foundation;
         if (cg is null)
-            InternalErrorException.Raise("tried to detach alias command from null CG");
+            InternalErrorException.Raise("tried to detach alias command from null CG", "inform7/if-module/Chapter 5/Command Grammars.w", 203);
         if (cg!.CgIs != IFModule.CgIsCommand)
-            InternalErrorException.Raise("tried to detach alias command from non-command CG");
+            InternalErrorException.Raise("tried to detach alias command from non-command CG", "inform7/if-module/Chapter 5/Command Grammars.w", 205);
         f.LogIf(IFModule.GrammarDa, "Detaching verb '%W' from grammar\n", W);
         if (cm.Words.Wordings.Match(cg.Command, W))
         {
@@ -256,13 +256,13 @@ public static partial class CommandGrammars
 
     public static CommandGrammar? ForKind(CompilerModule cm, Kind? K)
     {
-        if (K is null) InternalErrorException.Raise("cannot get CG for null kind");
+        if (K is null) InternalErrorException.Raise("cannot get CG for null kind", "inform7/if-module/Chapter 5/Command Grammars.w", 328);
         if (GetParsingGrammar(cm, K) is not null)
             return GetParsingGrammar(cm, K);
         var cg = CgNew(cm, IFModule.CgIsValue)!;
-        if (KindsBehaviour.IsObject(cm.Kinds, K)) InternalErrorException.Raise("cannot set CG for K_object");
+        if (KindsBehaviour.IsObject(cm.Kinds, K)) InternalErrorException.Raise("cannot set CG for K_object", "inform7/if-module/Chapter 5/Command Grammars.w", 332);
         if (KindsBehaviour.IsSubkindOfObject(cm.Kinds, K))
-            InternalErrorException.Raise("object kinds should not have a CG_IS_VALUE grammar");
+            InternalErrorException.Raise("object kinds should not have a CG_IS_VALUE grammar", "inform7/if-module/Chapter 5/Command Grammars.w", 334);
         K!.Construct!.UnderstandAsValues = cg;
         cg.KindUnderstood = K;
         return cg;
@@ -271,7 +271,7 @@ public static partial class CommandGrammars
     public static CommandGrammar? GetParsingGrammar(CompilerModule cm, Kind? K)
     {
         if (K is null) return null;
-        if (KindsBehaviour.IsObject(cm.Kinds, K)) InternalErrorException.Raise("cannot get CG for K_object");
+        if (KindsBehaviour.IsObject(cm.Kinds, K)) InternalErrorException.Raise("cannot get CG for K_object", "inform7/if-module/Chapter 5/Command Grammars.w", 342);
         return (CommandGrammar?)K.Construct!.UnderstandAsValues;
     }
 

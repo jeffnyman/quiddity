@@ -109,7 +109,7 @@ public static class MapElement
         var html = session.Html;
         var loc = session.HtmlModule.Localisation;
         var LD = Indexing.GetLocalisation(session);
-        if (depth == ChartElement.MaxObjectIndexDepth) InternalErrorException.Raise("MAX_OBJECT_INDEX_DEPTH exceeded");
+        if (depth == ChartElement.MaxObjectIndexDepth) InternalErrorException.Raise("MAX_OBJECT_INDEX_DEPTH exceeded", "inter/index-module/Chapter 3/Map Element.w", 108);
         if (I is not null)
         {
             if (depth > session.F.Memory.NumberCreated<FauxInstance>() + 1) return; /* to recover from errors */

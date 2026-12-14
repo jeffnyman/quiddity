@@ -45,7 +45,7 @@ public static class DetectIndirectCallsStage
             if (Inode.Is(F, InterInstruction.InvIst) && InvInstruction.Method(F) == InvInstruction.FunctionInvmeth)
             {
                 var var = InvInstruction.Function(F);
-                if (var is null) InternalErrorException.Raise("bad invocation");
+                if (var is null) InternalErrorException.Raise("bad invocation", "inter/pipeline-module/Chapter 4/Detect Indirect Calls Stage.w", 67);
                 var D = var!.DefinitionNode;
                 if (Inode.Is(D, InterInstruction.VariableIst))
                 {

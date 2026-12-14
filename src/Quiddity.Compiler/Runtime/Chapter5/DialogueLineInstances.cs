@@ -48,7 +48,7 @@ public static partial class RTDialogueLines
 
     public static PackageRequest? Package(CompilerModule cm, DialogueLine? dl)
     {
-        if (dl!.AsInstance is null) InternalErrorException.Raise("not available yet");
+        if (dl!.AsInstance is null) InternalErrorException.Raise("not available yet", "inform7/runtime-module/Chapter 5/Dialogue Line Instances.w", 32);
         return RTInstances.Package(cm, dl.AsInstance);
     }
 
@@ -185,7 +185,7 @@ public static partial class RTDialogueLines
             ParseNode? text = null;
             if (cm.Words.Preform.ParseNtAgainstWordRange(cm.Values.Nonterminals.SLiteral, dl.SpeechText) != 0)
                 text = (ParseNode?)cm.Words.Nonterminals.MostRecentResultP;
-            else InternalErrorException.Raise("somehow not a literal text");
+            else InternalErrorException.Raise("somehow not a literal text", "inform7/runtime-module/Chapter 5/Dialogue Line Instances.w", 199);
             CompileValues.ToArrayEntryOfKind(cm, text, cm.Kinds.KText);
         }
         if (dl.HowPerformed is not null && dl.HowPerformed.AsInstance is not null)
@@ -380,7 +380,7 @@ public static partial class RTDialogueLines
                 EmitCode.Up(cm);
                 EmitCode.Up(cm);
             }
-            else InternalErrorException.Raise("oops");
+            else InternalErrorException.Raise("oops", "inform7/runtime-module/Chapter 5/Dialogue Line Instances.w", 431);
         }
         else
         {
@@ -504,7 +504,7 @@ public static partial class RTDialogueLines
                 TypecheckPropositions.TypeCheck(cm.Calculus, prop, TypecheckPropositions.TcNoProblemReporting());
                 CompilePropositions.ToTestAsCondition(cm, Lvalues.NewLOCALVARIABLE(cm, Wordings.EmptyWording, par), prop);
             }
-            else InternalErrorException.Raise("cannot test");
+            else InternalErrorException.Raise("cannot test", "inform7/runtime-module/Chapter 5/Dialogue Line Instances.w", 503);
         }
         else
         {

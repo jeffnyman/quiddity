@@ -256,7 +256,7 @@ public static class Propositions
         var sc = 0;
         while (end is not null && end.Next is not null)
         {
-            if (sc++ == 100000) m.Foundation.Errors.InternalError("malformed proposition");
+            if (sc++ == 100000) m.Foundation.Errors.InternalError("malformed proposition", "services/calculus-module/Chapter 4/Propositions.w", 325);
             end = end.Next;
         }
         end!.Next = tail;
@@ -272,13 +272,13 @@ public static class Propositions
             if (p == tail)
             {
                 ReportConjoinFailure(m, existingBody, tail);
-                m.Foundation.Errors.InternalError("conjoin proposition to a subset of itself");
+                m.Foundation.Errors.InternalError("conjoin proposition to a subset of itself", "services/calculus-module/Chapter 4/Propositions.w", 340);
             }
         for (p = tail, pPrev = null; p is not null; Traverse.Advance(ref p, ref pPrev, ref pRepeat))
             if (p == existingBody)
             {
                 ReportConjoinFailure(m, existingBody, tail);
-                m.Foundation.Errors.InternalError("conjoin proposition to a superset of itself");
+                m.Foundation.Errors.InternalError("conjoin proposition to a superset of itself", "services/calculus-module/Chapter 4/Propositions.w", 345);
             }
 
         Binding.RenumberBound(m, tail, existingBody, -1);
@@ -325,7 +325,7 @@ public static class Propositions
             newAtom.Next = prop;
             return newAtom;
         }
-        if (prop is null) m.Foundation.Errors.InternalError("inserting atom nowhere");
+        if (prop is null) m.Foundation.Errors.InternalError("inserting atom nowhere", "services/calculus-module/Chapter 4/Propositions.w", 404);
         newAtom.Next = position.Next;
         position.Next = newAtom;
         return prop;
@@ -336,10 +336,10 @@ public static class Propositions
     {
         if (position is null)
         {
-            if (prop is null) m.Foundation.Errors.InternalError("deleting atom nowhere");
+            if (prop is null) m.Foundation.Errors.InternalError("deleting atom nowhere", "services/calculus-module/Chapter 4/Propositions.w", 416);
             return prop!.Next;
         }
-        if (position.Next is null) m.Foundation.Errors.InternalError("deleting atom off end");
+        if (position.Next is null) m.Foundation.Errors.InternalError("deleting atom off end", "services/calculus-module/Chapter 4/Propositions.w", 419);
         position.Next = position.Next!.Next;
         return prop;
     }
@@ -504,7 +504,7 @@ public static class Propositions
         for (var p = prop; p is not null; p = p.Next)
             if (p.Arity > 0)
                 return p.Terms[0];
-        m.Foundation.Errors.InternalError("Propositions__get_first_cited_term on termless proposition");
+        m.Foundation.Errors.InternalError("Propositions__get_first_cited_term on termless proposition", "services/calculus-module/Chapter 4/Propositions.w", 629);
         return Terms.NewVariable(m, 0);
     }
 
@@ -561,7 +561,7 @@ public static class Propositions
     {
         var match = Atoms.Counterpart(governing);
         var level = 0;
-        if (match == 0) m.Foundation.Errors.InternalError("Propositions__is_a_group called on unmatchable");
+        if (match == 0) m.Foundation.Errors.InternalError("Propositions__is_a_group called on unmatchable", "services/calculus-module/Chapter 4/Propositions.w", 696);
         if (prop is null || prop.Element != governing) return false;
         PcalcProp? p, pPrev;
         var pRepeat = false;
@@ -578,7 +578,7 @@ public static class Propositions
     {
         var f = m.Foundation;
         if (prop is null || !IsAGroup(m, prop, prop.Element))
-            f.Errors.InternalError("tried to remove topmost group which wasn't there");
+            f.Errors.InternalError("tried to remove topmost group which wasn't there", "services/calculus-module/Chapter 4/Propositions.w", 713);
         f.LogIf(m.PredicateCalculusWorkingsDA, "ungrouping proposition: $D\n", prop);
         prop = prop!.Next;
         for (var p = prop; p is not null; p = p.Next)
@@ -606,7 +606,7 @@ public static class Propositions
         var from = position is null ? prop : position.Next;
         var opener = from!.Element;
         var closer = Atoms.Counterpart(opener);
-        if (closer == 0) f.Errors.InternalError("tried to remove frontmost group which doesn't open");
+        if (closer == 0) f.Errors.InternalError("tried to remove frontmost group which doesn't open", "services/calculus-module/Chapter 4/Propositions.w", 743);
         from = from.Next;
         prop = DeleteAtom(m, prop, position); // remove opening atom
         if (from!.Element == closer)
@@ -632,7 +632,7 @@ public static class Propositions
                     break;
                 }
             }
-            if (!ungrouped) f.Errors.InternalError("tried to remove frontmost group which doesn't close");
+            if (!ungrouped) f.Errors.InternalError("tried to remove frontmost group which doesn't close", "services/calculus-module/Chapter 4/Propositions.w", 760);
         }
         f.LogIf(m.PredicateCalculusWorkingsDA, "to ungrouped result: $D\n", prop);
         return prop;

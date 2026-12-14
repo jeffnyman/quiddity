@@ -29,7 +29,7 @@ public static class PipelineManager
     /// <summary>Pipelines live in their namesake subdirectory of a nest.</summary>
     public static Pathname PathWithinNest(InbuildNest? N)
     {
-        if (N is null) InternalErrorException.Raise("no nest");
+        if (N is null) InternalErrorException.Raise("no nest", "inbuild/supervisor-module/Chapter 4/Pipeline Manager.w", 29);
         return Pathnames.Down(N!.Location, Str.Literal("Pipelines"));
     }
 

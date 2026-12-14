@@ -79,11 +79,11 @@ public static partial class CompilePropositions
 
     public static void ToTestIfVariableMatches(CompilerModule cm, ParseNode? v, ParseNode? desc)
     {
-        if (desc is null) InternalErrorException.Raise("VMD against null description");
-        if (v is null) InternalErrorException.Raise("VMD on null variable");
+        if (desc is null) InternalErrorException.Raise("VMD against null description", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 88);
+        if (v is null) InternalErrorException.Raise("VMD on null variable", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 89);
         if (Lvalues.GetStorageForm(cm, v) != (uint)CoreModule.NonlocalVariableNt &&
             Lvalues.GetStorageForm(cm, v) != (uint)CoreModule.LocalVariableNt)
-            InternalErrorException.Raise("VMD on non-variable");
+            InternalErrorException.Raise("VMD on non-variable", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 92);
         var f = cm.Foundation;
         Streams.Indent(f.DebugLog);
         var prop = SentencePropositions.FromSpec(cm.Calculus, desc);
@@ -192,7 +192,7 @@ public static partial class CompilePropositions
             }
         }
         if (Deferrals.DeferNumberOfMatches(cm, desc) != 0) return;
-        InternalErrorException.Raise("no way to compile this without deferral");
+        InternalErrorException.Raise("no way to compile this without deferral", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 221);
     }
 
     public static void ToListOfMatches(CompilerModule cm, ParseNode? desc, Kind? K)
@@ -209,7 +209,7 @@ public static partial class CompilePropositions
             }
         }
         if (Deferrals.DeferListOfMatches(cm, desc, K) != 0) return;
-        InternalErrorException.Raise("no way to compile this without deferral");
+        InternalErrorException.Raise("no way to compile this without deferral", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 235);
     }
 
     public static void ToRandomMatch(CompilerModule cm, ParseNode? desc)
@@ -236,35 +236,35 @@ public static partial class CompilePropositions
             }
         }
         if (Deferrals.DeferRandomMatch(cm, desc) != 0) return;
-        InternalErrorException.Raise("no way to compile this without deferral");
+        InternalErrorException.Raise("no way to compile this without deferral", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 260);
     }
 
     public static void ToTotalOfMatches(CompilerModule cm, Property? prn, ParseNode? desc)
     {
         if (Deferrals.DeferTotalOfMatches(cm, prn, desc) != 0) return;
-        InternalErrorException.Raise("no way to compile this without deferral");
+        InternalErrorException.Raise("no way to compile this without deferral", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 265);
     }
 
     public static void ToExtremalMatch(CompilerModule cm, ParseNode? desc, Property? prn, int sign)
     {
         if (Deferrals.DeferExtremalMatch(cm, desc, prn, sign) != 0) return;
-        InternalErrorException.Raise("no way to compile this without deferral");
+        InternalErrorException.Raise("no way to compile this without deferral", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 270);
     }
 
     public static void ToTestIfMatches(CompilerModule cm, ParseNode? @in, ParseNode? desc)
     {
         if (Deferrals.DeferIfMatches(cm, @in, desc) != 0) return;
-        InternalErrorException.Raise("no way to compile this without deferral");
+        InternalErrorException.Raise("no way to compile this without deferral", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 275);
     }
 
     public static void VerifyDescriptive(CompilerModule cm, PcalcProp? prop, string? billing, ParseNode? constructor)
     {
-        if (constructor is null) InternalErrorException.Raise("description with null constructor");
+        if (constructor is null) InternalErrorException.Raise("description with null constructor", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 288);
         var EW = Node.GetText(constructor);
         if (Wordings.Empty(EW) && constructor!.Down is not null)
             EW = Node.GetText(constructor.Down);
         if (!Binding.IsWellFormed(cm.Calculus, prop, null))
-            InternalErrorException.Raise("malformed proposition in description verification");
+            InternalErrorException.Raise("malformed proposition in description verification", "inform7/imperative-module/Chapter 4/Compile Propositions.w", 296);
         var N = Binding.NumberFree(cm.Calculus, prop);
         var pm = cm.Problems;
         if (N == 1)

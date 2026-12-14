@@ -47,7 +47,7 @@ public static class PreformCache
     {
         if (Wordings.Empty(wd)) return NotFound(m, wd);
         if (context < 0 || context >= NumberOfCachedNonterminals)
-            InternalErrorException.Raise("bad expression parsing context");
+            InternalErrorException.Raise("bad expression parsing context", "services/syntax-module/Chapter 2/Simple Preform Cache.w", 35);
 
         var ec = m.ContextualCache[context];
         if (!m.ExpressionCacheHasBeenUsed)

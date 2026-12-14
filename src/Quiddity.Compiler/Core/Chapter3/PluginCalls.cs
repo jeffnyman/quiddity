@@ -96,7 +96,7 @@ public static partial class PluginCalls
 
     public static void Plug(CompilerModule cm, int code, Delegate? R)
     {
-        if (code > CoreModule.NoDefinedPlugValues) InternalErrorException.Raise("not a plugin call");
+        if (code > CoreModule.NoDefinedPlugValues) InternalErrorException.Raise("not a plugin call", "inform7/core-module/Chapter 3/Plugin Calls.w", 63);
         cm.Core.PluginRulebooks[code]!.Add(R!);
     }
 

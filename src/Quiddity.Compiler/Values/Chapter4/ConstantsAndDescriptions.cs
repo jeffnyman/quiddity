@@ -242,7 +242,7 @@ public sealed partial class ValuesNonterminals
             var ale = AdjectivalPredicates.NewUp(cm, adj, 1);
             Descriptions.AddToAdjectiveList(cm, ale, a);
             var sc = Node.GetScore(p);
-            if (sc == 0) InternalErrorException.Raise("Length-scored maximal parse with length 0");
+            if (sc == 0) InternalErrorException.Raise("Length-scored maximal parse with length 0", "inform7/values-module/Chapter 4/Constants and Descriptions.w", 281);
             xp = a;
             return Wordings.FirstWn(w) + sc - 1;
         }

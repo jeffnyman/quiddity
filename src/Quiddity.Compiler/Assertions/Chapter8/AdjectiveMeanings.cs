@@ -92,7 +92,7 @@ public static partial class AdjectiveMeanings
 
     public static AdjectiveMeaning? Negate(CompilerModule cm, AdjectiveMeaning? other)
     {
-        if (other!.NegatedFrom is not null) InternalErrorException.Raise("cannot negate an already negated AM");
+        if (other!.NegatedFrom is not null) InternalErrorException.Raise("cannot negate an already negated AM", "inform7/assertions-module/Chapter 8/Adjective Meanings.w", 52);
         var am = cm.Foundation.Memory.Create<AdjectiveMeaning>();
         am.DefinedAt = cm.Syntax.CurrentSentence;
         am.IndexingText = other.IndexingText;

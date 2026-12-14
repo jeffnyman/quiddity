@@ -29,7 +29,7 @@ public static partial class CompilationUnits
 
     public static ModuleRequest? ToModulePackage(CompilerModule cm, CompilationUnit? C)
     {
-        if (C is null) InternalErrorException.Raise("no unit");
+        if (C is null) InternalErrorException.Raise("no unit", "inform7/runtime-module/Chapter 2/Compilation Units.w", 26);
         return C!.ToModule;
     }
 

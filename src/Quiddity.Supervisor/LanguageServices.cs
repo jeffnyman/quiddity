@@ -68,7 +68,7 @@ public static class Languages
     /// <summary>Called as soon as a new copy of the language genre is created.</summary>
     public static void Scan(InbuildCopy? C)
     {
-        if (C is null) InternalErrorException.Raise("no copy to scan");
+        if (C is null) InternalErrorException.Raise("no copy to scan", "inbuild/supervisor-module/Chapter 5/Language Services.w", 38);
         var s = C!.Supervisor;
         var f = s.Foundation;
         var L = f.Memory.Create<InformLanguage>();
@@ -167,7 +167,7 @@ public static class Languages
     /// <summary>Whether a language supports a given level of translation.</summary>
     public static bool Supports(InformLanguage? L, int S)
     {
-        if (S < 1 || S >= MaxLsupports) InternalErrorException.Raise("support out of range");
+        if (S < 1 || S >= MaxLsupports) InternalErrorException.Raise("support out of range", "inbuild/supervisor-module/Chapter 5/Language Services.w", 147);
         if (L is null) return false;
         return L.Supports[S];
     }
@@ -198,7 +198,7 @@ public static class Languages
     /// <summary>Reads the Preform grammar for a language, if that has not yet been done.</summary>
     public static bool ReadPreformDefinition(InformLanguage? L, List<InbuildNest>? S)
     {
-        if (L is null) InternalErrorException.Raise("no language");
+        if (L is null) InternalErrorException.Raise("no language", "inbuild/supervisor-module/Chapter 5/Language Services.w", 184);
         if (!L!.PreformLoaded)
         {
             var s = L.AsCopy.Supervisor;

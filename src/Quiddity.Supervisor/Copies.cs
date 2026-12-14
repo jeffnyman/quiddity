@@ -108,7 +108,7 @@ public static class Copies
         if (C is null)
         {
             CopyErrors.Write(s.Foundation, s.Foundation.StdErr, CE);
-            InternalErrorException.Raise("no copy to attach this error to");
+            InternalErrorException.Raise("no copy to attach this error to", "inbuild/supervisor-module/Chapter 2/Copies.w", 101);
         }
         CopyErrors.SupplyAttachedCopy(CE, C!);
         C!.ErrorsReadingSourceText.Add(CE);
@@ -119,7 +119,7 @@ public static class Copies
         if (C is null)
         {
             CopyErrors.Write(s.Foundation, s.Foundation.StdErr, CE);
-            InternalErrorException.Raise("no copy to attach this warning to");
+            InternalErrorException.Raise("no copy to attach this warning to", "inbuild/supervisor-module/Chapter 2/Copies.w", 110);
         }
         CopyErrors.SupplyAttachedCopy(CE, C!);
         C!.Warnings.Add(CE);
@@ -191,7 +191,7 @@ public static class Copies
 
     public static bool SourceTextHasBeenRead(InbuildCopy? C)
     {
-        if (C is null) InternalErrorException.Raise("no copy");
+        if (C is null) InternalErrorException.Raise("no copy", "inbuild/supervisor-module/Chapter 2/Copies.w", 169);
         return C!.SourceTextRead;
     }
 
@@ -261,7 +261,7 @@ public static class Copies
     /// <summary>The comparison used for sorting search results, as upstream's <c>qsort</c> uses it.</summary>
     public static int Cmp(InbuildCopy? C1, InbuildCopy? C2)
     {
-        if (C1 is null || C2 is null) InternalErrorException.Raise("sort on null search results");
+        if (C1 is null || C2 is null) InternalErrorException.Raise("sort on null search results", "inbuild/supervisor-module/Chapter 2/Copies.w", 231);
         if (C1 == C2) return 0;
         var r = Editions.Cmp(C1!.Edition, C2!.Edition);
         if (r == 0)

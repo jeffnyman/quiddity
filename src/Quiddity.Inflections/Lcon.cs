@@ -196,7 +196,7 @@ public static class Lcon
             case CaseLcw: WriteCase(f, output, v); break;
             case TenseLcw: WriteTense(f, output, v); break;
             case SenseLcw: WriteSense(f, output, v); break;
-            default: InternalErrorException.Raise("bad axis"); break;
+            default: InternalErrorException.Raise("bad axis", "services/inflections-module/Chapter 3/Linguistic Constants.w", 262); break;
         }
     }
 
@@ -209,7 +209,7 @@ public static class Lcon
         CaseLcw => GetCase(a),
         TenseLcw => GetTense(a),
         SenseLcw => GetSense(a),
-        _ => InternalErrorException.Raise<int>("bad axis"),
+        _ => InternalErrorException.Raise<int>("bad axis", "services/inflections-module/Chapter 3/Linguistic Constants.w", 275),
     };
 
     public static bool SameButForValueOnAxis(int axis, int a, int b) => axis switch
@@ -221,7 +221,7 @@ public static class Lcon
         CaseLcw => SameButForCase(a, b),
         TenseLcw => SameButForTense(a, b),
         SenseLcw => SameButForSense(a, b),
-        _ => InternalErrorException.Raise<bool>("bad axis"),
+        _ => InternalErrorException.Raise<bool>("bad axis", "services/inflections-module/Chapter 3/Linguistic Constants.w", 289),
     };
 
     /// <summary>
@@ -231,7 +231,7 @@ public static class Lcon
     /// </summary>
     public static void WriteSet(FoundationModule f, TextStream? output, int[] set, int setSize, int desiderata)
     {
-        if (setSize > MaxLconSetSize) InternalErrorException.Raise("lcon set too large");
+        if (setSize > MaxLconSetSize) InternalErrorException.Raise("lcon set too large", "services/inflections-module/Chapter 3/Linguistic Constants.w", 332);
         var cuboidNumber = new int[setSize];
         for (var i = 0; i < setSize; i++) cuboidNumber[i] = -1;
         for (int i = 0, cuboid = 0; i < setSize; i++)

@@ -80,7 +80,7 @@ public static partial class ExplicitRelations
     public static void StoreDynamically(CompilerModule cm, BinaryPredicate? bp)
     {
         if (bp!.RelationFamily == cm.Assertions.ExplicitBpFamily) ED(bp).StoreDynamically = 1;
-        else InternalErrorException.Raise("not explicit");
+        else InternalErrorException.Raise("not explicit", "inform7/assertions-module/Chapter 8/Explicit Relations.w", 71);
     }
 
     public static int StoredDynamically(CompilerModule cm, BinaryPredicate? bp)

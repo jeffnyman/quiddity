@@ -27,7 +27,7 @@ public static partial class InstanceAdjectives
         // Find the domain of the adjective
         if (singleton is not null) D = Instances.ToKind(cm, singleton);
         else if (set is not null) D = set;
-        if (D is null) InternalErrorException.Raise("No adjectival constant domain");
+        if (D is null) InternalErrorException.Raise("No adjectival constant domain", "inform7/knowledge-module/Chapter 2/Instances as Adjectives.w", 60);
         AdjectiveMeaning? am;
         // Create the adjective meaning for this use of the instance
         {
@@ -54,7 +54,7 @@ public static partial class InstanceAdjectives
         if (parity == 0) return 0;
         var I = (Instance?)am!.FamilySpecificData;
         var P = Properties.PropertyWithSameNameAs(cm, Instances.ToKind(cm, I));
-        if (P is null) InternalErrorException.Raise("enumerative adjective on non-property");
+        if (P is null) InternalErrorException.Raise("enumerative adjective on non-property", "inform7/knowledge-module/Chapter 2/Instances as Adjectives.w", 93);
         PropertyInferences.Draw(cm, infsToAssertOn, P, Rvalues.FromInstance(cm, I));
         return 1;
     }

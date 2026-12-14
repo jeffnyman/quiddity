@@ -131,7 +131,7 @@ public static class Binding
             var nv = renumberMap[pt.Variable];
             if (nv >= 0)
             {
-                if (nv >= 26) m.Foundation.Errors.InternalError("malformed renumbering map");
+                if (nv >= 26) m.Foundation.Errors.InternalError("malformed renumbering map", "services/calculus-module/Chapter 4/Binding and Substitution.w", 153);
                 pt.Variable = nv;
             }
         }
@@ -286,7 +286,7 @@ public static class Binding
                     changed = true;
 
         if (!IsWellFormed(m, prop, null))
-            f.Errors.InternalError("substitution made malformed prop");
+            f.Errors.InternalError("substitution made malformed prop", "services/calculus-module/Chapter 4/Binding and Substitution.w", 328);
         return prop;
     }
 

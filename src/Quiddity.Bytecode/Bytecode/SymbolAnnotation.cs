@@ -70,7 +70,7 @@ public static class SymbolAnnotation
             for (var i = 0; i < MaxIafs; i++) m.IafsRegistered[i] = null;
             m.IafsRegisteredInitialised = true;
         }
-        if (ID >= MaxIafs) InternalErrorException.Raise("ID out of range");
+        if (ID >= MaxIafs) InternalErrorException.Raise("ID out of range", "inter/bytecode-module/Chapter 2/Annotations.w", 45);
         if (m.IafsRegistered[ID] is { } existing)
             return Str.Eq(keyword, existing.AnnotationKeyword);
         var form = m.Foundation.Memory.Create<InterAnnotationForm>();
@@ -130,7 +130,7 @@ public static class SymbolAnnotation
 
     public static void SetB(InterSymbol S, uint annotId, uint n)
     {
-        if (n != 0 && n != 1) InternalErrorException.Raise("non-boolean annotation value");
+        if (n != 0 && n != 1) InternalErrorException.Raise("non-boolean annotation value", "inter/bytecode-module/Chapter 2/Annotations.w", 127);
         Set(BooleanIatype, S, FromPair(S.OwningTable.Module, annotId, n));
     }
 
@@ -146,7 +146,7 @@ public static class SymbolAnnotation
 
     public static void Set(int iatype, InterSymbol? S, InterAnnotation IA)
     {
-        if (S is null) InternalErrorException.Raise("annotated null symbol");
+        if (S is null) InternalErrorException.Raise("annotated null symbol", "inter/bytecode-module/Chapter 2/Annotations.w", 146);
         if (iatype == -1) iatype = IA.Annot!.Iatype;
         WriteToSet(S!.OwningTable.Module, iatype, S.Annotations, IA);
     }
@@ -202,12 +202,12 @@ public static class SymbolAnnotation
 
     public static void WriteToSet(BytecodeModule m, int iatype, InterAnnotationSet set, InterAnnotation A)
     {
-        if (A.Annot!.AnnotationId == InvalidIann) InternalErrorException.Raise("added invalid annotation");
+        if (A.Annot!.AnnotationId == InvalidIann) InternalErrorException.Raise("added invalid annotation", "inter/bytecode-module/Chapter 2/Annotations.w", 260);
         if (iatype != A.Annot.Iatype)
         {
             m.Foundation.WriteTo(m.Foundation.StdErr, "Annotation %S (%d) should have type %d but used %d\n",
                 A.Annot.AnnotationKeyword, A.Annot.AnnotationId, A.Annot.Iatype, iatype);
-            InternalErrorException.Raise("added annotation with wrong type");
+            InternalErrorException.Raise("added annotation with wrong type", "inter/bytecode-module/Chapter 2/Annotations.w", 264);
         }
         if (iatype == BooleanIatype)
         {
@@ -242,7 +242,7 @@ public static class SymbolAnnotation
         {
             m.Foundation.WriteTo(m.Foundation.StdErr, "Annotation %S (%d) should have type %d but sought %d\n",
                 form.AnnotationKeyword, form.AnnotationId, form.Iatype, iatype);
-            InternalErrorException.Raise("sought IAF of wrong type");
+            InternalErrorException.Raise("sought IAF of wrong type", "inter/bytecode-module/Chapter 2/Annotations.w", 302);
         }
         if (set is not null)
         {

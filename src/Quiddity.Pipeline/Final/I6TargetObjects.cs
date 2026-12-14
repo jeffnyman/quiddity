@@ -99,7 +99,7 @@ public static class I6TargetObjects
         }
         else
         {
-            InternalErrorException.Raise("No decision was taken");
+            InternalErrorException.Raise("No decision was taken", "inter/final-module/Chapter 4/Inform 6 Objects.w", 128);
         }
 
         if (storeInVMAttribute != 0)

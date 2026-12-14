@@ -59,7 +59,7 @@ public static partial class Inferences
     public static Inference? CreateInference(CompilerModule cm, InferenceFamily? f, object? data, int certitude)
     {
         ProtectedModelProcedure(cm);
-        if (f is null) InternalErrorException.Raise("inference orphaned");
+        if (f is null) InternalErrorException.Raise("inference orphaned", "inform7/knowledge-module/Chapter 5/Inferences.w", 33);
         if (certitude == Certainty.UnknownCe) certitude = Certainty.CertainCe;
         var newI = cm.Foundation.Memory.Create<Inference>();
         newI.Family = f;
@@ -110,8 +110,8 @@ public static partial class Inferences
     public static void JoinInference(CompilerModule cm, Inference? inf, InferenceSubject? infs)
     {
         ProtectedModelProcedure(cm);
-        if (inf is null) InternalErrorException.Raise("joining null inference");
-        if (infs is null) InternalErrorException.Raise("joining to null inference subject");
+        if (inf is null) InternalErrorException.Raise("joining null inference", "inform7/knowledge-module/Chapter 5/Inferences.w", 187);
+        if (infs is null) InternalErrorException.Raise("joining to null inference subject", "inform7/knowledge-module/Chapter 5/Inferences.w", 188);
         infs = InferenceSubjects.Divert(cm, infs);
         var SL = InferenceSubjects.GetInferences(cm, infs)!;
         var insertionPoint = 0;
@@ -119,7 +119,7 @@ public static partial class Inferences
         {
             var existing = SL[ix];
             var c = Cmp(cm, inf, existing);
-            if (c == KnowledgeModule.CiIdentical) InternalErrorException.Raise("inference joined twice");
+            if (c == KnowledgeModule.CiIdentical) InternalErrorException.Raise("inference joined twice", "inform7/knowledge-module/Chapter 5/Inferences.w", 196);
             var levelOfDisagreement = Math.Abs(c);
             if (levelOfDisagreement > KnowledgeModule.CiDifferInTopic)
             {

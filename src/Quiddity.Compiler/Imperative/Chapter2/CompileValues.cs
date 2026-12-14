@@ -90,7 +90,7 @@ public static partial class CompileValues
         if (how == ImperativeModule.CompileSpecAsFreshValue)
         {
             if (VH!.VhmodeWanted == Holsters.InterDataVhmode)
-                InternalErrorException.Raise("must compile by reference in INTER_DATA_VHMODE");
+                InternalErrorException.Raise("must compile by reference in INTER_DATA_VHMODE", "inform7/imperative-module/Chapter 2/Compile Values.w", 155);
             var K = Specifications.ToKind(cm, value);
             if (K is not null && KindsBehaviour.UsesBlockValues(cm.Kinds, K))
             {
@@ -168,7 +168,7 @@ public static partial class CompileValues
     public static int TargetVMSupportsKind(CompilerModule cm, Kind? K)
     {
         var VM = Task.Vm(cm);
-        if (VM is null) InternalErrorException.Raise("target VM not set yet");
+        if (VM is null) InternalErrorException.Raise("target VM not set yet", "inform7/imperative-module/Chapter 2/Compile Values.w", 239);
         if (KindsFloatingPoint.UsesFloatingPoint(cm.Kinds, K) && !TargetVMs.SupportsFloatingPoint(VM)) return 0;
         return 1;
     }

@@ -133,7 +133,7 @@ public static partial class CreationPredicates
     {
         var actuallyFind = TypecheckPropositions.KindOfTerm(cm.Calculus, ref prop!.Terms[0], vta!, tck!);
         if (Quiddity.Kinds.Kinds.Compatible(cm.Kinds, actuallyFind, cm.Kinds.KObject) == Quiddity.Kinds.Kinds.NeverMatch)
-            InternalErrorException.Raise("is_a_kind predicate misapplied");
+            InternalErrorException.Raise("is_a_kind predicate misapplied", "inform7/assertions-module/Chapter 8/The Creation Predicates.w", 146);
         return Quiddity.Kinds.Kinds.AlwaysMatch;
     }
 

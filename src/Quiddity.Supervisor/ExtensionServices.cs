@@ -617,9 +617,9 @@ public static class Extensions
     {
         var s = C.Supervisor;
         var f = s.Foundation;
-        if (!s.RepairMode) InternalErrorException.Raise("should not try to write JSON except in repair mode");
+        if (!s.RepairMode) InternalErrorException.Raise("should not try to write JSON except in repair mode", "inbuild/supervisor-module/Chapter 5/Extension Services.w", 560);
         if (C.LocationIfPath is null)
-            InternalErrorException.Raise("should not try to write JSON except for a directory extension");
+            InternalErrorException.Raise("should not try to write JSON except for a directory extension", "inbuild/supervisor-module/Chapter 5/Extension Services.w", 562);
         var writeLegal = C.MetadataRecord is not null && Json.LookUpObject(C.MetadataRecord, Str.Literal("rights")) is not null;
         JsonValue? isObject = null;
         if (C.MetadataRecord is not null) isObject = Json.LookUpObject(C.MetadataRecord, Str.Literal("is"));
@@ -772,7 +772,7 @@ public static class Extensions
 
     public static int CompareByEdition(InformExtension? E1, InformExtension? E2)
     {
-        if (E1 is null || E2 is null) InternalErrorException.Raise("bad work match");
+        if (E1 is null || E2 is null) InternalErrorException.Raise("bad work match", "inbuild/supervisor-module/Chapter 5/Extension Services.w", 726);
         var d = Works.Cmp(E1!.AsCopy.Edition.Work, E2!.AsCopy.Edition.Work);
         if (d != 0) return d;
         return VersionNumbers.Cmp(E1.AsCopy.Edition.Version, E2.AsCopy.Edition.Version);
@@ -780,7 +780,7 @@ public static class Extensions
 
     public static int CompareByAuthor(InformExtension? E1, InformExtension? E2)
     {
-        if (E1 is null || E2 is null) InternalErrorException.Raise("bad work match");
+        if (E1 is null || E2 is null) InternalErrorException.Raise("bad work match", "inbuild/supervisor-module/Chapter 5/Extension Services.w", 734);
         var d = Str.Cmp(E2!.AsCopy.Edition.Work.AuthorName, E1!.AsCopy.Edition.Work.AuthorName);
         if (d != 0) return d;
         return CompareByEdition(E1, E2);
@@ -788,7 +788,7 @@ public static class Extensions
 
     public static int CompareByTitle(InformExtension? E1, InformExtension? E2)
     {
-        if (E1 is null || E2 is null) InternalErrorException.Raise("bad work match");
+        if (E1 is null || E2 is null) InternalErrorException.Raise("bad work match", "inbuild/supervisor-module/Chapter 5/Extension Services.w", 742);
         var d = Str.Cmp(E2!.AsCopy.Edition.Work.Title, E1!.AsCopy.Edition.Work.Title);
         if (d != 0) return d;
         return CompareByEdition(E1, E2);
@@ -796,7 +796,7 @@ public static class Extensions
 
     public static int CompareByLength(InformExtension? E1, InformExtension? E2)
     {
-        if (E1 is null || E2 is null) InternalErrorException.Raise("bad work match");
+        if (E1 is null || E2 is null) InternalErrorException.Raise("bad work match", "inbuild/supervisor-module/Chapter 5/Extension Services.w", 750);
         var d = Str.Cmp(GetSortWordCount(E2!), GetSortWordCount(E1!));
         if (d != 0) return d;
         return CompareByEdition(E1, E2);
@@ -1054,7 +1054,7 @@ public static class Extensions
     /// <summary>Sets the rubric, the double-quoted matter just below the "begins here" line.</summary>
     public static void SetRubric(InformExtension? E, TextStream? text)
     {
-        if (E is null) InternalErrorException.Raise("no extension");
+        if (E is null) InternalErrorException.Raise("no extension", "inbuild/supervisor-module/Chapter 5/Extension Services.w", 1030);
         var s = E!.AsCopy.Supervisor;
         E.RubricAsLexed = Str.Duplicate(text);
         s.Foundation.LogIf(s.ExtensionsCensusDA, "Extension rubric: %S\n", E.RubricAsLexed);
@@ -1065,7 +1065,7 @@ public static class Extensions
     /// <summary>Sets the optional extra credit line, acknowledging sources, collaborators and so on.</summary>
     public static void SetExtraCredit(InformExtension? E, TextStream? text)
     {
-        if (E is null) InternalErrorException.Raise("no extension");
+        if (E is null) InternalErrorException.Raise("no extension", "inbuild/supervisor-module/Chapter 5/Extension Services.w", 1045);
         var s = E!.AsCopy.Supervisor;
         E.ExtraCreditAsLexed = Str.Duplicate(text);
         s.Foundation.LogIf(s.ExtensionsCensusDA, "Extension extra credit: %S\n", E.ExtraCreditAsLexed);
@@ -1074,7 +1074,7 @@ public static class Extensions
     /// <summary>The use option "authorial modesty", found in this extension.</summary>
     public static void SetAuthorialModesty(InformExtension? E)
     {
-        if (E is null) InternalErrorException.Raise("no extension");
+        if (E is null) InternalErrorException.Raise("no extension", "inbuild/supervisor-module/Chapter 5/Extension Services.w", 1058);
         E!.AuthorialModesty = true;
     }
 

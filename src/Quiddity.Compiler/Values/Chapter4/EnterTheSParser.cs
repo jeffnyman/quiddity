@@ -176,7 +176,7 @@ public static partial class SParser
     /// </summary>
     public static void ParsePhraseInner(CompilerModule cm, ParseNode? p, int asSayTerm)
     {
-        if (p is null) InternalErrorException.Raise("no node to parse");
+        if (p is null) InternalErrorException.Raise("no node to parse", "inform7/values-module/Chapter 4/Enter the S-Parser.w", 152);
         p!.Down = null;
         if (Wordings.Nonempty(Node.GetText(p)))
         {

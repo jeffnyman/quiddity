@@ -34,9 +34,9 @@ public static class Wiring
 
     public static void WireTo(InterSymbol? S, InterSymbol? T)
     {
-        if (S is null) InternalErrorException.Raise("null symbol cannot be wired");
+        if (S is null) InternalErrorException.Raise("null symbol cannot be wired", "inter/bytecode-module/Chapter 2/The Wiring.w", 98);
         if (InterSymbol.IsMetadataKey(S) || (T is not null && InterSymbol.IsMetadataKey(T)))
-            InternalErrorException.Raise("metadata keys cannot be wired");
+            InternalErrorException.Raise("metadata keys cannot be wired", "inter/bytecode-module/Chapter 2/The Wiring.w", 100);
 
         if (S!.WiringInfo.ConnectsTo == T) return;
 
@@ -59,7 +59,7 @@ public static class Wiring
                 for (var W2 = S; W2 is not null && c < 20; W2 = W2.WiringInfo.ConnectsTo, c++)
                     f.WriteTo(f.StdErr, "%d. %S\n", c, InterSymbol.Identifier(W2));
                 f.WriteTo(f.StdErr, "...");
-                InternalErrorException.Raise("made a circuit in wiring");
+                InternalErrorException.Raise("made a circuit in wiring", "inter/bytecode-module/Chapter 2/The Wiring.w", 138);
             }
         c = 0;
         for (var W = S; W is not null; W = W.WiringInfo.ConnectsTo, c++)
@@ -69,7 +69,7 @@ public static class Wiring
                 for (var W2 = S; W2 is not null && c < 20; W2 = W2.WiringInfo.ConnectsTo, c++)
                     m.Log("%d. %S\n", c, InterSymbol.Identifier(W2));
                 m.Log("...");
-                InternalErrorException.Raise("probably made a circuit in wiring");
+                InternalErrorException.Raise("probably made a circuit in wiring", "inter/bytecode-module/Chapter 2/The Wiring.w", 122);
             }
     }
 
@@ -81,9 +81,9 @@ public static class Wiring
 
     public static void WireToName(InterSymbol? S, TextStream? T)
     {
-        if (S is null) InternalErrorException.Raise("null symbol cannot be wired");
-        if (InterSymbol.IsMetadataKey(S)) InternalErrorException.Raise("metadata keys cannot be wired");
-        if (Str.Len(T) == 0) InternalErrorException.Raise("symbols cannot be wired to the empty name");
+        if (S is null) InternalErrorException.Raise("null symbol cannot be wired", "inter/bytecode-module/Chapter 2/The Wiring.w", 165);
+        if (InterSymbol.IsMetadataKey(S)) InternalErrorException.Raise("metadata keys cannot be wired", "inter/bytecode-module/Chapter 2/The Wiring.w", 166);
+        if (Str.Len(T) == 0) InternalErrorException.Raise("symbols cannot be wired to the empty name", "inter/bytecode-module/Chapter 2/The Wiring.w", 167);
         WireTo(S, null);
         S!.WiringInfo.WantsToConnectTo = Str.Duplicate(T);
     }
@@ -117,7 +117,7 @@ public static class Wiring
     {
         var m = I.Module;
         var f = m.Foundation;
-        if (defn is null) InternalErrorException.Raise("tried to make socket for nothing");
+        if (defn is null) InternalErrorException.Raise("tried to make socket for nothing", "inter/bytecode-module/Chapter 2/The Wiring.w", 318);
         if (InterSymbol.IsSocket(defn))
         {
             if (I == InterPackage.Tree(InterSymbol.Package(defn)))
@@ -127,7 +127,7 @@ public static class Wiring
                 f.WriteTo(f.StdErr, " ~~> ");
                 InterSymbolsTable.WriteSymbolUrl(f.StdErr, CableEnd(defn)!);
                 f.WriteTo(f.StdErr, "\n");
-                InternalErrorException.Raise("tried to make socket for another socket in the same tree");
+                InternalErrorException.Raise("tried to make socket for another socket in the same tree", "inter/bytecode-module/Chapter 2/The Wiring.w", 326);
             }
         }
         else if (IsWired(defn))
@@ -137,7 +137,7 @@ public static class Wiring
             f.WriteTo(f.StdErr, " ~~> ");
             InterSymbolsTable.WriteSymbolUrl(f.StdErr, CableEnd(defn)!);
             f.WriteTo(f.StdErr, "\n");
-            InternalErrorException.Raise("tried to make socket for wired symbol");
+            InternalErrorException.Raise("tried to make socket for wired symbol", "inter/bytecode-module/Chapter 2/The Wiring.w", 334);
         }
         var connectors = LargeScale.EnsureConnectorsPackage(I);
         var CT = InterPackage.Scope(connectors);
@@ -145,7 +145,7 @@ public static class Wiring
         if (socket is not null)
         {
             if (!InterSymbol.IsSocket(socket))
-                InternalErrorException.Raise("tried to make socket with same name as a plug");
+                InternalErrorException.Raise("tried to make socket with same name as a plug", "inter/bytecode-module/Chapter 2/The Wiring.w", 341);
             if (!allowMultipleSocketsWithTheSameName && WiredTo(socket) != defn)
             {
                 f.WriteTo(f.StdErr, "Socket %S has two defns\n", name);
@@ -153,7 +153,7 @@ public static class Wiring
                 f.WriteTo(f.StdErr, "\n");
                 InterSymbolsTable.WriteSymbolUrl(f.StdErr, defn!);
                 f.WriteTo(f.StdErr, "\n");
-                InternalErrorException.Raise("tried to make inconsistent socket");
+                InternalErrorException.Raise("tried to make inconsistent socket", "inter/bytecode-module/Chapter 2/The Wiring.w", 349);
             }
         }
         else
@@ -182,7 +182,7 @@ public static class Wiring
         if (plug is not null)
         {
             if (!InterSymbol.IsPlug(plug))
-                InternalErrorException.Raise("tried to make plug with same name as a socket");
+                InternalErrorException.Raise("tried to make plug with same name as a socket", "inter/bytecode-module/Chapter 2/The Wiring.w", 379);
         }
         else
         {
@@ -244,8 +244,8 @@ public static class Wiring
 
     public static void WirePlug(InterSymbol? plug, InterSymbol to)
     {
-        if (plug is null) InternalErrorException.Raise("no plug");
-        if (!InterSymbol.IsSocket(to)) InternalErrorException.Raise("not a socket");
+        if (plug is null) InternalErrorException.Raise("no plug", "inter/bytecode-module/Chapter 2/The Wiring.w", 454);
+        if (!InterSymbol.IsSocket(to)) InternalErrorException.Raise("not a socket", "inter/bytecode-module/Chapter 2/The Wiring.w", 455);
         var m = to.OwningTable.Module;
         m.LogIf(m.InterConnectorsDA, "Plug $3 ~~> socket $3\n", plug, to);
         WireTo(plug, to);
@@ -261,7 +261,7 @@ public static class Wiring
         if (connectors is not null)
         {
             var T = InterPackage.Scope(connectors);
-            if (T is null) InternalErrorException.Raise("package with no symbols");
+            if (T is null) InternalErrorException.Raise("package with no symbols", "inter/bytecode-module/Chapter 2/The Wiring.w", 469);
             foreach (var S in InterSymbolsTable.Symbols(T))
             {
                 if (InterSymbol.IsSocket(S))

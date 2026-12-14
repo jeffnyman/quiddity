@@ -55,7 +55,7 @@ public static class InterErrors
 
     public static void Issue(BytecodeModule m, InterErrorMessage? iem)
     {
-        if (iem is null) InternalErrorException.Raise("no error to issue");
+        if (iem is null) InternalErrorException.Raise("no error to issue", "inter/bytecode-module/Chapter 3/Inter Errors.w", 74);
         var f = m.Foundation;
         IssueTo(m, f.StdErr, iem!);
         if (m.CoreModulePresent)

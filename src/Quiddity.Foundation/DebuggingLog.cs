@@ -45,7 +45,7 @@ public sealed class DebuggingLog(FoundationModule f)
 
     public void DeclareAspect(int a, string name, bool def, bool alt)
     {
-        if (a < 0) InternalErrorException.Raise("aspect out of range");
+        if (a < 0) InternalErrorException.Raise("aspect out of range", "inweb/foundation-module/Chapter 2/Debugging Log.w", 70);
         while (aspects.Count <= a) aspects.Add(new DebuggingAspect());
         var da = aspects[a];
         Streams.Literal(da.NegatedName, "no-");

@@ -426,8 +426,8 @@ public sealed partial class Markdown
     /// <summary>A copy of an inline item and everything below it.</summary>
     public MarkdownItem DeepCopy(MarkdownItem? md)
     {
-        if (md is null) InternalErrorException.Raise("cannot copy null node");
-        if (!ItemTypeInline(md!.Type)) InternalErrorException.Raise("can only copy inline nodes");
+        if (md is null) InternalErrorException.Raise("cannot copy null node", "inweb/foundation-module/Chapter 5/Markdown.w", 567);
+        if (!ItemTypeInline(md!.Type)) InternalErrorException.Raise("can only copy inline nodes", "inweb/foundation-module/Chapter 5/Markdown.w", 569);
         var copied = NewItem(md.Type);
         if (Str.Len(md.SlicedFrom) > 0) copied.SlicedFrom = Str.Duplicate(md.SlicedFrom);
         copied.From = md.From;
@@ -452,8 +452,8 @@ public sealed partial class Markdown
 
     public static void SetHeadingLevel(MarkdownItem? md, int l)
     {
-        if (md is not { Type: Mit.Heading }) InternalErrorException.Raise("not a heading");
-        if (l is < 1 or > 6) InternalErrorException.Raise("bad heading level");
+        if (md is not { Type: Mit.Heading }) InternalErrorException.Raise("not a heading", "inweb/foundation-module/Chapter 5/Markdown.w", 603);
+        if (l is < 1 or > 6) InternalErrorException.Raise("bad heading level", "inweb/foundation-module/Chapter 5/Markdown.w", 604);
         md!.Details = l;
     }
 
@@ -461,8 +461,8 @@ public sealed partial class Markdown
 
     public static void SetColumnCount(MarkdownItem? md, int l)
     {
-        if (md is not { Type: Mit.Table }) InternalErrorException.Raise("not a table");
-        if (l < 1) InternalErrorException.Raise("bad column count");
+        if (md is not { Type: Mit.Table }) InternalErrorException.Raise("not a table", "inweb/foundation-module/Chapter 5/Markdown.w", 617);
+        if (l < 1) InternalErrorException.Raise("bad column count", "inweb/foundation-module/Chapter 5/Markdown.w", 618);
         md!.Details = l;
     }
 
@@ -470,8 +470,8 @@ public sealed partial class Markdown
 
     public static void SetAlignment(MarkdownItem? md, int l)
     {
-        if (md is not { Type: Mit.TableColumn }) InternalErrorException.Raise("not a table col");
-        if (l is < 0 or > 3) InternalErrorException.Raise("bad alignment");
+        if (md is not { Type: Mit.TableColumn }) InternalErrorException.Raise("not a table col", "inweb/foundation-module/Chapter 5/Markdown.w", 631);
+        if (l is < 0 or > 3) InternalErrorException.Raise("bad alignment", "inweb/foundation-module/Chapter 5/Markdown.w", 632);
         md!.Details = l;
     }
 
@@ -479,7 +479,7 @@ public sealed partial class Markdown
 
     public static void SetFilteredState(MarkdownItem? md, bool l)
     {
-        if (md is not { Type: Mit.InlineHtml }) InternalErrorException.Raise("not inline HTML");
+        if (md is not { Type: Mit.InlineHtml }) InternalErrorException.Raise("not inline HTML", "inweb/foundation-module/Chapter 5/Markdown.w", 645);
         md!.Details = l ? 1 : 0;
     }
 
@@ -498,7 +498,7 @@ public sealed partial class Markdown
 
     public static void SetAddProtocolState(MarkdownItem? md, bool l)
     {
-        if (!IsAutolink(md)) InternalErrorException.Raise("not an autolink");
+        if (!IsAutolink(md)) InternalErrorException.Raise("not an autolink", "inweb/foundation-module/Chapter 5/Markdown.w", 676);
         md!.Details = l ? 1 : 0;
     }
 
@@ -506,7 +506,7 @@ public sealed partial class Markdown
 
     public static void SetTickState(MarkdownItem? md, bool l)
     {
-        if (md is not { Type: Mit.Tickbox }) InternalErrorException.Raise("not a tickbox");
+        if (md is not { Type: Mit.Tickbox }) InternalErrorException.Raise("not a tickbox", "inweb/foundation-module/Chapter 5/Markdown.w", 690);
         md!.Details = l ? 1 : 0;
     }
 
@@ -514,8 +514,8 @@ public sealed partial class Markdown
 
     public static void SetBacktickCount(MarkdownItem? md, int l)
     {
-        if (md is not { Type: Mit.Code }) InternalErrorException.Raise("not a code item");
-        if (l < 0) InternalErrorException.Raise("bad backtick count");
+        if (md is not { Type: Mit.Code }) InternalErrorException.Raise("not a code item", "inweb/foundation-module/Chapter 5/Markdown.w", 705);
+        if (l < 0) InternalErrorException.Raise("bad backtick count", "inweb/foundation-module/Chapter 5/Markdown.w", 706);
         md!.Details = l;
     }
 
@@ -537,12 +537,12 @@ public sealed partial class Markdown
     {
         if (md.Type == Mit.OrderedListItem)
         {
-            if (l < 0) InternalErrorException.Raise("bad list item number");
+            if (l < 0) InternalErrorException.Raise("bad list item number", "inweb/foundation-module/Chapter 5/Markdown.w", 732);
             md.Details = f == ')' ? l : -1 - l;
         }
         if (md.Type == Mit.UnorderedListItem)
         {
-            if (l != 0) InternalErrorException.Raise("inappropriate list item number");
+            if (l != 0) InternalErrorException.Raise("inappropriate list item number", "inweb/foundation-module/Chapter 5/Markdown.w", 737);
             md.Details = (int)f;
         }
         if (md.Type == Mit.FootnoteBody) md.Details = l;
@@ -552,8 +552,8 @@ public sealed partial class Markdown
 
     public static void SetAlertType(MarkdownItem? md, int l)
     {
-        if (md is not { Type: Mit.Alert }) InternalErrorException.Raise("not an alert");
-        if (l < 1) InternalErrorException.Raise("bad alert");
+        if (md is not { Type: Mit.Alert }) InternalErrorException.Raise("not an alert", "inweb/foundation-module/Chapter 5/Markdown.w", 760);
+        if (l < 1) InternalErrorException.Raise("bad alert", "inweb/foundation-module/Chapter 5/Markdown.w", 761);
         md!.Details = l;
     }
 

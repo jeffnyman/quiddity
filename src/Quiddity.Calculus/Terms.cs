@@ -65,7 +65,7 @@ public static class Terms
     public static PcalcTerm NewVariable(CalculusModule m, int v)
     {
         var pt = Blank();
-        if (v < 0 || v >= 26) m.Foundation.Errors.InternalError("bad variable term created");
+        if (v < 0 || v >= 26) m.Foundation.Errors.InternalError("bad variable term created", "services/calculus-module/Chapter 4/Terms.w", 67);
         pt.Variable = v;
         return pt;
     }
@@ -79,7 +79,7 @@ public static class Terms
 
     public static PcalcTerm NewFunction(CalculusModule m, BinaryPredicate? bp, PcalcTerm ptof, int t)
     {
-        if (t < 0 || t >= Atoms.MaxAtomArity) m.Foundation.Errors.InternalError("term out of range");
+        if (t < 0 || t >= Atoms.MaxAtomArity) m.Foundation.Errors.InternalError("term out of range", "services/calculus-module/Chapter 4/Terms.w", 79);
         var pt = Blank();
         var pf = new PcalcFunc { Bp = bp, FnOf = ptof, FromTerm = t };
         pt.Function = pf;
@@ -155,7 +155,7 @@ public static class Terms
         {
             var bp = pt.Function.Bp;
             var fn = BinaryPredicates.GetTermAsFnOfOther(bp, 1 - pt.Function.FromTerm);
-            if (fn is null) f.Errors.InternalError("function of non-functional predicate");
+            if (fn is null) f.Errors.InternalError("function of non-functional predicate", "services/calculus-module/Chapter 4/Terms.w", 214);
             Schemas.WriteApplied(m, output, fn, new PcalcTermBox(pt.Function.FnOf));
         }
         else if (pt.Variable >= 0)

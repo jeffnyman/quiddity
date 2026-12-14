@@ -156,7 +156,7 @@ public static partial class MajorNodes
         else
         {
             cm.Foundation.Log("$T\n", p);
-            InternalErrorException.Raise("passed through major node of unexpected type");
+            InternalErrorException.Raise("passed through major node of unexpected type", "inform7/assertions-module/Chapter 2/Passes through Major Nodes.w", 155);
         }
     }
 
@@ -182,7 +182,7 @@ public static partial class MajorNodes
             }
             else
             {
-                if (p.Down is null) InternalErrorException.Raise("sentence misclassified");
+                if (p.Down is null) InternalErrorException.Raise("sentence misclassified", "inform7/assertions-module/Chapter 2/Passes through Major Nodes.w", 183);
                 StandardProblems.NodalCheck(cm.Problems, tree, p.Down, Diagrams.VerbNt, SourceFile, 184);
                 cm.Knowledge.PrevailingMood = Annotations.ReadInt(p.Down, cm.Linguistics.Annot.VerbalCertaintyAnnot);
                 if (cm.Linguistics.Annot.SpecialMeaning.Get(p.Down) is not null)

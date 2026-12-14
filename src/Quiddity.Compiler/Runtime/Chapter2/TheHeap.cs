@@ -51,7 +51,7 @@ public static partial class TheHeap
     public static HeapAllocation? MakeAllocation(CompilerModule cm, Kind? K, int multiplier, int stackOffset)
     {
         if (!KindsBehaviour.UsesBlockValues(cm.Kinds, K))
-            InternalErrorException.Raise("unable to allocate heap storage for this kind of value");
+            InternalErrorException.Raise("unable to allocate heap storage for this kind of value", "inform7/runtime-module/Chapter 2/The Heap.w", 72);
 
         var estimate = 2 + KindsBehaviour.GetShortBlockSize(K);
         if (KindsBehaviour.GetFlexibleLongBlockSize(K) > 0)

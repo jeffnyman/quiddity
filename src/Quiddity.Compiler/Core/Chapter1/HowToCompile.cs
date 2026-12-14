@@ -313,7 +313,7 @@ public static partial class Sequence
         {
             f.Log("offending task was: ");
             WriteTask(cm, f.DebugLog, t);
-            InternalErrorException.Raise("too late to schedule further compilation tasks");
+            InternalErrorException.Raise("too late to schedule further compilation tasks", "inform7/core-module/Chapter 1/How To Compile.w", 429);
         }
         if (f.DebuggingLog.AspectSwitchedOn(CoreModule.TaskQueueDa))
         {
@@ -365,7 +365,7 @@ public static partial class Sequence
             if (t is not null)
             {
                 WriteFrom(cm, cm.Foundation.DebugLog, t);
-                InternalErrorException.Raise("there are compilation tasks never reached");
+                InternalErrorException.Raise("there are compilation tasks never reached", "inform7/core-module/Chapter 1/How To Compile.w", 481);
             }
         }
     }

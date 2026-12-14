@@ -115,7 +115,7 @@ public static class I6TargetConstants
                 if (InterValuePairs.IsSymbolic(val))
                 {
                     var A = InterValuePairs.ToSymbolAt(val, P!);
-                    if (A is null) InternalErrorException.Raise("bad aliased symbol");
+                    if (A is null) InternalErrorException.Raise("bad aliased symbol", "inter/final-module/Chapter 4/Inform 6 Constants.w", 150);
                     var S = InterSymbol.Trans(A);
                     if (A == RunningPipelines.GetSymbol(step, RunningPipelines.VerbDirectiveMetaRpsym)) f.WriteTo(OUT, "meta");
                     else if (A == RunningPipelines.GetSymbol(step, RunningPipelines.VerbDirectiveDividerRpsym)) f.WriteTo(OUT, "\n\t*");

@@ -370,7 +370,7 @@ public static partial class Rules
 
     public static void CopyActorTestFlags(CompilerModule cm, Rule? rTo, Rule? rFrom)
     {
-        if ((rFrom is null) || (rTo is null)) InternalErrorException.Raise("improper catf");
+        if ((rFrom is null) || (rTo is null)) InternalErrorException.Raise("improper catf", "inform7/assertions-module/Chapter 6/Rules.w", 480);
 
         IdRuntimeContextData? rcdFrom = null;
         if (rFrom!.DefnAsI7Source is not null) rcdFrom = RuntimeContextData.Of(cm, rFrom.DefnAsI7Source);
@@ -418,8 +418,8 @@ public static partial class Rules
 
     public static void SetResponse(CompilerModule cm, Rule? R, int code, ResponseMessage? resp)
     {
-        if (R is null) InternalErrorException.Raise("null rule defines response");
-        if ((code < 0) || (code >= 26)) InternalErrorException.Raise("response out of range");
+        if (R is null) InternalErrorException.Raise("null rule defines response", "inform7/assertions-module/Chapter 6/Rules.w", 542);
+        if ((code < 0) || (code >= 26)) InternalErrorException.Raise("response out of range", "inform7/assertions-module/Chapter 6/Rules.w", 543);
         R!.Responses[code].Message = resp;
     }
 
@@ -432,8 +432,8 @@ public static partial class Rules
 
     public static void NowRuleNeedsResponse(CompilerModule cm, Rule? R, int code, Wording W)
     {
-        if (R is null) InternalErrorException.Raise("null rule uses response");
-        if ((code < 0) || (code >= 26)) InternalErrorException.Raise("response out of range");
+        if (R is null) InternalErrorException.Raise("null rule uses response", "inform7/assertions-module/Chapter 6/Rules.w", 558);
+        if ((code < 0) || (code >= 26)) InternalErrorException.Raise("response out of range", "inform7/assertions-module/Chapter 6/Rules.w", 559);
         R!.Responses[code].Used = cm.Syntax.CurrentSentence;
         if (Wordings.Nonempty(W)) R.Responses[code].Content = W;
     }

@@ -78,7 +78,7 @@ public static partial class CGLines
 
     public static CgLine? New(CompilerModule cm, Wording W, ActionName? ac, CgToken? tokenList, int reversed, int pluralised)
     {
-        if (tokenList is null) InternalErrorException.Raise("no token list for CGL");
+        if (tokenList is null) InternalErrorException.Raise("no token list for CGL", "inform7/if-module/Chapter 5/Command Grammar Lines.w", 49);
         var cgl = cm.Foundation.Memory.Create<CgLine>();
         cgl.NextLine = null;
         cgl.SortedNextLine = null;
@@ -115,7 +115,7 @@ public static partial class CGLines
 
     public static void ListAdd(CompilerModule cm, CommandGrammar? cg, CgLine? newGl)
     {
-        if (cg!.SortedFirstLine is not null) InternalErrorException.Raise("too late to add lines to CG");
+        if (cg!.SortedFirstLine is not null) InternalErrorException.Raise("too late to add lines to CG", "inform7/if-module/Chapter 5/Command Grammar Lines.w", 113);
         newGl!.NextLine = null;
         if (cg.FirstLine is null)
         {
@@ -131,7 +131,7 @@ public static partial class CGLines
 
     public static void ListRemove(CompilerModule cm, CommandGrammar? cg, ActionName? find)
     {
-        if (cg!.SortedFirstLine is not null) InternalErrorException.Raise("too late to remove lines from CG");
+        if (cg!.SortedFirstLine is not null) InternalErrorException.Raise("too late to remove lines from CG", "inform7/if-module/Chapter 5/Command Grammar Lines.w", 128);
         CgLine? prev = null, posn = cg.FirstLine;
         while (posn is not null)
         {
@@ -321,7 +321,7 @@ public static partial class CGLines
                 var spec = CGTokens.Determine(cm, cgt, depth);
                 var score = CGTokens.ScoreBonus(cm, cgt);
                 if (score < 0 || score >= IFModule.CglScoreTokenRange)
-                    InternalErrorException.Raise("token score out of range");
+                    InternalErrorException.Raise("token score out of range", "inform7/if-module/Chapter 5/Command Grammar Lines.w", 487);
                 f.LogIf(IFModule.GrammarConstructionDa, "token %d/%d: <%W> --> $P (score %d)\n",
                     pos + 1, lineLength, CGTokens.Text(cm, cgt), spec, score);
                 if (spec is not null)
@@ -431,7 +431,7 @@ public static partial class CGLines
                 var K = CGTokens.VerifyAndFindKind(cm, token, codeMode, consultMode);
                 if (K is not null)
                 {
-                    if (tokenValues == 2) InternalErrorException.Raise("too many value-producing tokens");
+                    if (tokenValues == 2) InternalErrorException.Raise("too many value-producing tokens", "inform7/if-module/Chapter 5/Command Grammar Lines.w", 579);
                     tokenValueKinds[tokenValues++] = K;
                 }
             }
@@ -488,12 +488,12 @@ public static partial class CGLines
     public static int CgLineMustPrecede(CompilerModule cm, CommandGrammar? cg, CgLine? L1, CgLine? L2)
     {
         if (L1 is null || L2 is null)
-            InternalErrorException.Raise("tried to sort null CGLs");
+            InternalErrorException.Raise("tried to sort null CGLs", "inform7/if-module/Chapter 5/Command Grammar Lines.w", 675);
         if (L1!.LexemeCount == -1 || L2!.LexemeCount == -1)
-            InternalErrorException.Raise("tried to sort unslashed CGLs");
+            InternalErrorException.Raise("tried to sort unslashed CGLs", "inform7/if-module/Chapter 5/Command Grammar Lines.w", 677);
         if (L1.GeneralSortBonus == IFModule.UncalculatedBonus ||
             L2!.GeneralSortBonus == IFModule.UncalculatedBonus)
-            InternalErrorException.Raise("tried to sort uncalculated CGLs");
+            InternalErrorException.Raise("tried to sort uncalculated CGLs", "inform7/if-module/Chapter 5/Command Grammar Lines.w", 680);
         if (L1 == L2) return 0;
         if (L1.UnderstandingSortBonus > L2!.UnderstandingSortBonus) return 1;
         if (L1.UnderstandingSortBonus < L2.UnderstandingSortBonus) return 0;

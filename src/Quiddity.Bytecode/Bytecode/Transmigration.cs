@@ -48,12 +48,12 @@ public static class Transmigration
         InterTreeNode? prims = null;
         foreach (var F in InterTree.Children(destination.PackageHead.Tree.RootNode))
             if (Inode.Is(F, InterInstruction.PrimitiveIst)) prims = F;
-        if (prims is null) InternalErrorException.Raise("destination has no primitives");
+        if (prims is null) InternalErrorException.Raise("destination has no primitives", "inter/bytecode-module/Chapter 2/Transmigration.w", 87);
         det.PrimitivesPoint = InterBookmark.AfterThisNode(prims);
         InterTreeNode? ptypes = null;
         foreach (var F in InterTree.Children(destination.PackageHead.Tree.RootNode))
             if (Inode.Is(F, InterInstruction.PackagetypeIst)) ptypes = F;
-        if (ptypes is null) InternalErrorException.Raise("destination has no package types");
+        if (ptypes is null) InternalErrorException.Raise("destination has no package types", "inter/bytecode-module/Chapter 2/Transmigration.w", 93);
         det.PtypesPoint = InterBookmark.AfterThisNode(ptypes);
 
         Comment(det.DeletionPoint, InterPackage.Baseline(migrant), Str.Literal("Transmigration removed"), InterPackage.Name(migrant));
@@ -71,9 +71,9 @@ public static class Transmigration
         PackageInstruction.SetNameSymbol(migrant, NS);
 
         if (InterPackage.Container(migrant.PackageHead) != destination)
-            InternalErrorException.Raise("transmigration did not take the migrant to the right place");
+            InternalErrorException.Raise("transmigration did not take the migrant to the right place", "inter/bytecode-module/Chapter 2/Transmigration.w", 134);
         var S = PackageInstruction.NameSymbol(migrant);
-        if (NS != S) InternalErrorException.Raise("transmigration of head node and symbol failed");
+        if (NS != S) InternalErrorException.Raise("transmigration of head node and symbol failed", "inter/bytecode-module/Chapter 2/Transmigration.w", 136);
 
         InterTree.Traverse(det.DestinationTree, CorrectMigrant, det, migrant, 0);
         if (tidyOrigin)
@@ -172,7 +172,7 @@ public static class Transmigration
         {
             var pack = PackageInstruction.AtThisHead(P)!;
             if (InterPackage.IsALinkagePackage(pack))
-                InternalErrorException.Raise("tried to transmigrate /main, /main/connectors or /");
+                InternalErrorException.Raise("tried to transmigrate /main, /main/connectors or /", "inter/bytecode-module/Chapter 2/Transmigration.w", 297);
 
             var originalPtype = PackageInstruction.GetTypeOf(det.OriginTree, P)!;
             var equivalentPtype = KnownEquivalent(originalPtype);
@@ -199,7 +199,7 @@ public static class Transmigration
             PackageInstruction.SetType(det.DestinationTree, P, equivalentPtype);
 
             var T = InterPackage.Scope(pack);
-            if (T is null) InternalErrorException.Raise("package with no symbols");
+            if (T is null) InternalErrorException.Raise("package with no symbols", "inter/bytecode-module/Chapter 2/Transmigration.w", 336);
             foreach (var S in InterSymbolsTable.Symbols(T))
             {
                 if (!Wiring.IsWired(S)) continue;

@@ -27,7 +27,7 @@ public static partial class EmitCode
     public static void Comment(CompilerModule cm, TextStream? text)
     {
         if (ImperativeFunctions.AFunctionIsBeingCompiled(cm) == 0)
-            InternalErrorException.Raise("code comment emitted outside function");
+            InternalErrorException.Raise("code comment emitted outside function", "inform7/runtime-module/Chapter 2/Emit Code.w", 69);
         Produce.Guard(cm.Bytecode, CommentInstruction.New(At(cm), text, null, (uint)Level(cm)));
     }
 

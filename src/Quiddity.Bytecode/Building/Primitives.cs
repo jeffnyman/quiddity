@@ -255,8 +255,8 @@ public static class Primitives
     {
         for (uint i = 0; i < table.Length; i++)
         {
-            if (i >= MaxBips) InternalErrorException.Raise("MAX_BIPS set too low");
-            if (table[i].Bip != i + 1) InternalErrorException.Raise("primitives table disordered");
+            if (i >= MaxBips) InternalErrorException.Raise("MAX_BIPS set too low", "inter/building-module/Chapter 1/Inter Primitives.w", 275);
+            if (table[i].Bip != i + 1) InternalErrorException.Raise("primitives table disordered", "inter/building-module/Chapter 1/Inter Primitives.w", 277);
             ParseSignature(table[i]);
         }
         return table;
@@ -286,12 +286,12 @@ public static class Primitives
                     if (Str.Eq(term, Str.Literal("ref"))) category = RefPrimCat;
                     if (Str.Eq(term, Str.Literal("lab"))) category = LabPrimCat;
                     if (Str.Eq(term, Str.Literal("code"))) category = CodePrimCat;
-                    if (category == -1) InternalErrorException.Raise("unknown term category in primitive");
+                    if (category == -1) InternalErrorException.Raise("unknown term category in primitive", "inter/building-module/Chapter 1/Inter Primitives.w", 313);
                     if (beforeArrow)
                     {
                         if (category != -2)
                         {
-                            if (inputs >= 8) InternalErrorException.Raise("too many terms in primitive");
+                            if (inputs >= 8) InternalErrorException.Raise("too many terms in primitive", "inter/building-module/Chapter 1/Inter Primitives.w", 316);
                             prim.TermCategories[inputs] = category;
                             inputs++;
                         }
@@ -299,7 +299,7 @@ public static class Primitives
                     else
                     {
                         if (category != -2 && category != ValPrimCat)
-                            InternalErrorException.Raise("bad term after -> in primitive");
+                            InternalErrorException.Raise("bad term after -> in primitive", "inter/building-module/Chapter 1/Inter Primitives.w", 322);
                         outputs++;
                     }
                 }
@@ -312,7 +312,7 @@ public static class Primitives
             p++;
         }
         if (outputs > 1 || (preVoid && inputs > 0))
-            InternalErrorException.Raise("malformed signature in primitive");
+            InternalErrorException.Raise("malformed signature in primitive", "inter/building-module/Chapter 1/Inter Primitives.w", 334);
         prim.TermCount = inputs;
         prim.TakesCodeBlocks = false;
         for (var t = 0; t < inputs; t++)
@@ -362,7 +362,7 @@ public static class Primitives
             case 4: return Indirect4Bip;
             case 5: return Indirect5Bip;
             case 6: return Indirect6Bip;
-            default: InternalErrorException.Raise("indirect function call with too many arguments"); break;
+            default: InternalErrorException.Raise("indirect function call with too many arguments", "inter/building-module/Chapter 1/Inter Primitives.w", 398); break;
         }
         return 0;
     }
@@ -378,7 +378,7 @@ public static class Primitives
             case 4: return Indirect4vBip;
             case 5: return Indirect5vBip;
             case 6: return Indirect6vBip;
-            default: InternalErrorException.Raise("indirectv function call with too many arguments"); break;
+            default: InternalErrorException.Raise("indirectv function call with too many arguments", "inter/building-module/Chapter 1/Inter Primitives.w", 412); break;
         }
         return 0;
     }
@@ -391,7 +391,7 @@ public static class Primitives
             case 3: return Message1Bip;
             case 4: return Message2Bip;
             case 5: return Message3Bip;
-            default: InternalErrorException.Raise("message call must have arity 2 to 5"); break;
+            default: InternalErrorException.Raise("message call must have arity 2 to 5", "inter/building-module/Chapter 1/Inter Primitives.w", 423); break;
         }
         return 0;
     }
@@ -412,7 +412,7 @@ public static class Primitives
 
     public static int TermCategory(uint bip, int i)
     {
-        if (i < 0 || i >= 8) InternalErrorException.Raise("term out of range");
+        if (i < 0 || i >= 8) InternalErrorException.Raise("term out of range", "inter/building-module/Chapter 1/Inter Primitives.w", 473);
         if (bip >= LowestXbipValue) return ValPrimCat;
         return StandardInform7Primitives[bip - 1].TermCategories[i];
     }
@@ -456,9 +456,9 @@ public static class Primitives
         Produce.Guard(I.Module, TextualInter.ParseSingleLine(primCommand, null!, IBM));
         var S = TextualInter.FindGlobalSymbol(IBM, null, prim.Name, InterInstruction.PrimitiveIst, out var E);
         var bip = ToBip(I, S);
-        if (bip == 0) InternalErrorException.Raise("missing bip");
-        if (bip != prim.Bip) InternalErrorException.Raise("wrong BIP");
-        if (bip >= MaxBips) InternalErrorException.Raise("unsafely high bip");
+        if (bip == 0) InternalErrorException.Raise("missing bip", "inter/building-module/Chapter 1/Inter Primitives.w", 541);
+        if (bip != prim.Bip) InternalErrorException.Raise("wrong BIP", "inter/building-module/Chapter 1/Inter Primitives.w", 542);
+        if (bip >= MaxBips) InternalErrorException.Raise("unsafely high bip", "inter/building-module/Chapter 1/Inter Primitives.w", 543);
         I.Site.PrimitivesByBip[bip] = S;
         Produce.Guard(I.Module, E);
         return S;
@@ -476,13 +476,13 @@ public static class Primitives
 
     public static InterSymbol FromBip(InterTree? I, uint bip)
     {
-        if (I is null) InternalErrorException.Raise("no tree");
-        if (bip < 1 || bip >= MaxBips) InternalErrorException.Raise("bip out of range");
+        if (I is null) InternalErrorException.Raise("no tree", "inter/building-module/Chapter 1/Inter Primitives.w", 568);
+        if (bip < 1 || bip >= MaxBips) InternalErrorException.Raise("bip out of range", "inter/building-module/Chapter 1/Inter Primitives.w", 569);
         var prim = I!.Site.PrimitivesByBip[bip];
         if (prim is null)
         {
             I.Module.Foundation.WriteTo(I.Module.Foundation.StdErr, "BIP = %d\n", (int)bip);
-            InternalErrorException.Raise("undefined primitive");
+            InternalErrorException.Raise("undefined primitive", "inter/building-module/Chapter 1/Inter Primitives.w", 573);
         }
         return prim!;
     }

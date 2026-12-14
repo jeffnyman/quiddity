@@ -249,11 +249,11 @@ public static class Headings
     {
         var f = s.Foundation;
         if (pn is null || Wordings.Empty(Node.GetText(pn)))
-            InternalErrorException.Raise("heading at textless node");
+            InternalErrorException.Raise("heading at textless node", "inbuild/supervisor-module/Chapter 6/Headings.w", 251);
         if (Node.GetType(pn) != NodeType.HeadingNt)
-            InternalErrorException.Raise("declared a non-HEADING node as heading");
+            InternalErrorException.Raise("declared a non-HEADING node as heading", "inbuild/supervisor-module/Chapter 6/Headings.w", 253);
         var level = Annotations.ReadInt(pn!, Annotations.HeadingLevelAnnot);
-        if (level < 0 || level >= NoHeadingLevels) InternalErrorException.Raise("impossible level");
+        if (level < 0 || level >= NoHeadingLevels) InternalErrorException.Raise("impossible level", "inbuild/supervisor-module/Chapter 6/Headings.w", 255);
 
         var h = New(s, T, pn, level, s.Words.Wordings.Location(Node.GetText(pn)));
         s.EmbodyingHeading.Set(pn!, h);
@@ -425,7 +425,7 @@ public static class Headings
     {
         var HT = HeadingsOf(T);
         VerifyHeadingTreeR(s, T, HT.HeadingRoot, HT.HeadingRoot, -1);
-        if (HT.Damaged) InternalErrorException.Raise("heading tree failed to verify");
+        if (HT.Damaged) InternalErrorException.Raise("heading tree failed to verify", "inbuild/supervisor-module/Chapter 6/Headings.w", 589);
     }
 
     public static void VerifyHeadingTreeR(SupervisorModule s, ParseNodeTree T, Heading root, Heading? h, int depth)
@@ -450,7 +450,7 @@ public static class Headings
         foreach (var h in s.Foundation.Memory.LoopBackwardsOver<Heading>())
             if (sl.FileOfOrigin == h.StartLocation.FileOfOrigin && sl.LineNumber >= h.StartLocation.LineNumber)
                 return h;
-        InternalErrorException.Raise("unable to determine the heading level of source material");
+        InternalErrorException.Raise("unable to determine the heading level of source material", "inbuild/supervisor-module/Chapter 6/Headings.w", 624);
         return null;
     }
 
@@ -594,7 +594,7 @@ public static class Headings
         s.Foundation.LogIf(s.HeadingsDA, "Excision under $H\n", h);
         var hpn = h.SentenceDeclaring;
         if (h.SentenceDeclaring is null)
-            InternalErrorException.Raise("stipulations on a non-sentence heading");
+            InternalErrorException.Raise("stipulations on a non-sentence heading", "inbuild/supervisor-module/Chapter 6/Headings.w", 760);
 
         if (Wordings.Nonempty(h.InPlaceOfText))
         {

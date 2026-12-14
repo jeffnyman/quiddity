@@ -49,9 +49,9 @@ public static class Kinds
     /// <summary>A construction with arity 0, cached with the constructor.</summary>
     public static Kind BaseConstruction(KindsModule m, KindConstructor? con)
     {
-        if (con is null) InternalErrorException.Raise("impossible construction");
+        if (con is null) InternalErrorException.Raise("impossible construction", "services/kinds-module/Chapter 2/Kinds.w", 82);
         if (con == m.ConKindVariable || con == m.ConIntermediate)
-            InternalErrorException.Raise("forbidden construction");
+            InternalErrorException.Raise("forbidden construction", "services/kinds-module/Chapter 2/Kinds.w", 84);
         switch (KindConstructors.Arity(con))
         {
             case 1:
@@ -71,7 +71,7 @@ public static class Kinds
     /// <summary>A construction for the intermediate result of a calculation, never cached.</summary>
     public static Kind IntermediateConstruction(KindsModule m, UnitSequence? ik)
     {
-        if (ik is null) InternalErrorException.Raise("made unknown as Kinds__intermediate_construction");
+        if (ik is null) InternalErrorException.Raise("made unknown as Kinds__intermediate_construction", "services/kinds-module/Chapter 2/Kinds.w", 112);
         var k = NewRaw();
         k.Construct = m.ConIntermediate!;
         k.IntermediateResult = ik!.Copy();
@@ -82,7 +82,7 @@ public static class Kinds
     /// <summary>A formal variable: a placeholder for the kind stored in variable <paramref name="n"/>.</summary>
     public static Kind VarConstruction(KindsModule m, int n, Kind? declaration)
     {
-        if (n == 0 || n > Latticework.MaxKindVariables) InternalErrorException.Raise("bad kind variable");
+        if (n == 0 || n > Latticework.MaxKindVariables) InternalErrorException.Raise("bad kind variable", "services/kinds-module/Chapter 2/Kinds.w", 127);
         var k = NewRaw();
         k.Construct = m.ConKindVariable!;
         k.KindVariableNumber = n;
@@ -92,7 +92,7 @@ public static class Kinds
 
     public static Kind UnaryCon(KindsModule m, KindConstructor con, Kind? x)
     {
-        if (KindConstructors.Arity(con) != 1) InternalErrorException.Raise("bad unary construction");
+        if (KindConstructors.Arity(con) != 1) InternalErrorException.Raise("bad unary construction", "services/kinds-module/Chapter 2/Kinds.w", 151);
         var k = NewRaw();
         k.Construct = con;
         k.KcArgs[0] = x;
@@ -102,7 +102,7 @@ public static class Kinds
 
     public static Kind BinaryCon(KindsModule m, KindConstructor con, Kind? x, Kind? y)
     {
-        if (KindConstructors.Arity(con) != 2) InternalErrorException.Raise("bad binary construction");
+        if (KindConstructors.Arity(con) != 2) InternalErrorException.Raise("bad binary construction", "services/kinds-module/Chapter 2/Kinds.w", 160);
         var k = NewRaw();
         k.Construct = con;
         k.KcArgs[0] = x;
@@ -110,8 +110,8 @@ public static class Kinds
         m.NoConstructedKindsCreated++;
         if (con == m.ConPhrase)
         {
-            if (x is null || y is null) InternalErrorException.Raise("bad function kind");
-            if (y!.Construct == m.ConTupleEntry) InternalErrorException.Raise("bizarre");
+            if (x is null || y is null) InternalErrorException.Raise("bad function kind", "services/kinds-module/Chapter 2/Kinds.w", 165);
+            if (y!.Construct == m.ConTupleEntry) InternalErrorException.Raise("bizarre", "services/kinds-module/Chapter 2/Kinds.w", 166);
         }
         return k;
     }
@@ -380,7 +380,7 @@ public static class Kinds
         if (sub is null)
         {
             m.Foundation.Log("Tried to set kind to %u\n", super);
-            InternalErrorException.Raise("Tried to set the kind of a null kind");
+            InternalErrorException.Raise("Tried to set the kind of a null kind", "services/kinds-module/Chapter 2/Kinds.w", 501);
         }
         if (m.HierarchyVetoMoveKindsCallback is not null && m.HierarchyVetoMoveKindsCallback(sub!, super)) return;
         var existing = Latticework.Super(m, sub);
@@ -490,7 +490,7 @@ public static class Kinds
             case SometimesMatch: m.Foundation.LogIf(m.KindCheckingDA, " Sometimes)\n"); return SometimesMatch;
         }
 
-        InternalErrorException.Raise("bad return value from Kinds__compatible");
+        InternalErrorException.Raise("bad return value from Kinds__compatible", "services/kinds-module/Chapter 2/Kinds.w", 644);
         return NeverMatch;
     }
 }

@@ -120,7 +120,7 @@ public static partial class EmitArrays
         var stack = cm.Runtime.EmissionArrayStack;
         if (stack is not null)
             return stack.Count > 0 ? stack.Pop() : null;
-        InternalErrorException.Raise("no array stack");
+        InternalErrorException.Raise("no array stack", "inform7/runtime-module/Chapter 2/Emit Arrays.w", 182);
         return null;
     }
 
@@ -136,7 +136,7 @@ public static partial class EmitArrays
     public static void EntryInner(CompilerModule cm, InterPair val)
     {
         var currentA = Current(cm);
-        if (currentA is null) { InternalErrorException.Raise("no nascent array"); return; }
+        if (currentA is null) { InternalErrorException.Raise("no nascent array", "inform7/runtime-module/Chapter 2/Emit Arrays.w", 202); return; }
         var N = currentA.SpaceUsed;
         if (N >= currentA.Capacity)
         {
@@ -153,7 +153,7 @@ public static partial class EmitArrays
     public static void EndInner(CompilerModule cm)
     {
         var currentA = Pull(cm);
-        if (currentA is null) { InternalErrorException.Raise("no nascent array"); return; }
+        if (currentA is null) { InternalErrorException.Raise("no nascent array", "inform7/runtime-module/Chapter 2/Emit Arrays.w", 225); return; }
         var conS = currentA.ArrayNameSymbol;
         var K = currentA.EntryKind;
         var CID = InterTypes.ToTid(InterBookmark.Scope(Emit.At(cm)), InterTypes.Unchecked());

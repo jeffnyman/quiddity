@@ -493,7 +493,7 @@ public static partial class LiteralPatterns
                             break;
                         }
                     default:
-                        InternalErrorException.Raise("unknown literal pattern token type");
+                        InternalErrorException.Raise("unknown literal pattern token type", "inform7/values-module/Chapter 3/Literal Patterns.w", 471);
                         break;
                 }
             }
@@ -932,7 +932,7 @@ public static partial class LiteralPatterns
                     ec++;
                     break;
                 default:
-                    InternalErrorException.Raise("unknown literal pattern token type");
+                    InternalErrorException.Raise("unknown literal pattern token type", "inform7/values-module/Chapter 3/Literal Patterns.w", 963);
                     break;
             }
         }
@@ -941,8 +941,8 @@ public static partial class LiteralPatterns
     public static void WriteVal(CompilerModule cm, TextStream? OUT, int range, int val, int @base, int lz)
     {
         var f = cm.Foundation;
-        if (val < 0) InternalErrorException.Raise("negative val");
-        if (@base < 2) InternalErrorException.Raise("impossible number base");
+        if (val < 0) InternalErrorException.Raise("negative val", "inform7/values-module/Chapter 3/Literal Patterns.w", 1013);
+        if (@base < 2) InternalErrorException.Raise("impossible number base", "inform7/values-module/Chapter 3/Literal Patterns.w", 1014);
         int d = 1, vc = 0;
         if (val == 0) vc = 1;
         while (d < val) { vc++; d = unchecked(d * @base); }
@@ -1828,7 +1828,7 @@ public static partial class LiteralPatterns
 
     public static void AddLiteralPattern(CompilerModule cm, Kind? K, LiteralPattern? lp)
     {
-        if (K is null) InternalErrorException.Raise("can't add LP to null kind");
+        if (K is null) InternalErrorException.Raise("can't add LP to null kind", "inform7/values-module/Chapter 3/Literal Patterns.w", 1890);
         K!.Construct.WaysToWriteLiterals =
             ListAdd(cm, (LiteralPattern?)K.Construct.WaysToWriteLiterals, lp,
                 KindsFloatingPoint.UsesFloatingPoint(cm.Kinds, lp!.KindSpecified) ? 1 : 0);

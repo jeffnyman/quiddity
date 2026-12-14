@@ -81,7 +81,7 @@ public static partial class VariableSubjects
 
     public static int TypecheckInitialValue(CompilerModule cm, NonlocalVariable? nlv, ParseNode? val, int modelCheckingStage)
     {
-        if (nlv is null) InternalErrorException.Raise("tried to initialise null variable");
+        if (nlv is null) InternalErrorException.Raise("tried to initialise null variable", "inform7/knowledge-module/Chapter 4/Variable Subjects.w", 106);
         var kindAsDeclared = NonlocalVariables.Kind(cm, nlv);
         var constantKind = Specifications.ToKind(cm, val);
         // Allow the empty list to be used as a list of any kind

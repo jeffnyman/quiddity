@@ -67,7 +67,7 @@ public static class FSM
 
     public static FiniteStateMachine NewMachine(FsmState? start)
     {
-        if (start is null) InternalErrorException.Raise("no state for fsm");
+        if (start is null) InternalErrorException.Raise("no state for fsm", "inweb/foundation-module/Chapter 4/Finite State Machines.w", 29);
         var fsm = new FiniteStateMachine { StartAt = start!, CurrentState = start! };
         Attach(start!, fsm);
         return fsm;
@@ -82,7 +82,7 @@ public static class FSM
 
     public static FsmState NewStateFrom(FoundationModule f, FsmState? existing)
     {
-        if (existing is null) InternalErrorException.Raise("no existing state");
+        if (existing is null) InternalErrorException.Raise("no existing state", "inweb/foundation-module/Chapter 4/Finite State Machines.w", 83);
         var state = NewState(f, null);
         state.FormedFrom = existing;
         state.Mnemonic = Str.New();
@@ -107,7 +107,7 @@ public static class FSM
         }
         else if (state.Owner != fsm)
         {
-            InternalErrorException.Raise("state in multiple machines");
+            InternalErrorException.Raise("state in multiple machines", "inweb/foundation-module/Chapter 4/Finite State Machines.w", 113);
         }
     }
 
@@ -115,11 +115,11 @@ public static class FSM
         bool firstCycleOnly, object? parameter, int len)
     {
         // Attach states to the machine.
-        if (to is null) InternalErrorException.Raise("no state for transition");
-        if (from is null) InternalErrorException.Raise("no state for transition");
+        if (to is null) InternalErrorException.Raise("no state for transition", "inweb/foundation-module/Chapter 4/Finite State Machines.w", 184);
+        if (from is null) InternalErrorException.Raise("no state for transition", "inweb/foundation-module/Chapter 4/Finite State Machines.w", 185);
         if (from!.Owner is not null) Attach(to!, from.Owner);
         else if (to!.Owner is not null) Attach(from, to.Owner);
-        else InternalErrorException.Raise("transition from loose state");
+        else InternalErrorException.Raise("transition from loose state", "inweb/foundation-module/Chapter 4/Finite State Machines.w", 188);
 
         // Replace any existing transition with these criteria.
         for (var trans = bank.FirstTrans; trans is not null; trans = trans.NextTrans)

@@ -210,7 +210,7 @@ public static partial class RTScenes
                 EmitCode.ValNumber(cm, 0);
                 EmitCode.Up(cm);
             }
-            else InternalErrorException.Raise("only ends 0 and 1 can be tied to a beat");
+            else InternalErrorException.Raise("only ends 0 and 1 can be tied to a beat", "inform7/runtime-module/Chapter 5/Scene Instances.w", 258);
             EmitCode.Code(cm);
             EmitCode.Down(cm);
             EmitCode.Inv(cm, Primitives.StoreBip);

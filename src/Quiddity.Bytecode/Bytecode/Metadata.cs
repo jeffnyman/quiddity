@@ -110,6 +110,6 @@ public static class Metadata
             InterPackage.WriteUrl(f.StdErr, pack);
             f.WriteTo(f.StdErr, "': %s\n", err);
         }
-        InternalErrorException.Raise(err);
+        InternalErrorException.Raise(err, "inter/bytecode-module/Chapter 3/Metadata.w", 135);
     }
 }

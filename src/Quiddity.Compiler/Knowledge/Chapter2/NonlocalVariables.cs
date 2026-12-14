@@ -71,7 +71,7 @@ public static partial class NonlocalVariables
 
     public static NonlocalVariable? New(CompilerModule cm, Wording W, Kind? K, SharedVariable? shv)
     {
-        if (K is null) InternalErrorException.Raise("created variable without kind");
+        if (K is null) InternalErrorException.Raise("created variable without kind", "inform7/knowledge-module/Chapter 2/Nonlocal Variables.w", 101);
         if (!KindsBehaviour.Definite(cm.Kinds, K))
         {
             if (Quiddity.Kinds.Kinds.GetConstruct(K) == cm.Kinds.ConPhrase)
@@ -183,7 +183,7 @@ public static partial class NonlocalVariables
 
     public static void SetKind(CompilerModule cm, NonlocalVariable? nlv, Kind? K)
     {
-        if (nlv is null) InternalErrorException.Raise("set kind for null variable");
+        if (nlv is null) InternalErrorException.Raise("set kind for null variable", "inform7/knowledge-module/Chapter 2/Nonlocal Variables.w", 284);
         nlv!.NlvKind = K;
     }
 
@@ -198,7 +198,7 @@ public static partial class NonlocalVariables
 
     public static void MakeConstant(CompilerModule cm, NonlocalVariable? nlv, int bib)
     {
-        if (nlv is null) InternalErrorException.Raise("no such var");
+        if (nlv is null) InternalErrorException.Raise("no such var", "inform7/knowledge-module/Chapter 2/Nonlocal Variables.w", 307);
         nlv!.ConstantAtRunTime = 1;
         nlv.VarIsBibliographic = bib;
         RTVariables.MakeInitialisable(cm, nlv);
@@ -206,7 +206,7 @@ public static partial class NonlocalVariables
 
     public static int IsConstant(CompilerModule cm, NonlocalVariable? nlv)
     {
-        if (nlv is null) InternalErrorException.Raise("no such var");
+        if (nlv is null) InternalErrorException.Raise("no such var", "inform7/knowledge-module/Chapter 2/Nonlocal Variables.w", 314);
         return nlv!.ConstantAtRunTime;
     }
 

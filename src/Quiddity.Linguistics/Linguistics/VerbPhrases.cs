@@ -375,10 +375,10 @@ public static class VerbPhrases
                     var vsave = m.PermittedVerb;
                     m.PermittedVerb = VerbUsages.GetVerb(m, vu);
                     if (preform.ParseNtAgainstWordRange(m.Nonterminals.NpAsObject, ow) == 0)
-                        InternalErrorException.Raise("np_as_object_NTM failed");
+                        InternalErrorException.Raise("np_as_object_NTM failed", "services/linguistics-module/Chapter 4/Verb Phrases.w", 513);
                     var oPn = (ParseNode?)m.Words.Nonterminals.MostRecentResultP;
                     if (preform.ParseNtAgainstWordRange(m.Nonterminals.NpAsSubject, sw) == 0)
-                        InternalErrorException.Raise("np_as_subject_NTM failed");
+                        InternalErrorException.Raise("np_as_subject_NTM failed", "services/linguistics-module/Chapter 4/Verb Phrases.w", 516);
                     var sPn = (ParseNode?)m.Words.Nonterminals.MostRecentResultP;
                     v.Next = sPn;
                     v.Next!.Next = oPn;

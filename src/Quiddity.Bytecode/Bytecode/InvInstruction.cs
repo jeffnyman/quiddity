@@ -280,6 +280,6 @@ public static class InvInstruction
             P.W.Instruction[MethodInvIfld] = PrimitiveInvmeth;
             P.W.Instruction[InvokeeInvIfld] = InterSymbolsTable.IdFromSymbol(I, null, prim);
         }
-        else InternalErrorException.Raise("wrote primitive to non-invocation");
+        else InternalErrorException.Raise("wrote primitive to non-invocation", "inter/bytecode-module/Chapter 5/The Inv Construct.w", 333);
     }
 }

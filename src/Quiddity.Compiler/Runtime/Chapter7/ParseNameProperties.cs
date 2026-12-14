@@ -744,7 +744,7 @@ public static partial class ParseName
                     GprMatchesPropertyValue(cm, K, prn);
                 }
             }
-            else InternalErrorException.Raise("Unable to recognise kind of value in parsing");
+            else InternalErrorException.Raise("Unable to recognise kind of value in parsing", "inform7/runtime-module/Chapter 7/Parse Name Properties.w", 1012);
             EmitCode.Code(cm);
             EmitCode.Down(cm);
             StoreSymbolFromIname(cm, kit.TryFromWnS, H(cm, KH.WnHl));

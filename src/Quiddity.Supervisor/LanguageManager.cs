@@ -35,7 +35,7 @@ public static class LanguageManager
     /// <summary>Languages live in the <c>Languages</c> subdirectory of a nest.</summary>
     public static Pathname PathWithinNest(InbuildNest? N)
     {
-        if (N is null) InternalErrorException.Raise("no nest");
+        if (N is null) InternalErrorException.Raise("no nest", "inbuild/supervisor-module/Chapter 4/Language Manager.w", 31);
         return Pathnames.Down(N!.Location, Str.Literal("Languages"));
     }
 

@@ -154,7 +154,7 @@ public static class NodeType
             if (metadata.Identity != t)
             {
                 m.Foundation.WriteTo(m.Foundation.StdErr, "unable to locate node type %08x\n", t);
-                InternalErrorException.Raise("node type metadata lookup incorrect");
+                InternalErrorException.Raise("node type metadata lookup incorrect", "services/syntax-module/Chapter 2/Node Types.w", 115);
             }
             return metadata;
         }
@@ -174,7 +174,7 @@ public static class NodeType
     public static void New(SyntaxModule m, uint identity, TextStream nodeTypeName, int minChildren,
         int maxChildren, int category, int nodeFlags)
     {
-        if (!IsEnumerated(m, identity)) InternalErrorException.Raise("set bad metadata");
+        if (!IsEnumerated(m, identity)) InternalErrorException.Raise("set bad metadata", "services/syntax-module/Chapter 2/Node Types.w", 146);
         m.NodeTypeMetadatas[identity - EnumeratedNtBase] = new NodeTypeMetadata
         {
             Identity = identity,

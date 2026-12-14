@@ -538,13 +538,13 @@ public static class Preprocessor
 
     public static TextStream ReadVariable(PreprocessorVariable? var)
     {
-        if (var is null) InternalErrorException.Raise("no such pp variable");
+        if (var is null) InternalErrorException.Raise("no such pp variable", "inweb/foundation-module/Chapter 4/Preprocessor.w", 514);
         return var!.Value;
     }
 
     public static void WriteVariable(PreprocessorVariable? var, TextStream? val)
     {
-        if (var is null) InternalErrorException.Raise("no such pp variable");
+        if (var is null) InternalErrorException.Raise("no such pp variable", "inweb/foundation-module/Chapter 4/Preprocessor.w", 518);
         var!.Value = Str.Duplicate(val);
     }
 
@@ -573,7 +573,7 @@ public static class Preprocessor
     /// <summary>Creates a variable in the given set unless it already exists there (an outer set does not count).</summary>
     public static PreprocessorVariable EnsureVariable(TextStream? name, PreprocessorVariableSet? inSet)
     {
-        if (inSet is null) InternalErrorException.Raise("variable without set");
+        if (inSet is null) InternalErrorException.Raise("variable without set", "inweb/foundation-module/Chapter 4/Preprocessor.w", 565);
         var var = FindVariableInOne(name, inSet);
         if (var is null)
         {

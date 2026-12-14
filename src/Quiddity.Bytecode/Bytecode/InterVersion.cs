@@ -12,7 +12,7 @@ public static class InterVersion
     public static SemanticVersionNumber Current()
     {
         var v = VersionNumbers.FromText(Str.Literal("8.0.0"));
-        if (VersionNumbers.IsNull(v)) InternalErrorException.Raise("malformed version number");
+        if (VersionNumbers.IsNull(v)) InternalErrorException.Raise("malformed version number", "inter/bytecode-module/Chapter 1/The Inter Version.w", 74);
         return v;
     }
 

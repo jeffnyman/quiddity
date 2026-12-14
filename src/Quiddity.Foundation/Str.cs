@@ -127,7 +127,7 @@ public static class Str
 
     public static int WidthBetween(StringPosition p1, StringPosition p2)
     {
-        if (!ReferenceEquals(p1.S, p2.S)) InternalErrorException.Raise("positions are in different strings");
+        if (!ReferenceEquals(p1.S, p2.S)) InternalErrorException.Raise("positions are in different strings", "inweb/foundation-module/Chapter 4/String Manipulation.w", 199);
         return p2.Index - p1.Index;
     }
 
@@ -155,10 +155,10 @@ public static class Str
     /// <summary>Writes a character at a position no later than the end; writing 0 truncates there.</summary>
     public static void Put(StringPosition p, uint c)
     {
-        if (p.Index < 0) InternalErrorException.Raise("wrote before start of string");
-        if (p.S is null) InternalErrorException.Raise("wrote to null stream");
+        if (p.Index < 0) InternalErrorException.Raise("wrote before start of string", "inweb/foundation-module/Chapter 4/String Manipulation.w", 246);
+        if (p.S is null) InternalErrorException.Raise("wrote to null stream", "inweb/foundation-module/Chapter 4/String Manipulation.w", 247);
         var ext = Len(p.S);
-        if (p.Index > ext) InternalErrorException.Raise("wrote beyond end of string");
+        if (p.Index > ext) InternalErrorException.Raise("wrote beyond end of string", "inweb/foundation-module/Chapter 4/String Manipulation.w", 249);
         if (p.Index == ext)
         {
             if (c != 0) Streams.PutC(c, p.S);
@@ -497,7 +497,7 @@ public static class Str
 
     public static void Substr(TextStream? output, StringPosition from, StringPosition to)
     {
-        if (!ReferenceEquals(from.S, to.S)) InternalErrorException.Raise("substr on two different strings");
+        if (!ReferenceEquals(from.S, to.S)) InternalErrorException.Raise("substr on two different strings", "inweb/foundation-module/Chapter 4/String Manipulation.w", 623);
         for (var i = from.Index; i < to.Index; i++) Streams.PutC(GetAt(from.S, i), output);
     }
 
