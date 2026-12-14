@@ -157,7 +157,10 @@ public static class CompilerHooks
             var work = E.AsCopy.Edition.Work;
             return new IndexedExtension(SupervisorExtensions.IsStandard(E),
                 OUT => Works.BeginExtensionLink(cm.Foundation, OUT, work, null),
-                OUT => Works.EndExtensionLink(cm.Foundation, OUT, work));
+                OUT => Works.EndExtensionLink(cm.Foundation, OUT, work))
+            {
+                BuiltIn = Nests.GetTag(Copies.Origin(E.AsCopy)) == Nests.InternalNestTag,
+            };
         };
         index.RunStage = step => RunIndexStage(cm, step);
     }
@@ -199,6 +202,8 @@ public static class CompilerHooks
                 ExtensionWebsite.Update(project);
             if ((req & IndexStage.EpsMapRequiredBit) != 0)
                 Indexing.GenerateEpsMap(session, Task.EpsmapFile(cm), null);
+            // Quiddity's: the Index as data, read after everything else, so that it cannot change them
+            if ((req & IndexStage.IndexRequiredBit) != 0) IndexData.Write(session);
             Indexing.CloseSession(session);
         }
     }
