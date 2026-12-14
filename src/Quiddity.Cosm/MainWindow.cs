@@ -169,14 +169,31 @@ public sealed partial class MainWindow : Window
         }
         Control[] views = [results, index, manuals, storyView, skeinView, transcript, tests, extensions];
         foreach (var view in views) pageViews.Children.Add(view);
-        DockPanel.SetDock(pages, Dock.Top);
-        pagesPanel.Children.Add(pages);
+        // The Index can also be opened in the web browser, as a copy whose images and links work there
+        var inBrowser = new Button
+        {
+            Content = "Open in Browser",
+            FontSize = 13,
+            Padding = new Thickness(8, 3),
+            Margin = new Thickness(6, 4),
+            VerticalAlignment = VerticalAlignment.Center,
+            IsVisible = false,
+        };
+        ToolTip.SetTip(inBrowser, "Open a copy of the Index in your web browser");
+        inBrowser.Click += async (_, _) => await OpenIndexInBrowserAsync();
+        var pagesTop = new DockPanel();
+        DockPanel.SetDock(inBrowser, Dock.Right);
+        pagesTop.Children.Add(inBrowser);
+        pagesTop.Children.Add(pages);
+        DockPanel.SetDock(pagesTop, Dock.Top);
+        pagesPanel.Children.Add(pagesTop);
         pagesPanel.Children.Add(pageViews);
         pages.SelectedIndex = 0;
         ShowPage(views);
         pages.SelectionChanged += async (_, _) =>
         {
             ShowPage(views);
+            inBrowser.IsVisible = pages.SelectedIndex == 1;
             if (pages.SelectedIndex == 2) await ShowManualsAsync(null);
             if (pages.SelectedItem == skeinTab) OpenSkein();
             if (pages.SelectedItem == testsTab) tests.Refresh();
@@ -1085,6 +1102,30 @@ public sealed partial class MainWindow : Window
         if (page is null && manualsShown) return;
         manualsShown = true;
         manuals.Navigate(server.Address("docs", page ?? "index.html"));
+    }
+
+    /// <summary>
+    /// Opens a copy of the project's Index in the web browser, written into its materials
+    /// folder, with images and links that work there; building the project first if it has
+    /// no Index yet.
+    /// </summary>
+    private async Task OpenIndexInBrowserAsync()
+    {
+        if (project is null) return;
+        if (!File.Exists(Path.Combine(project.Path, "Index", "Welcome.html")) && !await BuildAsync()) return;
+        stage.Text = "Writing the Index for a browser...";
+        try
+        {
+            var options = ProjectSettings.Of(project.Path).Options(BaseOptions(), false);
+            var path = project.Path;
+            var page = await Task.Run(() => new CompilationContext(options).WriteBrowserIndex(path, Installed.PathOf("Resources")));
+            stage.Text = "";
+            await Launcher.LaunchUriAsync(new Uri(page));
+        }
+        catch (Exception e) when (e is IOException or InvalidOperationException or UnauthorizedAccessException)
+        {
+            stage.Text = "The Index could not be written for a browser: " + e.Message;
+        }
     }
 
     private static string MakeManuals()

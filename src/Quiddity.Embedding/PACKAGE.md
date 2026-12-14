@@ -27,6 +27,7 @@ if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
 - Both take an `IProgress<CompilationProgress>`, told the compiler's percentage and stage, and a `CancellationToken`.
 - The results carry the story's index (its HTML pages and `Headings.xml`), unless `CompilationOptions.Index` is off, which makes compiling quicker.
 - `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions as the Inform apps do: first reporting, as an HTML page, what would be done, then, once confirmed, doing it.
+- `WriteBrowserIndex` writes a copy of a built project's Index which any web browser can show, its images and its links to the source, the manuals and extensions' documentation all working there, into the project's `.materials/Browser Index`.
 - `MakeDocumentation` makes the manuals the Inform apps show, Writing with Inform and The Recipe Book, as HTML pages, from the Markdown of a documentation set, as upstream's build makes them for the apps.
 - The Inform apps keep a project's settings in its `Settings.plist`, which the compiler does not read: `ProjectSettings.Of(project).Options(options)` gives options which build it as the apps would, in its story format and with predictable random numbers (`-rng`) if it asks for them, or (`forTesting: true`) for testing. `settings.Save(project)` writes them back, as the apps keep them: changing settings where the file has them, and keeping the rest of the file.
 - A story is an `.inform` project on disk, or source text alone, which is compiled in a temporary project.

@@ -307,6 +307,12 @@
         "icon": "$(list-tree)"
       },
       {
+        "command": "quiddity.openIndexInBrowser",
+        "title": "Open Index in Browser",
+        "category": "Quiddity",
+        "icon": "$(link-external)"
+      },
+      {
         "command": "quiddity.openExtensions",
         "title": "Open Extensions",
         "category": "Quiddity",
@@ -513,6 +519,11 @@
           "command": "quiddity.pageGoTo",
           "when": "activeWebviewPanelId == 'quiddity.docs' || activeWebviewPanelId == 'quiddity.index' || activeWebviewPanelId == 'quiddity.extensions'",
           "group": "navigation@3"
+        },
+        {
+          "command": "quiddity.openIndexInBrowser",
+          "when": "activeWebviewPanelId == 'quiddity.index'",
+          "group": "navigation@4"
         },
         {
           "command": "quiddity.restartStory",

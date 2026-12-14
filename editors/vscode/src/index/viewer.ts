@@ -4,8 +4,10 @@ import * as vscode from "vscode";
 
 import { PagePanel, Site } from "../common/pages";
 import { pickProject } from "../compile/commands";
+import { Project, loadProject } from "../compile/project";
 import { imagery, imageryRewrite, openDocumentationLink } from "../docs/viewer";
 import { openExtensionLink } from "../extensions/viewer";
+import { readyServer } from "../server/client";
 
 /**
  * Shows a project's Index, the reports the compiler writes into its Index
@@ -109,31 +111,78 @@ export function reloadIndex(projectDir: string) {
   }
 }
 
+/** Whether a project has an Index, offering to build it if not; false if it still has none. */
+async function hasIndex(project: Project): Promise<boolean> {
+  const welcome = path.join(project.dir, "Index", "Welcome.html");
+  if (fs.existsSync(welcome)) {
+    return true;
+  }
+  const build = "Build";
+  const answer = await vscode.window.showInformationMessage(
+    `${project.name} has no Index yet. It is written when the project is built.`,
+    build,
+  );
+  if (answer !== build) {
+    return false;
+  }
+  await vscode.commands.executeCommand("quiddity.build");
+  return fs.existsSync(welcome);
+}
+
 export async function openIndex() {
   const project = await pickProject();
-  if (!project) {
+  if (!project || !(await hasIndex(project))) {
     return;
   }
-  const welcome = path.join(project.dir, "Index", "Welcome.html");
-  if (!fs.existsSync(welcome)) {
-    const build = "Build";
-    const answer = await vscode.window.showInformationMessage(
-      `${project.name} has no Index yet. It is written when the project is built.`,
-      build,
-    );
-    if (answer !== build) {
-      return;
-    }
-    await vscode.commands.executeCommand("quiddity.build");
-    if (!fs.existsSync(welcome)) {
-      return;
-    }
-  }
   PagePanel.open(indexSite(project.dir, await imagery()));
+}
+
+/**
+ * Open a copy of the project's Index in the web browser, written by the
+ * language server: one whose images and links work outside VS Code. The
+ * project is the one whose Index is shown, if the Index is the active panel.
+ */
+export async function openIndexInBrowser() {
+  const shown = PagePanel.get(INDEX_VIEW_TYPE);
+  const project = shown?.panel.active
+    ? loadProject(path.dirname(shown.site.root))
+    : await pickProject();
+  if (!project || !(await hasIndex(project))) {
+    return;
+  }
+  const server = await readyServer();
+  if (!server) {
+    return;
+  }
+  let page: string;
+  try {
+    page = await vscode.window.withProgress(
+      {
+        location: vscode.ProgressLocation.Notification,
+        title: `Writing the Index of ${project.name} for a browser`,
+      },
+      async () =>
+        (
+          await server.sendRequest<{ page: string }>("quiddity/browserIndex", {
+            uri: vscode.Uri.file(project.dir).toString(),
+          })
+        ).page,
+    );
+  } catch (e) {
+    void vscode.window.showErrorMessage(
+      `Quiddity could not write the Index for a browser: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return;
+  }
+  await vscode.env.openExternal(vscode.Uri.file(page));
 }
 
 export function registerIndex(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     vscode.commands.registerCommand("quiddity.openIndex", openIndex),
+    vscode.commands.registerCommand(
+      "quiddity.openIndexInBrowser",
+      openIndexInBrowser,
+    ),
   );
 }

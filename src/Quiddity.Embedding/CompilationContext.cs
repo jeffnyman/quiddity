@@ -332,6 +332,40 @@ public sealed class CompilationContext
         return new DocumentationResult { Succeeded = code == 0, ExitCode = code, Output = Text(output) };
     }
 
+    /// <summary>
+    /// Writes a copy of a built project's Index which any web browser can show, as
+    /// <c>quiddity-inbuild -browser-index</c> does, into <c>Browser Index</c> in the project's
+    /// materials folder, replacing any copy there; and returns the path of its front page,
+    /// <c>index.html</c>. Its images, its links to the source, to the manuals and to
+    /// extensions' documentation, and its paste buttons all work in a browser; the
+    /// compiler's own Index is unchanged. The manuals it links to are a copy made for
+    /// browsers, made the first time they are needed and kept, for every project, in the
+    /// user's local application data (<c>Quiddity/Browser Manuals</c>).
+    /// </summary>
+    /// <param name="project">The project: its <c>.inform</c> folder, which a build has given an Index.</param>
+    /// <param name="resources">
+    /// The folder holding the sources of the manuals (<c>Documentation</c>, as given to
+    /// <see cref="MakeDocumentation"/>) and Inform's images (<c>Imagery</c>), such as the
+    /// snapshot's <c>upstream/resources</c>.
+    /// </param>
+    /// <exception cref="InvalidOperationException">The project has no Index yet, or the manuals could not be made.</exception>
+    public string WriteBrowserIndex(string project, string resources)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(project);
+        ArgumentException.ThrowIfNullOrEmpty(resources);
+        var bundle = Path.GetFullPath(project).TrimEnd('/', '\\');
+        // The materials folder is beside the project, named as it is but ending .materials
+        var leaf = Path.GetFileName(bundle);
+        var dot = leaf.LastIndexOf('.');
+        var materials = Path.Combine(Path.GetDirectoryName(bundle)!, (dot > 0 ? leaf[..dot] : leaf) + ".materials");
+        var set = Path.Combine(resources, "Documentation");
+        return InbuildTool.BrowserIndex.Write(bundle, materials, Path.GetFullPath(resources), destination =>
+        {
+            var made = MakeDocumentation(set, destination);
+            if (!made.Succeeded) throw new InvalidOperationException("the manuals could not be made: " + made.Output);
+        });
+    }
+
     /// <summary>The arguments every run is given: where the resources are.</summary>
     private List<string> CommonArguments()
     {

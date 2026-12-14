@@ -82,7 +82,14 @@ public static class BrowserIndex
     /// Makes the manuals' pages, as the apps have them, into a folder which exists; or null
     /// for none, when manual links go nowhere.
     /// </param>
-    public static string Write(string project, string materials, Action<string>? makeManuals)
+    public static string Write(string project, string materials, Action<string>? makeManuals) =>
+        Write(project, materials, ResourcesFolder, makeManuals);
+
+    /// <summary>
+    /// Writes the copy as <see cref="Write(string, string, Action{string}?)"/> does, with the
+    /// sources of the manuals and Inform's images in <paramref name="resources"/>.
+    /// </summary>
+    public static string Write(string project, string materials, string resources, Action<string>? makeManuals)
     {
         var index = Path.Combine(project, "Index");
         if (!File.Exists(Path.Combine(index, "Welcome.html")))
@@ -92,8 +99,8 @@ public static class BrowserIndex
         if (Directory.Exists(fresh)) Directory.Delete(fresh, true);
         Directory.CreateDirectory(fresh);
 
-        var manuals = makeManuals is null ? null : Manuals(makeManuals);
-        var writer = new Writer(fresh, Path.Combine(project, "Source"), manuals,
+        var manuals = makeManuals is null ? null : Manuals(resources, makeManuals);
+        var writer = new Writer(fresh, resources, Path.Combine(project, "Source"), manuals,
             Path.Combine(materials, "Extensions", "Reserved", "Documentation"));
         foreach (var page in Directory.EnumerateFiles(index, "*.html", SearchOption.AllDirectories))
             writer.IndexPage(page, Path.GetRelativePath(index, page));
@@ -109,9 +116,9 @@ public static class BrowserIndex
     /// The manuals for browsers, made now if they have not been for this version and these
     /// sources; null if their sources are not beside the program.
     /// </summary>
-    private static string? Manuals(Action<string> makeManuals)
+    private static string? Manuals(string resources, Action<string> makeManuals)
     {
-        var set = Path.Combine(ResourcesFolder, "Documentation");
+        var set = Path.Combine(resources, "Documentation");
         var manual = Path.Combine(set, "Writing with Inform.md");
         if (!File.Exists(manual)) return null;
         var stamp = (typeof(BrowserIndex).Assembly.GetName().Version?.ToString() ?? "") + " " +
@@ -125,7 +132,7 @@ public static class BrowserIndex
         makeManuals(fresh);
         if (!File.Exists(Path.Combine(fresh, "index.html")))
             throw new InvalidOperationException("the manuals could not be made");
-        var writer = new Writer(fresh, null, fresh, null);
+        var writer = new Writer(fresh, resources, null, fresh, null);
         foreach (var page in Directory.GetFiles(fresh, "*.html"))
             writer.ManualPage(page);
         writer.Finish();
@@ -140,7 +147,7 @@ public static class BrowserIndex
         $"<body><a href=\"{to}\">Index</a></body></html>\n";
 
     /// <summary>Changes pages for a browser, and copies or writes what they then refer to.</summary>
-    private sealed class Writer(string root, string? sourceFolder, string? manuals, string? extensionPages)
+    private sealed class Writer(string root, string resources, string? sourceFolder, string? manuals, string? extensionPages)
     {
         private readonly HashSet<string> images = new(StringComparer.Ordinal);
         private readonly Dictionary<string, string> sourcePages = new(StringComparer.Ordinal);
@@ -173,7 +180,7 @@ public static class BrowserIndex
             }
             foreach (var image in images)
             {
-                var from = Path.Combine(ResourcesFolder, "Imagery", image);
+                var from = Path.Combine(resources, "Imagery", image);
                 if (File.Exists(from)) Copy(from, Path.Combine(root, "images", image));
             }
             Save(Path.Combine(root, "quiddity-browser.js"), Script);
@@ -194,7 +201,7 @@ public static class BrowserIndex
             html = BareImageLink.Replace(html, m =>
             {
                 var image = "doc_images/" + m.Groups[1].Value;
-                if (!File.Exists(Path.Combine(ResourcesFolder, "Imagery", image))) return m.Value;
+                if (!File.Exists(Path.Combine(resources, "Imagery", image))) return m.Value;
                 images.Add(image);
                 return prefix + "images/" + image;
             });

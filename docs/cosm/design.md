@@ -50,6 +50,7 @@ The IDE treats a project as a set of files from the start:
 - The Source panel lists `story.ni`, then each file a heading names, in order, with its heading (even if the file does not exist yet), then any other `.i7` file in the materials' Source folder.
 - Opening a named file that does not exist begins it with the heading it must open with.
 - The `source:` links of the Results (a problem's line) and the Index take you to the right file and line.
+- **Open in Browser**, beside the tabs while the Index is shown, opens a copy of the Index in the web browser (`CompilationContext.WriteBrowserIndex`, as `quiddity-inbuild -browser-index` writes it, into the project's `.materials/Browser Index`), building the project first if it has no Index. Checked by hand on Windows: the button is shown only on the Index tab, and the copy is written and opened.
 
 Still to design: following a `(see "...")` heading from the editor; a project outline spanning every file (the headings tree as the compiler assembles it); renaming or splitting a chapter out into a file; checking the IE-0003 rules as you type; and search across all of a project's files.
 
