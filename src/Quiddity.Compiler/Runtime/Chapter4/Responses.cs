@@ -71,7 +71,7 @@ public static partial class Responses
     {
         var resp = Rules.GetResponse(cm, R, marker);
         if (resp is null) return null;
-        if (resp.ConstantIname is null) InternalErrorException.Raise("no response value");
+        if (resp.ConstantIname is null) InternalErrorException.Raise("no response value", "inform7/runtime-module/Chapter 4/Responses.w", 118);
         return resp.ConstantIname;
     }
 

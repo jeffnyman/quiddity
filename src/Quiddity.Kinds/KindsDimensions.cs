@@ -193,7 +193,7 @@ public static class KindsDimensions
 
     public static int Gcd(int m, int n)
     {
-        if (m < 1 || n < 1) InternalErrorException.Raise("applied gcd outside natural numbers");
+        if (m < 1 || n < 1) InternalErrorException.Raise("applied gcd outside natural numbers", "services/kinds-module/Chapter 3/Dimensions.w", 365);
         while (true)
         {
             var rem = m % n;
@@ -244,7 +244,7 @@ public static class KindsDimensions
     public static void MultiplyUnitSequences(KindsModule m, UnitSequence? us1, int s1, UnitSequence? us2, int s2,
         UnitSequence result)
     {
-        if (result == us1 || result == us2) InternalErrorException.Raise("result must be different structure");
+        if (result == us1 || result == us2) InternalErrorException.Raise("result must be different structure", "services/kinds-module/Chapter 3/Dimensions.w", 444);
         result.NoUnitPairs = 0;
         int i1 = 0, i2 = 0;
         Kind? t1 = null;
@@ -306,7 +306,7 @@ public static class KindsDimensions
                     result.UnitPairs[result.NoUnitPairs++].Power = p2 * s2;
                     t2 = null;
                 }
-                else InternalErrorException.Raise("unit pairs disarrayed");
+                else InternalErrorException.Raise("unit pairs disarrayed", "services/kinds-module/Chapter 3/Dimensions.w", 511);
             }
         }
         m.Foundation.LogIf(m.KindCreationsDA, "Multiplication: $Q * $Q = $Q\n", us1, us2, result);
@@ -331,7 +331,7 @@ public static class KindsDimensions
     /// <summary>Raises a kind to the rational power n/m, or returns null if that cannot be done.</summary>
     public static Kind? ToRationalPower(KindsModule mod, Kind? f, int n, int m)
     {
-        if (n < 1 || m < 1) InternalErrorException.Raise("bad rational power");
+        if (n < 1 || m < 1) InternalErrorException.Raise("bad rational power", "services/kinds-module/Chapter 3/Dimensions.w", 547);
         if (Dimensionless(mod, f)) return f;
         Kind? k = mod.KNumber;
         var op = TimesOperation;

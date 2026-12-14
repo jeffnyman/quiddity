@@ -82,7 +82,7 @@ public static class Packaging
     public static InterBookmark PushState(InterTree I, InterBookmark IBM)
     {
         if (I.Site.PackagingEntrySp >= MaxPackagingEntryDepth)
-            InternalErrorException.Raise("package stack overflow");
+            InternalErrorException.Raise("package stack overflow", "inter/building-module/Chapter 1/Packaging.w", 97);
         var slot = I.Site.PackagingEntryStack[I.Site.PackagingEntrySp++];
         Bookmarks.Assign(slot, IBM);
         return slot;
@@ -91,7 +91,7 @@ public static class Packaging
     public static void PopState(InterTree I)
     {
         if (I.Site.PackagingEntrySp <= 0)
-            InternalErrorException.Raise("package stack underflow");
+            InternalErrorException.Raise("package stack underflow", "inter/building-module/Chapter 1/Packaging.w", 104);
         I.Site.PackagingEntrySp--;
     }
 
@@ -135,7 +135,7 @@ public static class Packaging
 
     public static PackagingState Enter(PackageRequest? R)
     {
-        if (R is null) InternalErrorException.Raise("no such package request");
+        if (R is null) InternalErrorException.Raise("no such package request", "inter/building-module/Chapter 1/Packaging.w", 219);
         var b = BuildingModule.Of(R!.Tree);
         b.Foundation.LogIf(b.PackagingDA, "Entering $X\n", R);
         var save = R.Tree.Site.CurrentState;
@@ -158,7 +158,7 @@ public static class Packaging
 
     public static InterPackage? Incarnate(PackageRequest? R)
     {
-        if (R is null) InternalErrorException.Raise("can't incarnate null request");
+        if (R is null) InternalErrorException.Raise("can't incarnate null request", "inter/building-module/Chapter 1/Packaging.w", 246);
         if (R!.ActualPackage is null)
         {
             var I = R.Tree;
@@ -215,7 +215,7 @@ public static class Packaging
 
     public static InterName MakeInameWithin(PackageRequest? R, TextStream? whatFor)
     {
-        if (R is null) InternalErrorException.Raise("no request");
+        if (R is null) InternalErrorException.Raise("no request", "inter/building-module/Chapter 1/Packaging.w", 320);
         R!.InameGenerators ??= [];
 
         foreach (var existing in R.InameGenerators)

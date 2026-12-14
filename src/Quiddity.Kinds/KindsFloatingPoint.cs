@@ -35,7 +35,7 @@ public static class KindsFloatingPoint
 
     public static GeneralisedKind NewGk(Kind? k)
     {
-        if (k is null) InternalErrorException.Raise("can't generalise the null kind");
+        if (k is null) InternalErrorException.Raise("can't generalise the null kind", "services/kinds-module/Chapter 3/Floating-Point Values.w", 41);
         return new GeneralisedKind { ValidKind = k!, Promotion = 0 };
     }
 
@@ -68,7 +68,7 @@ public static class KindsFloatingPoint
             }
         }
         if (IsReal(m, gK))
-            InternalErrorException.Raise("gK inconsistent");
+            InternalErrorException.Raise("gK inconsistent", "services/kinds-module/Chapter 3/Floating-Point Values.w", 80);
         return gK;
     }
 
@@ -85,7 +85,7 @@ public static class KindsFloatingPoint
             }
         }
         if (!IsReal(m, gK))
-            InternalErrorException.Raise("gK inconsistent");
+            InternalErrorException.Raise("gK inconsistent", "services/kinds-module/Chapter 3/Floating-Point Values.w", 94);
         return gK;
     }
 }

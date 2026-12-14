@@ -27,8 +27,12 @@ public sealed class Errors(FoundationModule f)
     /// </summary>
     public Func<TextStream, bool, bool>? Handler { get; set; }
 
-    /// <summary>If set, called to report an internal error in place of the usual fatal error message.</summary>
-    public Action<string>? InternalHandler { get; set; }
+    /// <summary>
+    /// If set, called to report an internal error in place of the usual fatal error message,
+    /// with the message and the upstream web file and line where it is detected (see
+    /// <see cref="InternalErrorException"/>).
+    /// </summary>
+    public Action<string, string, int>? InternalHandler { get; set; }
 
     /// <summary>
     /// The number of non-fatal errors issued so far (upstream's <c>problem_count</c>), which
@@ -75,9 +79,9 @@ public sealed class Errors(FoundationModule f)
         IssueFormatted(true, "%s: fatal error: %s: %p\n", f.ProgramName, message, path);
 
     /// <summary>Reports an internal error and ends the run (upstream's <c>internal_error</c>).</summary>
-    public void InternalError(string message)
+    public void InternalError(string message, string file = "", int line = 0)
     {
-        if (InternalHandler is not null) InternalHandler(message);
+        if (InternalHandler is not null) InternalHandler(message, file, line);
         else FatalWithCString("internal error (%s)", message);
         throw new FatalErrorException(1);
     }

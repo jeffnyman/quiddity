@@ -64,7 +64,7 @@ public static class Inclusions
             var ext = s.InclusionOfExtension.Get(H0);
             if (ext is not null) return ext.AsCopy.Vertex;
         }
-        if (s.InclusionsErrorsTo is null) InternalErrorException.Raise("no H0 ext or inclusion");
+        if (s.InclusionsErrorsTo is null) InternalErrorException.Raise("no H0 ext or inclusion", "inbuild/supervisor-module/Chapter 6/Inclusions.w", 38);
         return s.InclusionsErrorsTo!.Vertex;
     }
 
@@ -92,7 +92,7 @@ public static class Inclusions
     {
         var structural = s.Nonterminals.StructuralSentence;
         if (s.Words.Preform.ParseNtAgainstWordRange(structural, Node.GetText(pn)) == 0)
-            InternalErrorException.Raise("malformed INCLUDE");
+            InternalErrorException.Raise("malformed INCLUDE", "inbuild/supervisor-module/Chapter 6/Inclusions.w", 69);
         var title = structural.GetRW(1);
         var author = structural.GetRW(2);
         Node.SetType(pn, NodeType.InclusionNt);

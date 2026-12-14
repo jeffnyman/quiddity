@@ -536,13 +536,13 @@ public static class Occurrence
 
     public static Wording UsedWording(TimePeriod? tp)
     {
-        if (tp is null) InternalErrorException.Raise("no time period");
+        if (tp is null) InternalErrorException.Raise("no time period", "services/linguistics-module/Chapter 3/Adverb Phrases of Occurrence.w", 90);
         return tp!.UsedWording;
     }
 
     public static Wording UnusedWording(TimePeriod? tp)
     {
-        if (tp is null) InternalErrorException.Raise("no time period");
+        if (tp is null) InternalErrorException.Raise("no time period", "services/linguistics-module/Chapter 3/Adverb Phrases of Occurrence.w", 95);
         return tp!.UnusedWording;
     }
 

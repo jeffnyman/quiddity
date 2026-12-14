@@ -104,7 +104,7 @@ public static partial class ActionNameNames
     {
         if (tense == Lcon.IsTense) return an!.NamingData.PresentName;
         if (tense == Lcon.HasbeenTense) return an!.NamingData.PastName;
-        InternalErrorException.Raise("action tense unsupported");
+        InternalErrorException.Raise("action tense unsupported", "inform7/if-module/Chapter 4/Action Name Names.w", 75);
         return an!.NamingData.PresentName;
     }
 
@@ -155,7 +155,7 @@ public static partial class ActionNameNames
             case RuntimeModule.CheckRbHl: N = 0; break;
             case RuntimeModule.CarryOutRbHl: N = 1; break;
             case RuntimeModule.ReportRbHl: N = 2; break;
-            default: InternalErrorException.Raise("unimplemented action rulebook"); break;
+            default: InternalErrorException.Raise("unimplemented action rulebook", "inform7/if-module/Chapter 4/Action Name Names.w", 159); break;
         }
         var wa = PreformUtilities.Merge(cm.If.Nonterminals.ActionRulebookConstruction, N,
             cm.Words.WordAssemblages.FromWording(Tensed(cm, an, Lcon.IsTense)));

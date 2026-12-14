@@ -42,7 +42,7 @@ public static class ExtensionIndex
 
     public static void Write(InformProject? proj)
     {
-        if (proj is null) InternalErrorException.Raise("no project");
+        if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 7/Extensions Index Page.w", 11);
         var s = proj!.AsCopy.Supervisor;
         var f = s.Foundation;
         var F = ExtensionWebsite.CutWayForIndexPage(proj);

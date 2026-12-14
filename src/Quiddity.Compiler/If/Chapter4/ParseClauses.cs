@@ -346,7 +346,7 @@ public static partial class ParseClauses
     public static ActionPattern? ReadReg(CompilerModule cm, int r)
     {
         var m = cm.If;
-        if (r < 0 || r >= 5) InternalErrorException.Raise("bad AP register");
+        if (r < 0 || r >= 5) InternalErrorException.Raise("bad AP register", "inform7/if-module/Chapter 4/Parse Clauses.w", 371);
         if (m.ApTestRegisterInitialised == 0)
         {
             m.ApTestRegisterInitialised = 1;

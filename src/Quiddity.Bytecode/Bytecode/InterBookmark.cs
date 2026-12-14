@@ -43,7 +43,7 @@ public sealed class InterBookmark
 
     public static InterBookmark AtEndOfThisPackage(InterPackage? pack)
     {
-        if (pack is null) InternalErrorException.Raise("no package supplied");
+        if (pack is null) InternalErrorException.Raise("no package supplied", "inter/bytecode-module/Chapter 2/Bookmarks.w", 74);
         return LastChildOf(InterPackage.Head(pack!));
     }
 
@@ -55,14 +55,14 @@ public sealed class InterBookmark
 
     public static InterBookmark New(InterTreeNode? D, int placement)
     {
-        if (D is null) InternalErrorException.Raise("no node in bookmark");
+        if (D is null) InternalErrorException.Raise("no node in bookmark", "inter/bytecode-module/Chapter 2/Bookmarks.w", 91);
         return new InterBookmark { R = D!, PlacementWrtR = placement };
     }
 
     public static void MoveIntoPackage(InterBookmark? IBM, InterPackage? P)
     {
-        if (IBM is null) InternalErrorException.Raise("no bookmark supplied");
-        if (P is null) InternalErrorException.Raise("invalid package supplied");
+        if (IBM is null) InternalErrorException.Raise("no bookmark supplied", "inter/bytecode-module/Chapter 2/Bookmarks.w", 103);
+        if (P is null) InternalErrorException.Raise("invalid package supplied", "inter/bytecode-module/Chapter 2/Bookmarks.w", 104);
         var D = InterPackage.Head(P) ?? InterPackage.Tree(P)!.RootNode;
         if (InterTree.LastChild(D) is { } last)
         {

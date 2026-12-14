@@ -387,12 +387,12 @@ public static class CFunctionModel
                         }
                         else
                         {
-                            InternalErrorException.Raise("unimplemented form of !externalcall");
+                            InternalErrorException.Raise("unimplemented form of !externalcall", "inter/final-module/Chapter 5/C Function Model.w", 584);
                         }
                     }
                     else
                     {
-                        InternalErrorException.Raise("unimplemented form of !externalcall");
+                        InternalErrorException.Raise("unimplemented form of !externalcall", "inter/final-module/Chapter 5/C Function Model.w", 587);
                     }
                     break;
                 }

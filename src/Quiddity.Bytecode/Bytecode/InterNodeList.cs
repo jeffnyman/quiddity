@@ -19,8 +19,8 @@ public sealed class InterNodeList
 
     public static void Add(InterNodeList? FL, InterTreeNode? F)
     {
-        if (F is null) InternalErrorException.Raise("linked invalid node");
-        if (FL is null) InternalErrorException.Raise("bad node list");
+        if (F is null) InternalErrorException.Raise("linked invalid node", "inter/bytecode-module/Chapter 2/Inter Node Lists.w", 22);
+        if (FL is null) InternalErrorException.Raise("bad node list", "inter/bytecode-module/Chapter 2/Inter Node Lists.w", 23);
         FL!.TheNodes ??= [];
         FL.TheNodes.Add(F!);
     }
@@ -34,13 +34,13 @@ public sealed class InterNodeList
 
     public static int ArrayLen(InterNodeArray? NL)
     {
-        if (NL is null) InternalErrorException.Raise("null inter_node_array");
+        if (NL is null) InternalErrorException.Raise("null inter_node_array", "inter/bytecode-module/Chapter 2/Inter Node Lists.w", 68);
         return NL!.List.Count;
     }
 
     public static void ArrayAdd(InterNodeArray? NL, InterTreeNode? P)
     {
-        if (NL is null) InternalErrorException.Raise("null inter_node_array");
+        if (NL is null) InternalErrorException.Raise("null inter_node_array", "inter/bytecode-module/Chapter 2/Inter Node Lists.w", 77);
         NL!.List.Add(new InaEntry(NL.List.Count, P!));
     }
 
@@ -50,7 +50,7 @@ public sealed class InterNodeList
     /// </summary>
     public static void ArraySort(InterNodeArray? NL, Comparison<InaEntry> cmp)
     {
-        if (NL is null) InternalErrorException.Raise("null inter_node_array");
+        if (NL is null) InternalErrorException.Raise("null inter_node_array", "inter/bytecode-module/Chapter 2/Inter Node Lists.w", 106);
         if (NL!.List.Count > 0)
         {
             var a = NL.List.ToArray();

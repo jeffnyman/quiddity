@@ -175,14 +175,14 @@ public sealed class Vocabulary(WordsModule w)
     {
         if (data is not VocabularyEntry ve)
         {
-            InternalErrorException.Raise("tried to write null vocabulary");
+            InternalErrorException.Raise("tried to write null vocabulary", "services/words-module/Chapter 2/Vocabulary.w", 200);
             return;
         }
         switch (formatString[0])
         {
             case '+': w.Foundation.WriteTo(output, "%w", ve.RawExemplar); break;
             case 'V': w.Foundation.WriteTo(output, "%w", ve.Exemplar); break;
-            default: InternalErrorException.Raise("bad %V extension"); break;
+            default: InternalErrorException.Raise("bad %V extension", "services/words-module/Chapter 2/Vocabulary.w", 204); break;
         }
     }
 

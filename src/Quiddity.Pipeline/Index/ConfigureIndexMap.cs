@@ -174,7 +174,7 @@ public static class ConfigureIndexMap
         if (s < 0)
         {
             session.F.Log("Tried to look up <%S>\n", name);
-            InternalErrorException.Raise("looked up non-existent map variable");
+            InternalErrorException.Raise("looked up non-existent map variable", "inter/index-module/Chapter 4/Map Configuration.w", 128);
         }
         return s;
     }
@@ -227,7 +227,7 @@ public static class ConfigureIndexMap
         while (scope!.Values[s].Specified == false)
         {
             scope = scope.WiderScope;
-            if (scope is null) InternalErrorException.Raise("scope exhausted in looking up map parameter");
+            if (scope is null) InternalErrorException.Raise("scope exhausted in looking up map parameter", "inter/index-module/Chapter 4/Map Configuration.w", 184);
         }
         if (Str.Ne(name, Str.Literal("font")) && Str.Eq(scope!.Values[s].TextualValue, Str.Literal("<font>")))
             return GetTextMp(Str.Literal("font"), null, session);
@@ -249,7 +249,7 @@ public static class ConfigureIndexMap
         while (scope!.Values[s].Specified == false)
         {
             scope = scope.WiderScope;
-            if (scope is null) InternalErrorException.Raise("scope exhausted in looking up map parameter");
+            if (scope is null) InternalErrorException.Raise("scope exhausted in looking up map parameter", "inter/index-module/Chapter 4/Map Configuration.w", 208);
         }
         return scope!.Values[s].NumericValue;
     }

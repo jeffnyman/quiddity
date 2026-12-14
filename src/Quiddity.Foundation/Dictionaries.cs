@@ -51,7 +51,7 @@ public static class Dictionaries
 {
     public static Dict New(int size, bool textual)
     {
-        if (size < 2) InternalErrorException.Raise("dictionary too small");
+        if (size < 2) InternalErrorException.Raise("dictionary too small", "inweb/foundation-module/Chapter 2/Dictionaries.w", 33);
         return new Dict(size, textual);
     }
 
@@ -101,7 +101,7 @@ public static class Dictionaries
         if (d is null)
         {
             if (change == 0) return null;
-            InternalErrorException.Raise("tried to create or destroy in a null dictionary");
+            InternalErrorException.Raise("tried to create or destroy in a null dictionary", "inweb/foundation-module/Chapter 2/Dictionaries.w", 134);
         }
         if (change == 1 && d!.NoEntries > d.HashTableSize)
         {
@@ -164,10 +164,10 @@ public static class Dictionaries
     public static object? ReadValue(Dict? d, TextStream? key)
     {
         if (d is null) return null;
-        if (d.Textual) InternalErrorException.Raise("textual dictionary accessed as pointy");
+        if (d.Textual) InternalErrorException.Raise("textual dictionary accessed as pointy", "inweb/foundation-module/Chapter 2/Dictionaries.w", 208);
         var e = Find(d, key);
-        if (e is null) InternalErrorException.Raise("read null dictionary entry");
-        if (e!.Vacant) InternalErrorException.Raise("read vacant dictionary entry");
+        if (e is null) InternalErrorException.Raise("read null dictionary entry", "inweb/foundation-module/Chapter 2/Dictionaries.w", 210);
+        if (e!.Vacant) InternalErrorException.Raise("read vacant dictionary entry", "inweb/foundation-module/Chapter 2/Dictionaries.w", 211);
         return e.Value;
     }
 
@@ -175,11 +175,11 @@ public static class Dictionaries
 
     public static void WriteValue(Dict? d, TextStream? key, object? value)
     {
-        if (d is null) InternalErrorException.Raise("wrote to null dictionary");
-        if (d!.Textual) InternalErrorException.Raise("textual dictionary accessed as pointy");
+        if (d is null) InternalErrorException.Raise("wrote to null dictionary", "inweb/foundation-module/Chapter 2/Dictionaries.w", 224);
+        if (d!.Textual) InternalErrorException.Raise("textual dictionary accessed as pointy", "inweb/foundation-module/Chapter 2/Dictionaries.w", 225);
         var e = Find(d, key);
-        if (e is null) InternalErrorException.Raise("wrote null dictionary entry");
-        if (e!.Vacant) InternalErrorException.Raise("wrote vacant dictionary entry");
+        if (e is null) InternalErrorException.Raise("wrote null dictionary entry", "inweb/foundation-module/Chapter 2/Dictionaries.w", 227);
+        if (e!.Vacant) InternalErrorException.Raise("wrote vacant dictionary entry", "inweb/foundation-module/Chapter 2/Dictionaries.w", 228);
         e.Value = value;
     }
 
@@ -188,8 +188,8 @@ public static class Dictionaries
     /// <summary>Creates an entry in a textual dictionary, returning its (empty) text value.</summary>
     public static TextStream CreateText(Dict? d, TextStream? key)
     {
-        if (d is null) InternalErrorException.Raise("wrote to null dictionary");
-        if (!d!.Textual) InternalErrorException.Raise("pointy dictionary accessed as textual");
+        if (d is null) InternalErrorException.Raise("wrote to null dictionary", "inweb/foundation-module/Chapter 2/Dictionaries.w", 245);
+        if (!d!.Textual) InternalErrorException.Raise("pointy dictionary accessed as textual", "inweb/foundation-module/Chapter 2/Dictionaries.w", 246);
         return (TextStream)Create(d, key).Value!;
     }
 
@@ -199,7 +199,7 @@ public static class Dictionaries
     public static TextStream? GetText(Dict? d, TextStream? key)
     {
         if (d is null) return null;
-        if (!d.Textual) InternalErrorException.Raise("pointy dictionary accessed as textual");
+        if (!d.Textual) InternalErrorException.Raise("pointy dictionary accessed as textual", "inweb/foundation-module/Chapter 2/Dictionaries.w", 263);
         return (TextStream?)Find(d, key)?.Value;
     }
 

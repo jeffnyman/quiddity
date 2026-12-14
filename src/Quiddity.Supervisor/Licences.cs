@@ -116,7 +116,7 @@ public static class Licences
     /// <summary>The licence as a JSON object, the inverse of <see cref="FromJson"/>.</summary>
     public static JsonValue ToJson(InbuildLicence? licence)
     {
-        if (licence is null) InternalErrorException.Raise("not a licence");
+        if (licence is null) InternalErrorException.Raise("not a licence", "inbuild/supervisor-module/Chapter 2/Licences.w", 125);
 
         var licenceObject = Json.NewObject();
         if (licence!.StandardLicence is null)

@@ -72,11 +72,11 @@ public static class IndexTerms
             Str.Copy(trimmed, mr.Exp[1]);
             plainMd = null;
         }
-        if (N.NoSubterms >= MaxLemmaSubterms) InternalErrorException.Raise("too deep");
+        if (N.NoSubterms >= MaxLemmaSubterms) InternalErrorException.Raise("too deep", "inbuild/supervisor-module/Chapter 7/Index Terms.w", 66);
         var subterm = Str.New();
         N.Texts[N.NoSubterms] = subterm;
         var imn = IndexMarkupNotations.Match(cd, trimmed);
-        if (imn is null) InternalErrorException.Raise("not exhaustive");
+        if (imn is null) InternalErrorException.Raise("not exhaustive", "inbuild/supervisor-module/Chapter 7/Index Terms.w", 69);
         int L = IndexMarkupNotations.LeftWidth(imn), R = IndexMarkupNotations.RightWidth(imn);
         for (var j = L; j < Str.Len(trimmed) - R; j++)
             Streams.PutC(Str.GetAt(trimmed, j), subterm);
@@ -140,7 +140,7 @@ public static class IndexTerms
                 ip = P.NoSubterms;
                 P.NoSubterms += N.NoSubterms;
             }
-            if (ip >= MaxLemmaSubterms) InternalErrorException.Raise("too deep");
+            if (ip >= MaxLemmaSubterms) InternalErrorException.Raise("too deep", "inbuild/supervisor-module/Chapter 7/Index Terms.w", 127);
             P.Texts[ip] = lemma;
             P.Categories[ip] = ic;
         }

@@ -148,7 +148,7 @@ public static partial class UnicodeLiterals
     public static UnicodePoint? CodePoint(CompilerModule cm, int U)
     {
         var vm = cm.Values;
-        if (U < 0 || U >= ValuesModule.MaxUnicodeCodePoint) InternalErrorException.Raise("Unicode point out of range");
+        if (U < 0 || U >= ValuesModule.MaxUnicodeCodePoint) InternalErrorException.Raise("Unicode point out of range", "inform7/values-module/Chapter 3/Unicode Literals.w", 124);
         EnsureData(cm);
         if (U >= vm.UnicodePointsExtent)
         {

@@ -173,7 +173,7 @@ public static class KindsArithmeticEmission
                 EmitCode.Inv(cm, Primitives.DivideBip); EmitCode.Down(cm);
             }
         }
-        else InternalErrorException.Raise("can only scale square and cube roots");
+        else InternalErrorException.Raise("can only scale square and cube roots", "services/kinds-module/Chapter 3/Scaled Arithmetic Values.w", 143);
     }
 
     public static void RescaleRootEmitFactor(CompilerModule cm, Kind? kindx, int power)
@@ -212,6 +212,6 @@ public static class KindsArithmeticEmission
                 EmitCode.Up(cm);
             }
         }
-        else InternalErrorException.Raise("can only scale square and cube roots");
+        else InternalErrorException.Raise("can only scale square and cube roots", "services/kinds-module/Chapter 3/Scaled Arithmetic Values.w", 189);
     }
 }

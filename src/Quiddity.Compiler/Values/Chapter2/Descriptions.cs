@@ -24,7 +24,7 @@ public static partial class Descriptions
         else
         {
             cm.Foundation.Log("Spec: $T\n", spec);
-            InternalErrorException.Raise("tried to extract proposition from non-description");
+            InternalErrorException.Raise("tried to extract proposition from non-description", "inform7/values-module/Chapter 2/Descriptions.w", 23);
         }
         if (Rvalues.IsCONSTANTConstruction(cm, spec, cm.Kinds.ConDescription) != 0)
             return Specifications.ToProposition(cm, spec);
@@ -41,10 +41,10 @@ public static partial class Descriptions
     public static void SetProposition(CompilerModule cm, ParseNode? spec, PcalcProp? prop)
     {
         if (Specifications.IsDescription(cm, spec) != 0) spec = spec!.Down;
-        else InternalErrorException.Raise("tried to set proposition for non-description");
+        else InternalErrorException.Raise("tried to set proposition for non-description", "inform7/values-module/Chapter 2/Descriptions.w", 41);
         if (Rvalues.IsCONSTANTConstruction(cm, spec, cm.Kinds.ConDescription) != 0)
             Rvalues.SetConstantDescriptionProposition(cm, spec, prop);
-        else InternalErrorException.Raise("set domain proposition wrongly");
+        else InternalErrorException.Raise("set domain proposition wrongly", "inform7/values-module/Chapter 2/Descriptions.w", 44);
     }
 
     public static ParseNode? FromKind(CompilerModule cm, Kind? K, int composited)
@@ -77,7 +77,7 @@ public static partial class Descriptions
 
     public static ParseNode? FromInstance(CompilerModule cm, Instance? I, Wording W)
     {
-        if (I is null) InternalErrorException.Raise("description of null instance");
+        if (I is null) InternalErrorException.Raise("description of null instance", "inform7/values-module/Chapter 2/Descriptions.w", 93);
         var val = Rvalues.FromInstance(cm, I);
         var prop = Atoms.PropXIsConstant(cm.Calculus, val);
         TypecheckPropositions.TypeCheck(cm.Calculus, prop, TypecheckPropositions.TcNoProblemReporting());
@@ -102,7 +102,7 @@ public static partial class Descriptions
         if (Specifications.IsDescription(cm, spec) == 0)
         {
             cm.Foundation.Log("$T\n", spec);
-            InternalErrorException.Raise("not a description");
+            InternalErrorException.Raise("not a description", "inform7/values-module/Chapter 2/Descriptions.w", 122);
         }
         var prop = Propositions.Copy(cm.Calculus, ToProposition(cm, spec));
         if (prop is not null)

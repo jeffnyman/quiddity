@@ -250,7 +250,7 @@ public static class IndexRules
                 case 0: iconName = Str.Literal("inform:/doc_images/ruleless.png"); break;
                 case 1: iconName = Str.Literal("inform:/doc_images/ruleequal.png"); break;
                 case 2: iconName = Str.Literal("inform:/doc_images/rulemore.png"); break;
-                default: InternalErrorException.Raise("unknown rule specificity"); break;
+                default: InternalErrorException.Raise("unknown rule specificity", "inter/index-module/Chapter 2/Index Rules.w", 272); break;
             }
             session.Html.IconWithTooltip(OUT, iconName,
                 Metadata.OptionalTextual(prev, Str.Literal("^tooltip")),

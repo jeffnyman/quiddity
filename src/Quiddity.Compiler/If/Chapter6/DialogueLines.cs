@@ -136,7 +136,7 @@ public static partial class DialogueLines
             {
                 dl.SpeechText = CW;
             }
-            else InternalErrorException.Raise("damaged DIALOGUE_LINE_NT subtree");
+            else InternalErrorException.Raise("damaged DIALOGUE_LINE_NT subtree", "inform7/if-module/Chapter 6/Dialogue Lines.w", 93);
         }
         // Decide whether the line is elaborated
         {
@@ -189,7 +189,7 @@ public static partial class DialogueLines
         dl.AsNode = DialogueNodes.AddToCurrentBeat(cm, L, dl, null);
         // Create the line as an instance of the kind dialogue line
         {
-            if (m.KDialogueLine is null) InternalErrorException.Raise("DialogueKit has not created K_dialogue_line");
+            if (m.KDialogueLine is null) InternalErrorException.Raise("DialogueKit has not created K_dialogue_line", "inform7/if-module/Chapter 6/Dialogue Lines.w", 189);
             var W = dl.LineName;
             if (Wordings.Empty(W))
             {

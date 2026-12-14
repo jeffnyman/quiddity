@@ -18,7 +18,7 @@ public static partial class Closures
         if (cphr!.CphrIname is null)
         {
             var idb = ToPhraseFamily.BodyOfConstant(cm, cphr);
-            if (idb is null) InternalErrorException.Raise("cannot reconstruct phrase from cphr");
+            if (idb is null) InternalErrorException.Raise("cannot reconstruct phrase from cphr", "inform7/imperative-module/Chapter 3/Closures.w", 49);
             var P = Hierarchy.PackageWithin(cm, RuntimeModule.ClosuresHap,
                 CompileImperativeDefn.RequestsPackage(cm, idb));
             cphr.CphrIname = Hierarchy.MakeInameIn(cm, RuntimeModule.ClosureDataHl, P);
@@ -31,7 +31,7 @@ public static partial class Closures
         foreach (var cphr in cm.Foundation.Memory.LoopOver<ConstantPhrase>())
         {
             var idb = ToPhraseFamily.BodyOfConstant(cm, cphr);
-            if (idb is null) InternalErrorException.Raise("cannot reconstruct phrase from cphr");
+            if (idb is null) InternalErrorException.Raise("cannot reconstruct phrase from cphr", "inform7/imperative-module/Chapter 3/Closures.w", 64);
             ToPhraseFamily.Kind(cm, cphr);
 
             var iname = Iname(cm, cphr);

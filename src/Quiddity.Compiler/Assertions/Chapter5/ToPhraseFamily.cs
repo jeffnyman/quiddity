@@ -240,13 +240,13 @@ public static partial class ToPhraseFamily
 
     public static ImperativeDefn? GetNext(CompilerModule cm, ImperativeDefn? id)
     {
-        if (id!.Family != cm.Assertions.ToPhraseIdf) InternalErrorException.Raise("not a To");
+        if (id!.Family != cm.Assertions.ToPhraseIdf) InternalErrorException.Raise("not a To", "inform7/assertions-module/Chapter 5/To Phrase Family.w", 225);
         return Data(id).NextInLogicalOrder;
     }
 
     public static void SetNext(CompilerModule cm, ImperativeDefn? id, ImperativeDefn? next)
     {
-        if (id!.Family != cm.Assertions.ToPhraseIdf) InternalErrorException.Raise("not a To");
+        if (id!.Family != cm.Assertions.ToPhraseIdf) InternalErrorException.Raise("not a To", "inform7/assertions-module/Chapter 5/To Phrase Family.w", 231);
         Data(id).NextInLogicalOrder = next;
     }
 
@@ -372,12 +372,12 @@ public static partial class ToPhraseFamily
     {
         if (idb is null) return 0;
         if (idb.HeadOfDefn!.Family != cm.Assertions.ToPhraseIdf)
-            InternalErrorException.Raise("sequence count on what is not a To");
+            InternalErrorException.Raise("sequence count on what is not a To", "inform7/assertions-module/Chapter 5/To Phrase Family.w", 381);
         var tfd = Data(idb.HeadOfDefn);
         if (tfd.SequenceCount == -1)
         {
             ImperativeDefinitions.LogBody(cm, idb);
-            InternalErrorException.Raise("Sequence count not ready");
+            InternalErrorException.Raise("Sequence count not ready", "inform7/assertions-module/Chapter 5/To Phrase Family.w", 386);
         }
         return tfd.SequenceCount;
     }
@@ -508,7 +508,7 @@ public static partial class ToPhraseFamily
 
     public static IdBody? BodyOfConstant(CompilerModule cm, ConstantPhrase? cphr)
     {
-        if (cphr is null) InternalErrorException.Raise("null cphr");
+        if (cphr is null) InternalErrorException.Raise("null cphr", "inform7/assertions-module/Chapter 5/To Phrase Family.w", 542);
         if (cphr!.DefnMeant is null)
         {
             foreach (var id in cm.Foundation.Memory.LoopOver<ImperativeDefn>())

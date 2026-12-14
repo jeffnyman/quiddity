@@ -194,14 +194,14 @@ public static class FauxInstances
             if (InterValuePairs.IsSymbolic(val))
             {
                 var S = InterValuePairs.ToSymbolIn(val, pack);
-                if (S is null) InternalErrorException.Raise("malformed map metadata");
+                if (S is null) InternalErrorException.Raise("malformed map metadata", "inter/index-module/Chapter 2/Faux Instances.w", 226);
                 I.Fimd.Exits[i] = SymbolToFauxInstance(fauxSet, S);
             }
             else if (InterValuePairs.IsZero(val) == false)
-                InternalErrorException.Raise("malformed map metadata");
+                InternalErrorException.Raise("malformed map metadata", "inter/index-module/Chapter 2/Faux Instances.w", 229);
             var val2 = ConstantInstruction.ListEntry(P, offset + 1);
             if (InterValuePairs.IsNumber(val2) == false)
-                InternalErrorException.Raise("malformed map metadata");
+                InternalErrorException.Raise("malformed map metadata", "inter/index-module/Chapter 2/Faux Instances.w", 232);
             var N = InterValuePairs.ToNumber(val2);
             if (N != 0) I.Fimd.ExitsSetAt[i] = unchecked((int)N);
         }
@@ -217,11 +217,11 @@ public static class FauxInstances
             if (InterValuePairs.IsSymbolic(val))
             {
                 var S = InterValuePairs.ToSymbolIn(val, pack);
-                if (S is null) InternalErrorException.Raise("malformed map metadata");
+                if (S is null) InternalErrorException.Raise("malformed map metadata", "inter/index-module/Chapter 2/Faux Instances.w", 246);
                 var FL = SymbolToFauxInstance(fauxSet, S);
                 FL!.BackdropPresences.Add(I);
             }
-            else InternalErrorException.Raise("malformed backdrop metadata");
+            else InternalErrorException.Raise("malformed backdrop metadata", "inter/index-module/Chapter 2/Faux Instances.w", 249);
         }
     }
 

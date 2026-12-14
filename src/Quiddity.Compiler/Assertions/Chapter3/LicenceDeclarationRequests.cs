@@ -149,7 +149,7 @@ public static partial class LicenceDeclaration
                 return null;
             }
         }
-        if (L is null) InternalErrorException.Raise("no licence");
+        if (L is null) InternalErrorException.Raise("no licence", "inform7/assertions-module/Chapter 3/Licence Declaration Requests.w", 221);
         L!.DiscussedInSource = true;
         return L;
     }

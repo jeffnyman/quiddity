@@ -52,7 +52,7 @@ public static partial class Actions
         if (rb == a.RbCheck) return an!.CheckRules;
         if (rb == a.RbCarryOut) return an!.CarryOutRules;
         if (rb == a.RbReport) return an!.ReportRules;
-        InternalErrorException.Raise("asked for peculiar fragmented rulebook");
+        InternalErrorException.Raise("asked for peculiar fragmented rulebook", "inform7/if-module/Chapter 4/Actions.w", 83);
         return null;
     }
 

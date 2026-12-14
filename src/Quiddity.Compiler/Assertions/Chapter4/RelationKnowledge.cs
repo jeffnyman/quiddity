@@ -13,9 +13,9 @@ public static partial class AssertionsRelational
     public static void AssertSubtreeInRelationship(CompilerModule cm, ParseNode? value, ParseNode? relationshipSubtree)
     {
         if ((value is null) || (relationshipSubtree is null))
-            InternalErrorException.Raise("assert relation between null subtrees");
+            InternalErrorException.Raise("assert relation between null subtrees", "inform7/assertions-module/Chapter 4/Relation Knowledge.w", 16);
         if (Node.GetType(relationshipSubtree) != Diagrams.RelationshipNt)
-            InternalErrorException.Raise("asserted malformed relationship subtree");
+            InternalErrorException.Raise("asserted malformed relationship subtree", "inform7/assertions-module/Chapter 4/Relation Knowledge.w", 18);
         if (Node.GetType(value) == Diagrams.AndNt)
         {
             AssertSubtreeInRelationship(cm, value!.Down, relationshipSubtree);
@@ -30,7 +30,7 @@ public static partial class AssertionsRelational
                 if ((relationshipSubtree!.Down is null) ||
                     (relationshipSubtree.Down.Next is null) ||
                     (relationshipSubtree.Down.Next.Next is not null))
-                    InternalErrorException.Raise("malformed DIRECTION");
+                    InternalErrorException.Raise("malformed DIRECTION", "inform7/assertions-module/Chapter 4/Relation Knowledge.w", 95);
                 if (Node.GetType(relationshipSubtree.Down) != Diagrams.ProperNounNt)
                 {
                     StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
@@ -70,7 +70,7 @@ public static partial class AssertionsRelational
                 return;
             }
             if ((iy is null) || (id is null))
-                InternalErrorException.Raise("malformed directional subtree");
+                InternalErrorException.Raise("malformed directional subtree", "inform7/assertions-module/Chapter 4/Relation Knowledge.w", 77);
             if (Rvalues.IsNothingObjectConstant(cm, value) != 0)
                 Map.Connect(cm, iy, null, id);
             else if (Rvalues.IsObject(cm, AssertionsNodeAnnotations.Evaluation.Get(value)) != 0)
@@ -112,7 +112,7 @@ public static partial class AssertionsRelational
             // Make assertion about the relation
             var bp = BinaryPredicates.GetReversal(cm.Calculus,
                 (BinaryPredicate?)cm.Linguistics.Annot.Relationship.Get(relationshipSubtree));
-            if (bp is null) InternalErrorException.Raise("asserted bp-less relationship subtree");
+            if (bp is null) InternalErrorException.Raise("asserted bp-less relationship subtree", "inform7/assertions-module/Chapter 4/Relation Knowledge.w", 37);
             SettingPropertyRelations.FixPropertyBp(cm, bp);
             AssertRelationBetweenSubtrees(cm, value, bp, relationshipSubtree.Down);
         }

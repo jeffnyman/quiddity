@@ -93,7 +93,7 @@ public static partial class RTVariables
 
     public static void SetNVE(CompilerModule cm, NonlocalVariable? nlv, NonlocalVariableEmission? nve)
     {
-        if (nlv is null) InternalErrorException.Raise("null nlv");
+        if (nlv is null) InternalErrorException.Raise("null nlv", "inform7/runtime-module/Chapter 5/Variables.w", 91);
         nlv!.CompilationData.LvalueNve = nve!;
         nlv.CompilationData.RvalueNve = nve!;
     }
@@ -127,14 +127,14 @@ public static partial class RTVariables
 
     public static void SetNVEFromExisting(CompilerModule cm, NonlocalVariable? nlv, NonlocalVariable? other)
     {
-        if (nlv is null) InternalErrorException.Raise("null nlv");
-        if (other is null) InternalErrorException.Raise("null other");
+        if (nlv is null) InternalErrorException.Raise("null nlv", "inform7/runtime-module/Chapter 5/Variables.w", 129);
+        if (other is null) InternalErrorException.Raise("null other", "inform7/runtime-module/Chapter 5/Variables.w", 130);
         SetNVE(cm, nlv, other!.CompilationData.RvalueNve);
     }
 
     public static void TieNLVToSharedVariable(CompilerModule cm, NonlocalVariable? nlv, SharedVariable? shv)
     {
-        if (nlv is null) InternalErrorException.Raise("null nlv");
+        if (nlv is null) InternalErrorException.Raise("null nlv", "inform7/runtime-module/Chapter 5/Variables.w", 142);
         if (SharedVariables.IsActor(cm, shv) != 0)
         {
             StoreInThisIname(cm, nlv, Hierarchy.Find(cm, ActorHl));
@@ -180,7 +180,7 @@ public static partial class RTVariables
         }
         else
         {
-            InternalErrorException.Raise("improperly formed nve");
+            InternalErrorException.Raise("improperly formed nve", "inform7/runtime-module/Chapter 5/Variables.w", 178);
         }
     }
 
@@ -370,7 +370,7 @@ public static partial class RTVariables
             {
                 var theOther = AssertionsNodeAnnotations.ConstantNonlocalVariable.Get(val);
                 if (theOther is null) InternalErrorException.Raise(
-                    "Tried to compile initial value of variable as null variable");
+                    "Tried to compile initial value of variable as null variable", "inform7/runtime-module/Chapter 5/Variables.w", 456);
                 if (theOther == nlv)
                 {
                     PM.QuoteSource(cm.Problems, 1, cm.Syntax.CurrentSentence);

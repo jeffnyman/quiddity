@@ -69,8 +69,8 @@ public static class Indexing
 
     private static void CheckOpen(IndexSession? session)
     {
-        if (session is null) InternalErrorException.Raise("no indexing session");
-        if (session!.SessionClosed) InternalErrorException.Raise("closed indexing session");
+        if (session is null) InternalErrorException.Raise("no indexing session", "inter/index-module/Chapter 1/Indexing API.w", 89);
+        if (session!.SessionClosed) InternalErrorException.Raise("closed indexing session", "inter/index-module/Chapter 1/Indexing API.w", 90);
     }
 
     // ------------------------------------------------------------------------
@@ -78,7 +78,7 @@ public static class Indexing
 
     public static IndexSession NewSession(IndexModule m, InterTree? I)
     {
-        if (I is null) InternalErrorException.Raise("no tree to index");
+        if (I is null) InternalErrorException.Raise("no tree to index", "inter/index-module/Chapter 1/Indexing API.w", 117);
         var session = new IndexSession(m, I!, MakeSynopticModuleStage.TakeInventory(I!));
         session.GlobalMapScope = ConfigureIndexMap.GlobalSettings();
         session.Calc = SpatialMap.FreshData();

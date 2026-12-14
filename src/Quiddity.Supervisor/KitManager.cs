@@ -36,7 +36,7 @@ public static class KitManager
     /// <summary>Kits live in the <c>Inter</c> subdirectory of a nest.</summary>
     public static Pathname PathWithinNest(InbuildNest? N)
     {
-        if (N is null) InternalErrorException.Raise("no nest");
+        if (N is null) InternalErrorException.Raise("no nest", "inbuild/supervisor-module/Chapter 4/Kit Manager.w", 35);
         return Pathnames.Down(N!.Location, Str.Literal("Inter"));
     }
 

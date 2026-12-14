@@ -43,7 +43,7 @@ public sealed class WordAssemblages(WordsModule w)
     public WordAssemblage FromWording(Wording wd)
     {
         if (Wordings.Empty(wd) || Wordings.Length(wd) > MaxWordsInAssemblage)
-            InternalErrorException.Raise("assemblage won't fit");
+            InternalErrorException.Raise("assemblage won't fit", "services/words-module/Chapter 2/Word Assemblages.w", 37);
         var wa = NewAssemblage();
         foreach (var i in wd.WordNumbers())
             wa.IndivWords[wa.NoIndivWords++] = w.Lexer.Word(i);
@@ -62,7 +62,7 @@ public sealed class WordAssemblages(WordsModule w)
     public static WordAssemblage Join(WordAssemblage wa1, WordAssemblage wa2)
     {
         if (wa1.NoIndivWords + wa2.NoIndivWords > MaxWordsInAssemblage)
-            InternalErrorException.Raise("assemblage overflow");
+            InternalErrorException.Raise("assemblage overflow", "services/words-module/Chapter 2/Word Assemblages.w", 62);
         var sum = NewAssemblage();
         for (var i = 0; i < wa1.NoIndivWords; i++) sum.IndivWords[sum.NoIndivWords++] = wa1.IndivWords[i];
         for (var i = 0; i < wa2.NoIndivWords; i++) sum.IndivWords[sum.NoIndivWords++] = wa2.IndivWords[i];

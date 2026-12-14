@@ -126,10 +126,10 @@ public static class Json
     /// <summary>Adds an entry to an array; errors propagate, so the result is the array or the erroneous value.</summary>
     public static JsonValue AddToArray(JsonValue? array, JsonValue? newEntry)
     {
-        if (array is null) InternalErrorException.Raise("no array");
+        if (array is null) InternalErrorException.Raise("no array", "inweb/foundation-module/Chapter 4/JSON.w", 134);
         if (array!.JsonType == JsonType.Error) return array;
-        if (array.JsonType != JsonType.Array) InternalErrorException.Raise("not an array");
-        if (newEntry is null) InternalErrorException.Raise("no new entry");
+        if (array.JsonType != JsonType.Array) InternalErrorException.Raise("not an array", "inweb/foundation-module/Chapter 4/JSON.w", 136);
+        if (newEntry is null) InternalErrorException.Raise("no new entry", "inweb/foundation-module/Chapter 4/JSON.w", 137);
         if (newEntry!.JsonType == JsonType.Error) return newEntry;
         array.IfList!.Add(newEntry);
         return array;
@@ -141,10 +141,10 @@ public static class Json
     /// <summary>Adds a member to an object; errors propagate, so the result is the object or the erroneous value.</summary>
     public static JsonValue AddToObject(JsonValue? obj, TextStream? key, JsonValue? value)
     {
-        if (obj is null) InternalErrorException.Raise("no object");
+        if (obj is null) InternalErrorException.Raise("no object", "inweb/foundation-module/Chapter 4/JSON.w", 156);
         if (obj!.JsonType == JsonType.Error) return obj;
-        if (obj.JsonType != JsonType.Object) InternalErrorException.Raise("not an object");
-        if (value is null) InternalErrorException.Raise("no new entry");
+        if (obj.JsonType != JsonType.Object) InternalErrorException.Raise("not an object", "inweb/foundation-module/Chapter 4/JSON.w", 158);
+        if (value is null) InternalErrorException.Raise("no new entry", "inweb/foundation-module/Chapter 4/JSON.w", 159);
         if (value!.JsonType == JsonType.Error) return value;
         var k = Str.Duplicate(key);
         obj.ListIfObject!.Add(k);
@@ -155,18 +155,18 @@ public static class Json
     /// <summary>The member with this key, or null if there is none.</summary>
     public static JsonValue? LookUpObject(JsonValue? obj, TextStream? key)
     {
-        if (obj is null) InternalErrorException.Raise("no object");
+        if (obj is null) InternalErrorException.Raise("no object", "inweb/foundation-module/Chapter 4/JSON.w", 173);
         if (obj!.JsonType == JsonType.Error) return null;
-        if (obj.JsonType != JsonType.Object) InternalErrorException.Raise("not an object");
+        if (obj.JsonType != JsonType.Object) InternalErrorException.Raise("not an object", "inweb/foundation-module/Chapter 4/JSON.w", 175);
         return (JsonValue?)Dictionaries.Find(obj.DictionaryIfObject, key)?.Value;
     }
 
     /// <summary>Changes the member with this key, adding it if need be.</summary>
     public static void ChangeObject(JsonValue? obj, TextStream? key, JsonValue? val)
     {
-        if (obj is null) InternalErrorException.Raise("no object");
-        if (obj!.JsonType == JsonType.Error) InternalErrorException.Raise("erroneous object");
-        if (obj.JsonType != JsonType.Object) InternalErrorException.Raise("not an object");
+        if (obj is null) InternalErrorException.Raise("no object", "inweb/foundation-module/Chapter 4/JSON.w", 185);
+        if (obj!.JsonType == JsonType.Error) InternalErrorException.Raise("erroneous object", "inweb/foundation-module/Chapter 4/JSON.w", 186);
+        if (obj.JsonType != JsonType.Object) InternalErrorException.Raise("not an object", "inweb/foundation-module/Chapter 4/JSON.w", 187);
         var de = Dictionaries.Find(obj.DictionaryIfObject, key);
         if (de is null) AddToObject(obj, key, val);
         else de.Value = val;
@@ -422,11 +422,11 @@ public static class Json
     /// <summary>Writes a value as JSON: objects one member per line, indented, arrays on one line.</summary>
     public static void Encode(TextStream? output, JsonValue? j)
     {
-        if (j is null) InternalErrorException.Raise("no JSON value supplied");
+        if (j is null) InternalErrorException.Raise("no JSON value supplied", "inweb/foundation-module/Chapter 4/JSON.w", 522);
         switch (j!.JsonType)
         {
             case JsonType.Error:
-                InternalErrorException.Raise("tried to encode erroneous JSON");
+                InternalErrorException.Raise("tried to encode erroneous JSON", "inweb/foundation-module/Chapter 4/JSON.w", 525);
                 break;
             case JsonType.Number:
                 Writers.WriteLiteral(output, CLibrary.FormatInt("%d", j.IfInteger));
@@ -442,7 +442,7 @@ public static class Json
             case JsonType.Boolean:
                 if (j.IfBoolean == 1) Writers.WriteLiteral(output, "true");
                 else if (j.IfBoolean == 0) Writers.WriteLiteral(output, "false");
-                else InternalErrorException.Raise("improper boolean JSON value");
+                else InternalErrorException.Raise("improper boolean JSON value", "inweb/foundation-module/Chapter 4/JSON.w", 538);
                 break;
             case JsonType.Array:
                 {
@@ -467,7 +467,7 @@ public static class Json
                     {
                         if (count++ > 0) Writers.WriteLiteral(output, ",\n");
                         var e = (JsonValue?)Dictionaries.ReadValue(j.DictionaryIfObject, key);
-                        if (e is null) InternalErrorException.Raise("broken JSON object dictionary");
+                        if (e is null) InternalErrorException.Raise("broken JSON object dictionary", "inweb/foundation-module/Chapter 4/JSON.w", 560);
                         Writers.WriteLiteral(output, "\"");
                         EncodeString(output, key);
                         Writers.WriteLiteral(output, "\": ");
@@ -482,7 +482,7 @@ public static class Json
                 Writers.WriteLiteral(output, "null");
                 break;
             default:
-                InternalErrorException.Raise("unsupported JSON value type");
+                InternalErrorException.Raise("unsupported JSON value type", "inweb/foundation-module/Chapter 4/JSON.w", 573);
                 break;
         }
     }
@@ -548,9 +548,9 @@ public static class Json
 
     public static void RequireEntry(JsonSingleRequirement? arraySr, JsonRequirement? entrySr)
     {
-        if (arraySr is null) InternalErrorException.Raise("no array");
-        if (arraySr!.ThisType is null || arraySr.ThisType.JsonType != JsonType.Array) InternalErrorException.Raise("not an array");
-        if (entrySr is null) InternalErrorException.Raise("no new entry");
+        if (arraySr is null) InternalErrorException.Raise("no array", "inweb/foundation-module/Chapter 4/JSON.w", 726);
+        if (arraySr!.ThisType is null || arraySr.ThisType.JsonType != JsonType.Array) InternalErrorException.Raise("not an array", "inweb/foundation-module/Chapter 4/JSON.w", 728);
+        if (entrySr is null) InternalErrorException.Raise("no new entry", "inweb/foundation-module/Chapter 4/JSON.w", 729);
         arraySr.ThisType!.IfList!.Add(entrySr!);
     }
 
@@ -562,9 +562,9 @@ public static class Json
 
     private static void RequirePairInner(JsonSingleRequirement? objSr, TextStream? key, JsonRequirement? req, bool optional)
     {
-        if (objSr is null) InternalErrorException.Raise("no object");
-        if (objSr!.ThisType is null || objSr.ThisType.JsonType != JsonType.Object) InternalErrorException.Raise("not an object");
-        if (req is null) InternalErrorException.Raise("no val req");
+        if (objSr is null) InternalErrorException.Raise("no object", "inweb/foundation-module/Chapter 4/JSON.w", 747);
+        if (objSr!.ThisType is null || objSr.ThisType.JsonType != JsonType.Object) InternalErrorException.Raise("not an object", "inweb/foundation-module/Chapter 4/JSON.w", 749);
+        if (req is null) InternalErrorException.Raise("no val req", "inweb/foundation-module/Chapter 4/JSON.w", 750);
         var k = Str.Duplicate(key);
         objSr.ThisType!.ListIfObject!.Add(k);
         Dictionaries.Create(objSr.ThisType.DictionaryIfObject, k).Value = new JsonPairRequirement { Req = req!, Optional = optional };
@@ -572,8 +572,8 @@ public static class Json
 
     public static JsonPairRequirement? LookUpPair(JsonSingleRequirement? objSr, TextStream? key)
     {
-        if (objSr is null) InternalErrorException.Raise("no object");
-        if (objSr!.ThisType is null || objSr.ThisType.JsonType != JsonType.Object) InternalErrorException.Raise("not an object");
+        if (objSr is null) InternalErrorException.Raise("no object", "inweb/foundation-module/Chapter 4/JSON.w", 765);
+        if (objSr!.ThisType is null || objSr.ThisType.JsonType != JsonType.Object) InternalErrorException.Raise("not an object", "inweb/foundation-module/Chapter 4/JSON.w", 767);
         return (JsonPairRequirement?)Dictionaries.Find(objSr.ThisType!.DictionaryIfObject, key)?.Value;
     }
 
@@ -613,8 +613,8 @@ public static class Json
 
     private static bool ValidateR(JsonValue? val, JsonRequirement? req, List<TextStream>? errs, Stack<TextStream> location)
     {
-        if (val is null) InternalErrorException.Raise("no value");
-        if (req is null) InternalErrorException.Raise("no req");
+        if (val is null) InternalErrorException.Raise("no value", "inweb/foundation-module/Chapter 4/JSON.w", 830);
+        if (req is null) InternalErrorException.Raise("no req", "inweb/foundation-module/Chapter 4/JSON.w", 831);
         foreach (var sing in req!.Alternatives)
             if (ValidateSingleR(val!, sing!, null, location)) return true;
         if (req.Alternatives.Count > 0) ValidateSingleR(val!, req.Alternatives[0]!, errs, location);
@@ -643,7 +643,7 @@ public static class Json
             return true;
         }
         if (req.ThisType is not null) return ValidateAgainstType(val, req.ThisType, req, errs, location);
-        return InternalErrorException.Raise<bool>("bad single requirement");
+        return InternalErrorException.Raise<bool>("bad single requirement", "inweb/foundation-module/Chapter 4/JSON.w", 857);
     }
 
     private static bool ValidateAgainstType(JsonValue val, JsonTypeRequirement type, JsonSingleRequirement req,
@@ -691,7 +691,7 @@ public static class Json
             foreach (var key in val.ListIfObject!)
             {
                 var e = (JsonValue?)Dictionaries.ReadValue(val.DictionaryIfObject, key);
-                if (e is null) InternalErrorException.Raise("broken JSON object dictionary");
+                if (e is null) InternalErrorException.Raise("broken JSON object dictionary", "inweb/foundation-module/Chapter 4/JSON.w", 938);
                 var pr = LookUpPair(req, key);
                 var at = Streams.NewInMemory();
                 Streams.PutC('.', at);
@@ -715,7 +715,7 @@ public static class Json
             foreach (var key in type.ListIfObject!)
             {
                 var pr = (JsonPairRequirement?)Dictionaries.ReadValue(type.DictionaryIfObject, key);
-                if (pr is null) InternalErrorException.Raise("broken JSON object requirement");
+                if (pr is null) InternalErrorException.Raise("broken JSON object requirement", "inweb/foundation-module/Chapter 4/JSON.w", 931);
                 if (!pr!.Optional && LookUpObject(val, key) is null)
                 {
                     var msg = Streams.NewInMemory();
@@ -892,7 +892,7 @@ public static class Json
 
     private static void EncodeReqR(TextStream? output, JsonRequirement? req)
     {
-        if (req is null) InternalErrorException.Raise("no JSON value supplied");
+        if (req is null) InternalErrorException.Raise("no JSON value supplied", "inweb/foundation-module/Chapter 4/JSON.w", 1265);
         var l = req!.Alternatives.Count;
         if (l > 1) Writers.WriteLiteral(output, "( ");
         var c = 0;
@@ -945,7 +945,7 @@ public static class Json
                     {
                         if (count++ > 0) Writers.WriteLiteral(output, ",\n");
                         var pr = (JsonPairRequirement?)Dictionaries.ReadValue(type.DictionaryIfObject, key);
-                        if (pr is null) InternalErrorException.Raise("broken JSON req dictionary");
+                        if (pr is null) InternalErrorException.Raise("broken JSON req dictionary", "inweb/foundation-module/Chapter 4/JSON.w", 1312);
                         if (pr!.Optional) Writers.WriteLiteral(output, "?");
                         Writers.WriteLiteral(output, "\"");
                         EncodeString(output, key);

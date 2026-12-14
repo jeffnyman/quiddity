@@ -46,7 +46,7 @@ public static class Registries
     /// </summary>
     public static bool ReadRoster(InbuildRegistry? R)
     {
-        if (R is null) InternalErrorException.Raise("no registry");
+        if (R is null) InternalErrorException.Raise("no registry", "inbuild/supervisor-module/Chapter 2/Registries.w", 36);
         var s = R!.Supervisor;
         var f = s.Foundation;
         R.Roster = null;
@@ -90,7 +90,7 @@ public static class Registries
             s.JsonRegistryMetadataRequirements = Json.ReadRequirementsFile(s.Foundation, null, F);
         }
         var req = Json.LookUpRequirements(s.JsonRegistryMetadataRequirements, Str.Literal("registry-metadata"));
-        if (req is null) InternalErrorException.Raise("JSON metadata file did not define <registry-metadata>");
+        if (req is null) InternalErrorException.Raise("JSON metadata file did not define <registry-metadata>", "inbuild/supervisor-module/Chapter 2/Registries.w", 80);
         return req;
     }
 
@@ -100,7 +100,7 @@ public static class Registries
     /// <summary>Preprocesses each file <c>R/source/X.Y</c> into <c>R/X.Y</c>.</summary>
     public static void Build(InbuildRegistry? R)
     {
-        if (R is null) InternalErrorException.Raise("no registry");
+        if (R is null) InternalErrorException.Raise("no registry", "inbuild/supervisor-module/Chapter 2/Registries.w", 92);
         var f = R!.Supervisor.Foundation;
         var ML = new List<PreprocessorMacro>();
 
@@ -398,7 +398,7 @@ public static class Registries
         if (section is not null)
         {
             var title = Json.LookUpObject(section, Str.Literal("title"));
-            if (title is null) InternalErrorException.Raise("could not find title");
+            if (title is null) InternalErrorException.Raise("could not find title", "inbuild/supervisor-module/Chapter 2/Registries.w", 475);
             FoundationOf(pps).WriteTo(pps.Dest, "%S", title!.IfString);
         }
     }
@@ -422,7 +422,7 @@ public static class Registries
         if (subsection is not null)
         {
             var title = Json.LookUpObject(subsection, Str.Literal("title"));
-            if (title is null) InternalErrorException.Raise("could not find title");
+            if (title is null) InternalErrorException.Raise("could not find title", "inbuild/supervisor-module/Chapter 2/Registries.w", 503);
             FoundationOf(pps).WriteTo(pps.Dest, "%S", title!.IfString);
         }
     }
@@ -480,7 +480,7 @@ public static class Registries
     public static JsonValue? ResourceFromTextualId(InbuildRegistry? R, TextStream? id, TextStream? sectionId,
         TextStream? subsectionId)
     {
-        if (R is null || R.Roster is null) InternalErrorException.Raise("bad registry");
+        if (R is null || R.Roster is null) InternalErrorException.Raise("bad registry", "inbuild/supervisor-module/Chapter 2/Registries.w", 564);
         var f = R!.Supervisor.Foundation;
         int i = 0, j = 0, k = 0;
         foreach (var E in SectionsOf(R)!.IfList!)
@@ -508,7 +508,7 @@ public static class Registries
     /// <summary>The section with a SID, writing its mark (1, 2, 3, ...); or null, after printing an error.</summary>
     public static JsonValue? SectionFromTextualId(InbuildRegistry? R, TextStream? sid, TextStream? mark)
     {
-        if (R is null || R.Roster is null) InternalErrorException.Raise("bad registry");
+        if (R is null || R.Roster is null) InternalErrorException.Raise("bad registry", "inbuild/supervisor-module/Chapter 2/Registries.w", 605);
         var f = R!.Supervisor.Foundation;
         var i = 0;
         foreach (var E in SectionsOf(R)!.IfList!)
@@ -531,7 +531,7 @@ public static class Registries
     public static JsonValue? SubsectionFromTextualId(InbuildRegistry? R, TextStream? ssid, TextStream? mark,
         TextStream? submark)
     {
-        if (R is null || R.Roster is null) InternalErrorException.Raise("bad registry");
+        if (R is null || R.Roster is null) InternalErrorException.Raise("bad registry", "inbuild/supervisor-module/Chapter 2/Registries.w", 633);
         var f = R!.Supervisor.Foundation;
         int i = 0, j = 0;
         foreach (var E in SectionsOf(R)!.IfList!)

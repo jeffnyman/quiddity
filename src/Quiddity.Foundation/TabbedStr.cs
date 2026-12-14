@@ -50,7 +50,7 @@ public static class TabbedStr
 
     public static void AdvanceBy(ref TabbedStringIterator mdw, int n)
     {
-        if (n < 0) InternalErrorException.Raise("There's no going back");
+        if (n < 0) InternalErrorException.Raise("There's no going back", "inweb/foundation-module/Chapter 4/Tab Stops.w", 76);
         for (var i = 0; i < n; i++) Advance(ref mdw);
     }
 

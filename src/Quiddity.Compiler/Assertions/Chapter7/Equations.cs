@@ -286,7 +286,7 @@ public static partial class Equations
                         break;
                 }
             }
-            else InternalErrorException.Raise("malformed equation sentence");
+            else InternalErrorException.Raise("malformed equation sentence", "inform7/assertions-module/Chapter 7/Equations.w", 200);
 
             // Register any names for this equation
             if (Wordings.Nonempty(NO))
@@ -902,7 +902,7 @@ public static partial class Equations
 
         while (true)
         {
-            if (a.SrSp <= 0) InternalErrorException.Raise("SR stack empty");
+            if (a.SrSp <= 0) InternalErrorException.Raise("SR stack empty", "inform7/assertions-module/Chapter 7/Equations.w", 1041);
 
             if ((a.SrStack[a.SrSp - 1]!.EqnType == AssertionsModule.EndEqn) &&
                 (tok!.EqnType == AssertionsModule.EndEqn)) break;
@@ -924,7 +924,7 @@ public static partial class Equations
             }
             else return 0;
 
-            if (safetyCutout-- < 0) InternalErrorException.Raise("SR parser deadlocked");
+            if (safetyCutout-- < 0) InternalErrorException.Raise("SR parser deadlocked", "inform7/assertions-module/Chapter 7/Equations.w", 1051);
         }
 
         if ((a.EmitterSp != 1) || (a.SrSp != 1)) return 0;
@@ -998,13 +998,13 @@ public static partial class Equations
                     case AssertionsModule.ImplicitApplicationOperation: return 5;
                     case KindsDimensions.NegateOperation: return 1;
                 }
-                InternalErrorException.Raise("unknown operator precedence");
+                InternalErrorException.Raise("unknown operator precedence", "inform7/assertions-module/Chapter 7/Equations.w", 1169);
                 return 0;
             case AssertionsModule.OpenBracketEqn: return 0;
             case AssertionsModule.CloseBracketEqn: return 16;
             case AssertionsModule.EndEqn: return 0;
         }
-        InternalErrorException.Raise("unknown f-value");
+        InternalErrorException.Raise("unknown f-value", "inform7/assertions-module/Chapter 7/Equations.w", 1174);
         return 0;
     }
 
@@ -1027,13 +1027,13 @@ public static partial class Equations
                     case AssertionsModule.ImplicitApplicationOperation: return 14;
                     case KindsDimensions.NegateOperation: return 12;
                 }
-                InternalErrorException.Raise("unknown operator precedence");
+                InternalErrorException.Raise("unknown operator precedence", "inform7/assertions-module/Chapter 7/Equations.w", 1193);
                 return 0;
             case AssertionsModule.OpenBracketEqn: return 15;
             case AssertionsModule.CloseBracketEqn: return 0;
             case AssertionsModule.EndEqn: return 0;
         }
-        InternalErrorException.Raise("unknown g-value");
+        InternalErrorException.Raise("unknown g-value", "inform7/assertions-module/Chapter 7/Equations.w", 1198);
         return 0;
     }
 
@@ -1123,7 +1123,7 @@ public static partial class Equations
                     else
                         TypecheckArithmetic(cm, eqn, tok, ref result);
                     break;
-                default: InternalErrorException.Raise("forbidden enode found in parsed equation"); break;
+                default: InternalErrorException.Raise("forbidden enode found in parsed equation", "inform7/assertions-module/Chapter 7/Equations.w", 1294); break;
             }
         }
         tok.GKAfter = tok.GKBefore;
@@ -1460,7 +1460,7 @@ public static partial class Equations
                     if ((fnode.LeafSymbol is null) || (fnode.LeafSymbol.FunctionNotated is null))
                     {
                         LogEquationNode(cm, fnode);
-                        InternalErrorException.Raise("not a function being applied");
+                        InternalErrorException.Raise("not a function being applied", "inform7/assertions-module/Chapter 7/Equations.w", 1787);
                     }
                     var fbody = fnode.LeafSymbol!.FunctionNotated!;
                     var finv = ToPhraseFamily.Inverse(cm, fbody.HeadOfDefn);
@@ -1492,7 +1492,7 @@ public static partial class Equations
                         case KindsDimensions.DivideOperation: newOp = KindsDimensions.TimesOperation; promote = 0; break;
                         default:
                             cm.Foundation.Log("%d\n", op);
-                            InternalErrorException.Raise("strange operator in rearrangement");
+                            InternalErrorException.Raise("strange operator in rearrangement", "inform7/assertions-module/Chapter 7/Equations.w", 1672);
                             break;
                     }
                     var E = oldLHS.EnodeOperands[1 - promote];
@@ -1536,7 +1536,7 @@ public static partial class Equations
                             sq.EnodeOperands[1] = oldRHS;
                             break;
                         }
-                    default: InternalErrorException.Raise("unanticipated operator in rearrangement"); break;
+                    default: InternalErrorException.Raise("unanticipated operator in rearrangement", "inform7/assertions-module/Chapter 7/Equations.w", 1840); break;
                 }
             }
         }

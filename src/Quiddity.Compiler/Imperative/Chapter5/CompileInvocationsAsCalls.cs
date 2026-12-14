@@ -61,7 +61,7 @@ public static partial class CallingFunctions
     private static Kind? ReturnKind(CompilerModule cm, TokensPacket tokens)
     {
         var K = tokens.FnKind;
-        if (QKinds.GetConstruct(K) != cm.Kinds.ConPhrase) InternalErrorException.Raise("no function kind");
+        if (QKinds.GetConstruct(K) != cm.Kinds.ConPhrase) InternalErrorException.Raise("no function kind", "inform7/imperative-module/Chapter 5/Compile Invocations As Calls.w", 44);
         QKinds.BinaryConstructionMaterial(K, out _, out var returnKind);
         return returnKind;
     }

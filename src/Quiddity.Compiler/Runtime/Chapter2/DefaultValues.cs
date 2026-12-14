@@ -85,7 +85,7 @@ public static partial class DefaultValues
                 Holsters.HolsterPair(VH, defVal);
                 return 1;
             }
-            InternalErrorException.Raise("thwarted on gdv inter");
+            InternalErrorException.Raise("thwarted on gdv inter", "inform7/runtime-module/Chapter 2/Default Values.w", 48);
         }
         if (KindsBehaviour.IsSubkindOfObject(cm.Kinds, K))
         {

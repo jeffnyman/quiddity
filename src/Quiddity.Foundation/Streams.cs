@@ -127,7 +127,7 @@ public static class Streams
     public static byte[] AsIsoString(TextStream? stream)
     {
         if (stream is null) return [];
-        if (stream.file is not null) InternalErrorException.Raise("stream_get_text on file stream");
+        if (stream.file is not null) InternalErrorException.Raise("stream_get_text on file stream", "inweb/foundation-module/Chapter 2/Streams.w", 553);
         var bytes = new byte[stream.charsWritten];
         for (var i = 0; i < stream.charsWritten; i++)
         {
@@ -141,7 +141,7 @@ public static class Streams
     public static byte[] AsUtf8String(TextStream? stream)
     {
         if (stream is null) return [];
-        if (stream.file is not null) InternalErrorException.Raise("stream_get_text on file stream");
+        if (stream.file is not null) InternalErrorException.Raise("stream_get_text on file stream", "inweb/foundation-module/Chapter 2/Streams.w", 570);
         var bytes = new List<byte>(stream.charsWritten);
         for (var i = 0; i < stream.charsWritten; i++) AppendUtf8(bytes, stream.memory[i]);
         return [.. bytes];
@@ -185,8 +185,8 @@ public static class Streams
     /// <summary>Closes a stream; a file stream is flushed and its file closed.</summary>
     public static void Close(TextStream? stream)
     {
-        if (stream is null) InternalErrorException.Raise("tried to close NULL stream");
-        if (stream!.closed) InternalErrorException.Raise("stream closed twice");
+        if (stream is null) InternalErrorException.Raise("tried to close NULL stream", "inweb/foundation-module/Chapter 2/Streams.w", 646);
+        if (stream!.closed) InternalErrorException.Raise("stream closed twice", "inweb/foundation-module/Chapter 2/Streams.w", 649);
         stream.closed = true;
         if (stream.file is not null)
         {
@@ -212,7 +212,7 @@ public static class Streams
                 PutC(' ', stream); PutC(' ', stream); PutC(' ', stream); PutC(' ', stream);
             }
         }
-        if ((stream.flags & TextStream.ReadOnly) != 0) InternalErrorException.Raise("modifying read-only stream");
+        if ((stream.flags & TextStream.ReadOnly) != 0) InternalErrorException.Raise("modifying read-only stream", "inweb/foundation-module/Chapter 2/Streams.w", 700);
         if ((stream.flags & TextStream.UsesXmlEscapes) != 0)
         {
             switch (c)
@@ -236,7 +236,7 @@ public static class Streams
             }
             else
             {
-                InternalErrorException.Raise("stream has unknown text encoding");
+                InternalErrorException.Raise("stream has unknown text encoding", "inweb/foundation-module/Chapter 2/Streams.w", 717);
             }
             stream.charsWritten++;
         }
@@ -318,7 +318,7 @@ public static class Streams
         if (stream is null) return;
         if ((stream.flags & TextStream.IndentationMask) == 0)
         {
-            if (!errorsHaveOccurred) InternalErrorException.Raise("stream indentation negative");
+            if (!errorsHaveOccurred) InternalErrorException.Raise("stream indentation negative", "inweb/foundation-module/Chapter 2/Streams.w", 839);
             return;
         }
         stream.flags -= TextStream.IndentationBase;
@@ -343,14 +343,14 @@ public static class Streams
     public static uint Latest(TextStream? stream)
     {
         if (stream is null) return 0;
-        if (stream.file is not null) InternalErrorException.Raise("stream_latest on file stream");
+        if (stream.file is not null) InternalErrorException.Raise("stream_latest on file stream", "inweb/foundation-module/Chapter 2/Streams.w", 880);
         return stream.charsWritten > 0 ? stream.memory[stream.charsWritten - 1] : 0;
     }
 
     public static uint GetCharAtIndex(TextStream? stream, int position)
     {
-        if (stream is null) InternalErrorException.Raise("examining null stream");
-        if (stream!.file is not null) InternalErrorException.Raise("examining file stream");
+        if (stream is null) InternalErrorException.Raise("examining null stream", "inweb/foundation-module/Chapter 2/Streams.w", 895);
+        if (stream!.file is not null) InternalErrorException.Raise("examining file stream", "inweb/foundation-module/Chapter 2/Streams.w", 896);
         if (position >= stream.charsWritten) return 0;
         return stream.memory[position];
     }
@@ -358,10 +358,10 @@ public static class Streams
     /// <summary>Overwrites a character; writing 0 truncates the stream at that point.</summary>
     public static void PutCharAtIndex(TextStream? stream, int position, uint c)
     {
-        if (stream is null) InternalErrorException.Raise("modifying null stream");
-        if (stream!.file is not null) InternalErrorException.Raise("modifying file stream");
-        if ((stream.flags & TextStream.ReadOnly) != 0) InternalErrorException.Raise("modifying read-only stream");
-        if (position >= stream.charsWritten) InternalErrorException.Raise("overrun memory stream");
+        if (stream is null) InternalErrorException.Raise("modifying null stream", "inweb/foundation-module/Chapter 2/Streams.w", 907);
+        if (stream!.file is not null) InternalErrorException.Raise("modifying file stream", "inweb/foundation-module/Chapter 2/Streams.w", 908);
+        if ((stream.flags & TextStream.ReadOnly) != 0) InternalErrorException.Raise("modifying read-only stream", "inweb/foundation-module/Chapter 2/Streams.w", 909);
+        if (position >= stream.charsWritten) InternalErrorException.Raise("overrun memory stream", "inweb/foundation-module/Chapter 2/Streams.w", 913);
         stream.memory[position] = c;
         if (c == 0) stream.charsWritten = position;
     }
@@ -371,9 +371,9 @@ public static class Streams
     {
         if (stream is null) return;
         if (position < 0) position = 0;
-        if (stream.file is not null) InternalErrorException.Raise("stream_set_position on file stream");
-        if ((stream.flags & TextStream.ReadOnly) != 0) InternalErrorException.Raise("modifying read-only stream");
-        if (position > stream.charsWritten) InternalErrorException.Raise("can't set position forwards");
+        if (stream.file is not null) InternalErrorException.Raise("stream_set_position on file stream", "inweb/foundation-module/Chapter 2/Streams.w", 935);
+        if ((stream.flags & TextStream.ReadOnly) != 0) InternalErrorException.Raise("modifying read-only stream", "inweb/foundation-module/Chapter 2/Streams.w", 936);
+        if (position > stream.charsWritten) InternalErrorException.Raise("can't set position forwards", "inweb/foundation-module/Chapter 2/Streams.w", 941);
         stream.charsWritten = position;
     }
 
@@ -384,8 +384,8 @@ public static class Streams
     public static void Copy(TextStream? to, TextStream? from)
     {
         if (from is null || to is null) return;
-        if (ReferenceEquals(from, to)) InternalErrorException.Raise("tried to copy a stream to itself");
-        if (from.file is not null) InternalErrorException.Raise("stream_copy from file stream");
+        if (ReferenceEquals(from, to)) InternalErrorException.Raise("tried to copy a stream to itself", "inweb/foundation-module/Chapter 2/Streams.w", 958);
+        if (from.file is not null) InternalErrorException.Raise("stream_copy from file stream", "inweb/foundation-module/Chapter 2/Streams.w", 959);
         var n = from.charsWritten;
         for (var i = 0; i < n; i++) PutC(from.memory[i], to);
     }

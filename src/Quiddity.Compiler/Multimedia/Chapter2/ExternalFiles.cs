@@ -229,7 +229,7 @@ public static partial class ExternalFiles
         if (Wordings.Empty(FN)) return;
         var p = cm.Words.Lexer.WordText(Wordings.FirstWn(FN));
         if (preform.ParseNtAgainstWordRange(nts.ExternalFileSentenceSubject, W) == 0)
-            InternalErrorException.Raise("bad ef grammar");
+            InternalErrorException.Raise("bad ef grammar", "inform7/multimedia-module/Chapter 2/External Files.w", 128);
         var NW = nts.ExternalFileName.GetRW(1);
         var format = cm.Words.Nonterminals.MostRecentResult;
         // Reject a bad filename

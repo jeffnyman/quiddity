@@ -100,7 +100,7 @@ public static class Quantifiers
         if (m.QuantifierOperatorPrim is not null)
         {
             if (op is not ("==" or "~=" or ">=" or ">" or "<=" or "<"))
-                InternalErrorException.Raise("unfamiliar operator");
+                InternalErrorException.Raise("unfamiliar operator", "services/linguistics-module/Chapter 2/Determiners and Quantifiers.w", 126);
             quant.OperatorPrim = m.QuantifierOperatorPrim(op);
         }
         quant.TCoefficient = t;
@@ -144,7 +144,7 @@ public static class Quantifiers
         det.TakesNumber = num;
         det.AllowsPrefixedNot = not;
         det.QuantifierMeant = quant!;
-        if (quant is null) InternalErrorException.Raise("created meaningless quantifier");
+        if (quant is null) InternalErrorException.Raise("created meaningless quantifier", "services/linguistics-module/Chapter 2/Determiners and Quantifiers.w", 338);
         det.IndexText = text;
         det.InStock = Stock.New(m, m.DeterminersCategory, det);
         return det;

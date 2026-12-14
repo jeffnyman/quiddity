@@ -179,7 +179,7 @@ public static class CopyErrors
                 f.WriteTo(OUT, "%S: %S", CopyGenreName(CE), CE.Details); break;
             case LexerCe: WriteALexerError(f, OUT, CE); break;
             case SyntaxCe: WriteASyntaxError(f, OUT, CE); break;
-            default: InternalErrorException.Raise("an unknown error occurred"); break;
+            default: InternalErrorException.Raise("an unknown error occurred", "inbuild/supervisor-module/Chapter 2/Copy Errors.w", 162); break;
         }
     }
 

@@ -243,7 +243,7 @@ public sealed class Html(FoundationModule f)
     public void OpenIndentedP(TextStream? output, int depth, string cls)
     {
         var margin = depth;
-        if (margin < 1) InternalErrorException.Raise("minimal HTML indentation is 1");
+        if (margin < 1) InternalErrorException.Raise("minimal HTML indentation is 1", "inweb/foundation-module/Chapter 5/HTML.w", 195);
         if (margin > 9) margin = 9;
         OpenWith(output, "p", "class=\"%sin%d\"", cls, margin);
         while (depth > 9)
@@ -346,7 +346,7 @@ public sealed class Html(FoundationModule f)
         if (TextFiles.Read(f, m, false, null, false, IncorporateHelper, null, output) == 0)
         {
             f.WriteTo(f.StdErr, "%f", m);
-            InternalErrorException.Raise("Unable to open model JS material for reading");
+            InternalErrorException.Raise("Unable to open model JS material for reading", "inweb/foundation-module/Chapter 5/HTML.w", 293);
         }
     }
 
@@ -375,7 +375,7 @@ public sealed class Html(FoundationModule f)
         if (TextFiles.Read(f, m, false, null, false, IncorporateHelper, null, output) == 0)
         {
             f.WriteTo(f.StdErr, "CSS filename: %f\n", m);
-            InternalErrorException.Raise("Unable to open model CSS material for reading");
+            InternalErrorException.Raise("Unable to open model CSS material for reading", "inweb/foundation-module/Chapter 5/HTML.w", 329);
         }
         CloseCss(output);
     }
@@ -385,7 +385,7 @@ public sealed class Html(FoundationModule f)
     public void IncorporateHtmlFromFile(TextStream? output, Filename m)
     {
         if (TextFiles.Read(f, m, false, null, false, IncorporateHelper, null, output) == 0)
-            InternalErrorException.Raise("Unable to open model HTML material for reading");
+            InternalErrorException.Raise("Unable to open model HTML material for reading", "inweb/foundation-module/Chapter 5/HTML.w", 352);
     }
 
     private void IncorporateHelper(TextStream lineOfTemplate, TextFilePosition tfp, TextStream? output) =>

@@ -39,7 +39,7 @@ public static partial class RTKindIDs
         var iname = RTKindConstructors.WeakIDIname(cm, con);
         if (iname is not null) return iname;
         cm.Foundation.Log("%u has no weak ID iname\n", K);
-        InternalErrorException.Raise("kind has no weak ID iname");
+        InternalErrorException.Raise("kind has no weak ID iname", "inform7/runtime-module/Chapter 5/Kind IDs.w", 51);
         return null;
     }
 

@@ -181,7 +181,7 @@ public static partial class Dash
     {
         var v = cm.Values;
         var f = cm.Foundation;
-        if (p is null) InternalErrorException.Raise("Dash on null node");
+        if (p is null) InternalErrorException.Raise("Dash on null node", "inform7/values-module/Chapter 5/Dash.w", 234);
 
         if (v.DashRecursionCount >= ValuesModule.MaxDashRecursion) return NeverMatch;
         v.DashRecursionCount++;
@@ -198,7 +198,7 @@ public static partial class Dash
             case AlwaysMatch: LogDashLeft(cm); LogIfMatching(cm, "== always\n"); break;
             case SometimesMatch: LogDashLeft(cm); LogIfMatching(cm, "== sometimes\n"); break;
             case NeverMatch: LogDashLeft(cm); LogIfMatching(cm, "== never\n"); break;
-            default: InternalErrorException.Raise("impossible verdict from Dash"); break;
+            default: InternalErrorException.Raise("impossible verdict from Dash", "inform7/values-module/Chapter 5/Dash.w", 250); break;
         }
         Streams.Outdent(f.DebugLog);
 
@@ -1716,7 +1716,7 @@ public static partial class Dash
         }
         var prn = Rvalues.ToProperty(cm, theProperty);
         if (prn is null)
-            InternalErrorException.Raise("null property name in type checking");
+            InternalErrorException.Raise("null property name in type checking", "inform7/values-module/Chapter 5/Dash.w", 1921);
         if (Properties.IsEitherOr(cm, prn) != 0)
         {
             GrosserThanGrossProblem(cm);
@@ -1806,7 +1806,7 @@ public static partial class Dash
     {
         if (Node.Is(operand!.Down, NodeType.UnknownNt)) return null;
         if (Node.GetType(operand) != (uint)CoreModule.RvalueContextNt)
-            InternalErrorException.Raise("arithmetic operand not an rvalue");
+            InternalErrorException.Raise("arithmetic operand not an rvalue", "inform7/values-module/Chapter 5/Dash.w", 2117);
         Kind? expected = null;
         var check = operand.Down;
         if (Node.Is(check, NodeType.AmbiguityNt)) check = check!.Down;
@@ -2644,20 +2644,20 @@ public static partial class Dash
 
     public static void SetFlag(CompilerModule cm, ParseNode? p, int flag)
     {
-        if (p is null) InternalErrorException.Raise("tried to set flag for null p");
+        if (p is null) InternalErrorException.Raise("tried to set flag for null p", "inform7/values-module/Chapter 5/Dash.w", 3393);
         var bm = Annotations.ReadInt(p, CoreModule.EpistemologicalStatusAnnot);
         Annotations.WriteInt(p, CoreModule.EpistemologicalStatusAnnot, bm | flag);
     }
 
     public static void ClearFlags(CompilerModule cm, ParseNode? p)
     {
-        if (p is null) InternalErrorException.Raise("tried to clear flags for null p");
+        if (p is null) InternalErrorException.Raise("tried to clear flags for null p", "inform7/values-module/Chapter 5/Dash.w", 3399);
         Annotations.WriteInt(p, CoreModule.EpistemologicalStatusAnnot, 0);
     }
 
     public static void ClearFlag(CompilerModule cm, ParseNode? p, int flag)
     {
-        if (p is null) InternalErrorException.Raise("tried to clear flag for null p");
+        if (p is null) InternalErrorException.Raise("tried to clear flag for null p", "inform7/values-module/Chapter 5/Dash.w", 3404);
         var bm = Annotations.ReadInt(p, CoreModule.EpistemologicalStatusAnnot);
         Annotations.WriteInt(p, CoreModule.EpistemologicalStatusAnnot, bm & ~flag);
     }

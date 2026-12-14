@@ -116,7 +116,7 @@ public static class Schemas
                 case 'n':
                     {
                         var n = sch.NoQuotedInames++;
-                        if (n >= 2) f.Errors.InternalError("too many inter_name quotes");
+                        if (n >= 2) f.Errors.InternalError("too many inter_name quotes", "services/calculus-module/Chapter 3/Compilation Schemas.w", 180);
                         if (m.CoreModulePresent) sch.QuotedInames[n] = args[next++];
                         f.WriteTo(output, "QUOTED_INAME_%d_%08x", n, m.UniqueQiCounter++);
                         break;
@@ -127,7 +127,7 @@ public static class Schemas
                 case '%': Streams.PutC('%', output); break;
                 default:
                     f.WriteTo(f.StdErr, "*** Bad schema format: <%s> ***\n", fmt);
-                    f.Errors.InternalError("Unknown % string escape in schema format");
+                    f.Errors.InternalError("Unknown % string escape in schema format", "services/calculus-module/Chapter 3/Compilation Schemas.w", 193);
                     break;
             }
             if (esc == '\0') break;

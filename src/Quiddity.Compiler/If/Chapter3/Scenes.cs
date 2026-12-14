@@ -552,7 +552,7 @@ public static partial class Scenes
             else end = givenEnd;
             if (end < 0) return;
         }
-        if ((thisScene is null) || (end < 0)) InternalErrorException.Raise("scene misparsed");
+        if ((thisScene is null) || (end < 0)) InternalErrorException.Raise("scene misparsed", "inform7/if-module/Chapter 3/Scenes.w", 533);
 
         if (phase == 2)
         {
@@ -604,7 +604,7 @@ public static partial class Scenes
                 thisScene.Ends[end].AnchorCondition = externalCondition;
                 thisScene.Ends[end].AnchorConditionSet = cm.Syntax.CurrentSentence;
             }
-            else InternalErrorException.Raise("failed to obtain an anchor condition");
+            else InternalErrorException.Raise("failed to obtain an anchor condition", "inform7/if-module/Chapter 3/Scenes.w", 549);
         }
     }
 

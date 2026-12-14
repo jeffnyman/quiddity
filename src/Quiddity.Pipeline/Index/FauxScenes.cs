@@ -91,7 +91,7 @@ public static class FauxScenes
                 }
                 scon.ConnectTo = null;
             }
-            if (ssc.NoEnds >= MaxSceneEnds) InternalErrorException.Raise("too many scene ends");
+            if (ssc.NoEnds >= MaxSceneEnds) InternalErrorException.Raise("too many scene ends", "inter/index-module/Chapter 2/Faux Scenes.w", 96);
             ssc.Ends[ssc.NoEnds++] = se;
         }
         return ssc;
@@ -146,7 +146,7 @@ public static class FauxScenes
                     return ssc;
                 }
         }
-        return InternalErrorException.Raise<SimplifiedScene>("scene metadata broken: bad connector");
+        return InternalErrorException.Raise<SimplifiedScene>("scene metadata broken: bad connector", "inter/index-module/Chapter 2/Faux Scenes.w", 175);
     }
 
     public static int SconEnd(SimplifiedConnector scon) =>

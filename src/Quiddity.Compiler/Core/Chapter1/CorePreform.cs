@@ -12,7 +12,7 @@ public static partial class CorePreform
 
     public static int Load(CompilerModule cm, InformLanguage? L)
     {
-        if (L is null) InternalErrorException.Raise("can't load preform from null language");
+        if (L is null) InternalErrorException.Raise("can't load preform from null language", "inform7/core-module/Chapter 1/Core Preform.w", 10);
         var F = Filenames.In(Quiddity.Supervisor.Languages.PathToBundle(L!), Str.Literal("Syntax.preform"));
         var nonterminalsDeclared = cm.Words.LoadPreform.Load(F, L);
         cm.Foundation.Log("%d Preform nonterminals read from %f\n", nonterminalsDeclared, F);

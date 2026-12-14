@@ -147,14 +147,14 @@ public static partial class AssertionsAssertions
 
     public static int WhichAssertionCase(CompilerModule cm, ParseNode? px, ParseNode? py)
     {
-        if (px is null) InternalErrorException.Raise("make assertion with px NULL");
-        if (py is null) InternalErrorException.Raise("make assertion with py NULL");
+        if (px is null) InternalErrorException.Raise("make assertion with px NULL", "inform7/assertions-module/Chapter 4/Assertions.w", 165);
+        if (py is null) InternalErrorException.Raise("make assertion with py NULL", "inform7/assertions-module/Chapter 4/Assertions.w", 166);
         if ((AllowNodeType(cm, px) == 0) ||
             (AllowNodeType(cm, py) == 0))
         {
             cm.Foundation.Log("$T", px);
             cm.Foundation.Log("$T", py);
-            InternalErrorException.Raise("make assertion with improper nodes");
+            InternalErrorException.Raise("make assertion with improper nodes", "inform7/assertions-module/Chapter 4/Assertions.w", 171);
         }
         int x = -1, y = -1;
         uint wx = Node.GetType(px), wy = Node.GetType(py);
@@ -169,7 +169,7 @@ public static partial class AssertionsAssertions
         {
             cm.Foundation.Log("$T", px);
             cm.Foundation.Log("$T", py);
-            InternalErrorException.Raise("make assertion with node type not in matrix");
+            InternalErrorException.Raise("make assertion with node type not in matrix", "inform7/assertions-module/Chapter 4/Assertions.w", 184);
         }
         return cm.Assertions.AssertionMatrix[y].Cases[x];
     }
@@ -357,7 +357,7 @@ public static partial class AssertionsAssertions
                 Case8(cm, px, py);
                 return;
             case 9:
-                InternalErrorException.Raise("Forbidden case 9 in make assertion has occurred.");
+                InternalErrorException.Raise("Forbidden case 9 in make assertion has occurred.", "inform7/assertions-module/Chapter 4/Assertions.w", 568);
                 return;
             case 10:
                 if (Node.GetType(px) == Diagrams.KindNt)
@@ -699,7 +699,7 @@ public static partial class AssertionsAssertions
                 return;
             default:
                 cm.Foundation.Log("Unimplemented assertion case %d\n", maCase);
-                InternalErrorException.Raise("No implementation for make assertion case");
+                InternalErrorException.Raise("No implementation for make assertion case", "inform7/assertions-module/Chapter 4/Assertions.w", 317);
                 break;
         }
     }
@@ -762,7 +762,7 @@ public static partial class AssertionsAssertions
 
         var inst = Subj(px);
         var kindOfWhat = Subj(py);
-        if (kindOfWhat is null) InternalErrorException.Raise("KIND node without subject");
+        if (kindOfWhat is null) InternalErrorException.Raise("KIND node without subject", "inform7/assertions-module/Chapter 4/Assertions.w", 463);
 
         if ((InferenceSubjects.IsAnObject(cm, inst) != 0) ||
             (InferenceSubjects.IsAKindOfObject(cm, inst) != 0))
@@ -877,7 +877,7 @@ public static partial class AssertionsAssertions
                 {
                     // Assert that this activity has a variable
                     var av = Rvalues.ToActivity(cm, spec);
-                    if (av is null) InternalErrorException.Raise("failed to extract activity structure");
+                    if (av is null) InternalErrorException.Raise("failed to extract activity structure", "inform7/assertions-module/Chapter 4/Assertions.w", 823);
                     if (Pass(cm) == 2)
                     {
                         if (cm.Words.Preform.ParseNtAgainstWordRange(cm.Assertions.Nonterminals.ActivityNameFormal, Node.GetText(px)) != 0)
@@ -899,7 +899,7 @@ public static partial class AssertionsAssertions
                 {
                     // Assert that this rulebook has a variable
                     var rb = Rvalues.ToRulebook(cm, spec);
-                    if (rb is null) InternalErrorException.Raise("failed to extract rulebook structure");
+                    if (rb is null) InternalErrorException.Raise("failed to extract rulebook structure", "inform7/assertions-module/Chapter 4/Assertions.w", 844);
                     if (Pass(cm) == 2)
                     {
                         if (cm.Words.Preform.ParseNtAgainstWordRange(cm.Assertions.Nonterminals.RulebookNameFormal, Node.GetText(px)) != 0)
@@ -1625,7 +1625,7 @@ public static partial class AssertionsAssertions
             ((Node.GetType(py) != Diagrams.ProperNounNt) && (Node.GetType(py) != Diagrams.CommonNounNt)))
         {
             cm.Foundation.Log("$T", px); cm.Foundation.Log("$T", py);
-            InternalErrorException.Raise("Assert PX of type PY on bad node types");
+            InternalErrorException.Raise("Assert PX of type PY on bad node types", "inform7/assertions-module/Chapter 4/Assertions.w", 1890);
         }
         cm.Foundation.Log("$T", px); cm.Foundation.Log("$T", py);
 

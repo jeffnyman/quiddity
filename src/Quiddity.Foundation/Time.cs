@@ -103,7 +103,7 @@ public sealed class Time
         st.Running = true;
         if (within is not null)
         {
-            if (!within.Running) InternalErrorException.Raise("stopwatch started in event not under way");
+            if (!within.Running) InternalErrorException.Raise("stopwatch started in event not under way", "inweb/foundation-module/Chapter 3/Time.w", 155);
             within.StagesChronological.Add(st);
         }
         return st;
@@ -115,7 +115,7 @@ public sealed class Time
     /// </summary>
     public int StopStopwatch(StopwatchTimer st)
     {
-        if (!st.Running) InternalErrorException.Raise("already stopped");
+        if (!st.Running) InternalErrorException.Raise("already stopped", "inweb/foundation-module/Chapter 3/Time.w", 166);
         st.Running = false;
         st.EndTime = Clock();
         // As C: each clock reading is cast to a (32-bit) int before subtracting.
@@ -150,7 +150,7 @@ public sealed class Time
     /// <summary>Restarts a stopped stopwatch, so that further time is added to it.</summary>
     public void ResumeStopwatch(StopwatchTimer st)
     {
-        if (st.Running) InternalErrorException.Raise("already running");
+        if (st.Running) InternalErrorException.Raise("already running", "inweb/foundation-module/Chapter 3/Time.w", 208);
         st.Running = true;
         st.StartTime = Clock();
         st.EndTime = st.StartTime;

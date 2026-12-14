@@ -34,7 +34,7 @@ public static partial class JumpLabels
     public static LabelNamespace? ObtainNamespace(CompilerModule cm, TextStream? name)
     {
         var namespaces = ImperativeFunctions.CurrentLabelNamespaces(cm);
-        if (namespaces is null) InternalErrorException.Raise("labels are available only within functions");
+        if (namespaces is null) InternalErrorException.Raise("labels are available only within functions", "inform7/imperative-module/Chapter 3/Jump Labels.w", 97);
         foreach (var existing in namespaces!)
             if (Str.Eq(name, existing.LabelPrefix))
                 return existing;
@@ -72,7 +72,7 @@ public static partial class JumpLabels
         lns.LabelCounter += advanceBy;
         if (lns.MaxLabelCounter < lns.LabelCounter)
             lns.MaxLabelCounter = lns.LabelCounter;
-        if (lns.LabelCounter < 0) InternalErrorException.Raise("label counter negative");
+        if (lns.LabelCounter < 0) InternalErrorException.Raise("label counter negative", "inform7/imperative-module/Chapter 3/Jump Labels.w", 142);
         return c;
     }
 

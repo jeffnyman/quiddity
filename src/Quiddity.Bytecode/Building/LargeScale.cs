@@ -183,7 +183,7 @@ public static class LargeScale
 
     public static void MakeArchitecturalDefinitions(InterTree I, InterArchitecture? currentArchitecture)
     {
-        if (currentArchitecture is null) InternalErrorException.Raise("no architecture set");
+        if (currentArchitecture is null) InternalErrorException.Raise("no architecture set", "inter/building-module/Chapter 1/Large-Scale Structure.w", 267);
         var type = InterTypes.Unchecked();
         if (Architectures.Is16Bit(currentArchitecture!))
         {
@@ -360,7 +360,7 @@ public static class LargeScale
         if (textLiteralS is null)
         {
             var pack = InterPackage.FromUrl(I, Str.Literal("/main/generic"));
-            if (pack is null) InternalErrorException.Raise("no main/generic");
+            if (pack is null) InternalErrorException.Raise("no main/generic", "inter/building-module/Chapter 1/Large-Scale Structure.w", 527);
             var inGeneric = InterBookmark.AtEndOfThisPackage(pack);
             var operands = new uint[2];
             operands[0] = InterTypes.ToTidAt(inGeneric, InterTypes.FromConstructorCode(InterTypes.Int32Itconc));

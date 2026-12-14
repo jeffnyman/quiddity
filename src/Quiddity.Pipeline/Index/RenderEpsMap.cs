@@ -532,7 +532,7 @@ public static class RenderEpsMap
         if (Str.Len(htmlcolour) != 6)
         {
             session.F.WriteTo(session.F.StdErr, "Colour '%S'\n", htmlcolour);
-            InternalErrorException.Raise("Improper HTML colour");
+            InternalErrorException.Raise("Improper HTML colour", "inter/index-module/Chapter 4/Render EPS Map.w", 558);
         }
         ChooseColourBeam(OUT, Str.GetAt(htmlcolour, 0), Str.GetAt(htmlcolour, 1), session);
         ChooseColourBeam(OUT, Str.GetAt(htmlcolour, 2), Str.GetAt(htmlcolour, 3), session);
@@ -566,7 +566,7 @@ public static class RenderEpsMap
             case 'd': case 'D': return 13;
             case 'e': case 'E': return 14;
             case 'f': case 'F': return 15;
-            default: InternalErrorException.Raise("Improper character in HTML colour"); break;
+            default: InternalErrorException.Raise("Improper character in HTML colour", "inter/index-module/Chapter 4/Render EPS Map.w", 589); break;
         }
         return 0;
     }

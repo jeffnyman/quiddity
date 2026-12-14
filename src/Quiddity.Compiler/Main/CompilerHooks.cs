@@ -302,7 +302,7 @@ public static class CompilerHooks
             ">" => Primitives.GtBip,
             "<=" => Primitives.LeBip,
             "<" => Primitives.LtBip,
-            _ => InternalErrorException.Raise<uint>("unfamiliar operator"),
+            _ => InternalErrorException.Raise<uint>("unfamiliar operator", "services/linguistics-module/Chapter 2/Determiners and Quantifiers.w", 126),
         };
     }
 

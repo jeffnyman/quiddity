@@ -203,11 +203,11 @@ public static partial class SPVerb
     /// </summary>
     public static void CorrectForAdjectives(CompilerModule cm, ParseNode? A, ParseNode? B)
     {
-        if (A is null) InternalErrorException.Raise("SV childless");
+        if (A is null) InternalErrorException.Raise("SV childless", "inform7/values-module/Chapter 4/Verbal and Relative Clauses.w", 148);
         var subjectPhraseSubtree = A;
         var verbPhraseSubtree = B;
         if (verbPhraseSubtree!.Down is null)
-            InternalErrorException.Raise("SV childless");
+            InternalErrorException.Raise("SV childless", "inform7/values-module/Chapter 4/Verbal and Relative Clauses.w", 154);
         var objectPhraseSubtree = verbPhraseSubtree.Down;
 
         if (Rvalues.ToInstance(cm, objectPhraseSubtree) is not null &&

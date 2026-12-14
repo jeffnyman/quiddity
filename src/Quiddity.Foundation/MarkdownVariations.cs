@@ -140,9 +140,9 @@ public sealed class MarkdownVariations(Markdown md)
 
     public MarkdownFeature NewFeature(TextStream? name, int id)
     {
-        if (id >= MarkdownFeatures.Max) InternalErrorException.Raise("too many Markdown features");
+        if (id >= MarkdownFeatures.Max) InternalErrorException.Raise("too many Markdown features", "inweb/foundation-module/Chapter 5/Markdown Variations.w", 99);
         var feature = new MarkdownFeature { Name = Str.Duplicate(name), FeatureId = id };
-        if (featureRegistry[id] is not null) InternalErrorException.Raise("Markdown feature ID clash");
+        if (featureRegistry[id] is not null) InternalErrorException.Raise("Markdown feature ID clash", "inweb/foundation-module/Chapter 5/Markdown Variations.w", 103);
         featureRegistry[id] = feature;
         features.Add(feature);
         return feature;

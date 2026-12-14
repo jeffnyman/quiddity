@@ -159,7 +159,7 @@ public static partial class CalculusQuasinumericRelations
                 {
                     cm.Foundation.Log("$0 and $0; %u and %u\n", new PcalcTermBox(asch.Pt0), new PcalcTermBox(asch.Pt1),
                         st[0], st[1]);
-                    InternalErrorException.Raise("null kind in equality test");
+                    InternalErrorException.Raise("null kind in equality test", "inform7/assertions-module/Chapter 8/Quasinumeric Relations.w", 162);
                 }
                 return 1;
         }

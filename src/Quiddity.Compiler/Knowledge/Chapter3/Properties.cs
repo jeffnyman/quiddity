@@ -136,9 +136,9 @@ public static partial class Properties
         {
             prn = Rvalues.ToProperty(cm, p);
             if (valued != 0 && prn!.EitherOrData is not null)
-                InternalErrorException.Raise("either/or property made into valued");
+                InternalErrorException.Raise("either/or property made into valued", "inform7/knowledge-module/Chapter 3/Properties.w", 54);
             if (valued == 0 && prn!.EitherOrData is null)
-                InternalErrorException.Raise("valued property made into either/or");
+                InternalErrorException.Raise("valued property made into either/or", "inform7/knowledge-module/Chapter 3/Properties.w", 56);
         }
         return prn;
     }
@@ -285,13 +285,13 @@ public static partial class Properties
 
     public static Kind? ToKind(CompilerModule cm, Property? prn)
     {
-        if (prn is null) InternalErrorException.Raise("took kind of null property");
+        if (prn is null) InternalErrorException.Raise("took kind of null property", "inform7/knowledge-module/Chapter 3/Properties.w", 237);
         return KindsK.UnaryCon(cm.Kinds, cm.Kinds.ConProperty!, KindOfContents(cm, prn));
     }
 
     public static Kind? KindOfContents(CompilerModule cm, Property? prn)
     {
-        if (prn is null) InternalErrorException.Raise("took kind of null property");
+        if (prn is null) InternalErrorException.Raise("took kind of null property", "inform7/knowledge-module/Chapter 3/Properties.w", 242);
         if (prn!.EitherOrData is not null) return cm.Kinds.KTruthState;
         return prn.ValueData!.PropertyValueKind;
     }
@@ -456,13 +456,13 @@ public static partial class Properties
                         if (sense)
                         {
                             var val = PropertyInferences.GetValue(cm, inf);
-                            if (val is null) InternalErrorException.Raise("malformed property inference");
+                            if (val is null) InternalErrorException.Raise("malformed property inference", "inform7/knowledge-module/Chapter 3/Properties.w", 535);
                             CompileValues.ConstantToHolster(cm, VH, val, ValueProperties.Kind(cm, inferredProperty));
                             return 1;
                         }
                         else
                         {
-                            InternalErrorException.Raise("valued property with negative certainty");
+                            InternalErrorException.Raise("valued property with negative certainty", "inform7/knowledge-module/Chapter 3/Properties.w", 540);
                         }
                     }
                 }
@@ -491,7 +491,7 @@ public static partial class Properties
 
     public static void SetTranslation(CompilerModule cm, Property? prn, WideText t)
     {
-        if (prn is null) InternalErrorException.Raise("translation set for null property");
+        if (prn is null) InternalErrorException.Raise("translation set for null property", "inform7/knowledge-module/Chapter 3/Properties.w", 583);
         if (IsEitherOr(cm, prn) != 0 && prn!.CompilationData.StoreInNegation != 0)
         {
             SetTranslation(cm, EitherOrProperties.GetNegation(cm, prn), t);
@@ -510,7 +510,7 @@ public static partial class Properties
 
     public static void SetTranslationFromText(CompilerModule cm, Property? prn, TextStream? t)
     {
-        if (prn is null) InternalErrorException.Raise("translation set for null property");
+        if (prn is null) InternalErrorException.Raise("translation set for null property", "inform7/knowledge-module/Chapter 3/Properties.w", 600);
         if (IsEitherOr(cm, prn) != 0 && prn!.CompilationData.StoreInNegation != 0)
         {
             SetTranslationFromText(cm, EitherOrProperties.GetNegation(cm, prn), t);

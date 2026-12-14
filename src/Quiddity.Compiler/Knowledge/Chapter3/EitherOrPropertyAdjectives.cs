@@ -25,7 +25,7 @@ public static partial class EitherOrPropertyAdjectives
 
     public static void CreateForProperty(CompilerModule cm, Property? prn, Wording W, Kind? K)
     {
-        if (prn is null || prn.EitherOrData is null) InternalErrorException.Raise("not either-or");
+        if (prn is null || prn.EitherOrData is null) InternalErrorException.Raise("not either-or", "inform7/knowledge-module/Chapter 3/Either-Or Property Adjectives.w", 36);
         var adj = EitherOrProperties.AsAdjective(cm, prn);
         if (adj is not null)
         {

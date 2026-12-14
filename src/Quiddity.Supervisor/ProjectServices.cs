@@ -72,7 +72,7 @@ public static class Projects
     /// </summary>
     public static void Scan(InbuildCopy? C)
     {
-        if (C is null) InternalErrorException.Raise("no copy to scan");
+        if (C is null) InternalErrorException.Raise("no copy to scan", "inbuild/supervisor-module/Chapter 5/Project Services.w", 46);
         var s = C!.Supervisor;
         var proj = s.Foundation.Memory.Create<InformProject>();
         proj.AsCopy = C;
@@ -392,7 +392,7 @@ public static class Projects
     /// <summary>The "language of index", in which the Index of a project is written.</summary>
     public static void SetLanguageOfIndex(InformProject? proj, InformLanguage? L)
     {
-        if (proj is null) InternalErrorException.Raise("no project");
+        if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 5/Project Services.w", 435);
         proj!.LanguageOfIndex = L;
     }
 
@@ -407,7 +407,7 @@ public static class Projects
     /// </summary>
     public static void SetLanguages(InformProject? proj)
     {
-        if (proj is null) InternalErrorException.Raise("no project");
+        if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 5/Project Services.w", 458);
         var s = proj!.AsCopy.Supervisor;
         var name = proj.NameOfLanguageOfSyntax;
         var L = Languages.FindFor(s, name, NestList(proj));
@@ -1284,7 +1284,7 @@ public static class Projects
     /// </summary>
     public static List<InbuildSearchResult> PerformCensus(InformProject? proj)
     {
-        if (proj is null) InternalErrorException.Raise("no project");
+        if (proj is null) InternalErrorException.Raise("no project", "inbuild/supervisor-module/Chapter 5/Project Services.w", 1437);
         var s = proj!.AsCopy.Supervisor;
         var searchList = new List<InbuildNest>();
         if (MaterialsNest(proj) is not null) searchList.Add(MaterialsNest(proj)!);

@@ -266,7 +266,7 @@ public static partial class Deferrals
             case 2: EmitCode.Inv(cm, Primitives.Indirect2Bip); break;
             case 3: EmitCode.Inv(cm, Primitives.Indirect3Bip); break;
             case 4: EmitCode.Inv(cm, Primitives.Indirect4Bip); break;
-            default: InternalErrorException.Raise("indirect function call with too many arguments"); break;
+            default: InternalErrorException.Raise("indirect function call with too many arguments", "inform7/imperative-module/Chapter 4/Deciding to Defer.w", 360); break;
         }
         EmitCode.Down(cm);
         EmitCode.ValIname(cm, cm.Kinds.KValue, pdef.PpdIname);
@@ -424,7 +424,7 @@ public static partial class Deferrals
 
     public static int DeferTotalOfMatches(CompilerModule cm, Property? prn, ParseNode? spec)
     {
-        if (prn is null) InternalErrorException.Raise("total of on non-property");
+        if (prn is null) InternalErrorException.Raise("total of on non-property", "inform7/imperative-module/Chapter 4/Deciding to Defer.w", 570);
         var K = ValueProperties.Kind(cm, prn);
         int reason, usage;
         if (KindsFloatingPoint.UsesFloatingPoint(cm.Kinds, K))
@@ -466,7 +466,7 @@ public static partial class Deferrals
 
     public static int DeferExtremalMatch(CompilerModule cm, ParseNode? spec, Property? prn, int sign)
     {
-        if (prn is null) InternalErrorException.Raise("extremal of on non-property");
+        if (prn is null) InternalErrorException.Raise("extremal of on non-property", "inform7/imperative-module/Chapter 4/Deciding to Defer.w", 612);
         var KValue = cm.Kinds.KValue;
         if (SpecIsVariableOfKindDescription(cm, spec) != 0)
         {

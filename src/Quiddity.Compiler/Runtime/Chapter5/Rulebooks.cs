@@ -677,7 +677,7 @@ public static partial class RTRulebooks
                         break;
                     }
             }
-            if (rbo is null) InternalErrorException.Raise("nro with no rb context");
+            if (rbo is null) InternalErrorException.Raise("nro with no rb context", "inform7/runtime-module/Chapter 5/Rulebooks.w", 686);
         }
         switch (rbo!.KindOfOutcome)
         {
@@ -693,7 +693,7 @@ public static partial class RTRulebooks
                 EmitCode.Rfalse(cm);
                 break;
             default:
-                InternalErrorException.Raise("bad RBO outcome kind");
+                InternalErrorException.Raise("bad RBO outcome kind", "inform7/runtime-module/Chapter 5/Rulebooks.w", 713);
                 break;
         }
     }

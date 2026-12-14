@@ -269,7 +269,7 @@ public static partial class UseOptions
         cm.Words.Preform.ParseNtAgainstWordRange(cm.Assertions.Nonterminals.UseSetting, W);
         var puos = (ParsedUseOptionSetting)cm.Words.Nonterminals.MostRecentResultP!;
         puos.MadeAt = cm.Syntax.CurrentSentence;
-        if (Wordings.Empty(W)) InternalErrorException.Raise("cannot parse empty setting wording");
+        if (Wordings.Empty(W)) InternalErrorException.Raise("cannot parse empty setting wording", "inform7/assertions-module/Chapter 3/Use Option Requests.w", 81);
         puos.ResolvedOption = NewUseOptions.ParseUo(cm, puos.TextualOption);
         return puos;
     }

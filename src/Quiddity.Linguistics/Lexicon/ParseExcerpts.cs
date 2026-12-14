@@ -74,11 +74,11 @@ public static class FromLexicon
             case SubsetPm: SubsetMode(m, mcBitmap, wd, hash, parsingMode, ref results); break;
             case 0:
                 f.Log("mc_bitmap: $N\n", mcBitmap);
-                InternalErrorException.Raise("Unknown parsing mode");
+                InternalErrorException.Raise("Unknown parsing mode", "services/lexicon-module/Chapter 2/Parse Excerpts.w", 104);
                 break;
             default:
                 f.Log("pm: %08x mc_bitmap: $N\n", parsingMode, mcBitmap);
-                InternalErrorException.Raise("Mixed parsing modes");
+                InternalErrorException.Raise("Mixed parsing modes", "services/lexicon-module/Chapter 2/Parse Excerpts.w", 106);
                 break;
         }
 
@@ -192,7 +192,7 @@ public static class FromLexicon
         if (Wordings.Length(wd) > 1)
         {
             v = m.Words.Lexer.Word(Wordings.LastWn(wd))!;
-            if (v is null) InternalErrorException.Raise("Unidentified word when parsing");
+            if (v is null) InternalErrorException.Raise("Unidentified word when parsing", "services/lexicon-module/Chapter 2/Parse Excerpts.w", 269);
             for (p = VocabularyLexiconData.Of(v!).EndList; p is not null; p = p.NextAlternative)
                 TryParametrised(m, mcBitmap, ref wd, hash, parsingMode, p, ref results);
         }
@@ -200,7 +200,7 @@ public static class FromLexicon
             if (i > Wordings.FirstWn(wd))
             {
                 v = m.Words.Lexer.Word(i)!;
-                if (v is null) InternalErrorException.Raise("Unidentified word when parsing");
+                if (v is null) InternalErrorException.Raise("Unidentified word when parsing", "services/lexicon-module/Chapter 2/Parse Excerpts.w", 276);
                 for (p = VocabularyLexiconData.Of(v!).MiddleList; p is not null; p = p.NextAlternative)
                     TryParametrised(m, mcBitmap, ref wd, hash, parsingMode, p, ref results);
             }
@@ -356,7 +356,7 @@ public static class FromLexicon
         for (var i = Wordings.FirstWn(wd); Wordings.Nonempty(wd) && i <= Wordings.LastWn(wd); i++)
         {
             var v = lexer.Word(i);
-            if (v is null) InternalErrorException.Raise("Unidentified word when parsing");
+            if (v is null) InternalErrorException.Raise("Unidentified word when parsing", "services/lexicon-module/Chapter 2/Parse Excerpts.w", 439);
             if (m.Words.Nti.TestVocabulary(v!, m.LinguisticsNonterminals.Article)) continue;
             var ld = VocabularyLexiconData.Of(v!);
             if (ld.SubsetListLength == 0) return;

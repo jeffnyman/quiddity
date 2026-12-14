@@ -92,7 +92,7 @@ public static class Kits
     {
         var K = new InformKit();
         K.AsCopy = C!;
-        if (C is null) InternalErrorException.Raise("no copy to scan");
+        if (C is null) InternalErrorException.Raise("no copy to scan", "inbuild/supervisor-module/Chapter 5/Kit Services.w", 66);
         var s = C!.Supervisor;
         var f = s.Foundation;
         Copies.SetMetadata(C, K);

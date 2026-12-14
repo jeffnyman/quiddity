@@ -23,7 +23,7 @@ public static partial class World
 
     public static void AskPluginsAtStage(CompilerModule cm, int S)
     {
-        if (S != cm.Knowledge.CurrentModelWorldStage + 1) InternalErrorException.Raise("Stage mistimed");
+        if (S != cm.Knowledge.CurrentModelWorldStage + 1) InternalErrorException.Raise("Stage mistimed", "inform7/knowledge-module/Chapter 5/The Model World.w", 22);
         cm.Knowledge.CurrentModelWorldStage = S;
         PluginCalls.CompleteModel(cm, S);
     }

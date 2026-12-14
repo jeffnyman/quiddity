@@ -42,7 +42,7 @@ public static class InterValuePairs
             case 2: pair.DataFormat = BinaryIval; break;
             case 10: pair.DataFormat = DecimalIval; break;
             case 16: pair.DataFormat = HexIval; break;
-            default: InternalErrorException.Raise("only bases 2, 10, 16 are supported"); break;
+            default: InternalErrorException.Raise("only bases 2, 10, 16 are supported", "inter/bytecode-module/Chapter 3/Inter Value Pairs.w", 58); break;
         }
         return pair;
     }
@@ -169,7 +169,7 @@ public static class InterValuePairs
     public static InterPair SymbolicIn(InterPackage? pack, InterSymbol? S)
     {
         var I = InterPackage.Tree(pack);
-        if (S is null) InternalErrorException.Raise("no symbol");
+        if (S is null) InternalErrorException.Raise("no symbol", "inter/bytecode-module/Chapter 3/Inter Value Pairs.w", 293);
         return new InterPair { DataFormat = SymbolicIval, DataContent = InterSymbolsTable.IdFromSymbol(I, pack, S) };
     }
 

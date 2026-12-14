@@ -435,7 +435,7 @@ public static class Problems
                     Spool(m, output);
                     break;
                 }
-            default: InternalErrorException.Raise("unknown error token type"); break;
+            default: InternalErrorException.Raise("unknown error token type", "services/problems-module/Chapter 2/Problems, Level 2.w", 482); break;
         }
     }
 

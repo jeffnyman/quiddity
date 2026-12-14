@@ -113,7 +113,7 @@ public static class PackageInstruction
 
         var pack = Inode.IdToPackage(P, P.W.Instruction[PidPackageIfld]);
         if (pack is not null) pack.PackageHead = P;
-        else InternalErrorException.Raise("no package in PID field");
+        else InternalErrorException.Raise("no package in PID field", "inter/bytecode-module/Chapter 4/The Package Construct.w", 134);
     }
 
     private static void VerifyChildren(InterConstruct IC, InterTreeNode P, ref InterErrorMessage? E)
@@ -234,12 +234,12 @@ public static class PackageInstruction
     {
         if (Inode.Is(P, InterInstruction.PackageIst))
             P.W.Instruction[PtypePackageIfld] = InterSymbolsTable.IdFromSymbol(I, null, ptype);
-        else InternalErrorException.Raise("wrote primitive to non-primitive invocation");
+        else InternalErrorException.Raise("wrote primitive to non-primitive invocation", "inter/bytecode-module/Chapter 4/The Package Construct.w", 269);
     }
 
     public static void SetNameSymbol(InterPackage? pack, InterSymbol S)
     {
-        if (pack is null) InternalErrorException.Raise("no package");
+        if (pack is null) InternalErrorException.Raise("no package", "inter/bytecode-module/Chapter 4/The Package Construct.w", 273);
         var D = pack!.PackageHead;
         S.DefinitionNode = D;
         var sPack = InterSymbol.Package(S);
@@ -248,7 +248,7 @@ public static class PackageInstruction
 
     public static void SetDataType(InterPackage? pack, InterType type)
     {
-        if (pack is null) InternalErrorException.Raise("no package");
+        if (pack is null) InternalErrorException.Raise("no package", "inter/bytecode-module/Chapter 4/The Package Construct.w", 282);
         var D = pack!.PackageHead;
         D.W.Instruction[TypePackageIfld] = InterTypes.ToTid(InterPackage.Scope(InterPackage.Parent(pack)), type);
     }

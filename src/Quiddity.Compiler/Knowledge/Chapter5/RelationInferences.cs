@@ -45,7 +45,7 @@ public static partial class RelationInferences
 
     public static void DrawSpec(CompilerModule cm, BinaryPredicate? bp, ParseNode? val0, ParseNode? val1)
     {
-        if (val0 is null || val1 is null) InternalErrorException.Raise("malformed value relation");
+        if (val0 is null || val1 is null) InternalErrorException.Raise("malformed value relation", "inform7/knowledge-module/Chapter 5/Relation Inferences.w", 56);
         var i = New(cm, null, null, val0, val1);
         Inferences.JoinInference(cm, i, RelationSubjects.FromBp(cm, bp));
     }
@@ -84,7 +84,7 @@ public static partial class RelationInferences
 
     public static void GetTermSubjects(CompilerModule cm, Inference? i, ref InferenceSubject? subj1, ref InferenceSubject? infs2)
     {
-        if (i is null || i.Family != cm.Knowledge.RelationInf) InternalErrorException.Raise("not a relation inf");
+        if (i is null || i.Family != cm.Knowledge.RelationInf) InternalErrorException.Raise("not a relation inf", "inform7/knowledge-module/Chapter 5/Relation Inferences.w", 107);
         var data = (RelationInferenceData)i!.Data!;
         subj1 = data.TermsAsSubjects[0];
         infs2 = data.TermsAsSubjects[1];
@@ -92,7 +92,7 @@ public static partial class RelationInferences
 
     public static void GetTermSpecs(CompilerModule cm, Inference? i, ref ParseNode? val1, ref ParseNode? spec2)
     {
-        if (i is null || i.Family != cm.Knowledge.RelationInf) InternalErrorException.Raise("not a relation inf");
+        if (i is null || i.Family != cm.Knowledge.RelationInf) InternalErrorException.Raise("not a relation inf", "inform7/knowledge-module/Chapter 5/Relation Inferences.w", 115);
         var data = (RelationInferenceData)i!.Data!;
         val1 = data.TermsAsValues[0];
         spec2 = data.TermsAsValues[1];

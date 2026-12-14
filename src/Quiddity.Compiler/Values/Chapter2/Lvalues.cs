@@ -13,7 +13,7 @@ public static partial class Lvalues
         var spec = Node.New(cm.Syntax, SpecAnnot.LocalVariableNt);
         Node.SetText(spec, W);
         SpecAnnot.ConstantLocalVariable.Set(spec, lvar);
-        if (lvar is null) InternalErrorException.Raise("bad local variable");
+        if (lvar is null) InternalErrorException.Raise("bad local variable", "inform7/values-module/Chapter 2/Lvalues.w", 67);
         return spec;
     }
 
@@ -60,7 +60,7 @@ public static partial class Lvalues
                 return spec.Down;
             return spec;
         }
-        InternalErrorException.Raise("no underlying property");
+        InternalErrorException.Raise("no underlying property", "inform7/values-module/Chapter 2/Lvalues.w", 133);
         return null;
     }
 
@@ -129,7 +129,7 @@ public static partial class Lvalues
 
     public static Kind? ToKind(CompilerModule cm, ParseNode? spec)
     {
-        if (spec is null) InternalErrorException.Raise("Rvalues__to_kind on NULL");
+        if (spec is null) InternalErrorException.Raise("Rvalues__to_kind on NULL", "inform7/values-module/Chapter 2/Lvalues.w", 210);
         var km = cm.Kinds;
         switch (Node.GetType(spec))
         {

@@ -102,7 +102,7 @@ public static partial class Assert
         {
             var varStates = new int[26];
             var valid = Binding.DetermineStatus(cm.Calculus, prop, varStates, null);
-            if (!valid) InternalErrorException.Raise("tried to assert malformed proposition");
+            if (!valid) InternalErrorException.Raise("tried to assert malformed proposition", "inform7/knowledge-module/Chapter 1/Assert Propositions.w", 192);
             for (var i = 0; i < 26; i++)
             {
                 var set = false;
@@ -113,11 +113,11 @@ public static partial class Assert
                     set = true;
                 }
                 if (varStates[i] == Binding.UnusedVst && set)
-                    InternalErrorException.Raise("tried to set an unused variable");
+                    InternalErrorException.Raise("tried to set an unused variable", "inform7/knowledge-module/Chapter 1/Assert Propositions.w", 201);
                 if (varStates[i] == Binding.BoundVst && set)
-                    InternalErrorException.Raise("tried to set a bound variable");
+                    InternalErrorException.Raise("tried to set a bound variable", "inform7/knowledge-module/Chapter 1/Assert Propositions.w", 203);
                 if (varStates[i] == Binding.FreeVst && !set)
-                    InternalErrorException.Raise("failed to set a free variable");
+                    InternalErrorException.Raise("failed to set a free variable", "inform7/knowledge-module/Chapter 1/Assert Propositions.w", 205);
             }
         }
         var nowNegated = false;
@@ -157,8 +157,8 @@ public static partial class Assert
         var asInfs = k.CurrentInterpretationAsInfs!;
         var asSpec = k.CurrentInterpretationAsSpec!;
         var v = pl.Terms[0].Variable;
-        if (v == -1) InternalErrorException.Raise("bad QUANTIFIER atom");
-        if (nowNegated) InternalErrorException.Raise("tried to negate existence");
+        if (v == -1) InternalErrorException.Raise("bad QUANTIFIER atom", "inform7/knowledge-module/Chapter 1/Assert Propositions.w", 214);
+        if (nowNegated) InternalErrorException.Raise("tried to negate existence", "inform7/knowledge-module/Chapter 1/Assert Propositions.w", 215);
         var NW = Wordings.EmptyWording;
         bool isAVar = false, isAConst = false, isAKind = false;
         Kind? K = null;

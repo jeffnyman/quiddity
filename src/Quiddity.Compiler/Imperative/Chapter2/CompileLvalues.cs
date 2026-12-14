@@ -31,7 +31,7 @@ public static partial class CompileLvalues
                 {
                     var lvar = AssertionsNodeAnnotations.ConstantLocalVariable.Get(specFound);
                     var lvarS = LocalVariables.Declare(cm, lvar);
-                    if (lvar is null) InternalErrorException.Raise("Compiled never-specified LOCAL VARIABLE SP");
+                    if (lvar is null) InternalErrorException.Raise("Compiled never-specified LOCAL VARIABLE SP", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 51);
                     EmitCode.ValSymbol(cm, cm.Kinds.KValue, lvarS);
                     return;
                 }
@@ -43,11 +43,11 @@ public static partial class CompileLvalues
                 }
             case CoreModule.PropertyValueNt:
                 {
-                    if (Node.NoChildren(specFound) != 2) InternalErrorException.Raise("malformed PROPERTY_OF SP");
-                    if (specFound!.Down is null) InternalErrorException.Raise("PROPERTY_OF with null arg 0");
-                    if (specFound.Down!.Next is null) InternalErrorException.Raise("PROPERTY_OF with null arg 1");
+                    if (Node.NoChildren(specFound) != 2) InternalErrorException.Raise("malformed PROPERTY_OF SP", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 62);
+                    if (specFound!.Down is null) InternalErrorException.Raise("PROPERTY_OF with null arg 0", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 63);
+                    if (specFound.Down!.Next is null) InternalErrorException.Raise("PROPERTY_OF with null arg 1", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 64);
                     var prn = Rvalues.ToProperty(cm, specFound.Down);
-                    if (prn is null) InternalErrorException.Raise("PROPERTY_OF with null property");
+                    if (prn is null) InternalErrorException.Raise("PROPERTY_OF with null property", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 66);
                     var propSpec = specFound.Down;
                     var owner = specFound.Down.Next;
                     var ownerKind = Specifications.ToKind(cm, owner);
@@ -90,9 +90,9 @@ public static partial class CompileLvalues
                 }
             case CoreModule.ListEntryNt:
                 {
-                    if (Node.NoChildren(specFound) != 2) InternalErrorException.Raise("malformed LIST_OF SP");
-                    if (specFound!.Down is null) InternalErrorException.Raise("LIST_OF with null arg 0");
-                    if (specFound.Down!.Next is null) InternalErrorException.Raise("LIST_OF with null arg 1");
+                    if (Node.NoChildren(specFound) != 2) InternalErrorException.Raise("malformed LIST_OF SP", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 136);
+                    if (specFound!.Down is null) InternalErrorException.Raise("LIST_OF with null arg 0", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 137);
+                    if (specFound.Down!.Next is null) InternalErrorException.Raise("LIST_OF with null arg 1", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 138);
 
                     if (storageMode == ImperativeModule.CompileLvalueAsFunction)
                     {
@@ -116,7 +116,7 @@ public static partial class CompileLvalues
                 return;
             default:
                 cm.Foundation.Log("Offender: $P\n", specFound);
-                InternalErrorException.Raise("unable to compile this lvalue");
+                InternalErrorException.Raise("unable to compile this lvalue", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 43);
                 break;
         }
     }
@@ -201,7 +201,7 @@ public static partial class CompileLvalues
                 }
                 break;
             default:
-                InternalErrorException.Raise("TABLE REFERENCE with bad number of args");
+                InternalErrorException.Raise("TABLE REFERENCE with bad number of args", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 239);
                 break;
         }
     }
@@ -287,10 +287,10 @@ public static partial class CompileLvalues
                     break;
                 }
             case ImperativeModule.IncreaseByPointer:
-                InternalErrorException.Raise("pointer value increments not implemented");
+                InternalErrorException.Raise("pointer value increments not implemented", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 336);
                 break;
             case ImperativeModule.DecreaseByPointer:
-                InternalErrorException.Raise("pointer value decrements not implemented");
+                InternalErrorException.Raise("pointer value decrements not implemented", "inform7/imperative-module/Chapter 2/Compile Lvalues.w", 339);
                 break;
         }
     }

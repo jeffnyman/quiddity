@@ -34,35 +34,35 @@ public static class Holsters
             VhmodeWanted = vhm,
             VhmodeProvided = NoVhmode,
         };
-        if (vhm == NoVhmode) InternalErrorException.Raise("can't want NO_VHMODE");
+        if (vhm == NoVhmode) InternalErrorException.Raise("can't want NO_VHMODE", "inter/building-module/Chapter 3/Value Holsters.w", 52);
         return vh;
     }
 
     public static bool ValuePairAllowed(ValueHolster? vh)
     {
-        if (vh is null) InternalErrorException.Raise("no VH");
+        if (vh is null) InternalErrorException.Raise("no VH", "inter/building-module/Chapter 3/Value Holsters.w", 62);
         return vh!.VhmodeWanted == InterDataVhmode || vh.VhmodeWanted == InterValVhmode;
     }
 
     public static void HolsterPair(ValueHolster? vh, InterPair val)
     {
-        if (vh is null) InternalErrorException.Raise("no VH");
+        if (vh is null) InternalErrorException.Raise("no VH", "inter/building-module/Chapter 3/Value Holsters.w", 72);
         vh!.Val = val;
         vh.VhmodeProvided = InterDataVhmode;
     }
 
     public static InterPair UnholsterToPair(ValueHolster? vh)
     {
-        if (vh is null) InternalErrorException.Raise("no VH");
+        if (vh is null) InternalErrorException.Raise("no VH", "inter/building-module/Chapter 3/Value Holsters.w", 90);
         switch (vh!.VhmodeProvided)
         {
             case InterDataVhmode:
                 break;
             case InterValVhmode:
-                InternalErrorException.Raise("impossible to unholster pair for compiled val code");
+                InternalErrorException.Raise("impossible to unholster pair for compiled val code", "inter/building-module/Chapter 3/Value Holsters.w", 95);
                 break;
             case InterVoidVhmode:
-                InternalErrorException.Raise("impossible to unholster pair for compiled void code");
+                InternalErrorException.Raise("impossible to unholster pair for compiled void code", "inter/building-module/Chapter 3/Value Holsters.w", 98);
                 break;
             case NoVhmode:
                 vh.VhmodeProvided = InterDataVhmode;
@@ -74,7 +74,7 @@ public static class Holsters
 
     public static void UnholsterToCodeVal(InterTree I, ValueHolster? vh)
     {
-        if (vh is null) InternalErrorException.Raise("no VH");
+        if (vh is null) InternalErrorException.Raise("no VH", "inter/building-module/Chapter 3/Value Holsters.w", 119);
         switch (vh!.VhmodeProvided)
         {
             case InterDataVhmode:
@@ -88,7 +88,7 @@ public static class Holsters
             case InterValVhmode:
                 break;
             case InterVoidVhmode:
-                InternalErrorException.Raise("impossible to use void Inter code in val context");
+                InternalErrorException.Raise("impossible to use void Inter code in val context", "inter/building-module/Chapter 3/Value Holsters.w", 131);
                 break;
         }
     }

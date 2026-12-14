@@ -87,7 +87,7 @@ public static partial class InternalTests
         }
         else
         {
-            InternalErrorException.Raise("internal test cases can only be used with -test-output set");
+            InternalErrorException.Raise("internal test cases can only be used with -test-output set", "inform7/core-module/Chapter 1/Internal Test Cases.w", 131);
         }
 
         int noInGroup = 0, noRun = 0;
@@ -114,7 +114,7 @@ public static partial class InternalTests
                 if (itc.WhichMethod.Perform is not null)
                     itc.WhichMethod.Perform(cm, OUT, itc);
                 else
-                    InternalErrorException.Raise("no test performance function");
+                    InternalErrorException.Raise("no test performance function", "inform7/core-module/Chapter 1/Internal Test Cases.w", 168);
                 if (itc.WhichMethod.ViaLog != 0)
                 {
                     Streams.DisableI6Escapes(f.DebugLog);

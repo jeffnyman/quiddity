@@ -261,7 +261,7 @@ public static class JsonMetadata
             s.JsonResourceMetadataRequirements = Json.ReadRequirementsFile(s.Foundation, null, F);
         }
         var req = Json.LookUpRequirements(s.JsonResourceMetadataRequirements, Str.Literal("resource-metadata"));
-        if (req is null) InternalErrorException.Raise("JSON metadata file did not define <resource-metadata>");
+        if (req is null) InternalErrorException.Raise("JSON metadata file did not define <resource-metadata>", "inbuild/supervisor-module/Chapter 2/JSON Metadata.w", 261);
         return req;
     }
 }

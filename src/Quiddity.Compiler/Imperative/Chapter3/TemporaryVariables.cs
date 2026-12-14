@@ -41,7 +41,7 @@ public static partial class TemporaryVariables
     {
         var im = cm.Imperative;
         im.FormalParBase += howMany;
-        if (im.FormalParBase + howMany > 8) InternalErrorException.Raise("overflow on formal parameters");
+        if (im.FormalParBase + howMany > 8) InternalErrorException.Raise("overflow on formal parameters", "inform7/imperative-module/Chapter 3/Temporary Variables.w", 41);
         return im.FormalParBase + howMany;
     }
 
@@ -49,14 +49,14 @@ public static partial class TemporaryVariables
     {
         var im = cm.Imperative;
         im.FormalParBase -= howMany;
-        if (im.FormalParBase < 0) InternalErrorException.Raise("underflow on formal parameters");
+        if (im.FormalParBase < 0) InternalErrorException.Raise("underflow on formal parameters", "inform7/imperative-module/Chapter 3/Temporary Variables.w", 46);
     }
 
     public static NonlocalVariable? FormalParameter(CompilerModule cm, int i)
     {
         var im = cm.Imperative;
         i += im.FormalParBase;
-        if (i >= 8) InternalErrorException.Raise("too many formal parameter variables");
+        if (i >= 8) InternalErrorException.Raise("too many formal parameter variables", "inform7/imperative-module/Chapter 3/Temporary Variables.w", 50);
         if (im.FormalParVarsMade == 0)
         {
             for (int j = 0; j < 8; j++)
@@ -88,7 +88,7 @@ public static partial class TemporaryVariables
             case 6: return KitHierarchy.FormalPar6Hl;
             case 7: return KitHierarchy.FormalPar7Hl;
         }
-        InternalErrorException.Raise("bad formal par number");
+        InternalErrorException.Raise("bad formal par number", "inform7/imperative-module/Chapter 3/Temporary Variables.w", 79);
         return -1;
     }
 }

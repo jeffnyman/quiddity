@@ -126,7 +126,7 @@ public static class Genres
     /// <summary>For sorting search results: genres in order of creation.</summary>
     public static int Cmp(InbuildGenre? G1, InbuildGenre? G2)
     {
-        if (G1 is null || G2 is null) InternalErrorException.Raise("bad genre match");
+        if (G1 is null || G2 is null) InternalErrorException.Raise("bad genre match", "inbuild/supervisor-module/Chapter 2/Genres.w", 85);
         if (G1!.AllocationId < G2!.AllocationId) return -1;
         if (G1.AllocationId > G2.AllocationId) return 1;
         return 0;

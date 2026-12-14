@@ -35,7 +35,7 @@ public static partial class RTDialogueBeats
 
     public static PackageRequest? Package(CompilerModule cm, DialogueBeat? db)
     {
-        if (db!.AsInstance is null) InternalErrorException.Raise("not available yet");
+        if (db!.AsInstance is null) InternalErrorException.Raise("not available yet", "inform7/runtime-module/Chapter 5/Dialogue Beat Instances.w", 28);
         return RTInstances.Package(cm, db.AsInstance);
     }
 
@@ -223,7 +223,7 @@ public static partial class RTDialogueBeats
                     CompilePropositions.ToTestAsCondition(cm,
                         Lvalues.NewLOCALVARIABLE(cm, Wordings.EmptyWording, latest), prop);
                 }
-                else InternalErrorException.Raise("cannot test");
+                else InternalErrorException.Raise("cannot test", "inform7/runtime-module/Chapter 5/Dialogue Beat Instances.w", 239);
             }
             EmitCode.Code(cm);
             EmitCode.Down(cm);
@@ -348,7 +348,7 @@ public static partial class RTDialogueBeats
                     CompilePropositions.ToTestAsCondition(cm,
                         Lvalues.NewLOCALVARIABLE(cm, Wordings.EmptyWording, topic), prop);
                 }
-                else InternalErrorException.Raise("cannot test");
+                else InternalErrorException.Raise("cannot test", "inform7/runtime-module/Chapter 5/Dialogue Beat Instances.w", 403);
             }
             EmitCode.Code(cm);
             EmitCode.Down(cm);
@@ -391,7 +391,7 @@ public static partial class RTDialogueBeats
                 EmitArrays.NumericEntry(cm, depth + 300);
                 EmitArrays.NumericEntry(cm, (uint)dn.IfDecision.DecisionType);
             }
-            else InternalErrorException.Raise("unimplemented dialogue node compilation");
+            else InternalErrorException.Raise("unimplemented dialogue node compilation", "inform7/runtime-module/Chapter 5/Dialogue Beat Instances.w", 445);
             if (dn.ChildNode is not null)
                 CompileStructureR(cm, dn.ChildNode, depth + 1);
             dn = dn.NextNode;

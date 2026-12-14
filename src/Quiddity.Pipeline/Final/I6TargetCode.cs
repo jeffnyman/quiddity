@@ -36,7 +36,7 @@ public static class I6TargetCode
     {
         var f = gen.Module.Foundation;
         var saved = CodeGen.Select(gen, I6Target.FunctionsI7cgs);
-        if (vf is null) InternalErrorException.Raise("no vg");
+        if (vf is null) InternalErrorException.Raise("no vg", "inter/final-module/Chapter 4/Inform 6 Code.w", 35);
         var fnName = vf!.Identifier;
         var OUT = CodeGen.Current(gen);
 
@@ -242,7 +242,7 @@ public static class I6TargetCode
             case AssemblyInstruction.AsmNegRfalseAsmmarker: f.WriteTo(OUT, "?~rfalse"); break;
             default:
                 f.WriteTo(f.StdErr, "Unimplemented assembly marker is '%d'\n", unchecked((int)marker));
-                InternalErrorException.Raise("unimplemented assembly marker");
+                InternalErrorException.Raise("unimplemented assembly marker", "inter/final-module/Chapter 4/Inform 6 Code.w", 270);
                 break;
         }
     }
@@ -472,7 +472,7 @@ public static class I6TargetCode
             case Primitives.Indirect6vBip:
                 W("("); V(1); W(")("); V(2); W(","); V(3); W(",");
                 V(4); W(","); V(5); W(","); V(6); W(","); V(7); W(")"); break;
-            case Primitives.ExternalcallBip: InternalErrorException.Raise("external calls impossible in Inform 6"); break;
+            case Primitives.ExternalcallBip: InternalErrorException.Raise("external calls impossible in Inform 6", "inter/final-module/Chapter 4/Inform 6 Code.w", 736); break;
 
             // Method calls
             case Primitives.Message0Bip: W("_final_message0("); V(1); W(", "); V(2); W(")"); break;
@@ -576,7 +576,7 @@ public static class I6TargetCode
 
             default:
                 f.WriteTo(f.StdErr, "Unimplemented primitive is '%S'\n", InterSymbol.Identifier(primName));
-                InternalErrorException.Raise("unimplemented prim");
+                InternalErrorException.Raise("unimplemented prim", "inter/final-module/Chapter 4/Inform 6 Code.w", 297);
                 break;
         }
         if (!suppressTerminalSemicolon) W(";\n");

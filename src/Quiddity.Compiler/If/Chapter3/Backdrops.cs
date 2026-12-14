@@ -242,7 +242,7 @@ public static partial class Backdrops
     public static Instance? GetInferredLocation(CompilerModule cm, Inference? i)
     {
         if ((i is null) || (i.Family != cm.If.FoundInInf))
-            InternalErrorException.Raise("not a found_in_inf inf");
+            InternalErrorException.Raise("not a found_in_inf inf", "inform7/if-module/Chapter 3/Backdrops.w", 272);
         var data = (FoundInInferenceData)i!.Data!;
         return InstanceSubjects.ToInstance(cm, data.Location);
     }

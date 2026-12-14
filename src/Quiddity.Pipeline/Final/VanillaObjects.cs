@@ -213,7 +213,7 @@ public static class VanillaObjects
         foreach (var X in InterNodeList.Nodes(FL))
         {
             var propName = PermissionInstruction.Property(X);
-            if (propName is null) InternalErrorException.Raise("no property");
+            if (propName is null) InternalErrorException.Raise("no property", "inter/final-module/Chapter 2/Vanilla Objects.w", 336);
             if (!CodeGen.Marked(propName))
             {
                 CodeGen.Mark(propName);
@@ -380,11 +380,11 @@ public static class VanillaObjects
     {
         var I = gen.From;
         var PL = InterWarehouse.GetNodeList(InterTree.Warehouse(I), PropertyInstruction.PermissionsList(propS));
-        if (PL is null) InternalErrorException.Raise("no permissions list");
+        if (PL is null) InternalErrorException.Raise("no permissions list", "inter/final-module/Chapter 2/Vanilla Objects.w", 548);
         foreach (var X in InterNodeList.Nodes(PL))
         {
             var ownerS = PermissionInstruction.Owner(X);
-            if (ownerS is null) InternalErrorException.Raise("bad owner");
+            if (ownerS is null) InternalErrorException.Raise("bad owner", "inter/final-module/Chapter 2/Vanilla Objects.w", 552);
             var D = InterSymbol.Definition(ownerS);
             var ownerKindS = Inode.Is(D, InterInstruction.InstanceIst) ? InstanceInstruction.Typename(ownerS) : ownerS;
             if (!IsKindOfObject(gen, ownerKindS)) return true;

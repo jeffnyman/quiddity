@@ -163,7 +163,7 @@ public static partial class AdjectivalPredicates
 
     public static int Parity(CompilerModule cm, UnaryPredicate? up)
     {
-        if (up is null) InternalErrorException.Raise("null adjective tested for positivity");
+        if (up is null) InternalErrorException.Raise("null adjective tested for positivity", "inform7/assertions-module/Chapter 8/The Adjectival Predicates.w", 143);
         if (up!.Family != cm.Assertions.AdjectivalUpFamily) return 1;
         if (Lcon.GetSense(up.Lcon) == Lcon.NegativeSense) return 0;
         return 1;
@@ -171,8 +171,8 @@ public static partial class AdjectivalPredicates
 
     public static void FlipParity(CompilerModule cm, UnaryPredicate? up)
     {
-        if (up is null) InternalErrorException.Raise("null adjective flipped");
-        if (up!.Family != cm.Assertions.AdjectivalUpFamily) InternalErrorException.Raise("non-adjective flipped");
+        if (up is null) InternalErrorException.Raise("null adjective flipped", "inform7/assertions-module/Chapter 8/The Adjectival Predicates.w", 154);
+        if (up!.Family != cm.Assertions.AdjectivalUpFamily) InternalErrorException.Raise("non-adjective flipped", "inform7/assertions-module/Chapter 8/The Adjectival Predicates.w", 155);
         if (Lcon.GetSense(up.Lcon) == Lcon.NegativeSense)
             up.Lcon = Lcon.SetSense(up.Lcon, Lcon.PositiveSense);
         else

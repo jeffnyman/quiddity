@@ -292,7 +292,7 @@ public static partial class DefineByTable
                             var val = Annotations.ReadObject(dataEntry, CoreModule.EvaluationAnnot) as ParseNode;
                             if (Node.Is(val, NodeType.UnknownNt))
                             {
-                                if (f.Errors.ProblemCount == 0) InternalErrorException.Raise("misevaluated cell");
+                                if (f.Errors.ProblemCount == 0) InternalErrorException.Raise("misevaluated cell", "inform7/assertions-module/Chapter 3/Define by Table Requests.w", 466);
                             }
                             else
                             {

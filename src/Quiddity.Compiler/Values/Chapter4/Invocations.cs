@@ -28,13 +28,13 @@ public static partial class Invocations
 
     public static void InvokeToPhrase(CompilerModule cm, ParseNode? inv, IdBody? idb)
     {
-        if (inv is null) InternalErrorException.Raise("tried to set phrase of null inv");
+        if (inv is null) InternalErrorException.Raise("tried to set phrase of null inv", "inform7/values-module/Chapter 4/Invocations.w", 27);
         Annotations.WriteObject(inv, CoreModule.PhraseInvokedAnnot, idb);
     }
 
     public static void InvokeAdaptiveVerb(CompilerModule cm, ParseNode? inv, VerbConjugation? vc, VerbConjugation? modal, int neg)
     {
-        if (inv is null) InternalErrorException.Raise("tried to set VC of null inv");
+        if (inv is null) InternalErrorException.Raise("tried to set VC of null inv", "inform7/values-module/Chapter 4/Invocations.w", 33);
         Annotations.WriteObject(inv, CoreModule.SayVerbAnnot, vc);
         Annotations.WriteObject(inv, CoreModule.ModalVerbAnnot, modal);
         Annotations.WriteInt(inv, CoreModule.SayVerbNegatedAnnot, neg);
@@ -42,7 +42,7 @@ public static partial class Invocations
 
     public static void InvokeAdaptiveAdjective(CompilerModule cm, ParseNode? inv, Adjective? aph)
     {
-        if (inv is null) InternalErrorException.Raise("tried to set ADJ of null inv");
+        if (inv is null) InternalErrorException.Raise("tried to set ADJ of null inv", "inform7/values-module/Chapter 4/Invocations.w", 40);
         Annotations.WriteObject(inv, CoreModule.SayAdjectiveAnnot, aph);
     }
 
@@ -60,7 +60,7 @@ public static partial class Invocations
 
     public static int GetNoTokensNeeded(CompilerModule cm, ParseNode? inv)
     {
-        if (inv is null) InternalErrorException.Raise("tried to read NTI of null inv");
+        if (inv is null) InternalErrorException.Raise("tried to read NTI of null inv", "inform7/values-module/Chapter 4/Invocations.w", 136);
         var idb = PhraseInvoked(inv);
         if (idb is not null)
             return IDTypeData.GetNoTokens(cm, idb.TypeData);
@@ -84,8 +84,8 @@ public static partial class Invocations
 
     public static ParseNode? GetTokenCreating(CompilerModule cm, ParseNode? inv, int i)
     {
-        if (i < 0) InternalErrorException.Raise("tried to set token out of range");
-        if (inv is null) InternalErrorException.Raise("no invocation");
+        if (i < 0) InternalErrorException.Raise("tried to set token out of range", "inform7/values-module/Chapter 4/Invocations.w", 168);
+        if (inv is null) InternalErrorException.Raise("no invocation", "inform7/values-module/Chapter 4/Invocations.w", 169);
         inv!.Down ??= Node.New(cm.Syntax, NodeType.InvalidNt);
         var k = 0;
         for (var tok = inv.Down; tok is not null; tok = tok.Next)

@@ -64,8 +64,8 @@ public static partial class EitherOrProperties
 
     public static void MakePair(CompilerModule cm, Property? prn, Property? neg)
     {
-        if (prn is null || prn.EitherOrData is null) InternalErrorException.Raise("non-EO property");
-        if (neg is null || neg.EitherOrData is null) InternalErrorException.Raise("non-EO property");
+        if (prn is null || prn.EitherOrData is null) InternalErrorException.Raise("non-EO property", "inform7/knowledge-module/Chapter 3/Either-Or Properties.w", 101);
+        if (neg is null || neg.EitherOrData is null) InternalErrorException.Raise("non-EO property", "inform7/knowledge-module/Chapter 3/Either-Or Properties.w", 102);
         if (GetNegation(cm, prn) is not null || GetNegation(cm, neg) is not null)
         {
             if (GetNegation(cm, prn) != neg || GetNegation(cm, neg) != prn)
@@ -158,13 +158,13 @@ public static partial class EitherOrProperties
 
     public static void SetParsingGrammar(CompilerModule cm, Property? prn, CommandGrammar? cg)
     {
-        if (prn is null || prn.EitherOrData is null) InternalErrorException.Raise("non-EO property");
+        if (prn is null || prn.EitherOrData is null) InternalErrorException.Raise("non-EO property", "inform7/knowledge-module/Chapter 3/Either-Or Properties.w", 193);
         prn!.EitherOrData!.EoParsingGrammar = cg;
     }
 
     public static Adjective? AsAdjective(CompilerModule cm, Property? prn)
     {
-        if (prn is null || prn.EitherOrData is null) InternalErrorException.Raise("non-EO property");
+        if (prn is null || prn.EitherOrData is null) InternalErrorException.Raise("non-EO property", "inform7/knowledge-module/Chapter 3/Either-Or Properties.w", 199);
         return prn!.EitherOrData!.AsAdjective;
     }
 

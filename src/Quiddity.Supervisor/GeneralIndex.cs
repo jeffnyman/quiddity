@@ -119,7 +119,7 @@ public static class Indexes
         var f = cd.Supervisor.Foundation;
         if (il.CategoriesToShow == 0) return;
         var depth = IndexTerms.Subterms(il.Term);
-        if (depth == 0) InternalErrorException.Raise("no indexing categories");
+        if (depth == 0) InternalErrorException.Raise("no indexing categories", "inbuild/supervisor-module/Chapter 7/General Index.w", 112);
         IfmExample? EG = null;
         // Find the example relevant to this entry:
         if (il.LemmaSource != IndexLemmas.BodyLemmaSource)
@@ -146,7 +146,7 @@ public static class Indexes
             var S = r.Posn.Latest;
             var E = r.Posn.Example;
             if (E is not null && S is null) S = E.Cue;
-            if (S is null && E is null) InternalErrorException.Raise("unknown destination in index reference");
+            if (S is null && E is null) InternalErrorException.Raise("unknown destination in index reference", "inbuild/supervisor-module/Chapter 7/General Index.w", 233);
             var linkClass = Str.Literal("indexlink");
             if (volumeNumber > 0) linkClass = Str.Literal("indexlinkalt");
             var link = Str.New();
@@ -183,7 +183,7 @@ public static class Indexes
             {
                 if (c++ > 0) f.WriteTo(OUT, "; ");
                 var ils = IndexingData.RetrieveLemma(cd, xref.P);
-                if (ils is null) InternalErrorException.Raise("no such xref");
+                if (ils is null) InternalErrorException.Raise("no such xref", "inbuild/supervisor-module/Chapter 7/General Index.w", 268);
                 var url = Str.New();
                 f.WriteTo(url, "#l%d", ils!.AllocationId);
                 var see = Str.New();
@@ -199,9 +199,9 @@ public static class Indexes
     {
         var f = cd.Supervisor.Foundation;
         var ic = il.Term.Categories[catnum];
-        if (ic is null) InternalErrorException.Raise("no indexing category");
+        if (ic is null) InternalErrorException.Raise("no indexing category", "inbuild/supervisor-module/Chapter 7/General Index.w", 139);
         var itext = il.Term.Texts[catnum];
-        if (itext is null) InternalErrorException.Raise("no indexing text");
+        if (itext is null) InternalErrorException.Raise("no indexing text", "inbuild/supervisor-module/Chapter 7/General Index.w", 141);
         var lemmaWording = Str.New();
 
         // Resolve backslash escapes in plain text: an escaped character is literal, and

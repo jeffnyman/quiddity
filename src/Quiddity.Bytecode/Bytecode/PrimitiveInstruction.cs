@@ -127,9 +127,9 @@ public static class PrimitiveInstruction
 
     public static void SetBip(InterSymbol? prim, uint BIP)
     {
-        if (prim is null) InternalErrorException.Raise("no primitive for BIP");
+        if (prim is null) InternalErrorException.Raise("no primitive for BIP", "inter/bytecode-module/Chapter 4/The Primitive Construct.w", 143);
         var D = InterSymbol.Definition(prim);
-        if (D is null) InternalErrorException.Raise("undefined primitive for BIP");
+        if (D is null) InternalErrorException.Raise("undefined primitive for BIP", "inter/bytecode-module/Chapter 4/The Primitive Construct.w", 145);
         D!.W.Instruction[BipPrimIfld] = BIP;
     }
 

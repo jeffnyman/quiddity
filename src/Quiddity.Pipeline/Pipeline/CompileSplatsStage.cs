@@ -959,7 +959,7 @@ public static class CompileSplatsStage
                     var IBM = InterBookmark.AfterThisNode(P);
                     submodulePackage = Produce.MakeSubpackage(IBM, name,
                         RunningPipelines.GetSymbol(step, RunningPipelines.SubmodulePtypeRpsym));
-                    if (submodulePackage is null) InternalErrorException.Raise("could not create submodule");
+                    if (submodulePackage is null) InternalErrorException.Raise("could not create submodule", "inter/pipeline-module/Chapter 3/Compile Splats Stage.w", 1059);
                 }
                 return InterBookmark.AtEndOfThisPackage(submodulePackage);
             }

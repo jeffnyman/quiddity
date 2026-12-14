@@ -295,8 +295,8 @@ public static class RunningPipelines
     /// </summary>
     public static InterSymbol? GetSymbol(PipelineStep? step, int id)
     {
-        if (id < 0 || id >= MaxRpsym) InternalErrorException.Raise("bad ID");
-        if (step is null) return InternalErrorException.Raise<InterSymbol?>("no step");
+        if (id < 0 || id >= MaxRpsym) InternalErrorException.Raise("bad ID", "inter/pipeline-module/Chapter 2/Running Pipelines.w", 256);
+        if (step is null) return InternalErrorException.Raise<InterSymbol?>("no step", "inter/pipeline-module/Chapter 2/Running Pipelines.w", 257);
         var I = step.Ephemera.Tree!;
         var e = step.Ephemera;
         if (!e.CachedSymbolsFetched[id])

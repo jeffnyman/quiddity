@@ -18,7 +18,7 @@ public static partial class NounIdentifiers
 
     public static void InitialiseNounCompilation(CompilerModule cm, Noun? t)
     {
-        if (t is null) { InternalErrorException.Raise("no noun"); return; }
+        if (t is null) { InternalErrorException.Raise("no noun", "inform7/runtime-module/Chapter 2/Noun Identifiers.w", 18); return; }
         t.CompilationData = new NameCompilationData { NtIdentifier = Str.New(), NtIname = null };
     }
 
@@ -44,14 +44,14 @@ public static partial class NounIdentifiers
     public static InterName? Iname(CompilerModule cm, Noun? t)
     {
         if (t is null) return null;
-        if (Data(t).NtIname is null) InternalErrorException.Raise("no iname for noun");
+        if (Data(t).NtIname is null) InternalErrorException.Raise("no iname for noun", "inform7/runtime-module/Chapter 2/Noun Identifiers.w", 46);
         return Data(t).NtIname;
     }
 
     public static void NounSetTranslation(CompilerModule cm, Noun? t, TextStream? @new)
     {
         var d = Data(t!);
-        if (d.NtIname is null) InternalErrorException.Raise("no instance iname yet");
+        if (d.NtIname is null) InternalErrorException.Raise("no instance iname yet", "inform7/runtime-module/Chapter 2/Noun Identifiers.w", 59);
         var ident = d.NtIdentifier;
         Str.Clear(ident);
         Str.Copy(ident, @new);

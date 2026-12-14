@@ -88,7 +88,7 @@ public static class Graphs
 
     public static BuildVertex ReqVertex(SupervisorModule s, InbuildRequirement? R)
     {
-        if (R is null) InternalErrorException.Raise("no requirement");
+        if (R is null) InternalErrorException.Raise("no requirement", "inbuild/supervisor-module/Chapter 3/Build Graphs.w", 81);
         var V = FileVertex(s, null);
         V.Type = RequirementVertexType;
         V.AsRequirement = R;
@@ -98,8 +98,8 @@ public static class Graphs
     /// <summary>The copy vertex of a copy, made when the copy is created; this should never otherwise be called.</summary>
     public static BuildVertex CopyVertex(SupervisorModule s, InbuildCopy? C)
     {
-        if (C is null) InternalErrorException.Raise("no copy");
-        if (C!.Vertex is not null) InternalErrorException.Raise("already set");
+        if (C is null) InternalErrorException.Raise("no copy", "inbuild/supervisor-module/Chapter 3/Build Graphs.w", 93);
+        if (C!.Vertex is not null) InternalErrorException.Raise("already set", "inbuild/supervisor-module/Chapter 3/Build Graphs.w", 94);
         var V = FileVertex(s, null);
         V.Type = CopyVertexType;
         V.AsCopy = C;
@@ -110,9 +110,9 @@ public static class Graphs
     /// <summary>Adds a build edge, unless there already is one: B must be up to date before A can be built.</summary>
     public static void NeedThisToBuild(BuildVertex? from, BuildVertex? to)
     {
-        if (from is null) InternalErrorException.Raise("no from");
-        if (to is null) InternalErrorException.Raise("no to");
-        if (from == to) InternalErrorException.Raise("graph node depends on itself");
+        if (from is null) InternalErrorException.Raise("no from", "inbuild/supervisor-module/Chapter 3/Build Graphs.w", 106);
+        if (to is null) InternalErrorException.Raise("no to", "inbuild/supervisor-module/Chapter 3/Build Graphs.w", 107);
+        if (from == to) InternalErrorException.Raise("graph node depends on itself", "inbuild/supervisor-module/Chapter 3/Build Graphs.w", 108);
         foreach (var V in from!.BuildEdges)
             if (V == to) return;
         from.BuildEdges.Add(to!);
@@ -121,9 +121,9 @@ public static class Graphs
     /// <summary>Adds a use edge, unless there already is one: B must be up to date before A can be used.</summary>
     public static void NeedThisToUse(BuildVertex? from, BuildVertex? to)
     {
-        if (from is null) InternalErrorException.Raise("no from");
-        if (to is null) InternalErrorException.Raise("no to");
-        if (from == to) InternalErrorException.Raise("graph node depends on itself");
+        if (from is null) InternalErrorException.Raise("no from", "inbuild/supervisor-module/Chapter 3/Build Graphs.w", 116);
+        if (to is null) InternalErrorException.Raise("no to", "inbuild/supervisor-module/Chapter 3/Build Graphs.w", 117);
+        if (from == to) InternalErrorException.Raise("graph node depends on itself", "inbuild/supervisor-module/Chapter 3/Build Graphs.w", 118);
         foreach (var V in from!.UseEdges)
             if (V == to) return;
         from.UseEdges.Add(to!);

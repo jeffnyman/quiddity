@@ -361,7 +361,7 @@ public static partial class ActionNameLists
     public static void MarkForDeletion(CompilerModule cm, AnlEntry? X)
     {
         if (X is not null) X.MarkedForDeletion = 1;
-        else InternalErrorException.Raise("tried to mark null entry for deletion");
+        else InternalErrorException.Raise("tried to mark null entry for deletion", "inform7/if-module/Chapter 4/Action Name Lists.w", 96);
     }
 
     public static int MarkedForDeletion(CompilerModule cm, AnlEntry? X) => X is not null ? X.MarkedForDeletion : 0;
@@ -409,13 +409,13 @@ public static partial class ActionNameLists
 
     public static void JoinTo(CompilerModule cm, AnlEntry? earlier, AnlEntry? later)
     {
-        if (later == earlier) InternalErrorException.Raise("loop");
+        if (later == earlier) InternalErrorException.Raise("loop", "inform7/if-module/Chapter 4/Action Name Lists.w", 141);
         if (Precedes(cm, later, earlier) != 0)
         {
             var err = cm.Foundation.StdErr;
             cm.Foundation.WriteTo(err, "Earlier: "); WriteEntryBriefly(cm, err, earlier); cm.Foundation.WriteTo(err, "\n");
             cm.Foundation.WriteTo(err, "Later:   "); WriteEntryBriefly(cm, err, later); cm.Foundation.WriteTo(err, "\n");
-            InternalErrorException.Raise("misordering");
+            InternalErrorException.Raise("misordering", "inform7/if-module/Chapter 4/Action Name Lists.w", 145);
         }
         earlier!.NextEntry = later;
     }
@@ -451,7 +451,7 @@ public static partial class ActionNameLists
         if (mainList is null) return newList;
         for (var X = newList; X is not null; X = X.NextEntry)
             for (var Y = mainList; Y is not null; Y = Y.NextEntry)
-                if (X == Y) InternalErrorException.Raise("ANLs not disjoint");
+                if (X == Y) InternalErrorException.Raise("ANLs not disjoint", "inform7/if-module/Chapter 4/Action Name Lists.w", 216);
         var newEntry = newList;
         while (newEntry is not null)
         {
@@ -604,7 +604,7 @@ public static partial class ActionNameLists
 
     public static AnlEntry? SetClauseWording(CompilerModule cm, AnlEntry? entry, int C, Wording W)
     {
-        if (entry is null) InternalErrorException.Raise("no entry");
+        if (entry is null) InternalErrorException.Raise("no entry", "inform7/if-module/Chapter 4/Action Name Lists.w", 440);
         AnlClause? prev = null;
         for (var c = entry!.ParsingData.AnlClauses; c is not null; c = c.NextClause)
         {
@@ -621,7 +621,7 @@ public static partial class ActionNameLists
 
     public static AnlEntry? SetClauseWordingAndStv(CompilerModule cm, AnlEntry? entry, int C, Wording W, SharedVariable? stv)
     {
-        if (entry is null) InternalErrorException.Raise("no entry");
+        if (entry is null) InternalErrorException.Raise("no entry", "inform7/if-module/Chapter 4/Action Name Lists.w", 468);
         AnlClause? prev = null;
         for (var c = entry!.ParsingData.AnlClauses; c is not null; c = c.NextClause)
         {
@@ -677,7 +677,7 @@ public static partial class ActionNameLists
         {
             case 0: SetClauseWording(cm, entry, IFModule.NounApClause, W); break;
             case 1: SetClauseWording(cm, entry, IFModule.SecondApClause, W); break;
-            default: InternalErrorException.Raise("too many nouns for ANL entry"); break;
+            default: InternalErrorException.Raise("too many nouns for ANL entry", "inform7/if-module/Chapter 4/Action Name Lists.w", 521); break;
         }
         return entry;
     }
@@ -695,7 +695,7 @@ public static partial class ActionNameLists
     public static ActionName? GetTheOneTrueAction(CompilerModule cm, ActionNameList? list)
     {
         var an = SinglePositiveAction(cm, list);
-        if (an is null) InternalErrorException.Raise("Singleton ANL points to null AN");
+        if (an is null) InternalErrorException.Raise("Singleton ANL points to null AN", "inform7/if-module/Chapter 4/Action Name Lists.w", 553);
         return an;
     }
 

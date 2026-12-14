@@ -63,7 +63,7 @@ public static partial class Instances
         if (!KindsBehaviour.IsObject(cm.Kinds, K))
         {
             if (!KindsBehaviour.HasNamedConstantValues(cm.Kinds, K))
-                InternalErrorException.Raise("tried to make an instance value for impossible kind");
+                InternalErrorException.Raise("tried to make an instance value for impossible kind", "inform7/knowledge-module/Chapter 2/Instances.w", 114);
             I.EnumerationIndex = KindsBehaviour.NewEnumeratedValue(cm.Kinds, K);
             var cp = Properties.PropertyWithSameNameAs(cm, K);
             if (cp is not null) RegisterAsAdjectivalConstant(cm, I, cp);
@@ -170,7 +170,7 @@ public static partial class Instances
         if (I is null)
         {
             cm.Foundation.Log("Tried to set kind to %u\n", @new);
-            InternalErrorException.Raise("Tried to set the kind of a null object");
+            InternalErrorException.Raise("Tried to set the kind of a null object", "inform7/knowledge-module/Chapter 2/Instances.w", 263);
         }
         var existing = ToKind(cm, I);
         var m = KindsK.Compatible(cm.Kinds, existing, @new);
@@ -364,7 +364,7 @@ public static partial class Instances
                     else f.WriteTo(OUT, "%n", N);
                     break;
                 }
-            default: InternalErrorException.Raise("bad %I modifier"); break;
+            default: InternalErrorException.Raise("bad %I modifier", "inform7/knowledge-module/Chapter 2/Instances.w", 441); break;
         }
     }
 }

@@ -49,7 +49,7 @@ public static partial class Emit
     {
         if (Holsters.ValuePairAllowed(VH))
         {
-            if (iname is null) InternalErrorException.Raise("no iname to holster");
+            if (iname is null) InternalErrorException.Raise("no iname to holster", "inform7/runtime-module/Chapter 2/Emit.w", 63);
             Holsters.HolsterPair(VH, ToValuePair(cm, iname));
         }
     }
@@ -97,7 +97,7 @@ public static partial class Emit
 
     private static int MaxKindArityChecked(int arity)
     {
-        if (arity > RuntimeModule.MaxKindArity) InternalErrorException.Raise("kind arity too high");
+        if (arity > RuntimeModule.MaxKindArity) InternalErrorException.Raise("kind arity too high", "inform7/runtime-module/Chapter 2/Emit.w", 107);
         return arity;
     }
 
@@ -169,7 +169,7 @@ public static partial class Emit
             if (KindsBehaviour.IsObject(cm.Kinds, K))
                 valS = InterNames.ToSymbol(Hierarchy.Find(cm, KitHierarchy.NothingHl)!);
             else
-                InternalErrorException.Raise("can't handle a null alias");
+                InternalErrorException.Raise("can't handle a null alias", "inform7/runtime-module/Chapter 2/Emit.w", 204);
         }
         Produce.Guard(cm.Bytecode, ConstantInstruction.New(At(cm), conS,
             Produce.KindToType(Tree(cm), K), SymbolToValuePair(cm, valS),

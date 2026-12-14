@@ -54,7 +54,7 @@ public static class Nests
 
     public static void SetTag(InbuildNest? N, int t)
     {
-        if (N is null) InternalErrorException.Raise("no nest");
+        if (N is null) InternalErrorException.Raise("no nest", "inbuild/supervisor-module/Chapter 2/Nests.w", 47);
         N!.TagValue = t;
     }
 
@@ -112,7 +112,7 @@ public static class Nests
     {
         var R = new InbuildSearchResult { Nest = N, Copy = C };
         C.FoundBy = req;
-        if (req is null) InternalErrorException.Raise("bad search result");
+        if (req is null) InternalErrorException.Raise("bad search result", "inbuild/supervisor-module/Chapter 2/Nests.w", 138);
         results.Add(R);
     }
 

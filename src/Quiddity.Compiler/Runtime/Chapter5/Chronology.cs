@@ -388,7 +388,7 @@ public static partial class Chronology
             case Occurrence.LeRepm: EmitCode.Inv(cm, LeBip); break;
             case Occurrence.GtRepm: EmitCode.Inv(cm, GtBip); break;
             case Occurrence.GeRepm: EmitCode.Inv(cm, GeBip); break;
-            default: InternalErrorException.Raise("unimplemented operator"); break;
+            default: InternalErrorException.Raise("unimplemented operator", "inform7/runtime-module/Chapter 5/Chronology.w", 434); break;
         }
     }
 }

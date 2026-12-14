@@ -21,7 +21,7 @@ public static class Pipelines
     public static void Scan(InbuildCopy? C)
     {
         var P = new InformPipeline { Version = VersionNumbers.Null() };
-        if (C is null) InternalErrorException.Raise("no copy to scan");
+        if (C is null) InternalErrorException.Raise("no copy to scan", "inbuild/supervisor-module/Chapter 5/Pipeline Services.w", 22);
         P.AsCopy = C!;
         Copies.SetMetadata(C!, P);
     }
@@ -41,7 +41,7 @@ public static class Templates
     public static void Scan(InbuildCopy? C)
     {
         var T = new InformTemplate { Version = VersionNumbers.Null() };
-        if (C is null) InternalErrorException.Raise("no copy to scan");
+        if (C is null) InternalErrorException.Raise("no copy to scan", "inbuild/supervisor-module/Chapter 5/Template Services.w", 22);
         T.AsCopy = C!;
         Copies.SetMetadata(C!, T);
     }

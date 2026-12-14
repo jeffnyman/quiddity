@@ -152,7 +152,7 @@ public static class Works
                 else f.WriteTo(stream, "%S by %S", work.RawTitle, work.RawAuthorName);
                 break;
             default:
-                InternalErrorException.Raise("bad %X extension");
+                InternalErrorException.Raise("bad %X extension", "inbuild/supervisor-module/Chapter 2/Works.w", 169);
                 break;
         }
     }
@@ -163,7 +163,7 @@ public static class Works
     /// <summary>Whether two works are the same: not a sorting function, since the hash code is not order-preserving.</summary>
     public static bool Match(InbuildWork? w1, InbuildWork? w2)
     {
-        if (w1 is null || w2 is null) InternalErrorException.Raise("bad work match");
+        if (w1 is null || w2 is null) InternalErrorException.Raise("bad work match", "inbuild/supervisor-module/Chapter 2/Works.w", 185);
         if (w1!.InbuildWorkHashCode != w2!.InbuildWorkHashCode) return false;
         if (!Str.EqInsensitive(w1.AuthorName, w2.AuthorName)) return false;
         if (!Str.EqInsensitive(w1.Title, w2.Title)) return false;
@@ -173,7 +173,7 @@ public static class Works
     /// <summary>A trichotomous comparison, slower than <see cref="Match"/>, for sorting.</summary>
     public static int Cmp(InbuildWork? w1, InbuildWork? w2)
     {
-        if (w1 is null || w2 is null) InternalErrorException.Raise("bad work match");
+        if (w1 is null || w2 is null) InternalErrorException.Raise("bad work match", "inbuild/supervisor-module/Chapter 2/Works.w", 196);
         var d = Genres.Cmp(w1!.Genre, w2!.Genre);
         if (d == 0) d = Str.CmpInsensitive(w1.AuthorName, w2.AuthorName);
         if (d == 0) d = Str.CmpInsensitive(w1.Title, w2.Title);

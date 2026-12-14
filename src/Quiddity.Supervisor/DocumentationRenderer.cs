@@ -33,7 +33,7 @@ public static class DocumentationRenderer
     {
         var f = s.Foundation;
         if (P is null) return f.StdOut;
-        if (s.Docf is not null) InternalErrorException.Raise("nested DC writes");
+        if (s.Docf is not null) InternalErrorException.Raise("nested DC writes", "inbuild/supervisor-module/Chapter 7/Documentation Renderer.w", 14);
         var F = Filenames.In(P, leaf);
         s.Explain(2, "(writing documentation to file %f)\n", F);
         s.Docf = Streams.OpenToFile(s.Foundation, F, TextEncoding.Utf8);
@@ -47,7 +47,7 @@ public static class DocumentationRenderer
 
     public static void CloseSubpage(SupervisorModule s)
     {
-        if (s.Docf is null) InternalErrorException.Raise("no DC page open");
+        if (s.Docf is null) InternalErrorException.Raise("no DC page open", "inbuild/supervisor-module/Chapter 7/Documentation Renderer.w", 27);
         if (s.Docf != s.Foundation.StdOut) Streams.Close(s.Docf);
         s.Docf = null;
     }
@@ -683,7 +683,7 @@ public static class DocumentationRenderer
 
     public static void LinkTo(FoundationModule f, TextStream? OUT, MarkdownItem md)
     {
-        if (md.Type != Mit.Heading) InternalErrorException.Raise("not a heading");
+        if (md.Type != Mit.Heading) InternalErrorException.Raise("not a heading", "inbuild/supervisor-module/Chapter 7/Documentation Renderer.w", 623);
         var ch = MarkdownVariations.UrlForHeading(md);
         f.Html.OpenWith(OUT, "a", "style=\"text-decoration: none\" href=%S", ch);
     }

@@ -524,8 +524,8 @@ public static partial class CGTokens
 
     public static int ScoreBonus(CompilerModule cm, CgToken? cgt)
     {
-        if (cgt is null) InternalErrorException.Raise("no cgt");
-        if (cgt!.GrammarTokenCode == IFModule.UndeterminedGtc) InternalErrorException.Raise("undetermined");
+        if (cgt is null) InternalErrorException.Raise("no cgt", "inform7/if-module/Chapter 5/Command Grammar Tokens.w", 569);
+        if (cgt!.GrammarTokenCode == IFModule.UndeterminedGtc) InternalErrorException.Raise("undetermined", "inform7/if-module/Chapter 5/Command Grammar Tokens.w", 570);
         var gtc = cgt.GrammarTokenCode;
         switch (gtc)
         {

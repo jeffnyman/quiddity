@@ -35,7 +35,7 @@ public static partial class RTDialogueChoices
 
     public static PackageRequest? Package(CompilerModule cm, DialogueChoice? dc)
     {
-        if (dc!.AsInstance is null) InternalErrorException.Raise("not available yet");
+        if (dc!.AsInstance is null) InternalErrorException.Raise("not available yet", "inform7/runtime-module/Chapter 5/Dialogue Choice Instances.w", 28);
         return RTInstances.Package(cm, dc.AsInstance);
     }
 
@@ -111,7 +111,7 @@ public static partial class RTDialogueChoices
                         var text = (ParseNode?)nts.MostRecentResultP;
                         CompileValues.ToArrayEntryOfKind(cm, text, cm.Kinds.KText);
                     }
-                    else InternalErrorException.Raise("somehow not a literal text");
+                    else InternalErrorException.Raise("somehow not a literal text", "inform7/runtime-module/Chapter 5/Dialogue Choice Instances.w", 127);
                     break;
                 case IFModule.PerformDsel:
                     if (dc.ToPerform is not null)
@@ -127,7 +127,7 @@ public static partial class RTDialogueChoices
                         APW = cm.If.Nonterminals.DialogueSelection.GetRW(1);
                         EmitArrays.InameEntry(cm, ActionMatchFnIname(cm, dc));
                     }
-                    else InternalErrorException.Raise("somehow didn't reparse");
+                    else InternalErrorException.Raise("somehow didn't reparse", "inform7/runtime-module/Chapter 5/Dialogue Choice Instances.w", 143);
                     break;
                 case IFModule.EndingDsel:
                 case IFModule.EndingFinallyDsel:
@@ -142,7 +142,7 @@ public static partial class RTDialogueChoices
                             var text = (ParseNode?)nts.MostRecentResultP;
                             CompileValues.ToArrayEntry(cm, text);
                         }
-                        else InternalErrorException.Raise("somehow not a literal text");
+                        else InternalErrorException.Raise("somehow not a literal text", "inform7/runtime-module/Chapter 5/Dialogue Choice Instances.w", 157);
                         break;
                     }
                 default:

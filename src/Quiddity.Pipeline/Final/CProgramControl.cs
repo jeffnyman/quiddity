@@ -169,8 +169,8 @@ public static class CProgramControl
                 CTarget.W(gen, OUT, ";\n"); CTarget.W(gen, OUT, "break;\n"); Streams.Outdent(OUT);
                 suppressTerminalSemicolon = 1;
                 break;
-            case Primitives.AlternativecaseBip: InternalErrorException.Raise("misplaced !alternativecase"); break;
-            default: InternalErrorException.Raise("unimplemented prim"); break;
+            case Primitives.AlternativecaseBip: InternalErrorException.Raise("misplaced !alternativecase", "inter/final-module/Chapter 5/C Program Control.w", 63); break;
+            default: InternalErrorException.Raise("unimplemented prim", "inter/final-module/Chapter 5/C Program Control.w", 64); break;
         }
         return suppressTerminalSemicolon;
     }

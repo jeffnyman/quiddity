@@ -88,7 +88,7 @@ public static partial class NewPropertyAssertions
                     return prn;
                 }
             default:
-                InternalErrorException.Raise("NewPropertyAssertions__recursively_declare on a node of unknown type");
+                InternalErrorException.Raise("NewPropertyAssertions__recursively_declare on a node of unknown type", "inform7/assertions-module/Chapter 4/New Property Assertions.w", 31);
                 break;
         }
         return null;

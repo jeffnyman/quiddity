@@ -134,7 +134,7 @@ public static class KindsScalings
             }
             else
             {
-                if (benchmarkSc is null) InternalErrorException.Raise("no benchmark for comparison");
+                if (benchmarkSc is null) InternalErrorException.Raise("no benchmark for comparison", "services/kinds-module/Chapter 3/Scaled Arithmetic Values.w", 439);
                 var b = benchmarkSc!.Value;
                 if (sc.ScalingMode == LpScaledDown)
                 {
@@ -198,7 +198,7 @@ public static class KindsScalings
     public static int Compare(ScalingTransformation a, ScalingTransformation b)
     {
         if (a.UseIntegerScaling != b.UseIntegerScaling)
-            InternalErrorException.Raise("scalings incomparable");
+            InternalErrorException.Raise("scalings incomparable", "services/kinds-module/Chapter 3/Scaled Arithmetic Values.w", 508);
         if (a.UseIntegerScaling)
         {
             if (a.IntM > b.IntM) return 1;
@@ -235,7 +235,7 @@ public static class KindsScalings
     /// <summary>Expresses the run-time value <paramref name="v"/> as a whole number of quanta and a remainder.</summary>
     public static void ValueToQuanta(int v, ScalingTransformation sc, out int q, out int r)
     {
-        if (!sc.UseIntegerScaling) InternalErrorException.Raise("inversion unimplemented");
+        if (!sc.UseIntegerScaling) InternalErrorException.Raise("inversion unimplemented", "services/kinds-module/Chapter 3/Scaled Arithmetic Values.w", 579);
         r = unchecked(v - sc.IntO) % sc.IntM;
         q = unchecked(v - sc.IntO) / sc.IntM;
     }

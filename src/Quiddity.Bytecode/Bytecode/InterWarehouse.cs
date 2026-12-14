@@ -124,7 +124,7 @@ public sealed class InterWarehouse : Allocated
 
     public static uint ResourceTypeCode(InterWarehouse warehouse, uint n)
     {
-        if (n == 0 || n >= warehouse.NextFreeResourceId) InternalErrorException.Raise("bad resource ID");
+        if (n == 0 || n >= warehouse.NextFreeResourceId) InternalErrorException.Raise("bad resource ID", "inter/bytecode-module/Chapter 2/The Warehouse.w", 128);
         return TypeCodeOf(warehouse.StoredResources[n].Res);
     }
 
@@ -156,7 +156,7 @@ public sealed class InterWarehouse : Allocated
 
     public static void SetSymbolsTableOwner(InterWarehouse warehouse, uint n, InterPackage? owner)
     {
-        if (GetSymbolsTable(warehouse, n) is null) InternalErrorException.Raise("not a symbols table");
+        if (GetSymbolsTable(warehouse, n) is null) InternalErrorException.Raise("not a symbols table", "inter/bytecode-module/Chapter 2/The Warehouse.w", 187);
         warehouse.StoredResources[n].ResourceOwner = owner;
     }
 
@@ -250,7 +250,7 @@ public sealed class InterWarehouse : Allocated
 
     public static WarehouseFloorSpace EnlargeFloorSpace(WarehouseFloorSpace FW, uint by)
     {
-        if (FW.InRoom.NextRoom is not null) InternalErrorException.Raise("too late to extend instruction");
+        if (FW.InRoom.NextRoom is not null) InternalErrorException.Raise("too late to extend instruction", "inter/bytecode-module/Chapter 2/The Warehouse.w", 391);
 
         if (FW.InRoom.RoomUsage + (int)by <= FW.InRoom.RoomCapacity)
         {

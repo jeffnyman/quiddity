@@ -157,7 +157,7 @@ public static class Conjugation
     {
         nl = DefaultLanguage.Get(m, nl);
         if (!WordAssemblages.Nonempty(baseText))
-            InternalErrorException.Raise("No base text for verb conjugation");
+            InternalErrorException.Raise("No base text for verb conjugation", "services/inflections-module/Chapter 3/Verb Conjugation.w", 144);
 
         var verbForms = new WordAssemblage[MaxFormTypes + 1];
         for (var k = 0; k <= MaxFormTypes; k++) verbForms[k] = baseText;
@@ -452,7 +452,7 @@ public static class Conjugation
                     case -1:
                         wa = WordAssemblages.Join(wa, aux.Tabulations[Lcon.ActiveVoice].VcText[t, s, person, number]);
                         break;
-                    default: InternalErrorException.Raise("only parts 1, 2, 3 can be extracted"); break;
+                    default: InternalErrorException.Raise("only parts 1, 2, 3 can be extracted", "services/inflections-module/Chapter 3/Verb Conjugation.w", 604); break;
                 }
                 if (chunk is null) break;
                 continue;
@@ -482,7 +482,7 @@ public static class Conjugation
                 continue;
             }
 
-            InternalErrorException.Raise("Error in merge material line");
+            InternalErrorException.Raise("Error in merge material line", "services/inflections-module/Chapter 3/Verb Conjugation.w", 503);
         }
         return ShortenWithContractions(m, wa);
     }

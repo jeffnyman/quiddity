@@ -111,7 +111,7 @@ public sealed class DocReferences(HtmlModule h)
         var from = -1;
         foreach (var i in w.WordNumbers())
             if (words.Lexer.Word(i) == words.LoadPreform.UnderscoreV) from = i + 1;
-        if (from == -1) InternalErrorException.Raise("malformed cross-references file");
+        if (from == -1) InternalErrorException.Raise("malformed cross-references file", "services/html-module/Chapter 2/Documentation References.w", 82);
 
         WideText chap = default, sect = default;
         if (Wordings.LastWn(w) >= from + 1 && words.Vocabulary.TestFlags(from + 1, Vocabulary.TextMC) != 0)
@@ -211,7 +211,7 @@ public sealed class DocReferences(HtmlModule h)
             else dr.SrUsageCount++;
             return;
         }
-        InternalErrorException.Raise("unable to update usage count");
+        InternalErrorException.Raise("unable to update usage count", "services/html-module/Chapter 2/Documentation References.w", 194);
     }
 
     public void LogStatistics()
@@ -335,7 +335,7 @@ public sealed class DocReferences(HtmlModule h)
             ReadXrefs();
             foreach (var dr in refs)
                 f.Log("%S = %+N\n", dr.DocSymbol, dr.Section);
-            InternalErrorException.Raise("Bad index documentation reference");
+            InternalErrorException.Raise("Bad index documentation reference", "services/html-module/Chapter 2/Documentation References.w", 351);
         }
         return null;
     }

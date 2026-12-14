@@ -42,7 +42,7 @@ public static class Pathnames
 
     public static Pathname Primitive(TextStream? str, int from, int to, Pathname? parent)
     {
-        if (to - from <= 0) InternalErrorException.Raise("empty intermediate pathname");
+        if (to - from <= 0) InternalErrorException.Raise("empty intermediate pathname", "inweb/foundation-module/Chapter 3/Pathnames.w", 158);
         var intermediate = Streams.NewInMemory();
         if (str is not null)
             for (var i = from; i < to; i++) Streams.PutC(Str.Get(Str.At(str, i)), intermediate);
@@ -111,7 +111,7 @@ public static class Pathnames
         }
         else if (!Str.Eq(rt, pt))
         {
-            InternalErrorException.Raise("pathname not relative to pathname");
+            InternalErrorException.Raise("pathname not relative to pathname", "inweb/foundation-module/Chapter 3/Pathnames.w", 248);
         }
     }
 
@@ -128,13 +128,13 @@ public static class Pathnames
         }
         else if (!Str.Eq(rt, pt))
         {
-            InternalErrorException.Raise("pathname not relative to pathname");
+            InternalErrorException.Raise("pathname not relative to pathname", "inweb/foundation-module/Chapter 3/Pathnames.w", 263);
         }
     }
 
     public static Pathname? Up(Pathname? p)
     {
-        if (p is null) InternalErrorException.Raise("can't go up from root directory");
+        if (p is null) InternalErrorException.Raise("can't go up from root directory", "inweb/foundation-module/Chapter 3/Pathnames.w", 269);
         return p!.PathnameOfParent;
     }
 

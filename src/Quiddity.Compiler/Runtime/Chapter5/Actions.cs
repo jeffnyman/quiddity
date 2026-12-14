@@ -88,7 +88,7 @@ public static partial class RTActions
             return;
         }
         if (cd.AnBaseIname is not null)
-            InternalErrorException.Raise("too late for action base name translation");
+            InternalErrorException.Raise("too late for action base name translation", "inform7/runtime-module/Chapter 5/Actions.w", 96);
         cd.Translated = 1;
         cd.TranslatedName = Str.New();
         cm.Foundation.WriteTo(cd.TranslatedName, "%N", Wordings.FirstWn(W));

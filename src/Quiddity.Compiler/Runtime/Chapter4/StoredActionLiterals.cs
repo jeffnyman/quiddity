@@ -25,7 +25,7 @@ public static partial class StoredActionLiterals
     {
         var KStoredAction = cm.If.KStoredAction;
         var KUnderstanding = cm.Kinds.KUnderstanding;
-        if (KStoredAction is null) InternalErrorException.Raise("no stored action kind exists");
+        if (KStoredAction is null) InternalErrorException.Raise("no stored action kind exists", "inform7/runtime-module/Chapter 4/Stored Action Literals.w", 49);
         var smallBlock = Enclosures.NewSmallBlockForConstant(cm);
         var save = EmitArrays.BeginUnchecked(cm, smallBlock);
         TheHeap.EmitBlockValueHeader(cm, KStoredAction, 0, 6);

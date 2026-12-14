@@ -9,7 +9,7 @@ public static partial class RTSharedVariables
 {
     public static void CompileCreatorFn(CompilerModule cm, SharedVariableSet? set, InterName? iname)
     {
-        if (set is null) { InternalErrorException.Raise("no shared variable set"); return; }
+        if (set is null) { InternalErrorException.Raise("no shared variable set", "inform7/runtime-module/Chapter 2/Shared Variables.w", 14); return; }
 
         var save = ImperativeFunctions.Begin(cm, iname);
         var posS = LocalVariables.NewOtherAsSymbol(cm, Str.Literal("pos"));

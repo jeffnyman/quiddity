@@ -52,7 +52,7 @@ public static partial class RTKindDeclarations
                 NounIdentifiers.SetIname(cm, nt, CreateIname(cm, K));
             return NounIdentifiers.Iname(cm, nt);
         }
-        if (!Quiddity.Kinds.Kinds.IsProperConstructor(K)) InternalErrorException.Raise("bad kind");
+        if (!Quiddity.Kinds.Kinds.IsProperConstructor(K)) InternalErrorException.Raise("bad kind", "inform7/runtime-module/Chapter 2/Kind Declarations.w", 75);
         foreach (var d in cm.Foundation.Memory.LoopOver<CachedKindDeclaration>())
             if (Quiddity.Kinds.Kinds.Eq(K, d.NotedKind))
                 return d.NotedIname;
@@ -95,7 +95,7 @@ public static partial class RTKindDeclarations
 
     public static void DeclareBaseKind(CompilerModule cm, Kind? K)
     {
-        if (K is null) InternalErrorException.Raise("tried to emit null kind");
+        if (K is null) InternalErrorException.Raise("tried to emit null kind", "inform7/runtime-module/Chapter 2/Kind Declarations.w", 138);
         if (InterNames.IsDefined(Iname(cm, K))) return;
         var km = cm.Kinds;
         var dt = InterTypes.Int32Itconc;
@@ -232,9 +232,9 @@ public static partial class RTKindDeclarations
         else
         {
             cm.Foundation.Log("Unfortunate kind is: %u\n", K);
-            InternalErrorException.Raise("unable to represent kind in inter");
+            InternalErrorException.Raise("unable to represent kind in inter", "inform7/runtime-module/Chapter 2/Kind Declarations.w", 208);
         }
-        if (icon == 0) InternalErrorException.Raise("icon unset");
+        if (icon == 0) InternalErrorException.Raise("icon unset", "inform7/runtime-module/Chapter 2/Kind Declarations.w", 210);
         Emit.Kind(cm, dec.NotedIname, null, icon, arity, operands);
     }
 }

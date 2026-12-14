@@ -225,9 +225,9 @@ public static class TextualInter
     {
         var eloc = (InterErrorLocation)state!;
         var pack = PackageInstruction.AtThisHead(P);
-        if (pack is null) InternalErrorException.Raise("no package defined here");
+        if (pack is null) InternalErrorException.Raise("no package defined here", "inter/bytecode-module/Chapter 3/Inter in Text Files.w", 272);
         var T = InterPackage.Scope(pack);
-        if (T is null) InternalErrorException.Raise("package with no symbols");
+        if (T is null) InternalErrorException.Raise("package with no symbols", "inter/bytecode-module/Chapter 3/Inter in Text Files.w", 274);
         for (var i = 0; i < T!.SymbolArraySize; i++)
         {
             var S = T.SymbolArray[i];

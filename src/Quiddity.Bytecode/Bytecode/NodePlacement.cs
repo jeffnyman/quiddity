@@ -77,14 +77,14 @@ public static class NodePlacement
             case ImmediatelyAfterNodeplacement:
                 {
                     var P = InterTree.Parent(IBM.R);
-                    if (P is null) InternalErrorException.Raise("can't move C before R when R is nowhere");
+                    if (P is null) InternalErrorException.Raise("can't move C before R when R is nowhere", "inter/bytecode-module/Chapter 2/Node Placement.w", 92);
                     SetParentUnsafe(C, P);
                     if (InterTree.LastChild(P) == IBM.R)
                         SetLastChildUnsafe(P, C);
                     else
                     {
                         var D = InterTree.Next(IBM.R);
-                        if (D is null) InternalErrorException.Raise("inter tree broken");
+                        if (D is null) InternalErrorException.Raise("inter tree broken", "inter/bytecode-module/Chapter 2/Node Placement.w", 98);
                         SetNextUnsafe(C, D);
                         SetPreviousUnsafe(D, C);
                     }
@@ -95,14 +95,14 @@ public static class NodePlacement
             case BeforeNodeplacement:
                 {
                     var P = InterTree.Parent(IBM.R);
-                    if (P is null) InternalErrorException.Raise("can't move C before R when R is nowhere");
+                    if (P is null) InternalErrorException.Raise("can't move C before R when R is nowhere", "inter/bytecode-module/Chapter 2/Node Placement.w", 107);
                     SetParentUnsafe(C, P);
                     if (InterTree.FirstChild(P) == IBM.R)
                         SetFirstChildUnsafe(P, C);
                     else
                     {
                         var B = InterTree.Previous(IBM.R);
-                        if (B is null) InternalErrorException.Raise("inter tree broken");
+                        if (B is null) InternalErrorException.Raise("inter tree broken", "inter/bytecode-module/Chapter 2/Node Placement.w", 113);
                         SetPreviousUnsafe(C, B);
                         SetNextUnsafe(B, C);
                     }
@@ -111,7 +111,7 @@ public static class NodePlacement
                     break;
                 }
             default:
-                InternalErrorException.Raise("unimplemented");
+                InternalErrorException.Raise("unimplemented", "inter/bytecode-module/Chapter 2/Node Placement.w", 42);
                 break;
         }
     }
@@ -143,8 +143,8 @@ public static class NodePlacement
 
     public static void MoveToMovingBookmark(InterTreeNode? C, InterBookmark? IBM)
     {
-        if (C is null) InternalErrorException.Raise("no node to insert");
-        if (IBM is null) InternalErrorException.Raise("nowhere to insert");
+        if (C is null) InternalErrorException.Raise("no node to insert", "inter/bytecode-module/Chapter 2/Node Placement.w", 216);
+        if (IBM is null) InternalErrorException.Raise("nowhere to insert", "inter/bytecode-module/Chapter 2/Node Placement.w", 217);
         MoveTo(C!, ToPosition(C!, InterBookmark.Snapshot(IBM!)));
         if (IBM!.PlacementWrtR != BeforeNodeplacement)
         {
@@ -167,7 +167,7 @@ public static class NodePlacement
             {
                 R = InterTree.Parent(R)!;
                 rLevel--;
-                if (R is null) InternalErrorException.Raise("bubbled up out of tree");
+                if (R is null) InternalErrorException.Raise("bubbled up out of tree", "inter/bytecode-module/Chapter 2/Node Placement.w", 243);
             }
             if (cLevel == rLevel) return InterBookmark.AfterThisNode(R);
             if (cLevel == rLevel + 1)
@@ -178,7 +178,7 @@ public static class NodePlacement
             var f = C.Tree.Module.Foundation;
             f.WriteTo(f.StdErr, "C level: %d, R level: %d\n", cLevel, rLevel);
             InterErrors.Backtrace(f.StdErr, R!);
-            InternalErrorException.Raise("bubbled down off of tree");
+            InternalErrorException.Raise("bubbled down off of tree", "inter/bytecode-module/Chapter 2/Node Placement.w", 255);
         }
         return IBM;
     }

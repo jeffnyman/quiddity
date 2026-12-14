@@ -82,7 +82,7 @@ public static partial class EquationSolver
                 if (ev.LocalMap is null)
                 {
                     // Throw a problem because a symbol has no value
-                    if (ev == toSolve) InternalErrorException.Raise("can't find 'let' variable to assign");
+                    if (ev == toSolve) InternalErrorException.Raise("can't find 'let' variable to assign", "inform7/imperative-module/Chapter 5/Compile Solutions to Equations.w", 150);
                     PM.QuoteSource(pm, 1, cm.Syntax.CurrentSentence);
                     PM.QuoteWording(pm, 2, W);
                     PM.QuoteWording(pm, 3, eqn.EquationText);
@@ -169,7 +169,7 @@ public static partial class EquationSolver
                         IDTypeData.Kind(cm, tok.LeafSymbol.FunctionNotated.TypeData));
                     EmitCode.ValIname(cm, km.KValue, RS);
                 }
-                else InternalErrorException.Raise("uncompilable equation node");
+                else InternalErrorException.Raise("uncompilable equation node", "inform7/imperative-module/Chapter 5/Compile Solutions to Equations.w", 235);
                 break;
             case AssertionsModule.ConstantEqn:
                 CompileValues.ToCodeVal(cm, tok.LeafConstant);
@@ -189,7 +189,7 @@ public static partial class EquationSolver
                         null, X, KX, null, Y, KY);
                     break;
                 }
-            default: InternalErrorException.Raise("forbidden enode found in parsed equation"); break;
+            default: InternalErrorException.Raise("forbidden enode found in parsed equation", "inform7/imperative-module/Chapter 5/Compile Solutions to Equations.w", 241); break;
         }
         if (f == 1) KindsArithmeticEmission.EndFlotationEmit(cm, KindsFloatingPoint.Underlying(tok.GKBefore));
         else if (f == -1) KindsArithmeticEmission.EndDeflotationEmit(cm, KindsFloatingPoint.Underlying(tok.GKBefore));

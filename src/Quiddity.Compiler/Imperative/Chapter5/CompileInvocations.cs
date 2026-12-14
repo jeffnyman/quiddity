@@ -48,7 +48,7 @@ public static partial class CompileInvocations
             if (noncanonical)
             {
                 for (var inv = invl; inv is not null; inv = inv.NextAlternative) f.Log("$e\n", inv);
-                InternalErrorException.Raise("invocation list not in canonical form");
+                InternalErrorException.Raise("invocation list not in canonical form", "inform7/imperative-module/Chapter 5/Compile Invocations.w", 50);
             }
         }
         // Tell the value holster what we are going to compile
@@ -120,7 +120,7 @@ public static partial class CompileInvocations
                                     CheckToken(i, checkAgainst);
                                 }
                             }
-                            if (checkCount == 0) InternalErrorException.Raise("this should not be marked unproven");
+                            if (checkCount == 0) InternalErrorException.Raise("this should not be marked unproven", "inform7/imperative-module/Chapter 5/Compile Invocations.w", 231);
                             for (var i = 1; i <= checkCount - 1; i++) EmitCode.Up(cm);
                             EmitCode.Code(cm);
                             EmitCode.Down(cm);
@@ -158,7 +158,7 @@ public static partial class CompileInvocations
                         {
                             if (i > 0) EmitCode.Up(cm);
                         }
-                        if (L != EmitCode.Level(cm)) InternalErrorException.Raise("misimplemented");
+                        if (L != EmitCode.Level(cm)) InternalErrorException.Raise("misimplemented", "inform7/imperative-module/Chapter 5/Compile Invocations.w", 332);
                     }
                     {
                         // Compile code to apply the first invocation which matches
@@ -205,7 +205,7 @@ public static partial class CompileInvocations
                                                 checksMade++;
                                             }
                                         }
-                                        if (checksMade == 0) InternalErrorException.Raise("this should not be marked unproven");
+                                        if (checksMade == 0) InternalErrorException.Raise("this should not be marked unproven", "inform7/imperative-module/Chapter 5/Compile Invocations.w", 429);
                                     }
                                     EmitCode.Inv(cm, Primitives.BitwiseorBip);
                                     EmitCode.Down(cm);
@@ -217,19 +217,19 @@ public static partial class CompileInvocations
                                     EmitCode.ValNumber(cm, 1);
                                     EmitCode.Up(cm);
                                     for (var i = 0; i < andsMade; i++) EmitCode.Up(cm);
-                                    if (L3 != EmitCode.Level(cm)) InternalErrorException.Raise("misimplemented");
+                                    if (L3 != EmitCode.Level(cm)) InternalErrorException.Raise("misimplemented", "inform7/imperative-module/Chapter 5/Compile Invocations.w", 415);
                                 }
                             }
                             for (var i = 1; i <= InvocationLists.Length(cm, invl) - 1; i++)
                                 EmitCode.Up(cm);
-                            if (L2 != EmitCode.Level(cm)) InternalErrorException.Raise("misimplemented");
+                            if (L2 != EmitCode.Level(cm)) InternalErrorException.Raise("misimplemented", "inform7/imperative-module/Chapter 5/Compile Invocations.w", 399);
                         }
                         if (lastIsUnproven)
                         {
                             ArgumentTypeFailed();
                             EmitCode.Up(cm);
                         }
-                        if (L != EmitCode.Level(cm)) InternalErrorException.Raise("misimplemented");
+                        if (L != EmitCode.Level(cm)) InternalErrorException.Raise("misimplemented", "inform7/imperative-module/Chapter 5/Compile Invocations.w", 382);
                     }
                     EmitCode.ValIname(cm, KValue, Hierarchy.Find(cm, KitHierarchy.FormalRvHl));
                     EmitCode.Up(cm);
@@ -284,7 +284,7 @@ public static partial class CompileInvocations
                     else
                     {
                         f.Log("Error on: $T", checkAgainst);
-                        InternalErrorException.Raise("bad check-against in runtime type check");
+                        InternalErrorException.Raise("bad check-against in runtime type check", "inform7/imperative-module/Chapter 5/Compile Invocations.w", 248);
                     }
                 }
 

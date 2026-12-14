@@ -156,7 +156,7 @@ public static partial class MeasurementAdjectives
             ParseNode? val = null;
             if (cm.Words.Preform.ParseNtAgainstWordRange(cm.Values.Nonterminals.SLiteral, mdef.RegionThresholdText) != 0)
                 val = (ParseNode?)cm.Words.Nonterminals.MostRecentResultP;
-            else InternalErrorException.Raise("literal unreadable");
+            else InternalErrorException.Raise("literal unreadable", "inform7/knowledge-module/Chapter 3/Measurement Adjectives.w", 180);
             PropertyInferences.Draw(cm, infsToAssertOn, mdef.Prop, val);
             return 1;
         }

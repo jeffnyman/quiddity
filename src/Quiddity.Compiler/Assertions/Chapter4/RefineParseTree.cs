@@ -234,7 +234,7 @@ public static partial class Refiner
 
     public static void Refine(CompilerModule cm, ParseNode? p, int creationRule)
     {
-        if (p is null) InternalErrorException.Raise("Refine parse tree on null pn");
+        if (p is null) InternalErrorException.Raise("Refine parse tree on null pn", "inform7/assertions-module/Chapter 4/Refine Parse Tree.w", 263);
         if (Annotations.ReadInt(p, CoreModule.RefinedAnnot) != 0) return;
         Annotations.WriteInt(p, CoreModule.RefinedAnnot, 1);
         VerbPhrases.CorrectiveSurgery(cm.Linguistics, p);
@@ -431,7 +431,7 @@ public static partial class Refiner
             cm.Foundation.LogIf(AssertionsModule.PronounsDa, "Interpreting 'it' as $j\n$P", referent, cm.Syntax.CurrentSentence);
             return;
         }
-        else InternalErrorException.Raise("misconstrued pronoun");
+        else InternalErrorException.Raise("misconstrued pronoun", "inform7/assertions-module/Chapter 4/Refine Parse Tree.w", 472);
     }
 
     /// <summary>Upstream's paragraph "Refine a PROPER_NOUN or UNPARSED_NOUN subtree".</summary>

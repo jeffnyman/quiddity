@@ -297,7 +297,7 @@ public static class Diagrams
     {
         var p = Node.New(m.Syntax, t);
         Node.SetText(p, wd);
-        if (a is null) InternalErrorException.Raise("no child of arity-1 node");
+        if (a is null) InternalErrorException.Raise("no child of arity-1 node", "services/linguistics-module/Chapter 1/Diagrams.w", 217);
         p.Down = a;
         return p;
     }
@@ -306,8 +306,8 @@ public static class Diagrams
     {
         var p = Node.New(m.Syntax, t);
         Node.SetText(p, wd);
-        if (a is null) InternalErrorException.Raise("no first child of arity-2 node");
-        if (b is null) InternalErrorException.Raise("no second child of arity-2 node");
+        if (a is null) InternalErrorException.Raise("no first child of arity-2 node", "services/linguistics-module/Chapter 1/Diagrams.w", 225);
+        if (b is null) InternalErrorException.Raise("no second child of arity-2 node", "services/linguistics-module/Chapter 1/Diagrams.w", 226);
         p.Down = a;
         p.Down!.Next = b;
         return p;

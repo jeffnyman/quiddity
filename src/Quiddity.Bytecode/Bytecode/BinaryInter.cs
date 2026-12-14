@@ -467,7 +467,7 @@ public static class BinaryInter
                     case InterWarehouse.PackageRefIrsrc:
                         {
                             var P = InterWarehouse.GetPackage(warehouse, ID);
-                            if (P is null) InternalErrorException.Raise("no package for warehouse ID");
+                            if (P is null) InternalErrorException.Raise("no package for warehouse ID", "inter/bytecode-module/Chapter 3/Inter in Binary Files.w", 665);
                             var par = InterPackage.Parent(P);
                             WriteWord(fh, par is null ? 0 : par.ResourceId);
                             WriteWord(fh, (uint)InterPackage.GetPersistentFlags(P));
@@ -478,7 +478,7 @@ public static class BinaryInter
                     case InterWarehouse.NodeListIrsrc:
                         break;
                     default:
-                        InternalErrorException.Raise("unimplemented resource type");
+                        InternalErrorException.Raise("unimplemented resource type", "inter/bytecode-module/Chapter 3/Inter in Binary Files.w", 506);
                         break;
                 }
             }

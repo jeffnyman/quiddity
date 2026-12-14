@@ -50,7 +50,7 @@ public static partial class RTCommandGrammarLines
     {
         var entriesMade = 0;
         if (cg!.CgIs != IFModule.CgIsSubject)
-            InternalErrorException.Raise("One-word optimisation applies only to CG_IS_SUBJECT");
+            InternalErrorException.Raise("One-word optimisation applies only to CG_IS_SUBJECT", "inform7/runtime-module/Chapter 7/Command Grammar Lines.w", 48);
         foreach (var cgl in CommandGrammars.UnsortedLines(cg))
         {
             var wn = CGLines.CglContainsSingleUnconditionalWord(cm, cgl);
@@ -91,7 +91,7 @@ public static partial class RTCommandGrammarLines
 
     public static void ListWithActionAdd(CompilerModule cm, CgLine? listHead, CgLine? cgl)
     {
-        if (listHead is null) InternalErrorException.Raise("tried to add to null action list");
+        if (listHead is null) InternalErrorException.Raise("tried to add to null action list", "inform7/runtime-module/Chapter 7/Command Grammar Lines.w", 104);
         while (listHead!.CompilationData.NextWithAction is not null)
             listHead = listHead.CompilationData.NextWithAction;
         listHead.CompilationData.NextWithAction = cgl;

@@ -458,7 +458,7 @@ public static class KindConstructors
     /// <summary>Must be called soon after the creation of the constructor.</summary>
     public static void AttachNoun(KindConstructor? con, Noun? nt)
     {
-        if (con is null || nt is null) InternalErrorException.Raise("bad noun attachment");
+        if (con is null || nt is null) InternalErrorException.Raise("bad noun attachment", "services/kinds-module/Chapter 4/Kind Constructors.w", 373);
         con!.DtTag = nt;
     }
 

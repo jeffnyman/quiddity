@@ -337,8 +337,8 @@ public sealed class Nti(WordsModule w)
 
     public static void GiveNtReservedIncidenceBit(Nonterminal? nt, int b)
     {
-        if (nt is null) InternalErrorException.Raise("null NT");
-        if (b < 0 || b >= ReservedNtBits) InternalErrorException.Raise("assigned bad bit");
+        if (nt is null) InternalErrorException.Raise("null NT", "services/words-module/Chapter 4/Nonterminal Incidences.w", 591);
+        if (b < 0 || b >= ReservedNtBits) InternalErrorException.Raise("assigned bad bit", "services/words-module/Chapter 4/Nonterminal Incidences.w", 592);
         nt!.Opt.NtIncidenceBit = 1 << b;
     }
 

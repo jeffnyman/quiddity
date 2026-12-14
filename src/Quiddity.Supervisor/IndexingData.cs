@@ -84,7 +84,7 @@ public static class IndexingData
 
     public static void StoreLemma(CompiledDocumentation cd, IndexLemma il)
     {
-        if (cd.Id.SortedLemmaList is not null) InternalErrorException.Raise("too late for more index entries");
+        if (cd.Id.SortedLemmaList is not null) InternalErrorException.Raise("too late for more index entries", "inbuild/supervisor-module/Chapter 7/Indexing Data.w", 53);
         var serialised = Str.New();
         IndexTerms.Serialise(cd.Supervisor.Foundation, serialised, cd, il.Term);
         Dictionaries.Create(cd.Id.Lemmas, serialised);

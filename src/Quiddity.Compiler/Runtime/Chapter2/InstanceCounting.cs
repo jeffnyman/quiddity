@@ -126,8 +126,8 @@ public static partial class InstanceCounting
 
     public static int IKCount(CompilerModule cm, Instance? I, Kind? K)
     {
-        if (cm.Runtime.KindInstanceCounts is null) InternalErrorException.Raise("instance counts not available");
-        if (K is null) InternalErrorException.Raise("instance counts available only for objects");
+        if (cm.Runtime.KindInstanceCounts is null) InternalErrorException.Raise("instance counts not available", "inform7/runtime-module/Chapter 2/Instance Counting.w", 115);
+        if (K is null) InternalErrorException.Raise("instance counts available only for objects", "inform7/runtime-module/Chapter 2/Instance Counting.w", 116);
         return InstanceCount(cm, I!, K);
     }
 

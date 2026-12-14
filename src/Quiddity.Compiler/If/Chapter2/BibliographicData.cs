@@ -189,7 +189,7 @@ public static partial class BibliographicData
                         var V = Projects.GetVersion(Task.Project(cm));
                         if (!VersionNumbers.IsNull(V))
                         {
-                            if (cm.Knowledge.PVariableInitialValue is null) InternalErrorException.Raise("too soon");
+                            if (cm.Knowledge.PVariableInitialValue is null) InternalErrorException.Raise("too soon", "inform7/if-module/Chapter 2/Bibliographic Data.w", 224);
                             var M = V.VersionNumbers[0];
                             DrawInitialValue(cm, q, Rvalues.FromInt(cm, M, Wordings.EmptyWording),
                                 KnowledgeModule.InferenceDrawnFromMetadata);

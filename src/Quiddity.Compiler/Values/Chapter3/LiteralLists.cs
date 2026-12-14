@@ -239,11 +239,11 @@ public static partial class Lists
 
     public static void SetKindOfListAt(CompilerModule cm, Wording W, Kind? K)
     {
-        if (KindsOps.GetConstruct(K) != cm.Kinds.ConListOf) InternalErrorException.Raise("not a list kind");
+        if (KindsOps.GetConstruct(K) != cm.Kinds.ConListOf) InternalErrorException.Raise("not a list kind", "inform7/values-module/Chapter 3/Literal Lists.w", 251);
         var incipit = Wordings.FirstWn(W);
         var ll = FindLiteral(cm, incipit + 1);
         if (ll is not null) ll.EntryKind = KindsOps.UnaryConstructionMaterial(K);
-        else InternalErrorException.Raise("no list appears at this point");
+        else InternalErrorException.Raise("no list appears at this point", "inform7/values-module/Chapter 3/Literal Lists.w", 255);
         ll!.ExplicitlyCast = 1;
     }
 
@@ -251,7 +251,7 @@ public static partial class Lists
     {
         var incipit = Wordings.FirstWn(W);
         var ll = FindLiteral(cm, incipit + 1);
-        if (ll is null) InternalErrorException.Raise("no list appears at this point");
+        if (ll is null) InternalErrorException.Raise("no list appears at this point", "inform7/values-module/Chapter 3/Literal Lists.w", 262);
         var count = 0;
         for (var lle = ll!.FirstLlistEntry; lle is not null; lle = lle.NextLlistEntry)
             count++;

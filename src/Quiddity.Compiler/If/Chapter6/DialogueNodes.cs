@@ -572,9 +572,9 @@ public static partial class DialogueNodes
     {
         var m = cm.If;
         var w = 0; if (dl is not null) w++; if (dc is not null) w++;
-        if (w != 1) InternalErrorException.Raise("exactly one should be non-NULL");
+        if (w != 1) InternalErrorException.Raise("exactly one should be non-NULL", "inform7/if-module/Chapter 6/Dialogue Nodes.w", 57);
         // Require the current beat to exist
-        if (m.DialogueSectionBeingScanned is null) InternalErrorException.Raise("node outside dialogue section");
+        if (m.DialogueSectionBeingScanned is null) InternalErrorException.Raise("node outside dialogue section", "inform7/if-module/Chapter 6/Dialogue Nodes.w", 95);
         if (m.CurrentDialogueBeat is null)
         {
             StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm), P("PM_LineWithoutBeat", 97),
@@ -827,7 +827,7 @@ public static partial class DialogueNodes
             case IFModule.StepThroughDsel: return IFModule.StepControlDdt;
             case IFModule.StepThroughAndStopDsel: return IFModule.StepStopControlDdt;
             case IFModule.OrDsel: return IFModule.RandomisedControlDdt;
-            default: InternalErrorException.Raise("unimplemented DSEL"); break;
+            default: InternalErrorException.Raise("unimplemented DSEL", "inform7/if-module/Chapter 6/Dialogue Nodes.w", 316); break;
         }
         return -1;
     }

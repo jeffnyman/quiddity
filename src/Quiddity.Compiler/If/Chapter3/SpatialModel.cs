@@ -580,8 +580,8 @@ public static partial class Spatial
     public static void SetProgenitor(CompilerModule cm, Instance? of, Instance? to, Inference? reason)
     {
         if (!Features.IsActive(cm.If.SpatialFeature!))
-            InternalErrorException.Raise("spatial feature inactive");
-        if (to is null) InternalErrorException.Raise("set progenitor of nothing");
+            InternalErrorException.Raise("spatial feature inactive", "inform7/if-module/Chapter 3/Spatial Model.w", 713);
+        if (to is null) InternalErrorException.Raise("set progenitor of nothing", "inform7/if-module/Chapter 3/Spatial Model.w", 714);
         Data(cm, of).Progenitor = to;
         Data(cm, of).ProgenitorSetAt =
             (reason is not null) ? Inferences.WhereInferred(cm, reason) : null;
@@ -590,7 +590,7 @@ public static partial class Spatial
     public static void VoidProgenitor(CompilerModule cm, Instance? of)
     {
         if (!Features.IsActive(cm.If.SpatialFeature!))
-            InternalErrorException.Raise("spatial feature inactive");
+            InternalErrorException.Raise("spatial feature inactive", "inform7/if-module/Chapter 3/Spatial Model.w", 725);
         Data(cm, of).Progenitor = null;
         Data(cm, of).ProgenitorSetAt = null;
     }
@@ -761,8 +761,8 @@ public static partial class Spatial
     public static void AdoptObject(CompilerModule cm, Instance? orphan, Instance? foster)
     {
         cm.Foundation.LogIf(IFModule.ObjectTreeDa, "Grafting $O to be child of $O\n", orphan, foster);
-        if (orphan is null) InternalErrorException.Raise("orphan is null in adoption");
-        if (foster is null) InternalErrorException.Raise("foster is null in adoption");
+        if (orphan is null) InternalErrorException.Raise("orphan is null in adoption", "inform7/if-module/Chapter 3/Spatial Model.w", 916);
+        if (foster is null) InternalErrorException.Raise("foster is null in adoption", "inform7/if-module/Chapter 3/Spatial Model.w", 917);
 
         var formerParent = Data(cm, orphan).ObjectTreeParent;
         if (formerParent is not null) RemoveFromParent(cm, orphan, formerParent);
@@ -783,10 +783,10 @@ public static partial class Spatial
     public static void PartObject(CompilerModule cm, Instance? orphan)
     {
         cm.Foundation.LogIf(IFModule.ObjectTreeDa, "Parting $O\n", orphan);
-        if (orphan is null) InternalErrorException.Raise("new part is null in parting");
+        if (orphan is null) InternalErrorException.Raise("new part is null in parting", "inform7/if-module/Chapter 3/Spatial Model.w", 930);
 
         var formerParent = Data(cm, orphan).ObjectTreeParent;
-        if (formerParent is null) InternalErrorException.Raise("new part is without parent");
+        if (formerParent is null) InternalErrorException.Raise("new part is without parent", "inform7/if-module/Chapter 3/Spatial Model.w", 933);
 
         RemoveFromParent(cm, orphan, formerParent);
         if (Data(cm, formerParent).IncorpTreeChild is null)

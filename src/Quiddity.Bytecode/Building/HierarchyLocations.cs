@@ -270,14 +270,14 @@ public static class HierarchyLocations
 
     public static HierarchyLocation IdToHL(InterTree I, int id)
     {
-        if (id < 0 || id >= I.Site.HLsIndexedById.Length) InternalErrorException.Raise("HL ID out of range");
-        if (I.Site.HLsIndexedById[id] is null) InternalErrorException.Raise("undeclared HL ID");
+        if (id < 0 || id >= I.Site.HLsIndexedById.Length) InternalErrorException.Raise("HL ID out of range", "inter/building-module/Chapter 1/Hierarchy Locations.w", 138);
+        if (I.Site.HLsIndexedById[id] is null) InternalErrorException.Raise("undeclared HL ID", "inter/building-module/Chapter 1/Hierarchy Locations.w", 139);
         return I.Site.HLsIndexedById[id]!;
     }
 
     public static HierarchyLocation? NameToHL(InterTree I, TextStream? name)
     {
-        if (Str.Len(name) == 0) InternalErrorException.Raise("empty HL name");
+        if (Str.Len(name) == 0) InternalErrorException.Raise("empty HL name", "inter/building-module/Chapter 1/Hierarchy Locations.w", 144);
         if (Dictionaries.Find(I.Site.HLsIndexedByName, name) is null) return null;
         return (HierarchyLocation?)Dictionaries.ReadValue(I.Site.HLsIndexedByName, name);
     }
@@ -295,7 +295,7 @@ public static class HierarchyLocations
     private static InterName FindOrCreateIname(InterTree I, HierarchyLocation hl)
     {
         if (hl.Requirements.AnyPackageOfThisType is not null)
-            InternalErrorException.Raise("this must be found with HierarchyLocations::iip");
+            InternalErrorException.Raise("this must be found with HierarchyLocations__iip", "inter/building-module/Chapter 1/Hierarchy Locations.w", 181);
 
         if (hl.EquatesToIname is not null) return hl.EquatesToIname;
 
@@ -308,7 +308,7 @@ public static class HierarchyLocations
         var pack = hl.Requirements.ThisExactPackage;
         if (hl.Requirements.ThisExactPackageNotYetCreated >= 0)
             pack = ExoticPackage(I, hl.Requirements.ThisExactPackageNotYetCreated, true);
-        if (pack is null) InternalErrorException.Raise("package can't be found");
+        if (pack is null) InternalErrorException.Raise("package can't be found", "inter/building-module/Chapter 1/Hierarchy Locations.w", 199);
 
         if (Str.Len(hl.FunctionPackageName) > 0)
         {
@@ -340,7 +340,7 @@ public static class HierarchyLocations
         var hook = BuildingModule.Of(I).ExoticPackage;
         if (hook is null) InternalErrorException.Raise("exotic packages are not available in inter");
         var pack = hook!(N);
-        if (mustExist && pack is null) InternalErrorException.Raise("unable to determine package and therefore iname");
+        if (mustExist && pack is null) InternalErrorException.Raise("unable to determine package and therefore iname", "inter/building-module/Chapter 1/Hierarchy Locations.w", 204);
         return pack;
     }
 
@@ -395,23 +395,23 @@ public static class HierarchyLocations
 
         // Check that the package request is of the right type
         if (hl.Requirements.AnyPackageOfThisType is null && !hl.Requirements.AnyEnclosure)
-            InternalErrorException.Raise("this must be found with HierarchyLocations::iname");
+            InternalErrorException.Raise("this must be found with HierarchyLocations__iname", "inter/building-module/Chapter 1/Hierarchy Locations.w", 401);
 
         if (hl.Requirements.AnyEnclosure)
         {
             if (!LargeScale.PackageTypeEnclosing(P!.EventualType))
-                InternalErrorException.Raise("subpackage not in enclosing superpackage");
+                InternalErrorException.Raise("subpackage not in enclosing superpackage", "inter/building-module/Chapter 1/Hierarchy Locations.w", 405);
         }
         else if (P is null)
         {
-            InternalErrorException.Raise("iname in null package");
+            InternalErrorException.Raise("iname in null package", "inter/building-module/Chapter 1/Hierarchy Locations.w", 407);
         }
         else if (P.EventualType != LargeScale.PackageType(I, hl.Requirements.AnyPackageOfThisType))
         {
             var f = I.Module.Foundation;
             f.Log("Access name: %S, function: %S\n", hl.AccessName, hl.FunctionPackageName);
             f.Log("Have type: $3, required: %S\n", P.EventualType, hl.Requirements.AnyPackageOfThisType);
-            InternalErrorException.Raise("iname in superpackage of the wrong type");
+            InternalErrorException.Raise("iname in superpackage of the wrong type", "inter/building-module/Chapter 1/Hierarchy Locations.w", 414);
         }
 
         InterName iname;
@@ -473,19 +473,19 @@ public static class HierarchyLocations
     {
         var hl = IdToHL(I, id);
 
-        if (P is null) InternalErrorException.Raise("no superpackage");
-        if (hl.PackageType is null) InternalErrorException.Raise("HL does not specify a type");
+        if (P is null) InternalErrorException.Raise("no superpackage", "inter/building-module/Chapter 1/Hierarchy Locations.w", 438);
+        if (hl.PackageType is null) InternalErrorException.Raise("HL does not specify a type", "inter/building-module/Chapter 1/Hierarchy Locations.w", 439);
         if (hl.Requirements.AnyPackageOfThisType is not null)
         {
             if (P!.EventualType != LargeScale.PackageType(I, hl.Requirements.AnyPackageOfThisType))
-                InternalErrorException.Raise("subpackage in superpackage of wrong type");
+                InternalErrorException.Raise("subpackage in superpackage of wrong type", "inter/building-module/Chapter 1/Hierarchy Locations.w", 443);
         }
         else if (hl.Requirements.AnyEnclosure)
         {
             if (!LargeScale.PackageTypeEnclosing(P!.EventualType))
-                InternalErrorException.Raise("subpackage not in enclosing superpackage");
+                InternalErrorException.Raise("subpackage not in enclosing superpackage", "inter/building-module/Chapter 1/Hierarchy Locations.w", 446);
         }
-        else InternalErrorException.Raise("HL does not call for a package");
+        else InternalErrorException.Raise("HL does not call for a package", "inter/building-module/Chapter 1/Hierarchy Locations.w", 447);
 
         return Packaging.Request(I,
             InterNames.ExplicitlyNamed(hl.AccessName, P),
@@ -498,7 +498,7 @@ public static class HierarchyLocations
     public static HierarchyAttachmentPoint Att(InterTree I, int id, TextStream? stem, TextStream? ptypeName,
         LocationRequirement req)
     {
-        if (id < 0 || id >= I.Site.HAPsIndexedById.Length) InternalErrorException.Raise("HAP ID out of range");
+        if (id < 0 || id >= I.Site.HAPsIndexedById.Length) InternalErrorException.Raise("HAP ID out of range", "inter/building-module/Chapter 1/Hierarchy Locations.w", 477);
         var hap = new HierarchyAttachmentPoint
         {
             HapId = id,
@@ -512,8 +512,8 @@ public static class HierarchyLocations
 
     public static HierarchyAttachmentPoint IdToHAP(InterTree I, int id)
     {
-        if (id < 0 || id >= I.Site.HAPsIndexedById.Length) InternalErrorException.Raise("HAP ID out of range");
-        if (I.Site.HAPsIndexedById[id] is null) InternalErrorException.Raise("undeclared HAP ID");
+        if (id < 0 || id >= I.Site.HAPsIndexedById.Length) InternalErrorException.Raise("HAP ID out of range", "inter/building-module/Chapter 1/Hierarchy Locations.w", 488);
+        if (I.Site.HAPsIndexedById[id] is null) InternalErrorException.Raise("undeclared HAP ID", "inter/building-module/Chapter 1/Hierarchy Locations.w", 489);
         return I.Site.HAPsIndexedById[id]!;
     }
 
@@ -536,7 +536,7 @@ public static class HierarchyLocations
         else if (hap.Requirements.AnyPackageOfThisType is not null)
         {
             if (R is null || R.EventualType != LargeScale.PackageType(I, hap.Requirements.AnyPackageOfThisType))
-                InternalErrorException.Raise("subpackage in wrong superpackage");
+                InternalErrorException.Raise("subpackage in wrong superpackage", "inter/building-module/Chapter 1/Hierarchy Locations.w", 528);
         }
 
         return Packaging.Request(I,
@@ -555,7 +555,7 @@ public static class HierarchyLocations
 
     public static InterName? FindByName(InterTree I, TextStream? name)
     {
-        if (Str.Len(name) == 0) InternalErrorException.Raise("empty extern");
+        if (Str.Len(name) == 0) InternalErrorException.Raise("empty extern", "inter/building-module/Chapter 1/Hierarchy Locations.w", 564);
         var attempt = NameToIname(I, name);
         if (attempt is null)
         {
@@ -567,7 +567,7 @@ public static class HierarchyLocations
 
     public static InterName? FindByImpliedName(InterTree I, TextStream? name, TextStream? fromNamespace)
     {
-        if (Str.Len(name) == 0) InternalErrorException.Raise("empty extern");
+        if (Str.Len(name) == 0) InternalErrorException.Raise("empty extern", "inter/building-module/Chapter 1/Hierarchy Locations.w", 575);
         var attempt = NameToIname(I, name);
         if (attempt is null)
         {

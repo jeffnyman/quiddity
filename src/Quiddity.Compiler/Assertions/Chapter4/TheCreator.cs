@@ -444,7 +444,7 @@ public static partial class AssertionsCreator
         if (Wordings.Empty(W))
         {
             if (cm.Foundation.Errors.ProblemCount > 0) return; // to recover from earlier problems
-            InternalErrorException.Raise("CREATED node without name");
+            InternalErrorException.Raise("CREATED node without name", "inform7/assertions-module/Chapter 4/The Creator.w", 364);
         }
         var marker = cm.Assertions.Nonterminals.GrammaticalGenderMarker;
         if (cm.Words.Preform.ParseNtAgainstWordRange(marker, W) != 0)
@@ -583,7 +583,7 @@ public static partial class AssertionsCreator
             else
                 prop = Propositions.Concatenate(cm.Calculus, prop, PropositionsAbstract.ToMakeAVar(cm));
             Assert.True(cm, prop, cm.Knowledge.PrevailingMood);
-            if (NonlocalVariables.GetLatest(cm) is null) InternalErrorException.Raise("failed to create");
+            if (NonlocalVariables.GetLatest(cm) is null) InternalErrorException.Raise("failed to create", "inform7/assertions-module/Chapter 4/The Creator.w", 670);
             val = Lvalues.NewActualNONLOCALVARIABLE(cm, NonlocalVariables.GetLatest(cm));
         }
         else if (Quiddity.Kinds.Kinds.GetConstruct(createAs) == cm.Kinds.ConRulebook)

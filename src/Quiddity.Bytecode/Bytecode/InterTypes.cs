@@ -83,7 +83,7 @@ public static class InterTypes
         var table = new InterTypeConstructor?[MaxInterTypeConstructor + 1];
         void InitCon(uint ID, string name, int rangeFrom, int rangeTo, bool en, bool isBase, int arity)
         {
-            if (!IsValidConstructorCode(ID)) InternalErrorException.Raise("constructor ID out of range");
+            if (!IsValidConstructorCode(ID)) InternalErrorException.Raise("constructor ID out of range", "inter/bytecode-module/Chapter 3/Inter Data Types.w", 113);
             table[ID] = new InterTypeConstructor
             {
                 ConstructorId = ID,
@@ -142,7 +142,7 @@ public static class InterTypes
 
     public static InterType FromConstructorCode(uint constructorCode)
     {
-        if (!IsValidConstructorCode(constructorCode)) InternalErrorException.Raise("invalid constructor code");
+        if (!IsValidConstructorCode(constructorCode)) InternalErrorException.Raise("invalid constructor code", "inter/bytecode-module/Chapter 3/Inter Data Types.w", 214);
         return new InterType { UnderlyingConstructor = constructorCode, TypeName = null };
     }
 

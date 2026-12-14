@@ -167,7 +167,7 @@ public static partial class SourceProblems
                     IssueSyntaxProblem(cm, C, CE);
                     break;
                 default:
-                    InternalErrorException.Raise("an unknown error occurred");
+                    InternalErrorException.Raise("an unknown error occurred", "inform7/core-module/Chapter 2/Problems With Source Text.w", 595);
                     break;
             }
         }
@@ -257,7 +257,7 @@ public static partial class SourceProblems
                     "This probably means that a '-)' is missing.");
                 break;
             default:
-                InternalErrorException.Raise("unknown lexer error");
+                InternalErrorException.Raise("unknown lexer error", "inform7/core-module/Chapter 2/Problems With Source Text.w", 209);
                 break;
         }
     }
@@ -631,7 +631,7 @@ public static partial class SourceProblems
                 Pb.IssueProblemEnd(m);
                 break;
             default:
-                InternalErrorException.Raise("unknown syntax error");
+                InternalErrorException.Raise("unknown syntax error", "inform7/core-module/Chapter 2/Problems With Source Text.w", 592);
                 break;
         }
     }

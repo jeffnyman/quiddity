@@ -44,14 +44,14 @@ public static class VanillaCode
             case InvInstruction.PrimitiveInvmeth:
                 {
                     var primitiveS = InvInstruction.Primitive(P);
-                    if (primitiveS is null) InternalErrorException.Raise("no primitive");
+                    if (primitiveS is null) InternalErrorException.Raise("no primitive", "inter/final-module/Chapter 2/Vanilla Code.w", 65);
                     Generators.InvokePrimitive(gen, primitiveS!, P, voidContext);
                     break;
                 }
             case InvInstruction.FunctionInvmeth:
                 {
                     var functionS = InvInstruction.Function(P);
-                    if (functionS is null) InternalErrorException.Raise("no function");
+                    if (functionS is null) InternalErrorException.Raise("no function", "inter/final-module/Chapter 2/Vanilla Code.w", 70);
                     VanillaFunctions.InvokeFunction(gen, functionS!, P, voidContext);
                     break;
                 }
@@ -83,7 +83,7 @@ public static class VanillaCode
                     break;
                 }
             default:
-                InternalErrorException.Raise("unknown invocation method");
+                InternalErrorException.Raise("unknown invocation method", "inter/final-module/Chapter 2/Vanilla Code.w", 59);
                 break;
         }
     }
@@ -108,7 +108,7 @@ public static class VanillaCode
         }
         else if (InterValuePairs.IsUndef(val))
         {
-            InternalErrorException.Raise("undef val/ref in Inter tree");
+            InternalErrorException.Raise("undef val/ref in Inter tree", "inter/final-module/Chapter 2/Vanilla Code.w", 125);
         }
         else
         {
@@ -119,7 +119,7 @@ public static class VanillaCode
     public static void Lab(CodeGeneration gen, InterTreeNode P)
     {
         var labelS = LabInstruction.LabelSymbol(P);
-        if (labelS is null) InternalErrorException.Raise("unknown label in lab in Inter tree");
+        if (labelS is null) InternalErrorException.Raise("unknown label in lab in Inter tree", "inter/final-module/Chapter 2/Vanilla Code.w", 137);
         Generators.EvaluateLabel(gen, InterSymbol.Identifier(labelS));
     }
 

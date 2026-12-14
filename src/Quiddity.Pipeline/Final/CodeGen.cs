@@ -140,7 +140,7 @@ public static class CodeGen
     public static CodeGeneration NewGeneration(FinalModule m, PipelineStep? step, Filename? F, TextStream? T,
         InterTree I, InterPackage? just, CodeGenerator? generator, TargetVM? VM, bool temp)
     {
-        if (VM is null && generator is null) InternalErrorException.Raise("no way to determine format");
+        if (VM is null && generator is null) InternalErrorException.Raise("no way to determine format", "inter/final-module/Chapter 2/Code Generation.w", 82);
         if (VM is null) VM = m.Pipeline.Arch.TargetVMs.Find(generator!.GeneratorName);
         var gen = new CodeGeneration
         {
@@ -213,7 +213,7 @@ public static class CodeGen
 
     public static int InAnnotationOrder(InterSymbol? e1, InterSymbol? e2, uint annot)
     {
-        if (e1 is null || e2 is null) InternalErrorException.Raise("Disaster while sorting kinds");
+        if (e1 is null || e2 is null) InternalErrorException.Raise("Disaster while sorting kinds", "inter/final-module/Chapter 2/Code Generation.w", 187);
         var s1 = SequenceNumber(e1!, annot);
         var s2 = SequenceNumber(e2!, annot);
         if (s1 != s2) return s1 - s2;
@@ -237,7 +237,7 @@ public static class CodeGen
 
     public static int InMdOrder(InterSymbol? e1, InterSymbol? e2, TextStream key)
     {
-        if (e1 is null || e2 is null) InternalErrorException.Raise("Disaster while sorting kinds");
+        if (e1 is null || e2 is null) InternalErrorException.Raise("Disaster while sorting kinds", "inter/final-module/Chapter 2/Code Generation.w", 214);
         var s1 = MdNumber(e1!, key);
         var s2 = MdNumber(e2!, key);
         if (s1 != s2) return s1 - s2;
@@ -263,13 +263,13 @@ public static class CodeGen
     {
         if (m.AdHocGeneration is null)
         {
-            if (VM is null) InternalErrorException.Raise("no VM given");
+            if (VM is null) InternalErrorException.Raise("no VM given", "inter/final-module/Chapter 2/Code Generation.w", 250);
             var g = Generators.FindFor(m, VM);
-            if (g is null) InternalErrorException.Raise("VM family with no generator");
+            if (g is null) InternalErrorException.Raise("VM family with no generator", "inter/final-module/Chapter 2/Code Generation.w", 252);
             m.AdHocGeneration = NewGeneration(m, null, null, null, InterBookmark.Tree(IBM)!, null, g, VM, true);
         }
         var generator = Generators.FindFor(m, VM);
-        if (generator is null) InternalErrorException.Raise("VM family with no generator");
+        if (generator is null) InternalErrorException.Raise("VM family with no generator", "inter/final-module/Chapter 2/Code Generation.w", 258);
         m.AdHocGeneration.ForVM = VM;
         m.AdHocGeneration.Generator = generator!;
 
@@ -296,7 +296,7 @@ public static class CodeGen
 
     public static void EnsureLayer(GeneratedSegment? seg, int layer)
     {
-        if (seg is null) InternalErrorException.Raise("no segment");
+        if (seg is null) InternalErrorException.Raise("no segment", "inter/final-module/Chapter 2/Code Generation.w", 319);
         if (layer < seg!.Layers) return;
         var newLayers = seg.Layers;
         while (layer >= newLayers) newLayers *= 4;
@@ -318,7 +318,7 @@ public static class CodeGen
         foreach (var code in codes)
         {
             if (code < 0) break;
-            if (code >= NoDefinedI7cgsValues || code == NoI7cgs) InternalErrorException.Raise("bad segment sequence");
+            if (code >= NoDefinedI7cgsValues || code == NoI7cgs) InternalErrorException.Raise("bad segment sequence", "inter/final-module/Chapter 2/Code Generation.w", 376);
             gen.Segmentation.Segments[code] = NewSegment();
             gen.Segmentation.SegmentSequence.Add(gen.Segmentation.Segments[code]!);
         }
@@ -332,7 +332,7 @@ public static class CodeGen
         foreach (var code in codes)
         {
             if (code < 0) break;
-            if (code >= NoDefinedI7cgsValues || code == NoI7cgs) InternalErrorException.Raise("bad segment sequence");
+            if (code >= NoDefinedI7cgsValues || code == NoI7cgs) InternalErrorException.Raise("bad segment sequence", "inter/final-module/Chapter 2/Code Generation.w", 391);
             gen.Segmentation.Segments[code] = NewSegment();
             gen.Segmentation.AdditionalSegmentSequence.Add(gen.Segmentation.Segments[code]!);
         }
@@ -344,9 +344,9 @@ public static class CodeGen
     public static SegmentationPos SelectLayered(CodeGeneration gen, int i, int layer)
     {
         var previousPos = gen.Segmentation.Pos;
-        if (gen.Segmentation.TemporarilyDiverted) InternalErrorException.Raise("poorly timed selection");
-        if (i < 0 || i >= NoDefinedI7cgsValues) InternalErrorException.Raise("out of range");
-        if (gen.Segmentation.Segments[i] is null) InternalErrorException.Raise("generator does not use this segment ID");
+        if (gen.Segmentation.TemporarilyDiverted) InternalErrorException.Raise("poorly timed selection", "inter/final-module/Chapter 2/Code Generation.w", 410);
+        if (i < 0 || i >= NoDefinedI7cgsValues) InternalErrorException.Raise("out of range", "inter/final-module/Chapter 2/Code Generation.w", 411);
+        if (gen.Segmentation.Segments[i] is null) InternalErrorException.Raise("generator does not use this segment ID", "inter/final-module/Chapter 2/Code Generation.w", 413);
         EnsureLayer(gen.Segmentation.Segments[i], layer);
         gen.Segmentation.Pos.CurrentSegment = gen.Segmentation.Segments[i];
         gen.Segmentation.Pos.CurrentLayer = layer;
@@ -355,14 +355,14 @@ public static class CodeGen
 
     public static void Deselect(CodeGeneration gen, SegmentationPos saved)
     {
-        if (gen.Segmentation.TemporarilyDiverted) InternalErrorException.Raise("poorly timed deselection");
+        if (gen.Segmentation.TemporarilyDiverted) InternalErrorException.Raise("poorly timed deselection", "inter/final-module/Chapter 2/Code Generation.w", 421);
         gen.Segmentation.Pos = saved;
     }
 
     /// <summary>Temporarily diverts all output to <paramref name="T"/>.</summary>
     public static void SelectTemporary(CodeGeneration gen, TextStream? T)
     {
-        if (gen.Segmentation.TemporarilyDiverted) InternalErrorException.Raise("nested temporary segments");
+        if (gen.Segmentation.TemporarilyDiverted) InternalErrorException.Raise("nested temporary segments", "inter/final-module/Chapter 2/Code Generation.w", 430);
         gen.Segmentation.TemporarilyDivertedTo = T;
         gen.Segmentation.TemporarilyDiverted = true;
     }
@@ -431,7 +431,7 @@ public static class CodeGen
         if (InterValuePairs.IsSymbolic(val))
         {
             var s = InterValuePairs.ToSymbol(val, T);
-            if (s is null) InternalErrorException.Raise("bad symbol in Inter pair");
+            if (s is null) InternalErrorException.Raise("bad symbol in Inter pair", "inter/final-module/Chapter 2/Code Generation.w", 526);
             Generators.CompileLiteralSymbol(gen, s!);
         }
         else if (InterValuePairs.IsNumber(val))
@@ -460,7 +460,7 @@ public static class CodeGen
         }
         else
         {
-            InternalErrorException.Raise("unimplemented data pair format");
+            InternalErrorException.Raise("unimplemented data pair format", "inter/final-module/Chapter 2/Code Generation.w", 541);
         }
     }
 }

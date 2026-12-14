@@ -367,7 +367,7 @@ public static partial class RTKindConstructors
     public static InterName? PrintingFnIname(CompilerModule cm, Kind? K)
     {
         K ??= cm.Kinds.KNumber;
-        if (K is null) InternalErrorException.Raise("null kind has no printing routine");
+        if (K is null) InternalErrorException.Raise("null kind has no printing routine", "inform7/runtime-module/Chapter 5/Kind Constructors.w", 403);
         K = KindsOps.Weaken(cm.Kinds, K, cm.Kinds.KObject);
 
         var kc = KindsOps.GetConstruct(K);
@@ -415,7 +415,7 @@ public static partial class RTKindConstructors
     public static InterName? DebugPrintFnIname(CompilerModule cm, Kind? K)
     {
         K ??= cm.Kinds.KNumber;
-        if (K is null) InternalErrorException.Raise("null kind has no printing routine");
+        if (K is null) InternalErrorException.Raise("null kind has no printing routine", "inform7/runtime-module/Chapter 5/Kind Constructors.w", 468);
         K = KindsOps.Weaken(cm.Kinds, K, cm.Kinds.KObject);
 
         var kc = KindsOps.GetConstruct(K);
@@ -640,7 +640,7 @@ public static partial class RTKindConstructors
         var f = cm.Foundation;
         var km = cm.Kinds;
         var weakIname = RTKindIDs.WeakInameOfConstructor(cm, kc);
-        if (weakIname is null) InternalErrorException.Raise("no iname for weak ID");
+        if (weakIname is null) InternalErrorException.Raise("no iname for weak ID", "inform7/runtime-module/Chapter 5/Kind Constructors.w", 804);
         Hierarchy.ApplyMetadataFromIname(cm, pack, KindWeakIdMdHl, weakIname);
         Hierarchy.ApplyMetadataFromIname(cm, pack, KindStrongIdMdHl, WeakIDIname(cm, kc));
 
@@ -794,7 +794,7 @@ public static partial class RTKindConstructors
         {
             var iname = CreateFnIname(cm, K);
             if (iname is not null) Hierarchy.ApplyMetadataFromIname(cm, pack, KindCreateFnMdHl, iname);
-            else InternalErrorException.Raise("kind with block values but no create function");
+            else InternalErrorException.Raise("kind with block values but no create function", "inform7/runtime-module/Chapter 5/Kind Constructors.w", 1323);
             iname = CastFnIname(cm, K);
             if (iname is not null) Hierarchy.ApplyMetadataFromIname(cm, pack, KindCastFnMdHl, iname);
             iname = CopyFnIname(cm, K);
@@ -825,7 +825,7 @@ public static partial class RTKindConstructors
         {
             var iname = ComparisonFnIname(cm, K);
             if (iname is not null) Hierarchy.ApplyMetadataFromIname(cm, pack, KindCmpFnMdHl, iname);
-            else InternalErrorException.Raise("kind with no comparison function");
+            else InternalErrorException.Raise("kind with no comparison function", "inform7/runtime-module/Chapter 5/Kind Constructors.w", 1379);
         }
         if (KindsBehaviour.Definite(km, K))
         {

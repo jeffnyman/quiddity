@@ -120,7 +120,7 @@ public static partial class CompileSchemas
         {
             // Substitute a term
             var N = t.ConstantNumber;
-            if (N < 0 || N >= 2) InternalErrorException.Raise("schemas are currently limited to *1 and *2");
+            if (N < 0 || N >= 2) InternalErrorException.Raise("schemas are currently limited to *1 and *2", "inform7/imperative-module/Chapter 4/Compile Schemas.w", 126);
             var self = ems.OpsTermwise[N];
             var other = ems.OpsTermwise[1 - N];
             var im = cm.Imperative;
@@ -146,7 +146,7 @@ public static partial class CompileSchemas
         else if (t.InlineCommand == InterSchemas.CombineIsinc)
         {
             // Combine terms
-            if (ems.OpaqueTermCompiler is not null) InternalErrorException.Raise("'*&' can't be compiled opaquely");
+            if (ems.OpaqueTermCompiler is not null) InternalErrorException.Raise("'*&' can't be compiled opaquely", "inform7/imperative-module/Chapter 4/Compile Schemas.w", 150);
             var emitWithoutCombination = true;
             var pt0 = ems.OpsTermwise[0];
             var pt1 = ems.OpsTermwise[1];
@@ -173,12 +173,12 @@ public static partial class CompileSchemas
                 EmitCode.ValNumber(cm, 0);
             }
         }
-        else InternalErrorException.Raise("unimplemented command in schema");
+        else InternalErrorException.Raise("unimplemented command in schema", "inform7/imperative-module/Chapter 4/Compile Schemas.w", 117);
     }
 
     public static void CompileTermOfToken(CompilerModule cm, PcalcTermBox? pt, int m, Kind? castTo, int byReference)
     {
-        if (pt is null) InternalErrorException.Raise("no term");
+        if (pt is null) InternalErrorException.Raise("no term", "inform7/imperative-module/Chapter 4/Compile Schemas.w", 182);
         if ((m & Tokenisation.GiveKindIdIssbm) != 0)
         {
             RTKindIDs.EmitWeakIDAsVal(cm, pt!.Term.TermCheckedAsKind);
@@ -224,7 +224,7 @@ public static partial class CompileSchemas
             if (lvar is null)
             {
                 cm.Foundation.Log("var is %d\n", pt.Variable);
-                InternalErrorException.Raise("no local exists which corresponds to calculus variable");
+                InternalErrorException.Raise("no local exists which corresponds to calculus variable", "inform7/imperative-module/Chapter 4/Compile Schemas.w", 240);
             }
             var lvarS = LocalVariables.Declare(cm, lvar);
             EmitCode.ValSymbol(cm, cm.Kinds.KValue, lvarS);
@@ -235,7 +235,7 @@ public static partial class CompileSchemas
             if (pt.Cinder >= 0)
             {
                 var lvar = Cinders.FindCinderVar(cm, pt.Cinder);
-                if (lvar is null) InternalErrorException.Raise("absent calculus variable");
+                if (lvar is null) InternalErrorException.Raise("absent calculus variable", "inform7/imperative-module/Chapter 4/Compile Schemas.w", 257);
                 var lvarS = LocalVariables.Declare(cm, lvar);
                 EmitCode.ValSymbol(cm, cm.Kinds.KValue, lvarS);
             }
@@ -251,12 +251,12 @@ public static partial class CompileSchemas
         {
             var bp = pt.Function.Bp;
             var fn = BinaryPredicates.GetTermAsFnOfOther(bp, 1 - pt.Function.FromTerm);
-            if (fn is null) InternalErrorException.Raise("function of non-functional predicate");
+            if (fn is null) InternalErrorException.Raise("function of non-functional predicate", "inform7/imperative-module/Chapter 4/Compile Schemas.w", 273);
             var box = new PcalcTermBox(pt.Function.FnOf);
             FromTermsInValContext(cm, fn, box, null);
             pt.Function.FnOf = box.Term;
             return;
         }
-        InternalErrorException.Raise("Broken pcalc term");
+        InternalErrorException.Raise("Broken pcalc term", "inform7/imperative-module/Chapter 4/Compile Schemas.w", 230);
     }
 }

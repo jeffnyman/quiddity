@@ -104,7 +104,7 @@ public static partial class KindGPRs
     {
         var K = (Kind)t!.Data!;
         if (RTKindConstructors.GPRProvidedByKit(cm, K) != 0) return;
-        if (!KindsBehaviour.IsQuasinumerical(cm.Kinds, K)) InternalErrorException.Raise("miscall");
+        if (!KindsBehaviour.IsQuasinumerical(cm.Kinds, K)) InternalErrorException.Raise("miscall", "inform7/runtime-module/Chapter 7/Kind GPRs.w", 85);
         var iname = RTKindConstructors.GPRIname(cm, K, 0);
         var save = ImperativeFunctions.Begin(cm, iname);
         var kit = GPRs.NewKit(cm);
@@ -146,7 +146,7 @@ public static partial class KindGPRs
     {
         var K = (Kind)t!.Data!;
         if (RTKindConstructors.GPRProvidedByKit(cm, K) != 0) return;
-        if (!KindsBehaviour.IsAnEnumeration(cm.Kinds, K)) InternalErrorException.Raise("miscall");
+        if (!KindsBehaviour.IsAnEnumeration(cm.Kinds, K)) InternalErrorException.Raise("miscall", "inform7/runtime-module/Chapter 7/Kind GPRs.w", 156);
         // Compile the GPR for an enumeration
         {
             var iname = RTKindConstructors.GPRIname(cm, K, 0);

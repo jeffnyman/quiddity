@@ -49,7 +49,7 @@ public static partial class RTProperties
 
     public static PackageRequest? Package(CompilerModule cm, Property? prn)
     {
-        if (prn is null) InternalErrorException.Raise("tried to find package for null property");
+        if (prn is null) InternalErrorException.Raise("tried to find package for null property", "inform7/runtime-module/Chapter 5/Properties.w", 50);
         if ((Properties.IsEitherOr(cm, prn) != 0) && (prn!.CompilationData.StoreInNegation != 0))
             return Package(cm, EitherOrProperties.GetNegation(cm, prn));
         prn!.CompilationData.PropPackage ??= Hierarchy.LocalPackageTo(cm, PropertiesHap, prn.WhereCreated);
@@ -58,7 +58,7 @@ public static partial class RTProperties
 
     public static InterName? Iname(CompilerModule cm, Property? prn)
     {
-        if (prn is null) InternalErrorException.Raise("tried to find iname for null property");
+        if (prn is null) InternalErrorException.Raise("tried to find iname for null property", "inform7/runtime-module/Chapter 5/Properties.w", 60);
         if ((Properties.IsEitherOr(cm, prn) != 0) && (prn!.CompilationData.StoreInNegation != 0))
             return Iname(cm, EitherOrProperties.GetNegation(cm, prn));
         var cd = prn!.CompilationData;
@@ -99,15 +99,15 @@ public static partial class RTProperties
     public static int StoredInNegation(CompilerModule cm, Property? prn)
     {
         if ((prn is null) || (prn.EitherOrData is null))
-            InternalErrorException.Raise("non-EO property");
+            InternalErrorException.Raise("non-EO property", "inform7/runtime-module/Chapter 5/Properties.w", 119);
         return prn!.CompilationData.StoreInNegation;
     }
 
     public static void StoreInNegation(CompilerModule cm, Property? prn)
     {
-        if ((prn is null) || (prn.EitherOrData is null)) InternalErrorException.Raise("non-EO property");
+        if ((prn is null) || (prn.EitherOrData is null)) InternalErrorException.Raise("non-EO property", "inform7/runtime-module/Chapter 5/Properties.w", 124);
         var neg = EitherOrProperties.GetNegation(cm, prn);
-        if (neg is null) InternalErrorException.Raise("singleton EO cannot store in negation");
+        if (neg is null) InternalErrorException.Raise("singleton EO cannot store in negation", "inform7/runtime-module/Chapter 5/Properties.w", 126);
         prn!.CompilationData.StoreInNegation = 1;
         neg!.CompilationData.StoreInNegation = 0;
     }
@@ -182,7 +182,7 @@ public static partial class RTProperties
             if ((Properties.IsEitherOr(cm, prn) != 0) &&
                 (prn.CompilationData.StoreInNegation != 0)) continue;
             var K = Properties.KindOfContents(cm, prn);
-            if (K is null) InternalErrorException.Raise("kindless property");
+            if (K is null) InternalErrorException.Raise("kindless property", "inform7/runtime-module/Chapter 5/Properties.w", 210);
             var pack = Package(cm, prn);
             var iname = Iname(cm, prn);
             Emit.Property(cm, iname, K);
@@ -201,13 +201,13 @@ public static partial class RTProperties
 
     public static void UseNonTypesafe0(CompilerModule cm, Property? prn)
     {
-        if ((prn is null) || (prn.EitherOrData is not null)) InternalErrorException.Raise("non-value property");
+        if ((prn is null) || (prn.EitherOrData is not null)) InternalErrorException.Raise("non-value property", "inform7/runtime-module/Chapter 5/Properties.w", 253);
         prn!.CompilationData.UseNonTypesafe0 = 1;
     }
 
     public static int UsesNonTypesafe0(CompilerModule cm, Property? prn)
     {
-        if ((prn is null) || (prn.EitherOrData is not null)) InternalErrorException.Raise("non-value property");
+        if ((prn is null) || (prn.EitherOrData is not null)) InternalErrorException.Raise("non-value property", "inform7/runtime-module/Chapter 5/Properties.w", 258);
         return prn!.CompilationData.UseNonTypesafe0;
     }
 

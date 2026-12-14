@@ -116,7 +116,7 @@ public static partial class KindsProblems
                 Pb.IssueProblemEnd(m);
                 break;
             default:
-                InternalErrorException.Raise("unimplemented problem message");
+                InternalErrorException.Raise("unimplemented problem message", "inform7/core-module/Chapter 2/Kinds Problems.w", 112);
                 break;
         }
     }

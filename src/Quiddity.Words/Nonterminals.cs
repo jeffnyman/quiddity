@@ -139,7 +139,7 @@ public sealed class Nonterminals(WordsModule w)
         foreach (var registrar in registrars) registrar(this);
         foreach (var nt in all)
             if (nt.MarkedInternal && nt.InternalDefinition is null)
-                InternalErrorException.Raise("internal nonterminal has no definition function");
+                InternalErrorException.Raise("internal nonterminal has no definition function", "services/words-module/Chapter 4/Nonterminals.w", 37);
     }
 
     /// <summary>Registers a regular nonterminal defined in code (upstream's <c>REGISTER_NONTERMINAL</c>).</summary>

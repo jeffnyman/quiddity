@@ -97,7 +97,7 @@ public static partial class RTRelations
 
     public static PackageRequest? Package(CompilerModule cm, BinaryPredicate? bp)
     {
-        if (bp is null) InternalErrorException.Raise("null bp");
+        if (bp is null) InternalErrorException.Raise("null bp", "inform7/runtime-module/Chapter 5/Relations.w", 78);
         Cd(bp!).BpPackage ??= Hierarchy.LocalPackageTo(cm, RelationsHap, bp!.BpCreatedAt);
         return Cd(bp!).BpPackage;
     }
@@ -364,7 +364,7 @@ public static partial class RTRelations
         if (bp.RightWayRound == false) dbp = bp.Reversal!;
         var bmSymb = Hierarchy.MakeInameIn(cm, AbilitiesHl, pack);
         var saveSum = EmitArrays.BeginSumConstant(cm, bmSymb, cm.Kinds.KValue);
-        if (Hierarchy.Find(cm, RelsTestHl) is null) InternalErrorException.Raise("no RELS symbols yet");
+        if (Hierarchy.Find(cm, RelsTestHl) is null) InternalErrorException.Raise("no RELS symbols yet", "inform7/runtime-module/Chapter 5/Relations.w", 369);
         EmitArrays.InameEntry(cm, Hierarchy.Find(cm, RelsTestHl));
         if (Minimal(cm, bp) == 0)
         {
@@ -408,7 +408,7 @@ public static partial class RTRelations
                 EmitArrays.InameEntry(cm, Hierarchy.Find(cm, RelsSymmetricHl));
                 FullSuite(cm); break;
             default:
-                InternalErrorException.Raise("Binary predicate with unknown structural type");
+                InternalErrorException.Raise("Binary predicate with unknown structural type", "inform7/runtime-module/Chapter 5/Relations.w", 408);
                 break;
         }
         EmitArrays.End(cm, saveSum); /* of the summation, that is */
@@ -445,7 +445,7 @@ public static partial class RTRelations
                     {
                         /* Field 0 is the bitmap array used for run-time storage */
                         var ED = (ExplicitBpData)bp.FamilySpecific!;
-                        if (ED.V2vBitmapIname is null) InternalErrorException.Raise("gaah");
+                        if (ED.V2vBitmapIname is null) InternalErrorException.Raise("gaah", "inform7/runtime-module/Chapter 5/Relations.w", 445);
                         EmitArrays.InameEntry(cm, ED.V2vBitmapIname);
                         break;
                     }
@@ -1163,26 +1163,26 @@ public static partial class RTRelations
 
     public static void SetRelationIndex(CompilerModule cm, InferenceSubject? infs, int i, int v)
     {
-        if (cm.Runtime.RelationIndices is null) InternalErrorException.Raise("relation index unallocated");
+        if (cm.Runtime.RelationIndices is null) InternalErrorException.Raise("relation index unallocated", "inform7/runtime-module/Chapter 5/Relations.w", 1318);
         cm.Runtime.RelationIndices![2 * (infs!.AllocationId) + i] = v;
     }
 
     public static int GetRelationIndex(CompilerModule cm, InferenceSubject? infs, int i)
     {
-        if (cm.Runtime.RelationIndices is null) InternalErrorException.Raise("relation index unallocated");
+        if (cm.Runtime.RelationIndices is null) InternalErrorException.Raise("relation index unallocated", "inform7/runtime-module/Chapter 5/Relations.w", 1323);
         return cm.Runtime.RelationIndices![2 * (infs!.AllocationId) + i];
     }
 
     public static void FreeIndexStorage(CompilerModule cm)
     {
-        if (cm.Runtime.RelationIndices is null) InternalErrorException.Raise("relation index unallocated");
+        if (cm.Runtime.RelationIndices is null) InternalErrorException.Raise("relation index unallocated", "inform7/runtime-module/Chapter 5/Relations.w", 1328);
         cm.Runtime.RelationIndices = null;
     }
 
     public static void EquivalenceRelationMakeSingletonPartitions(CompilerModule cm, BinaryPredicate? bp, int domainSize)
     {
         if (ExplicitRelations.GetFormOfRelation(cm, bp) != AssertionsModule.RelationEquiv)
-            InternalErrorException.Raise("attempt to make partition for a non-equivalence relation");
+            InternalErrorException.Raise("attempt to make partition for a non-equivalence relation", "inform7/runtime-module/Chapter 5/Relations.w", 1400);
         var D = (ExplicitBpData)bp!.FamilySpecific!;
         var partitionArray = new int[domainSize];
         for (var i = 0; i < domainSize; i++) partitionArray[i] = i + 1;
@@ -1192,11 +1192,11 @@ public static partial class RTRelations
     public static void EquivalenceRelationMergeClasses(CompilerModule cm, BinaryPredicate? bp, int domainSize, int ix1, int ix2)
     {
         if (ExplicitRelations.GetFormOfRelation(cm, bp) != AssertionsModule.RelationEquiv)
-            InternalErrorException.Raise("attempt to merge classes for a non-equivalence relation");
+            InternalErrorException.Raise("attempt to merge classes for a non-equivalence relation", "inform7/runtime-module/Chapter 5/Relations.w", 1441);
         var D = (ExplicitBpData)bp!.FamilySpecific!;
         var partitionArray = D.EquivData!.EquivalencePartition;
         if (partitionArray is null)
-            InternalErrorException.Raise("attempt to use null equivalence partition array");
+            InternalErrorException.Raise("attempt to use null equivalence partition array", "inform7/runtime-module/Chapter 5/Relations.w", 1446);
         int little, big; /* or, The Fairies' Parliament */
         big = partitionArray![ix1]; little = partitionArray[ix2];
         if (big == little) return;
@@ -1223,12 +1223,12 @@ public static partial class RTRelations
     public static int EquivalenceRelationGetClass(CompilerModule cm, BinaryPredicate? bp, int ix)
     {
         if (ExplicitRelations.GetFormOfRelation(cm, bp) != AssertionsModule.RelationEquiv)
-            InternalErrorException.Raise("attempt to merge classes for a non-equivalence relation");
+            InternalErrorException.Raise("attempt to merge classes for a non-equivalence relation", "inform7/runtime-module/Chapter 5/Relations.w", 1490);
         if (bp!.RightWayRound == false) bp = bp.Reversal;
         var D = (ExplicitBpData)bp!.FamilySpecific!;
         var partitionArray = D.EquivData!.EquivalencePartition;
         if (partitionArray is null)
-            InternalErrorException.Raise("attempt to use null equivalence partition array");
+            InternalErrorException.Raise("attempt to use null equivalence partition array", "inform7/runtime-module/Chapter 5/Relations.w", 1495);
         return partitionArray![ix];
     }
 

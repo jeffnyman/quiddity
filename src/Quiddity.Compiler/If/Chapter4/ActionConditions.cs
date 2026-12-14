@@ -10,7 +10,7 @@ public static partial class AConditions
 {
     public static ParseNode? NewActionTESTVALUE(CompilerModule cm, ActionPattern? ap, Wording W)
     {
-        if (ap is null) InternalErrorException.Raise("null action pattern");
+        if (ap is null) InternalErrorException.Raise("null action pattern", "inform7/if-module/Chapter 4/Action Conditions.w", 24);
         var spec = Node.NewWithWords(cm.Syntax, (uint)CoreModule.TestValueNt, W);
         spec.Down = ARvalues.FromActionPattern(cm, ap);
         Node.SetText(spec.Down, W);
@@ -47,7 +47,7 @@ public static partial class AConditions
     public static ParseNode? GerundFromTESTVALUE(CompilerModule cm, ParseNode? spec)
     {
         if (IsActionTESTVALUE(cm, spec) == 0)
-            InternalErrorException.Raise("gerund improperly extracted");
+            InternalErrorException.Raise("gerund improperly extracted", "inform7/if-module/Chapter 4/Action Conditions.w", 58);
         return spec!.Down;
     }
 

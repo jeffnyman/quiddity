@@ -109,7 +109,7 @@ public static partial class LocalVariableSlates
             case ImperativeModule.OtherCallParameterLv: f.WriteTo(OUT, "ti"); break;
             case ImperativeModule.LetValueLv: f.WriteTo(OUT, "tmp"); break;
             case ImperativeModule.InternalUseLv: f.WriteTo(OUT, "misc"); break;
-            default: InternalErrorException.Raise("unknown local variable purpose"); break;
+            default: InternalErrorException.Raise("unknown local variable purpose", "inform7/imperative-module/Chapter 3/Local Variable Slates.w", 137); break;
         }
         f.WriteTo(OUT, "_%d", ix);
     }
@@ -171,7 +171,7 @@ public static partial class LocalVariableSlates
 
     public static LocalVariable? AllocateI7Local(CompilerModule cm, LocalsSlate? slate, int purpose, Wording W, Kind? K, TextStream? overrideIdentifier, int overrideIndex)
     {
-        if (slate is null) InternalErrorException.Raise("no slate");
+        if (slate is null) InternalErrorException.Raise("no slate", "inform7/imperative-module/Chapter 3/Local Variable Slates.w", 236);
         LocalVariable? lvar = null;
 
         int ix = 0;
@@ -261,7 +261,7 @@ public static partial class LocalVariableSlates
     public static void DeallocateI7Local(CompilerModule cm, LocalVariable? lvar)
     {
         if (lvar!.LvPurpose != ImperativeModule.LetValueLv)
-            InternalErrorException.Raise("only let variables can be deallocated");
+            InternalErrorException.Raise("only let variables can be deallocated", "inform7/imperative-module/Chapter 3/Local Variable Slates.w", 337);
         if (lvar.Allocated != 0)
             cm.Foundation.WriteTo(lvar.CommentOnUse, " (later deallocated)");
         lvar.Allocated = 0;
@@ -291,8 +291,8 @@ public static partial class LocalVariableSlates
     public static void EndScope(CompilerModule cm, int s)
     {
         var frame = Frames.CurrentStackFrame(cm);
-        if (frame is null) InternalErrorException.Raise("relinquishing locals where no stack frame exists");
-        if (s <= 0) InternalErrorException.Raise("the outermost scope cannot end");
+        if (frame is null) InternalErrorException.Raise("relinquishing locals where no stack frame exists", "inform7/imperative-module/Chapter 3/Local Variable Slates.w", 380);
+        if (s <= 0) InternalErrorException.Raise("the outermost scope cannot end", "inform7/imperative-module/Chapter 3/Local Variable Slates.w", 381);
 
         foreach (var lvar in frame!.LocalVariables.LocalVariableAllocation!)
             if (lvar.LvPurpose == ImperativeModule.LetValueLv &&

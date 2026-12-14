@@ -112,7 +112,7 @@ public static partial class DialogueBeats
         var f = cm.Foundation;
         var nts = m.Nonterminals;
         // Check that the beat is not indented
-        if (m.DialogueSectionBeingScanned is null) InternalErrorException.Raise("cue outside dialogue section");
+        if (m.DialogueSectionBeingScanned is null) InternalErrorException.Raise("cue outside dialogue section", "inform7/if-module/Chapter 6/Dialogue Beats.w", 84);
         if (Annotations.ReadInt(PN, Annotations.DialogueLevelAnnot) > 0)
         {
             StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm), P("PM_IndentedBeat", 86),
@@ -161,7 +161,7 @@ public static partial class DialogueBeats
                 cm.Words.Preform.ParseNtAgainstWordRange(nts.DialogueBeatClause, CW);
                 Annotations.WriteInt(clause, CoreModule.DialogueBeatClauseAnnot, cm.Words.Nonterminals.MostRecentResult);
             }
-            else InternalErrorException.Raise("damaged DIALOGUE_CUE_NT subtree");
+            else InternalErrorException.Raise("damaged DIALOGUE_CUE_NT subtree", "inform7/if-module/Chapter 6/Dialogue Beats.w", 168);
         }
         // Look through the clauses for a name
         {
@@ -220,7 +220,7 @@ public static partial class DialogueBeats
                 f.WriteTo(fauxName, "beat-%d", db.AllocationId + 1);
                 BW = cm.Words.Feeds.FeedText(fauxName);
             }
-            if (m.KDialogueBeat is null) InternalErrorException.Raise("DialogueKit has not created K_dialogue_beat");
+            if (m.KDialogueBeat is null) InternalErrorException.Raise("DialogueKit has not created K_dialogue_beat", "inform7/if-module/Chapter 6/Dialogue Beats.w", 286);
             var prop = PropositionsAbstract.ToCreateSomething(cm, m.KDialogueBeat, BW);
             Assert.True(cm, prop, Certainty.CertainCe);
             db.AsInstance = Instances.Latest(cm);

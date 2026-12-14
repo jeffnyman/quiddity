@@ -74,7 +74,7 @@ public static partial class DeferredPropositions
                 EmitCode.Comment(cm, Str.Literal("Find a random x satisfying:")); break;
             case ImperativeModule.MultipurposeDefer:
                 EmitCode.Comment(cm, Str.Literal("Abstraction for set of x such that:")); break;
-            default: InternalErrorException.Raise("Unknown proposition deferral reason"); break;
+            default: InternalErrorException.Raise("Unknown proposition deferral reason", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 32); break;
         }
     }
 
@@ -386,7 +386,7 @@ public static partial class DeferredPropositions
                 int RSp = 0, QSp = 0, CSp = 0, LSp = 0;
 
                 // Push initial reason onto the R-stack
-                if (RSp >= ImperativeModule.RStackCapacity) InternalErrorException.Raise("R-stack overflow");
+                if (RSp >= ImperativeModule.RStackCapacity) InternalErrorException.Raise("R-stack overflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 460);
                 RStack[RSp].Reason = reason;
                 RStack[RSp].Parity = 1;
                 RSp++;
@@ -399,22 +399,22 @@ public static partial class DeferredPropositions
                 while (LSp > 0) PopLStack();
                 // we have now finished compiling the search code
 
-                if (RSp != 0) InternalErrorException.Raise("R-stack failure");
-                if (QSp != 0) InternalErrorException.Raise("Q-stack failure");
-                if (CSp != 0) InternalErrorException.Raise("C-stack failure");
-                if (LSp != 0) InternalErrorException.Raise("L-stack failure");
+                if (RSp != 0) InternalErrorException.Raise("R-stack failure", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 447);
+                if (QSp != 0) InternalErrorException.Raise("Q-stack failure", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 448);
+                if (CSp != 0) InternalErrorException.Raise("C-stack failure", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 449);
+                if (LSp != 0) InternalErrorException.Raise("L-stack failure", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 450);
                 return;
 
                 void PopRStack()
                 {
-                    if (RSp <= 0) InternalErrorException.Raise("R stack underflow");
+                    if (RSp <= 0) InternalErrorException.Raise("R stack underflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 487);
                     RSp--;
                     switch (RStack[RSp].Reason)
                     {
                         case ImperativeModule.FilterDefer:
                             EmitCode.Inv(cm, Primitives.PostincrementBip);
                             EmitCode.Down(cm);
-                            if (QSp <= 0) InternalErrorException.Raise("Q stack underflow");
+                            if (QSp <= 0) InternalErrorException.Raise("Q stack underflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 494);
                             EmitCode.RefSymbol(cm, KValue, qcnS[QSp - 1]);
                             EmitCode.Up(cm);
                             break;
@@ -495,7 +495,7 @@ public static partial class DeferredPropositions
                                         RStack[RSp - 1].Reason == ImperativeModule.NowAssertionDefer ? 1 : 0,
                                         quant != cm.Linguistics.ExistsQuantifier ? 1 : 0, pdef, null)!;
                                     // Open a block in the Inter code compiled to perform the search
-                                    if (LSp >= ImperativeModule.LStackCapacity) InternalErrorException.Raise("L-stack overflow");
+                                    if (LSp >= ImperativeModule.LStackCapacity) InternalErrorException.Raise("L-stack overflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 904);
                                     LStack[LSp].Level = levelBackTo;
                                     LSp++;
                                     break;
@@ -503,7 +503,7 @@ public static partial class DeferredPropositions
                             case Atoms.DomainOpenAtom:
                                 EndRunOfConditions();
                                 // Push domain-opening onto the R-stack
-                                if (RSp >= ImperativeModule.RStackCapacity) InternalErrorException.Raise("R-stack overflow");
+                                if (RSp >= ImperativeModule.RStackCapacity) InternalErrorException.Raise("R-stack overflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 473);
                                 RStack[RSp].Reason = ImperativeModule.FilterDefer;
                                 RStack[RSp].Parity = 1;
                                 RSp++;
@@ -517,7 +517,7 @@ public static partial class DeferredPropositions
                                     if (CreationPredicates.IsCallingUpAtom(cm, pl) != 0)
                                     {
                                         // Push the C-stack
-                                        if (CSp >= ImperativeModule.CStackCapacity) InternalErrorException.Raise("C-stack overflow");
+                                        if (CSp >= ImperativeModule.CStackCapacity) InternalErrorException.Raise("C-stack overflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 849);
                                         CStack[CSp].Term = pl.Terms[0];
                                         CStack[CSp].StashIndex = noDeferredCallings++;
                                         CSp++;
@@ -592,7 +592,7 @@ public static partial class DeferredPropositions
 
                 void PopQStack()
                 {
-                    if (QSp <= 0) InternalErrorException.Raise("Q stack underflow");
+                    if (QSp <= 0) InternalErrorException.Raise("Q stack underflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 808);
                     QSp--;
                     // Count this as a success
                     EmitCode.Inv(cm, Primitives.PostincrementBip);
@@ -616,7 +616,7 @@ public static partial class DeferredPropositions
 
                 void PopCStack()
                 {
-                    if (CSp <= 0) InternalErrorException.Raise("C stack underflow");
+                    if (CSp <= 0) InternalErrorException.Raise("C stack underflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 886);
                     CSp--;
                     EmitCode.Inv(cm, Primitives.StoreBip);
                     EmitCode.Down(cm);
@@ -635,7 +635,7 @@ public static partial class DeferredPropositions
                 // Open a block in the Inter code compiled to perform the search, if variant
                 void OpenBlockIfVariant()
                 {
-                    if (LSp >= ImperativeModule.LStackCapacity) InternalErrorException.Raise("L-stack overflow");
+                    if (LSp >= ImperativeModule.LStackCapacity) InternalErrorException.Raise("L-stack overflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 911);
                     LStack[LSp].Level = EmitCode.Level(cm) - 1;
                     EmitCode.Code(cm);
                     EmitCode.Down(cm);
@@ -644,7 +644,7 @@ public static partial class DeferredPropositions
 
                 void PopLStack()
                 {
-                    if (LSp <= 0) InternalErrorException.Raise("L-stack underflow");
+                    if (LSp <= 0) InternalErrorException.Raise("L-stack underflow", "inform7/imperative-module/Chapter 4/Compile Deferred Propositions.w", 920);
                     while (EmitCode.Level(cm) > LStack[LSp - 1].Level) EmitCode.Up(cm);
                     LSp--;
                 }

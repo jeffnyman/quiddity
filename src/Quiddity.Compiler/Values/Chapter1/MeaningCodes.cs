@@ -59,7 +59,7 @@ public static partial class MeaningCodes
                     "since in general names are limited to a maximum of 32 words.");
                 break;
             default:
-                InternalErrorException.Raise("unimplemented problem message");
+                InternalErrorException.Raise("unimplemented problem message", "inform7/values-module/Chapter 1/Meaning Codes.w", 78);
                 break;
         }
     }

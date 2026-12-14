@@ -77,7 +77,7 @@ public static class ConstantInstruction
     public static InterErrorMessage? NewList(InterBookmark IBM, InterSymbol? S, InterType type, uint format,
         int noPairs, InterPair[]? valArray, uint level, InterErrorLocation? eloc)
     {
-        if (format == ConstListFormatNone) InternalErrorException.Raise("not a list");
+        if (format == ConstListFormatNone) InternalErrorException.Raise("not a list", "inter/bytecode-module/Chapter 4/The Constant Construct.w", 110);
         var AP = Inode.NewWith3DataFields(IBM, InterInstruction.ConstantIst,
             InterSymbolsTable.IdAtBookmark(IBM, S),
             InterTypes.ToTidAt(IBM, type),
@@ -299,7 +299,7 @@ public static class ConstantInstruction
     {
         if (Inode.Is(P, InterInstruction.ConstantIst) && P!.W.Instruction[FormatConstIfld] == ConstListFormatNone)
             InterValuePairs.Set(P, DataConstIfld, val);
-        else InternalErrorException.Raise("tried to set value for non-constant");
+        else InternalErrorException.Raise("tried to set value for non-constant", "inter/bytecode-module/Chapter 4/The Constant Construct.w", 360);
     }
 
     public static void SetType(InterTreeNode P, InterType type) =>
@@ -380,9 +380,9 @@ public static class ConstantInstruction
         if (InterValuePairs.IsSymbolic(val))
         {
             var aliased = InterValuePairs.ToSymbol(val, T);
-            if (aliased is null) InternalErrorException.Raise("bad aliased symbol");
+            if (aliased is null) InternalErrorException.Raise("bad aliased symbol", "inter/bytecode-module/Chapter 4/The Constant Construct.w", 466);
             var D = aliased!.DefinitionNode;
-            if (D is null) InternalErrorException.Raise("undefined symbol");
+            if (D is null) InternalErrorException.Raise("undefined symbol", "inter/bytecode-module/Chapter 4/The Constant Construct.w", 468);
             var fmt = D!.W.Instruction[FormatConstIfld];
             switch (fmt)
             {

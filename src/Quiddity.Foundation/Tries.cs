@@ -64,7 +64,7 @@ public static class Tries
     /// </summary>
     public static string? Search(MatchTrie? t, TextStream? p, string? addOutcome)
     {
-        if (t is null) InternalErrorException.Raise("no trie to search");
+        if (t is null) InternalErrorException.Raise("no trie to search", "inweb/foundation-module/Chapter 4/Tries and Avinues.w", 78);
 
         int start = 0, endpoint = Str.Len(p), delta = 1;
         if (t!.MatchCharacter == TrieEnd) { start = Str.Len(p) - 1; endpoint = -1; delta = -1; }
@@ -212,7 +212,7 @@ public static class Tries
 
     private static void Accept(ref MatchTrie? prev, ref MatchTrie? pos)
     {
-        if (pos is null) InternalErrorException.Raise("trie invariant broken");
+        if (pos is null) InternalErrorException.Raise("trie invariant broken", "inweb/foundation-module/Chapter 4/Tries and Avinues.w", 217);
         prev = pos;
         pos = prev!.OnSuccess;
     }
@@ -255,7 +255,7 @@ public static class Tries
 
     public static void AddToAvinue(MatchAvinue? mt, TextStream? from, string to)
     {
-        if (mt?.TheTrie is null) InternalErrorException.Raise("null trie");
+        if (mt?.TheTrie is null) InternalErrorException.Raise("null trie", "inweb/foundation-module/Chapter 4/Tries and Avinues.w", 301);
         Search(mt!.TheTrie, from, to);
     }
 

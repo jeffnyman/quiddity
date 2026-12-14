@@ -203,7 +203,7 @@ public static class Verbs
         if (!VerbMeanings.IsMeaningless(vm))
             m.Foundation.LogIf(m.VerbFormsDA, "  Adding form: $w + $p + $p = $y\n", v, prep, secondPrep, vm);
         VerbMeanings.SetWhereAssigned(vm, m.Syntax.CurrentSentence);
-        if (v is null) InternalErrorException.Raise("added form to null verb");
+        if (v is null) InternalErrorException.Raise("added form to null verb", "services/linguistics-module/Chapter 3/Verbs.w", 239);
         VerbForm? vf;
         // Find or create the verb form structure for this combination
         vf = FindForm(v, prep, secondPrep);
@@ -375,7 +375,7 @@ public static class VerbMeanings
     public static void SetWhereAssigned(VerbMeaning? vm, ParseNode? pn)
     {
         if (vm is not null) vm.WhereAssigned = pn;
-        else InternalErrorException.Raise("assigned location to null meaning");
+        else InternalErrorException.Raise("assigned location to null meaning", "services/linguistics-module/Chapter 3/Verb Meanings.w", 125);
     }
 
     public static IVerbMeaningRelation? GetRegularMeaning(LinguisticsModule m, VerbMeaning? vm)

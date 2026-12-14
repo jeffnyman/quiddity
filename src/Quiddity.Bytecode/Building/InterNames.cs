@@ -72,7 +72,7 @@ public static class InterNames
         if (iname is null) Streams.Literal(OUT, "<no-inter-name>");
         else
         {
-            if (iname.GeneratedBy is null) InternalErrorException.Raise("bad inter_name");
+            if (iname.GeneratedBy is null) InternalErrorException.Raise("bad inter_name", "inter/building-module/Chapter 1/Inter Namespace.w", 83);
             switch (iname.GeneratedBy!.Ingen)
             {
                 case DerivedIngen:
@@ -94,7 +94,7 @@ public static class InterNames
                     if (iname.UniqueNumber >= 0) Streams.Literal(OUT, iname.UniqueNumber.ToString(System.Globalization.CultureInfo.InvariantCulture));
                     break;
                 default:
-                    InternalErrorException.Raise("unknown ingen");
+                    InternalErrorException.Raise("unknown ingen", "inter/building-module/Chapter 1/Inter Namespace.w", 103);
                     break;
             }
             if (Str.Len(iname.Memo) > 0)
@@ -169,8 +169,8 @@ public static class InterNames
 
     public static InterName Multiple(InterNameGenerator? G, PackageRequest? R, Wording W, WordsModule? words = null)
     {
-        if (G is null) InternalErrorException.Raise("no generator");
-        if (G!.Ingen == UniqueIngen) InternalErrorException.Raise("not a generator name");
+        if (G is null) InternalErrorException.Raise("no generator", "inter/building-module/Chapter 1/Inter Namespace.w", 189);
+        if (G!.Ingen == UniqueIngen) InternalErrorException.Raise("not a generator name", "inter/building-module/Chapter 1/Inter Namespace.w", 190);
         var iname = New(G!, R, W, DefaultInameTruncation, words);
         if (G.Ingen != DerivedIngen) iname.UniqueNumber = ++G.NoGenerated;
         return iname;
@@ -192,7 +192,7 @@ public static class InterNames
 
     public static InterName Derived(InterNameGenerator G, InterName from, Wording W, WordsModule? words = null)
     {
-        if (G.Ingen != DerivedIngen) InternalErrorException.Raise("not a derived generator");
+        if (G.Ingen != DerivedIngen) InternalErrorException.Raise("not a derived generator", "inter/building-module/Chapter 1/Inter Namespace.w", 208);
         var iname = Multiple(G, from.LocationInHierarchy, W, words);
         iname.DerivedFrom = from;
         return iname;
@@ -202,9 +202,9 @@ public static class InterNames
 
     public static InterSymbolsTable? Scope(InterName? iname)
     {
-        if (iname is null) InternalErrorException.Raise("can't determine scope of null name");
+        if (iname is null) InternalErrorException.Raise("can't determine scope of null name", "inter/building-module/Chapter 1/Inter Namespace.w", 223);
         var P = Location(iname);
-        if (P is null) InternalErrorException.Raise("can't determine scope of unlocated name");
+        if (P is null) InternalErrorException.Raise("can't determine scope of unlocated name", "inter/building-module/Chapter 1/Inter Namespace.w", 225);
         return InterPackage.Scope(Packaging.Incarnate(P));
     }
 

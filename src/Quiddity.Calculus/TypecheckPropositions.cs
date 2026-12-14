@@ -87,7 +87,7 @@ public static class TypecheckPropositions
 
         if (prop is null) return KindsApi.AlwaysMatch;
         if (!Binding.IsWellFormed(m, prop, null))
-            f.Errors.InternalError("type-checking malformed proposition");
+            f.Errors.InternalError("type-checking malformed proposition", "services/calculus-module/Chapter 4/Type Check Propositions.w", 73);
 
         // First make sure any constants in the proposition have themselves been typechecked
         for (var pl = prop; pl is not null; pl = pl.Next)
@@ -165,7 +165,7 @@ public static class TypecheckPropositions
             {
                 // A binary predicate is required to apply to terms of the right kinds
                 var bp = Atoms.ToBinaryPredicate(pl);
-                if (BinaryPredicates.IsTheWrongWayRound(bp)) f.Errors.InternalError("BP wrong way round");
+                if (BinaryPredicates.IsTheWrongWayRound(bp)) f.Errors.InternalError("BP wrong way round", "services/calculus-module/Chapter 4/Type Check Propositions.w", 237);
                 if (TypeCheckBinaryPredicate(m, pl, vta, tck) == KindsApi.NeverMatch)
                 {
                     if (bp == m.REquality)

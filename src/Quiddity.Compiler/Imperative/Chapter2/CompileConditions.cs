@@ -31,7 +31,7 @@ public static partial class CompileConditions
                 break;
             case CoreModule.LogicalNotNt:
                 if (Node.NoChildren(cond) != 1)
-                    InternalErrorException.Raise("Compiled malformed LOGICAL_NOT_NT");
+                    InternalErrorException.Raise("Compiled malformed LOGICAL_NOT_NT", "inform7/imperative-module/Chapter 2/Compile Conditions.w", 37);
                 EmitCode.Inv(cm, Primitives.NotBip);
                 EmitCode.Down(cm);
                 CompileValues.ToCodeVal(cm, cond!.Down);
@@ -41,11 +41,11 @@ public static partial class CompileConditions
             case CoreModule.LogicalOrNt:
                 {
                     if (Node.NoChildren(cond) != 2)
-                        InternalErrorException.Raise("Compiled malformed logical operator");
+                        InternalErrorException.Raise("Compiled malformed logical operator", "inform7/imperative-module/Chapter 2/Compile Conditions.w", 47);
                     var leftOperand = cond!.Down;
                     var rightOperand = cond.Down!.Next;
                     if (leftOperand is null || rightOperand is null)
-                        InternalErrorException.Raise("Compiled CONDITION/AND with LHS operands");
+                        InternalErrorException.Raise("Compiled CONDITION/AND with LHS operands", "inform7/imperative-module/Chapter 2/Compile Conditions.w", 51);
                     if (Node.Is(cond, (uint)CoreModule.LogicalAndNt)) EmitCode.Inv(cm, Primitives.AndBip);
                     if (Node.Is(cond, (uint)CoreModule.LogicalOrNt)) EmitCode.Inv(cm, Primitives.OrBip);
                     EmitCode.Down(cm);
@@ -65,7 +65,7 @@ public static partial class CompileConditions
                     EmitCode.Inv(cm, Primitives.BitwiseandBip);
                     EmitCode.Down(cm);
                     var po = LocalVariables.OptionsParameter(cm);
-                    if (po is null) InternalErrorException.Raise("no phrase options exist in this frame");
+                    if (po is null) InternalErrorException.Raise("no phrase options exist in this frame", "inform7/imperative-module/Chapter 2/Compile Conditions.w", 70);
                     var poS = LocalVariables.Declare(cm, po);
                     EmitCode.ValSymbol(cm, cm.Kinds.KValue, poS);
                     EmitCode.ValNumber(cm, (uint)Annotations.ReadInt(cond, CoreModule.PhraseOptionAnnot));
@@ -85,7 +85,7 @@ public static partial class CompileConditions
     public static void AddCalling(CompilerModule cm, LocalVariable? lvar)
     {
         var im = cm.Imperative;
-        if (im.CurrentSessionNumber < 0) InternalErrorException.Raise("no PM session");
+        if (im.CurrentSessionNumber < 0) InternalErrorException.Raise("no PM session", "inform7/imperative-module/Chapter 2/Compile Conditions.w", 128);
         if (im.CallingsInConditionSp + 1 == ImperativeModule.MaxCallingsInMatch)
             StandardProblems.SentenceProblem(cm.Problems, Task.SyntaxTree(cm),
                 new Sigil("BelievedImpossible", SourceFile, 130),
@@ -101,7 +101,7 @@ public static partial class CompileConditions
     public static void End(CompilerModule cm)
     {
         var im = cm.Imperative;
-        if (im.CurrentSessionNumber < 0) InternalErrorException.Raise("unstarted PM session");
+        if (im.CurrentSessionNumber < 0) InternalErrorException.Raise("unstarted PM session", "inform7/imperative-module/Chapter 2/Compile Conditions.w", 147);
         int NC = 0, x = im.CallingsInConditionSp, downs = 1;
         while (x > 0 && im.CallingsSessionNumber[x - 1] == im.CurrentSessionNumber)
         {

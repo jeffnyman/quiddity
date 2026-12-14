@@ -107,7 +107,7 @@ public static partial class LocalVariables
     public static int GetParameterNumber(CompilerModule cm, LocalVariable? lvar)
     {
         if (lvar is null || lvar.LvPurpose != ImperativeModule.TokenCallParameterLv)
-            InternalErrorException.Raise("not a call parameter");
+            InternalErrorException.Raise("not a call parameter", "inform7/imperative-module/Chapter 3/Local Variables.w", 36);
         return lvar!.IndexWithThisPurpose;
     }
 
@@ -144,7 +144,7 @@ public static partial class LocalVariables
     public static LocalVariable? NewLetValue(CompilerModule cm, Wording W, Kind? K)
     {
         var frame = Frames.CurrentStackFrame(cm);
-        if (frame is null) InternalErrorException.Raise("tried to add let value without stack frame");
+        if (frame is null) InternalErrorException.Raise("tried to add let value without stack frame", "inform7/imperative-module/Chapter 3/Local Variables.w", 94);
         var lvar = LocalVariableSlates.AllocateI7Local(cm, frame!.LocalVariables,
             ImperativeModule.LetValueLv, W, K, null, -1);
         if (Produce.FunctionBodyIsOpen(Emit.Tree(cm)))
@@ -376,7 +376,7 @@ public static partial class LocalVariables
 
     public static void SetKind(CompilerModule cm, LocalVariable? lvar, Kind? K)
     {
-        if (lvar is null) InternalErrorException.Raise("Tried to set kind of nonexistent local variable");
+        if (lvar is null) InternalErrorException.Raise("Tried to set kind of nonexistent local variable", "inform7/imperative-module/Chapter 3/Local Variables.w", 510);
         cm.Foundation.LogIf(ImperativeModule.LocalVariablesDa, "Kind of local $k set to %u\n", lvar, K);
         lvar!.CurrentUsage.KindAsDeclared = K;
     }
@@ -387,7 +387,7 @@ public static partial class LocalVariables
     public static void Writer(CompilerModule cm, TextStream? OUT, string? formatString, object? vL)
     {
         var lvar = (LocalVariable?)vL;
-        if (lvar is null) InternalErrorException.Raise("no such variable");
+        if (lvar is null) InternalErrorException.Raise("no such variable", "inform7/imperative-module/Chapter 3/Local Variables.w", 524);
         var f = cm.Foundation;
         switch (formatString![0])
         {
@@ -395,7 +395,7 @@ public static partial class LocalVariables
             case '+': f.WriteTo(OUT, "%+W", lvar!.CurrentUsage.Varname); break;
             case '-': f.WriteTo(OUT, "%-W", lvar!.CurrentUsage.Varname); break;
             case '~': f.WriteTo(OUT, "%S", lvar!.Identifier); break;
-            default: InternalErrorException.Raise("bad %L modifier"); break;
+            default: InternalErrorException.Raise("bad %L modifier", "inform7/imperative-module/Chapter 3/Local Variables.w", 530); break;
         }
     }
 

@@ -110,7 +110,7 @@ public static partial class AdjectiveMeaningDomains
 
         cm.Syntax.CurrentSentence = am.DefinedAt;
         if (Wordings.Empty(am.Domain.DomainText))
-            InternalErrorException.Raise("undeclared domain kind for AM");
+            InternalErrorException.Raise("undeclared domain kind for AM", "inform7/assertions-module/Chapter 8/Adjective Meaning Domains.w", 139);
         ParseNode? supplied = null;
         if (cm.Words.Preform.ParseNtAgainstWordRange(cm.Values.Nonterminals.STypeExpression, am.Domain.DomainText) != 0)
             supplied = (ParseNode?)cm.Words.Nonterminals.MostRecentResultP;

@@ -173,7 +173,7 @@ public static partial class RTTables
                     {
                         var val = AssertionsNodeAnnotations.Evaluation.Get(cell);
                         if (Specifications.IsKindLike(cm, val) != 0) EmitArrays.NumericEntry(cm, 0);
-                        else if (val is null) InternalErrorException.Raise("Valueless cell");
+                        else if (val is null) InternalErrorException.Raise("Valueless cell", "inform7/runtime-module/Chapter 5/Tables.w", 242);
                         else CompileValues.ToArrayEntryOfKind(cm, val, K);
                     }
                 }
@@ -317,7 +317,7 @@ public static partial class RTTables
 
     public static void Defines(CompilerModule cm, Table? t, Kind? K)
     {
-        if (K is null) InternalErrorException.Raise("no such kind");
+        if (K is null) InternalErrorException.Raise("no such kind", "inform7/runtime-module/Chapter 5/Tables.w", 401);
         K!.Construct!.NamedValuesCreatedWithTable = t;
     }
 }
