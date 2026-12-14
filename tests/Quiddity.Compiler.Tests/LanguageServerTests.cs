@@ -367,6 +367,40 @@ public sealed class LanguageServerTests : IDisposable
     }
 
     [Fact]
+    public void WritesTheIndexForABrowser()
+    {
+        Server.ResourcesDirectory = Path.Combine(Staging.RepositoryRoot, "upstream", "resources");
+        var manuals = Quiddity.InbuildTool.BrowserIndex.ManualsFolder;
+        Quiddity.InbuildTool.BrowserIndex.ManualsFolder = Path.Combine(directory, "Browser Manuals");
+        var project = Path.GetFullPath(MakeProject(Fixed));
+        var uri = new Uri(project).AbsoluteUri;
+        try
+        {
+            Shared(() =>
+            {
+                using var client = Client.Initialized();
+                // Not yet built, so there is no Index to copy
+                Assert.Equal(-32603, (int)client.RequestError("quiddity/browserIndex", new JsonObject { ["uri"] = uri })["code"]!);
+
+                var built = client.Request("quiddity/build", new JsonObject { ["uri"] = uri })!;
+                Assert.True((bool)built["succeeded"]!, (string?)built["output"]);
+                var result = client.Request("quiddity/browserIndex", new JsonObject { ["uri"] = uri })!;
+                var copy = Path.Combine(Path.ChangeExtension(project, ".materials"), "Browser Index");
+                Assert.Equal(Path.Combine(copy, "index.html"), (string?)result["page"]);
+                var kinds = File.ReadAllText(Path.Combine(copy, "Kinds.html"));
+                Assert.DoesNotContain("inform:/", kinds, StringComparison.Ordinal);
+                Assert.Contains("Source/story.ni.html#line", kinds, StringComparison.Ordinal);
+                Assert.Contains(new Uri(Path.Combine(directory, "Browser Manuals")).AbsoluteUri + "/", kinds, StringComparison.Ordinal);
+                client.ShutDown();
+            });
+        }
+        finally
+        {
+            Quiddity.InbuildTool.BrowserIndex.ManualsFolder = manuals;
+        }
+    }
+
+    [Fact]
     public void MakesTheManualsOnce()
     {
         Server.ResourcesDirectory = Path.Combine(Staging.RepositoryRoot, "upstream", "resources");

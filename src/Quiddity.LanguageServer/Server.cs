@@ -143,6 +143,9 @@ internal sealed partial class Server
                 case "quiddity/extension":
                     StartExtensionChange(id, parameters);
                     return;
+                case "quiddity/browserIndex":
+                    StartBrowserIndex(id, parameters);
+                    return;
                 case "quiddity/extensionTest":
                     StartExtensionTest(id, parameters);
                     return;
@@ -518,6 +521,38 @@ internal sealed partial class Server
                     ["report"] = result.Report,
                     ["output"] = result.Output,
                 });
+            }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                connection.RespondWithError(id, InternalError, e.Message);
+            }
+        }, new CancellationTokenSource());
+    }
+
+    /// <summary>
+    /// <c>quiddity/browserIndex</c>: writes a copy of a built project's Index which any web
+    /// browser can show (see <see cref="CompilationContext.WriteBrowserIndex"/>), making the
+    /// manuals for browsers first if they have not been, from the sources beside the server.
+    /// Its params are <c>uri</c>, the project or a file of it. The result is <c>page</c>, the
+    /// path of the copy's front page. A copy waits for the project's builds, and they for it.
+    /// </summary>
+    private void StartBrowserIndex(JsonNode? id, JsonObject? parameters)
+    {
+        if (ProjectNamed(id, parameters) is not { } project) return;
+        var target = new Target(project, project, null);
+        Schedule(target, TimeSpan.Zero, token =>
+        {
+            try
+            {
+                if (token.IsCancellationRequested)
+                {
+                    connection.RespondWithError(id, RequestCancelled, "The server is shutting down.");
+                    return;
+                }
+                var context = new CompilationContext(OptionsFor(target) with { WorkingDirectory = Path.GetDirectoryName(project) });
+                var page = context.WriteBrowserIndex(project, ResourcesDirectory);
+                Log(4, $"Wrote the Index for browsers of {project}");
+                connection.Respond(id, new JsonObject { ["page"] = page });
             }
             catch (Exception e) when (e is not OutOfMemoryException)
             {

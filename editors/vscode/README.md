@@ -62,6 +62,8 @@ The story's format, and whether its random numbers are made predictable for test
 
 **Quiddity: Open Index** (the tree beside it) shows the Index of the project, as written by its last build: Welcome, Contents, Actions, Kinds, Phrasebook, Rules, Scenes and World, under **Go to...**. It is shown again after each build. Its paste buttons paste into your source, its links to a line of the source open the source there, its "?" links open the manuals at the section they name, and its links to an extension open that extension's documentation.
 
+**Quiddity: Open Index in Browser** (in the Index's title bar) opens a copy of the Index in your web browser instead, with its pictures, its links to the source (each source file shown by line) and to the manuals, and paste buttons that copy their text. The language server writes the copy into the project's `.materials/Browser Index` folder; the first time, it also makes a copy of the manuals for browsers, which takes a few seconds more.
+
 ## Extensions
 
 **Quiddity: Open Extensions** (the puzzle piece beside the Index) shows a project's extensions as the Inform apps do: those installed in its `.materials` folder and those built into Inform, which ones it uses, and each one's documentation, as written by its last build. Its buttons work as in the apps: **uninstall** removes an extension from the project, **modernise** converts an `.i7x` file to the newer `.i7xd` folder format, and **paste** pastes the sentence that includes it into your source.
