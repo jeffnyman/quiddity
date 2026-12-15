@@ -1,0 +1,204 @@
+# Using Quiddity
+
+There are a few ways in, depending on what you want to do:
+
+- [Cosm](#cosm), if you want an IDE for writing stories.
+- [The command line](#the-command-line), if you want to build stories from a terminal or a script.
+- [The library](#within-a-program), if you want to compile or play stories from your own .NET code.
+- [The language server](#in-an-editor), if you want Inform 7 in an editor.
+
+They all run the same port of the compiler, so they all make the same stories. First, though, a word about what you download.
+
+## Unsigned Downloads
+
+None of Quiddity's programs are signed yet, so the first time you run one, your system may hold it back.
+
+- **Windows** may stop Cosm's installer with "Windows protected your PC." Choose **More info**, then **Run anyway**. Your browser might also hold the download, as one that isn't often downloaded; keep it from the browser's list of downloads. For the tools, run `Get-ChildItem -Recurse | Unblock-File` in PowerShell in the unpacked folder.
+- **macOS** won't open Cosm at first, saying that Apple couldn't check it. Try opening it once, then go to System Settings > Privacy & Security, where Cosm is listed with **Open Anyway**. Choose that and confirm. (On macOS 14 and earlier, Control-click the app and choose Open instead.) For the tools, run `xattr -dr com.apple.quarantine .` in the unpacked folder, which you can also do for the app: `xattr -dr com.apple.quarantine /Applications/Cosm.app`.
+- **Linux** doesn't hold anything back.
+
+If you install the tools with Homebrew instead, none of this applies: Homebrew builds them on your machine.
+
+## Cosm
+
+Each [release](https://github.com/jeffnyman/quiddity/releases) has Cosm for each system, with Inform's resources and manuals included:
+
+- **Windows:** `cosm-<version>-setup.exe` installs it just for you, with no administrator rights needed, and puts it in the Start menu. To uninstall it, use Settings > Apps.
+- **macOS** (Apple silicon): `cosm-<version>-osx-arm64.dmg` holds `Cosm.app`. Drag it to Applications.
+- **Linux:** on Debian, Ubuntu, and the distributions built on them, `sudo apt install ./cosm_<version>_<arch>.deb` installs it along with what it needs (WebKitGTK, GTK and GStreamer) and adds it to your desktop's menus. For other distributions, `cosm-<version>-linux-<arch>.tar.gz` has the same program, with a README that lists what to install.
+
+You can also run it from a clone of this repository:
+
+```sh
+dotnet run --project src/Quiddity.Cosm -- path/to/Story.inform
+```
+
+## The Command Line
+
+Each of upstream's tools has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take the same command-line options as upstream's. The one you'll usually want is `quiddity-inbuild`, which runs the whole chain, from source text to story file or release, calling the other tools within its own process.
+
+The releases have `quiddity-inbuild` (and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS (Apple silicon). Each is a native program with Inform's resources and compiled kits beside it, so you just unpack it and run it. `tools/package.sh` makes the same thing for whatever platform you run it on. On a Mac or on Linux, Homebrew can install them instead, and keep them up to date with `brew upgrade`:
+
+```sh
+brew install jeffnyman/tap/quiddity
+```
+
+### Trying It Out
+
+If you'd rather build the tools yourself, you'll need the .NET 10 SDK. From the root of this repository:
+
+```sh
+dotnet build -c Release
+```
+
+That puts `quiddity-inbuild` in `src/Quiddity.InbuildTool/bin/Release/net10.0`, with a copy of Inform's built-in resources (the Standard Rules, the kits, the templates and so on) beside it, so you can run it from any directory. It helps to give it a short name. In Bash:
+
+```sh
+QI=$PWD/src/Quiddity.InbuildTool/bin/Release/net10.0/quiddity-inbuild
+```
+
+Or in PowerShell:
+
+```powershell
+$QI = "$PWD\src\Quiddity.InbuildTool\bin\Release\net10.0\quiddity-inbuild.exe"
+```
+
+The commands below are written for Bash; in PowerShell, write `& $QI` where they have `$QI`.
+
+In a directory of your choice, create a project:
+
+```sh
+$QI -create Hello.inform
+```
+
+That makes the project folder `Hello.inform`, just as the Inform app would, with its source text in `Hello.inform/Source/story.ni` and its IFID (the story's unique identifier) in `Hello.inform/uuid.txt`. You can edit the source text in any text editor. For example:
+
+```text
+"Hello" by "A. Writer"
+
+The Garden is a room. "A small walled garden, overgrown with roses."
+
+A sundial is in the Garden. The description of the sundial is "It reads: 'I count only the sunny hours.'"
+
+Release along with an interpreter.
+```
+
+Then build it:
+
+```sh
+$QI -build -project Hello.inform
+```
+
+This compiles the source text to Inform 6 (`Hello.inform/Build/auto.inf`), and that to a Glulx story file, `Hello.inform/Build/output.ulx`, which any Glulx interpreter (such as Lectrote, Gargoyle or glulxe) can play. Add `-format=Inform6/16` if you want a Z-machine story file (`output.z8`) instead. If the source text has problems, they're reported in the output and in `Hello.inform/Build/Problems.html`. The first build also compiles the kits, but only that once.
+
+To release it, as the Inform app's Release button does:
+
+```sh
+$QI -release -build -project Hello.inform
+```
+
+That also packages a Blorb file and releases whatever the source asks for into `Hello.materials/Release`. Here that's `Hello.gblorb` and, because of "Release along with an interpreter," a web page, `play.html`, that plays the story in a browser.
+
+### The Index in a Browser
+
+The compiler writes a project's Index for the Inform apps, so if you open it in an ordinary web browser, its pictures are missing and its links to the source and the manuals go nowhere. Quiddity can make a copy that works anywhere:
+
+```sh
+$QI -build -project Hello.inform -browser-index
+```
+
+This writes the copy into `Hello.materials/Browser Index`; open its `index.html`. In the copy, a link to the source shows that line of it, a link to the manuals opens them, and a paste button copies its text so you can paste it into your source. The manuals for browsers are made the first time they're needed, and then kept for every project. If you leave out `-build`, `-browser-index` copies the Index from the last build.
+
+As with upstream's tools, `-internal` names other resources to use, and a directory holding `inform7/Internal` is used if you run from it.
+
+## Within a Program
+
+The NuGet package [Quiddity](https://www.nuget.org/packages/Quiddity) (`src/Quiddity.Embedding`) runs the same toolchain from .NET code, the way a language server or a game engine might, without starting a process:
+
+```sh
+dotnet add package Quiddity
+```
+
+### Compiling and Building
+
+```csharp
+using Quiddity;
+
+var context = new CompilationContext(new CompilationOptions { Format = StoryFormat.Glulx });
+
+var compiled = context.Compile(Story.FromSource("The Lab is a room."));
+Console.Write(compiled.Output);       // progress, and any problems, as the tool prints them
+var inform6 = compiled.InformSix;     // the generated Inform 6, if translation succeeded
+
+var built = context.Build(Story.FromProject("Hello.inform"));
+if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
+```
+
+A story is either a project on disk or source text by itself. Each problem in the source text also comes back as a record, with the places in the source it refers to:
+
+```csharp
+foreach (var problem in compiled.Problems)
+    Console.WriteLine(problem);   // Source/story.ni:1: problem PM_KindsIncompatible: You wrote ...
+```
+
+`Compile` and `Build` also take an `IProgress<CompilationProgress>`, which is told the percentage and stage as upstream's progress bar shows them, and a `CancellationToken`. A few other things worth knowing:
+
+- **The Index.** The results carry the story's Index: its HTML pages and `Headings.xml`, by path. Turning off `CompilationOptions.Index` makes compiling a bit quicker. `WriteBrowserIndex` writes the copy of the Index for browsers described above.
+- **The Index as data.** `IndexData` gives the same information as records: the story's kinds, instances, actions, rules, phrases, scenes, tables, variables, properties, relations and lexicon, each with the file and line where it was made. This is what the language server's go to definition, hover and completion are built on. It's experimental for now, so using it gives the warning `QUIDDITY001`.
+- **Extensions.** `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions the way the Inform apps do: first reporting what they'd do, and then, once confirmed, doing it.
+- **Resources.** The package brings Inform's resources, with the kits compiled for both virtual machines, and copies them beside your program as `Internal` when it's built or published. `CompilationOptions.InternalDirectory` can name a different copy. (A project inside this repository gets the resources by setting the MSBuild property `QuiddityInstallsResources` to `true`, as `quiddity-inbuild` does.)
+- **Threads.** A context can be used from several threads at once, and each run can have its own `WorkingDirectory`.
+- **Speed.** A program that compiles again and again, like an editor, compiles about a fifth quicker with server garbage collection (`<ServerGarbageCollection>true</ServerGarbageCollection>` in its project file).
+
+### Playing
+
+You can play a story file with Ephemeris, Quiddity's interpreter, the way an IDE's play pane or Skein would. A `PlaySession` runs the story on its own thread until it waits for input, ends, or runs past an instruction budget. Each pause carries what the story did as records (text printed with its style, windows arranged, the status line drawn into a grid), in one window model for both virtual machines, along with the input it's waiting for:
+
+```csharp
+var z = new CompilationContext(new CompilationOptions { Format = StoryFormat.ZMachine })
+    .Build(Story.FromProject("Hello.inform"));
+
+using var session = PlaySession.Open(z, new PlayOptions { RandomSeed = 1 });
+var pause = await session.RunAsync();
+Console.Write(pause.MainWindowText());   // the opening text, ending with the prompt
+
+session.SendLine("take beaker");
+pause = await session.RunAsync();        // "take beaker\nTaken.\n\n>"
+
+var turns = await PlaySession.ReplayAsync(z.StoryFile!, ["take beaker", "inventory"]);   // as a Skein replays
+
+var snapshot = session.Snapshot();                       // where the story waits now
+using var branch = await PlaySession.RestoreAsync(snapshot);   // a new session there
+```
+
+Some details:
+
+- **What plays.** Glulx and Z-machine stories, and their Blorbs. `OpenFile` plays a story that was built in a project but not released, with the pictures and sounds its `manifest.plist` lists, as the Inform apps do. `GetResource` gives you each picture or sound to show or play.
+- **Glk.** A Glulx story gets Glk's whole window model (buffer, grid, graphics and blank windows). Timers, hyperlinks, clicks, pictures and sounds come to you as events, and you answer them (`SendTimer`, `SendHyperlink`, `SendClick`, `SendSoundEnded` and so on). Answering input the story didn't ask for throws.
+- **Stopping.** `RunAsync` takes a `CancellationToken`, and disposing of the session stops the story.
+- **Snapshots.** A snapshot of a session that's waiting for input can be restored to a new, independent session at the same point, the way a Skein returns to a point in a thread of commands. It's restored by replaying the story's input from the start, which works because a session's random numbers are always seeded.
+
+`tools/pack-nuget.sh` makes the package, and `tools/test-nuget.sh` tests it the way a program using it would. The release workflow does both, and publishes the package to nuget.org on a version tag.
+
+## In an Editor
+
+`quiddity-lsp` is Quiddity's language server. It comes with `quiddity-inbuild` in each release (and with Homebrew). An editor that speaks the Language Server Protocol runs it and talks to it over its standard input and output. The VS Code extension, [Quiddity for Visual Studio Code](editors/vscode), is the easiest way to use it, but nothing about it is tied to VS Code. It works in Neovim, for example.
+
+Here's what it gives any editor:
+
+- **Problems as diagnostics.** The compiler's problems and warnings are marked on the lines they refer to, with their codes (such as `PM_KindsIncompatible`), the whole message, and the other places it names. A story in a project (an `.inform` folder) is compiled when you open it and each time you save a file of the project, in the project itself, just as the Inform apps compile it. That also keeps the project's Index up to date. A story by itself (a `.ni` file that's in no project) is compiled from the text in the editor, saved or not, a moment after each change.
+- **An outline.** The volumes, books, parts, chapters and sections of a story or an extension, nested, and found the way the compiler finds headings, with the tables, phrases and rules under each. It works even on source text that doesn't compile yet.
+- **Go to definition and hover.** These come from the story's Index, as of its last compilation that succeeded. Inform's names are often several words long, so the server looks for the longest name around the cursor (a kind, a thing, an action, a named rule, a scene, a table, a variable, a relation, an adjective, and so on). Go to definition takes you to where it was made, and hovering shows what it is ("a beaker, in the Lab") and where. A phrase you've written is found by its fixed words: `polish the red beaker carefully` goes to `To polish (item - a thing) carefully:`. One limit is worth being clear about: these are definitions, not references. The text is matched with the names, so nothing knows that a particular "it" means the beaker. Things made by Inform's own extensions are described, but have nowhere to go.
+- **Completion.** The names in the story's Index that begin with the words you've typed, completing all of them: `the red b` offers `red beaker`. Phrases, both Inform's own and yours, are offered as snippets with their values to fill in: `pol` offers `polish (thing)`, which puts in `polish thing` with `thing` ready to type over. Nothing is offered inside quoted text.
+
+Beyond the standard protocol, it has requests of its own, which the VS Code extension uses for everything an IDE does:
+
+- **Building.** `quiddity/build` builds or releases a project as `quiddity-inbuild -build` does, in the format and with the testing settings of its `Settings.plist`, sending its progress as it goes. It can be cancelled.
+- **Extensions.** `quiddity/extension` installs an extension into a project, or uninstalls or modernises one there, as the Inform apps do: first reporting, as an HTML page, what it would do, and then, once confirmed, doing it.
+- **Playing.** `quiddity/play/open`, `quiddity/play/send` and `quiddity/play/close` play a story file with Ephemeris a turn at a time, giving what the story did (its windows, text and the input it's waiting for) as the events of a `PlaySession`, in JSON. `quiddity/play/resource` gives a picture or sound the events name, and `quiddity/play/send` also passes on clicks, changes of the screen's size, and the ends of sounds and changes of volume the story asked to hear about.
+- **Replaying.** `quiddity/replay` plays a thread of commands from the start of a story, with its clock and random numbers fixed, giving what it printed after each, the way a Skein replays a thread. `quiddity/play/open` can also play a thread before play goes on.
+- **Testing.** `quiddity/test` builds a project with predictable random numbers and plays its `Test ... with` scripts, as `test NAME`, giving what the story printed in reply to each.
+- **The Index in a browser.** `quiddity/browserIndex` writes the copy of a project's Index for browsers.
+- **The manuals.** `quiddity/documentation` makes *Writing with Inform* and *The Recipe Book* as HTML pages, as the Inform apps show them, from the manuals' sources installed beside the server, once, into a folder the editor names.
+
+The editor can pass initialization options: `format` (`glulx`, the default, or `zmachine`), `internalDirectory` and `externalDirectory`.
