@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 
 namespace Quiddity.LanguageServer;
 
-/// <summary>Go to definition and hover, from the Index as data of each story's last compilation which made one.</summary>
+/// <summary>Go to definition, hover and completion, from the Index as data of each story's last compilation which made one.</summary>
 internal sealed partial class Server
 {
     private readonly Dictionary<string, Definitions> definitions = new(Places.PathComparer);
@@ -48,6 +48,59 @@ internal sealed partial class Server
         if (line < 0 || line >= lines.Length) return ([], target, line);
         return (known.At(lines[line], character), target, line);
     }
+
+    /// <summary>
+    /// <c>textDocument/completion</c>: the names and phrases which begin with the words typed
+    /// before a position, each replacing those words; phrases as snippets, their values to
+    /// be filled in.
+    /// </summary>
+    private JsonNode? Completions(JsonObject? parameters)
+    {
+        var uri = (string?)parameters?["textDocument"]?["uri"] ?? throw new InvalidDataException("No uri.");
+        var line = (int?)parameters?["position"]?["line"] ?? throw new InvalidDataException("No position.");
+        var character = (int?)parameters?["position"]?["character"] ?? 0;
+        Document document;
+        lock (gate)
+            document = documents.TryGetValue(uri, out var open) ? open
+                : new Document(uri, Places.PathOf(uri), Places.PathOf(uri) is { } p && File.Exists(p) ? File.ReadAllText(p) : "");
+        var items = new JsonArray();
+        var lines = Outline.Lines(document.Text);
+        if (TargetOf(document) is { } target && DefinitionsOf(target) is { } known && line >= 0 && line < lines.Length)
+            foreach (var c in known.Complete(lines[line], character))
+            {
+                var item = new JsonObject
+                {
+                    ["label"] = c.Label,
+                    ["kind"] = KindOf(c.Item),
+                    ["detail"] = Definitions.Describe(c.Item),
+                    ["filterText"] = c.Label,
+                    ["textEdit"] = new JsonObject
+                    {
+                        ["range"] = Range(line, c.Start, line, Math.Min(character, lines[line].Length)),
+                        ["newText"] = c.Text,
+                    },
+                };
+                if (c.IsSnippet) item["insertTextFormat"] = 2;
+                items.Add((JsonNode)item);
+            }
+        return new JsonObject { ["isIncomplete"] = false, ["items"] = items };
+    }
+
+    /// <summary>The protocol's completion item kind which editors show for an item: a class for a kind, a function for a phrase, and so on.</summary>
+    private static int KindOf(IIndexedItem item) => item switch
+    {
+        IndexedKind => 7,
+        IndexedInstance => 12,
+        IndexedAction or IndexedRule or IndexedRulebook or IndexedSceneEnd => 23,
+        IndexedPhrase => 3,
+        IndexedScene => 12,
+        IndexedTable => 22,
+        IndexedVariable => 6,
+        IndexedProperty => 10,
+        IndexedRelation => 8,
+        IndexedTerm { PartOfSpeech: "verb" or "meaningless verb" } => 24,
+        _ => 1,
+    };
 
     /// <summary><c>textDocument/definition</c>: where what is named at a position was made.</summary>
     private JsonNode? Definition(JsonObject? parameters)

@@ -10,7 +10,7 @@ namespace Quiddity.LanguageServer;
 /// Quiddity's language server: Inform 7 for an editor which speaks the Language Server
 /// Protocol. It reports the compiler's problems as diagnostics and a source text's headings
 /// as its outline, and from the index of the last compilation, which says what is defined
-/// where, it offers go to definition and hover.
+/// where, it offers go to definition, hover and completion.
 /// <para>
 /// A story in a project (an <c>.inform</c> folder) is compiled when its source is opened and
 /// whenever a file of the project is saved, in the project itself, as the Inform apps compile
@@ -141,6 +141,9 @@ internal sealed partial class Server
                 case "textDocument/hover":
                     connection.Respond(id, Hover(parameters));
                     return;
+                case "textDocument/completion":
+                    connection.Respond(id, Completions(parameters));
+                    return;
                 case "quiddity/build":
                     StartBuild(id, parameters);
                     return;
@@ -228,6 +231,7 @@ internal sealed partial class Server
             ["documentSymbolProvider"] = true,
             ["definitionProvider"] = true,
             ["hoverProvider"] = true,
+            ["completionProvider"] = new JsonObject(),
         },
         ["serverInfo"] = new JsonObject { ["name"] = "quiddity-lsp", ["version"] = Version },
     };
