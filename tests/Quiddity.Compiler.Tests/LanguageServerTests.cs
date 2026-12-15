@@ -36,10 +36,12 @@ public sealed class LanguageServerTests : IDisposable
         var result = client.Request("initialize", new JsonObject { ["capabilities"] = new JsonObject() });
         Assert.Equal(1, (int)result!["capabilities"]!["textDocumentSync"]!["change"]!);
         Assert.True((bool)result["capabilities"]!["documentSymbolProvider"]!);
+        Assert.True((bool)result["capabilities"]!["definitionProvider"]!);
+        Assert.True((bool)result["capabilities"]!["hoverProvider"]!);
         Assert.Equal("quiddity-lsp", (string?)result["serverInfo"]!["name"]);
         client.Notify("initialized", new JsonObject());
 
-        var error = client.RequestError("textDocument/hover", new JsonObject());
+        var error = client.RequestError("textDocument/completion", new JsonObject());
         Assert.Equal(-32601, (int)error["code"]!);
 
         Assert.Null(client.Request("shutdown", null));
