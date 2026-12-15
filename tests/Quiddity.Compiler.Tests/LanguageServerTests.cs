@@ -41,7 +41,8 @@ public sealed class LanguageServerTests : IDisposable
         Assert.Equal("quiddity-lsp", (string?)result["serverInfo"]!["name"]);
         client.Notify("initialized", new JsonObject());
 
-        var error = client.RequestError("textDocument/completion", new JsonObject());
+        Assert.NotNull(result["capabilities"]!["completionProvider"]);
+        var error = client.RequestError("textDocument/signatureHelp", new JsonObject());
         Assert.Equal(-32601, (int)error["code"]!);
 
         Assert.Null(client.Request("shutdown", null));
@@ -566,6 +567,42 @@ public sealed class LanguageServerTests : IDisposable
     }
 
     [Fact]
+    public void CompletesNamesAndPhrasesFromTheWordsTyped()
+    {
+        static IndexedPlace At(int line) => new("/story.ni", line);
+        var index = new StoryIndex(1,
+            Kinds: [new IndexedKind("beaker", "beakers", "container", At(4))],
+            Instances: [new IndexedInstance("red beaker", "beaker", "Lab", At(5)), new IndexedInstance("Lab", "room", null, At(3))],
+            Actions: [], Rulebooks: [], Rules: [],
+            Phrases:
+            [
+                new IndexedPhrase("polish (thing) carefully", null, At(9)),
+                new IndexedPhrase("shine of (thing) ... number", null, At(12)),
+                new IndexedPhrase("(number) + (number) ... number", null, null),
+                new IndexedPhrase("say \"[number in words]\"", null, null),
+                new IndexedPhrase("now (condition)", null, null),
+            ],
+            Scenes: [], Tables: [], Variables: [], Properties: [], Relations: [],
+            Lexicon: [new IndexedTerm("red beaker", "object", At(5))]);
+        var definitions = new Definitions(index);
+
+        string[] Offered(string line) => [.. definitions.Complete(line, line.Length)
+            .Select(c => $"{c.Label}={c.Text}@{c.Start}{(c.IsSnippet ? " snippet" : "")}").Order(StringComparer.Ordinal)];
+
+        // A name of several words, from the words typed so far, replacing them all
+        Assert.Equal(["red beaker=red beaker@9"], Offered("Take the red b"));
+        Assert.Equal(["red beaker=red beaker@9"], Offered("Take the r"));
+        Assert.Equal(["beaker=beaker@9"], Offered("Take the be"));
+        // Phrases as snippets, but not those beginning with a value or quoted text
+        Assert.Equal(["polish (thing) carefully=polish ${1:thing} carefully@1 snippet"], Offered("\tpol"));
+        Assert.Equal(["shine of (thing) ... number=shine of ${1:thing}@13 snippet"], Offered("let N be the sh"));
+        Assert.Equal(["now (condition)=now ${1:condition}@1 snippet"], Offered("\tno"));
+        // Nothing in quoted text, or before any word is begun
+        Assert.Empty(Offered("say \"The red b"));
+        Assert.Empty(Offered("Take the "));
+    }
+
+    [Fact]
     public void GoesToDefinitionsAndDescribesThemOnHover()
     {
         const string source = "\"Lab\" by \"Tester\"\n\nThe Lab is a room.\nA beaker is a kind of container.\n" +
@@ -595,6 +632,16 @@ public sealed class LanguageServerTests : IDisposable
             var hover = client.Request("textDocument/hover", Position(9, 25))!;
             Assert.Equal("**red beaker**: a beaker, in Lab\n\nMade in story.ni, line 5.", (string?)hover["contents"]!["value"]);
             Assert.Equal(Range(9, 22, 9, 32), hover["range"]!.ToJsonString());
+            // Completion, from the words typed before the position: "the r" in the rule's preamble
+            var completions = client.Request("textDocument/completion", Position(9, 23))!["items"]!.AsArray();
+            var red = Assert.Single(completions, c => (string?)c!["label"] == "red beaker")!;
+            Assert.Equal("a beaker, in Lab", (string?)red["detail"]);
+            Assert.Equal(Range(9, 22, 9, 23), red["textEdit"]!["range"]!.ToJsonString());
+            completions = client.Request("textDocument/completion", Position(10, 3))!["items"]!.AsArray();
+            var polish = Assert.Single(completions, c => (string?)c!["label"] == "polish (thing)")!;
+            Assert.Equal("polish ${1:thing}", (string?)polish["textEdit"]!["newText"]);
+            Assert.Equal(2, (int)polish["insertTextFormat"]!);
+
             hover = client.Request("textDocument/hover", Position(9, 11))!;
             Assert.Equal("**taking**: an action\n\nMade by Inform's own extensions.", (string?)hover["contents"]!["value"]);
             // Nowhere to go for what Inform's own extensions made, and nothing named in a quotation

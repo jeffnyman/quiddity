@@ -9,6 +9,12 @@ namespace Quiddity.LanguageServer;
 internal sealed record Found(IIndexedItem Item, int Start, int End);
 
 /// <summary>
+/// Something which might be written, for completion: its label, the text (or snippet) put
+/// in, and where in the line the words it replaces begin.
+/// </summary>
+internal sealed record Completion(IIndexedItem Item, string Label, string Text, bool IsSnippet, int Start);
+
+/// <summary>
 /// What the words of the source text name, from the Index as data: for go to definition
 /// and hover. Inform's names are several words long ("the old oak tree"), so a name is
 /// found as the longest run of words around a place in a line which names something, not
@@ -73,6 +79,84 @@ internal sealed partial class Definitions
                         found.Add(new Found(phrase, m.Index, m.Index + m.Length));
         return found;
     }
+
+    /// <summary>
+    /// What might be written at a character of a line, for completion: each name (and each
+    /// phrase, as a snippet with its values to fill in) whose start is the words typed just
+    /// before it, with where those words begin, which the completion replaces. Nothing
+    /// inside quoted text, or where no word is begun.
+    /// </summary>
+    public IReadOnlyList<Completion> Complete(string line, int character)
+    {
+        character = Math.Clamp(character, 0, line.Length);
+        var before = line[..character];
+        if (before.Count(c => c == '"') % 2 == 1) return [];
+        var words = WordPattern().Matches(before).ToList();
+        if (words.Count == 0 || words[^1].Index + words[^1].Length != character) return [];
+
+        // The runs of words typed before the cursor, longest first: "the red b", "red b", "b"
+        var runs = new List<(string Typed, int Start)>();
+        for (var first = Math.Max(0, words.Count - LongestName); first < words.Count; first++)
+        {
+            var between = line[words[first].Index..character];
+            if (between.Contains('"') || between.Contains('[')) continue;
+            runs.Add((string.Join(' ', words.Skip(first).Select(w => w.Value.ToLowerInvariant())), words[first].Index));
+        }
+
+        // The longest run which begins some name or phrase is the one completed
+        var offered = new List<Completion>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (typed, start) in runs)
+        {
+            foreach (var (key, items) in named)
+                if (key.StartsWith(typed, StringComparison.Ordinal) && seen.Add(items[0].Name!))
+                    offered.Add(new Completion(items[0], items[0].Name!, items[0].Name!, false, start));
+            foreach (var phrase in Index.Phrases)
+            {
+                if (phrase.Name.Contains('"') || phrase.Name.Contains('[') || SnippetOf(phrase.Name) is not { } snippet) continue;
+                if (Key(LeadingWords(phrase.Name)) is { Length: > 0 } key && key.StartsWith(typed, StringComparison.Ordinal) &&
+                    seen.Add("phrase: " + phrase.Name))
+                    offered.Add(new Completion(phrase, phrase.Name, snippet, true, start));
+            }
+            if (offered.Count > 0) break;
+        }
+        return offered;
+    }
+
+    /// <summary>The words a phrase begins with, before its first value: "polish" of "polish (thing) carefully".</summary>
+    private static string LeadingWords(string phrase)
+    {
+        var cut = phrase.IndexOfAny(['(', '/']);
+        return cut < 0 ? phrase : phrase[..cut];
+    }
+
+    /// <summary>
+    /// A phrase as a snippet: its words, the first of any alternatives, and each value a
+    /// placeholder named by what it is ("polish ${1:thing} carefully"); without what it
+    /// decides. Null if it begins with a value.
+    /// </summary>
+    private static string? SnippetOf(string phrase)
+    {
+        var decides = phrase.IndexOf(" ... ", StringComparison.Ordinal);
+        if (decides >= 0) phrase = phrase[..decides];
+        var parts = new List<string>();
+        var n = 0;
+        foreach (Match token in PhraseToken().Matches(phrase))
+        {
+            if (token.Value.StartsWith('('))
+            {
+                if (parts.Count == 0) return null;
+                parts.Add("${" + ++n + ":" + SnippetText(token.Value[1..^1].Trim()) + "}");
+            }
+            else parts.Add(SnippetText(token.Value.Split('/')[0]));
+        }
+        return parts.Count == 0 ? null : string.Join(' ', parts);
+    }
+
+    /// <summary>Text for a snippet, with the characters it would read as markup escaped.</summary>
+    private static string SnippetText(string text) =>
+        text.Replace("\\", "\\\\", StringComparison.Ordinal).Replace("$", "\\$", StringComparison.Ordinal)
+            .Replace("}", "\\}", StringComparison.Ordinal);
 
     /// <summary>A name as it is looked for: its words, in lower case, one space apart.</summary>
     private static string Key(string name) =>
