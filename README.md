@@ -52,29 +52,27 @@ Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7. It's an Avalonia 
 
 It's still a prototype. It's been checked on Windows and Linux, but not yet on a Mac. [docs/cosm/design.md](docs/cosm/design.md) describes how it's put together.
 
-Click a picture to see it full size.
-
 <table>
   <tr>
     <td width="50%" valign="top"><a href="assets/screenshots/cosm-overview.png"><img src="assets/screenshots/thumbs/cosm-overview.png" alt="The source, with a heading kept in a file of its own, the project's extensions, and a build's Results"></a><br>The source, with a heading kept in a file of its own, the project's extensions, and a build's Results</td>
     <td width="50%" valign="top"><a href="assets/screenshots/cosm-story.png"><img src="assets/screenshots/thumbs/cosm-story.png" alt="Playing the story, pictures and all, in the Story tab"></a><br>Playing the story, pictures and all, in the Story tab</td>
   </tr>
+</table>
+
+[SCREENSHOTS.md](SCREENSHOTS.md) has more: the Skein, the Transcript, tests, extensions, the Index, the manuals, and another layout.
+
+## In VS Code
+
+The [VS Code extension](editors/vscode) covers much of the same ground from inside VS Code, with the language server adding the compiler's problems as you write, go to definition, hover, and completion.
+
+<table>
   <tr>
-    <td width="50%" valign="top"><a href="assets/screenshots/cosm-skein.png"><img src="assets/screenshots/thumbs/cosm-skein.png" alt="The Skein: every thread played, colored by whether it does as blessed"></a><br>The Skein: every thread played, colored by whether it does as blessed</td>
-    <td width="50%" valign="top"><a href="assets/screenshots/cosm-transcript.png"><img src="assets/screenshots/thumbs/cosm-transcript.png" alt="The Transcript: what the story says now beside what was blessed, the changed words marked"></a><br>The Transcript: what the story says now beside what was blessed, the changed words marked</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="assets/screenshots/cosm-tests.png"><img src="assets/screenshots/thumbs/cosm-tests.png" alt="Tests: each Test ... with script run and compared with what is expected"></a><br>Tests: each <code>Test ... with</code> script run and compared with what is expected</td>
-    <td width="50%" valign="top"><a href="assets/screenshots/cosm-extensions.png"><img src="assets/screenshots/thumbs/cosm-extensions.png" alt="Extensions: the project's and Inform's own, a built-in one open read only, and the extension pages"></a><br>Extensions: the project's and Inform's own, a built-in one open read only, and the extension pages</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="assets/screenshots/cosm-index.png"><img src="assets/screenshots/thumbs/cosm-index.png" alt="The Index, as the compiler writes it"></a><br>The Index, as the compiler writes it</td>
-    <td width="50%" valign="top"><a href="assets/screenshots/cosm-documentation.png"><img src="assets/screenshots/thumbs/cosm-documentation.png" alt="The manuals, Writing with Inform and The Recipe Book"></a><br>The manuals, <i>Writing with Inform</i> and <i>The Recipe Book</i></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="assets/screenshots/cosm-layout.png"><img src="assets/screenshots/thumbs/cosm-layout.png" alt="Another layout: the source list on the right, the editor above the pages"></a><br>Another layout: the source list on the right, the editor above the pages</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/vscode-overview.png"><img src="assets/screenshots/thumbs/vscode-overview.png" alt="The source with its outline, and the Index beside it"></a><br>The source with its outline, and the Index beside it</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/vscode-hover.png"><img src="assets/screenshots/thumbs/vscode-hover.png" alt="Hovering over a name says what it is and where it was made"></a><br>Hovering over a name says what it is and where it was made</td>
   </tr>
 </table>
+
+[SCREENSHOTS.md](SCREENSHOTS.md#in-vs-code) has the rest: completion, problems, playing, the Skein, tests, the manuals and extensions.
 
 ## Building from Source
 
