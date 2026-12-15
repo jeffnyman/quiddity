@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- The server uses the library's experimental Index as data -->
+    <NoWarn>$(NoWarn);QUIDDITY001</NoWarn>
     <OutputType>Exe</OutputType>
     <AssemblyName>quiddity-lsp</AssemblyName>
     <RootNamespace>Quiddity.LanguageServer</RootNamespace>

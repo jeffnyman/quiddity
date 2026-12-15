@@ -9,7 +9,8 @@ namespace Quiddity.LanguageServer;
 /// <summary>
 /// Quiddity's language server: Inform 7 for an editor which speaks the Language Server
 /// Protocol. It reports the compiler's problems as diagnostics and a source text's headings
-/// as its outline.
+/// as its outline, and from the index of the last compilation, which says what is defined
+/// where, it offers go to definition and hover.
 /// <para>
 /// A story in a project (an <c>.inform</c> folder) is compiled when its source is opened and
 /// whenever a file of the project is saved, in the project itself, as the Inform apps compile
@@ -134,6 +135,12 @@ internal sealed partial class Server
                 case "textDocument/documentSymbol":
                     connection.Respond(id, DocumentSymbols(parameters));
                     return;
+                case "textDocument/definition":
+                    connection.Respond(id, Definition(parameters));
+                    return;
+                case "textDocument/hover":
+                    connection.Respond(id, Hover(parameters));
+                    return;
                 case "quiddity/build":
                     StartBuild(id, parameters);
                     return;
@@ -219,6 +226,8 @@ internal sealed partial class Server
                 ["save"] = new JsonObject { ["includeText"] = false },
             },
             ["documentSymbolProvider"] = true,
+            ["definitionProvider"] = true,
+            ["hoverProvider"] = true,
         },
         ["serverInfo"] = new JsonObject { ["name"] = "quiddity-lsp", ["version"] = Version },
     };
@@ -270,7 +279,10 @@ internal sealed partial class Server
         if (TargetOf(document) is { Project: null } loose)
         {
             lock (gate)
+            {
                 if (compilations.Remove(loose.Key, out var running)) running.Cancel();
+                definitions.Remove(loose.Key);
+            }
             Publish(loose.Key, []);
         }
     }
@@ -361,7 +373,8 @@ internal sealed partial class Server
         var (story, directory) = target.Project is { } project
             ? (Story.FromProject(project), Path.GetDirectoryName(project))
             : (Story.FromSource(TextOf(target.LooseUri!)), Path.GetDirectoryName(target.Key));
-        var context = new CompilationContext(OptionsFor(target) with { Index = false, WorkingDirectory = directory });
+        // With the index, which says what is defined where, for go to definition and hover
+        var context = new CompilationContext(OptionsFor(target) with { WorkingDirectory = directory });
         var clock = Stopwatch.StartNew();
         CompilationResult result;
         try
@@ -378,6 +391,7 @@ internal sealed partial class Server
             return;
         }
         if (cancellationToken.IsCancellationRequested) return;
+        Learn(target, result);
         var diagnostics = Diagnostics(target, result);
         Publish(target.Key, diagnostics);
         var count = result.Problems.Count;
@@ -457,6 +471,7 @@ internal sealed partial class Server
         }));
         var clock = Stopwatch.StartNew();
         var result = new CompilationContext(buildOptions).Build(Story.FromProject(project), progress, cancellationToken);
+        Learn(target, result);
         Publish(target.Key, Diagnostics(target, result));
         var z = buildOptions.Format == StoryFormat.ZMachine;
         Log(4, $"Built {project} in {clock.Elapsed.TotalSeconds:0.0} s: " + (result.Succeeded ? "it succeeded" : "it failed"));
