@@ -14,6 +14,19 @@ Inform 6 code inside Inform 7 source, between `(-` and `-)`, is colored as Infor
 
 The `.i6` and `.i6h` file extensions aren't official. Inform 6 has traditionally used `.inf` and `.h`, but those collide with other languages, so the `i6` versions are here if you want something unambiguous.
 
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="https://github.com/jeffnyman/quiddity/raw/HEAD/assets/screenshots/vscode-overview.png"><img src="https://github.com/jeffnyman/quiddity/raw/HEAD/assets/screenshots/thumbs/vscode-overview.png" alt="The source with its outline, and the Index beside it"></a><br>The source with its outline, and the Index beside it</td>
+    <td width="50%" valign="top"><a href="https://github.com/jeffnyman/quiddity/raw/HEAD/assets/screenshots/vscode-problems.png"><img src="https://github.com/jeffnyman/quiddity/raw/HEAD/assets/screenshots/thumbs/vscode-problems.png" alt="A problem, shown on its sentence as soon as the story is saved"></a><br>A problem, shown on its sentence as soon as the story is saved</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="https://github.com/jeffnyman/quiddity/raw/HEAD/assets/screenshots/vscode-completion.png"><img src="https://github.com/jeffnyman/quiddity/raw/HEAD/assets/screenshots/thumbs/vscode-completion.png" alt="Completion offers the names and phrases the story knows"></a><br>Completion offers the names and phrases the story knows</td>
+    <td width="50%" valign="top"><a href="https://github.com/jeffnyman/quiddity/raw/HEAD/assets/screenshots/vscode-story.png"><img src="https://github.com/jeffnyman/quiddity/raw/HEAD/assets/screenshots/thumbs/vscode-story.png" alt="Playing the story, pictures and all, beside its source"></a><br>Playing the story, pictures and all, beside its source</td>
+  </tr>
+</table>
+
+There are more pictures, of Cosm too, in [SCREENSHOTS.md](https://github.com/jeffnyman/quiddity/blob/HEAD/SCREENSHOTS.md).
+
 ## Getting Started
 
 Highlighting, outlines, folding and snippets work as soon as you install the extension. Everything else (the compiler's problems, building, the manuals and the Index, extensions, playing, testing and the Skein) comes from Quiddity's language server, `quiddity-lsp`, which you download separately:
