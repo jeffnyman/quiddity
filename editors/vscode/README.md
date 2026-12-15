@@ -4,7 +4,7 @@ _Inform 7 and Inform 6 in VS Code, with [Quiddity](https://github.com/jeffnyman/
 
 | Language | File extensions | What you get |
 |---|---|---|
-| Inform 7 source | `.ni`, `.i7` | Highlighting; the compiler's problems as you write; an outline of headings, rules, phrases and tables; folding by heading and by indentation; snippets |
+| Inform 7 source | `.ni`, `.i7` | Highlighting; the compiler's problems as you write; go to definition and hover, from the story's Index; an outline of headings, rules, phrases and tables; folding by heading and by indentation; snippets |
 | Inform 7 extensions | `.i7x` | As above, with the rubric, credits and documentation |
 | Inform 6 | `.inf`, `.i6`, `.h`, `.i6h` | Highlighting, including library routines, actions, attributes and opcodes; an outline of objects, classes, routines, constants and verbs; snippets |
 | Inform 6 templates | `.i6t` | Highlighting for the template files Inform 7's kits are written in |

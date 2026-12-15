@@ -36,10 +36,12 @@ public sealed class LanguageServerTests : IDisposable
         var result = client.Request("initialize", new JsonObject { ["capabilities"] = new JsonObject() });
         Assert.Equal(1, (int)result!["capabilities"]!["textDocumentSync"]!["change"]!);
         Assert.True((bool)result["capabilities"]!["documentSymbolProvider"]!);
+        Assert.True((bool)result["capabilities"]!["definitionProvider"]!);
+        Assert.True((bool)result["capabilities"]!["hoverProvider"]!);
         Assert.Equal("quiddity-lsp", (string?)result["serverInfo"]!["name"]);
         client.Notify("initialized", new JsonObject());
 
-        var error = client.RequestError("textDocument/hover", new JsonObject());
+        var error = client.RequestError("textDocument/completion", new JsonObject());
         Assert.Equal(-32601, (int)error["code"]!);
 
         Assert.Null(client.Request("shutdown", null));
@@ -515,6 +517,115 @@ public sealed class LanguageServerTests : IDisposable
         Assert.Equal([24, 12, 12, 23, 24], symbols[0]!["children"]!.AsArray().Select(s => (int)s!["kind"]!));
         client.ShutDown();
     }
+
+#pragma warning disable QUIDDITY001 // the Index as data is experimental
+    [Fact]
+    public void FindsTheLongestNameAndPhrasesByTheirFixedWords()
+    {
+        static IndexedPlace At(int line) => new("/story.ni", line);
+        var index = new StoryIndex(1,
+            Kinds: [new IndexedKind("beaker", "beakers", "container", At(4))],
+            Instances: [new IndexedInstance("beaker stand", "supporter", "Lab", At(6)), new IndexedInstance("Lab", "room", null, At(3))],
+            Actions: [new IndexedAction("taking", false, null)],
+            Rulebooks: [], Rules: [],
+            Phrases:
+            [
+                new IndexedPhrase("polish (thing) carefully", "Defined in the source: Miscellaneous", At(9)),
+                new IndexedPhrase("shine of (thing) ... number", null, At(12)),
+                new IndexedPhrase("say (value)", null, null),
+            ],
+            Scenes: [], Tables: [], Variables: [], Properties: [], Relations: [],
+            Lexicon: [new IndexedTerm("beaker", "kind", At(4)), new IndexedTerm("shiny", "adjective", At(15))]);
+        var definitions = new Definitions(index);
+
+        string[] Names(string line, int character) => [.. definitions.At(line, character).Select(f =>
+            $"{f.Item.Name}@{f.Item.Place?.Line}:{line[f.Start..f.End]}")];
+
+        const string line = "Instead of taking the beaker stand, polish the beaker carefully.";
+        // The longest name, from any of its words, and not a shorter one inside it
+        Assert.Equal(["beaker stand@6:beaker stand"], Names(line, line.IndexOf("beaker", StringComparison.Ordinal) + 2));
+        Assert.Equal(["beaker stand@6:beaker stand"], Names(line, line.IndexOf("stand", StringComparison.Ordinal)));
+        // A lexicon entry is left out where something else of the name is
+        Assert.Equal(["beaker@4:beaker"], Names("A beaker is here.", 4));
+        Assert.Equal(["shiny@15:shiny"], Names("if it is shiny", 10));
+        // Built in, with no place
+        Assert.Equal(["taking@:taking"], Names(line, line.IndexOf("taking", StringComparison.Ordinal)));
+        // A phrase of the source, from its fixed words but not its values
+        var polish = line.IndexOf("polish", StringComparison.Ordinal);
+        Assert.Equal(["polish (thing) carefully@9:polish the beaker carefully"], Names(line, polish + 1));
+        Assert.Equal(["polish (thing) carefully@9:polish the beaker carefully"], Names(line, line.IndexOf("carefully", StringComparison.Ordinal)));
+        Assert.Equal(["beaker@4:beaker"], Names(line, line.LastIndexOf("beaker", StringComparison.Ordinal)));
+        Assert.Equal(["shine of (thing) ... number@12:shine of the Lab"], Names("let N be the shine of the Lab;", 13));
+        // Nothing, between words or past the line
+        Assert.Empty(Names(line, line.IndexOf(", ", StringComparison.Ordinal) + 1));
+        Assert.Empty(Names("say \"Hello.\"", 1));
+
+        Assert.Equal("a kind of container", Definitions.Describe(index.Kinds[0]));
+        Assert.Equal("a supporter, in Lab", Definitions.Describe(index.Instances[0]));
+        Assert.Equal("an adjective", Definitions.Describe(index.Lexicon[1]));
+    }
+
+    [Fact]
+    public void GoesToDefinitionsAndDescribesThemOnHover()
+    {
+        const string source = "\"Lab\" by \"Tester\"\n\nThe Lab is a room.\nA beaker is a kind of container.\n" +
+            "The red beaker is a beaker in the Lab.\n\nTo polish (item - a thing):\n\tsay \"Polished.\"\n\n" +
+            "Instead of taking the red beaker:\n\tpolish the red beaker.\n";
+        var project = MakeProject(source);
+        var uri = new Uri(Places.SourceOf(project)).AbsoluteUri;
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+            client.Open(uri, source);
+            Assert.Empty(client.DiagnosticsFor(uri));
+
+            JsonObject Position(int line, int character) => new()
+            {
+                ["textDocument"] = new JsonObject { ["uri"] = uri },
+                ["position"] = new JsonObject { ["line"] = line, ["character"] = character },
+            };
+            // "red beaker" in the rule's preamble goes to where it was made
+            var location = Assert.Single(client.Request("textDocument/definition", Position(9, 25))!.AsArray())!;
+            Assert.Equal(uri, (string?)location["uri"]);
+            Assert.Equal(Range(4, 0, 4, 0), location["range"]!.ToJsonString());
+            // and the phrase used in the rule to the phrase
+            location = Assert.Single(client.Request("textDocument/definition", Position(10, 2))!.AsArray())!;
+            Assert.Equal(Range(6, 0, 6, 0), location["range"]!.ToJsonString());
+
+            var hover = client.Request("textDocument/hover", Position(9, 25))!;
+            Assert.Equal("**red beaker**: a beaker, in Lab\n\nMade in story.ni, line 5.", (string?)hover["contents"]!["value"]);
+            Assert.Equal(Range(9, 22, 9, 32), hover["range"]!.ToJsonString());
+            hover = client.Request("textDocument/hover", Position(9, 11))!;
+            Assert.Equal("**taking**: an action\n\nMade by Inform's own extensions.", (string?)hover["contents"]!["value"]);
+            // Nowhere to go for what Inform's own extensions made, and nothing named in a quotation
+            Assert.Null(client.Request("textDocument/definition", Position(9, 11)));
+            Assert.Null(client.Request("textDocument/hover", Position(7, 7)));
+            client.ShutDown();
+
+            // A new server reads the index.json the last compilation wrote before it compiles again
+            using var later = Client.Initialized();
+            Assert.NotNull(later.Request("textDocument/definition", Position(9, 25)));
+            later.ShutDown();
+        });
+
+        // A story by itself, compiled in a project of its own, goes to its own document
+        var loose = new Uri(Path.Combine(directory, "Loose.ni")).AbsoluteUri;
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+            client.Open(loose, source);
+            Assert.Empty(client.DiagnosticsFor(loose));
+            var location = Assert.Single(client.Request("textDocument/definition", new JsonObject
+            {
+                ["textDocument"] = new JsonObject { ["uri"] = loose },
+                ["position"] = new JsonObject { ["line"] = 9, ["character"] = 25 },
+            })!.AsArray())!;
+            Assert.Equal(loose, (string?)location["uri"]);
+            Assert.Equal(Range(4, 0, 4, 0), location["range"]!.ToJsonString());
+            client.ShutDown();
+        });
+    }
+#pragma warning restore QUIDDITY001
 
     private static string Range(int startLine, int startCharacter, int endLine, int endCharacter) =>
         $"{{\"start\":{{\"line\":{startLine},\"character\":{startCharacter}}},\"end\":{{\"line\":{endLine},\"character\":{endCharacter}}}}}";
