@@ -1,14 +1,14 @@
 # Updating to a New Upstream
 
-Quiddity is a port of particular upstream commits, recorded in [`upstream/PROVENANCE`](../upstream/PROVENANCE) and [`NOTICE`](../NOTICE): Inform, inweb (which provides the `foundation` and `literate` modules), intest (whose test-case format the corpora follow), and Inform 6. Every reference output in the repository was recorded from a build of those commits. Moving to newer commits therefore means moving all of these together: the snapshot, the oracle, the test corpora, the recorded outputs, and the port itself, so that Quiddity again matches the reference byte for byte.
+Quiddity is a port of particular upstream commits, recorded in [`upstream/PROVENANCE`](../upstream/PROVENANCE) and [`NOTICE`](../NOTICE): Inform, inweb (which provides the `foundation` and `literate` modules), intest (whose test-case format the corpora follow), and Inform 6. Every reference output in the repository was recorded from a build of those commits. So moving to newer commits means moving everything together: the snapshot, the oracle, the test corpora, the recorded outputs, and the port itself, until Quiddity matches the reference byte for byte again.
 
-This document is the procedure. The work happens on one branch, `chore/upstream-<build>` (for example `chore/upstream-6Y14`), and lands as one pull request; continuous integration runs the whole compiler suite on it.
+This document is the procedure. The work happens on one branch, `chore/upstream-<build>` (for example `chore/upstream-6Y14`), and lands as one pull request, on which continuous integration runs the whole compiler suite.
 
 ## 1. Choose the Commits
 
 - **Inform.** A release tag if there is one, or otherwise a commit the maintainers have marked as stable. Its build number is in `inform7/build.txt`, and its version in `inform7/Contents.w`.
-- **inweb and intest.** Upstream does not pin these: it assumes whatever was current. Take the last commit of each before the Inform commit's date, and confirm that it builds the Inform commit.
-- **Inform 6.** Quiddity's Inform 6 is the copy bundled in the Inform repository (`inform6/Inform6`), not the head of the Inform 6 repository. Take the Inform 6 commit whose `*.c` and `*.h` files are identical to that bundled copy, and check this with `diff`, so that the history of every file is known. Changes made in the Inform 6 repository reach Quiddity only when Inform bundles them.
+- **inweb and intest.** Upstream doesn't pin these; it assumes whatever was current at the time. Take the last commit of each before the Inform commit's date, and confirm that it builds the Inform commit. Don't simply take the newest. inweb changes underneath Inform, and the two can fall out of step: Quiddity's Inform commit (`5c7ba42b`, June 24, 2026) builds with inweb `43c9a871` (June 9, 2026), but the newest inweb checked (`705085d7`, September 28, 2026) doesn't build it at all. That inweb removed `Markdown::render_extended` and `Markdown::render_bodied_extended`, which inbuild's `Documentation Renderer.w` and `In-App Manuals.w` still call, and the build stops with nine compile errors. (Checked December 14, 2026.)
+- **Inform 6.** Quiddity's Inform 6 is the copy bundled in the Inform repository (`inform6/Inform6`), not the head of the Inform 6 repository. Take the Inform 6 commit whose `*.c` and `*.h` files are identical to that bundled copy, and check it with `diff`, so the history of every file is known. Changes made in the Inform 6 repository reach Quiddity only when Inform bundles them.
 
 ## 2. See What Changed
 
@@ -28,9 +28,9 @@ dotnet run tools/upstream-changes.cs -- --inform ../inform --inweb ../inweb --in
 | Built-in resources | `inform7/Internal` and the pipelines | Arrives with the snapshot; kits and generated code may change |
 | App resources | `resources/`: manuals, Outcome Pages, Advice | Arrives with the snapshot; re-record the documentation tests |
 | Test corpora | Upstream's test cases | Copy into `tests/GoldenMaster` (step 5) |
-| Other | Documentation, build scripts, tools Quiddity does not port | Read, usually nothing to do |
+| Other | Documentation, build scripts, tools Quiddity doesn't port | Read; usually nothing to do |
 
-The report is a guide to the work, not a proof of completeness: parity, checked in steps 5 and 7, is the proof. The matching relies on the first comment of each ported file naming its upstream module and section (see [porting-conventions.md](architecture/porting-conventions.md)), so keep those headers exact. Note that inweb's own `Materials/Inweb` files are not used: Inform ships its own copies, in `inform7/Internal/Inweb`, which arrive with the snapshot.
+The report is a guide to the work, not a proof that it's complete. Parity, checked in steps 5 and 7, is the proof. The matching relies on the first comment of each ported file naming its upstream module and section (see [porting-conventions.md](architecture/porting-conventions.md)), so keep those headers exact. Also note that inweb's own `Materials/Inweb` files aren't used: Inform ships its own copies, in `inform7/Internal/Inweb`, which arrive with the snapshot.
 
 ## 3. Build the New Reference
 
@@ -42,7 +42,7 @@ bash intest/scripts/first.sh
 cd inform && bash scripts/first.sh
 ```
 
-Then run upstream's own suite with the new intest as a smoke test, and note any case upstream itself fails: such a case needs a `--reference` output (see [tests/GoldenMaster/README.md](../tests/GoldenMaster/README.md)).
+Then run upstream's own suite with the new intest as a smoke test, and note any case upstream itself fails. A case like that needs a `--reference` output (see [tests/GoldenMaster/README.md](../tests/GoldenMaster/README.md)).
 
 ## 4. Refresh the Snapshot and the Oracle
 
@@ -55,7 +55,7 @@ oracle/build.sh ~/quiddity-ref/oraclebuild-new
 upstream/check.sh ~/quiddity-ref/oraclebuild-new <new-reference-tree> all
 ```
 
-Both checks must pass before going on. If `oracle/split.cs` fails, upstream has probably changed one of the macros it mirrors (`DECLARE_CLASS` and the others listed in [oracle/README.md](../oracle/README.md)). If any module's imports changed, regenerate the module graph with `oracle/modgraph.cs` and check that [module-graph.md](architecture/module-graph.md) still holds; a new module needs a project, or a place in an existing one.
+Both checks have to pass before you go on. If `oracle/split.cs` fails, upstream has probably changed one of the macros it mirrors (`DECLARE_CLASS` and the others listed in [oracle/README.md](../oracle/README.md)). If any module's imports changed, regenerate the module graph with `oracle/modgraph.cs` and check that [module-graph.md](architecture/module-graph.md) still holds; a new module needs a project, or a place in an existing one.
 
 ## 5. Refresh the Test Corpora and Recorded Outputs
 
@@ -76,7 +76,7 @@ Copy each corpus in `tests/GoldenMaster` again from the new commits, as its [REA
 | The synoptic pipeline stage | `tests/Quiddity.Pipeline.Tests/Data/synoptic/regenerate.sh` |
 | Oracle probes (`tests/*/Data/*.c`, about 40) | Each probe's comment says how to build and run it against `oracle/<tool>` |
 
-`tools/compiler/capture.sh` reproduces the committed recordings exactly when run on the current reference, so after an update its differences from the committed files are exactly the changes upstream made. Review them (`git diff --stat`, then a sample of the diffs) before committing: each should be explained by an upstream change, such as a new version number in every transcript or a changed problem message. The probes need running again only for modules that changed, which their tests show.
+Run on the current reference, `tools/compiler/capture.sh` reproduces the committed recordings exactly. So after an update, its differences from the committed files are exactly the changes upstream made. Review them (`git diff --stat`, then a sample of the diffs) before committing: each one should be explained by an upstream change, such as a new version number in every transcript or a changed problem message. The probes only need running again for modules that changed, which their tests will show.
 
 Lists of passing cases (`Data/*-passing.txt`) name the cases expected to pass. A new upstream case is added there once it passes.
 
@@ -92,7 +92,7 @@ Port faithfully, as in the first port (see the [porting conventions](architectur
 
 - **Versions.** `10.2.0`, the build number (`6Y13`) and the name (`Krypton`) appear in `src/Quiddity.Cli/InformTool.cs` (`Identity`), `Compiler/Core/Chapter1/CoreModule.cs`, `Compiler/If/Chapter2/BibliographicData.cs`, `Compiler/Main/Chapter1/Main.cs` and `Compiler/Runtime/Chapter3/CompletionModule.cs`; Inform 6's release number is `RELEASE_NUMBER` in `src/Quiddity.Inform6/Header.cs`, and its version is in its files' headers. Search for the old values to find every one.
 - **Source positions.** Upstream writes `__FILE__` and `__LINE__` of its `.w` sources into its output (sigils of problem messages, `#OrigSource` lines). The port records those lines as literals, such as `P("PM_...", "Chapter 4/Assertions.w", 123)`, and an edit anywhere earlier in the section moves them. The re-recorded corpora show any that are wrong; the tangled C's `#line` directives in `oracle/<tool>` give the new values.
-- **Internal errors.** Each internal error names the web file and line upstream's `internal_error` reports, such as `InternalErrorException.Raise("heading tree failed to verify", "inbuild/supervisor-module/Chapter 6/Headings.w", 589)`. After the oracle is regenerated, `python3 tools/internal-error-locations.py` moves any that have shifted, and `InternalErrorLocationTests` shows any it could not place.
+- **Internal errors.** Each internal error names the web file and line upstream's `internal_error` reports, such as `InternalErrorException.Raise("heading tree failed to verify", "inbuild/supervisor-module/Chapter 6/Headings.w", 589)`. After the oracle is regenerated, `python3 tools/internal-error-locations.py` moves any that have shifted, and `InternalErrorLocationTests` shows any it couldn't place.
 - **Generated tables.** The scripts in [tools/README.md](../tools/README.md) regenerate C# from upstream tables (Unicode, HTML entities, SPDX licenses). Run them again when the report lists their input.
 - **Kits and resources** come from `upstream/Internal` and need no porting, but a kit change can change the code generated for every story.
 
@@ -100,12 +100,12 @@ Record each deliberate difference that the update adds or removes in [CHANGES-FR
 
 ## 7. Verify
 
-Run every test project, one at a time, in Release, then `tools/test-compiler-sample.sh` for a quick look at the compiler. Push and let continuous integration run the whole compiler suite. Every case must pass: parity is the acceptance test for the update, as for the first port.
+Run every test project, one at a time, in Release, then `tools/test-compiler-sample.sh` for a quick look at the compiler. Push, and let continuous integration run the whole compiler suite. Every case has to pass: parity is the acceptance test for an update, just as it was for the first port.
 
 ## 8. Record the Update
 
 - `NOTICE`: the new reference commits and version.
 - [upstream/README.md](../upstream/README.md), if building the reference changed.
-- The Inform version named in [README.md](../README.md) and the package's description (`src/Quiddity.Embedding/PACKAGE.md`), if it changed.
+- The Inform version named in [README.md](../README.md), [STATUS.md](../STATUS.md) and the package's description (`src/Quiddity.Embedding/PACKAGE.md`), if it changed.
 
 When the pull request is merged, the new reference build replaces the old one in WSL.
