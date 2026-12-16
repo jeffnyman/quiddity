@@ -52,6 +52,16 @@ Cosm treats a project as a set of files from the start:
 - The `source:` links of the Results (a problem's line) and of the Index take you to the right file and line.
 - **Open in Browser**, beside the tabs while the Index is shown, opens a copy of the Index in your web browser (`CompilationContext.WriteBrowserIndex`, the same copy `quiddity-inbuild -browser-index` writes into the project's `.materials/Browser Index`). If the project has no Index yet, it's built first. Checked by hand on Windows: the button shows only on the Index tab, and the copy is written and opened.
 
+## Definitions, Hover and Completion
+
+The editor finds what the story's names mean the same way the language server does, through the library's `StoryDefinitions`, rather than by running the server. It works from the Index as data of the project's last build in Cosm. Until there's been one, it uses the `Index/index.json` the project's last build wrote, by whatever built it.
+
+- **Hover.** Resting the pointer on a name shows what it is and where it was made: "Hillside: a room, made in story.ni, line 22."
+- **Go to definition.** F12, or Ctrl-click (Cmd-click on a Mac), goes to the line that made the name under the caret or pointer, opening its file if it's another one, such as an extension in the project. If the name was made in several places, a menu offers each one. Things made by Inform's own extensions have nowhere to go, and the status line says so.
+- **Completion.** Ctrl+Space offers the names and phrases that begin with the words typed before the caret. A phrase goes in with its values as blanks, and Tab moves between them: `disp` offers `display (figure name)`, which puts in `display figure name` with `figure name` selected.
+
+As with the language server, these are definitions, not references, and they're only as current as the last build. Checked by hand on Windows: a hover, completion of a phrase with a blank, and go to definition of a named rule.
+
 Still to design: following a `(see "...")` heading from the editor; a project outline spanning every file (the headings tree as the compiler assembles it); renaming a chapter, or splitting one out into a file; checking the IE-0003 rules as you type; and searching across all of a project's files.
 
 ## Pages
@@ -156,11 +166,10 @@ None of them is signed. Windows warns before the installer runs, and macOS refus
 
 ## The Prototype
 
-`cosm [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]` opens a project and lists its files (with IE-0003 files under their headings). From there it edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, shows the Results (with a build's problems linked to their file and line), the Index and the manuals, plays the story, keeps its Skein, shows its Transcript, runs its tests, and manages its extensions. Ctrl+S saves, F5 or Ctrl+B builds, Ctrl+R plays, and IDE Settings chooses the editor's font and size, the size of the pages, and where the panels go.
+`cosm [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]` opens a project and lists its files (with IE-0003 files under their headings). From there it edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, shows the Results (with a build's problems linked to their file and line), the Index and the manuals, plays the story, keeps its Skein, shows its Transcript, runs its tests, and manages its extensions. Ctrl+S saves, F5 or Ctrl+B builds, Ctrl+R plays, F12 goes to a definition, Ctrl+Space completes, and IDE Settings chooses the editor's font and size, the size of the pages, and where the panels go.
 
 Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program that behaves the same. Not yet checked: macOS (WKWebView).
 
 ## Open Questions
 
 - **macOS signing.** It needs an Apple Developer account.
-- **Cosm and the language server.** Cosm calls the library directly, so it doesn't have the language server's go to definition, hover and completion. It could use the same lookup through the library, or run the language server itself.

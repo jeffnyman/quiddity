@@ -10,6 +10,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\quiddity-icon.ico</ApplicationIcon>
     <Description>Cosm, Quiddity's own IDE for Inform 7 (see docs/cosm/design.md).</Description>
+    <!-- The Index as data, for go to definition, hover and completion, is experimental -->
+    <NoWarn>$(NoWarn);QUIDDITY001</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

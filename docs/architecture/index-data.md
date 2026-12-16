@@ -68,7 +68,7 @@ The limit to state plainly: this gives **definitions**, not **references**. The 
 
 1. A reader in the indexing session that writes `Index/index.json`, for kinds, instances, actions, rulebooks and rules. Tests: the corpus check above, in the index test cases.
 2. The rest of the categories, and the records on `CompilationResult.IndexData`, read from that file.
-3. The language server: go to definition and hover (done), then completion (done). The VS Code extension, and other editors such as Neovim, get them through the server. Cosm does not use the server; it would need the same lookup, from the library.
+3. The language server: go to definition and hover (done), then completion (done). The VS Code extension, and other editors such as Neovim, get them through the server. Cosm doesn't use the server. It has the same lookup from the library, `StoryDefinitions` (done).
 
 Each step is its own PR.
 

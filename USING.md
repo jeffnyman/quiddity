@@ -33,6 +33,8 @@ You can also run it from a clone of this repository:
 dotnet run --project src/Quiddity.Cosm -- path/to/Story.inform
 ```
 
+Once a project has been built, the editor knows what the story's names mean. Rest the pointer on one to see what it is and where it was made. Press F12 (or Ctrl-click, Cmd-click on a Mac) to go there. Press Ctrl+Space to complete the names and phrases that begin with what you've typed. These work the way the language server's do, described [below](#in-an-editor).
+
 ## The Command Line
 
 Each of upstream's tools has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take the same command-line options as upstream's. The one you'll usually want is `quiddity-inbuild`, which runs the whole chain, from source text to story file or release, calling the other tools within its own process.
@@ -144,7 +146,7 @@ foreach (var problem in compiled.Problems)
 `Compile` and `Build` also take an `IProgress<CompilationProgress>`, which is told the percentage and stage as upstream's progress bar shows them, and a `CancellationToken`. A few other things worth knowing:
 
 - **The Index.** The results carry the story's Index: its HTML pages and `Headings.xml`, by path. Turning off `CompilationOptions.Index` makes compiling a bit quicker. `WriteBrowserIndex` writes the copy of the Index for browsers described above.
-- **The Index as data.** `IndexData` gives the same information as records: the story's kinds, instances, actions, rules, phrases, scenes, tables, variables, properties, relations and lexicon, each with the file and line where it was made. This is what the language server's go to definition, hover and completion are built on. It's experimental for now, so using it gives the warning `QUIDDITY001`.
+- **The Index as data.** `IndexData` gives the same information as records: the story's kinds, instances, actions, rules, phrases, scenes, tables, variables, properties, relations and lexicon, each with the file and line where it was made. `StoryDefinitions` looks names up in it: what's named at a place in a line, and what might complete the words typed there. It's what the language server's and Cosm's go to definition, hover and completion are built on. Both are experimental for now, so using it gives the warning `QUIDDITY001`.
 - **Extensions.** `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions the way the Inform apps do: first reporting what they'd do, and then, once confirmed, doing it.
 - **Resources.** The package brings Inform's resources, with the kits compiled for both virtual machines, and copies them beside your program as `Internal` when it's built or published. `CompilationOptions.InternalDirectory` can name a different copy. (A project inside this repository gets the resources by setting the MSBuild property `QuiddityInstallsResources` to `true`, as `quiddity-inbuild` does.)
 - **Threads.** A context can be used from several threads at once, and each run can have its own `WorkingDirectory`.
