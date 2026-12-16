@@ -49,6 +49,14 @@ public class CompilationResult
     /// </summary>
     [Experimental(StoryIndex.Diagnostic)]
     public StoryIndex? IndexData => Index is not null && Index.TryGetValue("index.json", out var json) ? StoryIndex.Parse(json) : null;
+
+    /// <summary>
+    /// The names an Inform 6 program defines, and where, if the run was a check of one by
+    /// <see cref="CompilationContext.CheckInform6"/> which got far enough to read it.
+    /// Experimental: see <see cref="Quiddity.Inform6Definitions"/>.
+    /// </summary>
+    [Experimental(StoryIndex.Diagnostic)]
+    public Inform6Definitions? Inform6Definitions { get; init; }
 }
 
 /// <summary>What a build made: see <see cref="CompilationContext.Build"/>.</summary>

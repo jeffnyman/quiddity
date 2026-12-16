@@ -27,7 +27,8 @@ public sealed partial class CompilationContext
     /// <param name="cancellationToken">Stops the compiler, which then throws <see cref="OperationCanceledException"/>.</param>
     /// <returns>
     /// What <c>inform6</c> printed, and its errors and warnings as <see cref="Problem"/>s, each
-    /// with its file (as a full path) and line. They have no <see cref="Problem.Code"/>.
+    /// with its file (as a full path) and line. They have no <see cref="Problem.Code"/>. Its
+    /// <see cref="CompilationResult.Inform6Definitions"/> are the names the program defines.
     /// </returns>
     public CompilationResult CheckInform6(string sourceFile, IReadOnlyList<string>? arguments = null,
         Func<string, string?>? sourceText = null, CancellationToken cancellationToken = default)
@@ -39,12 +40,15 @@ public sealed partial class CompilationContext
         {
             using var output = new MemoryStream();
             var problems = new List<Problem>();
+            Inform6Definitions? definitions = null;
             var compiler = new Inform6Compiler(output, output)
             {
                 WorkingDirectory = Path.GetDirectoryName(source)!,
                 Cancellation = cancellationToken,
                 SourceText = sourceText,
                 MessageIssued = message => problems.Add(ProblemOf(message)),
+#pragma warning disable QUIDDITY001 // The library's own experimental records
+                SymbolsDefined = (symbols, files) => definitions = new Inform6Definitions([.. symbols.Select(Inform6Definitions.Of)], files),
             };
             string[] args = [.. arguments ?? [], source, Path.Combine(scratch.FullName, "story")];
             var code = IntestPrograms.OnThread(IntestPrograms.InProcessToolsStack, () => compiler.Run(args));
@@ -54,6 +58,8 @@ public sealed partial class CompilationContext
                 ExitCode = code,
                 Output = Encoding.UTF8.GetString(output.ToArray()),
                 Problems = problems,
+                Inform6Definitions = definitions,
+#pragma warning restore QUIDDITY001
             };
         }
         finally

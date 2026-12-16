@@ -146,7 +146,7 @@ describe("The Quiddity extension", () => {
     );
   });
 
-  it("shows Inform 6's errors, keeping its own Inform 6 outline", async function () {
+  it("shows Inform 6's errors and definitions, keeping its own Inform 6 outline", async function () {
     if (!findProgram()) {
       this.skip();
     }
@@ -183,6 +183,28 @@ describe("The Quiddity extension", () => {
     await until("the error to clear", () =>
       vscode.languages.getDiagnostics(uri).length === 0 ? true : undefined,
     );
+
+    // The routine called goes to where it is defined, and says what it is
+    const greet = new vscode.Position(2, 6);
+    const definitions = await vscode.commands.executeCommand<
+      (vscode.Location | vscode.LocationLink)[]
+    >("vscode.executeDefinitionProvider", uri, greet);
+    assert.strictEqual(definitions.length, 1);
+    const target = definitions[0];
+    assert.strictEqual(
+      ("targetRange" in target ? target.targetRange : target.range).start.line,
+      5,
+    );
+    const hovers = await vscode.commands.executeCommand<vscode.Hover[]>(
+      "vscode.executeHoverProvider",
+      uri,
+      greet,
+    );
+    const said = hovers
+      .flatMap((h) => h.contents)
+      .map((c) => (typeof c === "string" ? c : c.value))
+      .join("\n");
+    assert.ok(said.includes("**Greet**: a routine"), said);
     await vscode.commands.executeCommand(
       "workbench.action.revertAndCloseActiveEditor",
     );

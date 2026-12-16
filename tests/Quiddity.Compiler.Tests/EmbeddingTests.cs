@@ -209,6 +209,80 @@ public sealed class EmbeddingTests
         Assert.Contains("Welcome.html", build.Index.Keys);
     }
 
+#pragma warning disable QUIDDITY001 // Inform 6's names are experimental
+    [Fact]
+    public void KnowsWhereAnInform6ProgramDefinesItsNames()
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-i6-");
+        try
+        {
+            var main = Path.Combine(folder.FullName, "story.inf");
+            var included = Path.Combine(folder.FullName, "extra.h");
+            File.WriteAllText(main, "Constant Story \"Lab\";\nInclude \"extra\";\nGlobal score_kept = 0;\nArray scores --> 4;\n" +
+                "Attribute shiny;\nProperty weight;\nClass Box with weight 1;\nBox crate \"crate\" has shiny, with heft 3;\n" +
+                "[ Main; score_kept = Helper(crate.heft); ];\n[ TakeSub; ];\nVerb 'take' * noun -> Take;\n" +
+                "[ Later; <Take crate>; return ##Take; ];\n");
+            File.WriteAllText(included, "! Extra\nConstant LIMIT = 10;\n[ Helper x; return x + LIMIT; ];\n");
+            var result = new CompilationContext().CheckInform6(main);
+            Assert.True(result.Succeeded, result.Output);
+            var known = result.Inform6Definitions;
+            Assert.NotNull(known);
+
+            // Each defined where it was, in the file included too; the compiler's own names left out
+            Assert.Equal(
+            [
+                "Constant Story story.inf:1", "Constant LIMIT extra.h:2 = 10", "Routine Helper extra.h:3",
+                "GlobalVariable score_kept story.inf:3", "Array scores story.inf:4", "Attribute shiny story.inf:5",
+                "Property weight story.inf:6", "Class Box story.inf:7", "Object crate story.inf:8",
+                "IndividualProperty heft story.inf:8", "Routine Main story.inf:9", "Routine TakeSub story.inf:10",
+                "Action Take story.inf:11", "Routine Later story.inf:12",
+            ], known.Symbols.Select(s => $"{s.Kind} {s.Name} {Path.GetFileName(s.Place.File)}:{s.Place.Line}{(s.Value is { } v ? $" = {v}" : "")}"));
+            Assert.Equal([Path.GetFullPath(main), Path.GetFullPath(included)], known.Files);
+            // The library's kinds are Inform 6's
+            Assert.Equal(Enum.GetNames<Quiddity.Inform6.Inform6SymbolKind>(), Enum.GetNames<Inform6DefinitionKind>());
+
+            // Found by name, in any case, but not in strings or comments
+            const string line = "[ Main; score_kept = helper(crate.heft); print \"crate\"; ! crate\n";
+            string Named(int at) => string.Join(", ", known.At(line, at).Select(n => $"{n.Definition.Name} {n.Start}-{n.End}"));
+            Assert.Equal("Main 2-6", Named(2));
+            Assert.Equal("Main 2-6", Named(6));
+            Assert.Equal("Helper 21-27", Named(24));
+            Assert.Equal("crate 28-33", Named(30));
+            Assert.Equal("heft 34-38", Named(35));
+            Assert.Equal("", Named(line.IndexOf("\"crate", StringComparison.Ordinal) + 2));
+            Assert.Equal("", Named(line.LastIndexOf("crate", StringComparison.Ordinal) + 1));
+
+            // Actions from ## and grammar lines, and their routines by name
+            Assert.Equal("Take", string.Join(", ", known.At("    return ##Take;", 14).Select(n => n.Definition.Name)));
+            Assert.Equal("Take", string.Join(", ", known.At("Verb 'take' * noun -> Take;", 23).Select(n => n.Definition.Name)));
+            Assert.Equal("TakeSub", string.Join(", ", known.At("TakeSub();", 3).Select(n => n.Definition.Name)));
+            Assert.Equal("an action (its routine is TakeSub)", Inform6Definitions.Describe(known.Symbols.Single(s => s.Name == "Take")));
+            Assert.Equal("a constant, 10", Inform6Definitions.Describe(known.Symbols.Single(s => s.Name == "LIMIT")));
+
+            // Completion: the names that begin with what is typed, actions after ##
+            Assert.Equal(["scores", "score_kept"], known.Complete("    sco", 7).Select(c => c.Definition.Name));
+            Assert.Equal(4, known.Complete("    sco", 7)[0].Start);
+            Assert.Equal(["Take"], known.Complete("    <##", 7).Select(c => c.Definition.Name));
+            Assert.Empty(known.Complete("    print \"sco", 14));
+
+            // A program with an error still has the names defined, as far as Inform 6 read it
+            var broken = new CompilationContext().CheckInform6(main, sourceText: path =>
+                path == Path.GetFullPath(main) ? "Include \"extra\";\n[ Main; x = ; ];\n[ After; ];\n" : null);
+            Assert.False(broken.Succeeded);
+            Assert.Equal(["LIMIT", "Helper", "Main", "After"], broken.Inform6Definitions?.Symbols.Select(s => s.Name));
+
+            // And one stopped by a fatal error, as far as it got
+            var stopped = new CompilationContext().CheckInform6(main, sourceText: path =>
+                path == Path.GetFullPath(main) ? "Constant ONE = 1;\nInclude \"nowhere\";\n" : null);
+            Assert.Equal(["ONE"], stopped.Inform6Definitions?.Symbols.Select(s => s.Name));
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
+    }
+#pragma warning restore QUIDDITY001
+
     [Fact]
     public void ChecksInform6ProgramsForTheirErrorsAndWarnings()
     {

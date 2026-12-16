@@ -98,23 +98,11 @@ async function launch(): Promise<void> {
       { scheme: "file", language: "inform6" },
     ],
     outputChannel: output,
-    // For Inform 6 the server gives only its errors: the outline is the
-    // extension's own, and the Index which definitions come from is Inform 7's
+    // For Inform 6 the outline is the extension's own: the server's is of
+    // Inform 7's headings
     middleware: {
       provideDocumentSymbols: (document, token, next) =>
         document.languageId === "inform6" ? undefined : next(document, token),
-      provideDefinition: (document, position, token, next) =>
-        document.languageId === "inform6"
-          ? undefined
-          : next(document, position, token),
-      provideHover: (document, position, token, next) =>
-        document.languageId === "inform6"
-          ? undefined
-          : next(document, position, token),
-      provideCompletionItem: (document, position, context, token, next) =>
-        document.languageId === "inform6"
-          ? undefined
-          : next(document, position, context, token),
     },
     initializationOptions: {
       format: config().get<string>("format", "glulx"),
