@@ -96,7 +96,7 @@ The story's format, and whether its random numbers are made predictable for test
 
 **Quiddity: Open Index** (the tree icon next to it) shows the project's Index as its last build wrote it: Welcome, Contents, Actions, Kinds, Phrasebook, Rules, Scenes and World, all under **Go to...**. It refreshes after each build. Its paste buttons paste into your source, its links to a line of the source open the source there, its "?" links open the manuals at the section they name, and its links to an extension open that extension's documentation.
 
-**Quiddity: Open Index in Browser** (in the Index's title bar) opens a copy of the Index in your web browser instead. The copy has everything working: its pictures, its links to the source (each source file shown line by line) and to the manuals, and paste buttons that copy their text. The language server writes it into the project's `.materials/Browser Index` folder. The first time, it also makes a copy of the manuals for browsers, which takes a few seconds more.
+**Quiddity: Open Index in Browser** (in the Index's title bar) opens a copy of the Index in your web browser instead. The copy has everything working: its pictures, its links to the source (each source file shown line by line) and to the manuals, and paste buttons that copy their text. Its **Explore** page searches everything the story made and draws its map, from the Index as data. The language server writes it into the project's `.materials/Browser Index` folder. The first time, it also makes a copy of the manuals for browsers, which takes a few seconds more.
 
 ## Extensions
 

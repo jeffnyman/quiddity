@@ -24,7 +24,7 @@ namespace Quiddity.InbuildTool;
 /// needed. A small script stands in for <c>window.Project</c>: a paste button copies its
 /// text, to be pasted into the source.
 /// </remarks>
-public static class BrowserIndex
+public static partial class BrowserIndex
 {
     /// <summary>The name of the copy, in the project's materials folder.</summary>
     public const string FolderName = "Browser Index";
@@ -102,8 +102,12 @@ public static class BrowserIndex
         var manuals = makeManuals is null ? null : Manuals(resources, makeManuals);
         var writer = new Writer(fresh, resources, Path.Combine(project, "Source"), manuals,
             Path.Combine(materials, "Extensions", "Reserved", "Documentation"));
+        // The Index as data, explored on a page of its own, if the compiler wrote it
+        var data = Path.Combine(index, "index.json");
+        writer.Exploring = File.Exists(data);
         foreach (var page in Directory.EnumerateFiles(index, "*.html", SearchOption.AllDirectories))
             writer.IndexPage(page, Path.GetRelativePath(index, page));
+        if (writer.Exploring) writer.ExplorePage(File.ReadAllText(data));
         writer.Finish();
         File.WriteAllText(Path.Combine(fresh, "index.html"), Redirect("Welcome.html"));
 
@@ -147,8 +151,11 @@ public static class BrowserIndex
         $"<body><a href=\"{to}\">Index</a></body></html>\n";
 
     /// <summary>Changes pages for a browser, and copies or writes what they then refer to.</summary>
-    private sealed class Writer(string root, string resources, string? sourceFolder, string? manuals, string? extensionPages)
+    private sealed partial class Writer(string root, string resources, string? sourceFolder, string? manuals, string? extensionPages)
     {
+        /// <summary>Whether there is a page exploring the Index as data, which the bar links to.</summary>
+        public bool Exploring { get; set; }
+
         private readonly HashSet<string> images = new(StringComparer.Ordinal);
         private readonly Dictionary<string, string> sourcePages = new(StringComparer.Ordinal);
         private readonly HashSet<string> extensionsCopied = new(StringComparer.OrdinalIgnoreCase);
@@ -348,11 +355,12 @@ public static class BrowserIndex
             return head.Success ? html.Insert(head.Index + head.Length, tag) : tag + html;
         }
 
-        private static string AddNavigation(string html, string prefix)
+        private string AddNavigation(string html, string prefix)
         {
             var bar = new StringBuilder("<div class=\"quiddity-browser-bar\">");
             foreach (var report in Reports)
                 bar.Append($"<a href=\"{prefix}{report}.html\">{report}</a>");
+            if (Exploring) bar.Append($"<a href=\"{prefix}{ExplorePageName}\">Explore</a>");
             bar.Append("</div>");
             var body = Body.Match(html);
             return body.Success ? html.Insert(body.Index + body.Length, bar.ToString()) : html;

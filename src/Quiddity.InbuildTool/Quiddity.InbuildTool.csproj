@@ -10,6 +10,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Explore\explore.js" LogicalName="Quiddity.InbuildTool.Explore.explore.js" />
+    <EmbeddedResource Include="Explore\explore.css" LogicalName="Quiddity.InbuildTool.Explore.explore.css" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Quiddity.Foundation\Quiddity.Foundation.csproj" />
     <ProjectReference Include="..\Quiddity.Arch\Quiddity.Arch.csproj" />
     <ProjectReference Include="..\Quiddity.Literate\Quiddity.Literate.csproj" />
