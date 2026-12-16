@@ -181,6 +181,7 @@ public sealed partial class Inform6Compiler
     {
         PrintPreamble();
         Printf("Fatal error: %s\n", s);
+        Issue(Inform6MessageKind.FatalError, s); // Quiddity's own
         if (NoCompilerErrors > 0) PrintSorryMessage();
         throw new CExit(1);
     }
@@ -232,6 +233,8 @@ public sealed partial class Inform6Compiler
             case 4: Printf("*** Compiler error: "); NoCompilerErrors++; break;
         }
         Printf(" %s\n", s);
+        // Quiddity's own
+        Issue(style switch { 2 => Inform6MessageKind.Warning, 4 => Inform6MessageKind.CompilerError, _ => Inform6MessageKind.Error }, s);
         if (ConciseSwitch == 0 && ForerrorsPointer > 0 && style <= 2)
         {
             ForerrorsBuff[ForerrorsPointer] = 0;

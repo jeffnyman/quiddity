@@ -81,7 +81,7 @@ public sealed partial class Inform6Compiler
         {
             x = TranslateInFilename(x, name, filename_given, same_directory_flag,
                 (TotalFiles == 0) ? 1 : 0);
-            handle = Fopen(name, "rb");
+            handle = OpenSource(name); // Quiddity's own: Fopen(name, "rb"), or the text an editor has
         } while ((handle is null) && (x != 0));
 
         InputFiles[TotalFiles].Filename = MyMalloc(C.Strlen(name) + 1, "filename storage");

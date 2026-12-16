@@ -21,7 +21,7 @@ The name has a second life in Clive Barker's fiction, which is where Quiddity's 
 - **The toolchain.** Each of Inform's command-line tools has a Quiddity counterpart: `quiddity` (the compiler, `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. `quiddity-inbuild` runs the whole chain, from source text to a released story, in one process.
 - **Cosm, the IDE.** A desktop IDE for Inform 7 that runs the whole toolchain in its own process. More on it below.
 - **The VS Code extension.** [Quiddity for Visual Studio Code](editors/vscode) gives you Inform 7 and Inform 6 in VS Code: problems as you write, building and releasing, the manuals and the Index, playing and testing, and the Skein.
-- **The language server.** `quiddity-lsp` gives any editor that speaks the Language Server Protocol the compiler's problems, an outline, go to definition, hover, and completion. The VS Code extension uses it, and it works in editors like Neovim too.
+- **The language server.** `quiddity-lsp` gives any editor that speaks the Language Server Protocol the compiler's problems (and Inform 6's errors, for Inform 6 programs), an outline, go to definition, hover, and completion. The VS Code extension uses it, and it works in editors like Neovim too.
 - **The library.** The [Quiddity](https://www.nuget.org/packages/Quiddity) NuGet package runs all of this from .NET code, without starting a process.
 - **Ephemeris, the interpreter.** It plays Glulx and Z-machine (versions 5 and 8) stories, and it's what Cosm, the extension, and the library play stories with.
 

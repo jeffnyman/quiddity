@@ -9,7 +9,9 @@ import { RELEASES, findProgram } from "../common/program";
 /**
  * The language server, quiddity-lsp: the compiler's problems as diagnostics,
  * and the outline of Inform 7 source. A story in a project is compiled when
- * opened and on each save; a story by itself, as it is typed.
+ * opened and on each save; a story by itself, as it is typed. An Inform 6
+ * program is compiled by Inform 6 as it is typed, as are the programs open
+ * when a file they may include is changed.
  */
 
 let client: LanguageClient | undefined;
@@ -93,12 +95,32 @@ async function launch(): Promise<void> {
     documentSelector: [
       { scheme: "file", language: "inform7" },
       { scheme: "file", language: "inform7extension" },
+      { scheme: "file", language: "inform6" },
     ],
     outputChannel: output,
+    // For Inform 6 the server gives only its errors: the outline is the
+    // extension's own, and the Index which definitions come from is Inform 7's
+    middleware: {
+      provideDocumentSymbols: (document, token, next) =>
+        document.languageId === "inform6" ? undefined : next(document, token),
+      provideDefinition: (document, position, token, next) =>
+        document.languageId === "inform6"
+          ? undefined
+          : next(document, position, token),
+      provideHover: (document, position, token, next) =>
+        document.languageId === "inform6"
+          ? undefined
+          : next(document, position, token),
+      provideCompletionItem: (document, position, context, token, next) =>
+        document.languageId === "inform6"
+          ? undefined
+          : next(document, position, context, token),
+    },
     initializationOptions: {
       format: config().get<string>("format", "glulx"),
       internalDirectory: config().get<string>("internalPath", "") || undefined,
       externalDirectory: config().get<string>("externalPath", "") || undefined,
+      inform6Arguments: config().get<string[]>("inform6.arguments", []),
     },
   };
   client = new LanguageClient(

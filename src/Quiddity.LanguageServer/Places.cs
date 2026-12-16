@@ -45,6 +45,13 @@ internal static class Places
     /// <summary>The source text of a project.</summary>
     public static string SourceOf(string project) => Path.Combine(project, "Source", "story.ni");
 
+    /// <summary>Whether a file is Inform 6 source: a program (<c>.inf</c>), or a file programs include (<c>.h</c>, <c>.i6</c>, <c>.i6h</c>).</summary>
+    public static bool IsInform6Source(string path) =>
+        Path.GetExtension(path).ToLowerInvariant() is ".inf" or ".h" or ".i6" or ".i6h";
+
+    /// <summary>Whether a file is an Inform 6 program, which Inform 6 compiles: an <c>.inf</c> file.</summary>
+    public static bool IsInform6Program(string path) => path.EndsWith(".inf", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>Whether a file is source text for a story, which can be compiled by itself when not in a project.</summary>
     public static bool IsStorySource(string path) => path.EndsWith(".ni", StringComparison.OrdinalIgnoreCase);
 }

@@ -209,6 +209,53 @@ public sealed class EmbeddingTests
         Assert.Contains("Welcome.html", build.Index.Keys);
     }
 
+    [Fact]
+    public void ChecksInform6ProgramsForTheirErrorsAndWarnings()
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-i6-");
+        try
+        {
+            var main = Path.Combine(folder.FullName, "story.inf");
+            var included = Path.Combine(folder.FullName, "extra.h");
+            File.WriteAllText(main, "Include \"extra\";\n\n[ Main unused;\n    print \"Hello.^\";\n    x = 1;\n];\n");
+            File.WriteAllText(included, "! Extra\n[ Extra;\n    print 1 +;\n];\n");
+            var result = new CompilationContext().CheckInform6(main);
+            Assert.False(result.Succeeded);
+            string[] Found(CompilationResult r) => [.. r.Problems.Select(p =>
+                $"{p.Severity} {Path.GetFileName(p.Location?.File)}:{p.Location?.Line} {p.Message}")];
+            // Each where it lies, in the file included too, with nothing written beside the program
+            Assert.Equal(
+            [
+                "Problem extra.h:3 Missing operand for \"+\"",
+                "Problem story.inf:5 '=' applied to undeclared variable",
+                "Problem story.inf:5 Expected expression with side-effects but found <constant>",
+                "Warning story.inf:3 Local variable \"unused\" declared but not used",
+                "Warning extra.h:2 Routine \"Extra\" declared but not used",
+            ], Found(result));
+            // As inform6 prints them too
+            Assert.Contains("line 5: Error:  '=' applied to undeclared variable", result.Output, StringComparison.Ordinal);
+            Assert.Equal(["extra.h", "story.inf"], folder.GetFiles().Select(f => f.Name).Order(StringComparer.Ordinal));
+
+            // The text an editor has, unsaved, in place of what is on the disk
+            var edited = new CompilationContext().CheckInform6(main, sourceText: path =>
+                path == Path.GetFullPath(included) ? "[ Extra; return 0; ];\n" :
+                path == Path.GetFullPath(main) ? "Include \"extra\";\n[ Main; print \"Hello.^\"; Extra(); ];\n" : null);
+            Assert.True(edited.Succeeded, edited.Output);
+            Assert.Empty(edited.Problems);
+
+            // A file which cannot be found stops the compiler, at the line which includes it
+            var missing = new CompilationContext().CheckInform6(main, sourceText: path =>
+                path == Path.GetFullPath(main) ? "Include \"nowhere\";\n[ Main; ];\n" : null);
+            var fatal = Assert.Single(missing.Problems);
+            Assert.StartsWith("Fatal error: Couldn't open source file", fatal.Message, StringComparison.Ordinal);
+            Assert.Equal(("story.inf", 1), (fatal.Location?.Description, fatal.Location?.Line));
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
+    }
+
 #pragma warning disable QUIDDITY001 // the Index as data is experimental
     [Fact]
     public void CarriesTheIndexAsData()

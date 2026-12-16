@@ -90,6 +90,55 @@ public sealed class LanguageServerTests : IDisposable
         });
     }
 
+    [Fact]
+    public void ReportsTheErrorsOfAnInform6ProgramAndTheFilesItIncludes()
+    {
+        var program = Path.Combine(directory, "story.inf");
+        var included = Path.Combine(directory, "extra.h");
+        const string source = "Include \"extra\";\n\n[ Main unused;\n    print \"Hello.^\";\n    Extra();\n];\n";
+        File.WriteAllText(program, source);
+        File.WriteAllText(included, "! Extra\n[ Extra;\n    print 1 +;\n];\n");
+        var programUri = new Uri(program).AbsoluteUri;
+        var includedUri = new Uri(included).AbsoluteUri;
+
+        using (var client = Client.Initialized())
+        {
+            client.Open(programUri, source);
+            var warning = Assert.Single(client.DiagnosticsFor(programUri))!;
+            Assert.Equal("Local variable \"unused\" declared but not used", (string?)warning["message"]);
+            Assert.Equal(2, (int)warning["severity"]!);
+            Assert.Equal("Inform 6", (string?)warning["source"]);
+            Assert.Equal(Range(2, 0, 2, 14), warning["range"]!.ToJsonString());
+            // The error in the file it includes, shown in that file
+            var error = Assert.Single(client.DiagnosticsFor(includedUri))!;
+            Assert.Equal("Missing operand for \"+\"", (string?)error["message"]);
+            Assert.Equal(1, (int)error["severity"]!);
+            Assert.Equal(Range(2, 4, 2, 14), error["range"]!.ToJsonString());
+            // Inform 6 has no headings for the outline
+            Assert.Empty(client.Request("textDocument/documentSymbol", Document(programUri))!.AsArray());
+
+            // An included file's unsaved text compiles the program again
+            client.Open(includedUri, File.ReadAllText(included));
+            client.Change(includedUri, "! Extra\n[ Extra;\n    print 1 + 2;\n];\n", 2);
+            Assert.Single(client.DiagnosticsFor(programUri));
+            Assert.Empty(client.DiagnosticsFor(includedUri));
+
+            // Closing the program clears what it found
+            client.Notify("textDocument/didClose", Document(programUri));
+            Assert.Empty(client.DiagnosticsFor(programUri));
+            client.ShutDown();
+        }
+
+        // The editor's switches for Inform 6: -w, no warnings
+        File.WriteAllText(included, "[ Extra; ];\n");
+        using (var client = Client.Initialized(new JsonObject { ["inform6Arguments"] = new JsonArray("-w") }))
+        {
+            client.Open(programUri, source);
+            Assert.Empty(client.DiagnosticsFor(programUri));
+            client.ShutDown();
+        }
+    }
+
     /// <summary>A project <c>Lab.inform</c> with the given source and, if given, the Inform apps' settings.</summary>
     private string MakeProject(string source, string? settings = null)
     {
@@ -650,10 +699,10 @@ public sealed class LanguageServerTests : IDisposable
             reading = Task.Run(Read);
         }
 
-        public static Client Initialized()
+        public static Client Initialized(JsonObject? initializationOptions = null)
         {
             var client = new Client();
-            client.Request("initialize", new JsonObject { ["capabilities"] = new JsonObject() });
+            client.Request("initialize", new JsonObject { ["capabilities"] = new JsonObject(), ["initializationOptions"] = initializationOptions });
             client.Notify("initialized", new JsonObject());
             return client;
         }
