@@ -70,10 +70,24 @@ The limit to state plainly: this gives **definitions**, not **references**. The 
 2. The rest of the categories, and the records on `CompilationResult.IndexData`, read from that file.
 3. The language server: go to definition and hover (done), then completion (done). The VS Code extension, and other editors such as Neovim, get them through the server. Cosm doesn't use the server. It has the same lookup from the library, `StoryDefinitions` (done).
 
+4. The map (done): `map` in `index.json`, and `StoryIndex.Map` in the library. See "The Map" below.
+
 Each step is its own PR.
+
+## The Map
+
+The map is what the World page draws: each room with its region, its place on the grid the page lays the map out on, its color there, and its exits.
+
+- **Where it comes from.** The index module works out a grid position for every room (`SpatialMap`) and a color (`HtmlMap`) when it writes the World page. The data reads them afterward, so it gets the layout the page shows, not a layout of its own. A story whose pages draw no map (one with no rooms) has `"map": null`.
+- **Positions.** Each room has `x` (increasing to the east), `y` (to the north) and `z` (up). Only the differences between rooms mean anything. The grid follows the directions where it can, but it can't always: a room can be placed away from where its exits lead, and directions a story makes up are placed as if they were others, just as the page notes.
+- **Exits.** Each exit is a direction, the room it leads to, the door on the way (if there is one), and where it was made. They're read with the same routine that writes the room's details on the World page, so a door with nothing beyond it has a door but no room. Whether the way back leads back is left for the reader to work out from the other room's exits, where the page says it in words ("but south from the Cave is nowhere").
+- **Colors.** A room's color is its region's, or one the source gives with Inform's map hints, or light grey, written as HTML writes it (`#D3D3D3`).
+- **Checking it.** The index test cases check the map against the World page of every story in them: the rooms of the page's map, drawn level by level from the top, each row from north to south and from west to east, must be the data's rooms in that order of their positions, with the same colors; and each room's details must list exactly the data's exits, worded as the page words them. Every exit's place must be the target of one of the page's `source:` links, like every other place.
+
+The map adds one field at the end of the file and one optional parameter to `StoryIndex`, so the file's version stays 1, and files written before it still read (with no map).
 
 ## Decisions
 
-1. **Scope:** the categories above, which are what the Index's pages cover, apart from the map, the figures and sounds, the commands and the "innards" (the low-level list of kits and settings). The map (rooms and their exits) is the obvious later addition.
+1. **Scope:** the categories above, which are what the Index's pages cover, apart from the figures and sounds, the commands and the "innards" (the low-level list of kits and settings). The map (rooms and their exits) was the obvious later addition, and is now in (step 4).
 2. **Stability:** once other programs use these records, changing them breaks those programs. So they are marked experimental at first (.NET's `[Experimental]` attribute makes the compiler warn anyone who uses them), and that mark is dropped once the language server has used them for a while.
 3. **`index.json`:** written, beside the pages in the project's `Index` folder. It's small extra work and makes the data available outside .NET, at the cost of one more file there that upstream doesn't write.
