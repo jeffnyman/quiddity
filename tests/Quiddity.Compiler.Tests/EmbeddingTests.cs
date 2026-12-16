@@ -240,6 +240,88 @@ public sealed class EmbeddingTests
         Assert.Null(StoryIndex.Parse("{\"version\": 2}"));
         Assert.Null(StoryIndex.Parse("not JSON"));
     }
+
+    [Fact]
+    public void FindsTheLongestNameAndPhrasesByTheirFixedWords()
+    {
+        static IndexedPlace At(int line) => new("/story.ni", line);
+        var index = new StoryIndex(1,
+            Kinds: [new IndexedKind("beaker", "beakers", "container", At(4))],
+            Instances: [new IndexedInstance("beaker stand", "supporter", "Lab", At(6)), new IndexedInstance("Lab", "room", null, At(3))],
+            Actions: [new IndexedAction("taking", false, null)],
+            Rulebooks: [], Rules: [],
+            Phrases:
+            [
+                new IndexedPhrase("polish (thing) carefully", "Defined in the source: Miscellaneous", At(9)),
+                new IndexedPhrase("shine of (thing) ... number", null, At(12)),
+                new IndexedPhrase("say (value)", null, null),
+            ],
+            Scenes: [], Tables: [], Variables: [], Properties: [], Relations: [],
+            Lexicon: [new IndexedTerm("beaker", "kind", At(4)), new IndexedTerm("shiny", "adjective", At(15))]);
+        var definitions = new StoryDefinitions(index);
+
+        string[] Names(string line, int character) => [.. definitions.At(line, character).Select(f =>
+            $"{f.Item.Name}@{f.Item.Place?.Line}:{line[f.Start..f.End]}")];
+
+        const string line = "Instead of taking the beaker stand, polish the beaker carefully.";
+        // The longest name, from any of its words, and not a shorter one inside it
+        Assert.Equal(["beaker stand@6:beaker stand"], Names(line, line.IndexOf("beaker", StringComparison.Ordinal) + 2));
+        Assert.Equal(["beaker stand@6:beaker stand"], Names(line, line.IndexOf("stand", StringComparison.Ordinal)));
+        // A lexicon entry is left out where something else of the name is
+        Assert.Equal(["beaker@4:beaker"], Names("A beaker is here.", 4));
+        Assert.Equal(["shiny@15:shiny"], Names("if it is shiny", 10));
+        // Built in, with no place
+        Assert.Equal(["taking@:taking"], Names(line, line.IndexOf("taking", StringComparison.Ordinal)));
+        // A phrase of the source, from its fixed words but not its values
+        var polish = line.IndexOf("polish", StringComparison.Ordinal);
+        Assert.Equal(["polish (thing) carefully@9:polish the beaker carefully"], Names(line, polish + 1));
+        Assert.Equal(["polish (thing) carefully@9:polish the beaker carefully"], Names(line, line.IndexOf("carefully", StringComparison.Ordinal)));
+        Assert.Equal(["beaker@4:beaker"], Names(line, line.LastIndexOf("beaker", StringComparison.Ordinal)));
+        Assert.Equal(["shine of (thing) ... number@12:shine of the Lab"], Names("let N be the shine of the Lab;", 13));
+        // Nothing, between words or past the line
+        Assert.Empty(Names(line, line.IndexOf(", ", StringComparison.Ordinal) + 1));
+        Assert.Empty(Names("say \"Hello.\"", 1));
+
+        Assert.Equal("a kind of container", StoryDefinitions.Describe(index.Kinds[0]));
+        Assert.Equal("a supporter, in Lab", StoryDefinitions.Describe(index.Instances[0]));
+        Assert.Equal("an adjective", StoryDefinitions.Describe(index.Lexicon[1]));
+    }
+
+    [Fact]
+    public void CompletesNamesAndPhrasesFromTheWordsTyped()
+    {
+        static IndexedPlace At(int line) => new("/story.ni", line);
+        var index = new StoryIndex(1,
+            Kinds: [new IndexedKind("beaker", "beakers", "container", At(4))],
+            Instances: [new IndexedInstance("red beaker", "beaker", "Lab", At(5)), new IndexedInstance("Lab", "room", null, At(3))],
+            Actions: [], Rulebooks: [], Rules: [],
+            Phrases:
+            [
+                new IndexedPhrase("polish (thing) carefully", null, At(9)),
+                new IndexedPhrase("shine of (thing) ... number", null, At(12)),
+                new IndexedPhrase("(number) + (number) ... number", null, null),
+                new IndexedPhrase("say \"[number in words]\"", null, null),
+                new IndexedPhrase("now (condition)", null, null),
+            ],
+            Scenes: [], Tables: [], Variables: [], Properties: [], Relations: [],
+            Lexicon: [new IndexedTerm("red beaker", "object", At(5))]);
+        var definitions = new StoryDefinitions(index);
+
+        string[] Offered(string line) => [.. definitions.Complete(line, line.Length)
+            .Select(c => $"{c.Label}={string.Concat(c.Parts.Select(p => p.IsBlank ? $"<{p.Text}>" : p.Text))}@{c.Start}").Order(StringComparer.Ordinal)];
+
+        // A name of several words, from the words typed so far, replacing them all
+        Assert.Equal(["red beaker=red beaker@9"], Offered("Take the red b"));
+        Assert.Equal(["red beaker=red beaker@9"], Offered("Take the r"));
+        Assert.Equal(["beaker=beaker@9"], Offered("Take the be"));
+        // Phrases with blanks for their values, but not those beginning with a value or quoted text
+        Assert.Equal(["polish (thing) carefully=polish <thing> carefully@1"], Offered("\tpol"));
+        Assert.Equal(["shine of (thing) ... number=shine of <thing>@13"], Offered("let N be the sh"));
+        Assert.Equal(["now (condition)=now <condition>@1"], Offered("\tno"));
+        // Nothing in quoted text, or before any word is begun
+        Assert.Empty(Offered("say \"The red b"));
+        Assert.Empty(Offered("Take the "));
+    }
 #pragma warning restore QUIDDITY001
 
     [Fact]

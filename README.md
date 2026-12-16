@@ -48,7 +48,7 @@ Releases are marked as pre-releases while the version of Inform that Quiddity fo
 
 ## Cosm, the IDE
 
-Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7. It's an Avalonia application, and it runs everything in its own process. You can edit a project's source (including headings kept in files of their own), build and release it, read the Results, the Index and the manuals, play the story, keep its Skein and Transcript, run its tests, and manage extensions. I didn't try to copy the layout of the Inform apps: the panels can be closed, resized and rearranged as you like.
+Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7. It's an Avalonia application, and it runs everything in its own process. You can edit a project's source (including headings kept in files of their own, with hover, go to definition and completion), build and release it, read the Results, the Index and the manuals, play the story, keep its Skein and Transcript, run its tests, and manage extensions. I didn't try to copy the layout of the Inform apps: the panels can be closed, resized and rearranged as you like.
 
 It's still a prototype. It's been checked on Windows and Linux, but not yet on a Mac. [docs/cosm/design.md](docs/cosm/design.md) describes how it's put together.
 
@@ -63,7 +63,7 @@ It's still a prototype. It's been checked on Windows and Linux, but not yet on a
 
 ## In VS Code
 
-The [VS Code extension](editors/vscode) covers much of the same ground from inside VS Code, with the language server adding the compiler's problems as you write, go to definition, hover, and completion.
+The [VS Code extension](editors/vscode) covers much of the same ground from inside VS Code, with the language server adding the compiler's problems as you write, as well as go to definition, hover, and completion.
 
 <table>
   <tr>

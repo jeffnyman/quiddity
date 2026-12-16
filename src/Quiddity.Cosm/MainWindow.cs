@@ -448,6 +448,7 @@ public sealed partial class MainWindow : Window
             return;
         }
         project = loaded;
+        LearnDefinitions(loaded);
         Title = $"{loaded.Name} - Cosm";
         open.Clear();
         editors.Items.Clear();
@@ -613,6 +614,7 @@ public sealed partial class MainWindow : Window
         };
         editor.Options.IndentationSize = 4;
         editor.Options.ConvertTabsToSpaces = false;
+        AttachDefinitions(editor);
         var o = new OpenFile(file, editor, new TabItem());
         o.Install(grammars);
         o.Tab.Content = editor;
@@ -945,6 +947,7 @@ public sealed partial class MainWindow : Window
             results.Navigate(server.Address("build", "Problems.html"));
             if (showPages.IsChecked == true) pages.SelectedIndex = 0;
         }
+        LearnDefinitions(result);
         if (result.Succeeded) index.Navigate(server.Address("index", "Welcome.html"));
         // A build writes the extension pages anew
         extensions.Reload();

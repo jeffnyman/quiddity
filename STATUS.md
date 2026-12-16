@@ -37,12 +37,11 @@ When Inform moves on, Quiddity follows by moving to a new reference commit and r
 - **The language server** (`quiddity-lsp`) gives editors the compiler's problems, an outline, go to definition, hover, and completion, along with building, playing, testing and the rest.
 - **The VS Code extension** ([editors/vscode](editors/vscode)) is a full Inform environment in VS Code: building and releasing, the manuals and the Index, extensions, playing with pictures and sounds, tests, and the Skein.
 - **Cosm** (`src/Quiddity.Cosm`) is a desktop IDE that does all of that in its own process.
-- **The Index** can be copied for any web browser, and it's also available as data, which is what the language server's go to definition, hover and completion are built on.
+- **The Index** can be copied for any web browser, and it's also available as data, which is what go to definition, hover and completion are built on, in the language server and in Cosm alike.
 
 ## What's Not Done Yet
 
 - **Cosm on a Mac.** It's built and packaged for macOS, but it hasn't been tried on a real Mac yet. Neither has the Homebrew formula.
 - **Signing.** Nothing is signed, so systems hold back the downloads the first time (see [USING.md](USING.md#unsigned-downloads)).
-- **Cosm and the language server.** Cosm doesn't use the language server, so it doesn't yet have go to definition, hover or completion.
 - **References.** Go to definition and hover find where things are defined, not what a particular word refers to. Knowing that a given "it" means the beaker would need the compiler to record its parse of every sentence.
 - **The Index as data** is still marked experimental, and may change.
