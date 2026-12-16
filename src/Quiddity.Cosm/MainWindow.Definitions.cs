@@ -71,7 +71,7 @@ public sealed partial class MainWindow
             {
                 e.Handled = true;
                 var caret = editor.TextArea.Caret;
-                if (!GoToDefinition(editor, caret.Line, caret.Column - 1) && definitions is not null)
+                if (!GoToDefinition(editor, caret.Line, caret.Column - 1) && (definitions is not null || inform6Definitions is not null))
                     stage.Text = "Nothing defined is named there.";
             }
             else if (e.Key == Key.Space && e.KeyModifiers == KeyModifiers.Control)
@@ -103,6 +103,7 @@ public sealed partial class MainWindow
     /// <summary>Shows what is named at a character of a line, and where it was made; false if nothing is named there.</summary>
     private bool ShowHover(TextEditor editor, int line, int character)
     {
+        if (program is not null) return ShowInform6Hover(editor, line, character);
         var found = NamedAt(editor, line, character);
         if (found.Count == 0) return false;
         var tip = new StackPanel { Spacing = 10, MaxWidth = 480 };
@@ -131,6 +132,7 @@ public sealed partial class MainWindow
     /// </summary>
     private bool GoToDefinition(TextEditor editor, int line, int character)
     {
+        if (program is not null) return GoToInform6Definition(editor, line, character);
         if (definitions is null)
         {
             stage.Text = "Build the project to find where things are defined.";
@@ -169,6 +171,11 @@ public sealed partial class MainWindow
     /// </summary>
     private void Complete(TextEditor editor)
     {
+        if (program is not null)
+        {
+            CompleteInform6(editor);
+            return;
+        }
         if (definitions is null)
         {
             stage.Text = "Build the project to complete the names it defines.";

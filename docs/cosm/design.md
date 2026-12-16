@@ -62,6 +62,21 @@ The editor finds what the story's names mean the same way the language server do
 
 As with the language server, these are definitions, not references, and they're only as current as the last build. Checked by hand on Windows: a hover, completion of a phrase with a blank, and go to definition of a named rule.
 
+## Inform 6 Programs
+
+Cosm opens an Inform 6 program in place of an Inform project: **Open...** offers both, and `cosm story.inf` opens one from the command line. It works through the same library calls the language server uses, `CompilationContext.CheckInform6` and `BuildInform6`.
+
+- **The Source panel** lists the program's main file, then the files Inform 6 read when it last checked the program (the files it includes, wherever they are), each by its path within the program's folder, or by its name if it's elsewhere.
+- **Checking as you type.** A moment after each change to an Inform 6 file, the program is compiled again from the editors' text, saved or not, into a story file that's thrown away. Its errors (red) and warnings (amber) are underlined on their lines, and the status line counts them. A check still running when another begins is abandoned.
+- **Hover, go to definition and completion** work from the names the program defines, as Inform 6 found them in the last check. Hover also shows the errors and warnings on the line under the pointer, and the line that defines a name.
+- **Build** saves and compiles the program to a story file, written beside it where `inform6` writes it (`story.z5`, `story.ulx`), but only when there are no errors. The Results show a page of Cosm's own: the story file, or that there was none; the errors and warnings, each linked to its line; and all that Inform 6 printed.
+- **Play** builds and plays the story in the Story tab, as for a project, but with no Skein to record into.
+- **What isn't there:** the Index, Skein, Transcript, Tests and Extensions tabs, Release, Project Settings and the extensions list, all of which belong to an Inform project, are put away while a program is open.
+
+Inform 6's switches and paths come from the program's own `!%` lines and from **IDE Settings** (below), which are given before the program, as on `inform6`'s command line. Cosm doesn't ship an Inform 6 library, so a program that includes one needs its folder named there or in the program.
+
+Checked by hand on Windows: a program with an error and warnings in it, marked as it opened and listed in the Results after a build; a program that includes another file, compiled to `.z5` and played.
+
 Still to design: following a `(see "...")` heading from the editor; a project outline spanning every file (the headings tree as the compiler assembles it); renaming a chapter, or splitting one out into a file; checking the IE-0003 rules as you type; and searching across all of a project's files.
 
 ## Pages
@@ -149,6 +164,7 @@ Cosm's settings are kept between runs in `ide-settings.json` in your local appli
 - **The size of the pages** (the Results, the Index and the manuals), from 50% to 300%. The browser views don't offer a zoom of their own on every platform, so the page server sets CSS `zoom` on each page as it serves it, and narrows the page by as much (its width in `vw`, which the zoom enlarges again) so it still fits the view and its text rewraps, just as with a browser's zoom. Pages already shown are resized by script. A page that won't wrap (the manuals' contents heading, for one) is cut off, as it would be in a narrower view.
 - **The window's place and size** are kept when it closes, along with whether it was maximized, and it opens there again. With none kept (the first time), or if that place is no longer on any screen (say, a screen was taken away), it opens centered on the main screen, at 1400 by 900 or nine tenths of a smaller screen. A window opened maximized gets the kept size when it's restored.
 - **Where the panels go:** the source files on the left or the right; the editor and pages side by side or one above the other; and the pages after the editor (to its right, or below it) or before it. The window is laid out again as each is chosen.
+- **Inform 6's switches and paths**, for Inform 6 programs, written as on `inform6`'s command line (`-v8 +include_path=C:/Inform/lib`). Changing them checks the open program again.
 
 The window carries Quiddity's icon, for now (`assets/quiddity-icon.png`), and on Windows the program does too (`assets/quiddity-icon.ico`, made from the PNG at 16 to 256 pixels).
 
@@ -166,7 +182,7 @@ None of them is signed. Windows warns before the installer runs, and macOS refus
 
 ## The Prototype
 
-`cosm [PROJECT.inform] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]` opens a project and lists its files (with IE-0003 files under their headings). From there it edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, shows the Results (with a build's problems linked to their file and line), the Index and the manuals, plays the story, keeps its Skein, shows its Transcript, runs its tests, and manages its extensions. Ctrl+S saves, F5 or Ctrl+B builds, Ctrl+R plays, F12 goes to a definition, Ctrl+Space completes, and IDE Settings chooses the editor's font and size, the size of the pages, and where the panels go.
+`cosm [PROJECT.inform | PROGRAM.inf] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]` opens a project and lists its files (with IE-0003 files under their headings). From there it edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, shows the Results (with a build's problems linked to their file and line), the Index and the manuals, plays the story, keeps its Skein, shows its Transcript, runs its tests, and manages its extensions. Ctrl+S saves, F5 or Ctrl+B builds, Ctrl+R plays, F12 goes to a definition, Ctrl+Space completes, and IDE Settings chooses the editor's font and size, the size of the pages, and where the panels go.
 
 Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program that behaves the same. Not yet checked: macOS (WKWebView).
 

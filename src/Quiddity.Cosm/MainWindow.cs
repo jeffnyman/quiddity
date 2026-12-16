@@ -68,11 +68,14 @@ public sealed partial class MainWindow : Window
     private readonly Button play = new() { Content = "Play" };
     private readonly Button release = new() { Content = "Release" };
     private readonly Button cancel = new() { Content = "Cancel", IsEnabled = false };
+    private readonly Button projectSettings = new() { Content = "Project Settings..." };
+    private DockPanel extensionsHeading = new();
     private readonly List<OpenFile> open = [];
     private readonly IdeSettings settings = IdeSettings.Load();
     private SettingsWindow? settingsWindow;
     private (bool, bool, bool) arranged;
     private bool usingLegacy;
+    private string checkedWith = "";
     private InformGrammars grammars;
     private InformProject? project;
     private string lastOutput = "";
@@ -111,8 +114,17 @@ public sealed partial class MainWindow : Window
             (file, line) => GoTo(file, line), say => stage.Text = say, BaseOptions);
         extensions.ExtensionsChanged += RefreshExtensions;
 
-        var openProject = new Button { Content = "Open Project..." };
-        openProject.Click += async (_, _) => await ChooseProjectAsync();
+        var openInform7 = new MenuItem { Header = "Inform 7 Project..." };
+        openInform7.Click += async (_, _) => await ChooseProjectAsync();
+        var openInform6 = new MenuItem { Header = "Inform 6 Program..." };
+        openInform6.Click += async (_, _) => await ChooseProgramAsync();
+        var openProject = new Button { Content = "Open...", Flyout = new MenuFlyout { Items = { openInform7, openInform6 } } };
+        ToolTip.SetTip(openProject, "Open an Inform project (a .inform folder), or an Inform 6 program (an .inf file)");
+        checkSoon.Tick += async (_, _) =>
+        {
+            checkSoon.Stop();
+            await CheckProgramAsync();
+        };
         build.Click += async (_, _) => await BuildAsync();
         play.Click += async (_, _) => await PlayAsync();
         ToolTip.SetTip(release, "Build the story for release, as its Settings.plist and release instructions ask");
@@ -135,7 +147,6 @@ public sealed partial class MainWindow : Window
         var showSettings = new Button { Content = "IDE Settings..." };
         ToolTip.SetTip(showSettings, "The editor's font and size, the size of the pages, and where the panels go");
         showSettings.Click += (_, _) => ShowSettings();
-        var projectSettings = new Button { Content = "Project Settings..." };
         ToolTip.SetTip(projectSettings, "The project's story format, its release as a Blorb, and whether its random numbers are predictable");
         projectSettings.Click += async (_, _) => await ChangeProjectSettingsAsync();
         var panels = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(6) };
@@ -211,6 +222,7 @@ public sealed partial class MainWindow : Window
         Content = root;
         arranged = settings.Layout;
         usingLegacy = settings.UseLegacyExtensions;
+        checkedWith = settings.Inform6Arguments;
         Arrange();
 
         ActualThemeVariantChanged += (_, _) => Recolor();
@@ -246,6 +258,8 @@ public sealed partial class MainWindow : Window
         Closed += (_, _) =>
         {
             building?.Cancel();
+            checking?.Cancel();
+            checkSoon.Stop();
             player.Dispose();
             skein.Dispose();
             extensions.Dispose();
@@ -258,7 +272,8 @@ public sealed partial class MainWindow : Window
             {
             }
         };
-        if (projectPath is not null) Load(new InformProject(projectPath));
+        if (projectPath is not null && Inform6Program.IsProgram(projectPath)) LoadProgram(projectPath);
+        else if (projectPath is not null) Load(new InformProject(projectPath));
         Opened += async (_, _) =>
         {
             if (playAtOnce) await PlayAsync();
@@ -447,7 +462,14 @@ public sealed partial class MainWindow : Window
             stage.Text = $"No source text in {loaded.Path}";
             return;
         }
+        checkSoon.Stop();
+        checking?.Cancel();
+        program = null;
+        inform6Definitions = null;
+        inform6Problems = [];
+        inform6Files = null;
         project = loaded;
+        ShowMode();
         LearnDefinitions(loaded);
         Title = $"{loaded.Name} - Cosm";
         open.Clear();
@@ -465,6 +487,11 @@ public sealed partial class MainWindow : Window
 
     private void RefreshFiles()
     {
+        if (program is not null)
+        {
+            RefreshProgramFiles();
+            return;
+        }
         if (project is null) return;
         files.Items.Clear();
         foreach (var file in project.SourceFiles())
@@ -484,7 +511,7 @@ public sealed partial class MainWindow : Window
         ToolTip.SetTip(create, "Begin a new extension in this project's materials folder");
         create.Click += async (_, _) => await NewExtensionAsync();
         DockPanel.SetDock(create, Dock.Right);
-        return new DockPanel { Margin = new Thickness(8, 12, 8, 6), Children = { create, Collapser("Extensions", extensionTree) } };
+        return extensionsHeading = new DockPanel { Margin = new Thickness(8, 12, 8, 6), Children = { create, Collapser("Extensions", extensionTree) } };
     }
 
     /// <summary>A section's heading, which hides the section's list and shows it again when clicked.</summary>
@@ -615,11 +642,17 @@ public sealed partial class MainWindow : Window
         editor.Options.IndentationSize = 4;
         editor.Options.ConvertTabsToSpaces = false;
         AttachDefinitions(editor);
+        var path = Path.GetFullPath(file.Path);
+        editor.TextArea.TextView.BackgroundRenderers.Add(new ProblemMarkers(() => MarksIn(path)));
         var o = new OpenFile(file, editor, new TabItem());
         o.Install(grammars);
         o.Tab.Content = editor;
         o.Saved(file.Exists);
-        editor.TextChanged += (_, _) => o.Saved(false);
+        editor.TextChanged += (_, _) =>
+        {
+            o.Saved(false);
+            if (program is not null && Inform6Program.IsSource(path)) CheckSoon();
+        };
         open.Add(o);
         editors.Items.Add(o.Tab);
         editors.SelectedItem = o.Tab;
@@ -659,10 +692,15 @@ public sealed partial class MainWindow : Window
     /// <summary>Shows a line of a source file, from a problem or a link: a path, or <c>story.ni</c> and the like.</summary>
     private void GoTo(string file, int line)
     {
-        if (project is null) return;
-        var path = project.Resolve(file);
-        var source = project.SourceFiles().FirstOrDefault(f => string.Equals(f.Path, path, StringComparison.OrdinalIgnoreCase))
+        SourceFile source;
+        if (program is not null) source = program.FileFor(file);
+        else if (project is null) return;
+        else
+        {
+            var path = project.Resolve(file);
+            source = project.SourceFiles().FirstOrDefault(f => string.Equals(f.Path, path, StringComparison.OrdinalIgnoreCase))
                      ?? new SourceFile(path, Path.GetFileName(path), null, ExtensionFiles.IsBuiltIn(path));
+        }
         var o = Open(source);
         var at = Math.Clamp(line, 1, o.Editor.Document.LineCount);
         o.Editor.TextArea.Caret.Line = at;
@@ -717,6 +755,11 @@ public sealed partial class MainWindow : Window
             o.Editor.FontFamily = new FontFamily(settings.EditorFont);
             o.Editor.FontSize = settings.EditorFontSize;
         }
+        if (settings.Inform6Arguments != checkedWith)
+        {
+            checkedWith = settings.Inform6Arguments;
+            CheckSoon();
+        }
         if (server.Zoom != settings.PagesZoom)
         {
             server.Zoom = settings.PagesZoom;
@@ -766,16 +809,10 @@ public sealed partial class MainWindow : Window
     /// </param>
     private async Task<bool> BuildAsync(bool forTesting = false, bool forRelease = false)
     {
+        if (program is not null) return await BuildProgramAsync() is not null;
         if (project is null || building is not null) return false;
         SaveAll();
-        building = new CancellationTokenSource();
-        build.IsEnabled = false;
-        play.IsEnabled = false;
-        release.IsEnabled = false;
-        cancel.IsEnabled = true;
-        progress.IsVisible = true;
-        progress.Value = 0;
-        var token = building.Token;
+        var token = StartBuilding();
         var story = Story.FromProject(project.Path);
         var options = ProjectSettings.Of(project.Path).Options(BaseOptions(), forTesting);
         if (forRelease) options = options with { Release = true, AdditionalArguments = [.. options.AdditionalArguments.Where(a => a != "-rng")] };
@@ -802,15 +839,34 @@ public sealed partial class MainWindow : Window
         }
         finally
         {
-            building.Dispose();
-            building = null;
-            build.IsEnabled = true;
-            play.IsEnabled = true;
-            release.IsEnabled = true;
-            cancel.IsEnabled = player.IsRunning || skein.IsPlayingAll || tests.IsRunning;
-            progress.IsVisible = false;
+            StopBuilding();
         }
         return false;
+    }
+
+    /// <summary>Shows that a build has begun, which only Cancel can be pressed during; the token it is cancelled by.</summary>
+    private CancellationToken StartBuilding()
+    {
+        building = new CancellationTokenSource();
+        build.IsEnabled = false;
+        play.IsEnabled = false;
+        release.IsEnabled = false;
+        cancel.IsEnabled = true;
+        progress.IsVisible = true;
+        progress.Value = 0;
+        return building.Token;
+    }
+
+    /// <summary>Shows that the build has ended.</summary>
+    private void StopBuilding()
+    {
+        building?.Dispose();
+        building = null;
+        build.IsEnabled = true;
+        play.IsEnabled = true;
+        release.IsEnabled = true;
+        cancel.IsEnabled = player.IsRunning || skein.IsPlayingAll || tests.IsRunning;
+        progress.IsVisible = false;
     }
 
     // Releasing
@@ -884,6 +940,11 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private async Task PlayAsync(IReadOnlyList<string>? commands = null)
     {
+        if (program is not null)
+        {
+            await PlayProgramAsync();
+            return;
+        }
         if (project is null || building is not null) return;
         if (!await BuildAsync()) return;
         var storyFile = StoryFile(project);
@@ -931,7 +992,7 @@ public sealed partial class MainWindow : Window
 
     private async Task<string?> AskForFileNameAsync(FileNameRequest request)
     {
-        var folder = project is null ? "" : Path.Combine(project.Path, "Build");
+        var folder = program is not null ? program.Folder : project is null ? "" : Path.Combine(project.Path, "Build");
         return await new FileNameWindow(request, folder).ShowDialog<string?>(this);
     }
 

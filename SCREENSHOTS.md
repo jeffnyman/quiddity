@@ -25,6 +25,7 @@ Cosm is Quiddity's own IDE. [docs/cosm/design.md](docs/cosm/design.md) describes
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="assets/screenshots/cosm-layout.png"><img src="assets/screenshots/thumbs/cosm-layout.png" alt="Another layout: the source list on the right, the editor above the pages"></a><br>Another layout: the source list on the right, the editor above the pages</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-inform6.png"><img src="assets/screenshots/thumbs/cosm-inform6.png" alt="An Inform 6 program: its errors underlined as it's typed, and each in the Results, linked to its line"></a><br>An Inform 6 program: its errors underlined as it's typed, and each in the Results, linked to its line</td>
   </tr>
 </table>
 
