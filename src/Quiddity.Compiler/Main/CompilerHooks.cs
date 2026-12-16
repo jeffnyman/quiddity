@@ -203,9 +203,28 @@ public static class CompilerHooks
             if ((req & IndexStage.EpsMapRequiredBit) != 0)
                 Indexing.GenerateEpsMap(session, Task.EpsmapFile(cm), null);
             // Quiddity's: the Index as data, read after everything else, so that it cannot change them
-            if ((req & IndexStage.IndexRequiredBit) != 0) IndexData.Write(session);
+            if ((req & IndexStage.IndexRequiredBit) != 0) IndexData.Write(session, IndexDeclarations(cm));
             Indexing.CloseSession(session);
         }
+    }
+
+    /// <summary>
+    /// Quiddity's: the sections for the Index as data which the directory extensions the
+    /// story includes declare, in <c>Materials/Data/index-sections.json</c>, in the order they were read.
+    /// </summary>
+    private static List<IndexDeclaration> IndexDeclarations(CompilerModule cm)
+    {
+        var found = new List<IndexDeclaration>();
+        foreach (var E in cm.Foundation.Memory.LoopOver<InformExtension>())
+        {
+            if (E.ReadIntoFile is null || E.AsCopy.LocationIfPath is not { } P) continue;
+            var folder = cm.Foundation.HostPath(P);
+            var file = Path.Combine(folder, "Materials", "Data", "index-sections.json");
+            if (!File.Exists(file)) continue;
+            var work = E.AsCopy.Edition.Work;
+            found.Add(new IndexDeclaration($"{work.Title} by {work.AuthorName}", Path.GetFullPath(folder), Path.GetFullPath(file)));
+        }
+        return found;
     }
 
     private static void InstallSupervisorHooks(CompilerModule cm)

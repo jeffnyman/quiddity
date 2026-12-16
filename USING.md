@@ -113,6 +113,33 @@ This writes the copy into `Hello.materials/Browser Index`; open its `index.html`
 
 As with upstream's tools, `-internal` names other resources to use, and a directory holding `inform7/Internal` is used if you run from it.
 
+### Sections from Extensions
+
+An extension can add sections of its own to the Index as data, and so to the Explore page. Inform's own Index pages stay exactly as Inform writes them. This works for directory extensions (`.i7xd`), which have a `Materials` folder. The extension declares its sections in `Materials/Data/index-sections.json`. (Inform only allows certain folders inside `Materials`, and `Data` is one of them. Files there only go into a release when a story names them, so this one doesn't.)
+
+```jsonc
+// Comments and trailing commas are fine
+{
+  "sections": [
+    { "title": "Reagents", "about": "Everything in the story that can be mixed.",
+      "show": [ { "instancesOf": "reagent" }, { "kindsOf": "reagent" } ] },
+    { "title": "Lab Tools itself",
+      "show": [ { "madeHere": true } ] },
+    { "title": "Mixing",
+      "show": [ { "category": "actions", "name": "mixing" }, { "category": "rulebooks", "name": "mixing rulebook" } ] }
+  ]
+}
+```
+
+Each section has a `title`, an optional `about`, and a `show` list. Each item in `show` picks out entries of the Index, in this order:
+
+- **`instancesOf`:** every instance of a kind, or of a kind of it, such as everything the story makes that's a reagent.
+- **`kindsOf`:** every kind of a kind, not counting the kind itself.
+- **`madeHere`:** everything the extension itself makes. Add a `category` to keep to one of them.
+- **`category` and `name`:** one entry, by its name (in any case). The categories are `kinds`, `instances`, `actions`, `rulebooks`, `rules`, `phrases`, `scenes`, `tables`, `variables`, `properties`, `relations` and `lexicon`.
+
+The sections are worked out when the story compiles, against what it actually contains, so a section about reagents lists the story's reagents. Nothing an extension declares can stop a story compiling. Anything that can't be used (a section with no title, a category that doesn't exist, a name that names nothing) is listed with the sections, and the Explore page shows it.
+
 ## Within a Program
 
 The NuGet package [Quiddity](https://www.nuget.org/packages/Quiddity) (`src/Quiddity.Embedding`) runs the same toolchain from .NET code, the way a language server or a game engine might, without starting a process:
@@ -146,7 +173,7 @@ foreach (var problem in compiled.Problems)
 `Compile` and `Build` also take an `IProgress<CompilationProgress>`, which is told the percentage and stage as upstream's progress bar shows them, and a `CancellationToken`. A few other things worth knowing:
 
 - **The Index.** The results carry the story's Index: its HTML pages and `Headings.xml`, by path. Turning off `CompilationOptions.Index` makes compiling a bit quicker. `WriteBrowserIndex` writes the copy of the Index for browsers described above.
-- **The Index as data.** `IndexData` gives the same information as records: the story's kinds, instances, actions, rules, phrases, scenes, tables, variables, properties, relations and lexicon, each with the file and line where it was made, and the map: each room's place on the World page's grid, its region and color, and its exits. `StoryDefinitions` looks names up in it: what's named at a place in a line, and what might complete the words typed there. It's what the language server's and Cosm's go to definition, hover and completion are built on. Both are experimental for now, so using it gives the warning `QUIDDITY001`.
+- **The Index as data.** `IndexData` gives the same information as records: the story's kinds, instances, actions, rules, phrases, scenes, tables, variables, properties, relations and lexicon, each with the file and line where it was made, and the map: each room's place on the World page's grid, its region and color, and its exits. `Extensions` has the sections the story's extensions add (see "Sections from Extensions" above), and `ItemOf` gives the item each of their entries names. `StoryDefinitions` looks names up in it: what's named at a place in a line, and what might complete the words typed there. It's what the language server's and Cosm's go to definition, hover and completion are built on. Both are experimental for now, so using it gives the warning `QUIDDITY001`.
 - **Extensions.** `InstallExtension`, `UninstallExtension` and `ModerniseExtension` change a project's extensions the way the Inform apps do: first reporting what they'd do, and then, once confirmed, doing it.
 - **Inform 6 programs.** `CheckInform6` compiles an Inform 6 program (an `.inf` file) with Quiddity's port of Inform 6, the way `inform6` would from the program's own folder, and throws the story file away. You get what it printed, and its errors and warnings as `Problem`s, each with its file and line. You can give it switches (such as `-G`, or `+include_path=` for a library), and the text of any file as an editor has it, unsaved, in place of what's on the disk. Its `Inform6Definitions` (experimental, like the Index as data) are the names the program defines, each with its kind and the file and line that defines it, with lookups for an editor: the name at a place in a line, and the names that begin with what's typed.
 - **Resources.** The package brings Inform's resources, with the kits compiled for both virtual machines, and copies them beside your program as `Internal` when it's built or published. `CompilationOptions.InternalDirectory` can name a different copy. (A project inside this repository gets the resources by setting the MSBuild property `QuiddityInstallsResources` to `true`, as `quiddity-inbuild` does.)

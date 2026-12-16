@@ -363,6 +363,74 @@ public sealed class EmbeddingTests
     }
 
     [Fact]
+    public void ExtensionsAddSectionsToTheIndexAsData()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "quiddity-sections-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var extension = Path.Combine(folder, "Story.materials", "Extensions", "Jeff Nyman", "Lab Tools.i7xd");
+            Directory.CreateDirectory(Path.Combine(extension, "Source"));
+            Directory.CreateDirectory(Path.Combine(extension, "Materials", "Data"));
+            File.WriteAllText(Path.Combine(extension, "extension_metadata.json"),
+                "{ \"is\": { \"type\": \"extension\", \"title\": \"Lab Tools\", \"author\": \"Jeff Nyman\", \"version\": \"1\" } }\n");
+            File.WriteAllText(Path.Combine(extension, "Source", "Lab Tools.i7x"),
+                "Version 1 of Lab Tools by Jeff Nyman begins here.\n\nA reagent is a kind of thing.\nA volatile reagent is a kind of reagent.\n" +
+                "Mixing is an action applying to one thing. Understand \"mix [something]\" as mixing.\n" +
+                "Carry out mixing: say \"You mix [the noun].\"\n\nLab Tools ends here.\n");
+            File.WriteAllText(Path.Combine(extension, "Materials", "Data", "index-sections.json"), """
+                // What Lab Tools adds to the Index
+                {
+                  "sections": [
+                    { "title": "Reagents", "about": "What can be mixed.",
+                      "show": [ { "instancesOf": "reagent" }, { "kindsOf": "reagent" } ] },
+                    { "title": "Made here",
+                      "show": [ { "madeHere": true, "category": "actions" }, { "category": "actions", "name": "Mixing" } ] },
+                    { "show": [] },
+                    { "title": "Odd",
+                      "show": [ { "category": "spells", "name": "x" }, { "category": "tables", "name": "Table of Nothing" }, { "what": 1 } ] },
+                  ],
+                }
+                """);
+            Directory.CreateDirectory(Path.Combine(folder, "Story.inform", "Source"));
+            File.WriteAllText(Path.Combine(folder, "Story.inform", "uuid.txt"), "12345678-1234-1234-1234-123456789ABC\n");
+            File.WriteAllText(Path.Combine(folder, "Story.inform", "Source", "story.ni"),
+                "\"Lab\" by \"Tester\"\n\nInclude Lab Tools by Jeff Nyman.\n\nThe Lab is a room. The acid is a reagent in the Lab.\n" +
+                "The ether is a volatile reagent in the Lab. The bench is a supporter in the Lab.\n");
+            var result = Shared(() => Context().Compile(Story.FromProject(Staging.Slashed(Path.Combine(folder, "Story.inform")))));
+            Assert.True(result.Succeeded, result.Output);
+            var data = result.IndexData;
+            Assert.NotNull(data);
+            var part = Assert.Single(data.Extensions ?? []);
+            Assert.Equal("Lab Tools by Jeff Nyman", part.Extension);
+            Assert.EndsWith(Path.Combine("Lab Tools-v1.i7xd", "Materials", "Data", "index-sections.json"), part.File, StringComparison.Ordinal);
+
+            // Each section's entries, in the order it shows them, each leading to the item it names
+            string Shown(IndexedSection section) => string.Join(", ", section.Entries.Select(e =>
+                $"{e.Category} {e.Name}" + (data.ItemOf(e)?.Name == e.Name ? "" : " (lost)")));
+            Assert.Equal(["Reagents", "Made here", "Odd"], part.Sections.Select(s => s.Title));
+            Assert.Equal("What can be mixed.", part.Sections[0].About);
+            Assert.Equal("instances acid, instances ether, kinds volatile reagent", Shown(part.Sections[0]));
+            Assert.Equal("actions mixing", Shown(part.Sections[1]));
+            Assert.Empty(part.Sections[2].Entries);
+
+            // And what couldn't be made of it
+            Assert.Equal(4, part.Problems.Count);
+            Assert.Equal("Section 3 has no \"title\".", part.Problems[0]);
+            Assert.StartsWith("Section \"Odd\" names no category of the Index: \"spells\".", part.Problems[1], StringComparison.Ordinal);
+            Assert.Equal("Section \"Odd\" names nothing in tables called \"Table of Nothing\".", part.Problems[2]);
+            Assert.StartsWith("Section \"Odd\" shows something it doesn't say how to find:", part.Problems[3], StringComparison.Ordinal);
+
+            // A story whose extensions declare nothing has no part for them
+            var plain = Shared(() => Context().Compile(Story.FromSource("The Lab is a room.\n")));
+            Assert.Null(plain.IndexData?.Extensions);
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    [Fact]
     public void CarriesTheMapInTheIndexData()
     {
         const string source = "\"Lab\" by \"Tester\"\n\nThe Lab is a room. The Store is north of the Lab.\n" +
