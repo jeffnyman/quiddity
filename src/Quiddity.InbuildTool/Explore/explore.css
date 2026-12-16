@@ -1,0 +1,147 @@
+/* Quiddity's own: the page exploring the Index as data. */
+:root {
+  --ink: #222;
+  --muted: #6b6b6b;
+  --paper: #fff;
+  --panel: #f4f4f2;
+  --rule: #ddd;
+  --link: #1a5fb4;
+  --way: #777;
+  --chosen: #c01c28;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6e6e6;
+    --muted: #a0a0a0;
+    --paper: #1e1e1e;
+    --panel: #2a2a2a;
+    --rule: #3c3c3c;
+    --link: #8ab4f8;
+    --way: #9a9a9a;
+    --chosen: #ff7b72;
+  }
+  .quiddity-browser-bar { background: #2a2a2a !important; border-color: #3c3c3c !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--link); }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 1.2em;
+  padding: 0.7em 1.2em;
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
+}
+
+.top h1 { margin: 0; font-size: 1.25em; font-weight: 600; }
+
+.search {
+  flex: 1 1 18em;
+  max-width: 32em;
+  padding: 0.35em 0.6em;
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.everything { color: var(--muted); white-space: nowrap; }
+
+.layout { display: flex; align-items: flex-start; }
+
+.contents {
+  position: sticky;
+  top: 3.6em;
+  flex: 0 0 12em;
+  display: flex;
+  flex-direction: column;
+  padding: 1em 0.6em 1em 1.2em;
+}
+
+.contents a {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.15em 0.4em;
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.contents a:hover { background: var(--panel); }
+.contents a.none { color: var(--muted); }
+
+.count { margin-left: 0.6em; color: var(--muted); font-size: 0.85em; font-weight: normal; }
+
+.sections { flex: 1 1 auto; min-width: 0; padding: 0 1.2em 3em 0.6em; }
+
+.category { padding-top: 0.6em; scroll-margin-top: 3.6em; }
+.category h2 { font-size: 1.1em; border-bottom: 1px solid var(--rule); padding-bottom: 0.2em; }
+
+.entries { list-style: none; margin: 0; padding: 0; }
+.entry { padding: 0.25em 0; border-bottom: 1px solid var(--rule); }
+.line { display: flex; flex-wrap: wrap; gap: 0 0.8em; align-items: baseline; }
+.name { font-weight: 600; }
+.what { color: var(--muted); }
+.where { margin-left: auto; color: var(--muted); font-size: 0.85em; white-space: nowrap; }
+a.where { color: var(--link); }
+
+details { margin: 0.2em 0 0.2em 1.2em; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.9em; }
+.children li { padding: 0.1em 0; }
+.children li .what, .children li .where { margin-left: 0.8em; }
+
+.empty { color: var(--muted); font-style: italic; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.4em 1.2em; color: var(--muted); }
+.region { display: inline-flex; align-items: center; gap: 0.4em; }
+.swatch { width: 1em; height: 1em; border: 1px solid var(--rule); border-radius: 2px; }
+
+.level { font-size: 0.95em; color: var(--muted); margin: 1em 0 0.3em; }
+.map-frame { overflow-x: auto; }
+
+svg .way { stroke: var(--way); stroke-width: 2; }
+svg .way.door { stroke-dasharray: 6 4; }
+svg .room { cursor: pointer; }
+svg .room rect { stroke: rgba(0, 0, 0, 0.35); stroke-width: 1; }
+svg .room text { fill: #111; font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+svg .room text.updown { font-size: 11px; }
+svg .room.start rect { stroke-width: 3; }
+svg .room.found rect, svg .room.chosen rect { stroke: var(--chosen); stroke-width: 3; }
+svg .room.faded { opacity: 0.35; }
+svg .room:focus { outline: none; }
+svg .room:focus rect { stroke: var(--link); stroke-width: 3; }
+
+.room-details {
+  margin-top: 0.8em;
+  padding: 0.6em 1em;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.room-details h3 { margin: 0 0 0.2em; font-size: 1.05em; }
+.exits { margin: 0.4em 0 0; padding-left: 1.2em; }
+.exits .direction { font-weight: 600; }
+.exits .where { margin-left: 0.6em; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 720px) {
+  .layout { display: block; }
+  .contents { position: static; flex-direction: row; flex-wrap: wrap; padding: 0.6em 1.2em; }
+  .sections { padding: 0 1.2em 3em; }
+}

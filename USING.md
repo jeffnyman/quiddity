@@ -109,7 +109,7 @@ The compiler writes a project's Index for the Inform apps, so if you open it in 
 $QI -build -project Hello.inform -browser-index
 ```
 
-This writes the copy into `Hello.materials/Browser Index`; open its `index.html`. In the copy, a link to the source shows that line of it, a link to the manuals opens them, and a paste button copies its text so you can paste it into your source. The manuals for browsers are made the first time they're needed, and then kept for every project. If you leave out `-build`, `-browser-index` copies the Index from the last build.
+This writes the copy into `Hello.materials/Browser Index`; open its `index.html`. In the copy, a link to the source shows that line of it, a link to the manuals opens them, and a paste button copies its text so you can paste it into your source. The manuals for browsers are made the first time they're needed, and then kept for every project. If you leave out `-build`, `-browser-index` copies the Index from the last build. The copy also has a page of its own, **Explore**, made from the Index as data: one search box over everything the story made (or everything Inform's own extensions make too), each entry linked to its line of the source, and the map, level by level, where choosing a room shows its exits.
 
 As with upstream's tools, `-internal` names other resources to use, and a directory holding `inform7/Internal` is used if you run from it.
 

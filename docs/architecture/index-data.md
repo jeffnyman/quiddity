@@ -69,8 +69,8 @@ The limit to state plainly: this gives **definitions**, not **references**. The 
 1. A reader in the indexing session that writes `Index/index.json`, for kinds, instances, actions, rulebooks and rules. Tests: the corpus check above, in the index test cases.
 2. The rest of the categories, and the records on `CompilationResult.IndexData`, read from that file.
 3. The language server: go to definition and hover (done), then completion (done). The VS Code extension, and other editors such as Neovim, get them through the server. Cosm doesn't use the server. It has the same lookup from the library, `StoryDefinitions` (done).
-
 4. The map (done): `map` in `index.json`, and `StoryIndex.Map` in the library. See "The Map" below.
+5. A page in the Index for browsers that explores the data (done): `Explore.html` in `Browser Index`. See "Exploring It in a Browser" below.
 
 Each step is its own PR.
 
@@ -85,6 +85,15 @@ The map is what the World page draws: each room with its region, its place on th
 - **Checking it.** The index test cases check the map against the World page of every story in them: the rooms of the page's map, drawn level by level from the top, each row from north to south and from west to east, must be the data's rooms in that order of their positions, with the same colors; and each room's details must list exactly the data's exits, worded as the page words them. Every exit's place must be the target of one of the page's `source:` links, like every other place.
 
 The map adds one field at the end of the file and one optional parameter to `StoryIndex`, so the file's version stays 1, and files written before it still read (with no map).
+
+## Exploring It in a Browser
+
+The Index for browsers (`quiddity-inbuild -browser-index`, and everything that writes the same copy) gains a page of its own, `Explore.html`, linked from the bar at the top of every page, when the project's Index has `index.json`.
+
+- **What it shows.** A search box over everything, and a section for each category, in the order of the Index's pages, each entry saying what it is and linking to its line in the copy's source pages. Rulebooks open to show their rules in order, and scenes their ends. By default only what the story made is listed (entries with a place, or holding one that has), and a checkbox adds what Inform's own extensions make. The Index gives properties no place, so they're only listed with Inform's own, and the page says so.
+- **The map.** Each level is drawn from the top, rooms on the grid the World page uses, in their colors, with lines for the ways between rooms on the same level (dashed through a door) and marks for ways up and down. The start room has a heavier border. Choosing a room shows its region, where it was made, and its exits, each linked to its source; search marks the rooms it finds.
+- **How it's built.** Plain HTML, CSS and JavaScript, with no build step and nothing fetched from the web. The data is held in the page itself (a browser won't read a file beside a page opened from the disk), with each place turned into the file's name, the line, and a link to the line, or no link if the file isn't there. The script and style are written beside the page, from the program.
+- **Checking it.** The Browser Index tests check that the page is written, and linked, only when there's data; that its places link to lines the source pages have; and that nothing in the data can end the script it's held in. How it looks was checked by eye, in headless Edge, in light and dark themes.
 
 ## Decisions
 

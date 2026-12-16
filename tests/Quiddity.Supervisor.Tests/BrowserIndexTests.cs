@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using Quiddity.InbuildTool;
 
 namespace Quiddity.Supervisor.Tests;
@@ -59,6 +60,9 @@ public sealed class BrowserIndexTests
             Assert.Contains("img.src = 'images/doc_images/extraclose.png'", kinds, StringComparison.Ordinal);
             Assert.Contains("url('images/doc_images/ovoid.png')", kinds, StringComparison.Ordinal);
             Assert.Contains("<a href=\"Welcome.html\">Welcome</a>", kinds, StringComparison.Ordinal);
+            // With no Index as data, nothing to explore
+            Assert.DoesNotContain("Explore", kinds, StringComparison.Ordinal);
+            Assert.False(File.Exists(Path.Combine(copy, BrowserIndex.ExplorePageName)));
             // The Index's own links between its pages are left as they are
             Assert.Contains("<a href=Details/0_A.html>", kinds, StringComparison.Ordinal);
 
@@ -76,6 +80,56 @@ public sealed class BrowserIndexTests
             // The compiler's own Index is left as it was
             Assert.Equal(Page.Replace("{THINGS}", project.Things, StringComparison.Ordinal),
                 File.ReadAllText(Path.Combine(project.Index, "Kinds.html")));
+        });
+    }
+
+    [Fact]
+    public void TheIndexAsDataIsExploredOnAPageOfItsOwn()
+    {
+        WithProject(project =>
+        {
+            var story = Path.Combine(project.Directory, "Demo.inform", "Source", "story.ni");
+            string Place(string file, int line) => new JsonObject { ["file"] = file, ["line"] = line }.ToJsonString();
+            const string odd = "</script><b>odd & \"quoted\"</b>";
+            var data = $$$"""
+                {"version":1,"kinds":[{"name":"room","plural":"rooms","superkind":"object","place":null}],
+                "instances":[{"name":"Hall","kind":"room","within":null,"place":{{{Place(story, 3)}}}},
+                {"name":"pebble","kind":"thing","within":"Hall","place":{{{Place(project.Things, 3)}}}},
+                {"name":{{{JsonValue.Create(odd).ToJsonString()}}},"kind":"thing","within":null,"place":{{{Place(Path.Combine(project.Directory, "gone.ni"), 1)}}}}],
+                "actions":[],"rulebooks":[],"rules":[],"phrases":[],"scenes":[],"tables":[],"variables":[],
+                "properties":[],"relations":[],"lexicon":[],
+                "map":{"rooms":[{"name":"Hall","region":null,"x":0,"y":0,"z":0,"color":"#D3D3D3","start":true,
+                "exits":[{"direction":"north","to":null,"door":"oak door","place":{{{Place(story, 3)}}}}],"place":{{{Place(story, 3)}}}}]}}
+                """;
+            File.WriteAllText(Path.Combine(project.Index, "index.json"), data);
+            var (exit, output) = Run(project);
+            Assert.True(exit == 0, output);
+
+            var copy = Path.Combine(project.Materials, BrowserIndex.FolderName);
+            var page = File.ReadAllText(Path.Combine(copy, BrowserIndex.ExplorePageName));
+            Assert.True(File.Exists(Path.Combine(copy, "explore.js")));
+            Assert.True(File.Exists(Path.Combine(copy, "explore.css")));
+            Assert.Contains("<a href=\"Explore.html\">Explore</a>", page, StringComparison.Ordinal);
+            Assert.Contains("<a href=\"Explore.html\">Explore</a>", File.ReadAllText(Path.Combine(copy, "Kinds.html")), StringComparison.Ordinal);
+
+            // The data is in the page, which nothing in it can end early
+            const string opening = "<script type=\"application/json\" id=\"quiddity-index\">";
+            var start = page.IndexOf(opening, StringComparison.Ordinal) + opening.Length;
+            var text = page[start..page.IndexOf("</script>", start, StringComparison.Ordinal)];
+            var held = JsonNode.Parse(text)!;
+            Assert.Equal(odd, (string?)held["instances"]![2]!["name"]);
+
+            // Each place a link to its line in the source pages, or to nothing if the file isn't there
+            static string? Linked(JsonNode? place) => place?.ToJsonString();
+            Assert.Equal("""{"file":"story.ni","line":3,"href":"Source/story.ni.html#line3"}""", Linked(held["instances"]![0]!["place"]));
+            Assert.Equal("""{"file":"things.i7","line":3,"href":"Source/things.i7.html#line3"}""", Linked(held["instances"]![1]!["place"]));
+            Assert.Equal("""{"file":"gone.ni","line":1,"href":null}""", Linked(held["instances"]![2]!["place"]));
+            Assert.Null(held["kinds"]![0]!["place"]);
+            var room = held["map"]!["rooms"]![0]!;
+            Assert.Equal("Source/story.ni.html#line3", (string?)room["place"]!["href"]);
+            Assert.Equal("Source/story.ni.html#line3", (string?)room["exits"]![0]!["place"]!["href"]);
+            Assert.Contains("<tr id=\"line3\"><td class=\"n\">3</td><td>A pebble is in the Hall.</td></tr>",
+                File.ReadAllText(Path.Combine(copy, "Source", "things.i7.html")), StringComparison.Ordinal);
         });
     }
 
