@@ -146,6 +146,48 @@ describe("The Quiddity extension", () => {
     );
   });
 
+  it("shows Inform 6's errors, keeping its own Inform 6 outline", async function () {
+    if (!findProgram()) {
+      this.skip();
+    }
+    const file = path.join(scratch, "hello.inf");
+    fs.writeFileSync(
+      file,
+      '[ Main;\n    print "Hello.^";\n    Greet();\n];\n\n[ Greet;\n    print 1 +;\n];\n',
+    );
+    const uri = vscode.Uri.file(file);
+    const document = await vscode.workspace.openTextDocument(uri);
+    await vscode.window.showTextDocument(document);
+
+    const error = await until("the error", () => {
+      const found = vscode.languages.getDiagnostics(uri);
+      return found.length > 0 ? found : undefined;
+    });
+    assert.strictEqual(error.length, 1);
+    assert.strictEqual(error[0].message, 'Missing operand for "+"');
+    assert.strictEqual(error[0].source, "Inform 6");
+    assert.strictEqual(error[0].range.start.line, 6);
+
+    // The outline is the extension's, not the server's outline of Inform 7
+    const symbols = await symbolsOf(uri);
+    assert.deepStrictEqual(
+      symbols?.map((s) => s.name),
+      ["Main", "Greet"],
+    );
+
+    // Fixing the text clears the error, without saving it
+    const editor = vscode.window.activeTextEditor!;
+    await editor.edit((e) =>
+      e.replace(new vscode.Range(6, 4, 6, 14), "print 1 + 2;"),
+    );
+    await until("the error to clear", () =>
+      vscode.languages.getDiagnostics(uri).length === 0 ? true : undefined,
+    );
+    await vscode.commands.executeCommand(
+      "workbench.action.revertAndCloseActiveEditor",
+    );
+  });
+
   it("builds a project, writing its story file and Index", async function () {
     if (!findProgram()) {
       this.skip();

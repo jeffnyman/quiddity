@@ -17,7 +17,9 @@ namespace Quiddity.LanguageServer;
 /// it, so that its <c>Build</c> folder holds what the last compilation made; a project is
 /// compiled once at a time, a newer request cancelling an older. A story by itself (a
 /// <c>.ni</c> file in no project) is compiled from its text in the editor, saved or not,
-/// shortly after each change, in a temporary project of its own.
+/// shortly after each change, in a temporary project of its own. An Inform 6 program (an
+/// <c>.inf</c> file in no project) is compiled by Inform 6 in the same way: see
+/// <c>Server.Inform6.cs</c>.
 /// </para>
 /// </summary>
 internal sealed partial class Server
@@ -201,7 +203,8 @@ internal sealed partial class Server
     /// <summary>
     /// Takes the editor's initialization options, all optional: <c>internalDirectory</c> and
     /// <c>externalDirectory</c>, as for <see cref="CompilationOptions"/>, and <c>format</c>,
-    /// <c>glulx</c> (the default) or <c>zmachine</c>.
+    /// <c>glulx</c> (the default) or <c>zmachine</c>; and <c>inform6Arguments</c>, the switches
+    /// and path settings Inform 6 programs are compiled with.
     /// </summary>
     private void Initialize(JsonObject? parameters)
     {
@@ -216,6 +219,7 @@ internal sealed partial class Server
             {
                 Format = format.Equals("zmachine", StringComparison.OrdinalIgnoreCase) ? StoryFormat.ZMachine : StoryFormat.Glulx,
             };
+        InitializeInform6(given);
     }
 
     private static JsonObject Capabilities() => new()
@@ -260,6 +264,7 @@ internal sealed partial class Server
             documents[uri] = document;
         }
         if (TargetOf(document) is { Project: null } loose) Schedule(loose, TypingPause);
+        else if (IsInform6Inclusion(document)) RecheckInform6Programs(TypingPause);
     }
 
     private void Saved(JsonObject? parameters)
@@ -289,11 +294,15 @@ internal sealed partial class Server
             }
             Publish(loose.Key, []);
         }
+        // What the programs which include it see is now what is on the disk
+        else if (IsInform6Inclusion(document)) RecheckInform6Programs(TimeSpan.Zero);
     }
 
     private JsonArray DocumentSymbols(JsonObject? parameters)
     {
         var uri = (string?)parameters?["textDocument"]?["uri"] ?? throw new InvalidDataException("No uri.");
+        // The outline is of Inform 7's headings, which Inform 6 has none of
+        if (Places.PathOf(uri) is { } file && Places.IsInform6Source(file)) return [];
         string text;
         lock (gate)
             text = documents.TryGetValue(uri, out var open) ? open.Text
@@ -322,10 +331,16 @@ internal sealed partial class Server
         return symbols;
     }
 
-    /// <summary>What compiling a document means: its project, or, for a story by itself, the document alone; null if neither.</summary>
+    /// <summary>
+    /// What compiling a document means: its project, or, for a story by itself or an Inform 6
+    /// program, the document alone; null if none of these. An Inform 6 file in a project, such
+    /// as the <c>auto.inf</c> a build writes, means nothing.
+    /// </summary>
     private static Target? TargetOf(Document document)
     {
         if (document.Path is not { } path) return null;
+        if (Places.IsInform6Source(path))
+            return Places.IsInform6Program(path) && Places.ProjectOf(path) is null ? new Target(path, null, document.Uri, IsInform6: true) : null;
         if (Places.ProjectOf(path) is { } project) return new Target(project, project, null);
         return Places.IsStorySource(path) ? new Target(path, null, document.Uri) : null;
     }
@@ -374,6 +389,11 @@ internal sealed partial class Server
 
     private void Compile(Target target, CancellationToken cancellationToken)
     {
+        if (target.IsInform6)
+        {
+            CompileInform6(target, cancellationToken);
+            return;
+        }
         var (story, directory) = target.Project is { } project
             ? (Story.FromProject(project), Path.GetDirectoryName(project))
             : (Story.FromSource(TextOf(target.LooseUri!)), Path.GetDirectoryName(target.Key));
@@ -769,7 +789,7 @@ internal sealed partial class Server
             {
                 ["range"] = LineRange(at.Item1, at.Item2),
                 ["severity"] = problem.Severity == ProblemSeverity.Warning ? 2 : 1,
-                ["source"] = "Quiddity",
+                ["source"] = target.IsInform6 ? "Inform 6" : "Quiddity",
                 ["message"] = problem.Message,
             };
             if (problem.Code is { } code) diagnostic["code"] = code;
@@ -784,7 +804,7 @@ internal sealed partial class Server
             {
                 ["range"] = LineRange(source, 1),
                 ["severity"] = 1,
-                ["source"] = "Quiddity",
+                ["source"] = target.IsInform6 ? "Inform 6" : "Quiddity",
                 ["message"] = Failure(result.Output),
             });
         return byUri;
@@ -854,8 +874,8 @@ internal sealed partial class Server
     /// <summary>A document open in the editor.</summary>
     private sealed record Document(string Uri, string? Path, string Text);
 
-    /// <summary>What is compiled: a project, or a story by itself, keyed by its path.</summary>
-    private sealed record Target(string Key, string? Project, string? LooseUri);
+    /// <summary>What is compiled: a project, or a story by itself or an Inform 6 program, keyed by its path.</summary>
+    private sealed record Target(string Key, string? Project, string? LooseUri, bool IsInform6 = false);
 
     /// <summary>A compilation, scheduled or running.</summary>
     private sealed class Compilation(CancellationTokenSource cancellation, bool isBuild)

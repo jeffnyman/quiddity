@@ -78,7 +78,7 @@ internal sealed class IntestPrograms
     }
 
     /// <summary>The stack size of the threads Inform 6 and the interpreters run on: Inform 6's parsing is recursive.</summary>
-    private const int InProcessToolsStack = InbuildTool.InProcessTools.Inform6StackSize;
+    internal const int InProcessToolsStack = InbuildTool.InProcessTools.Inform6StackSize;
 
     private string Host(string path) => f.HostPath(path);
 
@@ -160,7 +160,7 @@ internal sealed class IntestPrograms
         });
     }
 
-    private static int OnThread(int stackSize, Func<int> run)
+    internal static int OnThread(int stackSize, Func<int> run)
     {
         var code = 0;
         ExceptionDispatchInfo? failure = null;

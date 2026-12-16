@@ -17,7 +17,7 @@ namespace Quiddity;
 /// from several threads at once, and several contexts side by side; two runs at once
 /// should not use the same project, though they may share the built-in resources.
 /// </summary>
-public sealed class CompilationContext
+public sealed partial class CompilationContext
 {
     /// <summary>A context with the given options, or the defaults.</summary>
     public CompilationContext(CompilationOptions? options = null)

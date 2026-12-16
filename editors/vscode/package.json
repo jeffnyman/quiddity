@@ -451,6 +451,15 @@
           "default": "glulx",
           "markdownDescription": "The virtual machine to compile for, for a project whose `Settings.plist` (written by the Inform apps) does not say, and for a story by itself. It changes which problems some stories have."
         },
+        "quiddity.inform6.arguments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine-overridable",
+          "markdownDescription": "Switches and path settings for Inform 6, as on its command line, when it compiles an Inform 6 program (an `.inf` file) for its errors: for example `[\"-G\", \"+include_path=/path/to/library\"]` for Glulx and a library. Relative paths are from the program's folder. A program's own `!%` lines are followed too."
+        },
         "quiddity.internalPath": {
           "type": "string",
           "default": "",
