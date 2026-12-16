@@ -6,7 +6,7 @@ namespace Quiddity.Cosm;
 
 internal static class Program
 {
-    /// <summary>Runs the IDE: <c>cosm [PROJECT.inform]</c>, or <c>cosm --version</c> to print its version.</summary>
+    /// <summary>Runs the IDE: <c>cosm [PROJECT.inform | PROGRAM.inf]</c>, or <c>cosm --version</c> to print its version.</summary>
     [STAThread]
     public static void Main(string[] args)
     {

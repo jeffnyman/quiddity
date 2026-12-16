@@ -31,7 +31,43 @@ public sealed partial class CompilationContext
     /// <see cref="CompilationResult.Inform6Definitions"/> are the names the program defines.
     /// </returns>
     public CompilationResult CheckInform6(string sourceFile, IReadOnlyList<string>? arguments = null,
-        Func<string, string?>? sourceText = null, CancellationToken cancellationToken = default)
+        Func<string, string?>? sourceText = null, CancellationToken cancellationToken = default) =>
+        RunInform6(sourceFile, arguments, sourceText, null, cancellationToken);
+
+    /// <summary>
+    /// Compiles an Inform 6 program to a story file, as <c>inform6</c> would from the
+    /// program's own folder, following its <c>!%</c> lines as <see cref="CheckInform6"/> does.
+    /// The story file is written only if the program compiles without errors, and then
+    /// where <c>inform6</c> writes it: unless <paramref name="storyFile"/> says otherwise,
+    /// beside the program, named after it, with the extension of its virtual machine
+    /// (<c>story.z5</c>, <c>story.z8</c> or <c>story.ulx</c>, say).
+    /// </summary>
+    /// <param name="sourceFile">The program's main source file, such as <c>story.inf</c>.</param>
+    /// <param name="arguments">Switches and path settings for <c>inform6</c>, as for <see cref="CheckInform6"/>.</param>
+    /// <param name="storyFile">Where to write the story file; null for where <c>inform6</c> would.</param>
+    /// <param name="sourceText">The text of a source file to compile in place of the file, as for <see cref="CheckInform6"/>.</param>
+    /// <param name="cancellationToken">Stops the compiler, which then throws <see cref="OperationCanceledException"/>.</param>
+    /// <returns>
+    /// As for <see cref="CheckInform6"/>, with the story file's contents in
+    /// <see cref="BuildResult.StoryFile"/> and where it was written in
+    /// <see cref="BuildResult.StoryFilePath"/>, if it was.
+    /// </returns>
+    public BuildResult BuildInform6(string sourceFile, IReadOnlyList<string>? arguments = null, string? storyFile = null,
+        Func<string, string?>? sourceText = null, CancellationToken cancellationToken = default) =>
+        (BuildResult)RunInform6(sourceFile, arguments, sourceText, storyFile ?? "", cancellationToken);
+
+    /// <summary>
+    /// The extension <c>inform6</c> gives the story files it names: <c>.z</c> and the
+    /// Z-machine's version, or <c>.ulx</c> for Glulx.
+    /// </summary>
+    private static string? StoryExtension(byte[] story) =>
+        story.Length >= 4 && story.AsSpan(0, 4).SequenceEqual("Glul"u8) ? ".ulx"
+        : story.Length >= 64 && story[0] is >= 3 and <= 8 ? ".z" + story[0]
+        : null;
+
+    /// <summary>Runs Inform 6 on a program, keeping the story file it makes if <paramref name="keep"/> is given: "" for where inform6 would put it.</summary>
+    private CompilationResult RunInform6(string sourceFile, IReadOnlyList<string>? arguments,
+        Func<string, string?>? sourceText, string? keep, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrEmpty(sourceFile);
         var source = Path.GetFullPath(sourceFile);
@@ -52,14 +88,38 @@ public sealed partial class CompilationContext
             };
             string[] args = [.. arguments ?? [], source, Path.Combine(scratch.FullName, "story")];
             var code = IntestPrograms.OnThread(IntestPrograms.InProcessToolsStack, () => compiler.Run(args));
-            return new CompilationResult
+            var succeeded = code == 0 && !problems.Any(p => p.Severity == ProblemSeverity.Problem);
+            if (keep is null)
             {
-                Succeeded = code == 0 && !problems.Any(p => p.Severity == ProblemSeverity.Problem),
+                return new CompilationResult
+                {
+                    Succeeded = succeeded,
+                    ExitCode = code,
+                    Output = Encoding.UTF8.GetString(output.ToArray()),
+                    Problems = problems,
+                    Inform6Definitions = definitions,
+                };
+            }
+            var made = Path.Combine(scratch.FullName, "story");
+            byte[]? story = succeeded && File.Exists(made) ? File.ReadAllBytes(made) : null;
+            string? writtenTo = null;
+            if (story is not null)
+            {
+                writtenTo = keep.Length > 0
+                    ? Path.GetFullPath(keep)
+                    : Path.Combine(Path.GetDirectoryName(source)!, Path.GetFileNameWithoutExtension(source) + StoryExtension(story));
+                File.WriteAllBytes(writtenTo, story);
+            }
+            return new BuildResult
+            {
+                Succeeded = story is not null,
                 ExitCode = code,
                 Output = Encoding.UTF8.GetString(output.ToArray()),
                 Problems = problems,
                 Inform6Definitions = definitions,
 #pragma warning restore QUIDDITY001
+                StoryFile = story,
+                StoryFilePath = writtenTo,
             };
         }
         finally

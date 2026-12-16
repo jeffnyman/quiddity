@@ -330,6 +330,53 @@ public sealed class EmbeddingTests
         }
     }
 
+    [Fact]
+    public void BuildsInform6ProgramsIntoStoryFiles()
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-i6-");
+        try
+        {
+            var main = Path.Combine(folder.FullName, "hello.inf");
+            File.WriteAllText(main, "[ Main; print \"Hello.^\"; ];\n");
+
+            // Written where inform6 writes it: beside the program, named after it
+            var built = new CompilationContext().BuildInform6(main);
+            Assert.True(built.Succeeded, built.Output);
+            var z5 = Path.Combine(folder.FullName, "hello.z5");
+            Assert.Equal(z5, built.StoryFilePath);
+            Assert.Equal(File.ReadAllBytes(z5), built.StoryFile);
+            Assert.Equal(5, built.StoryFile![0]);
+
+            // The program's own !% lines choose its virtual machine, and so the extension
+            File.WriteAllText(main, "!% -G\n[ Main; ];\n");
+            var glulx = new CompilationContext().BuildInform6(main);
+            Assert.Equal(Path.Combine(folder.FullName, "hello.ulx"), glulx.StoryFilePath);
+            Assert.True(glulx.StoryFile.AsSpan(0, 4).SequenceEqual("Glul"u8));
+
+            // Or switches given, and a place of the caller's choosing
+            File.WriteAllText(main, "[ Main; ];\n");
+            var chosen = Path.Combine(folder.FullName, "elsewhere.dat");
+            var v8 = new CompilationContext().BuildInform6(main, ["-v8"], chosen);
+            Assert.Equal(chosen, v8.StoryFilePath);
+            Assert.Equal(8, File.ReadAllBytes(chosen)[0]);
+
+            // A program with errors writes nothing, and leaves alone what an earlier build wrote
+            File.Delete(z5);
+            var broken = new CompilationContext().BuildInform6(main, sourceText: path =>
+                path == Path.GetFullPath(main) ? "[ Main; x = ; ];\n" : null);
+            Assert.False(broken.Succeeded);
+            Assert.Null(broken.StoryFile);
+            Assert.Null(broken.StoryFilePath);
+            Assert.NotEmpty(broken.Problems);
+            Assert.False(File.Exists(z5));
+            Assert.Equal(["elsewhere.dat", "hello.inf", "hello.ulx"], folder.GetFiles().Select(f => f.Name).Order(StringComparer.Ordinal));
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
+    }
+
 #pragma warning disable QUIDDITY001 // the Index as data is experimental
     [Fact]
     public void CarriesTheIndexAsData()

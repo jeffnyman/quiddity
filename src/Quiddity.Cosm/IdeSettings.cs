@@ -64,6 +64,13 @@ public sealed class IdeSettings
         }
     }
 
+    /// <summary>
+    /// Switches and path settings given to <c>inform6</c> for an Inform 6 program, as on its
+    /// command line: <c>-v8 +include_path=C:/Inform/lib</c>, say. A program's own <c>!%</c>
+    /// lines are followed as well.
+    /// </summary>
+    public string Inform6Arguments { get; set; } = "";
+
     /// <summary>Where the window was, and its size, when it was last closed; null until it has been.</summary>
     public WindowPlace? Window { get; set; }
 
@@ -109,6 +116,7 @@ public sealed class IdeSettings
     public void Tidy()
     {
         if (string.IsNullOrWhiteSpace(EditorFont)) EditorFont = SerifFonts;
+        Inform6Arguments ??= "";
         EditorFontSize = double.IsFinite(EditorFontSize)
             ? Math.Clamp(EditorFontSize, SmallestFontSize, LargestFontSize)
             : DefaultFontSize;

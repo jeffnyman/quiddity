@@ -67,4 +67,10 @@ public sealed class BuildResult : CompilationResult
 
     /// <summary>The Blorb file (<c>output.gblorb</c> or <c>output.zblorb</c>), if the build was for release and made one.</summary>
     public byte[]? Blorb { get; init; }
+
+    /// <summary>
+    /// Where the story file was written, for a build of an Inform 6 program by
+    /// <see cref="CompilationContext.BuildInform6"/> which made one; null for any other build.
+    /// </summary>
+    public string? StoryFilePath { get; init; }
 }

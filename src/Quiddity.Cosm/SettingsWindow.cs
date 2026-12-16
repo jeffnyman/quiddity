@@ -10,7 +10,7 @@ namespace Quiddity.Cosm;
 /// <summary>
 /// Chooses the font the source text is shown in, from those installed, and its size; the
 /// size of the pages (the Results, the Index and the manuals); where the window's panels
-/// go; and whether builds use the legacy extensions area. Each change is shown at once, in the window as well as in the sample here.
+/// go; whether builds use the legacy extensions area; and what Inform 6 programs are compiled with. Each change is shown at once, in the window as well as in the sample here.
 /// </summary>
 public sealed class SettingsWindow : Window
 {
@@ -49,6 +49,12 @@ public sealed class SettingsWindow : Window
             TextWrapping = TextWrapping.Wrap,
         },
     };
+    private readonly TextBox inform6Arguments = new()
+    {
+        PlaceholderText = "-v8 +include_path=C:/Inform/lib",
+        FontFamily = new FontFamily(IdeSettings.MonospacedFonts),
+        MinWidth = 320,
+    };
     private readonly ComboBox pagesPlace = Choices("After the editor (right or below)", "Before the editor (left or above)");
 
     /// <param name="settings">The settings to change, in place.</param>
@@ -74,6 +80,7 @@ public sealed class SettingsWindow : Window
         arrangement.SelectedIndex = settings.Stacked ? 1 : 0;
         pagesPlace.SelectedIndex = settings.PagesFirst ? 1 : 0;
         legacy.IsChecked = settings.UseLegacyExtensions;
+        inform6Arguments.Text = settings.Inform6Arguments;
 
         fonts.SelectionChanged += (_, _) =>
         {
@@ -113,11 +120,17 @@ public sealed class SettingsWindow : Window
             Changed();
         };
 
+        inform6Arguments.TextChanged += (_, _) =>
+        {
+            settings.Inform6Arguments = inform6Arguments.Text ?? "";
+            Changed();
+        };
+
         var done = new Button { Content = "Done", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true, IsCancel = true };
         done.Click += (_, _) => Close();
         // The font's settings above its sample, the rest below; their labels line up
         var form = Form(2);
-        var more = Form(8);
+        var more = Form(11);
         Put(form, new TextBlock { Text = "Source text font", VerticalAlignment = VerticalAlignment.Center }, 0, 0);
         Put(form, fonts, 0, 1);
         Put(form, new TextBlock { Text = "Size", VerticalAlignment = VerticalAlignment.Center }, 1, 0);
@@ -148,6 +161,21 @@ public sealed class SettingsWindow : Window
         };
         Grid.SetColumnSpan(legacyNote, 2);
         Put(more, legacyNote, 7, 0);
+        var inform6Heading = new TextBlock { Text = "Inform 6 programs", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
+        Grid.SetColumnSpan(inform6Heading, 2);
+        Put(more, inform6Heading, 8, 0);
+        Put(more, new TextBlock { Text = "Switches and paths", VerticalAlignment = VerticalAlignment.Center }, 9, 0);
+        Put(more, inform6Arguments, 9, 1);
+        var inform6Note = new TextBlock
+        {
+            Text = "Given to Inform 6 before the program, as on its command line, such as where its library is. " +
+                   "A program's own !% lines are followed too.",
+            Opacity = 0.7,
+            FontSize = 12,
+            TextWrapping = TextWrapping.Wrap,
+        };
+        Grid.SetColumnSpan(inform6Note, 2);
+        Put(more, inform6Note, 10, 0);
         Content = new StackPanel
         {
             [Grid.IsSharedSizeScopeProperty] = true,
