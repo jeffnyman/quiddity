@@ -9,7 +9,8 @@ namespace Quiddity;
 /// <summary>
 /// The Index as data: what the story's Index shows about its kinds, instances, actions,
 /// rules, phrases, scenes, tables, variables, properties, relations and lexicon, each
-/// with the place where it was made, and its map (see <see cref="CompilationResult.IndexData"/>).
+/// with the place where it was made, its map, and the sections the extensions it includes
+/// add (see <see cref="CompilationResult.IndexData"/>).
 /// </summary>
 /// <remarks>
 /// It is read from the <c>index.json</c> the compiler writes beside the Index's pages.
@@ -31,7 +32,8 @@ public sealed record StoryIndex(
     IReadOnlyList<IndexedProperty> Properties,
     IReadOnlyList<IndexedRelation> Relations,
     IReadOnlyList<IndexedTerm> Lexicon,
-    IndexedMap? Map = null)
+    IndexedMap? Map = null,
+    IReadOnlyList<IndexedExtensionSections>? Extensions = null)
 {
     /// <summary>The diagnostic given for using these experimental records.</summary>
     public const string Diagnostic = "QUIDDITY001";
@@ -44,6 +46,32 @@ public sealed record StoryIndex(
     public IEnumerable<IIndexedItem> Items =>
         Kinds.Concat<IIndexedItem>(Instances).Concat(Actions).Concat(Rulebooks).Concat(Rules).Concat(Phrases)
             .Concat(Scenes).Concat(Tables).Concat(Variables).Concat(Properties).Concat(Relations).Concat(Lexicon);
+
+    /// <summary>
+    /// What an entry of an extension's section names, from the list of its category; null
+    /// if the data has no such entry.
+    /// </summary>
+    public IIndexedItem? ItemOf(IndexedSectionEntry entry)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+        IEnumerable<IIndexedItem>? list = entry.Category switch
+        {
+            "kinds" => Kinds,
+            "instances" => Instances,
+            "actions" => Actions,
+            "rulebooks" => Rulebooks,
+            "rules" => Rules,
+            "phrases" => Phrases,
+            "scenes" => Scenes,
+            "tables" => Tables,
+            "variables" => Variables,
+            "properties" => Properties,
+            "relations" => Relations,
+            "lexicon" => Lexicon,
+            _ => null,
+        };
+        return list?.ElementAtOrDefault(entry.Index);
+    }
 
     /// <summary>Reads the data from the text of an <c>index.json</c>; null if it is not of a form this version reads.</summary>
     public static StoryIndex? Parse(string json)
@@ -163,6 +191,30 @@ public sealed record IndexedRoom(string Name, string? Region, int X, int Y, int 
 /// </summary>
 [Experimental(StoryIndex.Diagnostic)]
 public sealed record IndexedExit(string Direction, string? To, string? Door, IndexedPlace? Place);
+
+/// <summary>
+/// The sections an extension the story includes adds to the Index as data, as its
+/// <c>Materials/Data/index-sections.json</c> declares them, and what could not be made of
+/// that declaration.
+/// </summary>
+/// <param name="Extension">The extension, as "Title by Author".</param>
+/// <param name="File">The full path of its <c>index-sections.json</c>.</param>
+/// <param name="Sections">Its sections, in the order it declares them.</param>
+/// <param name="Problems">What could not be made of the declaration, such as a section with no title, or a name which names nothing.</param>
+[Experimental(StoryIndex.Diagnostic)]
+public sealed record IndexedExtensionSections(string Extension, string File, IReadOnlyList<IndexedSection> Sections, IReadOnlyList<string> Problems);
+
+/// <summary>A section an extension adds: its title, what it is about, and its entries, in the order it shows them.</summary>
+[Experimental(StoryIndex.Diagnostic)]
+public sealed record IndexedSection(string Title, string? About, IReadOnlyList<IndexedSectionEntry> Entries);
+
+/// <summary>
+/// An entry of an extension's section: the category of the data it is in (<c>kinds</c>,
+/// <c>instances</c>, <c>rules</c> and so on, as <c>index.json</c> names them), its place in
+/// that category's list, and its name. <see cref="StoryIndex.ItemOf"/> gives the item.
+/// </summary>
+[Experimental(StoryIndex.Diagnostic)]
+public sealed record IndexedSectionEntry(string Category, int Index, string? Name);
 
 /// <summary>The JSON of <c>index.json</c>: properties in camel case.</summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]

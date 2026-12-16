@@ -71,6 +71,7 @@ The limit to state plainly: this gives **definitions**, not **references**. The 
 3. The language server: go to definition and hover (done), then completion (done). The VS Code extension, and other editors such as Neovim, get them through the server. Cosm doesn't use the server. It has the same lookup from the library, `StoryDefinitions` (done).
 4. The map (done): `map` in `index.json`, and `StoryIndex.Map` in the library. See "The Map" below.
 5. A page in the Index for browsers that explores the data (done): `Explore.html` in `Browser Index`. See "Exploring It in a Browser" below.
+6. Sections from extensions (done): `extensions` in `index.json`, `StoryIndex.Extensions` in the library, and on the Explore page. See "Sections from Extensions" below.
 
 Each step is its own PR.
 
@@ -94,6 +95,16 @@ The Index for browsers (`quiddity-inbuild -browser-index`, and everything that w
 - **The map.** Each level is drawn from the top, rooms on the grid the World page uses, in their colors, with lines for the ways between rooms on the same level (dashed through a door) and marks for ways up and down. The start room has a heavier border. Choosing a room shows its region, where it was made, and its exits, each linked to its source; search marks the rooms it finds.
 - **How it's built.** Plain HTML, CSS and JavaScript, with no build step and nothing fetched from the web. The data is held in the page itself (a browser won't read a file beside a page opened from the disk), with each place turned into the file's name, the line, and a link to the line, or no link if the file isn't there. The script and style are written beside the page, from the program.
 - **Checking it.** The Browser Index tests check that the page is written, and linked, only when there's data; that its places link to lines the source pages have; and that nothing in the data can end the script it's held in. How it looks was checked by eye, in headless Edge, in light and dark themes.
+
+## Sections from Extensions
+
+Upstream's Index has a fixed layout: `Internal/Miscellany/Standard.indext` lists the elements of each page by a two-letter code, and each element is code in the index module. An extension can't add one. Quiddity lets an extension add sections to the Index as data instead, and so to the Explore page, while Inform's own pages stay exactly as Inform writes them (the user's decision, 2026-12-16).
+
+- **Where they're declared.** In a directory extension's `Materials/Data/index-sections.json`. Upstream checks what's in an extension's `Materials` and rejects a folder it doesn't know (`Index` was the first idea, and Inform refused it), but it allows `Data` and doesn't check what's in it. Data files only go into a release when the story names them. Single-file extensions (`.i7x`) have no `Materials`, so they can't take part.
+- **What they can show.** Lists made from the data, declared in the file, not HTML or code: `instancesOf` a kind (and kinds of it), `kindsOf` a kind, everything `madeHere` (an entry whose place is in the extension's folder, optionally in one `category`), or one entry by `category` and `name`. Each section has a `title`, an optional `about`, and its `show` list. The file may have comments and trailing commas.
+- **When they're worked out.** As the compiler writes `index.json`, against the data it has just written: the compiler hook (`CompilerHooks`) finds the directory extensions the story read, and `IndexData.Write` resolves their declarations. Each extension's part has its name, the file, its sections (each entry the category, its place in that category's list, and its name), and its `problems`, which say what couldn't be made of the declaration. Nothing in a declaration can make a compilation fail, and a story whose extensions declare nothing has no `extensions` field, so its `index.json` is as before.
+- **Reading them.** The library's `StoryIndex.Extensions` holds them, and `StoryIndex.ItemOf` gives the item an entry names. The Explore page shows them first, under each extension's name, with all their entries (they're there because the extension asked for them), followed by the problems if there are any.
+- **Checking it.** `EmbeddingTests.ExtensionsAddSectionsToTheIndexAsData` compiles a project with a directory extension that declares sections, some of them wrong on purpose. None of the corpus's extensions declare sections, so the index test cases go on checking `index.json` as before, and it has no `extensions` field.
 
 ## Decisions
 

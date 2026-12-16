@@ -114,67 +114,110 @@
   var mapPart = map ? drawMap(map) : null;
   if (mapPart) {
     body.appendChild(mapPart.section);
+    var mapLink = element("a", null, "Map");
+    mapLink.href = "#map";
+    contents.appendChild(mapLink);
   }
 
-  var parts = sections.filter(function (s) { return Array.isArray(data[s.key]); }).map(function (section) {
-    var part = element("section", "category");
-    part.id = section.key;
-    var heading = element("h2", null, section.title);
+  var byKey = {};
+  sections.forEach(function (s) { byKey[s.key] = s; });
+
+  // An entry of a category, as a list item, with the text search looks in
+  function entry(section, item) {
+    var li = element("li", "entry");
+    var line = element("div", "line");
+    line.appendChild(named(labelOf(section, item), item.place));
+    var what = section.describe(item);
+    if (what) line.appendChild(element("span", "what", what));
+    line.appendChild(element("span", "where", where(item.place)));
+    li.appendChild(line);
+    var childNames = [];
+    if (section.children && (item[section.children] || []).length) {
+      var details = element("details");
+      details.appendChild(element("summary", null, section.key === "rulebooks" ? "Its rules, in order" : "Its ends"));
+      var sub = element(section.key === "rulebooks" ? "ol" : "ul", "children");
+      item[section.children].forEach(function (c) {
+        var shown = section.child(c);
+        childNames.push(shown.name);
+        var cl = element("li");
+        cl.appendChild(named(shown.name, shown.place));
+        if (shown.what) cl.appendChild(element("span", "what", shown.what));
+        cl.appendChild(element("span", "where", where(shown.place)));
+        sub.appendChild(cl);
+      });
+      details.appendChild(sub);
+      li.appendChild(details);
+    }
+    return {
+      element: li,
+      own: isOwn(section, item),
+      text: [labelOf(section, item), what].concat(childNames).join(" \u0001 ").toLowerCase()
+    };
+  }
+
+  // A section of the page, and its link in the contents: its entries are [section, item] pairs
+  function part(id, title, options) {
+    var section = element("section", "category");
+    section.id = id;
+    var heading = element("h2", null, title);
     var count = element("span", "count");
     heading.appendChild(count);
-    part.appendChild(heading);
+    section.appendChild(heading);
+    if (options.about) section.appendChild(element("p", "about", options.about));
     var list = element("ul", "entries");
-    part.appendChild(list);
+    section.appendChild(list);
     var empty = element("p", "empty", "Nothing here.");
-    part.appendChild(empty);
-    body.appendChild(part);
+    section.appendChild(empty);
+    body.appendChild(section);
 
-    var link = element("a", null, section.title);
-    link.href = "#" + section.key;
+    var link = element("a", options.from ? "added" : null, title);
+    link.href = "#" + id;
     var linkCount = element("span", "count");
     link.appendChild(linkCount);
     contents.appendChild(link);
 
-    var entries = data[section.key].map(function (item) {
-      var li = element("li", "entry");
-      var line = element("div", "line");
-      line.appendChild(named(labelOf(section, item), item.place));
-      var what = section.describe(item);
-      if (what) line.appendChild(element("span", "what", what));
-      line.appendChild(element("span", "where", where(item.place)));
-      li.appendChild(line);
-      var childNames = [];
-      if (section.children && (item[section.children] || []).length) {
-        var details = element("details");
-        details.appendChild(element("summary", null, section.key === "rulebooks" ? "Its rules, in order" : "Its ends"));
-        var sub = element(section.key === "rulebooks" ? "ol" : "ul", "children");
-        item[section.children].forEach(function (c) {
-          var shown = section.child(c);
-          childNames.push(shown.name);
-          var cl = element("li");
-          cl.appendChild(named(shown.name, shown.place));
-          if (shown.what) cl.appendChild(element("span", "what", shown.what));
-          cl.appendChild(element("span", "where", where(shown.place)));
-          sub.appendChild(cl);
-        });
-        details.appendChild(sub);
-        li.appendChild(details);
-      }
-      list.appendChild(li);
-      return {
-        element: li,
-        own: isOwn(section, item),
-        text: [labelOf(section, item), what].concat(childNames).join(" \u0001 ").toLowerCase()
-      };
+    var entries = options.entries.map(function (pair) {
+      var e = entry(pair[0], pair[1]);
+      list.appendChild(e.element);
+      return e;
     });
-    return { section: part, entries: entries, count: count, linkCount: linkCount, empty: empty, link: link, unplaced: section.unplaced };
-  });
-
-  if (mapPart) {
-    var mapLink = element("a", null, "Map");
-    mapLink.href = "#map";
-    contents.insertBefore(mapLink, contents.firstChild);
+    return {
+      entries: entries, count: count, linkCount: linkCount, empty: empty, link: link,
+      unplaced: options.unplaced, everything: !!options.from
+    };
   }
+
+  var parts = [];
+
+  // The sections the story's extensions add, each entry one of the data's: all shown, as asked for
+  (data.extensions || []).forEach(function (added, a) {
+    if (!added.sections.length && !added.problems.length) return;
+    contents.appendChild(element("span", "group", added.extension));
+    added.sections.forEach(function (s, n) {
+      var entries = s.entries.map(function (e) {
+        var section = byKey[e.category];
+        var item = section && data[e.category] && data[e.category][e.index];
+        return item ? [section, item] : null;
+      }).filter(Boolean);
+      parts.push(part("added-" + a + "-" + n, s.title, { about: s.about, entries: entries, from: added.extension }));
+    });
+    if (added.problems.length) {
+      var note = element("section", "category problems");
+      note.appendChild(element("h2", null, "What couldn't be made of " + added.extension + "'s sections"));
+      var list = element("ul");
+      added.problems.forEach(function (p) { list.appendChild(element("li", null, p)); });
+      note.appendChild(list);
+      body.appendChild(note);
+    }
+  });
+  if (parts.length) contents.appendChild(element("span", "group", "The Index"));
+
+  sections.filter(function (s) { return Array.isArray(data[s.key]); }).forEach(function (section) {
+    parts.push(part(section.key, section.title, {
+      entries: data[section.key].map(function (item) { return [section, item]; }),
+      unplaced: section.unplaced
+    }));
+  });
 
   function update() {
     var words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -182,7 +225,7 @@
     parts.forEach(function (part) {
       var shown = 0;
       part.entries.forEach(function (e) {
-        var show = (all || e.own) && words.every(function (w) { return e.text.indexOf(w) >= 0; });
+        var show = (all || e.own || part.everything) && words.every(function (w) { return e.text.indexOf(w) >= 0; });
         e.element.hidden = !show;
         if (show) shown++;
       });
