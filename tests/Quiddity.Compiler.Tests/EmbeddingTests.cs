@@ -289,6 +289,41 @@ public sealed class EmbeddingTests
     }
 
     [Fact]
+    public void CarriesTheMapInTheIndexData()
+    {
+        const string source = "\"Lab\" by \"Tester\"\n\nThe Lab is a room. The Store is north of the Lab.\n" +
+            "The Attic is above the Store.\nThe oak door is a door. The oak door is east of the Lab and west of the Garden.\n" +
+            "The Wing is a region. The Store and the Attic are in the Wing.\n";
+        var result = Shared(() => Context().Compile(Story.FromSource(source)));
+        Assert.True(result.Succeeded, result.Output);
+        var map = result.IndexData?.Map;
+        Assert.NotNull(map);
+        var rooms = map.Rooms.ToDictionary(r => r.Name);
+        Assert.Equal(["Attic", "Garden", "Lab", "Store"], rooms.Keys.Order(StringComparer.Ordinal));
+        var (lab, store, attic, garden) = (rooms["Lab"], rooms["Store"], rooms["Attic"], rooms["Garden"]);
+
+        // Laid out as the directions say: north, up, and east through the door
+        Assert.Equal((lab.X, lab.Y + 1, lab.Z), (store.X, store.Y, store.Z));
+        Assert.Equal((store.X, store.Y, store.Z + 1), (attic.X, attic.Y, attic.Z));
+        Assert.Equal((lab.X + 1, lab.Y, lab.Z), (garden.X, garden.Y, garden.Z));
+        Assert.True(lab.Start);
+        Assert.False(store.Start);
+        Assert.Equal(3, lab.Place?.Line);
+
+        // A region's rooms share its color; others are light grey
+        Assert.Equal(("Wing", "Wing"), (store.Region, attic.Region));
+        Assert.Equal(store.Color, attic.Color);
+        Assert.Equal("#D3D3D3", lab.Color);
+        Assert.NotEqual(lab.Color, store.Color);
+
+        // Exits, with the doors on the way and where they were made
+        Assert.Equal(["north to Store at 3", "east to Garden via oak door at 5"],
+            lab.Exits.Select(e => $"{e.Direction} to {e.To}{(e.Door is null ? "" : " via " + e.Door)} at {e.Place?.Line}"));
+        Assert.Equal(["west to Lab via oak door"], garden.Exits.Select(e => $"{e.Direction} to {e.To} via {e.Door}"));
+        Assert.Equal(["south to Lab", "up to Attic"], store.Exits.Select(e => $"{e.Direction} to {e.To}"));
+    }
+
+    [Fact]
     public void FindsTheLongestNameAndPhrasesByTheirFixedWords()
     {
         static IndexedPlace At(int line) => new("/story.ni", line);

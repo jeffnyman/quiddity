@@ -9,7 +9,7 @@ namespace Quiddity;
 /// <summary>
 /// The Index as data: what the story's Index shows about its kinds, instances, actions,
 /// rules, phrases, scenes, tables, variables, properties, relations and lexicon, each
-/// with the place where it was made (see <see cref="CompilationResult.IndexData"/>).
+/// with the place where it was made, and its map (see <see cref="CompilationResult.IndexData"/>).
 /// </summary>
 /// <remarks>
 /// It is read from the <c>index.json</c> the compiler writes beside the Index's pages.
@@ -30,7 +30,8 @@ public sealed record StoryIndex(
     IReadOnlyList<IndexedVariable> Variables,
     IReadOnlyList<IndexedProperty> Properties,
     IReadOnlyList<IndexedRelation> Relations,
-    IReadOnlyList<IndexedTerm> Lexicon)
+    IReadOnlyList<IndexedTerm> Lexicon,
+    IndexedMap? Map = null)
 {
     /// <summary>The diagnostic given for using these experimental records.</summary>
     public const string Diagnostic = "QUIDDITY001";
@@ -128,6 +129,40 @@ public sealed record IndexedRelation(string Name, string? Description, IndexedPl
 /// </summary>
 [Experimental(StoryIndex.Diagnostic)]
 public sealed record IndexedTerm(string Name, string PartOfSpeech, IndexedPlace? Place) : IIndexedItem;
+
+/// <summary>
+/// The map of the story's rooms, as the World page of the Index draws it; null in the
+/// data of a story with no rooms.
+/// </summary>
+[Experimental(StoryIndex.Diagnostic)]
+public sealed record IndexedMap(IReadOnlyList<IndexedRoom> Rooms);
+
+/// <summary>
+/// A room on the map. The map is laid out on a grid, as the Index draws it, with
+/// <paramref name="X"/> increasing to the east, <paramref name="Y"/> to the north and
+/// <paramref name="Z"/> upward; only the differences between rooms matter. The grid keeps the map's directions
+/// where it can, but a room can be placed apart from where its exits lead, and directions
+/// of the story's own are placed as if they were others (as the Index's map notes).
+/// </summary>
+/// <param name="Name">The room's name, as the instances give it.</param>
+/// <param name="Region">The region it is in, if any.</param>
+/// <param name="X">Its column on the grid.</param>
+/// <param name="Y">Its row on the grid.</param>
+/// <param name="Z">Its level on the grid.</param>
+/// <param name="Color">Its color on the map, as HTML writes one (<c>#D3D3D3</c>): its region's, or one the source gives.</param>
+/// <param name="Start">Whether the story begins in it.</param>
+/// <param name="Exits">Its exits, in the order of the directions, as the room's details in the Index list them.</param>
+/// <param name="Place">Where it was made.</param>
+[Experimental(StoryIndex.Diagnostic)]
+public sealed record IndexedRoom(string Name, string? Region, int X, int Y, int Z, string? Color, bool Start,
+    IReadOnlyList<IndexedExit> Exits, IndexedPlace? Place);
+
+/// <summary>
+/// An exit from a room: a direction, the room it leads to, and the door on the way, if
+/// there is one. A door with nothing beyond it has no room to lead to.
+/// </summary>
+[Experimental(StoryIndex.Diagnostic)]
+public sealed record IndexedExit(string Direction, string? To, string? Door, IndexedPlace? Place);
 
 /// <summary>The JSON of <c>index.json</c>: properties in camel case.</summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]

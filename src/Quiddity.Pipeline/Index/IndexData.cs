@@ -14,7 +14,7 @@ namespace Quiddity.Index;
 /// <summary>
 /// The Index as data: what its pages show about a story's kinds, instances, actions,
 /// rules, phrases, scenes, tables, variables, properties, relations and lexicon, each
-/// with where it was made, written as <c>index.json</c> beside the pages
+/// with where it was made, and its map, written as <c>index.json</c> beside the pages
 /// (see <c>docs/architecture/index-data.md</c>).
 /// </summary>
 /// <remarks>
@@ -230,6 +230,56 @@ public static partial class IndexData
         }
         w.WriteEndArray();
 
+        Map(w, session);
+
+        w.WriteEndObject();
+    }
+
+    /// <summary>
+    /// The map, as the World page draws it: each room, with its region, its place in the
+    /// grid the page lays the map out on (x east, y north, z up), its color there, and
+    /// its exits, as the room's details list them: each direction with the room it leads
+    /// to and any door on the way, and where it was made. Null if the pages drew no map,
+    /// as for a story with no rooms.
+    /// </summary>
+    private static void Map(Utf8JsonWriter w, IndexSession session)
+    {
+        if (session.SetOfInstances is not { NoRoomFi: > 0 } faux || !session.Calc.SpatialCoordinatesEstablished)
+        {
+            w.WriteNull("map");
+            return;
+        }
+        w.WriteStartObject("map");
+        w.WriteStartArray("rooms");
+        foreach (var R in faux.Rooms)
+        {
+            w.WriteStartObject();
+            w.WriteString("name", R.Name?.ToString());
+            w.WriteString("region", FauxInstances.RegionOf(R)?.Name?.ToString());
+            var P = R.Fimd.Position;
+            w.WriteNumber("x", P.X);
+            w.WriteNumber("y", P.Y);
+            w.WriteNumber("z", P.Z);
+            w.WriteString("color", Str.Len(R.Fimd.Colour) > 0 ? "#" + R.Fimd.Colour : null);
+            w.WriteBoolean("start", R == faux.StartFauxInstance);
+            w.WriteStartArray("exits");
+            foreach (var dir in faux.Directions)
+            {
+                var i = dir.DirectionIndex;
+                var to = SpatialMap.RoomExit(R, i, out var door);
+                if (to is null && door is null) continue;
+                w.WriteStartObject();
+                w.WriteString("direction", dir.Name?.ToString());
+                w.WriteString("to", to?.Name?.ToString());
+                w.WriteString("door", door?.Name?.ToString());
+                PlaceOfWord(w, session, R.Fimd.ExitsSetAt[i]);
+                w.WriteEndObject();
+            }
+            w.WriteEndArray();
+            Place(w, session, R.Package, "^at");
+            w.WriteEndObject();
+        }
+        w.WriteEndArray();
         w.WriteEndObject();
     }
 

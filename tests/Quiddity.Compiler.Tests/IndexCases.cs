@@ -34,6 +34,11 @@ namespace Quiddity.Compiler.Tests;
 /// line holding the rule's preamble (which may follow other sentences on that line). The pages link what an extension makes to
 /// the extension's documentation, so a place in an extension need only be a line of that
 /// extension; nothing made by Inform's own extensions has a place.
+///
+/// Its map is checked against the World page: the rooms of the page's map, which it
+/// draws level by level from the top, each row from north to south and from west to
+/// east, are the map's rooms in that order of their positions, with the same colors; and
+/// the exits each room's details list are the map's exits from that room, as they word them.
 /// </remarks>
 public sealed partial class IndexCases
 {
@@ -110,6 +115,7 @@ public sealed partial class IndexCases
         }
         Assert.Equal(expected, actual.ToString());
         PlacesAreLinkedFromThePages(project);
+        MapIsTheWorldPages(project);
     }
 
     [GeneratedRegex("href=\"source:([^\"?#]*)(?:\\?[^\"#]*)?#line([0-9]+)\"")]
@@ -132,13 +138,19 @@ public sealed partial class IndexCases
             .Concat(root.GetProperty("rulebooks").EnumerateArray()
                 .SelectMany(book => book.GetProperty("rules").EnumerateArray().Select(item => ("rules", item))))
             .Concat(root.GetProperty("scenes").EnumerateArray()
-                .SelectMany(scene => scene.GetProperty("ends").EnumerateArray().Select(item => ("scene ends", item))));
+                .SelectMany(scene => scene.GetProperty("ends").EnumerateArray().Select(item => ("scene ends", item))))
+            .Concat(root.GetProperty("map") is { ValueKind: JsonValueKind.Object } map
+                ? map.GetProperty("rooms").EnumerateArray().Select(item => ("rooms", item))
+                    .Concat(map.GetProperty("rooms").EnumerateArray()
+                        .SelectMany(room => room.GetProperty("exits").EnumerateArray().Select(item => ("exits", item))))
+                : []);
         foreach (var (category, item) in items)
         {
             if (item.GetProperty("place") is not { ValueKind: JsonValueKind.Object } place) continue;
             var file = Staging.Slashed(place.GetProperty("file").GetString()!);
             var line = place.GetProperty("line").GetInt32();
-            var where = $"{category}: {item.GetProperty("name")} at {file} line {line}";
+            var what = item.TryGetProperty("name", out var name) ? name.ToString() : item.GetProperty("direction").ToString();
+            var where = $"{category}: {what} at {file} line {line}";
             Assert.False(file.Contains("/inform7/Internal/", StringComparison.Ordinal), where + " is built in");
             if (!file.StartsWith(Staging.Slashed(project) + "/Source/", StringComparison.Ordinal))
             {
@@ -155,6 +167,68 @@ public sealed partial class IndexCases
             }
             Assert.True(links.Any(l => l.Item2 == line && (file == l.Item1 || file.EndsWith("/" + l.Item1, StringComparison.Ordinal))),
                 where + " has no link in the Index");
+        }
+    }
+
+    [GeneratedRegex("class=\"indexmaproom\"[^>]*title=\"([^\"]*)\">\\s*<tr>\\s*<td [^>]*bgcolor=\"([^\"]*)\"")]
+    private static partial Regex MapRoom();
+
+    [GeneratedRegex("<p class=\"tightin1\"><img border=0 src=inform:/map_icons/e_arrow[a-z_]*\\.png>&nbsp;(.*?)(?:&nbsp;<a href=\"source:|</p>)")]
+    private static partial Regex ExitLine();
+
+    /// <summary>The map in the Index as data is the map the World page draws, and its exits are those the rooms' details list.</summary>
+    private static void MapIsTheWorldPages(string project)
+    {
+        var world = Path.Combine(project, "Index", "World.html");
+        using var data = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(project, "Index", "index.json")));
+        if (data.RootElement.GetProperty("map") is not { ValueKind: JsonValueKind.Object } map)
+        {
+            Assert.False(File.Exists(world) && File.ReadAllText(world).Contains("class=\"indexmaproom\"", StringComparison.Ordinal),
+                "the World page draws rooms, but the data has no map");
+            return;
+        }
+        var page = File.ReadAllText(world);
+        static string Decoded(string html) => System.Net.WebUtility.HtmlDecode(html);
+        var rooms = map.GetProperty("rooms").EnumerateArray().Select(r => new
+        {
+            Name = r.GetProperty("name").GetString()!,
+            X = r.GetProperty("x").GetInt32(),
+            Y = r.GetProperty("y").GetInt32(),
+            Z = r.GetProperty("z").GetInt32(),
+            Color = r.GetProperty("color").GetString(),
+            Exits = r.GetProperty("exits").EnumerateArray().Select(e =>
+            {
+                var (direction, to, door) = (e.GetProperty("direction").GetString(), e.GetProperty("to").GetString(), e.GetProperty("door").GetString());
+                return to is null ? $"{direction} to {door} (a door)" : door is null ? $"{direction} to {to}" : $"{direction} to {to} via {door}";
+            }).ToList(),
+        }).ToList();
+
+        // The map the page draws, of two rooms or more, in the order it draws them
+        var begins = page.IndexOf("WORLD WRITE MAP BEGINS", StringComparison.Ordinal);
+        if (begins >= 0)
+        {
+            var ends = page.IndexOf("WORLD WRITE MAP ENDS", begins, StringComparison.Ordinal);
+            var drawn = MapRoom().Matches(page[begins..ends]).Select(m => $"{Decoded(m.Groups[1].Value)} {m.Groups[2].Value}");
+            var placed = rooms.OrderByDescending(r => r.Z).ThenByDescending(r => r.Y).ThenBy(r => r.X).Select(r => $"{r.Name} {r.Color}");
+            Assert.Equal(drawn, placed);
+        }
+        else Assert.True(rooms.Count < 2, "the World page draws no map of these rooms");
+
+        // Each room's details: the room alone on a map of its own, then its exits
+        var listed = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        foreach (var part in page.Split("<a name=wo_").Skip(1))
+            if (MapRoom().Match(part) is { Success: true } room)
+                listed.TryAdd(Decoded(room.Groups[1].Value), [.. ExitLine().Matches(part).Select(m =>
+                {
+                    // Without what it says of the way back
+                    var text = Decoded(m.Groups[1].Value);
+                    var but = text.IndexOf(" (but ", StringComparison.Ordinal);
+                    return but < 0 ? text : text[..but];
+                })]);
+        foreach (var room in rooms.Where(r => rooms.Count(o => o.Name == r.Name) == 1))
+        {
+            Assert.True(listed.TryGetValue(room.Name, out var exits), $"{room.Name} has no details on the World page");
+            Assert.Equal(exits, room.Exits);
         }
     }
 }
