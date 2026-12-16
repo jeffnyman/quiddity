@@ -1075,6 +1075,8 @@ public sealed partial class Inform6Compiler
             ExtractAllText();
         }
 
+        ReportSymbols(); // Quiddity's own
+
         FreeArrays();
 
         timeEnd = Time();
@@ -1790,6 +1792,7 @@ public sealed partial class Inform6Compiler
             argv[i + 1] = new CStr(b);
         }
         int rcode;
+        symbolsReported = false; // Quiddity's own
         try
         {
             rcode = Main(argv.Length, argv);
@@ -1797,6 +1800,7 @@ public sealed partial class Inform6Compiler
         catch (CExit e)
         {
             rcode = e.Code;
+            ReportSymbols(); // Quiddity's own: what was defined before a fatal error
         }
         finally
         {

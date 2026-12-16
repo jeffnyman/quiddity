@@ -6,7 +6,7 @@ _Inform 7 and Inform 6 in VS Code, powered by [Quiddity](https://github.com/jeff
 |---|---|---|
 | Inform 7 source | `.ni`, `.i7` | Highlighting; the compiler's problems as you write; go to definition, hover and completion, from the story's Index; an outline of headings, rules, phrases and tables; folding by heading and by indentation; snippets |
 | Inform 7 extensions | `.i7x` | All of the above, plus the rubric, credits and documentation |
-| Inform 6 | `.inf`, `.i6`, `.h`, `.i6h` | Inform 6's errors and warnings as you write; highlighting, including library routines, actions, attributes and opcodes; an outline of objects, classes, routines, constants and verbs; snippets |
+| Inform 6 | `.inf`, `.i6`, `.h`, `.i6h` | Inform 6's errors and warnings as you write; go to definition, hover and completion of the program's names; highlighting, including library routines, actions, attributes and opcodes; an outline of objects, classes, routines, constants and verbs; snippets |
 | Inform 6 templates | `.i6t` | Highlighting for the template files that Inform 7's kits are written in |
 | Preform | `.preform` | Highlighting for Inform's grammar notation, which the language extensions use |
 
@@ -73,6 +73,14 @@ Once a story has compiled, the language server knows from its Index what's defin
 - **Completion** (Ctrl+Space) offers the names that begin with what you've typed, completing all the words: `the red b` offers `red beaker`. Phrases, Inform's own and yours, come as snippets with their values ready to fill in.
 
 These come from the last compilation that succeeded, so they keep working while you're in the middle of an edit that doesn't compile yet. One honest limit: they find definitions, not references. The words are matched with the names, so nothing knows that a particular "it" means the beaker. And things made by Inform's own extensions get a description on hover, but have nowhere to go.
+
+Inform 6 programs get the same three, from what Inform 6 itself found when it last compiled the program: routines, globals, arrays, constants, attributes, properties, objects, classes and actions, in the program or in the files it includes (your library too, if `quiddity.inform6.arguments` says where it is).
+
+- **Go to definition** takes you to the line that defines a name, in whichever file that is. An action is found from `##Take`, or from `-> Take` in a grammar line.
+- **Hover** says what a name is, where it's defined, and shows that line: "Greet: a routine. Defined in hello.inf, line 6." A constant with a number shows the number.
+- **Completion** offers the names that begin with what you've typed, and actions after `##`.
+
+While a program has an error, these use the names Inform 6 had read by then, which is usually all of them. Local variables aren't among the names, and nothing is looked up in strings or comments.
 
 ## Projects, Building and Releasing
 

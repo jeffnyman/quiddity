@@ -139,6 +139,56 @@ public sealed class LanguageServerTests : IDisposable
         }
     }
 
+    [Fact]
+    public void FindsWhereAnInform6ProgramDefinesItsNames()
+    {
+        var program = Path.Combine(directory, "story.inf");
+        var included = Path.Combine(directory, "extra.h");
+        const string source = "Constant LIMIT = 10;\nInclude \"extra\";\n\n[ Main;\n    print Extra(), \"^\";\n    Ex\n];\n";
+        const string inclusion = "! Extra\n[ Extra; return LIMIT; ];\n";
+        File.WriteAllText(program, source);
+        File.WriteAllText(included, inclusion);
+        var programUri = new Uri(program).AbsoluteUri;
+        var includedUri = new Uri(included).AbsoluteUri;
+        JsonObject Position(string uri, int line, int character) => new()
+        {
+            ["textDocument"] = new JsonObject { ["uri"] = uri },
+            ["position"] = new JsonObject { ["line"] = line, ["character"] = character },
+        };
+
+        using var client = Client.Initialized();
+        client.Open(programUri, source);
+        // An error ("Ex" is no statement), but the names are known as far as it read
+        Assert.NotEmpty(client.DiagnosticsFor(programUri));
+
+        // The routine called goes to the file it is in
+        var location = Assert.Single(client.Request("textDocument/definition", Position(programUri, 4, 12))!.AsArray())!;
+        Assert.Equal(includedUri, (string?)location["uri"], StringComparer.OrdinalIgnoreCase);
+        Assert.Equal(Range(1, 0, 1, 0), location["range"]!.ToJsonString());
+        var hover = client.Request("textDocument/hover", Position(programUri, 4, 12))!;
+        Assert.Equal("**Extra**: a routine\n\nDefined in extra.h, line 2.\n\n```inform6\n[ Extra; return LIMIT; ];\n```",
+            (string?)hover["contents"]!["value"]);
+        Assert.Equal(Range(4, 10, 4, 15), hover["range"]!.ToJsonString());
+        // Nothing in a string
+        Assert.Null(client.Request("textDocument/hover", Position(programUri, 4, 22)));
+
+        // Completion of what is typed
+        var completions = client.Request("textDocument/completion", Position(programUri, 5, 6))!["items"]!.AsArray();
+        var extra = Assert.Single(completions)!;
+        Assert.Equal("Extra", (string?)extra["label"]);
+        Assert.Equal("a routine", (string?)extra["detail"]);
+        Assert.Equal(Range(5, 4, 5, 6), extra["textEdit"]!["range"]!.ToJsonString());
+
+        // In the file it includes, the names of the program which read it
+        client.Open(includedUri, inclusion);
+        location = Assert.Single(client.Request("textDocument/definition", Position(includedUri, 1, 18))!.AsArray())!;
+        Assert.Equal(programUri, (string?)location["uri"], StringComparer.OrdinalIgnoreCase);
+        Assert.Equal(Range(0, 0, 0, 0), location["range"]!.ToJsonString());
+        hover = client.Request("textDocument/hover", Position(includedUri, 1, 18))!;
+        Assert.StartsWith("**LIMIT**: a constant, 10\n\nDefined in story.inf, line 1.", (string?)hover["contents"]!["value"], StringComparison.Ordinal);
+        client.ShutDown();
+    }
+
     /// <summary>A project <c>Lab.inform</c> with the given source and, if given, the Inform apps' settings.</summary>
     private string MakeProject(string source, string? settings = null)
     {

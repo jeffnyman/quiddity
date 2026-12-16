@@ -56,6 +56,7 @@ internal sealed partial class Server
     /// </summary>
     private JsonNode? Completions(JsonObject? parameters)
     {
+        if (IsInform6Request(parameters)) return Inform6Completions(parameters);
         var uri = (string?)parameters?["textDocument"]?["uri"] ?? throw new InvalidDataException("No uri.");
         var line = (int?)parameters?["position"]?["line"] ?? throw new InvalidDataException("No position.");
         var character = (int?)parameters?["position"]?["character"] ?? 0;
@@ -120,6 +121,7 @@ internal sealed partial class Server
     /// <summary><c>textDocument/definition</c>: where what is named at a position was made.</summary>
     private JsonNode? Definition(JsonObject? parameters)
     {
+        if (IsInform6Request(parameters)) return Inform6Definition(parameters);
         var (found, target, _) = NamedAt(parameters);
         var locations = new JsonArray();
         var seen = new HashSet<(string, int)>();
@@ -136,6 +138,7 @@ internal sealed partial class Server
     /// <summary><c>textDocument/hover</c>: what is named at a position, and where it was made.</summary>
     private JsonNode? Hover(JsonObject? parameters)
     {
+        if (IsInform6Request(parameters)) return Inform6Hover(parameters);
         var (found, target, line) = NamedAt(parameters);
         if (found.Count == 0) return null;
         var text = new StringBuilder();
@@ -157,6 +160,10 @@ internal sealed partial class Server
             ["range"] = Range(line, found[0].Start, line, found[0].End),
         };
     }
+
+    /// <summary>Whether a request is about an Inform 6 file, whose names come from Inform 6 rather than the Index.</summary>
+    private static bool IsInform6Request(JsonObject? parameters) =>
+        (string?)parameters?["textDocument"]?["uri"] is { } uri && Places.PathOf(uri) is { } path && Places.IsInform6Source(path);
 
     /// <summary>
     /// The URI of a place. A story by itself is compiled in a temporary project, so a place in
