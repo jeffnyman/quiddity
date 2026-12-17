@@ -5,7 +5,7 @@ namespace Quiddity.Ephemeris.ZMachine.Instructions;
 
 /// <summary>
 /// Section 14's table of opcodes as code: which opcode an operand count
-/// and number name in Versions 5 and 8, and what follows its operands.
+/// and number name in Versions 3, 5 and 8, and what follows its operands.
 /// </summary>
 /// <remarks>
 /// [zm 14] Every row of the table that exists in Version 5 is here, and
@@ -28,26 +28,31 @@ public static class OpcodeTable
 
     /// <summary>
     /// Finds the opcode for an operand count and number, or null if there
-    /// is no such opcode in Versions 5 and 8.
+    /// is no such opcode in the version.
     /// </summary>
-    public static OpcodeInfo? Resolve(InstructionForm form, OperandCount count, int number)
+    public static OpcodeInfo? Resolve(InstructionForm form, OperandCount count, int number,
+        ZMachineVersion version = ZMachineVersion.V5)
     {
+        var early = version == ZMachineVersion.V3;
         if (form == InstructionForm.ExtendedForm)
         {
-            return Extended(number);
+            return early ? null : Extended(number);
         }
 
         return count switch
         {
-            OperandCount.TwoOp => TwoOp(number),
-            OperandCount.OneOp => OneOp(number),
-            OperandCount.ZeroOp => ZeroOp(number),
-            OperandCount.Var => Var(number),
+            OperandCount.TwoOp => TwoOp(number, early),
+            OperandCount.OneOp => OneOp(number, early),
+            OperandCount.ZeroOp => ZeroOp(number, early),
+            OperandCount.Var => Var(number, early),
             _ => null,
         };
     }
 
-    private static OpcodeInfo? TwoOp(int number) => number switch
+    // An opcode that [zm 14] does not exist before Version 4 or 5.
+    private static OpcodeInfo? Later(bool early, OpcodeInfo info) => early ? null : info;
+
+    private static OpcodeInfo? TwoOp(int number, bool early) => number switch
     {
         // [zm 14] The remarks say 2OP:0 was possibly meant for breakpoints
         // and was never nop, so it stays illegal.
@@ -75,14 +80,15 @@ public static class OpcodeTable
         22 => new(Opcode.Mul, "mul", Store: true),
         23 => new(Opcode.Div, "div", Store: true),
         24 => new(Opcode.Mod, "mod", Store: true),
-        25 => new(Opcode.Call2s, "call_2s", Store: true),
-        26 => new(Opcode.Call2n, "call_2n"),
-        27 => new(Opcode.SetColour, "set_colour"),
-        28 => new(Opcode.Throw, "throw"),
+        // [zm 14] From Version 4 or 5, and illegal in Version 3.
+        25 => Later(early, new(Opcode.Call2s, "call_2s", Store: true)),
+        26 => Later(early, new(Opcode.Call2n, "call_2n")),
+        27 => Later(early, new(Opcode.SetColour, "set_colour")),
+        28 => Later(early, new(Opcode.Throw, "throw")),
         _ => null,
     };
 
-    private static OpcodeInfo? OneOp(int number) => number switch
+    private static OpcodeInfo? OneOp(int number, bool early) => number switch
     {
         0 => new(Opcode.Jz, "jz", Branch: true),
         1 => new(Opcode.GetSibling, "get_sibling", Store: true, Branch: true),
@@ -92,7 +98,7 @@ public static class OpcodeTable
         5 => new(Opcode.Inc, "inc"),
         6 => new(Opcode.Dec, "dec"),
         7 => new(Opcode.PrintAddr, "print_addr"),
-        8 => new(Opcode.Call1s, "call_1s", Store: true),
+        8 => Later(early, new(Opcode.Call1s, "call_1s", Store: true)),
         9 => new(Opcode.RemoveObj, "remove_obj"),
         10 => new(Opcode.PrintObj, "print_obj"),
         11 => new(Opcode.Ret, "ret"),
@@ -103,13 +109,13 @@ public static class OpcodeTable
         13 => new(Opcode.PrintPaddr, "print_paddr"),
         14 => new(Opcode.Load, "load", Store: true),
 
-        // [zm 14] 1OP:15 is not through Version 4, and call_1n, which
-        // does not store, from Version 5.
-        15 => new(Opcode.Call1n, "call_1n"),
+        // [zm 14] 1OP:15 is not, which stores, through Version 4, and
+        // call_1n, which does not, from Version 5.
+        15 => early ? new(Opcode.Not, "not", Store: true) : new(Opcode.Call1n, "call_1n"),
         _ => null,
     };
 
-    private static OpcodeInfo? ZeroOp(int number) => number switch
+    private static OpcodeInfo? ZeroOp(int number, bool early) => number switch
     {
         0 => new(Opcode.Rtrue, "rtrue"),
         1 => new(Opcode.Rfalse, "rfalse"),
@@ -117,14 +123,16 @@ public static class OpcodeTable
         3 => new(Opcode.PrintRet, "print_ret", Text: true),
         4 => new(Opcode.Nop, "nop"),
 
-        // [zm 14] 0OP:5 and 0OP:6, save and restore before Version 5,
-        // are illegal from Version 5, where EXT:0 and EXT:1 replace them.
+        // [zm 14] save and restore branch in Version 3, and are illegal
+        // from Version 5, where EXT:0 and EXT:1 replace them.
+        5 => early ? new(Opcode.Save, "save", Branch: true) : null,
+        6 => early ? new(Opcode.Restore, "restore", Branch: true) : null,
         7 => new(Opcode.Restart, "restart"),
         8 => new(Opcode.RetPopped, "ret_popped"),
 
         // [zm 14] 0OP:9 is pop through Version 4 and catch, which
         // stores, from Version 5.
-        9 => new(Opcode.Catch, "catch", Store: true),
+        9 => early ? new(Opcode.Pop, "pop") : new(Opcode.Catch, "catch", Store: true),
         10 => new(Opcode.Quit, "quit"),
         11 => new(Opcode.NewLine, "new_line"),
 
@@ -136,22 +144,22 @@ public static class OpcodeTable
 
         // [zm 14] 0OP:14 is the first byte of an extended opcode, which
         // the decoder handles by form before it gets here.
-        15 => new(Opcode.Piracy, "piracy", Branch: true),
+        15 => Later(early, new(Opcode.Piracy, "piracy", Branch: true)),
         _ => null,
     };
 
-    private static OpcodeInfo? Var(int number) => number switch
+    private static OpcodeInfo? Var(int number, bool early) => number switch
     {
         // [zm 14] The same opcode, named call through Version 3 and
         // call_vs from Version 4.
-        0 => new(Opcode.CallVs, "call_vs", Store: true),
+        0 => early ? new(Opcode.CallVs, "call", Store: true) : new(Opcode.CallVs, "call_vs", Store: true),
         1 => new(Opcode.Storew, "storew"),
         2 => new(Opcode.Storeb, "storeb"),
         3 => new(Opcode.PutProp, "put_prop"),
 
         // [zm 14] sread through Version 4, and aread, which stores the
         // terminating character, from Version 5.
-        4 => new(Opcode.Aread, "aread", Store: true),
+        4 => early ? new(Opcode.Sread, "sread") : new(Opcode.Aread, "aread", Store: true),
         5 => new(Opcode.PrintChar, "print_char"),
         6 => new(Opcode.PrintNum, "print_num"),
         7 => new(Opcode.Random, "random", Store: true),
@@ -162,26 +170,27 @@ public static class OpcodeTable
         9 => new(Opcode.Pull, "pull"),
         10 => new(Opcode.SplitWindow, "split_window"),
         11 => new(Opcode.SetWindow, "set_window"),
-        12 => new(Opcode.CallVs2, "call_vs2", Store: true),
-        13 => new(Opcode.EraseWindow, "erase_window"),
-        14 => new(Opcode.EraseLine, "erase_line"),
-        15 => new(Opcode.SetCursor, "set_cursor"),
-        16 => new(Opcode.GetCursor, "get_cursor"),
-        17 => new(Opcode.SetTextStyle, "set_text_style"),
-        18 => new(Opcode.BufferMode, "buffer_mode"),
+        // [zm 14] VAR:12 to 18 and 22 on are from Version 4 or 5.
+        12 => Later(early, new(Opcode.CallVs2, "call_vs2", Store: true)),
+        13 => Later(early, new(Opcode.EraseWindow, "erase_window")),
+        14 => Later(early, new(Opcode.EraseLine, "erase_line")),
+        15 => Later(early, new(Opcode.SetCursor, "set_cursor")),
+        16 => Later(early, new(Opcode.GetCursor, "get_cursor")),
+        17 => Later(early, new(Opcode.SetTextStyle, "set_text_style")),
+        18 => Later(early, new(Opcode.BufferMode, "buffer_mode")),
         19 => new(Opcode.OutputStream, "output_stream"),
         20 => new(Opcode.InputStream, "input_stream"),
         21 => new(Opcode.SoundEffect, "sound_effect"),
-        22 => new(Opcode.ReadChar, "read_char", Store: true),
-        23 => new(Opcode.ScanTable, "scan_table", Store: true, Branch: true),
-        24 => new(Opcode.Not, "not", Store: true),
-        25 => new(Opcode.CallVn, "call_vn"),
-        26 => new(Opcode.CallVn2, "call_vn2"),
-        27 => new(Opcode.Tokenise, "tokenise"),
-        28 => new(Opcode.EncodeText, "encode_text"),
-        29 => new(Opcode.CopyTable, "copy_table"),
-        30 => new(Opcode.PrintTable, "print_table"),
-        31 => new(Opcode.CheckArgCount, "check_arg_count", Branch: true),
+        22 => Later(early, new(Opcode.ReadChar, "read_char", Store: true)),
+        23 => Later(early, new(Opcode.ScanTable, "scan_table", Store: true, Branch: true)),
+        24 => Later(early, new(Opcode.Not, "not", Store: true)),
+        25 => Later(early, new(Opcode.CallVn, "call_vn")),
+        26 => Later(early, new(Opcode.CallVn2, "call_vn2")),
+        27 => Later(early, new(Opcode.Tokenise, "tokenise")),
+        28 => Later(early, new(Opcode.EncodeText, "encode_text")),
+        29 => Later(early, new(Opcode.CopyTable, "copy_table")),
+        30 => Later(early, new(Opcode.PrintTable, "print_table")),
+        31 => Later(early, new(Opcode.CheckArgCount, "check_arg_count", Branch: true)),
         _ => null,
     };
 

@@ -1,0 +1,55 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 d72e57b2879f25472eb0c445fb86b9d952f2634f80497a0adc1e8d1070422ae4
+--- play
+ Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+Room
+You are in a room.
+
+You can see julia and a apple here.
+
+> Please enter a filename [story.scr]:  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 1
+(first taking the apple)
+julia doesn't seem interested.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 2
+julia doesn't seem interested.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 3
+You're carrying a apple.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 3
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+> give julia apple 
+(first taking the apple)
+julia doesn't seem interested.
+
+> give apple julia
+julia doesn't seem interested.
+
+> i
+You're carrying a apple.
+
+> quit
+Are you sure you want to quit? yes
+

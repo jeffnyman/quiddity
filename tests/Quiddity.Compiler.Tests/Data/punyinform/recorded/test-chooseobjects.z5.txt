@@ -1,0 +1,71 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 8bdee07a96dc551f7a9e1159dc2c5a9fcaf65e85f256e70803ffca2781410da2
+--- play
+   The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+  The Library
+  You are in a library.
+  
+  You can see John, a black rod and a black cake here.
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 1
+  (first taking the black cake)
+  You decide to leave it for later.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 2
+  black cake: Dropped.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 2
+  Do you mean the black cake or the black rod?
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 3
+  Taken.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 4
+  direction: That's hardly portable.
+  black cake: Taken.
+  shrubbery: That's hardly portable.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 4
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+
+> eat black
+(first taking the black cake)
+You decide to leave it for later.
+
+> drop all
+black cake: Dropped.
+
+> take black
+Do you mean the black cake or the black rod?
+
+> rod
+Taken.
+
+> take all
+direction: That's hardly portable.
+black cake: Taken.
+shrubbery: That's hardly portable.
+
+> quit
+Are you sure you want to quit? yes
+

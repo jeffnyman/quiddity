@@ -1,0 +1,56 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 d45b8d775a271ae3e7e5d15a18cc9385d04068646cbd39298f42833b44db85d6
+--- play
+   The Library                                                                                                                                                                                                               Moves: 0
+  And so the story begins...
+  
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  The Library
+  You are in a library.
+  
+  You can see a box (which is open but empty) here.
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                               Moves: 0
+  Start of a transcript of
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >    The Library                                                                                                                                                                                                               Moves: 1
+  You are empty handed.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 0
+  Previous turn undone.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 0
+  There is no score in this game.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 0
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> i
+You are empty handed.
+
+> undo
+Previous turn undone.
+
+> score
+There is no score in this game.
+
+> quit
+Are you sure you want to quit? yes
+

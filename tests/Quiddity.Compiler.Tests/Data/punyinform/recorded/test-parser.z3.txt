@@ -1,0 +1,858 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 4c57bc5e72e680c25064d9257fd9adfcf08c55d2f9f848f2a08271922bd9ffc5
+--- play
+ The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:30 am
+Welcome to the Testbench... This is where all sorts of PunyInform features are tried out. Don't expect much of a game here. Currently, you can win by putting stuff in the box, or lose by checking out the sun by the river or by pushing John around.
+Testbench
+A sandbox for PunyInform development
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+
+Huge library
+You are in an old and deserted library. There is an exit leading south and a toilet to the east.
+
+You can also see a Orb, a light switch, a sweater, an aquarium (which is open but empty), a box (which is closed), a ladder (on which is a sticker), John, an infinite bag (providing light) (which is open but empty) and an electric torch (Ugly as sin) here.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:30 am
+Come again?
+
+> Please enter a filename [story.scr]:  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:30 am
+Start of a transcript of
+
+Testbench
+A sandbox for PunyInform development
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:35 am
+You can only refer to single objects when talking to others.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:40 am
+(assuming to John)
+Rule life, action Answer, noun 0, second John, consult 2 1, special_number 0
+John ignores your question.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:45 am
+Rule life, action Answer, noun 0, second John, consult 2 1, special_number 0
+John ignores your question.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:45 am
+I don't understand that sentence.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:45 am
+(first taking the sweater)
+I don't understand that sentence.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:45 am
+I only understood you as far as "feed sweater" but then you lost me.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:50 am
+sweater: Dropped.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  9:55 am
+A look in that direction reveals nothing new.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:00 am
+A look in that direction reveals nothing new.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:05 am
+(assuming the toilet door)
+You open the toilet door.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:05 am
+I only understood you as far as "sit" but then you lost me.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:10 am
+It's very sturdy. On the ladder is a sticker.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:15 am
+It's very sturdy. On the ladder is a sticker.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:15 am
+I only understood you as far as "again" but then you lost me.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:20 am
+You can't go that way.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:25 am
+You can't go that way.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:25 am
+I only understood you as far as "again" but then you lost me.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:30 am
+The south can't contain things.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:35 am
+The sweater can't contain things.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:40 am
+You aren't holding it.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:45 am
+You can't put something on itself.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:50 am
+You can't put something inside itself.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 10:55 am
+You need to be more specific.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:00 am
+You can't go that way.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:05 am
+You can't enter that.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:05 am
+I think you wanted to say "go (some direction)". Please try again.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:05 am
+I think you wanted to say "get something". Please try again.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:10 am
+There is nothing special about the Orb.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:15 am
+*Frobbing Orb as requested.
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:20 am
+It's very sturdy. On the ladder is a sticker.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:25 am
+*******************You can't frob that!
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:30 am
+*You can't frob that!
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:30 am
+It: ladder
+Him: nothing
+Her: nothing
+Them: nothing
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:30 am
+I only understood you as far as "get ladder" but then you lost me.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:30 am
+You can only do that to something animate.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:35 am
+How would you go about opening a ladder?
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:40 am
+2
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:45 am
+2
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:45 am
+You can't see any such thing.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:45 am
+You can't see any such thing.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:55 am
+You are empty handed.
+
+You are empty handed.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:55 am
+You can't use multiple objects with that verb.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:55 am
+I only understood you as far as "i" but then you lost me.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:55 am
+You can't use multiple objects with that verb.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 11:55 am
+You are not carrying anything.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:00 pm
+Taken.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:00 pm
+I think you wanted to say "put all in something". Please try again.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:05 pm
+electric torch: You already have it.
+John: I don't suppose John would care for that.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:10 pm
+You open the box, revealing a red book.
+
+[The score has just gone up by 3 points.]
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:15 pm
+red book: Yay, got rid of the red book!
+
+[The score has just gone down by 1 point.]
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:20 pm
+You're carrying a red book and an electric torch (Ugly as sin).
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:20 pm
+I think you wanted to say "put all in something". Please try again.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:20 pm
+I don't understand that sentence.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:20 pm
+I only understood you as far as "put all except in" but then you lost me.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:25 pm
+electric torch: You put the electric torch into the box.
+
+[The score has just gone up by 1 point.]
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:30 pm
+electric torch: Yay, got rid of the electric torch!
+
+[The score has just gone down by 1 point.]
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:35 pm
+electric torch: You put the electric torch into the box.
+
+[The score has just gone up by 1 point.]
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:40 pm
+You're carrying a red book.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:45 pm
+red book: Dropped.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:45 pm
+Sorry, I don't understand what "xyzzy" means.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:45 pm
+Sorry, I don't understand what "xyzzy" means.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:45 pm
+Sorry, I don't understand what "xyzzy" means.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:45 pm
+You can't see any such thing.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:45 pm
+You can't see any such thing.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:45 pm
+You can't see any such thing.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:45 pm
+Purloined.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:50 pm
+You're carrying that stupid old pink book.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time: 12:55 pm
+Taken.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  1:00 pm
+Dropped.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  1:05 pm
+sweater: Taken.
+pink book: You dared taking the pink book. Bravo!
+Orb: You are carrying too many things already.
+electric torch: You are carrying too many things already.
+ladder: You are carrying too many things already.
+infinite bag: You are carrying too many things already.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  1:05 pm
+Sorry, I don't understand what "dsdasdsa" means.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  1:10 pm
+"Hey, don't push!", John yells.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  1:15 pm
+"I'm gonna make you regret that!", John mutters.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  1:20 pm
+"This is your final warning!", John says.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  1:25 pm
+Wow, this is a huge car park!
+
+Car Park
+You are in a car park in front of the library. You can enter to the north. There is a river off to the east.
+
+An old and torn green book is here.
+
+A blue book is standing on a shelf. Looking at the blue book makes you dizzy.
+
+A little red car is parked here.
+
+You can also see a key and a lead weight here.
+
+[The score has just gone up by 5 points.]
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  1:30 pm
+pink book: Dropped.
+sweater: Dropped.
+red book: Dropped.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  1:35 pm
+little red car: That's fixed in place.
+east: You cant pick that up!
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  1:40 pm
+blue book: The blue box starts ticking...
+pink book: You dared taking the pink book. Bravo!
+red book: The blue book does not want to be near the red book and jumps out of your grasp and lands on the floor.
+green book: Taken.
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  1:45 pm
+pink book: Dropped.
+red book: Dropped.
+green book: Dropped.
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  1:50 pm
+blue book: The blue box starts ticking...
+green book: Taken.
+red book: The blue book does not want to be near the red book and jumps out of your grasp and lands on the floor.
+pink book: You dared taking the pink book. Bravo!
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  1:55 pm
+green book: Dropped.
+red book: Dropped.
+pink book: Dropped.
+
+The box goes BOOM.
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  2:00 pm
+green book: Taken.
+red book: Taken.
+pink book: You dared taking the pink book. Bravo!
+blue book: You are carrying too many things already.
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  2:05 pm
+green book: Dropped.
+red book: Dropped.
+pink book: Dropped.
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  2:10 pm
+green book: Taken.
+pink book: You dared taking the pink book. Bravo!
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  2:15 pm
+green book: Dropped.
+pink book: Dropped.
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  2:20 pm
+The blue box starts ticking...
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  2:25 pm
+You already have it.
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  2:30 pm
+You already have it.
+
+The blue book glows annoyingly.
+
+>  Car Park                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Time:  2:30 pm
+Do you mean the green book, the red book or the pink book?
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  2:35 pm
+Huge library
+
+You can also see a Orb, a light switch, an aquarium (which is open but empty), a box (which contains an electric torch (Ugly as sin)), a ladder (on which is a sticker), John and an infinite bag (providing light) (which is open but empty) here.
+
+The box goes BOOM.
+
+The blue book glows annoyingly.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  2:40 pm
+Taken.
+
+The blue book glows annoyingly.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  2:40 pm
+You can't see any such thing.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  2:45 pm
+You're carrying an infinite bag (providing light) (which is open but empty) and a blue book (providing light).
+
+The blue book glows annoyingly.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  2:50 pm
+You're carrying:
+  an infinite bag (providing light) (which is open but empty)
+  a blue book (providing light)
+
+The blue book glows annoyingly.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  2:55 pm
+You're carrying an infinite bag (providing light) (which is open but empty) and a blue book (providing light).
+
+The blue book glows annoyingly.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  3:00 pm
+blue book: Dropped.
+infinite bag: Dropped.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  3:00 pm
+(assuming to John)
+I think you wanted to say "feed something to someone". Please try again.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  3:00 pm
+I think you wanted to say "feed John something". Please try again.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  3:05 pm
+(first taking the ladder)
+(assuming to John)
+Rule life, action Give, noun the ladder, second John, special_number 0
+John doesn't appear to be interested.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  3:10 pm
+The electric torch is currently switched off.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  3:10 pm
+I only understood you as far as "x torch" but then you lost me.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  3:10 pm
+I only understood you as far as "x torch torch" but then you lost me.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Time:  3:10 pm
+You ain't no quitter eh? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Testbench
+A sandbox for PunyInform development
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+
+> john, take torch and sweater
+You can only refer to single objects when talking to others.
+
+> say test
+(assuming to John)
+Rule life, action Answer, noun 0, second John, consult 2 1, special_number 0
+John ignores your question.
+
+> say test to john
+Rule life, action Answer, noun 0, second John, consult 2 1, special_number 0
+John ignores your question.
+
+> feed door with torch
+I don't understand that sentence.
+
+> feed sweater with ladder
+(first taking the sweater)
+I don't understand that sentence.
+
+> feed sweater with ladder
+I only understood you as far as "feed sweater" but then you lost me.
+
+> drop all
+sweater: Dropped.
+
+> look north
+A look in that direction reveals nothing new.
+
+> x north
+A look in that direction reveals nothing new.
+
+> open
+(assuming the toilet door)
+You open the toilet door.
+
+> sit ladder
+I only understood you as far as "sit" but then you lost me.
+
+> look at ladder
+It's very sturdy. On the ladder is a sticker.
+
+> look ladder
+It's very sturdy. On the ladder is a sticker.
+
+> again me
+I only understood you as far as "again" but then you lost me.
+
+> n
+You can't go that way.
+
+> again
+You can't go that way.
+
+> again me
+I only understood you as far as "again" but then you lost me.
+
+> put sweater in s
+The south can't contain things.
+
+> empty sweater
+The sweater can't contain things.
+
+> drop sweater
+You aren't holding it.
+
+> put ladder on ladder
+You can't put something on itself.
+
+> put ladder in ladder
+You can't put something inside itself.
+
+> john, take all
+You need to be more specific.
+
+> go n
+You can't go that way.
+
+> go sweater
+You can't enter that.
+
+> go
+I think you wanted to say "go (some direction)". Please try again.
+
+> get
+I think you wanted to say "get something". Please try again.
+
+> x orb
+There is nothing special about the Orb.
+
+> frob it
+*Frobbing Orb as requested.
+> x ladder
+It's very sturdy. On the ladder is a sticker.
+
+> frob ladder
+*******************You can't frob that!
+> frob it
+*You can't frob that!
+> pronouns
+It: ladder
+Him: nothing
+Her: nothing
+Them: nothing
+
+> get ladder and
+I only understood you as far as "get ladder" but then you lost me.
+
+> kiss ladder
+You can only do that to something animate.
+
+> open it
+How would you go about opening a ladder?
+
+> type abc on ladder
+2
+> type abc into ladder
+2
+> close close door
+You can't see any such thing.
+
+> open close door
+You can't see any such thing.
+
+> i.i
+You are empty handed.
+
+You are empty handed.
+
+> open torch and ladder
+You can't use multiple objects with that verb.
+
+> i blue
+I only understood you as far as "i" but then you lost me.
+
+> open all
+You can't use multiple objects with that verb.
+
+> put all
+You are not carrying anything.
+
+> take torch.
+Taken.
+
+> put all
+I think you wanted to say "put all in something". Please try again.
+
+> take torch and john
+electric torch: You already have it.
+John: I don't suppose John would care for that.
+
+> open box
+You open the box, revealing a red book.
+
+[The score has just gone up by 3 points.]
+
+> get all from box
+red book: Yay, got rid of the red book!
+
+[The score has just gone down by 1 point.]
+
+> i
+You're carrying a red book and an electric torch (Ugly as sin).
+
+> put all
+I think you wanted to say "put all in something". Please try again.
+
+> put all except
+I don't understand that sentence.
+
+> put all except in box
+I only understood you as far as "put all except in" but then you lost me.
+
+> put all except book in box
+electric torch: You put the electric torch into the box.
+
+[The score has just gone up by 1 point.]
+
+> take all from box
+electric torch: Yay, got rid of the electric torch!
+
+[The score has just gone down by 1 point.]
+
+> put all except red book in box
+electric torch: You put the electric torch into the box.
+
+[The score has just gone up by 1 point.]
+
+> i
+You're carrying a red book.
+
+> drop all
+red book: Dropped.
+
+> get red book, xyzzy and torch
+Sorry, I don't understand what "xyzzy" means.
+
+> get xyzzy and torch
+Sorry, I don't understand what "xyzzy" means.
+
+> get xyzzy
+Sorry, I don't understand what "xyzzy" means.
+
+> x green
+You can't see any such thing.
+
+> get green
+You can't see any such thing.
+
+> read green
+You can't see any such thing.
+
+> purloin pink book
+Purloined.
+
+> i
+You're carrying that stupid old pink book.
+
+> take book
+Taken.
+
+> drop pink
+Dropped.
+
+> take all
+sweater: Taken.
+pink book: You dared taking the pink book. Bravo!
+Orb: You are carrying too many things already.
+electric torch: You are carrying too many things already.
+ladder: You are carrying too many things already.
+infinite bag: You are carrying too many things already.
+
+> push dsdasdsa
+Sorry, I don't understand what "dsdasdsa" means.
+
+> oops john
+"Hey, don't push!", John yells. 
+
+> g
+"I'm gonna make you regret that!", John mutters. 
+
+> push john
+"This is your final warning!", John says. 
+
+> s
+Wow, this is a huge car park!
+
+Car Park
+You are in a car park in front of the library. You can enter to the north. There
+is a river off to the east.
+
+An old and torn green book is here.
+
+A blue book is standing on a shelf. Looking at the blue book makes you dizzy.
+
+A little red car is parked here.
+
+You can also see a key and a lead weight here.
+
+[The score has just gone up by 5 points.]
+
+> drop all
+pink book: Dropped.
+sweater: Dropped.
+red book: Dropped.
+
+> take car and east
+little red car: That's fixed in place.
+east: You cant pick that up!
+
+> get blue and all books
+blue book: The blue box starts ticking...
+pink book: You dared taking the pink book. Bravo!
+red book: The blue book does not want to be near the red book and jumps out of
+your grasp and lands on the floor.
+green book: Taken.
+
+The blue book glows annoyingly.
+
+> drop all
+pink book: Dropped.
+red book: Dropped.
+green book: Dropped.
+
+The blue book glows annoyingly.
+
+> get blue book and all books but blue
+blue book: The blue box starts ticking...
+green book: Taken.
+red book: The blue book does not want to be near the red book and jumps out of
+your grasp and lands on the floor.
+pink book: You dared taking the pink book. Bravo!
+
+The blue book glows annoyingly.
+
+> drop all
+green book: Dropped.
+red book: Dropped.
+pink book: Dropped.
+
+The box goes BOOM.
+
+The blue book glows annoyingly.
+
+> take books
+green book: Taken.
+red book: Taken.
+pink book: You dared taking the pink book. Bravo!
+blue book: You are carrying too many things already.
+
+The blue book glows annoyingly.
+
+> drop all
+green book: Dropped.
+red book: Dropped.
+pink book: Dropped.
+
+The blue book glows annoyingly.
+
+> take pinkish
+green book: Taken.
+pink book: You dared taking the pink book. Bravo!
+
+The blue book glows annoyingly.
+
+> drop all
+green book: Dropped.
+pink book: Dropped.
+
+The blue book glows annoyingly.
+
+> get blue and blue and blue
+The blue box starts ticking...
+
+The blue book glows annoyingly.
+
+> get blue and blue
+You already have it.
+
+The blue book glows annoyingly.
+
+> get blue
+You already have it.
+
+The blue book glows annoyingly.
+
+> take book
+Do you mean the green book, the red book or the pink book?
+
+> n
+
+Huge library
+
+You can also see a Orb, a light switch, an aquarium (which is open but empty), a
+box (which contains an electric torch (Ugly as sin)), a ladder (on which is a
+sticker), John and an infinite bag (providing light) (which is open but empty)
+here.
+
+The box goes BOOM.
+
+The blue book glows annoyingly.
+
+> take bag
+Taken.
+
+The blue book glows annoyingly.
+
+> put sweater in bag
+You can't see any such thing.
+
+> i
+You're carrying an infinite bag (providing light) (which is open but empty) and
+a blue book (providing light).
+
+The blue book glows annoyingly.
+
+> i tall
+You're carrying:
+  an infinite bag (providing light) (which is open but empty)
+  a blue book (providing light)
+
+The blue book glows annoyingly.
+
+> i wide
+You're carrying an infinite bag (providing light) (which is open but empty) and
+a blue book (providing light).
+
+The blue book glows annoyingly.
+
+> drop all
+blue book: Dropped.
+infinite bag: Dropped.
+
+> feed
+(assuming to John)
+I think you wanted to say "feed something to someone". Please try again.
+
+> feed john
+I think you wanted to say "feed John something". Please try again.
+
+> feed ladder
+(first taking the ladder)
+(assuming to John)
+Rule life, action Give, noun the ladder, second John, special_number 0
+John doesn't appear to be interested.
+
+> x torch
+The electric torch is currently switched off.
+
+> x torch now
+I only understood you as far as "x torch" but then you lost me.
+
+> x torch torch now
+I only understood you as far as "x torch torch" but then you lost me.
+
+> quit
+You ain't no quitter eh? yes
+

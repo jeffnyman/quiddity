@@ -26,9 +26,22 @@ public class ZTextEncoderTests
     public void TheEncodedSizeIsNineZCharactersInSixBytes()
     {
         // [zm 13.4]
-        Assert.Equal(9, ZTextEncoder.ZCharacterCount);
-        Assert.Equal(6, ZTextEncoder.EncodedLength);
+        Assert.Equal(9, Encoder().ZCharacterCount);
+        Assert.Equal(6, Encoder().EncodedLength);
         Assert.Equal(6, Encoder().EncodeWord("x").Length);
+    }
+
+    [Fact]
+    public void Version3EncodesSixZCharactersInFourBytes()
+    {
+        // [zm 13.3]
+        var encoder = new ZTextEncoder(AlphabetTable.Default, ZMachineVersion.V3);
+        Assert.Equal(6, encoder.ZCharacterCount);
+        Assert.Equal(4, encoder.EncodedLength);
+
+        // "lantern" and "lanter" are the same word to a Version 3 game.
+        Assert.Equal(encoder.EncodeWord("lanter"), encoder.EncodeWord("lantern"));
+        Assert.Equal(4, encoder.EncodeWord("x").Length);
     }
 
     [Fact]

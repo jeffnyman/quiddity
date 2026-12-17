@@ -77,6 +77,14 @@ public sealed class InterpreterOptions
     public bool PrintsObjectZeroUnchecked { get; init; }
 
     /// <summary>
+    /// [zm op:print_obj] Whether an object whose short name is empty is
+    /// printed as "object#" and its number, as the interpreter upstream's
+    /// tests use prints it, on the status line too. By default it prints
+    /// nothing.
+    /// </summary>
+    public bool NamesUnnamedObjects { get; init; }
+
+    /// <summary>
     /// [zm 7.4] Whether a transcript bit already set in Flags 2 when the
     /// story starts turns the transcript on, as the game setting it
     /// does. An interpreter that notices only the game setting the bit

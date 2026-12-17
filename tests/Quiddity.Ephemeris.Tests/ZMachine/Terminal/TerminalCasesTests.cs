@@ -7,7 +7,8 @@ namespace Quiddity.Ephemeris.Tests.ZMachine.Terminal;
 /// <summary>
 /// Plays the experiments that specify the terminal's output, made by running the dumb-frotz
 /// interpreter upstream's tests use on small stories: <c>Data/terminal/NAME.z8</c> (compiled
-/// from <c>NAME.inf</c> by the reference Inform 6 with <c>-v8</c>), with <c>NAME.in</c> as
+/// from <c>NAME.inf</c> by the reference Inform 6 with <c>-v8</c>), or <c>NAME.z3</c> (with
+/// <c>-v3</c>) when the name begins <c>v3_</c>, with <c>NAME.in</c> as
 /// standard input and the options <c>manifest.txt</c> gives, at the fixed time 1735689600.
 /// What it prints to standard output and standard error together, then
 /// <c>--- exit N</c>, must be <c>NAME.out</c> byte for byte.
@@ -80,7 +81,7 @@ public sealed class TerminalCasesTests
 
         var output = new MemoryStream();
         var code = TerminalRunner.Run(
-            File.ReadAllBytes(Path.Combine(Data, name + ".z8")),
+            File.ReadAllBytes(Path.Combine(Data, name + (name.StartsWith("v3_", StringComparison.Ordinal) ? ".z3" : ".z8"))),
             new MemoryStream(File.ReadAllBytes(Path.Combine(Data, name + ".in"))),
             output,
             output,

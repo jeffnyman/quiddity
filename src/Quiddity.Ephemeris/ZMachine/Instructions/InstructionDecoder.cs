@@ -24,6 +24,7 @@ public sealed class InstructionDecoder
 
     private readonly ZMemory _memory;
     private readonly ZTextDecoder _text;
+    private readonly ZMachineVersion _version;
 
     // [zm 1.1.2] Static memory, from the base the header gives to the end of the file,
     // cannot be changed by the game: the interpreter refuses every write there (see
@@ -40,6 +41,7 @@ public sealed class InstructionDecoder
 
         _memory = memory;
         _text = text;
+        _version = (ZMachineVersion)memory.ReadByte(0x00);
         _staticBase = Math.Min(memory.ReadWord(0x0E), memory.Length);
         _decoded = new Instruction?[memory.Length - _staticBase];
     }
@@ -48,7 +50,7 @@ public sealed class InstructionDecoder
     /// Decodes the instruction at <paramref name="address"/>.
     /// </summary>
     /// <exception cref="InvalidDataException">
-    /// The bytes name an opcode that does not exist in Versions 5 and 8.
+    /// The bytes name an opcode that does not exist in the story's version.
     /// </exception>
     public Instruction Decode(int address)
     {
@@ -80,7 +82,9 @@ public sealed class InstructionDecoder
         // note: $BE has top bits $$10, so the extended check has to come
         // before the short-form check or every extended opcode in a
         // Version 5 game decodes as a 0OP instruction.
-        if (first == ExtendedMarker)
+        // [zm 4.3] Extended opcodes exist from Version 5; before that $BE
+        // is 0OP:14, which is illegal.
+        if (first == ExtendedMarker && _version != ZMachineVersion.V3)
         {
             // [zm 4.3.4] The opcode number is the next byte, the count is
             // VAR, and [zm 4.4.3] a types byte follows.
@@ -100,7 +104,7 @@ public sealed class InstructionDecoder
 
             // [zm 4.4.3.1] call_vs2 and call_vn2 take a second types byte
             // for operands five to eight.
-            if (OpcodeTable.HasSecondTypesByte(count, number))
+            if (_version != ZMachineVersion.V3 && OpcodeTable.HasSecondTypesByte(count, number))
             {
                 ReadTypes(ref at, types);
             }
@@ -140,9 +144,9 @@ public sealed class InstructionDecoder
 
         // [zm 14.2] An opcode the version does not have is illegal, and
         // there is no way to decode past it since its layout is unknown.
-        var info = OpcodeTable.Resolve(form, count, number)
+        var info = OpcodeTable.Resolve(form, count, number, _version)
             ?? throw new InvalidDataException(
-                $"The instruction at {address:X4} uses {Describe(form, count, number)}, which does not exist in Versions 5 and 8.");
+                $"The instruction at {address:X4} uses {Describe(form, count, number)}, which does not exist in {VersionName}.");
 
         // [zm 4.5] The operands, each sized by its type.
         var operands = new Operand[types.Count];
@@ -222,6 +226,8 @@ public sealed class InstructionDecoder
 
         return new Branch(onTrue, (short)offset);
     }
+
+    private string VersionName => _version == ZMachineVersion.V3 ? "Version 3" : "Versions 5 and 8";
 
     private static string Describe(InstructionForm form, OperandCount count, int number)
     {

@@ -208,7 +208,7 @@ internal sealed class TerminalKeyboard : IInput
         "[HIGH-PITCHED BEEP]\n" +
         "[LOW-PITCHED BEEP]\n" +
         "Line Numbering " + (_lineNumbers ? "ON" : "OFF") + "\n" +
-        "Line-Type display ON\n" +
+        "Line-Type display " + (_screen.LineTypes ? "ON" : "OFF") + "\n" +
         "Reverse-Video mode NONE, Blanks reverse to ' ': sample reverse text\n";
 
     // A line of standard input without its newline, its bytes as ISO 8859-1 characters,

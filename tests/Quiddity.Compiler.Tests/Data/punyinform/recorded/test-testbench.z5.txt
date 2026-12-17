@@ -1,0 +1,200 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 30c78477dfd3a8fccac69bbf0959dc1ef58767a5f20703ee1ac005e853ef00c2
+--- play
+   Huge library                                                                                                                                                                                                       Time: 9:30 AM
+  Welcome to the Testbench... This is where all sorts of PunyInform features are tried out. Don't expect much of a game here. Currently, you can win by putting stuff in the box, or lose by checking out the sun by the river or by pushing John around.
+  
+  Testbench
+  A sandbox for PunyInform development
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9
+  
+  Huge library
+  You are in an old and deserted library. There is an exit leading south and a toilet to the east.
+  
+  There's a black dial on the wall.
+  
+  A blue book is standing on a shelf. Looking at the blue book makes you dizzy.
+  
+  An old and torn green book is here.
+  
+  You can also see a light switch, a sweater, an aquarium (which is open but empty), a box (which is closed), a shelf (on which are a pair of boots), a ladder (on which is a sticker), John, an infinite bag (which is open but empty), that stupid old pink book and an electric torch (Ugly as sin) here.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:30 AM
+  Come again?
+  
+> > Please enter a filename [story.scr]:    Huge library                                                                                                                                                                                                       Time: 9:30 AM
+  Start of a transcript of
+  
+  Testbench
+  A sandbox for PunyInform development
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:35 AM
+  blue book: The blue book starts ticking...
+  green book: John says, "Oh no! That's mine!"
+  pink book: You dared taking the pink book. Bravo!
+  dial: That's fixed in place.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:40 AM
+  dial: That's fixed in place.
+  green book: John says, "Oh no! That's mine!"
+  
+  The blue book ticks loudly.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:45 AM
+  green book: John says, "Oh no! That's mine!"
+  dial: That's fixed in place.
+  
+  The blue book ticks loudly.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:45 AM
+  I don't understand that sentence.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:45 AM
+> Are you sure you want to restart?    Huge library                                                                                                                                                                                                       Time: 9:30 AM
+  Welcome to the Testbench... This is where all sorts of PunyInform features are tried out. Don't expect much of a game here. Currently, you can win by putting stuff in the box, or lose by checking out the sun by the river or by pushing John around.
+  
+  Testbench
+  A sandbox for PunyInform development
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9
+  
+  Huge library
+  You are in an old and deserted library. There is an exit leading south and a toilet to the east.
+  
+  There's a black dial on the wall.
+  
+  A blue book is standing on a shelf. Looking at the blue book makes you dizzy.
+  
+  An old and torn green book is here.
+  
+  You can also see a light switch, a sweater, an aquarium (which is open but empty), a box (which is closed), a shelf (on which are a pair of boots), a ladder (on which is a sticker), John, an infinite bag (which is open but empty), that stupid old pink book and an electric torch (Ugly as sin) here.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:35 AM
+  blue book: The blue book starts ticking...
+  green book: John says, "Oh no! That's mine!"
+  pink book: You dared taking the pink book. Bravo!
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:40 AM
+  You open the box, revealing a red book and a brown book.
+  
+  The blue book ticks loudly.
+  
+  [The score has just gone up by 3 points.]
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:40 AM
+  Do you mean the pink book or the blue book?
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:45 AM
+  You're carrying that stupid old pink book and a blue book (providing light).
+  
+  The blue book ticks loudly.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:45 AM
+  Do you mean the red book or the brown book?
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:50 AM
+  Yay, got rid of the brown book!
+  
+  The box goes BOOM.
+  
+  The blue book ticks loudly.
+  
+  [The score has just gone down by 1 point.]
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:50 AM
+> You ain't no quitter eh? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Testbench
+A sandbox for PunyInform development
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 
+
+> get books and dial
+blue book: The blue book starts ticking...
+green book: John says, "Oh no! That's mine!"
+pink book: You dared taking the pink book. Bravo!
+dial: That's fixed in place.
+
+> get dial and books
+dial: That's fixed in place.
+green book: John says, "Oh no! That's mine!"
+
+The blue book ticks loudly.
+
+> get books and dial
+green book: John says, "Oh no! That's mine!"
+dial: That's fixed in place.
+
+The blue book ticks loudly.
+
+> drop all but box and blue book
+I don't understand that sentence.
+
+> restart
+Are you sure you want to restart? yes
+
+
+
+Welcome to the Testbench... This is where all sorts of PunyInform features are
+tried out. Don't expect much of a game here. Currently, you can win by putting
+stuff in the box, or lose by checking out the sun by the river or by pushing
+John around.
+
+Testbench
+A sandbox for PunyInform development
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 
+
+Huge library
+You are in an old and deserted library. There is an exit leading south and a
+toilet to the east.
+
+There's a black dial on the wall.
+
+A blue book is standing on a shelf. Looking at the blue book makes you dizzy.
+
+An old and torn green book is here.
+
+You can also see a light switch, a sweater, an aquarium (which is open but
+empty), a box (which is closed), a shelf (on which are a pair of boots), a
+ladder (on which is a sticker), John, an infinite bag (which is open but empty),
+that stupid old pink book and an electric torch (Ugly as sin) here.
+
+> get blue and all books but blue
+blue book: The blue book starts ticking...
+green book: John says, "Oh no! That's mine!"
+pink book: You dared taking the pink book. Bravo!
+
+> open box
+You open the box, revealing a red book and a brown book.
+
+The blue book ticks loudly.
+
+[The score has just gone up by 3 points.]
+
+> put book in box
+Do you mean the pink book or the blue book?
+
+> i
+You're carrying that stupid old pink book and a blue book (providing light).
+
+The blue book ticks loudly.
+
+> take book from box
+Do you mean the red book or the brown book?
+
+> brown
+Yay, got rid of the brown book!
+
+The box goes BOOM.
+
+The blue book ticks loudly.
+
+[The score has just gone down by 1 point.]
+
+> quit
+You ain't no quitter eh? yes
+

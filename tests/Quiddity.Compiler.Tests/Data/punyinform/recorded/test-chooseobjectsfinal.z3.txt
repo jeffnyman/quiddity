@@ -1,0 +1,78 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 55364add2a7172b7272e2e6426b930933fb847550aa3a9d0092745c16a8c4b38
+--- play
+ The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 0
+This game shows which objects ChooseObjectsFinal gets to choose from.
+
+ChooseObjectsFinal demo
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+
+The Pub
+You are in a pub.
+
+You can see a table (on which is a red ball) and a box (which contains a green ball) here.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 0
+Come again?
+
+> Please enter a filename [story.scr]:  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 0
+Start of a transcript of
+
+ChooseObjectsFinal demo
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 1
+The Pub
+You are in a pub.
+
+You can see a table (on which is a red ball) and a box (which contains a green ball) here.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 2
+Removed.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 3
+You're carrying a green ball and a pink ball.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 4
+The Pub
+You are in a pub.
+
+You can see a table (on which is a red ball) and a box (which is open but empty) here.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 4
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+ChooseObjectsFinal demo
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+
+> l
+The Pub
+You are in a pub.
+
+You can see a table (on which is a red ball) and a box (which contains a green
+ball) here.
+
+> take ball from box
+Removed.
+
+> i
+You're carrying a green ball and a pink ball.
+
+> look
+The Pub
+You are in a pub.
+
+You can see a table (on which is a red ball) and a box (which is open but empty)
+here.
+
+> quit
+Are you sure you want to quit? yes
+

@@ -1,0 +1,206 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 9c21da3e4c54e54c50e9c4b51d199c1fe1af30989c561fa6b96359522b4910cf
+--- play
+   The Library                                                                                                                                                                                                               Moves: 0
+  Let's test PrintContents!
+  
+  Each container has a buddy object. You can use the command FILLALL to move all buddy objects into their respective containers, and EMPTYALL to move them out of the containers and onto the floor.
+  
+  
+  Test PrintContents
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  The Library
+  You are in a library.
+  
+  A beautiful table stands in the middle of the room.
+  
+  You can also see a chest (which is open but empty), a book, a glass jar (which is open but empty), a peach, a bucket (which is empty), some garbage, a glass bowl (which is empty) and an onion here.
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                               Moves: 0
+  Start of a transcript of
+  
+  Test PrintContents
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >    The Library                                                                                                                                                                                                               Moves: 1
+  The Library
+  You are in a library.
+  
+  A beautiful table stands in the middle of the room.
+  
+  You can also see a chest (which is open but empty), a book, a glass jar (which is open but empty), a peach, a bucket (which is empty), some garbage, a glass bowl (which is empty) and an onion here.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 2
+  chest: Taken.
+  book: Taken.
+  glass jar: Taken.
+  peach: Taken.
+  bucket: Taken.
+  garbage: Taken.
+  glass bowl: Taken.
+  onion: Taken.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 3
+  You're carrying an onion, a glass bowl (which is empty), some garbage, a bucket (which is empty), a peach, a glass jar (which is open but empty), a book and a chest (which is open but empty).
+  
+> >    The Library                                                                                                                                                                                                               Moves: 4
+  You're carrying:
+    an onion
+    a glass bowl (which is empty)
+    some garbage
+    a bucket (which is empty)
+    a peach
+    a glass jar (which is open but empty)
+    a book
+    a chest (which is open but empty)
+  
+> >    The Library                                                                                                                                                                                                               Moves: 5
+  You move stuff into stuff!
+  
+> >    The Library                                                                                                                                                                                                               Moves: 6
+  You're carrying a glass bowl (which contains an onion), a bucket (which contains some garbage), a glass jar (which is open and contains a peach) and a chest (which contains a book).
+  
+> >    The Library                                                                                                                                                                                                               Moves: 7
+  You're carrying:
+    a glass bowl
+      an onion
+    a bucket
+      some garbage
+    a glass jar (which is open)
+      a peach
+    a chest
+      a book
+  
+> >    The Library                                                                                                                                                                                                               Moves: 8
+  You put the bucket into the glass jar.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 9
+  You're carrying a glass bowl (which contains an onion), a glass jar (which is open and contains a bucket (which contains some garbage) and a peach) and a chest (which contains a book).
+  
+> >    The Library                                                                                                                                                                                                               Moves: 10
+  You're carrying:
+    a glass bowl
+      an onion
+    a glass jar (which is open)
+      a bucket
+        some garbage
+      a peach
+    a chest
+      a book
+  
+> >    The Library                                                                                                                                                                                                               Moves: 11
+  glass bowl: You put the glass bowl on the table.
+  glass jar: You put the glass jar on the table.
+  chest: You put the chest on the table.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 12
+  The Library
+  You are in a library.
+  
+  A beautiful table stands in the middle of the room. On the table are a chest (which contains a book), a glass jar (which is open and contains a bucket (which contains some garbage) and a peach) and a glass bowl (which contains an onion).
+  
+> >    The Library                                                                                                                                                                                                               Moves: 12
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Test PrintContents
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> look
+The Library
+You are in a library.
+
+A beautiful table stands in the middle of the room.
+
+You can also see a chest (which is open but empty), a book, a glass jar (which
+is open but empty), a peach, a bucket (which is empty), some garbage, a glass
+bowl (which is empty) and an onion here.
+
+> get all
+chest: Taken.
+book: Taken.
+glass jar: Taken.
+peach: Taken.
+bucket: Taken.
+garbage: Taken.
+glass bowl: Taken.
+onion: Taken.
+
+> i wide
+You're carrying an onion, a glass bowl (which is empty), some garbage, a bucket
+(which is empty), a peach, a glass jar (which is open but empty), a book and a
+chest (which is open but empty).
+
+> i tall
+You're carrying:
+  an onion
+  a glass bowl (which is empty)
+  some garbage
+  a bucket (which is empty)
+  a peach
+  a glass jar (which is open but empty)
+  a book
+  a chest (which is open but empty)
+
+> fillall
+You move stuff into stuff!
+
+> i wide
+You're carrying a glass bowl (which contains an onion), a bucket (which contains
+some garbage), a glass jar (which is open and contains a peach) and a chest
+(which contains a book).
+
+> i tall
+You're carrying:
+  a glass bowl
+    an onion
+  a bucket
+    some garbage
+  a glass jar (which is open)
+    a peach
+  a chest
+    a book
+
+> put bucket in jar
+You put the bucket into the glass jar.
+
+> i wide
+You're carrying a glass bowl (which contains an onion), a glass jar (which is
+open and contains a bucket (which contains some garbage) and a peach) and a
+chest (which contains a book).
+
+> i tall
+You're carrying:
+  a glass bowl
+    an onion
+  a glass jar (which is open)
+    a bucket
+      some garbage
+    a peach
+  a chest
+    a book
+
+> put all on table
+glass bowl: You put the glass bowl on the table.
+glass jar: You put the glass jar on the table.
+chest: You put the chest on the table.
+
+> look
+The Library
+You are in a library.
+
+A beautiful table stands in the middle of the room. On the table are a chest
+(which contains a book), a glass jar (which is open and contains a bucket (which
+contains some garbage) and a peach) and a glass bowl (which contains an onion).
+
+> quit
+Are you sure you want to quit? yes
+

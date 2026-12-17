@@ -1,0 +1,317 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 878d161fa94cab30230c0068ae1b455ab183ce92e2168eeb491407c2c9454c8f
+--- play
+   The Near Location                                                                                                                                                                                           Score: 0      Moves: 0
+  And so the story begins...
+  
+  
+  Update Scope test
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+  
+  The Near Location
+  You are in a near location. East lies a remote location.
+  
+  You can see a box (which is open but empty), Bob and a near object here.
+  
+  InScope(yourself, REACT_AFTER, Look)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 0
+  Come again?
+  
+> > Please enter a filename [story.scr]:    The Near Location                                                                                                                                                                                           Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Update Scope test
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 1
+  InScope(yourself, PARSING)
+  
+  InScope(Linda, PARSING, Examine)
+  Linda has better things to do.
+  
+  InScope(yourself, EACH_TURN, Examine)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 2
+  InScope(yourself, PARSING)
+  
+  InScope(Linda, PARSING, Examine)
+  
+  InScope(yourself, REACT_BEFORE, Answer)
+  There is no reply.
+  
+  InScope(yourself, EACH_TURN, Answer)
+  
+  The remote object says "I do something every turn."
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 3
+  InScope(yourself, PARSING)
+  
+  InScope(Bob, PARSING, Examine)
+  Bob has better things to do.
+  
+  InScope(yourself, EACH_TURN, Examine)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 4
+  InScope(yourself, REACT_BEFORE, Go)
+  
+  InScope(yourself, REACT_AFTER, Go)
+  The Near Location
+  You are in a remote location. West lies a near location.
+  
+  You can see Linda and a remote object here.
+  
+  InScope(yourself, REACT_AFTER, Look)
+  
+  InScope(yourself, EACH_TURN, Go)
+  
+  The remote object says "I do something every turn."
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 5
+  InScope(yourself, REACT_BEFORE, Go)
+  
+  InScope(yourself, REACT_AFTER, Go)
+  The Near Location
+  
+  You can see a box (which is open but empty), Bob and a near object here.
+  
+  InScope(yourself, REACT_AFTER, Look)
+  
+  InScope(yourself, EACH_TURN, Go)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 6
+  InScope(yourself, PARSING, Examine)
+  
+  InScope(yourself, REACT_BEFORE, Examine)
+  As good-looking as ever.
+  
+  InScope(yourself, REACT_AFTER, Examine)
+  
+  InScope(yourself, EACH_TURN, Examine)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 7
+  InScope(yourself, PARSING)
+  
+  InScope(Bob, PARSING, Examine)
+  Bob has better things to do.
+  
+  InScope(yourself, EACH_TURN, Examine)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 8
+  InScope(yourself, PARSING)
+  
+  InScope(Bob, PARSING, Give)
+  
+  InScope(Bob, PARSING, Give)
+  
+  InScope(Bob, PARSING, Give)
+  Bob has better things to do.
+  
+  InScope(yourself, EACH_TURN, Give)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 9
+  InScope(yourself, PARSING, Ask)
+  
+  InScope(yourself, PARSING, Ask)
+  
+  InScope(yourself, REACT_BEFORE, Ask)
+  There is no reply.
+  
+  InScope(yourself, EACH_TURN, Ask)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 10
+  InScope(yourself, PARSING, Ask)
+  
+  InScope(yourself, PARSING, AskFor)
+  
+  InScope(yourself, PARSING, AskFor)
+  Bob has better things to do.
+  
+  InScope(yourself, EACH_TURN, Give)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 11
+  InScope(yourself, PARSING, Take)
+  
+  InScope(yourself, REACT_BEFORE, Take)
+  
+  The remote object says "You will take something."
+  
+  InScope(yourself, TESTSCOPE, Take)
+  
+  InScope(yourself, REACT_AFTER, Take)
+  Taken.
+  
+  InScope(yourself, EACH_TURN, Take)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 12
+  InScope(yourself, PARSING, Drop)
+  
+  InScope(yourself, TESTSCOPE, Drop)
+  
+  InScope(yourself, REACT_BEFORE, Drop)
+  
+  InScope(yourself, REACT_AFTER, Drop)
+  Dropped.
+  
+  InScope(yourself, EACH_TURN, Drop)
+  
+> >    The Near Location                                                                                                                                                                                           Score: 0      Moves: 12
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Update Scope test
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+
+> linda, examine the remote object
+
+InScope(yourself, PARSING)
+
+InScope(Linda, PARSING, Examine)
+Linda has better things to do.
+
+InScope(yourself, EACH_TURN, Examine)
+
+> linda, examine me
+
+InScope(yourself, PARSING)
+
+InScope(Linda, PARSING, Examine)
+
+InScope(yourself, REACT_BEFORE, Answer)
+There is no reply.
+
+InScope(yourself, EACH_TURN, Answer)
+
+The remote object says "I do something every turn."
+
+> bob, examine linda
+
+InScope(yourself, PARSING)
+
+InScope(Bob, PARSING, Examine)
+Bob has better things to do.
+
+InScope(yourself, EACH_TURN, Examine)
+
+> e
+
+InScope(yourself, REACT_BEFORE, Go)
+
+InScope(yourself, REACT_AFTER, Go)
+The Near Location
+You are in a remote location. West lies a near location.
+
+You can see Linda and a remote object here.
+
+InScope(yourself, REACT_AFTER, Look)
+
+InScope(yourself, EACH_TURN, Go)
+
+The remote object says "I do something every turn."
+
+> w
+
+InScope(yourself, REACT_BEFORE, Go)
+
+InScope(yourself, REACT_AFTER, Go)
+The Near Location
+
+You can see a box (which is open but empty), Bob and a near object here.
+
+InScope(yourself, REACT_AFTER, Look)
+
+InScope(yourself, EACH_TURN, Go)
+
+> x me
+
+InScope(yourself, PARSING, Examine)
+
+InScope(yourself, REACT_BEFORE, Examine)
+As good-looking as ever.
+
+InScope(yourself, REACT_AFTER, Examine)
+
+InScope(yourself, EACH_TURN, Examine)
+
+> bob, x me
+
+InScope(yourself, PARSING)
+
+InScope(Bob, PARSING, Examine)
+Bob has better things to do.
+
+InScope(yourself, EACH_TURN, Examine)
+
+> bob, give me box
+
+InScope(yourself, PARSING)
+
+InScope(Bob, PARSING, Give)
+
+InScope(Bob, PARSING, Give)
+
+InScope(Bob, PARSING, Give)
+Bob has better things to do.
+
+InScope(yourself, EACH_TURN, Give)
+
+> ask bob about box
+
+InScope(yourself, PARSING, Ask)
+
+InScope(yourself, PARSING, Ask)
+
+InScope(yourself, REACT_BEFORE, Ask)
+There is no reply.
+
+InScope(yourself, EACH_TURN, Ask)
+
+> ask bob for box
+
+InScope(yourself, PARSING, Ask)
+
+InScope(yourself, PARSING, AskFor)
+
+InScope(yourself, PARSING, AskFor)
+Bob has better things to do.
+
+InScope(yourself, EACH_TURN, Give)
+
+> take box
+
+InScope(yourself, PARSING, Take)
+
+InScope(yourself, REACT_BEFORE, Take)
+
+The remote object says "You will take something."
+
+InScope(yourself, TESTSCOPE, Take)
+
+InScope(yourself, REACT_AFTER, Take)
+Taken.
+
+InScope(yourself, EACH_TURN, Take)
+
+> drop it
+
+InScope(yourself, PARSING, Drop)
+
+InScope(yourself, TESTSCOPE, Drop)
+
+InScope(yourself, REACT_BEFORE, Drop)
+
+InScope(yourself, REACT_AFTER, Drop)
+Dropped.
+
+InScope(yourself, EACH_TURN, Drop)
+
+> quit
+Are you sure you want to quit? yes
+

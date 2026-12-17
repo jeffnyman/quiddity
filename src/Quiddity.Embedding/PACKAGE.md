@@ -67,7 +67,7 @@ var snapshot = session.Snapshot();
 using var branch = await PlaySession.RestoreAsync(snapshot);
 ```
 
-- **What plays.** `Open` takes a story file (`.ulx`, `.gblorb`, `.z5`, `.z8` or `.zblorb`), or a `BuildResult`. `OpenFile` opens a story file on disk. A story that was built in a project but not released (`Build/output.ulx` in an `.inform` folder) plays with the pictures and sounds its project's `manifest.plist` lists, bound into a Blorb just as a release would bind them.
+- **What plays.** `Open` takes a story file (`.ulx`, `.gblorb`, `.z3`, `.z5`, `.z8` or `.zblorb`), or a `BuildResult`. `OpenFile` opens a story file on disk. A story that was built in a project but not released (`Build/output.ulx` in an `.inform` folder) plays with the pictures and sounds its project's `manifest.plist` lists, bound into a Blorb just as a release would bind them.
 - **Glk.** Glulx stories are played with Glulxe on a full Glk library: several windows of every kind, styles, timers, hyperlinks, clicks, pictures and sounds. Pictures and sounds are reported as events naming the Blorb resource, for your program to show or play, and `GetResource` gives you the resource itself.
 - **Options.** `PlayOptions` sets the screen's size (and, for Glulx graphics, a character cell's size in pixels), a random seed and a fixed clock for reproducible play, a working directory for saved games and transcripts, and an instruction budget per turn, which stops a story that's caught in a loop.
 - **Events.** The events (`TextPrinted`, `GridTextWritten`, `WindowsArranged` and the rest) are immutable records in one window model for both virtual machines, and they serialize as JSON.

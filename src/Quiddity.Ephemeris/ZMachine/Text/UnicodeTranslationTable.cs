@@ -11,8 +11,8 @@ namespace Quiddity.Ephemeris.ZMachine.Text;
 /// [zm 3.8.5] Different story files want different things from this
 /// range: accented Latin letters, other alphabets, symbols. [zm 3.8.5.1]
 /// Each is named by a 16-bit Unicode code, and nothing outside the Basic
-/// Multilingual Plane is reachable. [zm 3.8.5.2] From Version 5 a story
-/// file may supply its own table, and otherwise has the default.
+/// Multilingual Plane is reachable. [zm 3.8.5.2] Version 3 always uses the
+/// default table; from Version 5 a story file may supply its own.
 /// </remarks>
 public sealed class UnicodeTranslationTable
 {
@@ -133,6 +133,12 @@ public sealed class UnicodeTranslationTable
     {
         ArgumentNullException.ThrowIfNull(header);
         ArgumentNullException.ThrowIfNull(memory);
+
+        // [zm 3.8.5.2] Under Version 3 the default table is always used.
+        if (header.IsVersion3)
+        {
+            return Default;
+        }
 
         var address = header.UnicodeTranslationTableAddress;
         return address == 0 ? Default : Read(memory, address);

@@ -1,0 +1,121 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 73576d688c420158dbaf28d78756fb0bc30dbc146a26013c4037027b756c6f9a
+--- play
+ The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+Try typing:
+
+SCAN EAST OF HOUSE (##ScanDirOf)
+SCAN EAST OF NORTH STATUE (##ScanDirOf)
+SCAN NORTH STATUE (##Scan)
+SCAN NORTH ON (##ScanNorthOn)
+
+
+Test Directions
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+The Library
+You are in a library.
+
+You can see a house, a north statue and a south statue here.
+
+> Please enter a filename [story.scr]:  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+Start of a transcript of
+
+Test Directions
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 1
+There is nothing special about the north statue.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 1
+Do you mean the north statue or the south statue?
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 2
+There is nothing special about the north statue.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 3
+Action ##Scan.
+No direction is set.
+Noun is 10 (north statue)
+Second is 0 (not a proper object)
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 4
+Action ##ScanDirOf.
+Direction is 3 (east)
+Noun is 5 (east)
+Second is 10 (north statue)
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 5
+Action ##ScanNorthOn.
+No direction is set.
+Noun is 0 (not a proper object)
+Second is 0 (not a proper object)
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 5
+There are no things available that match "take all but e".
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 5
+You can't see any such thing.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 5
+You can't use multiple directions.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 5
+You can't use multiple directions.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 5
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Test Directions
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> x north statue
+There is nothing special about the north statue.
+
+> x statue
+Do you mean the north statue or the south statue?
+
+> north
+There is nothing special about the north statue.
+
+> scan north statue
+Action ##Scan.
+No direction is set.
+Noun is 10 (north statue) 
+Second is 0 (not a proper object) 
+
+> scan east of north statue
+Action ##ScanDirOf.
+Direction is 3 (east)
+Noun is 5 (east) 
+Second is 10 (north statue) 
+
+> scan north on
+Action ##ScanNorthOn.
+No direction is set.
+Noun is 0 (not a proper object) 
+Second is 0 (not a proper object) 
+
+> take all but e
+There are no things available that match "take all but e".
+
+> take s and e
+You can't see any such thing.
+
+> push e w
+You can't use multiple directions.
+
+> unlock west with up
+You can't use multiple directions.
+
+> quit
+Are you sure you want to quit? yes
+

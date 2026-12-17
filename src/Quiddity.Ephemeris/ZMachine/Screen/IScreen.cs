@@ -137,6 +137,15 @@ public interface IScreen
     }
 
     /// <summary>
+    /// [zm 8.2] The Version 3 status line, shown above the upper window
+    /// whenever the game asks. A screen that draws no status line
+    /// ignores it.
+    /// </summary>
+    void StatusLineShown(StatusLine status)
+    {
+    }
+
+    /// <summary>
     /// [zm op:set_window] Text now goes to <paramref name="window"/>:
     /// 0 for the lower window, 1 for the upper, whose cursor [zm 8.7.2]
     /// has just gone to the top left.

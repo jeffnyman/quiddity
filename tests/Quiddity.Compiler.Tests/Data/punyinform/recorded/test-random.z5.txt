@@ -1,0 +1,111 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 5fc5b63e5ecc9ad9d2bc795dffcf3df29e5cbf207e3a02c5c13a609317c0f11b
+--- play
+   The Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  The Room
+  This is a room
+  
+> > Please enter a filename [story.scr]:    The Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Random Test
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 SDR
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  The random seed is set to 5.
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 1
+  Nothing happens.
+  random 1
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 2
+  Nothing happens.
+  random 2
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 3
+  Nothing happens.
+  random 3
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 4
+  Nothing happens.
+  random 4
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 5
+  Nothing happens.
+  random 5
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 6
+  Nothing happens.
+  random 1
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 6
+  The random seed is set to 1000.
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 7
+  Nothing happens.
+  random 626
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 8
+  Nothing happens.
+  random 63
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 9
+  Nothing happens.
+  random 1796
+  
+> >    The Room                                                                                                                                                                                                    Score: 0      Moves: 9
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Random Test
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 SDR
+
+> random seed 5
+The random seed is set to 5.
+
+> z
+Nothing happens.
+random 1
+
+> z
+Nothing happens.
+random 2
+
+> z
+Nothing happens.
+random 3
+
+> z
+Nothing happens.
+random 4
+
+> z
+Nothing happens.
+random 5
+
+> z
+Nothing happens.
+random 1
+
+> random seed 1000
+The random seed is set to 1000.
+
+> z
+Nothing happens.
+random 626
+
+> z
+Nothing happens.
+random 63
+
+> z
+Nothing happens.
+random 1796
+
+> quit
+Are you sure you want to quit? yes
+

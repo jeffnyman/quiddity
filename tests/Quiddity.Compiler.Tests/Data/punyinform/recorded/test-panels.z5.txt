@@ -1,0 +1,79 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 c80c0cf9127e6abb691fbb3f6d86c9930486e90548bbee72ff4dfa5c6d6f875b
+--- play
+   The Library                                                                                                                                                                                                               Moves: 0
+  And so the story begins...
+  
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  The Library
+  You are in a library.
+  
+  You can see a box (which is open but empty), a navigation panel, an engine panel and a cargo panel here.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 0
+  Come again?
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                               Moves: 0
+  Start of a transcript of
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >    The Library                                                                                                                                                                                                               Moves: 0
+  I only understood you as far as "examine control" but then you lost me.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 1
+  You're only a sailor, not a navigator, so you don't understand what the controls on the navigation panel are used for. However, you can see that the sonar shows that the ship is only a few miles off the coast. With the engines off, the ship will drift to shore within a few hours and the deadly chlorine gas could potentially kill hundreds of people.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 2
+  You're only a sailor, not a navigator, so you don't understand what the controls on the navigation panel are used for. However, you can see that the sonar shows that the ship is only a few miles off the coast. With the engines off, the ship will drift to shore within a few hours and the deadly chlorine gas could potentially kill hundreds of people.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 2
+  I only understood you as far as "x control" but then you lost me.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 2
+  That is not a verb I recognize.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 2
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> examine control panels
+I only understood you as far as "examine control" but then you lost me.
+
+> examine navigation panel
+You're only a sailor, not a navigator, so you don't understand what the controls
+on the navigation panel are used for. However, you can see that the sonar shows
+that the ship is only a few miles off the coast. With the engines off, the ship
+will drift to shore within a few hours and the deadly chlorine gas could
+potentially kill hundreds of people.
+
+> g
+You're only a sailor, not a navigator, so you don't understand what the controls
+on the navigation panel are used for. However, you can see that the sonar shows
+that the ship is only a few miles off the coast. With the engines off, the ship
+will drift to shore within a few hours and the deadly chlorine gas could
+potentially kill hundreds of people.
+
+> x control xyzzy
+I only understood you as far as "x control" but then you lost me.
+
+> cargo
+That is not a verb I recognize.
+
+> quit
+Are you sure you want to quit? yes
+

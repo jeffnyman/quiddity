@@ -1,0 +1,73 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 3138407ed6513d46d31ff8be9f2f20480347569205b5be1b878dbe750c3088c4
+--- play
+ Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+Cans
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+Room
+You are in a room.
+
+You can see a girl here.
+
+> Please enter a filename [story.scr]:  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+Start of a transcript of
+
+Cans
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 1
+Room
+You are in a room.
+
+You can see a girl here.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 2
+green can: You already have it.
+brown can: You already have it.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 2
+You can't use multiple objects with that verb.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 2
+You can't use multiple objects with that verb.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 2
+Do you mean the green can or the brown can?
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 2
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Cans
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> look
+Room
+You are in a room.
+
+You can see a girl here.
+
+> take all cans
+green can: You already have it.
+brown can: You already have it.
+
+> give cans to girl
+You can't use multiple objects with that verb.
+
+> give all cans to girl
+You can't use multiple objects with that verb.
+
+> give can to girl
+Do you mean the green can or the brown can?
+
+> quit
+Are you sure you want to quit? yes
+

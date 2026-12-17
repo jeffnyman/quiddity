@@ -1,0 +1,239 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 27d436fe029c36a15f36a27880fbd5477a7323907c0a4095002849d5635e1dc0
+--- play
+   Room 1                                                                                                                                                                                                      Score: 0      Moves: 0
+  Rule test
+  A test to see when rules run as you go between rooms.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+  Room 1
+  You can see that room 2 lies to the north.
+  
+  You can see a red cube, a black cube and John here.
+   *** Room 1.after: action is Look
+       consult 0/0 (going 4102, notustood 4100)
+  
+> > Please enter a filename [story.scr]:    Room 1                                                                                                                                                                                                      Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Rule test
+  A test to see when rules run as you go between rooms.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 1
+   *** Room 1.before: action is Go noun=5 (north)
+       consult 0/0 (going 4102, notustood 4100)
+   *** Room 2.before: action is <fake action 6> noun=5 (north)
+       consult 0/0 (going 4102, notustood 4100)
+   *** Room 1.after: action is <fake action 6> noun=5 (north)
+       consult 0/0 (going 4102, notustood 4100)
+   *** Room 2.after: action is Go noun=5 (north)
+       consult 0/0 (going 4102, notustood 4100)
+  Darkness
+  It is pitch dark here!
+   *** Room 2.after: action is Look noun=5 (north)
+       consult 0/0 (going 4102, notustood 4100)
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 1
+  I can't see who you are referring to.
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 1
+  I can't see who you are referring to.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 2
+   *** Room 2.before: action is Go noun=5 (south)
+       consult 0/0 (going 4102, notustood 4100)
+   *** Room 1.before: action is <fake action 6> noun=5 (south)
+       consult 0/0 (going 4102, notustood 4100)
+   *** Room 1.after: action is <fake action 6> noun=5 (south)
+       consult 0/0 (going 4102, notustood 4100)
+   *** Room 1.after: action is Go noun=5 (south)
+       consult 0/0 (going 4102, notustood 4100)
+  Room 1
+  
+  You can see a red cube, a black cube and John here.
+   *** Room 1.after: action is Look noun=5 (south)
+       consult 0/0 (going 4102, notustood 4100)
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 2
+  I can't see who you are referring to.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 3
+   *** John.orders: action is <fake action 4> second=12 (John)
+       consult 3/1 (going 4102, notustood 4100)
+   *** Room 1.before: action is Answer second=12 (John)
+       consult 3/1 (going 4102, notustood 4100)
+   *** John.life: action is Answer second=12 (John)
+       consult 3/1 (going 4102, notustood 4100)
+  There is no reply.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 4
+   *** John.orders: action is <fake action 4> noun= ('open') second=12 (John)
+       consult 3/2 (going 4102, notustood 4100)
+   *** Room 1.before: action is Answer noun= ('open') second=12 (John)
+       consult 3/2 (going 4102, notustood 4100)
+   *** John.life: action is Answer noun= ('open') second=12 (John)
+       consult 3/2 (going 4102, notustood 4100)
+  There is no reply.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 5
+   *** John.orders: action is <fake action 4> noun=5 (in) second=12 (John)
+       consult 3/3 (going 4102, notustood 4100)
+   *** Room 1.before: action is Answer noun=5 (in) second=12 (John)
+       consult 3/3 (going 4102, notustood 4100)
+   *** John.life: action is Answer noun=5 (in) second=12 (John)
+       consult 3/3 (going 4102, notustood 4100)
+  There is no reply.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 6
+  You need to be more specific.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 7
+   *** John.orders: action is Take noun=10 (red cube)
+       consult 0/0 (going 4102, notustood 4100)
+   *** John.life: action is Take noun=10 (red cube)
+       consult 0/0 (going 4102, notustood 4100)
+  John has better things to do.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 8
+   *** John.orders: action is Examine noun=13 (gun)
+       consult 0/0 (going 4102, notustood 4100)
+   *** John.life: action is Examine noun=13 (gun)
+       consult 0/0 (going 4102, notustood 4100)
+  John has better things to do.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 9
+   *** John.orders: action is <fake action 4> second=12 (John)
+       consult 3/2 (going 4102, notustood 4100)
+   *** Room 1.before: action is Answer second=12 (John)
+       consult 3/2 (going 4102, notustood 4100)
+   *** John.life: action is Answer second=12 (John)
+       consult 3/2 (going 4102, notustood 4100)
+  There is no reply.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 10
+   *** John.orders: action is Answer second=6 (yourself)
+       consult 4/2 (going 4102, notustood 4100)
+   *** John.life: action is Answer second=6 (yourself)
+       consult 4/2 (going 4102, notustood 4100)
+  John has better things to do.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 10
+  You can't see any such thing.
+  
+> >    Room 1                                                                                                                                                                                                      Score: 0      Moves: 10
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Rule test
+A test to see when rules run as you go between rooms.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+
+> n
+ *** Room 1.before: action is Go noun=5 (north)
+     consult 0/0 (going 4102, notustood 4100)
+ *** Room 2.before: action is <fake action 6> noun=5 (north)
+     consult 0/0 (going 4102, notustood 4100)
+ *** Room 1.after: action is <fake action 6> noun=5 (north)
+     consult 0/0 (going 4102, notustood 4100)
+ *** Room 2.after: action is Go noun=5 (north)
+     consult 0/0 (going 4102, notustood 4100)
+Darkness
+It is pitch dark here!
+ *** Room 2.after: action is Look noun=5 (north)
+     consult 0/0 (going 4102, notustood 4100)
+
+> jhn, hello
+I can't see who you are referring to.
+
+> john, hello
+I can't see who you are referring to.
+
+> s
+ *** Room 2.before: action is Go noun=5 (south)
+     consult 0/0 (going 4102, notustood 4100)
+ *** Room 1.before: action is <fake action 6> noun=5 (south)
+     consult 0/0 (going 4102, notustood 4100)
+ *** Room 1.after: action is <fake action 6> noun=5 (south)
+     consult 0/0 (going 4102, notustood 4100)
+ *** Room 1.after: action is Go noun=5 (south)
+     consult 0/0 (going 4102, notustood 4100)
+Room 1
+
+You can see a red cube, a black cube and John here.
+ *** Room 1.after: action is Look noun=5 (south)
+     consult 0/0 (going 4102, notustood 4100)
+
+> jhn, hello
+I can't see who you are referring to.
+
+> john, hello
+ *** John.orders: action is <fake action 4> second=12 (John)
+     consult 3/1 (going 4102, notustood 4100)
+ *** Room 1.before: action is Answer second=12 (John)
+     consult 3/1 (going 4102, notustood 4100)
+ *** John.life: action is Answer second=12 (John)
+     consult 3/1 (going 4102, notustood 4100)
+There is no reply.
+
+> john, open xyzzy
+ *** John.orders: action is <fake action 4> noun= ('open') second=12 (John)
+     consult 3/2 (going 4102, notustood 4100)
+ *** Room 1.before: action is Answer noun= ('open') second=12 (John)
+     consult 3/2 (going 4102, notustood 4100)
+ *** John.life: action is Answer noun= ('open') second=12 (John)
+     consult 3/2 (going 4102, notustood 4100)
+There is no reply.
+
+> john, open in on
+ *** John.orders: action is <fake action 4> noun=5 (in) second=12 (John)
+     consult 3/3 (going 4102, notustood 4100)
+ *** Room 1.before: action is Answer noun=5 (in) second=12 (John)
+     consult 3/3 (going 4102, notustood 4100)
+ *** John.life: action is Answer noun=5 (in) second=12 (John)
+     consult 3/3 (going 4102, notustood 4100)
+There is no reply.
+
+> john, get cube
+You need to be more specific.
+
+> john, get red cube
+ *** John.orders: action is Take noun=10 (red cube)
+     consult 0/0 (going 4102, notustood 4100)
+ *** John.life: action is Take noun=10 (red cube)
+     consult 0/0 (going 4102, notustood 4100)
+John has better things to do.
+
+> john, examine gun
+ *** John.orders: action is Examine noun=13 (gun)
+     consult 0/0 (going 4102, notustood 4100)
+ *** John.life: action is Examine noun=13 (gun)
+     consult 0/0 (going 4102, notustood 4100)
+John has better things to do.
+
+> john, help me
+ *** John.orders: action is <fake action 4> second=12 (John)
+     consult 3/2 (going 4102, notustood 4100)
+ *** Room 1.before: action is Answer second=12 (John)
+     consult 3/2 (going 4102, notustood 4100)
+ *** John.life: action is Answer second=12 (John)
+     consult 3/2 (going 4102, notustood 4100)
+There is no reply.
+
+> john, say dragon master to me
+ *** John.orders: action is Answer second=6 (yourself)
+     consult 4/2 (going 4102, notustood 4100)
+ *** John.life: action is Answer second=6 (yourself)
+     consult 4/2 (going 4102, notustood 4100)
+John has better things to do.
+
+> examine gun
+You can't see any such thing.
+
+> quit
+Are you sure you want to quit? yes
+

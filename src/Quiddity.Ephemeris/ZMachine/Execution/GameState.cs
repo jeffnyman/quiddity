@@ -294,7 +294,7 @@ public sealed class GameState
         }
 
         var address = Header.UnpackRoutineAddress(packedAddress);
-        var routine = RoutineHeader.Read(Memory, address);
+        var routine = RoutineHeader.Read(Memory, address, Header.IsVersion3);
 
         // [zm 6.3.1] The stack is empty as far as the new routine is
         // concerned, which the frame records as its base.
@@ -307,6 +307,17 @@ public sealed class GameState
         var frame = _spareFrames[depth];
         frame.Reuse(returnAddress, storeVariable, routine.LocalCount, arguments.Length, _stack.Count, address);
         var locals = frame.Locals;
+        if (routine.HasInitialValues)
+        {
+            // [zm 5.2.1] In Version 3 the locals begin with the values the
+            // routine gives them, and [zm 6.4.4] the arguments replace the
+            // first of those.
+            for (var i = 0; i < locals.Length; i++)
+            {
+                locals[i] = routine.InitialValue(Memory, i);
+            }
+        }
+
         var supplied = Math.Min(arguments.Length, locals.Length);
         for (var i = 0; i < supplied; i++)
         {

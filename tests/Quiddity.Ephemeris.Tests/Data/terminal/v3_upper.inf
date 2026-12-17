@@ -1,0 +1,22 @@
+! Version 3: the upper window below the status line, and splits that clear it, shown whole with \s (run with -h 10 -R ln).
+Global location = Hall;
+Array buf -> 30;
+Array parse -> 30;
+Object Hall "Hall";
+[ R; buf->0 = 20; parse->0 = 5; read buf parse; ];
+[ Main;
+  print "Lower one.^";
+  @split_window 3;
+  @set_window 1;
+  print "U1 top line^U2 second^U3 third";
+  @set_window 0;
+  print "Lower two.^"; R();
+  @split_window 2;
+  print "After resplit.^"; R();
+  @set_window 1; print "Again"; @set_window 0;
+  print "Wrote again.^"; R();
+  @split_window 0;
+  print "Unsplit.^"; R();
+  @split_window 2;
+  print "Split again.^"; R();
+];

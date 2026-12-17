@@ -9,9 +9,10 @@ namespace Quiddity.Ephemeris.ZMachine.Instructions;
 /// <remarks>
 /// [zm 14] The table lists 119 opcodes. An opcode is identified by its
 /// operand count and number, and a few numbers mean different opcodes in
-/// different versions. Only the opcodes of Versions 5 and 8 are here:
-/// those of earlier versions whose numbers were taken over (sread, pop,
-/// 1OP not, and the 0OP save and restore) and the Version 6 opcodes of
+/// different versions. The opcodes of Versions 3, 5 and 8 are here,
+/// including those of Version 3 whose numbers later versions took over
+/// (sread, pop, and 1OP not; save and restore are the same opcodes,
+/// branching in Version 3). The Version 6 opcodes of
 /// the windowed screen, pictures, menus, the mouse, and user stacks are
 /// left out, and [zm 14.2] decode as illegal.
 ///
@@ -86,6 +87,7 @@ public enum Opcode
     Restart,
     RetPopped,
     Catch,
+    Pop,
     Quit,
     NewLine,
     ShowStatus,
@@ -98,6 +100,7 @@ public enum Opcode
     Storeb,
     PutProp,
     Aread,
+    Sread,
     PrintChar,
     PrintNum,
     Random,

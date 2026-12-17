@@ -1,0 +1,47 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 b26344cf065719cc95c4f76c6ec5b4e9524bd2135ae8c7ca0a376e4052857687
+--- play
+   Room                                                                                                                                                                                                        Score: 0      Moves: 0
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+  Room
+  You are in a room.
+  
+  You can see a apple here.
+  
+> > Please enter a filename [story.scr]:    Room                                                                                                                                                                                                        Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+> >    Room                                                                                                                                                                                                        Score: 0      Moves: 1
+  You can't open that.
+  
+> >    Room                                                                                                                                                                                                        Score: 0      Moves: 1
+  I don't understand that sentence.
+  
+> >    Room                                                                                                                                                                                                        Score: 0      Moves: 1
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+
+> open apple
+You can't open that.
+
+> close apple
+I don't understand that sentence.
+
+> quit
+Are you sure you want to quit? yes
+

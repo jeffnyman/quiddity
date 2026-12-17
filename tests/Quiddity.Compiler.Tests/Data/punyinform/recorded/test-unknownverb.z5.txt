@@ -1,0 +1,152 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 db2071b2ca3622384f3ddf368bb4ad6cabb9b3975f5a2a2c50cef24bb8d45761
+--- play
+   Park                                                                                                                                                                                                        Score: 0      Moves: 0
+  UnnknownVerb test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+  Park
+  You are in a park. There is a wooden bench and a stone bench here. You can go south.
+  
+  You can see a blue coat, a coffre noir (which is closed) and a coffre blanc (which is closed) here.
+  
+> > Please enter a filename [story.scr]:    Park                                                                                                                                                                                                        Score: 0      Moves: 0
+  Start of a transcript of
+  
+  UnnknownVerb test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 0
+  UnknownVerb 'xcfdf': not xyzzy, leaving unknown
+  That is not a verb I recognize.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 1
+  UnknownVerb 'xyzzy': got xyzzy changing it to 'examine'
+  This is a blue coat.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 1
+  Do you mean the coffre noir or the coffre blanc?
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 2
+  You open the coffre blanc, revealing nothing.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 3
+  Park
+  You are in a park. There is a wooden bench and a stone bench here. You can go south.
+  
+  You can see a blue coat, a coffre noir (which is closed) and a coffre blanc (which is open but empty) here.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 4
+  You're carrying a red coat.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 5
+  Dropped.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 5
+  Do you mean the wooden bench or the stone bench?
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 6
+  a stone bench
+  
+> >    Room                                                                                                                                                                                                        Score: 0      Moves: 7
+  UnknownVerb 's': not xyzzy, leaving unknown
+  Room
+  You are in a room. There is a wooden bench here and a park to the north.
+  
+  You can see a stone bench here.
+  
+> >    Room                                                                                                                                                                                                        Score: 0      Moves: 8
+  a stone bench
+  
+> >    Room                                                                                                                                                                                                        Score: 0      Moves: 9
+  a wooden bench
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 10
+  UnknownVerb 'n': not xyzzy, leaving unknown
+  Park
+  
+  You can see a red coat, a blue coat, a coffre noir (which is closed) and a coffre blanc (which is open but empty) here.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 10
+  Do you mean the wooden bench or the stone bench?
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 11
+  You enter the wooden bench.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 11
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+UnnknownVerb test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+
+> xcfdf blue
+UnknownVerb 'xcfdf': not xyzzy, leaving unknown
+That is not a verb I recognize.
+
+> xyzzy blue
+UnknownVerb 'xyzzy': got xyzzy changing it to 'examine'
+This is a blue coat.
+
+> open coffre
+Do you mean the coffre noir or the coffre blanc?
+
+> blanc
+You open the coffre blanc, revealing nothing.
+
+> look
+Park
+You are in a park. There is a wooden bench and a stone bench here. You can go
+south.
+
+You can see a blue coat, a coffre noir (which is closed) and a coffre blanc
+(which is open but empty) here.
+
+> i
+You're carrying a red coat.
+
+> drop coat
+Dropped.
+
+> x bench
+Do you mean the wooden bench or the stone bench?
+
+> stone
+a stone bench
+
+> s
+UnknownVerb 's': not xyzzy, leaving unknown
+Room
+You are in a room. There is a wooden bench here and a park to the north.
+
+You can see a stone bench here.
+
+> x bench
+a stone bench
+
+> x wooden bench
+a wooden bench
+
+> n
+UnknownVerb 'n': not xyzzy, leaving unknown
+Park
+
+You can see a red coat, a blue coat, a coffre noir (which is closed) and a
+coffre blanc (which is open but empty) here.
+
+> sit on bench
+Do you mean the wooden bench or the stone bench?
+
+> wooden
+You enter the wooden bench.
+
+> quit
+Are you sure you want to quit? yes
+

@@ -12,8 +12,8 @@ namespace Quiddity.Ephemeris.ZMachine.Text;
 /// <remarks>
 /// [zm 3.5] Z-characters 0 to 5 have fixed meanings, and everything from
 /// 6 upward goes through a table like this one. [zm 3.5.3] There is a
-/// default table, and [zm 3.5.5] from Version 5 a story file may supply
-/// its own through the header.
+/// default table, which is all Version 3 has, and [zm 3.5.5] from Version
+/// 5 a story file may supply its own through the header.
 ///
 /// Z-character 6 in A2 is never looked up here. [zm 3.4] It is the ZSCII
 /// escape, and the decoder acts on it before consulting the table. Its
@@ -64,15 +64,16 @@ public sealed class AlphabetTable
     /// Picks the table a story file uses.
     /// </summary>
     /// <remarks>
-    /// [zm 3.5.5] A non-zero word at $34 in the header is the byte
-    /// address of a table specific to the story file.
+    /// [zm 3.5.5] From Version 5, a non-zero word at $34 in the header is
+    /// the byte address of a table specific to the story file. Before
+    /// Version 5 that word is not consulted, whatever it holds.
     /// </remarks>
     public static AlphabetTable ForStory(StoryHeader header, ZMemory memory)
     {
         ArgumentNullException.ThrowIfNull(header);
         ArgumentNullException.ThrowIfNull(memory);
 
-        if (header.AlphabetTableAddress == 0)
+        if (header.IsVersion3 || header.AlphabetTableAddress == 0)
         {
             return Default;
         }

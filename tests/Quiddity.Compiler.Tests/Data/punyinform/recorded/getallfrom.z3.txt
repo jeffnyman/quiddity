@@ -1,0 +1,126 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 b4d395d20c1840677685f349fbec140c00830da39091484200f6a0cc9b87c6ea
+--- play
+ Normal box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 0
+try 'get all from bag'
+
+
+Get All From
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+Normal box
+The room with the normal box. Exits n, s
+
+There's a box here. In the box is a bag (which contains a rock).
+
+> Please enter a filename [story.scr]:  Normal box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 0
+Start of a transcript of
+
+Get All From
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  Normal box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 1
+There are no things available that match "get all but box".
+
+>  Normal box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 2
+rock: Removed.
+
+>  Normal box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 3
+rock: Dropped.
+
+>  Normal box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 4
+Taken.
+
+>  Normal box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 5
+rock: Dropped.
+
+>  Static box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 6
+Static box
+The room with the static box and static bag. Exits n
+
+There's a box here. In the box is a bag (which contains a rock).
+
+>  Static box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 6
+There are no things available that match "get all but box".
+
+>  Static box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 7
+rock: Removed.
+
+>  Static box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 8
+rock: Dropped.
+
+>  Normal box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 9
+Normal box
+
+There's a box here. In the box is a bag (which is empty).
+
+You can also see a rock here.
+
+>  Concealed box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Score: 0        Moves: 10
+Concealed box
+The room with the concealed box. Exits s
+
+>  Concealed box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Score: 0        Moves: 11
+rock: Removed.
+
+>  Concealed box                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Score: 0        Moves: 11
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Get All From
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> get all but box
+There are no things available that match "get all but box".
+
+> get all from bag
+rock: Removed.
+
+> drop all
+rock: Dropped.
+
+> get all rock
+Taken.
+
+> drop all
+rock: Dropped.
+
+> s
+Static box
+The room with the static box and static bag. Exits n
+
+There's a box here. In the box is a bag (which contains a rock).
+
+> get all but box
+There are no things available that match "get all but box".
+
+> get all from bag
+rock: Removed.
+
+> drop all
+rock: Dropped.
+
+> n
+Normal box
+
+There's a box here. In the box is a bag (which is empty).
+
+You can also see a rock here.
+
+> n
+Concealed box
+The room with the concealed box. Exits s
+
+> get all from bag
+rock: Removed.
+
+> quit
+Are you sure you want to quit? yes
+

@@ -100,14 +100,14 @@ public partial class InterpreterTests
             Bytes[at++] = (byte)separators.Length;
             Put(at, separators);
             at += separators.Length;
-            Bytes[at++] = ZTextEncoder.EncodedLength + 1;
+            Bytes[at++] = (byte)(encoder.EncodedLength + 1);
             PutWord(at, sorted ? entries.Count : -entries.Count & 0xFFFF);
             at += 2;
 
             foreach (var entry in entries)
             {
                 Put(at, entry);
-                at += ZTextEncoder.EncodedLength + 1;
+                at += encoder.EncodedLength + 1;
             }
         }
 

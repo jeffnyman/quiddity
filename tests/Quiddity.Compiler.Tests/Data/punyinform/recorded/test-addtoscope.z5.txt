@@ -1,0 +1,409 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 2b5d212e9ffd2b0ace58711a95fdcfbdfe1eecd2c11ccab8b81a6cef39c6c7e3
+--- play
+   The Library                                                                                                                                                                                                               Moves: 0
+  And so the story begins...
+  
+  
+  Add_to_scope test
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  The Library
+  You are in a library. The Hallway lies east.
+  
+  You can see a master1, a master2, a box (which is open but empty), a aquarium (which is closed and contains a master3 and a master4) and a table here.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 0
+  Come again?
+  
+> >Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                               Moves: 0
+  Start of a transcript of
+  
+  Add_to_scope test
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >   The Library                                                                                                                                                                                                               Moves: 1
+  That was a rhetorical question.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 2
+  You see nothing special about the free2.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 2
+  You can't see any such thing.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 2
+  You can't see any such thing.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 2
+  You can't see any such thing.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 2
+  You can't see any such thing.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 2
+  You can't see any such thing.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 2
+  You can't see any such thing.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 2
+  You can't see any such thing.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 3
+  You see nothing special about the slave6b.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 4
+  The slave6ac is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 5
+  The slave6ac is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 6
+  The slave6container is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 7
+  The slave6container is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 8
+  The slave6container is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 9
+  You see nothing special about the slave7b.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 10
+  The slave7ac is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 11
+  The slave7ac is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 12
+  The slave7container is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 13
+  The slave7container is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 14
+  The slave7container is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 15
+  You see nothing special about the master1.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 16
+  Nothing obvious happens.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 17
+  You see nothing special about the master2.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 18
+  Nothing obvious happens.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 19
+  You see nothing special about the master3.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 20
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 21
+  You see nothing special about the master4.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 22
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 23
+  You see nothing special about the free1.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 24
+  Nothing obvious happens.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 25
+  Taken.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 26
+  You see nothing special about the slave1a.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 27
+  Nothing obvious happens.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 28
+  Taken.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 29
+  You see nothing special about the slave1b.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 30
+  Nothing obvious happens.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 31
+  Taken.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 32
+  You see nothing special about the slave2a.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 33
+  Nothing obvious happens.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 34
+  Taken.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 35
+  You see nothing special about the slave2b.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 36
+  The slave2container is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 37
+  The slave2container is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 38
+  You see nothing special about the slave3a.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 39
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 40
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 41
+  You see nothing special about the slave3b.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 42
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 43
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 44
+  You see nothing special about the slave4a.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 45
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 46
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 47
+  You see nothing special about the slave4b.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 48
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 49
+  The aquarium is not open.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 50
+  You see nothing special about the free1.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 51
+  Nothing obvious happens.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 52
+  You already have it.
+  
+> >   The Library                                                                                                                                                                                                               Moves: 53
+  You're carrying:
+    a slave2a
+    a slave1b
+    a slave1a
+    a free1
+  
+> >   The Library                                                                                                                                                                                                               Moves: 53
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Add_to_scope test
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>y
+That was a rhetorical question.
+
+>x free2
+You see nothing special about the free2.
+
+>x free3
+You can't see any such thing.
+
+>x s5b
+You can't see any such thing.
+
+>push s5b
+You can't see any such thing.
+
+>get s5b
+You can't see any such thing.
+
+>x s5ac
+You can't see any such thing.
+
+>push s5ac
+You can't see any such thing.
+
+>get s5ac
+You can't see any such thing.
+
+>x s6b
+You see nothing special about the slave6b.
+
+>push s6b
+The slave6ac is not open.
+
+>get s6b
+The slave6ac is not open.
+
+>x s6ac
+The slave6container is not open.
+
+>push s6ac
+The slave6container is not open.
+
+>get s6ac
+The slave6container is not open.
+
+>x s7b
+You see nothing special about the slave7b.
+
+>push s7b
+The slave7ac is not open.
+
+>get s7b
+The slave7ac is not open.
+
+>x s7ac
+The slave7container is not open.
+
+>push s7ac
+The slave7container is not open.
+
+>get s7ac
+The slave7container is not open.
+
+>x master 1
+You see nothing special about the master1.
+
+>push master 1
+Nothing obvious happens.
+
+>x master 2
+You see nothing special about the master2.
+
+>push master 2
+Nothing obvious happens.
+
+>x master 3
+You see nothing special about the master3.
+
+>push master 3
+The aquarium is not open.
+
+>x master 4
+You see nothing special about the master4.
+
+>push master 4
+The aquarium is not open.
+
+>x free1
+You see nothing special about the free1.
+
+>push free1
+Nothing obvious happens.
+
+>get free1
+Taken.
+
+>x s1a
+You see nothing special about the slave1a.
+
+>push s1a
+Nothing obvious happens.
+
+>get s1a
+Taken.
+
+>x s1b
+You see nothing special about the slave1b.
+
+>push s1b
+Nothing obvious happens.
+
+>get s1b
+Taken.
+
+>x s2a
+You see nothing special about the slave2a.
+
+>push s2a
+Nothing obvious happens.
+
+>get s2a
+Taken.
+
+>x s2b
+You see nothing special about the slave2b.
+
+>push s2b
+The slave2container is not open.
+
+>get s2b
+The slave2container is not open.
+
+>x s3a
+You see nothing special about the slave3a.
+
+>push s3a
+The aquarium is not open.
+
+>get s3a
+The aquarium is not open.
+
+>x s3b
+You see nothing special about the slave3b.
+
+>push s3b
+The aquarium is not open.
+
+>get s3b
+The aquarium is not open.
+
+>x s4a
+You see nothing special about the slave4a.
+
+>push s4a
+The aquarium is not open.
+
+>get s4a
+The aquarium is not open.
+
+>x s4b
+You see nothing special about the slave4b.
+
+>push s4b
+The aquarium is not open.
+
+>get s4b
+The aquarium is not open.
+
+>x free1
+You see nothing special about the free1.
+
+>push free1
+Nothing obvious happens.
+
+>get free1
+You already have it.
+
+>i tall
+You're carrying:
+  a slave2a
+  a slave1b
+  a slave1a
+  a free1
+
+>quit
+Are you sure you want to quit? yes
+

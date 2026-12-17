@@ -34,7 +34,7 @@ internal sealed class TerminalFiles : IFileChooser
         var name = Ask(ref _transcriptName);
         try
         {
-            var writer = new StreamWriter(_resolve(name), append: false, Encoding.Latin1);
+            var writer = new TerminalTranscript(new StreamWriter(_resolve(name), append: false, Encoding.Latin1));
             _open.Add(writer);
             return writer;
         }

@@ -1,0 +1,108 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 b52a1ff17e61d2345cdfcecb661a06ec032cd51986e1d55d5eb44f32d7153e6f
+--- play
+   Lit Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  The testsuite is open for business!
+  
+  If you drop the ball in the dark room it will still be in scope.
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+  Lit Room
+  You are in a brightly lit room. Dark doorway leads west and east.
+  You can see a ball here.
+  
+> > Please enter a filename [story.scr]:    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 1
+  Taken.
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 2
+  Darkness
+  It is pitch dark here!
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 3
+  ball: Dropped.
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 4
+  But it's dark.
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 4
+  You can't see any such thing.
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 5
+  ball: Taken.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 6
+  Lit Room
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 7
+  Darkness
+  It is pitch dark here!
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 7
+  You can't see any such thing.
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 8
+  Taken.
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 9
+  You're carrying a table and a ball.
+  
+> >    Darkness                                                                                                                                                                                                    Score: 0      Moves: 9
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+
+> take ball
+Taken.
+
+> e
+Darkness
+It is pitch dark here!
+
+> drop all
+ball: Dropped.
+
+> x ball
+But it's dark.
+
+> x chair
+You can't see any such thing.
+
+> take all
+ball: Taken.
+
+> w
+Lit Room
+
+> w
+Darkness
+It is pitch dark here!
+
+> take ball
+You can't see any such thing.
+
+> take table
+Taken.
+
+> i
+You're carrying a table and a ball.
+
+> quit
+Are you sure you want to quit? yes
+

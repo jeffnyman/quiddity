@@ -115,7 +115,7 @@ A page then reports what happened to each case.
 
 ## Playing and Testing
 
-**Play Project** (the play button next to Build and Release) builds the project and plays it in a panel beside your source, recording what you play in its Skein (see below). It plays with Quiddity's own interpreter, Ephemeris, which runs inside the language server and handles Glulx and the Z-machine's versions 5 and 8. Opening a story file (`.ulx`, `.z5`, `.z8`, or a Blorb) plays it too.
+**Play Project** (the play button next to Build and Release) builds the project and plays it in a panel beside your source, recording what you play in its Skein (see below). It plays with Quiddity's own interpreter, Ephemeris, which runs inside the language server and handles Glulx and the Z-machine's versions 3, 5 and 8. Opening a story file (`.ulx`, `.z3`, `.z5`, `.z8`, or a Blorb) plays it too.
 
 The story's windows are laid out as it arranges them, in your color theme, at the size of the panel, and they're rearranged when the panel changes size. A few more details:
 

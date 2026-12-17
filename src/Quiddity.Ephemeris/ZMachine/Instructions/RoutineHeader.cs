@@ -4,7 +4,7 @@
 namespace Quiddity.Ephemeris.ZMachine.Instructions;
 
 /// <summary>
-/// The byte at the start of a routine, before its first instruction.
+/// The bytes at the start of a routine, before its first instruction.
 /// </summary>
 /// <remarks>
 /// [zm 5.2] A routine begins with a byte giving how many local variables
@@ -16,7 +16,11 @@ namespace Quiddity.Ephemeris.ZMachine.Instructions;
 /// <param name="Address">Where the routine begins.</param>
 /// <param name="LocalCount">How many local variables the routine has.</param>
 /// <param name="CodeAddress">Where the first instruction begins.</param>
-public readonly record struct RoutineHeader(int Address, int LocalCount, int CodeAddress)
+/// <param name="HasInitialValues">
+/// Whether the local count is followed by a word of initial value for
+/// each local, as in Version 3.
+/// </param>
+public readonly record struct RoutineHeader(int Address, int LocalCount, int CodeAddress, bool HasInitialValues = false)
 {
     /// <summary>[zm 5.2] The most locals a routine can have.</summary>
     public const int MaxLocals = 15;
@@ -24,11 +28,17 @@ public readonly record struct RoutineHeader(int Address, int LocalCount, int Cod
     /// <summary>
     /// Reads the header of the routine at <paramref name="address"/>.
     /// </summary>
+    /// <param name="memory">The story's memory.</param>
+    /// <param name="address">Where the routine begins.</param>
+    /// <param name="initialValues">
+    /// True for Version 3, where [zm 5.2.1] the local count is followed by
+    /// an initial value for each local.
+    /// </param>
     /// <exception cref="InvalidDataException">
     /// The local count is more than 15, which usually means the address
     /// is not a routine at all.
     /// </exception>
-    public static RoutineHeader Read(ZMemory memory, int address)
+    public static RoutineHeader Read(ZMemory memory, int address, bool initialValues = false)
     {
         ArgumentNullException.ThrowIfNull(memory);
 
@@ -40,6 +50,19 @@ public readonly record struct RoutineHeader(int Address, int LocalCount, int Cod
         }
 
         // [zm 5.2.1] From Version 5 there are no initial values to skip.
-        return new RoutineHeader(address, count, address + 1);
+        return initialValues
+            ? new RoutineHeader(address, count, address + 1 + (2 * count), true)
+            : new RoutineHeader(address, count, address + 1);
+    }
+
+    /// <summary>
+    /// The initial value of local <paramref name="index"/>, counting from
+    /// 0: [zm 5.2.1] a word after the local count in Version 3, and 0 from
+    /// Version 5.
+    /// </summary>
+    public ushort InitialValue(ZMemory memory, int index)
+    {
+        ArgumentNullException.ThrowIfNull(memory);
+        return HasInitialValues ? memory.ReadWord(Address + 1 + (2 * index)) : (ushort)0;
     }
 }

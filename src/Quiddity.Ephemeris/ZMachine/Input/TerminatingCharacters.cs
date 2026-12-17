@@ -29,7 +29,8 @@ public sealed class TerminatingCharacters
     }
 
     /// <summary>
-    /// [zm 10.5.2] The default: only a new-line ends a command.
+    /// [zm 10.5.2] The default: only a new-line ends a command, which is
+    /// all there is in Version 3.
     /// </summary>
     public static TerminatingCharacters NewlineOnly { get; } = new([], false);
 
@@ -45,7 +46,8 @@ public sealed class TerminatingCharacters
     public bool AnyFunctionKey { get; }
 
     /// <summary>
-    /// Reads the story's terminating characters table, if it names one.
+    /// Reads the story's terminating characters table, if its version
+    /// has one and it names one.
     /// </summary>
     /// <remarks>
     /// [zm 10.5.2.1] Entries that are not function key codes are not
@@ -59,7 +61,7 @@ public sealed class TerminatingCharacters
         ArgumentNullException.ThrowIfNull(header);
 
         int address = header.TerminatingCharactersTableAddress;
-        if (address == 0)
+        if (header.IsVersion3 || address == 0)
         {
             return NewlineOnly;
         }

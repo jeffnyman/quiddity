@@ -1,0 +1,79 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 b39760b3c09907cd50b7f5d6dde33f6cbc75b6c872f2953472eedba3b0860219
+--- play
+ Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+NumberTokenDescribeGrammarTest
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+Darkness
+It is pitch dark here!
+
+> Please enter a filename [story.scr]:  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Start of a transcript of
+
+NumberTokenDescribeGrammarTest
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+I think you wanted to say "foo for something unit". Please try again.
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+Got here: 1
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+I think you wanted to say "blob something to something minute". Please try again.
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+I think you wanted to say "blob yourself to something minute". Please try again.
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 2
+You blob: 5
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 3
+You blob: 0
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 4
+You blob: 10000
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 5
+You blob: 10000
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 5
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+NumberTokenDescribeGrammarTest
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> foo for 1
+I think you wanted to say "foo for something unit". Please try again.
+
+> foo for 1 unit
+Got here: 1
+
+> blob
+I think you wanted to say "blob something to something minute". Please try
+again.
+
+> blob me to 4
+I think you wanted to say "blob yourself to something minute". Please try again.
+
+> blob me to 5 minute
+You blob: 5
+
+> blob me to 0 minute
+You blob: 0
+
+> blob me to 10000 minute
+You blob: 10000
+
+> blob me to 10001 minute
+You blob: 10000
+
+> quit
+Are you sure you want to quit? yes
+

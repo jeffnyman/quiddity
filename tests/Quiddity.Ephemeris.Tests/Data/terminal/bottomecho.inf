@@ -1,0 +1,6 @@
+! Lines typed on the bottom row after it has scrolled are new when the dump before the
+! input printed nothing but the input line (run with -h 4 -R ln).
+Array buf -> 30;
+Array parse -> 30;
+[ R; buf->0 = 20; parse->0 = 5; read buf parse; ];
+[ Main i; print "One.^"; for (i = 0: i < 9: i++) R(); ];

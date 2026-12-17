@@ -12,12 +12,13 @@ using ZStyle = Quiddity.Ephemeris.ZMachine.Screen.TextStyle;
 namespace Quiddity;
 
 /// <summary>
-/// Plays a Z-machine story (versions 5 and 8) for a <see cref="PlaySession"/> with
+/// Plays a Z-machine story (versions 3, 5 and 8) for a <see cref="PlaySession"/> with
 /// Ephemeris's interpreter, being its screen, keyboard, files and speaker. The lower window
 /// is a buffer window (1), whose text the session is given as the story prints it, without
 /// wrapping it; the upper window is a grid window (2) above it, in a pair (3), whose
-/// characters the session is given as they are placed. The screen offers colors, bold,
-/// italic and a fixed-width font, and timed input.
+/// characters the session is given as they are placed. In Version 3 the grid's first row
+/// is the status line, in reverse video, and the upper window begins below it. The screen
+/// offers colors, bold, italic and a fixed-width font, and timed input.
 /// </summary>
 internal sealed class ZMachineEngine : ISessionEngine, IScreen, IInput, IFileChooser, ISound
 {
@@ -40,6 +41,12 @@ internal sealed class ZMachineEngine : ISessionEngine, IScreen, IInput, IFileCho
     private int height;
     private int upperLines;
     private int warnings;
+
+    // [zm 8.6.1.1] Version 3's status line, which is the first row of the grid window, the
+    // story's upper window being below it; and what it last showed, drawn again when the
+    // grid is cleared.
+    private readonly int top;
+    private string? status;
     private string saveName = "story.sav";
 
     public ZMachineEngine(PlaySession session, byte[] story, PlayOptions options)
@@ -48,6 +55,7 @@ internal sealed class ZMachineEngine : ISessionEngine, IScreen, IInput, IFileCho
         width = options.Width;
         height = options.Height;
         directory = Path.GetFullPath(options.WorkingDirectory ?? Directory.GetCurrentDirectory());
+        top = story.Length > 0 && story[0] == 3 ? 1 : 0;
 
         session.SetMainWindow(Lower);
         session.Emit(new WindowOpened(Lower, WindowKind.Buffer));
@@ -115,7 +123,7 @@ internal sealed class ZMachineEngine : ISessionEngine, IScreen, IInput, IFileCho
 
     private WindowLayout Layout()
     {
-        var upper = Math.Min(upperLines, height);
+        var upper = Math.Min(upperLines + top, height);
         return new WindowLayout(Pair, WindowKind.Pair, 0, 0, width, height)
         {
             Split = new WindowSplit(SplitDirection.Above, false, upper, Upper, false),
@@ -225,23 +233,45 @@ internal sealed class ZMachineEngine : ISessionEngine, IScreen, IInput, IFileCho
         Flush();
         upperLines = lines;
         session.Emit(new WindowsArranged(Layout()));
+
+        // [zm 8.6.1.1.2] In Version 3 the upper window is cleared when it is given lines
+        if (top > 0 && lines > 0) ClearGrid();
+    }
+
+    public void StatusLineShown(StatusLine line)
+    {
+        Flush();
+        status = line.Layout(width);
+        DrawStatus();
+    }
+
+    // The grid cleared, with the status line drawn again if there is one.
+    private void ClearGrid()
+    {
+        session.Emit(new WindowCleared(Upper));
+        DrawStatus();
+    }
+
+    private void DrawStatus()
+    {
+        if (status is not null) session.Emit(new GridTextWritten(Upper, 0, 0, status, new TextStyle(Reverse: true)));
     }
 
     public void UpperCursorMoved(int row, int column)
     {
         Flush();
-        session.Emit(new GridCursorMoved(Upper, column - 1, row - 1));
+        session.Emit(new GridCursorMoved(Upper, column - 1, row - 1 + top));
     }
 
     public void UpperPrinted(int row, int column, char character, TextAttributes attributes)
     {
         FlushText();
         var style = StyleOf(attributes, true);
-        if (grid.Length > 0 && (row - 1 != gridY || column - 1 != gridX + grid.Length || style != gridStyle)) FlushGrid();
+        if (grid.Length > 0 && (row - 1 + top != gridY || column - 1 != gridX + grid.Length || style != gridStyle)) FlushGrid();
         if (grid.Length == 0)
         {
             gridX = column - 1;
-            gridY = row - 1;
+            gridY = row - 1 + top;
             gridStyle = style;
         }
         grid.Append(character);
@@ -253,20 +283,20 @@ internal sealed class ZMachineEngine : ISessionEngine, IScreen, IInput, IFileCho
         switch (window)
         {
             case -1:
-                session.Emit(new WindowCleared(Upper));
+                ClearGrid();
                 session.Emit(new WindowCleared(Lower));
                 upperLines = 0;
                 session.Emit(new WindowsArranged(Layout()));
                 break;
             case -2:
-                session.Emit(new WindowCleared(Upper));
+                ClearGrid();
                 session.Emit(new WindowCleared(Lower));
                 break;
             case ScreenModel.Lower:
                 session.Emit(new WindowCleared(Lower));
                 break;
             case ScreenModel.Upper:
-                session.Emit(new WindowCleared(Upper));
+                ClearGrid();
                 break;
         }
     }
@@ -275,7 +305,7 @@ internal sealed class ZMachineEngine : ISessionEngine, IScreen, IInput, IFileCho
     {
         Flush();
         if (column <= width)
-            session.Emit(new GridTextWritten(Upper, column - 1, row - 1, new string(' ', width - column + 1), TextStyle.Normal));
+            session.Emit(new GridTextWritten(Upper, column - 1, row - 1 + top, new string(' ', width - column + 1), TextStyle.Normal));
     }
 
     public void GameEnded() => Flush();

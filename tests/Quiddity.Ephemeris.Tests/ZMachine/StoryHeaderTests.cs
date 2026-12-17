@@ -55,6 +55,7 @@ public class StoryHeaderTests
     }
 
     [Theory]
+    [InlineData(ZMachineVersion.V3, 2)]
     [InlineData(ZMachineVersion.V5, 4)]
     [InlineData(ZMachineVersion.V8, 8)]
     public void ScalesTheFileLengthByVersion(ZMachineVersion version, int scale)
@@ -192,6 +193,7 @@ public class StoryHeaderTests
     }
 
     [Theory]
+    [InlineData(ZMachineVersion.V3, 0x1234, 0x2468)]
     [InlineData(ZMachineVersion.V5, 0x1234, 0x48D0)]
     [InlineData(ZMachineVersion.V5, 0x1A2B, 0x68AC)]
     [InlineData(ZMachineVersion.V8, 0x1234, 0x91A0)]
@@ -292,15 +294,15 @@ public class StoryHeaderTests
     [Theory]
     [InlineData(1)]
     [InlineData(2)]
-    [InlineData(3)]
     [InlineData(4)]
     [InlineData(6)]
     [InlineData(7)]
-    public void RefusesVersionsOtherThanFiveAndEight(byte version)
+    public void RefusesVersionsOtherThanThreeFiveAndEight(byte version)
     {
         // Ephemeris plays the story files Inform 7 makes, which are
-        // Versions 5 and 8 only. The others are real versions, refused
-        // with a message that says so rather than as corrupt data.
+        // Versions 5 and 8, and Version 3, which Inform 6 makes too. The
+        // others are real versions, refused with a message that says so
+        // rather than as corrupt data.
         var bytes = Story(ZMachineVersion.V5);
         bytes[0x00] = version;
 

@@ -1,0 +1,57 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 daddbce1b6c88b652c69c19008ab738be73ba44de36ffadbab9d23d2e184fa21
+--- play
+ Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Flags
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+Darkness
+It is pitch dark here!
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Come again?
+
+> Please enter a filename [story.scr]:  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Start of a transcript of
+
+Flags
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass
+[Flags error #1: Tried to use flag 101, but the highest flag number is 100]
+Pass
+FlagValue 32 is 1
+FlagValue -32 is 0
+FlagValue 33 is 0
+FlagValue -33 is 1
+yes! yes! yes! yes! yes! yes! yes! yes! yes! yes!
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Flags
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> listen
+Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass
+Pass Pass Pass Pass Pass Pass Pass Pass Pass 
+[Flags error #1: Tried to use flag 101, but the highest flag number is 100]
+Pass 
+FlagValue 32 is 1
+FlagValue -32 is 0
+FlagValue 33 is 0
+FlagValue -33 is 1
+yes! yes! yes! yes! yes! yes! yes! yes! yes! yes! 
+
+> quit
+Are you sure you want to quit? yes
+

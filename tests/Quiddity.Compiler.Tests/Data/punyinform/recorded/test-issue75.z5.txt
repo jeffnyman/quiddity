@@ -1,0 +1,71 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 9b213402af138cd7dc896e68f322e0cd7d8d12989805a337a713807648cc3f43
+--- play
+   The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+  The Library
+  You are in a library.
+  
+  You can see a box (which is open but empty) here.
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  You don't need to refer to "useless" in this game.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  You don't need to refer to "scenery" in this game.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  You don't need to refer to "useless" in this game.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  You can't see any such thing.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 1
+  Why did you pick up the box?
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 2
+  You're carrying a box (which is open but empty).
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 2
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+
+> x useless
+You don't need to refer to "useless" in this game.
+
+> x scenery
+You don't need to refer to "scenery" in this game.
+
+> x useless scenery
+You don't need to refer to "useless" in this game.
+
+> put apple in box
+You can't see any such thing.
+
+> take box
+Why did you pick up the box?
+
+> i
+You're carrying a box (which is open but empty).
+
+> quit
+Are you sure you want to quit? yes
+

@@ -1,0 +1,131 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 4a8faffc7a52f5783973045439754f01b2dc141d5bfff46bd1b2d4e2f1371a70
+--- play
+ Foyer of the Opera House                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Hurrying through the rainswept November night, you're glad to see the bright lights of the Opera House. It's surprising that there aren't more people about but, hey, what do you expect in a cheap demo game...?
+
+
+
+Cloak of Darkness
+A basic IF demonstration.
+Release 3 / Serial number 221116 / Inform v6.45 PunyInform v6.9 R
+
+Foyer of the Opera House
+You are standing in a spacious hall, splendidly decorated in red and gold, with glittering chandeliers overhead. The entrance from the street is to the north, and there are doorways south and west.
+
+A statue is standing in the west part of the room.
+
+> Please enter a filename [story.scr]:  Foyer of the Opera House                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Start of a transcript of
+
+Cloak of Darkness
+A basic IF demonstration.
+Release 3 / Serial number 221116 / Inform v6.45 PunyInform v6.9 R
+
+>  Foyer of the Opera House                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+A pretty statue of Medusa.
+
+>  Foyer of the Opera House                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 2
+Better leave the statue alone!
+
+>  Foyer of the Opera House                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 3
+You try to push the statue west, but to no avail!
+
+>  Cloakroom                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 4
+Cloakroom
+The walls of this small room were clearly once lined with hooks, though now only one remains. The exit is a door to the east.
+
+>  Cloakroom                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 5
+That's hardly portable.
+
+>  Foyer of the Opera House                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 6
+Foyer of the Opera House
+
+>  Cloakroom                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 7
+Cloakroom
+
+>  Cloakroom                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 8
+You take off the velvet cloak.
+
+>  Cloakroom                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 1        Moves: 9
+You put the velvet cloak on the small brass hook.
+
+[The score has just gone up by 1 point.]
+
+>  Foyer of the Opera House                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 1        Moves: 10
+Foyer of the Opera House
+
+>  Foyer bar                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 1        Moves: 11
+Foyer bar
+The bar, much rougher than you'd have guessed after the opulence of the foyer to the north, is completely empty. There seems to be some sort of message scrawled in the sawdust on the floor.
+
+>  Foyer bar                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 2        Moves: 12
+The message, neatly marked in the sawdust, reads...
+[The score has just gone up by 1 point.]
+
+
+  *** You have won ***
+
+In that game you scored 2 out of a possible 2, in 12 turns.
+
+Would you like to RESTART, RESTORE or QUIT? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Cloak of Darkness
+A basic IF demonstration.
+Release 3 / Serial number 221116 / Inform v6.45 PunyInform v6.9 R
+
+> examine west
+A pretty statue of Medusa.
+
+> push west
+Better leave the statue alone!
+
+> push west west
+You try to push the statue west, but to no avail!
+
+> go west
+Cloakroom
+The walls of this small room were clearly once lined with hooks, though now only
+one remains. The exit is a door to the east.
+
+> remove hook
+That's hardly portable.
+
+> e
+Foyer of the Opera House
+
+> west
+Cloakroom
+
+> take off cloak
+You take off the velvet cloak.
+
+> put cloak on hook
+You put the velvet cloak on the small brass hook.
+
+[The score has just gone up by 1 point.]
+
+> e
+Foyer of the Opera House
+
+> s
+Foyer bar
+The bar, much rougher than you'd have guessed after the opulence of the foyer to
+the north, is completely empty. There seems to be some sort of message scrawled
+in the sawdust on the floor.
+
+> x floor
+The message, neatly marked in the sawdust, reads...
+[The score has just gone up by 1 point.]
+
+
+  *** You have won ***
+
+In that game you scored 2 out of a possible 2, in 12 turns.
+
+Would you like to RESTART, RESTORE or QUIT? quit

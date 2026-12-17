@@ -1,0 +1,10 @@
+! Version 3: the dumps made while many lines are printed (run with -h 6).
+Global location = Hall;
+Array buf -> 30;
+Array parse -> 30;
+Object Hall "Hall";
+[ Main i;
+  for (i = 1: i <= 12: i++) print "Line ", i, ".^";
+  buf->0 = 20; parse->0 = 5; read buf parse;
+  for (i = 13: i <= 20: i++) print "Line ", i, ".^";
+];

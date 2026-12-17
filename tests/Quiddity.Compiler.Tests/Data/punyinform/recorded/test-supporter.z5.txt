@@ -1,0 +1,146 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 72d97a8e3fb50c820101cb48fc57a40f85bb1640bbe0eb66e665f5bdba20a680
+--- play
+   The Library                                                                                                                                                                                                               Moves: 0
+  And so the story begins...
+  
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  The Library
+  You are in a library.
+  
+  You can see a tray (on which are a plate, a bell jar (which is closed and contains a head of celery) and a spoon) here.
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                               Moves: 0
+  Start of a transcript of
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >    The Library                                                                                                                                                                                                               Moves: 1
+  The Library
+  You are in a library.
+  
+  You can see a tray (on which are a plate, a bell jar (which is closed and contains a head of celery) and a spoon) here.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 2
+  Taken.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 3
+  You're carrying a tray (on which are a plate, a bell jar (which is closed and contains a head of celery) and a spoon).
+  
+> >    The Library                                                                                                                                                                                                               Moves: 4
+  You're carrying:
+    a tray
+      a plate
+      a bell jar (which is closed)
+        a head of celery
+      a spoon
+  
+> >    The Library                                                                                                                                                                                                               Moves: 5
+  You can't put something inside itself.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 6
+  Taken.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 7
+  You can't, since the bell jar is closed.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 8
+  You open the bell jar.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 9
+  You put the tray into the bell jar.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 10
+  You're carrying:
+    a bell jar (which is open)
+      a tray
+        a plate
+        a spoon
+      a head of celery
+  
+> >    The Library                                                                                                                                                                                                               Moves: 11
+  You're carrying a bell jar (which is open and contains a tray (on which are a plate and a spoon) and a head of celery).
+  
+> >    The Library                                                                                                                                                                                                               Moves: 12
+  Taken.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 13
+  You're carrying a spoon and a bell jar (which is open and contains a tray (on which is a plate) and a head of celery).
+  
+> >    The Library                                                                                                                                                                                                               Moves: 13
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> look
+The Library
+You are in a library.
+
+You can see a tray (on which are a plate, a bell jar (which is closed and
+contains a head of celery) and a spoon) here.
+
+> get tray
+Taken.
+
+> i
+You're carrying a tray (on which are a plate, a bell jar (which is closed and
+contains a head of celery) and a spoon).
+
+> i tall
+You're carrying:
+  a tray
+    a plate
+    a bell jar (which is closed)
+      a head of celery
+    a spoon
+
+> put tray in jar
+You can't put something inside itself.
+
+> get jar
+Taken.
+
+> put tray in jar
+You can't, since the bell jar is closed.
+
+> open jar
+You open the bell jar.
+
+> put tray in jar
+You put the tray into the bell jar.
+
+> i
+You're carrying:
+  a bell jar (which is open)
+    a tray
+      a plate
+      a spoon
+    a head of celery
+
+> i wide
+You're carrying a bell jar (which is open and contains a tray (on which are a
+plate and a spoon) and a head of celery).
+
+> get spoon
+Taken.
+
+> i
+You're carrying a spoon and a bell jar (which is open and contains a tray (on
+which is a plate) and a head of celery).
+
+> quit
+Are you sure you want to quit? yes
+

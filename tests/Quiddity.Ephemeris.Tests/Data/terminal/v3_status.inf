@@ -1,0 +1,20 @@
+! Version 3: the status line of a score game, with names and numbers of many sizes, an
+! object with an empty name, and @show_status.
+Global location = Hall;
+Global score = 5;
+Global turns = 3;
+Array buf -> 30;
+Array parse -> 30;
+Object Hall "Great Hall";
+Object Long "A Room Whose Name Goes On And On And On Past Where The Score Begins On The Line";
+Object Empty "";
+Object Odd "  Spaced  ";
+[ R; buf->0 = 20; parse->0 = 5; read buf parse; ];
+[ Main;
+  print "[", (object) Empty, "]^";
+  print "One.^"; R();
+  score = -12; turns = 32767; print "Two.^"; R();
+  score = 99999; turns = -1; location = Long; print "Three.^"; R();
+  location = Empty; score = 0; turns = 0; print "Four.^"; R();
+  location = Odd; print "Five.^"; @show_status; print "Shown.^"; R();
+];

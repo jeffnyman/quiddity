@@ -1,0 +1,72 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 b792346d9550afa81a324d6fdce6ab15dfd0f21b7c730cd2daea6a9546c1dcde
+--- play
+ White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 0
+A supporter or container in PunyInform is normally included in the room description, and if there is something in/on it, this is also printed. However, if you give your supporter or container a paragraph of its own using any of the properties initial, when_open, when_closed or describe, the contents of the object will not be printed. This game shows how to make the object print its contents in the room description. Also, it shows how to make the object print its contents when the player examines the object.
+
+
+Show Contents
+A PunyInform code sample.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+White Room
+You are in a large white room.
+
+There is a beautiful table in the middle of the room. On the table you can see a plate and a fork.
+
+> Please enter a filename [story.scr]:  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 0
+Start of a transcript of
+
+Show Contents
+A PunyInform code sample.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 1
+You enter the table.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 2
+Taken.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 3
+Dropped.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 4
+White Room (on the table)
+You are in a large white room.
+
+There is a beautiful table in the middle of the room.
+
+On the table you can see a fork and a plate.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 4
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Show Contents
+A PunyInform code sample.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> enter table
+You enter the table.
+
+> get fork
+Taken.
+
+> drop fork
+Dropped.
+
+> look
+White Room (on the table)
+You are in a large white room.
+
+There is a beautiful table in the middle of the room.
+
+On the table you can see a fork and a plate.
+
+> quit
+Are you sure you want to quit? yes
+

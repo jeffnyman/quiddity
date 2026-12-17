@@ -1,0 +1,49 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 32f1a5735e58c295578afc8fae989f7895f70ee413d5bc7974896760817e296d
+--- play
+   The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  The AdjObject class allows you to define up to 32 adjectives and 32 nouns for an object, in any Z-code version. This can be used to add lots of synonyms as nouns, and/or to define some words as adjectives. Adjectives are words that can be used to refer to the object but only if they're followed by one or more nouns.
+  
+  In this example, RECORD refers to the record, while RECORD PLAYER refers to the record player, and there is no ambiguity. You can also refer to the record player as BROWN PLAYER or BROWN RECORD PLAYER or just PLAYER.
+  
+  
+  Adjectives
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  The Library
+  I am in a library.
+  
+  You can see a box (which is open but empty), a brown record player and a record here.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  Come again?
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Adjectives
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  I think you wanted to say "say something to someone". Please try again.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Adjectives
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> say test
+I think you wanted to say "say something to someone". Please try again.
+
+> quit
+Are you sure you want to quit? yes
+

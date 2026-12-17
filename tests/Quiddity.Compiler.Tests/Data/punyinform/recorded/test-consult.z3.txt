@@ -1,0 +1,163 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 8c2cd6f4c101a11e1465750839a3c4f2a63f201a11dd56e1a710caf03a00fbc0
+--- play
+ The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 DR
+
+The Library
+You are in a library.
+
+You can see a book and John here.
+
+> Please enter a filename [story.scr]:  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 DR
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 1
+special_number = 0
+consult_words = 1
+consult_from = 4
+You discover nothing of interest in the book.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 2
+special_number = 0
+consult_words = 1
+consult_from = 3
+You discover nothing of interest in the book.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 3
+special_number = 0
+consult_words = 1
+consult_from = 2
+You discover nothing of interest in the book.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 4
+???
+special_number = 0
+consult_words = 1
+consult_from = 4
+John ignores your question.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 5
+???
+special_number = 0
+consult_words = 1
+consult_from = 2
+no answer.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 6
+special_number = 0
+consult_words = 1
+consult_from = 4
+You discover nothing of interest in the book.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 7
+special_number = 0
+consult_words = 1
+consult_from = 3
+You discover nothing of interest in the book.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 8
+special_number = 0
+consult_words = 1
+consult_from = 2
+You discover nothing of interest in the book.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 9
+apple
+special_number = 0
+consult_words = 1
+consult_from = 4
+John ignores your question.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 10
+apple
+special_number = 0
+consult_words = 1
+consult_from = 2
+no answer.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 10
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 DR
+
+> consult book about ghosts
+special_number = 0
+consult_words = 1
+consult_from = 4
+You discover nothing of interest in the book.
+
+> read about ghosts in book
+special_number = 0
+consult_words = 1
+consult_from = 3
+You discover nothing of interest in the book.
+
+> read ghosts in book
+special_number = 0
+consult_words = 1
+consult_from = 2
+You discover nothing of interest in the book.
+
+> ask john about ghosts
+???
+special_number = 0
+consult_words = 1
+consult_from = 4
+John ignores your question.
+
+> answer ghosts to john
+???
+special_number = 0
+consult_words = 1
+consult_from = 2
+no answer.
+
+> consult book about apple
+special_number = 0
+consult_words = 1
+consult_from = 4
+You discover nothing of interest in the book.
+
+> read about apple in book
+special_number = 0
+consult_words = 1
+consult_from = 3
+You discover nothing of interest in the book.
+
+> read apple in book
+special_number = 0
+consult_words = 1
+consult_from = 2
+You discover nothing of interest in the book.
+
+> ask john about apple
+apple
+special_number = 0
+consult_words = 1
+consult_from = 4
+John ignores your question.
+
+> answer apple to john
+apple
+special_number = 0
+consult_words = 1
+consult_from = 2
+no answer.
+
+> quit
+Are you sure you want to quit? yes
+

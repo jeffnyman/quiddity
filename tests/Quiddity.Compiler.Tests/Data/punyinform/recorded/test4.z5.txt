@@ -1,0 +1,216 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 8caaae7d02228a84cab3c10a5c321cd70723571ee8e980cac2f837df05b962de
+--- play
+   Ball Room                                                                                                                                                                                                   Score: 0      Moves: 0
+  The testsuite is open for business!
+  
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+  Ball Room
+  You are in the ball room. The sloping room lies to the east. The white room lies to the south. There is air in the room. There may be a black ball in the corner, but you're not sure.
+  
+  There is a blue table in the middle of the room.
+  
+  You can also see a small blue ball, a small red ball, a small green ball, a black cube and a red cube here.
+  
+> > Please enter a filename [story.scr]:    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 0
+  I think you wanted to say "steal something". Please try again.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 2
+  You enter the table.
+  
+  You leave the table.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 2
+  Do you mean the small blue ball, the small red ball or the small green ball?
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 3
+  (first taking the small red ball)
+  Futile.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 4
+  Futile.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 5
+  (first taking the small green ball)
+  Futile.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 6
+  Dropped.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 7
+  small green ball: Taken.
+  small blue ball: Taken.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 8
+  Taken.
+  
+> >    White Room                                                                                                                                                                                                  Score: 0      Moves: 9
+  White Room
+  It's all white. The ball room lies to the north.
+  
+  You can see a red box (which is open but empty) and a transparent box (which is open but empty) here.
+  
+> >    White Room                                                                                                                                                                                                  Score: 0      Moves: 10
+  small blue ball: You put the small blue ball into the red box.
+  small green ball: You put the small green ball into the red box.
+  small red ball: You put the small red ball into the red box.
+  
+> >    White Room                                                                                                                                                                                                  Score: 0      Moves: 11
+  You put the red cube into the transparent box.
+  
+> >    White Room                                                                                                                                                                                                  Score: 0      Moves: 12
+  (first taking the transparent box)
+  You put the transparent box into the red box.
+  
+> >    White Room                                                                                                                                                                                                  Score: 0      Moves: 13
+  You close the red box.
+  
+  You can't see any such thing.
+  
+> >    White Room                                                                                                                                                                                                  Score: 0      Moves: 14
+  You open the red box, revealing a transparent box (which is open and contains a red cube), a small red ball, a small green ball and a small blue ball.
+  
+> >    White Room                                                                                                                                                                                                  Score: 0      Moves: 15
+  Taken.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 16
+  Ball Room
+  
+  There is a blue table in the middle of the room.
+  
+  You can also see a black cube here.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 16
+  Do you mean the red box or the transparent box?
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 17
+  Already there.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 17
+  Do you mean the red box or the transparent box?
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 18
+  red cube: (first taking the red cube)
+  You put the red cube into the red box.
+  black cube: (first taking the black cube)
+  You put the black cube into the red box.
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 19
+  You're carrying a red box (which contains a black cube, a red cube, a transparent box (which is open but empty), a small red ball, a small green ball and a small blue ball).
+  
+> >    Ball Room                                                                                                                                                                                                   Score: 0      Moves: 19
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+
+> steal
+I think you wanted to say "steal something". Please try again.
+
+> put me on table then get off
+You enter the table.
+
+You leave the table.
+
+> throw ball at air
+Do you mean the small blue ball, the small red ball or the small green ball?
+
+> small red
+(first taking the small red ball)
+Futile.
+
+> throw ball at air
+Futile.
+
+> throw green ball at air
+(first taking the small green ball)
+Futile.
+
+> drop green
+Dropped.
+
+> take all balls
+small green ball: Taken.
+small blue ball: Taken.
+
+> take red cube
+Taken.
+
+> s
+White Room
+It's all white. The ball room lies to the north.
+
+You can see a red box (which is open but empty) and a transparent box (which is
+open but empty) here.
+
+> put balls in red box
+small blue ball: You put the small blue ball into the red box.
+small green ball: You put the small green ball into the red box.
+small red ball: You put the small red ball into the red box.
+
+> put red cube in transparent
+You put the red cube into the transparent box.
+
+> put transparent box in red box
+(first taking the transparent box)
+You put the transparent box into the red box.
+
+> close red box then get transparent box
+You close the red box.
+
+You can't see any such thing.
+
+> open red box
+You open the red box, revealing a transparent box (which is open and contains a
+red cube), a small red ball, a small green ball and a small blue ball.
+
+> take red box
+Taken.
+
+> n
+Ball Room
+
+There is a blue table in the middle of the room.
+
+You can also see a black cube here.
+
+> put green into box
+Do you mean the red box or the transparent box?
+
+> red
+Already there.
+
+> put all cubes in box
+Do you mean the red box or the transparent box?
+
+> red
+red cube: (first taking the red cube)
+You put the red cube into the red box.
+black cube: (first taking the black cube)
+You put the black cube into the red box.
+
+> i
+You're carrying a red box (which contains a black cube, a red cube, a
+transparent box (which is open but empty), a small red ball, a small green ball
+and a small blue ball).
+
+> quit
+Are you sure you want to quit? yes
+

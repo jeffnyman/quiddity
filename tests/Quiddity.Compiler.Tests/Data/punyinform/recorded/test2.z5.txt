@@ -1,0 +1,39 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 de13571151016e8f0db3b10af284a2dec51e9f59591c4eb01bf73e3ad91d0c09
+--- play
+   Example Room                                                                                                                                                                                                Score: 0      Moves: 0
+  Example Room
+  You are in an example room, for test purposes.
+  
+  You can see a lead weight and a table here.
+  
+> > Please enter a filename [story.scr]:    Example Room                                                                                                                                                                                                Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 SR
+  
+> >    Example Room                                                                                                                                                                                                Score: 0      Moves: 0
+  (first taking the lead weight)
+  The lead weight is too heavy to lift.
+  
+> >    Example Room                                                                                                                                                                                                Score: 0      Moves: 0
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 SR
+
+> put weight under table
+(first taking the lead weight)
+The lead weight is too heavy to lift.
+
+> quit
+Are you sure you want to quit? yes
+

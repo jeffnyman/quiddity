@@ -14,9 +14,12 @@ namespace Quiddity.Ephemeris.ZMachine.Terminal;
 /// <para>
 /// Each cell holds a character, whether it is in reverse video, and whether it is new: a
 /// cell becomes new when a character other than a space is written into it and changes
-/// what it holds. Rows keep their cells' flags when the lower window scrolls. A dump
-/// prints rows as lines, each a type character, a space, and the row's text with trailing
-/// blanks removed; it then clears every flag.
+/// what it holds. Rows keep their cells' flags when a window scrolls, and the blank row a
+/// scroll brings in at the bottom has every cell flagged, so that what is typed there
+/// before the next dump that clears flags is new. Only a flagged cell that is not blank
+/// makes its row new. A dump prints rows as lines, each a type character, a space, and
+/// the row's text with trailing blanks removed; it then clears every flag, unless it
+/// printed nothing but the input line.
 /// </para>
 /// <para>
 /// Before input, row 1 is printed, then every row from the first new row (row 1 never
@@ -33,6 +36,11 @@ namespace Quiddity.Ephemeris.ZMachine.Terminal;
 /// the upper window moves its cursor below the window's last row, and the next character
 /// printed scrolls the upper window up a row to make room.
 /// </para>
+/// <para>
+/// A Version 3 story is shown differently: row 1 is the status line and the upper window
+/// begins below it, the lower window's cursor begins on the bottom row, giving the upper
+/// window lines clears them, and lines are printed without type characters.
+/// </para>
 /// </remarks>
 internal sealed class TerminalScreen : IScreen
 {
@@ -44,6 +52,9 @@ internal sealed class TerminalScreen : IScreen
     private readonly Row[] _rows;
     private readonly List<(char Character, bool Reverse)> _word = [];
 
+    // The rows above the upper window: the status line's, in Version 3.
+    private readonly int _top;
+
     private int _upperLines;
     private int _window;
     private int _lowerRow = 1;
@@ -53,7 +64,7 @@ internal sealed class TerminalScreen : IScreen
     private bool _buffering = true;
     private int _lineFeeds;
 
-    public TerminalScreen(TerminalOutput output, int width, int height, bool lineNumbers)
+    public TerminalScreen(TerminalOutput output, int width, int height, bool lineNumbers, bool version3 = false)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(width, 1);
         ArgumentOutOfRangeException.ThrowIfLessThan(height, 1);
@@ -62,6 +73,9 @@ internal sealed class TerminalScreen : IScreen
         _lineNumbers = lineNumbers;
         Width = width;
         Height = height;
+        _top = version3 && height > 1 ? 1 : 0;
+        LineTypes = !version3;
+        _lowerRow = version3 ? height : 1;
 
         // Rows are counted from 1, so row 0 is unused.
         _rows = new Row[height + 1];
@@ -81,9 +95,17 @@ internal sealed class TerminalScreen : IScreen
 
     public ScreenColor DefaultBackground => ScreenColor.White;
 
-    private int LowerHeight => Height - _upperLines;
+    /// <summary>
+    /// Whether each line begins with its type character and a space: on, except for a
+    /// Version 3 story.
+    /// </summary>
+    public bool LineTypes { get; }
 
-    private int CursorRow => _window == ScreenModel.Upper ? Math.Clamp(_upperRow, 1, Height) : _lowerRow;
+    private bool IsVersion3 => !LineTypes;
+
+    private int LowerHeight => Height - _top - _upperLines;
+
+    private int CursorRow => _window == ScreenModel.Upper ? Math.Clamp(_upperRow + _top, 1, Height) : _lowerRow;
 
     private int CursorColumn => _window == ScreenModel.Upper ? _upperColumn : _lowerColumn;
 
@@ -169,12 +191,18 @@ internal sealed class TerminalScreen : IScreen
     public void WindowSplit(int lines)
     {
         FlushWord();
-        _upperLines = Math.Clamp(lines, 0, Height);
+        _upperLines = Math.Clamp(lines, 0, Height - _top);
 
-        // The split clears nothing, but the lower window's cursor cannot stay inside it.
-        if (_lowerRow <= _upperLines)
+        // Only in Version 3 does a split clear the upper window. The lower window's cursor
+        // cannot stay inside it.
+        if (IsVersion3 && _upperLines > 0)
         {
-            _lowerRow = Math.Min(_upperLines + 1, Height);
+            ClearRows(_top + 1, _top + _upperLines);
+        }
+
+        if (_lowerRow <= _top + _upperLines)
+        {
+            _lowerRow = Math.Min(_top + _upperLines + 1, Height);
             _lowerColumn = 1;
         }
 
@@ -182,6 +210,22 @@ internal sealed class TerminalScreen : IScreen
         {
             _upperRow = 1;
             _upperColumn = 1;
+        }
+    }
+
+    /// <summary>The status line, written across row 1.</summary>
+    public void StatusLineShown(StatusLine status)
+    {
+        if (_top == 0)
+        {
+            return;
+        }
+
+        var line = status.Layout(Width);
+        for (var column = 1; column <= Width; column++)
+        {
+            var c = line[column - 1];
+            Put(1, column, CanPrint(c) ? c : '?', reverse: true, markNew: true);
         }
     }
 
@@ -206,13 +250,13 @@ internal sealed class TerminalScreen : IScreen
     {
         if (_upperLines > 0 && _upperRow > _upperLines)
         {
-            ScrollUp(1, _upperLines);
+            ScrollUp(_top + 1, _top + _upperLines);
             _upperRow = _upperLines;
         }
 
-        if (_upperColumn <= Width && _upperRow >= 1 && _upperRow <= Height)
+        if (_upperColumn <= Width && _upperRow >= 1 && _upperRow + _top <= Height)
         {
-            Put(_upperRow, _upperColumn, character, attributes.Style.HasFlag(TextStyle.ReverseVideo), markNew: true);
+            Put(_upperRow + _top, _upperColumn, character, attributes.Style.HasFlag(TextStyle.ReverseVideo), markNew: true);
         }
 
         _upperColumn++;
@@ -223,7 +267,7 @@ internal sealed class TerminalScreen : IScreen
         _upperColumn = 1;
         if (_upperLines > 0 && _upperRow > _upperLines)
         {
-            ScrollUp(1, _upperLines);
+            ScrollUp(_top + 1, _top + _upperLines);
         }
         else
         {
@@ -241,23 +285,23 @@ internal sealed class TerminalScreen : IScreen
                 _upperLines = 0;
                 ClearRows(1, Height);
                 _window = ScreenModel.Lower;
-                _lowerRow = 1;
+                _lowerRow = IsVersion3 ? Height : 1;
                 _lowerColumn = 1;
                 _upperRow = 1;
                 _upperColumn = 1;
                 break;
             case -2:
                 ClearRows(1, Height);
-                _lowerRow = Math.Min(_upperLines + 1, Height);
+                _lowerRow = Math.Min(_top + _upperLines + 1, Height);
                 _lowerColumn = 1;
                 break;
             case ScreenModel.Lower:
-                ClearRows(_upperLines + 1, Height);
-                _lowerRow = Math.Min(_upperLines + 1, Height);
+                ClearRows(_top + _upperLines + 1, Height);
+                _lowerRow = Math.Min(_top + _upperLines + 1, Height);
                 _lowerColumn = 1;
                 break;
             case ScreenModel.Upper:
-                ClearRows(1, _upperLines);
+                ClearRows(_top + 1, _top + _upperLines);
                 _upperRow = 1;
                 _upperColumn = 1;
                 break;
@@ -266,9 +310,9 @@ internal sealed class TerminalScreen : IScreen
 
     public void UpperLineErased(int row, int column)
     {
-        if (row >= 1 && row <= Height && column <= Width)
+        if (row >= 1 && row + _top <= Height && column <= Width)
         {
-            _rows[row].Clear(column);
+            _rows[row + _top].Clear(column);
         }
     }
 
@@ -283,7 +327,7 @@ internal sealed class TerminalScreen : IScreen
         FlushWord();
         return _window == ScreenModel.Upper
             ? (_upperRow, _upperColumn)
-            : (_lowerRow - _upperLines, _lowerColumn);
+            : (_lowerRow - _top - _upperLines, _lowerColumn);
     }
 
     public void ScreenReset()
@@ -356,6 +400,9 @@ internal sealed class TerminalScreen : IScreen
             }
         }
 
+        // A dump of the input line alone leaves the flags as they are.
+        var printedRows = first != 0;
+
         // The input line: the row up to the cursor, trailing spaces kept, and no newline.
         AppendPrefix(text, cursor, type);
         var row1 = _rows[cursor];
@@ -366,7 +413,14 @@ internal sealed class TerminalScreen : IScreen
         }
 
         _output.Write(text.ToString());
-        ClearNew();
+        if (printedRows)
+        {
+            ClearNew();
+        }
+        else
+        {
+            _lineFeeds = 0;
+        }
     }
 
     /// <summary>
@@ -415,7 +469,14 @@ internal sealed class TerminalScreen : IScreen
             text.Append((row % 100).ToString("D2", CultureInfo.InvariantCulture));
         }
 
-        text.Append(type).Append(' ');
+        if (LineTypes)
+        {
+            text.Append(type).Append(' ');
+        }
+        else if (_lineNumbers)
+        {
+            text.Append(' ');
+        }
     }
 
     private void AppendLine(StringBuilder text, int row, char type)
@@ -504,7 +565,7 @@ internal sealed class TerminalScreen : IScreen
         }
         else
         {
-            ScrollUp(_upperLines + 1, Height);
+            ScrollUp(_top + _upperLines + 1, Height);
         }
 
         _lowerColumn = 1;
@@ -516,7 +577,8 @@ internal sealed class TerminalScreen : IScreen
         }
     }
 
-    // Moves rows top+1 to bottom up one, with their new flags, and blanks the bottom row.
+    // Moves rows top+1 to bottom up one, with their new flags, and blanks the bottom row,
+    // every cell of which is flagged.
     private void ScrollUp(int top, int bottom)
     {
         if (top >= bottom)
@@ -524,6 +586,7 @@ internal sealed class TerminalScreen : IScreen
             if (top == bottom)
             {
                 _rows[top].Clear(1);
+                _rows[top].MarkAllNew();
             }
 
             return;
@@ -532,6 +595,7 @@ internal sealed class TerminalScreen : IScreen
         var leaving = _rows[top];
         Array.Copy(_rows, top + 1, _rows, top, bottom - top);
         leaving.Clear(1);
+        leaving.MarkAllNew();
         _rows[bottom] = leaving;
     }
 
@@ -567,7 +631,30 @@ internal sealed class TerminalScreen : IScreen
             _anyNew = true;
         }
 
-        public bool HasNew() => _anyNew && Array.IndexOf(_new, true) >= 0;
+        public void MarkAllNew()
+        {
+            Array.Fill(_new, true, 1, _new.Length - 1);
+            _anyNew = true;
+        }
+
+        // Whether a flagged cell holds something other than a blank.
+        public bool HasNew()
+        {
+            if (!_anyNew)
+            {
+                return false;
+            }
+
+            for (var column = Array.IndexOf(_new, true); column >= 0; column = Array.IndexOf(_new, true, column + 1))
+            {
+                if (Text[column] != ' ')
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
 
         public void ClearNew()
         {

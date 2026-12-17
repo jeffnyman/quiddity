@@ -1,0 +1,7 @@
+! Version 3: the header as the interpreter leaves it.
+Global location = Hall;
+Object Hall "Hall";
+[ Main i;
+  for (i = 0: i < 64: i++) { print i, "=", 0->i, " "; }
+  new_line;
+];

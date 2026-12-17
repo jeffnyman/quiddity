@@ -1,0 +1,95 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 e9ed50b12887680a9e37c6679af3f4a88364580520869ffede402bbcc78c31be
+--- play
+   The Library                                                                                                                                                                                                        Time: 12:00 AM
+  And so the story begins...
+  
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  The Library
+  You are in a library.
+  
+  You can see a box (which is closed and contains a knife) here.
+  Let's go!
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                        Time: 12:00 AM
+  Start of a transcript of
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >    The Library                                                                                                                                                                                                        Time: 12:00 AM
+  I didn't understand that number.
+  
+> >    The Library                                                                                                                                                                                                        Time: 12:05 AM
+  Time passes.
+  The time is: 0:0
+  The time is: 0:1
+  The time is: 0:2
+  The time is: 0:3
+  The time is: 0:4
+  Let's go!
+  
+> >    The Library                                                                                                                                                                                                        Time: 12:05 AM
+  I only understood you as far as "wait until" but then you lost me.
+  
+> >    The Library                                                                                                                                                                                                        Time: 12:05 AM
+  I didn't understand that number.
+  
+> >    The Library                                                                                                                                                                                                        Time: 12:07 AM
+  Time passes.
+  The time is: 0:5
+  The time is: 0:6
+  Let's go!
+  
+> >    The Library                                                                                                                                                                                                        Time: 12:08 AM
+  Let's go!
+  The time is: 0:7
+  
+> >    The Library                                                                                                                                                                                                        Time: 12:08 AM
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> wait sasfas
+I didn't understand that number.
+
+> wait until 12:05
+Time passes.
+The time is: 0:0
+The time is: 0:1
+The time is: 0:2
+The time is: 0:3
+The time is: 0:4
+Let's go!
+
+> wait until xyzzy
+I only understood you as far as "wait until" but then you lost me.
+
+> wait xyzzy
+I didn't understand that number.
+
+> wait two
+Time passes.
+The time is: 0:5
+The time is: 0:6
+Let's go!
+
+> wait
+Let's go!
+The time is: 0:7
+
+> quit
+Are you sure you want to quit? yes
+

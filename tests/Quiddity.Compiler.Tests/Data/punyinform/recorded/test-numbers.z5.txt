@@ -1,0 +1,115 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 e7ed5dfcca78bbe0dc9043c0264c60a6fa44ec5ec12b9900c2484774fe45e3b5
+--- play
+   Button Room Pub                                                                                                                                                                                                           Moves: 0
+  Indistinguishable item are listed together in this demo. Things to try:
+  INVENTORY TALL
+  INVENTORY WIDE
+  GET COIN
+  EXAMINE DARTS
+  
+  
+  
+  Numbers
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  Button Room Pub
+  You are in the button room.
+  
+  You can see a button here.
+  
+> > Please enter a filename [story.scr]:    Button Room Pub                                                                                                                                                                                                           Moves: 0
+  Start of a transcript of
+  
+  Numbers
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >    Button Room Pub                                                                                                                                                                                                           Moves: 1
+  Something happens here.
+  
+> >    Button Room Pub                                                                                                                                                                                                           Moves: 2
+  Something happens here.
+  
+> >    Button Room Pub                                                                                                                                                                                                           Moves: 3
+  Something happens here.
+  
+> >    Note Room                                                                                                                                                                                                                 Moves: 4
+  Note Room
+  You are in the button room.
+  
+  You can see a step one and a step two here.
+  
+> >    Note Room                                                                                                                                                                                                                 Moves: 5
+  There is nothing special about the step one.
+  
+> >    Note Room                                                                                                                                                                                                                 Moves: 6
+  There is nothing special about the step one.
+  
+> >    Note Room                                                                                                                                                                                                                 Moves: 7
+  There is nothing special about the step two.
+  
+> >    Note Room                                                                                                                                                                                                                 Moves: 8
+  step one: That's fixed in place.
+  
+> >    Note Room                                                                                                                                                                                                                 Moves: 9
+  step two: That's fixed in place.
+  
+> >    Note Room                                                                                                                                                                                                                 Moves: 10
+  That's fixed in place.
+  
+> >    Note Room                                                                                                                                                                                                                 Moves: 11
+  That's fixed in place.
+  
+> >    Note Room                                                                                                                                                                                                                 Moves: 11
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Numbers
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> push 2
+Something happens here. 
+
+> push two
+Something happens here. 
+
+> push second button
+Something happens here. 
+
+> s
+Note Room
+You are in the button room.
+
+You can see a step one and a step two here.
+
+> x 1
+There is nothing special about the step one.
+
+> x one
+There is nothing special about the step one.
+
+> x 2
+There is nothing special about the step two.
+
+> take one
+step one: That's fixed in place.
+
+> take two
+step two: That's fixed in place.
+
+> press 1
+That's fixed in place.
+
+> press 2
+That's fixed in place.
+
+> quit
+Are you sure you want to quit? yes
+

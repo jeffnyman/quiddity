@@ -1,0 +1,57 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 290f3fe59c50d657ae0a3f1e1323d5c16f070507702ff7994a5835d2df1eff46
+--- play
+   Darkness                                                                                                                                                                                                                  Moves: 0
+  Flags
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  Darkness
+  It is pitch dark here!
+  
+> >    Darkness                                                                                                                                                                                                                  Moves: 0
+  Come again?
+  
+> > Please enter a filename [story.scr]:    Darkness                                                                                                                                                                                                                  Moves: 0
+  Start of a transcript of
+  
+  Flags
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >    Darkness                                                                                                                                                                                                                  Moves: 1
+  Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass
+  [Flags error #1: Tried to use flag 101, but the highest flag number is 100]
+  Pass
+  FlagValue 32 is 1
+  FlagValue -32 is 0
+  FlagValue 33 is 0
+  FlagValue -33 is 1
+  yes! yes! yes! yes! yes! yes! yes! yes! yes! yes!
+  
+> >    Darkness                                                                                                                                                                                                                  Moves: 1
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Flags
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> listen
+Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass Pass
+Pass Pass Pass Pass Pass Pass Pass Pass Pass 
+[Flags error #1: Tried to use flag 101, but the highest flag number is 100]
+Pass 
+FlagValue 32 is 1
+FlagValue -32 is 0
+FlagValue 33 is 0
+FlagValue -33 is 1
+yes! yes! yes! yes! yes! yes! yes! yes! yes! yes! 
+
+> quit
+Are you sure you want to quit? yes
+
