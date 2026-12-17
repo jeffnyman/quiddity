@@ -1,0 +1,10 @@
+! Version 3: a status line whose location is not an object.
+Global location = 0;
+Array buf -> 30;
+Array parse -> 30;
+Object Hall "Hall";
+[ Main;
+  print "Nowhere.^";
+  buf->0 = 20; parse->0 = 5; read buf parse;
+  print "Done.^";
+];

@@ -1,0 +1,19 @@
+! Version 3: the status line of a time game, which Statusline time makes.
+Statusline time;
+Global location = Hall;
+Global hours = 0;
+Global mins = 5;
+Array buf -> 30;
+Array parse -> 30;
+Object Hall "Clock Room";
+[ R; buf->0 = 20; parse->0 = 5; read buf parse; ];
+[ Main;
+  print "Midnight.^"; R();
+  hours = 9; mins = 30; print "Morning.^"; R();
+  hours = 12; mins = 0; print "Noon.^"; R();
+  hours = 13; mins = 7; print "Afternoon.^"; R();
+  hours = 23; mins = 59; print "Late.^"; R();
+  hours = 24; mins = 60; print "Past.^"; R();
+  hours = -1; mins = -5; print "Negative.^"; R();
+  hours = 100; mins = 1000; print "Big.^"; R();
+];

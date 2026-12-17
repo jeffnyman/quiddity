@@ -77,13 +77,13 @@ public sealed class PlaySession : IDisposable
 
     /// <summary>
     /// Opens a session for a story file, ready to <see cref="RunAsync"/>: a Glulx
-    /// (<c>.ulx</c>) or Z-machine (<c>.z5</c>, <c>.z8</c>) story, or one wrapped in a Blorb
+    /// (<c>.ulx</c>) or Z-machine (<c>.z3</c>, <c>.z5</c>, <c>.z8</c>) story, or one wrapped in a Blorb
     /// (<c>.gblorb</c>, <c>.zblorb</c>), whose pictures and sounds the story then has.
     /// </summary>
     /// <param name="story">The story file.</param>
     /// <param name="options">How to play it, or null for the defaults.</param>
     /// <exception cref="InvalidDataException">The bytes are not a story file.</exception>
-    /// <exception cref="NotSupportedException">The story is for a version of the Z-machine other than 5 or 8.</exception>
+    /// <exception cref="NotSupportedException">The story is for a version of the Z-machine other than 3, 5 or 8.</exception>
     public static PlaySession Open(byte[] story, PlayOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(story);
@@ -134,7 +134,7 @@ public sealed class PlaySession : IDisposable
     /// <param name="path">The story file.</param>
     /// <param name="options">How to play it, or null for the defaults.</param>
     /// <exception cref="InvalidDataException">The file is not a story file.</exception>
-    /// <exception cref="NotSupportedException">The story is for a version of the Z-machine other than 5 or 8.</exception>
+    /// <exception cref="NotSupportedException">The story is for a version of the Z-machine other than 3, 5 or 8.</exception>
     public static PlaySession OpenFile(string path, PlayOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(path);

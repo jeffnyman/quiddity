@@ -14,8 +14,9 @@ its runtime help (typing `\help` as input; see `help.out`). No Frotz source was 
 
 Every rule cites the experiment that shows it. The experiments are in
 `tests/Quiddity.Ephemeris.Tests/Data/terminal` as `NAME.inf` (Inform 6 source, compiled with
-`inform6 -v8`, no library), `NAME.in` (stdin) and `NAME.out` (stdout and stderr, then
-`--- exit N`), with the story file `NAME.z8`. `manifest.txt` there lists the extra dumb-frotz
+`inform6 -v8`, no library, or `-v3` for the Version 3 experiments, named `v3_*`), `NAME.in`
+(stdin) and `NAME.out` (stdout and stderr, then `--- exit N`), with the story file `NAME.z8`
+or `NAME.z3`. `manifest.txt` there lists the extra dumb-frotz
 options of each (beside `-w 1000`), and `tools/ephemeris/capture-terminal.sh` records them
 again from the reference build. Ephemeris's terminal (`src/Quiddity.Ephemeris/ZMachine/Terminal`)
 implements these rules: `TerminalCasesTests` plays every experiment, and `PlayCases` plays the
@@ -91,7 +92,16 @@ R1.8. Any **other dump** (intermediate, before a file-name prompt, final):
   type `]` (`quit2.out`, `quit3.out`, `quit7.out`); trailing blank rows below max(N) are
   not printed (`blank1.out` after input; `quit5.out`).
 
-R1.9. After a dump every new flag is cleared.
+R1.9. After a dump every new flag is cleared, except after an input dump that printed only
+the input line (N empty), which leaves the flags as they were and only restarts the
+line-feed count (R1.14).
+
+R1.9a. **Scrolling** marks every cell of the row that enters at the bottom as new, but a
+row only counts toward N if one of its new cells is not blank. So a command typed on a
+freshly scrolled bottom row (where its echo is the only text) is shown at the next dump
+when the previous input dump printed only the input line, which is why, on a short
+screen, typed commands appear in the output on alternate turns (`bottomecho.out`,
+`v3_echo.out`).
 
 R1.10. **Line formats.** Every printed line is: a type character, a space, then the
 row's text.
@@ -319,7 +329,11 @@ file cannot be written; `@restore` returns 2 in the restored game, 0 if the file
 missing (`save.out`). The save format is not specified here (not observable in output).
 
 R6.2. `@output_stream 2` prompts the same way with default `story.scr` and copies the
-story's text (without dumb-frotz's line prefixes) to the file (`streams.out`).
+story's text (without dumb-frotz's line prefixes) to the file (`streams.out`). The
+transcript is word wrapped at **80 columns**, whatever `-w` says: a word that would pass
+column 80 begins a new line and the spaces before it are dropped, except spaces just
+before the player's input, which are kept if they fit; the input then wraps as a word
+does (PunyInform's tests, below in section 9: `test1` and `test-fullscore`).
 `@output_stream 3` and `-1`/`1` work as the standard says (`streams.out`).
 
 R6.3. `@save_undo` returns 1, and 2 when returned to by `@restore_undo`; `@restore_undo`
@@ -376,6 +390,10 @@ no message, results 0/false, execution continues (`errors2.out`). `print_obj 0` 
 three spaces in that story (memory-dependent; not relied upon). Calling address 0
 returns 0. Division by zero is fatal (R1.22).
 
+R8.1a. `print_obj` of an object whose short name is empty (no Z-characters, or a name
+length of 0) prints `object#N`, N the object's number, in Version 3 and Version 5
+alike; so does the Version 3 status line (`v3_status.out`).
+
 R8.2. `@verify` succeeds and `@piracy` branches (R6.4).
 
 ---
@@ -404,7 +422,12 @@ R8.2. `@verify` succeeds and `@piracy` branches (R6.4).
    Chapter17 at -h 7, identical repeated lines in a 6-row window make the scroll amount
    between two snapshots ambiguous, so the simulator misjudges which rows are new. At
    H = 240 all of these are predicted exactly.
-4. **Unusual corpus lines explained by hand:** `> >  ` (row 1 blank: Dialogue,
+4. **PunyInform's tests.** Its 58 test programs (`tests/Quiddity.Compiler.Tests/Data/punyinform`,
+   from the release `upstream/inform6-libraries` pins), compiled for Versions 3 and 5 and
+   played with their command scripts (`tools/ephemeris/capture-punyinform.sh`): Ephemeris
+   prints the same output and writes the same transcript file for all 116 (`PunyInformCases`).
+   114 of the transcripts are PunyInform's own expected transcripts apart from the banner.
+5. **Unusual corpus lines explained by hand:** `> >  ` (row 1 blank: Dialogue,
    OpeningBeatAgain); `> > ` and `> >    Cricket History Museum` (final-question prompt
    `"> "`: C9ScenesPastTenseActions, Chapter12, NegativeUnitLiterals, LBW); `> Loki > `
    and `> Surt >    Burning: ...` (story prompt "Loki >", status line with right-hand
@@ -419,8 +442,8 @@ R8.2. `@verify` succeeds and `@piracy` branches (R6.4).
 
 ## 10. Uncertain or not settled
 
-- Whether a blank written over a new cell clears its new flag (never needed: only
-  nonblank changes were observed).
+- Whether a blank written over a new cell clears its new flag (R1.9a only says that
+  blank new cells don't count).
 - Text to the right of the cursor on an input row (the input line prints up to the
   cursor; whether anything beyond is shown elsewhere was not tested).
 - Upper-window newline and wrapping behavior beyond R3.3; `@set_cursor` in the lower
@@ -433,3 +456,49 @@ R8.2. `@verify` succeeds and `@piracy` branches (R6.4).
   `story.sav` / `story.scr` here); the save file format.
 - `-P` showed no effect; `print_obj 0` output is memory-dependent.
 - Block size of stdout buffering for the stderr/stdout interleaving (R1.23).
+
+---
+
+## 11. Version 3
+
+Version 3 stories (`inform6 -v3`; PunyInform's usual target) differ as follows.
+
+R11.1. **Header.** Flags 1 is the story's own with bit 5 (screen splitting available)
+set; if the story's bit 0 is set, dumb-frotz stops with `Fatal error: Byte swapped story
+file`. Flags 2 has bits 3 and 4 cleared. The standard revision is 1.0, and nothing from
+$1E on is written (`v3_header.out`).
+
+R11.2. **Line types are off.** The runtime settings say `Line-Type display OFF`, and
+lines are printed with no type character or the space after it: an ordinary line is the
+row's text alone, and the input line is the row's text up to the cursor. With `-R ln` a
+line is the row number, a space, then the text (`v3_status.out`, `v3_input.out`,
+`v3_upper.out`).
+
+R11.3. **Status line.** Row 1 is the status line, drawn when the story reads a line and
+at `@show_status`. From column 1 it shows a space and the short name of the object in
+the first global; on the right, from a width of 55, `Score: S` padded to 16 characters
+then `Moves: M` starting 30 columns from the right edge, or `Time: HH:MM am` (hours
+right aligned in 2, on a 12-hour clock where 0 is 12, pm from 12) starting 20 columns
+from the right. Below a width of 55 they are `S: S` padded to 7 then `M: M`, or the time,
+both starting 15 columns from the right (`v3_status.out`, `v3_status_w80.out`,
+`v3_narrow.out`, `v3_time.out`, `v3_time_w40.out`). Score and moves are signed 16-bit
+numbers; hours are taken as unsigned, and minutes are printed as C's `%02d` would print a
+signed number (`-5`, `1000`). A name that reaches the right-hand text, a width below 20,
+or a short-form number of 5 or more characters makes dumb-frotz stop responding, so no
+rule is recorded for them; Ephemeris cuts the name short. If the first global is 0, the
+name read is what lies where object 0's entry would be (`v3_noloc.out`).
+
+R11.4. **Windows.** The upper window begins at row 2, below the status line, and can be
+at most H - 1 rows. `@split_window` with a nonzero height clears the upper window. The
+lower window's cursor starts on the bottom row, H, and the lower window is
+H - 1 - (upper window height) rows, which sets the intermediate dump count of R1.14
+(`v3_upper.out`, `v3_dumps.out`: a dump after every 4 line feeds at -h 6).
+
+R11.5. **Input.** `sread` shows the status line, then reads a line. The text buffer's
+maximum length is byte 0 minus 1, though dumb-frotz does not enforce it; the text is
+stored from byte 1 followed by a 0 byte, and the parse buffer is always filled
+(`v3_input.out`).
+
+R11.6. **Save and restore** prompt as in R6.1, and branch rather than store; a restored
+game continues from the save's branch (`v3_save.out`). Restart begins again as in R6.4
+(`v3_restart.out`).

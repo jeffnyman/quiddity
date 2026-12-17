@@ -152,9 +152,9 @@ public class ObjectTableTests
         // [zm 12.3.2]
         var table = World(version).Table();
 
-        Assert.Equal(65535, ObjectTable.MaxObjects);
-        Assert.Equal(48, ObjectTable.AttributeCount);
-        Assert.Equal(63, ObjectTable.MaxPropertyNumber);
+        Assert.Equal(65535, table.MaxObjects);
+        Assert.Equal(48, table.AttributeCount);
+        Assert.Equal(63, table.MaxPropertyNumber);
         Assert.Equal(Story.ObjectsBase, table.Address);
         Assert.Equal(Story.ObjectsBase + (63 * 2), table.FirstObjectAddress);
         Assert.Equal(table.FirstObjectAddress + 14, table.ObjectAddress(2));
@@ -354,7 +354,7 @@ public class ObjectTableTests
         // [zm 12.1] Property numbers start at 1.
         Assert.Throws<ArgumentOutOfRangeException>(() => table.TryFindProperty(2, 0, out _));
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => table.TryFindProperty(2, ObjectTable.MaxPropertyNumber + 1, out _));
+            () => table.TryFindProperty(2, table.MaxPropertyNumber + 1, out _));
     }
 
     [Fact]
@@ -514,12 +514,12 @@ public class ObjectTableTests
         // [zm 12.3] Object 0 means nothing.
         Assert.Throws<ArgumentOutOfRangeException>(() => table.Parent(0));
         Assert.Throws<ArgumentOutOfRangeException>(() => table.ShortName(0));
-        Assert.Throws<ArgumentOutOfRangeException>(() => table.Parent(ObjectTable.MaxObjects + 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => table.Parent(table.MaxObjects + 1));
 
         // But it is a valid value for a link.
         table.SetParent(2, 0);
         Assert.Equal(0, table.Parent(2));
-        Assert.Throws<ArgumentOutOfRangeException>(() => table.SetParent(2, ObjectTable.MaxObjects + 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => table.SetParent(2, table.MaxObjects + 1));
     }
 
     [Fact]

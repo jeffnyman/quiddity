@@ -1,0 +1,122 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 2656fcadaa1907fa11adc05c04299253f2786d340e7c61a0226f063c856fb6ce
+--- play
+   The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+  The Library
+  You are in a library.
+  
+  You can see a apple, a banana, a lemon, a box (which is open but empty), some Apache Indians and John here.
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                 Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 1
+  taking apple
+  Apples are verboten
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 2
+  taking banana
+  You put the banana into the box.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 3
+  taking lemon
+  You put the lemon into the box.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 4
+  The Library
+  You are in a library.
+  
+  You can see a box (which contains a lemon and a banana), some Apache Indians and John here.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 5
+  You're carrying a apple.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 6
+  taking banana
+  It seems to be stuck inside the box.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 7
+  lemon: taking lemon
+  Dropped.
+  banana: taking banana
+  It seems to be stuck inside the box.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 8
+  The Apache Indians don't seem interested.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 9
+  John doesn't seem interested.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 10
+  The Apache Indians have better things to do.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 11
+  John has better things to do.
+  
+> >    The Library                                                                                                                                                                                                 Score: 0      Moves: 11
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+
+> push apple to box
+taking apple
+Apples are verboten
+
+> push banana to box
+taking banana
+You put the banana into the box.
+
+> push lemon to box
+taking lemon
+You put the lemon into the box.
+
+> l
+The Library
+You are in a library.
+
+You can see a box (which contains a lemon and a banana), some Apache Indians and
+John here.
+
+> i
+You're carrying a apple.
+
+> take banana
+taking banana
+It seems to be stuck inside the box.
+
+> empty box
+lemon: taking lemon
+Dropped.
+banana: taking banana
+It seems to be stuck inside the box.
+
+> give apple to indians
+The Apache Indians don't seem interested.
+
+> give apple to john
+John doesn't seem interested.
+
+> ask indians for me
+The Apache Indians have better things to do.
+
+> ask john for me
+John has better things to do.
+
+> quit
+Are you sure you want to quit? yes
+

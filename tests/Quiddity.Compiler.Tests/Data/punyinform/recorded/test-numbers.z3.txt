@@ -1,0 +1,115 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 e03c487582401160ad45e3cd1960e325832cebbd8d53223910d042589d4ee921
+--- play
+ Button Room Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Score: 0        Moves: 0
+Indistinguishable item are listed together in this demo. Things to try:
+INVENTORY TALL
+INVENTORY WIDE
+GET COIN
+EXAMINE DARTS
+
+
+
+Numbers
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+Button Room Pub
+You are in the button room.
+
+You can see a button here.
+
+> Please enter a filename [story.scr]:  Button Room Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Score: 0        Moves: 0
+Start of a transcript of
+
+Numbers
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  Button Room Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Score: 0        Moves: 1
+Something happens here.
+
+>  Button Room Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Score: 0        Moves: 2
+Something happens here.
+
+>  Button Room Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Score: 0        Moves: 3
+Something happens here.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 4
+Note Room
+You are in the button room.
+
+You can see a step one and a step two here.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 5
+There is nothing special about the step one.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 6
+There is nothing special about the step one.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 7
+There is nothing special about the step two.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 8
+step one: That's fixed in place.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 9
+step two: That's fixed in place.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 10
+That's fixed in place.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 11
+That's fixed in place.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 11
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Numbers
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> push 2
+Something happens here. 
+
+> push two
+Something happens here. 
+
+> push second button
+Something happens here. 
+
+> s
+Note Room
+You are in the button room.
+
+You can see a step one and a step two here.
+
+> x 1
+There is nothing special about the step one.
+
+> x one
+There is nothing special about the step one.
+
+> x 2
+There is nothing special about the step two.
+
+> take one
+step one: That's fixed in place.
+
+> take two
+step two: That's fixed in place.
+
+> press 1
+That's fixed in place.
+
+> press 2
+That's fixed in place.
+
+> quit
+Are you sure you want to quit? yes
+

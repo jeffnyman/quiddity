@@ -1,0 +1,67 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 100b4d7a0687c1c2ef13b201b8c5bfd11630daf19f1175c7c8fb92b20b12eeb6
+--- play
+   Lit Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  The testsuite is open for business!
+  
+  If you drop the ball in the dark room it will still be in scope.
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+  Lit Room
+  You are in a brightly lit room.
+  
+  You can see a battery, a mounting and a toolbox here.
+  
+> > Please enter a filename [story.scr]:    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 1
+  You are empty handed.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 2
+  battery: Taken.
+  mounting: Taken.
+  toolbox: Taken.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 2
+  There are no things available that match "take all".
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 3
+  You're carrying a toolbox, a mounting and a battery.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 3
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SDR
+
+> i
+You are empty handed.
+
+> take all slowly
+battery: Taken.
+mounting: Taken.
+toolbox: Taken.
+
+> take all
+There are no things available that match "take all".
+
+> slowly i
+You're carrying a toolbox, a mounting and a battery.
+
+> quit
+Are you sure you want to quit? yes
+

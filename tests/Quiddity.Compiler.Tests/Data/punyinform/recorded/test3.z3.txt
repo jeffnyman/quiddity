@@ -1,0 +1,77 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 8efabfa72ce97a6c5c8798bc2fb61eb649ed6ee47cd6a07eeb436036493fb338
+--- play
+ Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 0
+Example Room
+You are in an example room, for test purposes.
+
+You can see a box (which is closed), a ladder and John here.
+
+> Please enter a filename [story.scr]:  Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 0
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 0
+You can only do that to something animate.
+
+>  Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 1
+There is no reply.
+
+>  Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 2
+(first taking John)
+I don't suppose John would care for that.
+
+>  Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 3
+You open the box, revealing a red book.
+
+>  Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 4
+Taken.
+
+>  Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 5
+Dropped.
+
+>  Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 6
+ladder: But the ladder isn't there now.
+red book: Yay, got rid of the red book!
+
+>  Example Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Score: 0        Moves: 6
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> ask ladder about me
+You can only do that to something animate.
+
+> ask john about me
+There is no reply.
+
+> put john on box
+(first taking John)
+I don't suppose John would care for that.
+
+> open box
+You open the box, revealing a red book.
+
+> take ladder
+Taken.
+
+> drop ladder
+Dropped.
+
+> take ladder and red from box
+ladder: But the ladder isn't there now.
+red book: Yay, got rid of the red book!
+
+> quit
+Are you sure you want to quit? yes
+

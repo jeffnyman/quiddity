@@ -15,7 +15,7 @@ using Quiddity.Ephemeris.ZMachine.Text;
 namespace Quiddity.Ephemeris.ZMachine.Execution;
 
 /// <summary>
-/// Runs a Version 5 or 8 story file: fetches the instruction at the
+/// Runs a Version 3, 5 or 8 story file: fetches the instruction at the
 /// program counter, evaluates its operands, carries it out, and repeats.
 /// </summary>
 /// <remarks>
@@ -42,7 +42,7 @@ public sealed class Interpreter
     /// <param name="input">Where the player's input comes from.</param>
     /// <param name="options">Everything else, or null for the defaults.</param>
     /// <exception cref="NotSupportedException">
-    /// The story file is not for Version 5 or 8.
+    /// The story file is not for Version 3, 5 or 8.
     /// </exception>
     /// <exception cref="InvalidDataException">
     /// The story file's header is not a Z-machine header.
@@ -66,6 +66,7 @@ public sealed class Interpreter
         _adjustHeader = options.AdjustHeader;
         _checksInputBuffers = options.ChecksInputBuffers;
         _printsObjectZeroUnchecked = options.PrintsObjectZeroUnchecked;
+        _namesUnnamedObjects = options.NamesUnnamedObjects;
         Undo = new UndoHistory(options.UndoLevels);
         Header = new StoryHeader(memory);
 
@@ -92,7 +93,7 @@ public sealed class Interpreter
     /// Loads a story file and prepares it to run.
     /// </summary>
     /// <exception cref="NotSupportedException">
-    /// The story file is not for Version 5 or 8.
+    /// The story file is not for Version 3, 5 or 8.
     /// </exception>
     public static Interpreter Load(byte[] story, IScreen screen, IInput input, InterpreterOptions? options = null)
     {
@@ -197,6 +198,7 @@ public sealed class Interpreter
     private readonly Action<StoryHeader>? _adjustHeader;
     private readonly bool _checksInputBuffers;
     private readonly bool _printsObjectZeroUnchecked;
+    private readonly bool _namesUnnamedObjects;
     private CommandFile? _commandFile;
 
     // The read_char whose timer last ended a replayed read, by address:
@@ -583,6 +585,10 @@ public sealed class Interpreter
                 // [zm op:ret_popped] Equivalent to ret sp.
                 State.Return(Pop(instruction));
                 break;
+            case Opcode.Pop:
+                // [zm op:pop] Version 3: the top of the stack thrown away.
+                Pop(instruction);
+                break;
             case Opcode.Catch:
                 // [zm op:catch]
                 Store(instruction, (ushort)State.FrameNumber);
@@ -692,7 +698,7 @@ public sealed class Interpreter
                 // properties are numbered from 64 and it asks here first
                 // before looking in its own table.
                 Store(instruction, ObjectExists(instruction, a[0])
-                    && a[1] >= 1 && a[1] <= ObjectTable.MaxPropertyNumber
+                    && a[1] >= 1 && a[1] <= Objects.MaxPropertyNumber
                     && Objects.TryFindProperty(a[0], a[1], out var block)
                     ? (ushort)block.DataAddress
                     : (ushort)0);
@@ -778,6 +784,11 @@ public sealed class Interpreter
                 // [zm op:show_status] Redraws the Version 3 status line,
                 // and is to be treated as a nop where it appears by
                 // accident in later versions.
+                if (Header.IsVersion3)
+                {
+                    ShowStatusLine(instruction);
+                }
+
                 break;
 
             // The screen, [zm 8.7].
@@ -875,6 +886,7 @@ public sealed class Interpreter
 
             // Input.
             case Opcode.Aread:
+            case Opcode.Sread:
                 Read(instruction, a);
                 break;
             case Opcode.ReadChar:
@@ -1133,13 +1145,15 @@ public sealed class Interpreter
         // buffer that was never given is the same as one given as 0.
         var text = a[0];
         var parse = a.Length > 1 ? a[1] : (ushort)0;
+        var early = Header.IsVersion3;
 
         // [zm op:read] Byte 0 of the text buffer holds the most letters
-        // that may be typed. The standard asks for a halt with a message
-        // when either buffer is too small to be real, since that usually
-        // means an array before it was overrun, and is otherwise a bug
-        // that is very hard to find.
-        int maxLength = Memory.ReadByte(text);
+        // that may be typed, plus one for the zero terminator in Version
+        // 3. The standard asks for a halt with a message when either
+        // buffer is too small to be real, since that usually means an
+        // array before it was overrun, and is otherwise a bug that is
+        // very hard to find.
+        var maxLength = early ? Math.Max(Memory.ReadByte(text) - 1, 0) : Memory.ReadByte(text);
         if (maxLength < 1 && _checksInputBuffers)
         {
             throw Fail(instruction, $"The text buffer at {text:X4} cannot hold a single character, which usually means an array before it was overrun.");
@@ -1147,7 +1161,7 @@ public sealed class Interpreter
 
         // [zm op:read] In Versions 5 and later a parse buffer of 0 means
         // no lexical analysis at all.
-        var lexing = parse != 0;
+        var lexing = early || parse != 0;
         if (lexing && Memory.ReadByte(parse) < 1 && _checksInputBuffers)
         {
             throw Fail(instruction, $"The parse buffer at {parse:X4} cannot hold a single word, which usually means an array before it was overrun.");
@@ -1157,10 +1171,19 @@ public sealed class Interpreter
         // count of characters left over from an interrupted read, which
         // the new input continues from. The game redisplays them itself.
         var initial = new List<ushort>();
-        var leftover = Math.Min(Memory.ReadByte(text + 1), maxLength);
-        for (var i = 0; i < leftover; i++)
+        if (!early)
         {
-            initial.Add(Memory.ReadByte(text + 2 + i));
+            var leftover = Math.Min(Memory.ReadByte(text + 1), maxLength);
+            for (var i = 0; i < leftover; i++)
+            {
+                initial.Add(Memory.ReadByte(text + 2 + i));
+            }
+        }
+        else
+        {
+            // [zm 10.5.1] In Version 3 the status line is redisplayed
+            // before input is accepted.
+            ShowStatusLine(instruction);
         }
 
         var request = new LineInputRequest(
@@ -1191,15 +1214,16 @@ public sealed class Interpreter
             }
         }
 
-        // [zm op:read] Versions 5 and later store the count in byte 1
-        // and the text from byte 2, with no terminator.
-        const int offset = 2;
+        // [zm op:read] Version 3 stores the text from byte 1 with a zero
+        // terminator. Versions 5 and later store the count in byte 1 and
+        // the text from byte 2, with no terminator.
+        var offset = early ? 1 : 2;
         for (var i = 0; i < typed.Count; i++)
         {
             State.WriteByte(text + offset + i, typed[i]);
         }
 
-        State.WriteByte(text + 1, (byte)typed.Count);
+        State.WriteByte(early ? text + 1 + typed.Count : text + 1, early ? (byte)0 : (byte)typed.Count);
 
         // [zm op:read deviates] The standard says an interrupt routine
         // returning true erases all input, but the remarks on section 7
@@ -1215,7 +1239,51 @@ public sealed class Interpreter
         // [zm op:read] In Version 5 and later this is a store instruction
         // whose result is the terminating character: 13 for the enter
         // key, whatever the keyboard called it, and 0 for a timeout.
-        Store(instruction, line.Terminator);
+        if (!early)
+        {
+            Store(instruction, line.Terminator);
+        }
+    }
+
+    /// <summary>
+    /// [zm 8.2] The status line of Version 3, shown [zm 8.2.4] by
+    /// show_status and just before read takes input.
+    /// </summary>
+    /// <remarks>
+    /// [zm 8.2.2] The first global names the object whose short name
+    /// goes on the left, and [zm 8.2.2.1] must be a valid object number
+    /// whenever the line is shown. The standard asks interpreters to
+    /// protect themselves when a game gets that wrong, so an invalid
+    /// number is a runtime error and the name is left blank. [zm 8.2.1]
+    /// Bit 1 of Flags 1 makes it a time game.
+    /// </remarks>
+    private void ShowStatusLine(Instruction instruction)
+    {
+        // [zm 6.2] Globals are variables $10 upward, so the first three
+        // are $10, $11, and $12.
+        var obj = State.ReadVariable(0x10);
+        var name = "";
+        if (obj >= 1 && obj <= Objects.Count)
+        {
+            name = Objects.ShortName(obj);
+            if (_namesUnnamedObjects && name.Length == 0)
+            {
+                name = "object#" + obj.ToString(CultureInfo.InvariantCulture);
+            }
+        }
+        else
+        {
+            ReportRuntimeError(instruction, $"the status line needs an object in global 0, not {obj}");
+            if (obj == 0 && _printsObjectZeroUnchecked)
+            {
+                // As print_obj does with object 0 when asked not to check: the name
+                // in the property table named where object 0's entry would be.
+                name = NameAt(Memory.ReadWord((Objects.FirstObjectAddress - Objects.EntrySize + Objects.PropertiesOffset) & 0xFFFF));
+            }
+        }
+
+        var time = Header.Flags1Versions1To3.HasFlag(Flags1Versions1To3.TimeStatusLine);
+        Screen.ShowStatusLine(new StatusLine(name, time, State.ReadVariable(0x11), State.ReadVariable(0x12)));
     }
 
     private void ReadChar(Instruction instruction, ushort[] a)
@@ -1369,9 +1437,16 @@ public sealed class Interpreter
             }
         }
 
-        // [zm op:save] From Version 4 the result is stored, 1 for success
-        // and 0 for failure.
-        Store(instruction, saved ? (ushort)1 : (ushort)0);
+        // [zm op:save] In Version 3 save branches on success; from
+        // Version 4 the result is stored, 1 for success and 0 for failure.
+        if (Header.IsVersion3)
+        {
+            Branch(instruction, saved);
+        }
+        else
+        {
+            Store(instruction, saved ? (ushort)1 : (ushort)0);
+        }
     }
 
     private void Restore(Instruction instruction, ushort[] a)
@@ -1410,8 +1485,16 @@ public sealed class Interpreter
             }
         }
 
-        // [zm op:restore] Failure returns 0 from Version 4.
-        Store(instruction, 0);
+        // [zm op:restore] Failure does not branch in Version 3, and
+        // returns 0 from Version 4.
+        if (Header.IsVersion3)
+        {
+            Branch(instruction, false);
+        }
+        else
+        {
+            Store(instruction, 0);
+        }
     }
 
     private void SaveUndo(Instruction instruction)
@@ -1447,10 +1530,12 @@ public sealed class Interpreter
 
     /// <summary>
     /// [quetzal 5.8] Where a saved state resumes: at the store byte of
-    /// the save instruction from Version 4, so that the save can be
-    /// completed with a result of 2 when the state comes back.
+    /// the save instruction from Version 4, or its branch data in
+    /// Version 3, so that the save can be completed with a result of 2,
+    /// or a branch, when the state comes back.
     /// </summary>
-    private static int SavePoint(Instruction instruction) => instruction.NextAddress - 1;
+    private int SavePoint(Instruction instruction) =>
+        Header.IsVersion3 ? instruction.Address + 1 : instruction.NextAddress - 1;
 
     /// <summary>
     /// Puts a saved state back and carries on from it as if the save
@@ -1471,6 +1556,32 @@ public sealed class Interpreter
         DescribeInterpreterInHeader();
 
         var pc = State.ProgramCounter;
+        if (Header.IsVersion3)
+        {
+            // [zm 8.6.1.3] In Version 3 the upper window collapses, and
+            // [zm op:save] the save's branch is taken, as on success.
+            Screen.SplitWindow(0);
+            var branch = InstructionDecoder.ReadBranch(Memory, ref pc);
+            State.ProgramCounter = pc;
+            if (branch.OnTrue)
+            {
+                if (branch.ReturnsFalse)
+                {
+                    State.Return(0);
+                }
+                else if (branch.ReturnsTrue)
+                {
+                    State.Return(1);
+                }
+                else
+                {
+                    State.ProgramCounter = branch.Target(pc);
+                }
+            }
+
+            return;
+        }
+
         var variable = Memory.ReadByte(pc);
         State.ProgramCounter = pc + 1;
         State.WriteVariable(variable, 2);
@@ -1802,6 +1913,12 @@ public sealed class Interpreter
         var screen = Screen.Screen;
         var can = screen.Capabilities;
 
+        if (Header.IsVersion3)
+        {
+            DescribeVersion3InterpreterInHeader();
+            return;
+        }
+
         // [zm 8.3.2] and [zm 8.3.3] Bit 0 for colors, [zm 8.7.1.1] bits 2
         // and 3 for bold and italic, bit 4 for fixed pitch, and
         // [zm 10.5.3] bit 7 for timed input, which depends on the input
@@ -1878,6 +1995,28 @@ public sealed class Interpreter
     private static Flags1 Set(Flags1 flags, Flags1 bit, bool on) =>
         on ? flags | bit : flags & ~bit;
 
+    /// <summary>
+    /// The header fields that describe this interpreter in Version 3,
+    /// where there are fewer of them: [zm 11.1] the fields from $1E on
+    /// arrived in Version 4, so they are left as the story has them.
+    /// </summary>
+    private void DescribeVersion3InterpreterInHeader()
+    {
+        // [zm 11.1.4] Bit 4 clear for a status line, bit 5 set for a
+        // split screen, and bit 6 clear for a fixed-pitch default font.
+        // Bits 1 to 3 are the game's.
+        var flags = Header.Flags1Versions1To3;
+        flags &= ~(Flags1Versions1To3.StatusLineUnavailable | Flags1Versions1To3.VariablePitchFontDefault);
+        flags |= Flags1Versions1To3.ScreenSplittingAvailable;
+        Header.Flags1Versions1To3 = flags;
+
+        // [zm 11.1.5] The revision of the standard obeyed.
+        Header.StandardRevisionMajor = 1;
+        Header.StandardRevisionMinor = 1;
+
+        _adjustHeader?.Invoke(Header);
+    }
+
     private void EncodeText(ushort text, ushort length, ushort from, ushort codedText)
     {
         // [zm op:encode_text] Encode length characters of the buffer,
@@ -1927,6 +2066,15 @@ public sealed class Interpreter
         }
     }
 
+    // ASCII text, a ZSCII code for each character.
+    private void PrintText(string text)
+    {
+        foreach (var c in text)
+        {
+            Output.Print(c);
+        }
+    }
+
     private void PrintObjectName(Instruction instruction, ushort obj)
     {
         // [zm op:print_obj] The short name from the object's property
@@ -1938,7 +2086,7 @@ public sealed class Interpreter
             // Where object 0's entry would be, one entry below object 1's,
             // whose last word is the address of its property table.
             ObjectExists(instruction, obj);
-            table = Memory.ReadWord((Objects.FirstObjectAddress - ObjectTable.EntrySize + ObjectTable.PropertiesOffset) & 0xFFFF);
+            table = Memory.ReadWord((Objects.FirstObjectAddress - Objects.EntrySize + Objects.PropertiesOffset) & 0xFFFF);
         }
         else if (!ObjectExists(instruction, obj))
         {
@@ -1951,11 +2099,18 @@ public sealed class Interpreter
 
         // [zm 12.4] A length byte, then the name; no name at all if the
         // length is 0.
-        if (Memory.ReadByte(table) != 0)
+        if (_namesUnnamedObjects && NameAt(table).Length == 0)
+        {
+            PrintText("object#" + obj.ToString(CultureInfo.InvariantCulture));
+        }
+        else if (Memory.ReadByte(table) != 0)
         {
             PrintString(table + 1);
         }
     }
+
+    // The short name in a property table, or nothing when its length is 0.
+    private string NameAt(int table) => Memory.ReadByte(table) == 0 ? "" : Text.Decode(table + 1);
 
     // [zm 15.3] An object operand of 0 is undefined behavior, and [zm A]
     // the most common bug in released games. Here it is an error at the
@@ -1981,12 +2136,12 @@ public sealed class Interpreter
     /// </summary>
     private bool AttributeExists(Instruction instruction, ushort attribute)
     {
-        if (attribute < ObjectTable.AttributeCount)
+        if (attribute < Objects.AttributeCount)
         {
             return true;
         }
 
-        ReportRuntimeError(instruction, $"attribute {attribute} is outside 0 to {ObjectTable.AttributeCount - 1}");
+        ReportRuntimeError(instruction, $"attribute {attribute} is outside 0 to {Objects.AttributeCount - 1}");
         return false;
     }
 

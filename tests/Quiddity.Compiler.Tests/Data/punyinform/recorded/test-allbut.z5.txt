@@ -1,0 +1,179 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 abdad300c600033e561eb0b44c48f55739fb3e639a781b762328ba760d382eb8
+--- play
+   Lit Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  The testsuite is open for business!
+  
+  If you drop the ball in the dark room it will still be in scope.
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+  Lit Room
+  You are in a brightly lit room.
+  
+  You can see a battery, some trousers, a box (which is empty) and a sack (which is empty) here.
+  
+> > Please enter a filename [story.scr]:    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 1
+  Not a good idea
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 2
+  Taken.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 3
+  battery: You put the battery into the sack.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 4
+  Taken.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 5
+  yourself: You enter the sack.
+  battery: You put the battery into the sack.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 6
+  Taken.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 7
+  But you are already there!
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 8
+  Lit Room (in the sack)
+  You are in a brightly lit room.
+  
+  You can see some trousers and a box (which is empty) here.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 9
+  You leave the sack.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 10
+  You already have it.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 11
+  Dropped.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 12
+  trousers: Taken.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 13
+  You are now wearing the trousers.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 14
+  There is nothing special about the trousers.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 15
+  battery: Taken.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 16
+  battery: Dropped.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 19
+  Taken.
+  
+  Another Room
+  You are the other room.
+  
+  Lit Room
+  
+  You can see a box (which is empty) and a sack (which is empty) here.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 20
+  battery: Dropped.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 22
+  Taken.
+  
+  Another Room
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 22
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+
+> put me in box
+Not a good idea
+
+> take battery
+Taken.
+
+> put all in sack
+battery: You put the battery into the sack.
+
+> take battery
+Taken.
+
+> put me and battery in sack
+yourself: You enter the sack.
+battery: You put the battery into the sack.
+
+> take battery
+Taken.
+
+> put me in sack
+But you are already there!
+
+> look
+Lit Room (in the sack)
+You are in a brightly lit room.
+
+You can see some trousers and a box (which is empty) here.
+
+> get out
+You leave the sack.
+
+> take battery
+You already have it.
+
+> drop battery
+Dropped.
+
+> remove all but battery
+trousers: Taken.
+
+> wear trousers
+You are now wearing the trousers.
+
+> x them
+There is nothing special about the trousers.
+
+> remove all but trousers
+battery: Taken.
+
+> drop all
+battery: Dropped.
+
+> take battery.s.n
+Taken.
+
+Another Room
+You are the other room.
+
+Lit Room
+
+You can see a box (which is empty) and a sack (which is empty) here.
+
+> drop all
+battery: Dropped.
+
+> take battery.s
+Taken.
+
+Another Room
+
+> quit
+Are you sure you want to quit? yes
+

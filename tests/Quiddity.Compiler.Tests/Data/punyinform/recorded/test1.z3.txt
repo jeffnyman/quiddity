@@ -1,0 +1,348 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 f3e33995e45169f9eeb5e0c907c06e82c2969de12da1fcc7650c83c2b98b71ec
+--- play
+ Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 0
+The testsuite is open for business!
+
+Ball Room
+You are in the ball room. The sloping room lies to the east. The white room lies to the south. There is air in the room. There may be a black ball in the corner, but you're not sure.
+
+There is a blue table in the middle of the room.
+
+You can also see a small blue ball, a small red ball, a small green ball, a black cube and a red cube here.
+
+> Please enter a filename [story.scr]:  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200913 / Inform v6.45 PunyInform v6.9 R
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 2
+You are empty handed.
+
+You are empty handed.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 2
+Do you mean the small red ball or the red cube?
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 3
+You are empty handed.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 3
+Do you mean the small red ball or the red cube?
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 3
+I still don't understand what you are referring to.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 3
+Do you mean the small red ball or the red cube?
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 4
+Taken.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 5
+small red ball: Dropped.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 6
+small red ball: Taken.
+red cube: Taken.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 7
+Taken.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 7
+I only understood you as far as "take blue" but then you lost me.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 7
+I only understood you as far as "take blue ball and blue" but then you lost me.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 8
+small blue ball: Dropped.
+red cube: Dropped.
+small red ball: Dropped.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 8
+Do you mean the small blue ball, the small red ball or the small green ball?
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 9
+Taken.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 10
+small blue ball: Taken.
+small green ball: Taken.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 11
+red cube: Taken.
+black cube: Taken.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 12
+Dropped.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 13
+Dropped.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 14
+There are no things available that match "drop cubes".
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 15
+Taken.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 16
+White Room
+It's all white. The ball room lies to the north.
+
+You can see a red box (which is open but empty) and a transparent box (which is open but empty) here.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 17
+small black ball: You put the small black ball into the red box.
+small green ball: You put the small green ball into the red box.
+small blue ball: You put the small blue ball into the red box.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 18
+small red ball: You put the small red ball into the transparent box.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 19
+small red ball: Removed.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 20
+There are no things available that match "get all from transparent".
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 21
+Dropped.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 22
+Taken.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 23
+small blue ball: Removed.
+small green ball: Removed.
+small black ball: Removed.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 24
+small black ball: Dropped.
+small green ball: Dropped.
+small blue ball: Dropped.
+small red ball: Dropped.
+
+>  White Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Score: 0        Moves: 25
+red box: Taken.
+transparent box: Taken.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 26
+Ball Room
+
+There is a blue table in the middle of the room.
+
+You can also see a red cube and a black cube here.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 27
+transparent box: You put the transparent box on the table.
+red box: You put the red box on the table.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 28
+(first taking the transparent box)
+You put the transparent box into the red box.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 29
+You have to enter the red box first.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 30
+You have to enter the table first.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 31
+You enter the table.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 32
+You have to enter the red box first.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 33
+You enter the red box.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 34
+You enter the transparent box.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 35
+You have to leave the transparent box first.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 36
+You leave the transparent box.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 37
+You leave the red box.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 38
+You leave the table.
+
+>  Ball Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 38
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200913 / Inform v6.45 PunyInform v6.9 R
+
+> i.i
+You are empty handed.
+
+You are empty handed.
+
+> take red
+Do you mean the small red ball or the red cube?
+
+> i
+You are empty handed.
+
+> take red
+Do you mean the small red ball or the red cube?
+
+> red
+I still don't understand what you are referring to.
+
+> take red
+Do you mean the small red ball or the red cube?
+
+> ball
+Taken.
+
+> drop all
+small red ball: Dropped.
+
+> take all red
+small red ball: Taken.
+red cube: Taken.
+
+> take blue ball
+Taken.
+
+> take blue cube
+I only understood you as far as "take blue" but then you lost me.
+
+> take blue ball and blue cube
+I only understood you as far as "take blue ball and blue" but then you lost me.
+
+> drop all
+small blue ball: Dropped.
+red cube: Dropped.
+small red ball: Dropped.
+
+> get ball
+Do you mean the small blue ball, the small red ball or the small green ball?
+
+> red
+Taken.
+
+> get all balls
+small blue ball: Taken.
+small green ball: Taken.
+
+> get cubes
+red cube: Taken.
+black cube: Taken.
+
+> drop black cube
+Dropped.
+
+> drop cubes
+Dropped.
+
+> drop cubes
+There are no things available that match "drop cubes".
+
+> get black ball
+Taken.
+
+> s
+White Room
+It's all white. The ball room lies to the north.
+
+You can see a red box (which is open but empty) and a transparent box (which is
+open but empty) here.
+
+> put all balls but the red one in the red box
+small black ball: You put the small black ball into the red box.
+small green ball: You put the small green ball into the red box.
+small blue ball: You put the small blue ball into the red box.
+
+> put all in transparent
+small red ball: You put the small red ball into the transparent box.
+
+> get all balls from transparent
+small red ball: Removed.
+
+> get all from transparent
+There are no things available that match "get all from transparent".
+
+> drop red ball
+Dropped.
+
+> get it
+Taken.
+
+> get all from red box
+small blue ball: Removed.
+small green ball: Removed.
+small black ball: Removed.
+
+> drop all
+small black ball: Dropped.
+small green ball: Dropped.
+small blue ball: Dropped.
+small red ball: Dropped.
+
+> get all boxes
+red box: Taken.
+transparent box: Taken.
+
+> n
+Ball Room
+
+There is a blue table in the middle of the room.
+
+You can also see a red cube and a black cube here.
+
+> put all on the table
+transparent box: You put the transparent box on the table.
+red box: You put the red box on the table.
+
+> put transparent box in red box
+(first taking the transparent box)
+You put the transparent box into the red box.
+
+> enter transparent box
+You have to enter the red box first.
+
+> enter red box
+You have to enter the table first.
+
+> enter table
+You enter the table.
+
+> enter transparent box
+You have to enter the red box first.
+
+> enter red box
+You enter the red box.
+
+> enter transparent box
+You enter the transparent box.
+
+> enter table
+You have to leave the transparent box first.
+
+> exit
+You leave the transparent box.
+
+> exit
+You leave the red box.
+
+> exit
+You leave the table.
+
+> quit
+Are you sure you want to quit? yes
+

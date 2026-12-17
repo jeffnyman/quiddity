@@ -54,8 +54,8 @@ public sealed class DictionaryTable
 
         FirstEntryAddress = address + 4 + separatorCount;
 
-        // [zm 13.2] At least 6 bytes from Version 4, since [zm 13.4] that
-        // is the encoded word alone.
+        // [zm 13.2] At least 4 bytes in Version 3 and 6 from Version 4,
+        // since [zm 13.3] and [zm 13.4] that is the encoded word alone.
         if (EntryLength < EncodedLength)
         {
             throw new InvalidDataException(
@@ -103,11 +103,11 @@ public sealed class DictionaryTable
     public int FirstEntryAddress { get; }
 
     /// <summary>
-    /// [zm 13.4] The size of the encoded word that begins each entry: 6
-    /// bytes from Version 4. The rest of the entry is data the
-    /// interpreter ignores.
+    /// [zm 13.3] and [zm 13.4] The size of the encoded word that begins
+    /// each entry: 4 bytes in Version 3 and 6 from Version 4. The rest of
+    /// the entry is data the interpreter ignores.
     /// </summary>
-    public const int EncodedLength = ZTextEncoder.EncodedLength;
+    public int EncodedLength => _encoder.EncodedLength;
 
     /// <summary>
     /// The byte address of entry <paramref name="index"/>, counting from 0.

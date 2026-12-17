@@ -8,9 +8,10 @@ namespace Quiddity.Ephemeris.ZMachine;
 /// 4 onward.
 /// </summary>
 /// <remarks>
-/// [zm 11.1.4] Flags 1 means different things before and after Version 4.
-/// Only the later layout matters here, and [zm 1.2.4] Version 8 follows
-/// Version 5 in it.
+/// [zm 11.1.4] Flags 1 means different things before and after Version 4,
+/// which is why there are two enums for the same byte. See
+/// <see cref="Flags1Versions1To3"/> for the earlier layout. [zm 1.2.4]
+/// Version 8 follows Version 5 in this one.
 ///
 /// Every bit in this layout is set by the interpreter to advertise a
 /// capability, and must be set correctly again after a restart or a

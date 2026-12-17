@@ -1,0 +1,170 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 bb8042eeae33d44bf7cb60bc06da6d211645891b186ecc2cd3fdf45b70af0dd8
+--- play
+ Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+The testsuite is open for business!
+
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+Lit Room
+You are in a brightly lit room.
+
+You can see a box (which is closed), a poison, a one point, a toy and a torch here.
+
+> Please enter a filename [story.scr]:  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+Taken.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 2
+Dropped.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 3
+one point: Taken.
+poison: Taken.
+toy: Taken.
+torch: Taken.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 4
+You open the box, revealing nothing.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 4        Moves: 5
+torch: You put the torch into the box.
+toy: You put the toy into the box.
+poison: You put the poison into the box.
+one point: You put the one point into the box.
+
+[The score has just gone up by 4 points.]
+
+
+  *** You have won ***
+
+In that game you scored 4 out of a possible 4, in 5 turns.
+
+Would you like to RESTART, RESTORE or QUIT?  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+The testsuite is open for business!
+
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+Lit Room
+You are in a brightly lit room.
+
+You can see a box (which is closed), a poison, a one point, a toy and a torch here.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+That is not a verb I recognize.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+Taken.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 2
+You open the box, revealing nothing.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 1        Moves: 3
+You put the one point into the box.
+
+[The score has just gone up by 1 point.]
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 1        Moves: 4
+Taken.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 1        Moves: 5
+AAAargh!
+
+
+  *** You have died ***
+
+In that game you scored 1 out of a possible 4, in 5 turns.
+
+Would you like to RESTART, RESTORE or QUIT? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+> take point
+Taken.
+
+> drop point
+Dropped.
+
+> take all
+one point: Taken.
+poison: Taken.
+toy: Taken.
+torch: Taken.
+
+> open box
+You open the box, revealing nothing.
+
+> put all in box
+torch: You put the torch into the box.
+toy: You put the toy into the box.
+poison: You put the poison into the box.
+one point: You put the one point into the box.
+
+[The score has just gone up by 4 points.]
+
+
+  *** You have won ***
+
+In that game you scored 4 out of a possible 4, in 5 turns.
+
+Would you like to RESTART, RESTORE or QUIT? restart
+
+
+The testsuite is open for business!
+
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+Lit Room
+You are in a brightly lit room.
+
+You can see a box (which is closed), a poison, a one point, a toy and a torch
+here.
+
+> yes
+That is not a verb I recognize.
+
+> take point
+Taken.
+
+> open box
+You open the box, revealing nothing.
+
+> put point in box
+You put the one point into the box.
+
+[The score has just gone up by 1 point.]
+
+> take poison
+Taken.
+
+> eat poison
+AAAargh!
+
+
+  *** You have died ***
+
+In that game you scored 1 out of a possible 4, in 5 turns.
+
+Would you like to RESTART, RESTORE or QUIT? quit

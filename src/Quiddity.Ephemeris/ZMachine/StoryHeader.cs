@@ -16,9 +16,11 @@ namespace Quiddity.Ephemeris.ZMachine;
 /// game during play and others by the interpreter, and a snapshot would
 /// go stale.
 ///
-/// Only Versions 5 and 8 are accepted, which settles every field whose
-/// meaning depends on the version: the layout of Flags 1, the scale of
-/// the file length, and the formula for packed addresses.
+/// Only Versions 3, 5 and 8 are accepted. The fields whose meaning
+/// depends on the version are the layout of Flags 1, which Version 3 has
+/// its own of, and the scale of the file length and of packed addresses.
+/// Fields from $1E on were added in Version 4 or later, so a Version 3
+/// story need not mean anything by them.
 ///
 /// Fields the table marks "Con" are meaningful only by convention and an
 /// interpreter need not act on them. They are exposed here anyway, since
@@ -72,7 +74,7 @@ public sealed class StoryHeader
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// The story file is a genuine Z-machine file of a version other than
-    /// 5 or 8, which this interpreter does not play.
+    /// 3, 5 or 8, which this interpreter does not play.
     /// </exception>
     public StoryHeader(ZMemory memory)
     {
@@ -88,12 +90,12 @@ public sealed class StoryHeader
                 $"Byte $00 holds the version number, which must be 1 to 8, but it is {version}.");
         }
 
-        // Inform 7 makes Versions 5 and 8 only, and those are the two
-        // this interpreter plays.
-        if (version is not (5 or 8))
+        // Inform 7 makes Versions 5 and 8, and Inform 6 Version 3 as
+        // well, and those are the three this interpreter plays.
+        if (version is not (3 or 5 or 8))
         {
             throw new NotSupportedException(
-                $"This story file is for Z-machine Version {version}, and Ephemeris plays Versions 5 and 8 only.");
+                $"This story file is for Z-machine Version {version}, and Ephemeris plays Versions 3, 5 and 8 only.");
         }
 
         // [zm 1.1] Dynamic memory runs from 0 up to the byte before the
@@ -143,6 +145,19 @@ public sealed class StoryHeader
         get => (Flags1)_memory.ReadByte(Flags1Offset);
         set => _memory.WriteByte(Flags1Offset, (byte)value);
     }
+
+    /// <summary>
+    /// Flags 1 as laid out for Version 3: [zm 11.1.4] the same byte as
+    /// <see cref="Flags1"/>, with other meanings.
+    /// </summary>
+    public Flags1Versions1To3 Flags1Versions1To3
+    {
+        get => (Flags1Versions1To3)_memory.ReadByte(Flags1Offset);
+        set => _memory.WriteByte(Flags1Offset, (byte)value);
+    }
+
+    /// <summary>True for a Version 3 story.</summary>
+    public bool IsVersion3 => Version == ZMachineVersion.V3;
 
     /// <summary>The release number. Conventional.</summary>
     public ushort Release => _memory.ReadWord(ReleaseOffset);
@@ -219,10 +234,19 @@ public sealed class StoryHeader
     /// </summary>
     /// <remarks>
     /// [zm 11.1.6] The header word holds the length divided by a constant
-    /// so that it fits in 16 bits: 4 for Version 5 and 8 for Version 8.
-    /// This property multiplies it back out.
+    /// so that it fits in 16 bits: 2 for Version 3, 4 for Version 5 and 8
+    /// for Version 8. This property multiplies it back out.
     /// </remarks>
-    public int FileLength => _memory.ReadWord(FileLengthOffset) * (Version == ZMachineVersion.V8 ? 8 : 4);
+    public int FileLength => _memory.ReadWord(FileLengthOffset) * Scale;
+
+    // [zm 1.2.3] [zm 11.1.6] The factor for packed addresses and the file
+    // length alike.
+    private int Scale => Version switch
+    {
+        ZMachineVersion.V3 => 2,
+        ZMachineVersion.V8 => 8,
+        _ => 4,
+    };
 
     /// <summary>
     /// The checksum recorded in the header. Compare it against
@@ -576,15 +600,16 @@ public sealed class StoryHeader
     /// </summary>
     /// <remarks>
     /// [zm 1.2.3] A packed address is scaled so that a routine anywhere in
-    /// a large file can be named in 16 bits: quadrupled in Version 5, and
-    /// multiplied by 8 in Version 8. Routines and strings unpack alike in
-    /// both, unlike Versions 6 and 7, where each has an offset of its own.
+    /// a large file can be named in 16 bits: doubled in Version 3,
+    /// quadrupled in Version 5, and multiplied by 8 in Version 8. Routines
+    /// and strings unpack alike in all three, unlike Versions 6 and 7,
+    /// where each has an offset of its own.
     /// </remarks>
-    public int UnpackRoutineAddress(ushort packed) => Version == ZMachineVersion.V8 ? packed * 8 : packed * 4;
+    public int UnpackRoutineAddress(ushort packed) => packed * Scale;
 
     /// <summary>
     /// Converts a packed string address into a byte address. See
     /// <see cref="UnpackRoutineAddress"/> for the formula.
     /// </summary>
-    public int UnpackStringAddress(ushort packed) => Version == ZMachineVersion.V8 ? packed * 8 : packed * 4;
+    public int UnpackStringAddress(ushort packed) => packed * Scale;
 }

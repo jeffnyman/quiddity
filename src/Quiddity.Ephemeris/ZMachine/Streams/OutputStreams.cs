@@ -274,6 +274,7 @@ public sealed class OutputStreams : IOutput
             return;
         }
 
+        (_transcript as ITranscriptInput)?.BeginInput();
         foreach (var code in text)
         {
             WriteToTranscript(code);

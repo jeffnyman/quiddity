@@ -1,0 +1,87 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 049819a6d5ded5cf69736884cf9fc52618b49fd72ec748ab52bfbe1fcea97f59
+--- play
+ Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+The testsuite is open for business!
+
+If you drop the ball in the dark room it will still be in scope.
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+Lit Room
+You are in a brightly lit room.
+
+You can see a light switch here.
+
+> Please enter a filename [story.scr]:  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+Samarkand is a city in south-eastern Uzbekistan.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 2
+Don't tell me you don't know.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 3
+The Long Count is the great Mayan cycle of time, which began in 3114 BC and will finish with the world's end in 2012 AD.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 3
+At the moment, even the simplest questions confuse you.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 3
+Are you sure you want to restart?  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 3
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 4
+You're not something you can switch.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 5
+You switch the light switch on.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 5
+You have so far scored 0 out of a possible 0, in 5 turns.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 5
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+> what is samarkand
+Samarkand is a city in south-eastern Uzbekistan.
+
+> what is a grue
+Don't tell me you don't know.
+
+> what is the long count
+The Long Count is the great Mayan cycle of time, which began in 3114 BC and will
+finish with the world's end in 2012 AD.
+
+> what is punyinform
+At the moment, even the simplest questions confuse you.
+
+> restart
+Are you sure you want to restart? no
+
+> restart me
+You're not something you can switch.
+
+> restart switch
+You switch the light switch on.
+
+> score
+You have so far scored 0 out of a possible 0, in 5 turns.
+
+> quit
+Are you sure you want to quit? yes
+

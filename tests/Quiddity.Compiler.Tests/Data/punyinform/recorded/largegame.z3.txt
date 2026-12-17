@@ -1,0 +1,50 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 f78f1d144e79b9af16cc361ebc8d4caf197074626f58d0e813798c7146dd1f0a
+--- play
+ Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 0
+And so the story begins...
+
+
+Large Game
+A game where packed routine and string addresses are > $8000.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+Library
+You are in a library. Here be books and stuff. Exit is southeast.
+
+You can see a candle (providing light) and a box (which is closed) here.
+
+> Please enter a filename [story.scr]:  Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 0
+Start of a transcript of
+
+Large Game
+A game where packed routine and string addresses are > $8000.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 1
+candle: Taken.
+
+>  Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 2
+candle: Dropped.
+
+>  Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 2
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Large Game
+A game where packed routine and string addresses are > $8000.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> get all
+candle: Taken.
+
+> drop all
+candle: Dropped.
+
+> quit
+Are you sure you want to quit? yes
+

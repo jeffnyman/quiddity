@@ -9,7 +9,7 @@ using Quiddity.Ephemeris.ZMachine.Text;
 namespace Quiddity.Ephemeris.ZMachine.Screen;
 
 /// <summary>
-/// The screen model of section 8 for Versions 5 and 8: two windows,
+/// The screen model of section 8 for Versions 3, 5 and 8: two windows,
 /// their cursors, the text style, colors, and font in force, buffered
 /// printing, and the [MORE] pause.
 /// </summary>
@@ -114,9 +114,22 @@ public sealed class ScreenModel : IOutput
     public int LowerColumn => _lowerColumn + _word.Count;
 
     /// <summary>
-    /// The most lines the upper window can have: the whole screen.
+    /// The most lines the upper window can have: the whole screen, or
+    /// in Version 3 the whole screen below the status line.
     /// </summary>
-    public int MaxUpperLines => Height;
+    public int MaxUpperLines => Math.Max(Height - StatusLineRows, 0);
+
+    /// <summary>
+    /// [zm 8.6.1.1] The rows above the upper window that the status line
+    /// takes: 1 in Version 3, and none in later versions.
+    /// </summary>
+    public int StatusLineRows => _header.IsVersion3 ? 1 : 0;
+
+    /// <summary>
+    /// What the game last asked the status line to show, or null before
+    /// it has asked or in a version that has none.
+    /// </summary>
+    public StatusLine? Status { get; private set; }
 
     /// <summary>
     /// The attributes text is printed in right now: the game's style,
@@ -173,6 +186,7 @@ public sealed class ScreenModel : IOutput
         Font = TextAttributes.NormalFont;
         IsBuffering = true;
         _pagingSuppressed = false;
+        Status = null;
         _screen.ScreenReset();
 
         EraseWindow(-1);
@@ -341,9 +355,27 @@ public sealed class ScreenModel : IOutput
             UpperWindow.CursorColumn = 1;
         }
 
+        // [zm 8.6.1.1.2] In Version 3 the upper window is cleared when
+        // it is given lines.
+        if (_header.IsVersion3 && lines > 0)
+        {
+            UpperWindow.Clear(BlankAttributes);
+        }
+
         _screen.WindowSplit(lines);
         _upperChanged = true;
         Sync();
+    }
+
+    /// <summary>
+    /// [zm 8.2] Shows the Version 3 status line, [zm 8.2.4] as
+    /// show_status asks and before every read.
+    /// </summary>
+    public void ShowStatusLine(StatusLine status)
+    {
+        FlushWord();
+        Status = status;
+        _screen.StatusLineShown(status);
     }
 
     /// <summary>

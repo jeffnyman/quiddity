@@ -1,0 +1,209 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 1fc4dd5aa7a022167278f19ebec8ad516d6b6294496f4fe6837622d0392a9fb5
+--- play
+ The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 DR
+
+The Library
+You are in a library.
+
+You can see a apple, a red key, a blue key, a door, George and a child here.
+
+> Please enter a filename [story.scr]:  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 DR
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+Come again?
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+You can hardly repeat that.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 1
+apple: Taken.
+red key: Taken.
+blue key: Taken.
+child: Taken.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 2
+child: Dropped.
+blue key: Dropped.
+red key: Dropped.
+apple: Dropped.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 3
+Taken.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 4
+before: George/13 nothing/0
+I don't suppose George would care for that.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 5
+George orders: nothing/0 nothing/0
+orders look
+George life: nothing/0 nothing/0
+George has better things to do.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 6
+before: George/13 <number>/1
+ask
+George life: George/13 <number>/1
+Life Ask
+There is no reply.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 7
+George orders: George/13 <number>/1
+orders askto 4 2
+before: George/13 George/13
+George life: George/13 George/13
+Life
+Life Answer
+There is no reply.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 8
+(first taking the apple)
+That's plainly inedible.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 9
+That's plainly inedible.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 10
+before: George/13 nothing/0
+I don't suppose George would care for that.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 10
+Do you mean the red key or the blue key?
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 11
+(first taking the red key)
+The red key doesn't seem to fit the lock.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 12
+red key: Dropped.
+apple: Dropped.
+child: Dropped.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 13
+Taken.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 14
+You unlock the door.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 15
+George orders: nothing/0 nothing/0
+orders look
+George life: nothing/0 nothing/0
+George has better things to do.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 16
+Child orders: nothing/0 nothing/0
+life: nothing/0 nothing/0
+The child has better things to do.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 16
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 DR
+
+> 
+Come again?
+
+> again
+You can hardly repeat that.
+
+> take all
+apple: Taken.
+red key: Taken.
+blue key: Taken.
+child: Taken.
+
+> drop all
+child: Dropped.
+blue key: Dropped.
+red key: Dropped.
+apple: Dropped.
+
+> take child
+Taken.
+
+> take george
+before: George/13 nothing/0
+I don't suppose George would care for that.
+
+> ask george to look
+George orders: nothing/0 nothing/0
+orders look
+George life: nothing/0 nothing/0
+George has better things to do.
+
+> ask george about me
+before: George/13 <number>/1
+ask
+George life: George/13 <number>/1
+Life Ask
+There is no reply.
+
+> ask george to do something
+George orders: George/13 <number>/1
+orders askto 4 2
+before: George/13 George/13
+George life: George/13 George/13
+Life
+Life Answer
+There is no reply.
+
+> eat apple
+(first taking the apple)
+That's plainly inedible.
+
+> eat apple
+That's plainly inedible.
+
+> eat george
+before: George/13 nothing/0
+I don't suppose George would care for that.
+
+> unlock door with key
+Do you mean the red key or the blue key?
+
+> red
+(first taking the red key)
+The red key doesn't seem to fit the lock.
+
+> drop all
+red key: Dropped.
+apple: Dropped.
+child: Dropped.
+
+> take blue key
+Taken.
+
+> unlock door with key
+You unlock the door.
+
+> george, look
+George orders: nothing/0 nothing/0
+orders look
+George life: nothing/0 nothing/0
+George has better things to do.
+
+> child, look
+Child orders: nothing/0 nothing/0
+life: nothing/0 nothing/0
+The child has better things to do.
+
+> quit
+Are you sure you want to quit? yes
+

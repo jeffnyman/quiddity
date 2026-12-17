@@ -1,0 +1,442 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 b84f39be83510bf55659922136252bbb6691a84d3d5e6b2f372cbf8658eba077
+--- play
+ The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 0
+Indistinguishable item are listed together in this demo. Things to try:
+INVENTORY TALL
+INVENTORY WIDE
+GET COIN
+EXAMINE DARTS
+
+
+
+Indistinguishable
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall.
+
+You can also see a silver coin, a table (on which are a gold coin, a dart and two silver coins), a two kilogram kettlebell, a five kilogram kettlebell, a ten kilogram kettlebell, a box (which contains a gold coin), two darts and three gold coins here.
+
+> Please enter a filename [story.scr]:  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 0
+Start of a transcript of
+
+Indistinguishable
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 1
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall.
+
+You can also see a silver coin, a table (on which are a gold coin, a dart and two silver coins), a two kilogram kettlebell, a five kilogram kettlebell, a ten kilogram kettlebell, a box (which contains a gold coin), two darts and three gold coins here.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 2
+You're not holding any.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 3
+Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 4
+Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 5
+five kilogram kettlebell: Dropped.
+dart: Dropped.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 6
+gold coin: Taken.
+gold coin: Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 7
+You're carrying two gold coins.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 8
+gold coin: Dropped.
+gold coin: Dropped.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 9
+gold coin: Taken.
+gold coin: Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 10
+You're carrying two gold coins.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 11
+gold coin: Dropped.
+gold coin: Dropped.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 12
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall.
+
+You can also see a five kilogram kettlebell, a silver coin, a table (on which are a dart and two silver coins), a two kilogram kettlebell, a ten kilogram kettlebell, a box (which is open but empty), five gold coins and two darts here.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 12
+Do you mean the silver coin or the gold coin?
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 13
+The silver coins look all alike.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 13
+Do you mean the silver coin or the gold coin?
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 14
+The gold coins look all alike.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 15
+Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 16
+silver coin: Taken.
+silver coin: Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 17
+Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 18
+gold coin: Taken.
+gold coin: Taken.
+gold coin: Taken.
+gold coin: Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 19
+The darts look all alike.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 20
+The darts look all alike.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 21
+The darts are solid - no hidden compartments.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 22
+The darts are solid - no hidden compartments.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 23
+dart: Taken.
+dart: Taken.
+dart: Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 24
+You hit the board, yay!
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 25
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall, with a dart protruding from it.
+
+You can also see a five kilogram kettlebell, a table, a two kilogram kettlebell, a ten kilogram kettlebell and a box (which is open but empty) here.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 26
+You hit the board, yay!
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 27
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall, with two darts protruding from it.
+
+You can also see a five kilogram kettlebell, a table, a two kilogram kettlebell, a ten kilogram kettlebell and a box (which is open but empty) here.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 28
+You hit the board, yay!
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 29
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall, with three darts protruding from it.
+
+You can also see a five kilogram kettlebell, a table, a two kilogram kettlebell, a ten kilogram kettlebell and a box (which is open but empty) here.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 30
+dart: Taken.
+dart: Taken.
+dart: Taken.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 31
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall.
+
+You can also see a five kilogram kettlebell, a table, a two kilogram kettlebell, a ten kilogram kettlebell and a box (which is open but empty) here.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 32
+dart: You put the dart into the box.
+dart: You put the dart into the box.
+dart: You put the dart into the box.
+gold coin: You put the gold coin into the box.
+gold coin: You put the gold coin into the box.
+gold coin: You put the gold coin into the box.
+gold coin: You put the gold coin into the box.
+gold coin: You put the gold coin into the box.
+silver coin: You put the silver coin into the box.
+silver coin: You put the silver coin into the box.
+silver coin: You put the silver coin into the box.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 33
+You close the box.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 33
+You can't see any such thing.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 33
+You can't see any such thing.
+
+>  The Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Score: 0        Moves: 33
+You can't see any such thing.
+
+>  Button Room Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Score: 0        Moves: 34
+Button Room Pub
+You are in the button room.
+
+You can see a button here.
+
+>  Button Room Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Score: 0        Moves: 35
+Something happens here.
+
+>  Button Room Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Score: 0        Moves: 36
+Something happens here.
+
+>  Button Room Pub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Score: 0        Moves: 37
+Something happens here.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 38
+Note Room
+You are in the button room.
+
+You can see a step one and a step two here.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 39
+There is nothing special about the step one.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 40
+There is nothing special about the step two.
+
+>  Note Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Score: 0        Moves: 40
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Indistinguishable
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> look
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall.
+
+You can also see a silver coin, a table (on which are a gold coin, a dart and
+two silver coins), a two kilogram kettlebell, a five kilogram kettlebell, a ten
+kilogram kettlebell, a box (which contains a gold coin), two darts and three
+gold coins here.
+
+> drop two darts
+You're not holding any.
+
+> take a dart
+Taken.
+
+> take 5 kg bell
+Taken.
+
+> drop all
+five kilogram kettlebell: Dropped.
+dart: Dropped.
+
+> take two gold
+gold coin: Taken.
+gold coin: Taken.
+
+> i
+You're carrying two gold coins.
+
+> drop all
+gold coin: Dropped.
+gold coin: Dropped.
+
+> take two coins
+gold coin: Taken.
+gold coin: Taken.
+
+> i
+You're carrying two gold coins.
+
+> drop all
+gold coin: Dropped.
+gold coin: Dropped.
+
+> look
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall.
+
+You can also see a five kilogram kettlebell, a silver coin, a table (on which
+are a dart and two silver coins), a two kilogram kettlebell, a ten kilogram
+kettlebell, a box (which is open but empty), five gold coins and two darts here.
+
+> x coin
+Do you mean the silver coin or the gold coin?
+
+> silver
+The silver coins look all alike.
+
+> x coins
+Do you mean the silver coin or the gold coin?
+
+> gold
+The gold coins look all alike.
+
+> take silver
+Taken.
+
+> take silver coins
+silver coin: Taken.
+silver coin: Taken.
+
+> take gold coin
+Taken.
+
+> take coins
+gold coin: Taken.
+gold coin: Taken.
+gold coin: Taken.
+gold coin: Taken.
+
+> x dart
+The darts look all alike.
+
+> x darts
+The darts look all alike.
+
+> search dart
+The darts are solid - no hidden compartments.
+
+> search darts
+The darts are solid - no hidden compartments.
+
+> get darts
+dart: Taken.
+dart: Taken.
+dart: Taken.
+
+> throw dart at board
+You hit the board, yay!
+
+> look
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall, with a dart protruding from it.
+
+You can also see a five kilogram kettlebell, a table, a two kilogram kettlebell,
+a ten kilogram kettlebell and a box (which is open but empty) here.
+
+> throw dart at board
+You hit the board, yay!
+
+> look
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall, with two darts protruding from it.
+
+You can also see a five kilogram kettlebell, a table, a two kilogram kettlebell,
+a ten kilogram kettlebell and a box (which is open but empty) here.
+
+> throw dart at board
+You hit the board, yay!
+
+> look
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall, with three darts protruding from it.
+
+You can also see a five kilogram kettlebell, a table, a two kilogram kettlebell,
+a ten kilogram kettlebell and a box (which is open but empty) here.
+
+> take all darts
+dart: Taken.
+dart: Taken.
+dart: Taken.
+
+> look
+The Pub
+You are in a pub.
+
+A cool dartboard hangs on the wall.
+
+You can also see a five kilogram kettlebell, a table, a two kilogram kettlebell,
+a ten kilogram kettlebell and a box (which is open but empty) here.
+
+> put all in box
+dart: You put the dart into the box.
+dart: You put the dart into the box.
+dart: You put the dart into the box.
+gold coin: You put the gold coin into the box.
+gold coin: You put the gold coin into the box.
+gold coin: You put the gold coin into the box.
+gold coin: You put the gold coin into the box.
+gold coin: You put the gold coin into the box.
+silver coin: You put the silver coin into the box.
+silver coin: You put the silver coin into the box.
+silver coin: You put the silver coin into the box.
+
+> close box
+You close the box.
+
+> drop 5 coin
+You can't see any such thing.
+
+> get 5 coin
+You can't see any such thing.
+
+> get coin
+You can't see any such thing.
+
+> s
+Button Room Pub
+You are in the button room.
+
+You can see a button here.
+
+> push 2
+Something happens here. 
+
+> push two
+Something happens here. 
+
+> push second button
+Something happens here. 
+
+> s
+Note Room
+You are in the button room.
+
+You can see a step one and a step two here.
+
+> x 1
+There is nothing special about the step one.
+
+> x 2
+There is nothing special about the step two.
+
+> quit
+Are you sure you want to quit? yes
+

@@ -303,9 +303,10 @@ public sealed class PlaySessionTests
     {
         Assert.Throws<InvalidDataException>(() => PlaySession.Open(new byte[100]));
         Assert.Throws<InvalidDataException>(() => PlaySession.Open("FORM\0\0\0\u0004IFRS"u8.ToArray()));
-        var z3 = (byte[])LabBuild.Value.StoryFile!.Clone();
-        z3[0] = 3;
-        Assert.Throws<NotSupportedException>(() => PlaySession.Open(z3));
+        // Versions 3, 5 and 8 play; others are refused
+        var z4 = (byte[])LabBuild.Value.StoryFile!.Clone();
+        z4[0] = 4;
+        Assert.Throws<NotSupportedException>(() => PlaySession.Open(z4));
     }
 
     [Fact]

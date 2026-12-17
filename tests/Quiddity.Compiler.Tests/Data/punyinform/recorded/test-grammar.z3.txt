@@ -1,0 +1,47 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 6df529480f1d35ff43c6ecae8beeb7fc27f394fd0fd7a0a2fadc5b4ec5dafece
+--- play
+ Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+Room
+You are in a room.
+
+You can see a apple here.
+
+> Please enter a filename [story.scr]:  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 1
+You can't open that.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 1
+I don't understand that sentence.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 1
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+> open apple
+You can't open that.
+
+> close apple
+I don't understand that sentence.
+
+> quit
+Are you sure you want to quit? yes
+

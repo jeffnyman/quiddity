@@ -1,0 +1,52 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 fb892cd02a18762c305e6d13826355317e33dcb32000e919c81ffa1a4f5eb90e
+--- play
+ Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Try "porter shirt"
+
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+Lit Room
+You are in a brightly lit room.
+
+You can see a shirt and a rock here.
+
+> Please enter a filename [story.scr]:  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+(first taking the shirt)
+You are now wearing the shirt.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 2
+Taken.
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 2
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+> porter shirt
+(first taking the shirt)
+You are now wearing the shirt.
+
+> porter rock
+Taken.
+
+> quit
+Are you sure you want to quit? yes
+

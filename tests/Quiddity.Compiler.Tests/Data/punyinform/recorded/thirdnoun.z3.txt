@@ -1,0 +1,44 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 bd1a26c67f7e4ed347edcb9be39833a53bec07b0f1e483df26b78f4b92ce5bb0
+--- play
+ Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+The testsuite is open for business!
+
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+Lit Room
+You are in a brightly lit room.
+
+You can see a battery, a mounting and a toolbox here.
+
+> Please enter a filename [story.scr]:  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+installing with the toolbox
+
+>  Lit Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 1
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+> install battery on mounting with toolbox
+installing with the toolbox
+
+> quit
+Are you sure you want to quit? yes
+

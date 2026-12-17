@@ -11,8 +11,8 @@ namespace Quiddity.Ephemeris.ZMachine.Text;
 /// </summary>
 /// <remarks>
 /// [zm 3.7] Encoding for the dictionary is not the reverse of printing.
-/// Abbreviations are never used, the result is exactly 9 Z-characters
-/// from Version 4 (it was 6 before), anything longer is cut off even
+/// Abbreviations are never used, the result is exactly 6 Z-characters in
+/// Version 3 and 9 from Version 4, anything longer is cut off even
 /// in the middle of a multi-Z-character construction, and the padding
 /// character must be 5. The editor's note on [zm 3.7.1] makes the stakes
 /// clear: an encoder that is wrong here does not print anything odd, it
@@ -28,11 +28,12 @@ public sealed class ZTextEncoder
 {
     private readonly AlphabetTable _alphabets;
 
-    public ZTextEncoder(AlphabetTable alphabets)
+    public ZTextEncoder(AlphabetTable alphabets, ZMachineVersion version = ZMachineVersion.V5)
     {
         ArgumentNullException.ThrowIfNull(alphabets);
 
         _alphabets = alphabets;
+        ZCharacterCount = version == ZMachineVersion.V3 ? 6 : 9;
     }
 
     /// <summary>
@@ -43,19 +44,20 @@ public sealed class ZTextEncoder
     {
         ArgumentNullException.ThrowIfNull(header);
 
-        return new ZTextEncoder(AlphabetTable.ForStory(header, memory));
+        return new ZTextEncoder(AlphabetTable.ForStory(header, memory), header.Version);
     }
 
     /// <summary>
-    /// [zm 3.7] The fixed number of Z-characters in an encoded word: 9
-    /// from Version 4.
+    /// [zm 3.7] The fixed number of Z-characters in an encoded word: 6 in
+    /// Version 3, 9 from Version 4.
     /// </summary>
-    public const int ZCharacterCount = 9;
+    public int ZCharacterCount { get; }
 
     /// <summary>
-    /// [zm 13.4] The encoded word's size in bytes: 6 from Version 4.
+    /// [zm 13.3] and [zm 13.4] The encoded word's size in bytes: 4 in
+    /// Version 3, 6 from Version 4.
     /// </summary>
-    public const int EncodedLength = ZCharacterCount / 3 * 2;
+    public int EncodedLength => ZCharacterCount / 3 * 2;
 
     /// <summary>
     /// Encodes ASCII text. Anything outside ASCII has no single ZSCII
@@ -180,7 +182,7 @@ public sealed class ZTextEncoder
 
     // [zm 3.2] Three Z-characters to a word, most significant first, and
     // the top bit set on the last word.
-    private static byte[] Pack(List<int> zCharacters)
+    private byte[] Pack(List<int> zCharacters)
     {
         var bytes = new byte[EncodedLength];
 

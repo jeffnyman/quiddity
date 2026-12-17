@@ -50,7 +50,7 @@ public sealed class TerminalOptions
 }
 
 /// <summary>
-/// Plays a Version 5 or 8 story file as a terminal program, reproducing the observed output
+/// Plays a Version 3, 5 or 8 story file as a terminal program, reproducing the observed output
 /// of the dumb-frotz interpreter that upstream's tests play Z-machine stories with:
 /// commands from standard input, the screen as text on standard output.
 /// </summary>
@@ -92,7 +92,8 @@ public static class TerminalRunner
         var resolve = options.ResolveFile ?? (name => Path.Combine(directory, name));
 
         var output = new TerminalOutput(stdout, stderr);
-        var screen = new TerminalScreen(output, options.Width, options.Height, options.LineNumbers);
+        var version3 = story.Length > 0 && story[0] == 3;
+        var screen = new TerminalScreen(output, options.Width, options.Height, options.LineNumbers, version3);
         var keyboard = new TerminalKeyboard(stdin, screen, output, options.LineNumbers);
         var files = new TerminalFiles(screen, keyboard, output, resolve);
         var random = options.Seed is { } seed ? new TerminalRandom(clock, seed) : new TerminalRandom(clock);
@@ -102,6 +103,13 @@ public static class TerminalRunner
             if (options.LineNumbers)
             {
                 output.Write("Line numbering ON\n");
+            }
+
+            // In Version 3 a story with bit 0 of Flags 1 set is refused, as the test
+            // interpreter refuses it.
+            if (version3 && story.Length > 1 && (story[1] & 1) != 0)
+            {
+                throw new TerminalFatalException("Byte swapped story file");
             }
 
             var memory = (byte[])story.Clone();
@@ -118,6 +126,7 @@ public static class TerminalRunner
                 UndoLevels = options.UndoLevels ?? UndoHistory.MaxStates,
                 ChecksInputBuffers = false,
                 PrintsObjectZeroUnchecked = true,
+                NamesUnnamedObjects = true,
                 TranscriptFromStoryFile = false,
             });
 
@@ -155,9 +164,20 @@ public static class TerminalRunner
         }
     }
 
-    // The header fields the story is told, written over the interpreter's own.
+    // The header fields the story is told, written over the interpreter's own. In Version
+    // 3 only Flags 1 and 2 and the standard's revision; the fields that came later are left
+    // as the story has them.
     private static void Describe(StoryHeader header, byte[] original, int width, int height)
     {
+        if (header.IsVersion3)
+        {
+            header.Flags1Versions1To3 = (Flags1Versions1To3)(original[1] | 0x20);
+            header.Flags2 = (Flags2)((ushort)header.Flags2 & 0xFFE7);
+            header.StandardRevisionMajor = 1;
+            header.StandardRevisionMinor = 0;
+            return;
+        }
+
         header.Flags1 = (Flags1)(original[1] | 0x80);
         header.Flags2 = (Flags2)((ushort)header.Flags2 & 0xFE57);
         header.ScreenHeightLines = (byte)Math.Min(height, 255);

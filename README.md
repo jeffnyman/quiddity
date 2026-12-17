@@ -23,7 +23,7 @@ The name has a second life in Clive Barker's fiction, which is where Quiddity's 
 - **The VS Code extension.** [Quiddity for Visual Studio Code](editors/vscode) gives you Inform 7 and Inform 6 in VS Code: problems as you write, building and releasing, the manuals and the Index, playing and testing, and the Skein.
 - **The language server.** `quiddity-lsp` gives any editor that speaks the Language Server Protocol the compiler's problems, an outline, go to definition, hover, and completion, and Inform 6's errors, definitions, hover and completion for Inform 6 programs. The VS Code extension uses it, and it works in editors like Neovim too.
 - **The library.** The [Quiddity](https://www.nuget.org/packages/Quiddity) NuGet package runs all of this from .NET code, without starting a process.
-- **Ephemeris, the interpreter.** It plays Glulx and Z-machine (versions 5 and 8) stories, and it's what Cosm, the extension, and the library play stories with.
+- **Ephemeris, the interpreter.** It plays Glulx and Z-machine stories (versions 3, 5 and 8, so Inform 6's version 3 stories, PunyInform's favorite, play too), and it's what Cosm, the extension, and the library play stories with.
 - **The Inform 6 libraries.** The [Inform 6 Library](https://gitlab.com/DavidGriffith/inform6lib) and [PunyInform](https://github.com/johanberntsson/PunyInform) come with Quiddity, unmodified, so an Inform 6 program that includes either one just works, in Cosm, the extension and the library alike. A weekly job brings in each new release.
 
 [USING.md](USING.md) shows how to use each of these, and [STATUS.md](STATUS.md) says where the project stands and how it's tested.

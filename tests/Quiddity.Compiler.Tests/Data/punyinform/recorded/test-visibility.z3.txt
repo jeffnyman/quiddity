@@ -1,0 +1,103 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 5a3a4caed3563bcbeb5e1a5e17996bf9813db3f3d7065d68145ef4bfdb310990
+--- play
+ Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+My games expect "thedark.initial" to be called whenever the player moves from a LIGHT to DARK location. However I've found an edge case where this doesn't work. It's unclear whether it's a bug or I'm not understanding how PunyInform works.
+
+In this game there are two rooms, both DARK. We create LIGHT in the first room, drop the light source then move to the second room which is DARK. In this case "thedark.initial" does NOT fire. Moving back to the first room and then to the second room again causes the code to fire correctly.
+
+I've added a line to "puny.h" to print out the variables which are causing the failure. See also the four commented out lines in the AFTER routine where I've experimented with ways of working round the problem. None of these feel like a sensible solution.
+
+Steps to recreate in game:
+
+TURN TORCH ON
+DROP TORCH
+N (note that _old_vc == Darkness, which I think is wrong, OnEnterDarkness NOT fired)
+S
+N (note that OnEnterDarkess fired this time and _old_vc seems correct)
+
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+
+*** OnEnterDarkness *** called.
+Darkness
+It is pitch dark here!
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Come again?
+
+> Please enter a filename [story.scr]:  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 0
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 1
+You switch the torch on.
+
+The Library
+You are in a library.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 2
+Dropped.
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 3
+*** OnEnterDarkness *** called.
+Darkness
+It is pitch dark here!
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 4
+The Library
+
+You can see a torch (providing light) here.
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 5
+*** OnEnterDarkness *** called.
+Darkness
+It is pitch dark here!
+
+>  Darkness                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Score: 0        Moves: 5
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> turn torch on
+You switch the torch on.
+
+The Library
+You are in a library.
+
+> drop torch
+Dropped.
+
+> n
+
+*** OnEnterDarkness *** called.
+Darkness
+It is pitch dark here!
+
+> s
+The Library
+
+You can see a torch (providing light) here.
+
+> n
+
+*** OnEnterDarkness *** called.
+Darkness
+It is pitch dark here!
+
+> quit
+Are you sure you want to quit? yes
+

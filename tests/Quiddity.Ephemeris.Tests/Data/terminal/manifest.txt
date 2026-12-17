@@ -56,3 +56,17 @@ upperfeed -h 8 -R ln
 # header.z8 with Flags 1 = $FF, Flags 2 = $FFFF and the serial number 261206 (the day it was
 # recorded, since its story was compiled without the fixed time) patched in.
 header_patched
+bottomecho -h 4 -R ln
+v3_status
+v3_status_w80 -w 80
+v3_narrow -w 40
+v3_time
+v3_time_w40 -w 40
+v3_upper -h 10 -R ln
+v3_input
+v3_echo -h 6 -R ln
+v3_header
+v3_save
+v3_restart
+v3_dumps -h 6
+v3_noloc

@@ -1,0 +1,14 @@
+! Version 3: the short status line of a narrow screen (run with -w 40).
+Global location = Hall;
+Global score = 5;
+Global turns = 3;
+Array buf -> 30;
+Array parse -> 30;
+Object Hall "Great Hall";
+Object Mid "A Middling Name";
+[ R; buf->0 = 20; parse->0 = 5; read buf parse; ];
+[ Main;
+  print "One.^"; R();
+  score = -123; turns = 32767; print "Two.^"; R();
+  location = Mid; score = 1000; turns = -32768; print "Three.^"; R();
+];

@@ -54,6 +54,7 @@ public sealed class Inform6LibraryTests
     [InlineData(Inform6Library.Standard, new string[0])]
     [InlineData(Inform6Library.Standard, new[] { "-G" })]
     [InlineData(Inform6Library.PunyInform, new string[0])]
+    [InlineData(Inform6Library.PunyInform, new[] { "-v3" })]
     public async Task NewProgramsPlay(Inform6Library library, string[] arguments)
     {
         var folder = Directory.CreateTempSubdirectory("quiddity-i6lib-");
@@ -69,6 +70,38 @@ public sealed class Inform6LibraryTests
             Assert.Contains("An Interactive Fiction by Jeff Nyman", opening, StringComparison.Ordinal);
             Assert.Contains("Starting Room", opening, StringComparison.Ordinal);
             Assert.Contains("An empty room.", turns[1].Pause.MainWindowText(), StringComparison.Ordinal);
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    [Fact]
+    public async Task Version3StoriesShowAStatusLine()
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-i6lib-");
+        try
+        {
+            var main = Path.Combine(folder.FullName, "lantern.inf");
+            File.WriteAllText(main, Inform6Libraries.NewProgram("Lantern", "Jeff Nyman", Inform6Library.PunyInform));
+            var built = Context().BuildInform6(main, ["-v3"]);
+            Assert.True(built.Succeeded, built.Output);
+            using var session = PlaySession.Open(built.StoryFile!, new PlayOptions { WorkingDirectory = folder.FullName, Width = 80 });
+            var turns = await session.PlayCommandsAsync(["look"]);
+
+            // The status line is the grid window's first row, the whole width in reverse video,
+            // and it is shown again before each command is read
+            foreach (var turn in turns)
+            {
+                var status = turn.Pause.Events.OfType<GridTextWritten>().Last(g => g.Y == 0);
+                Assert.Equal(" Starting Room".PadRight(50) + "Score: 0        Moves: " + (turn == turns[0] ? "0" : "1"), status.Text.TrimEnd());
+                Assert.Equal(80, status.Text.Length);
+                Assert.True(status.Style.Reverse);
+            }
+
+            var arranged = turns[0].Pause.Events.OfType<WindowsArranged>().Last();
+            Assert.Equal(1, arranged.Root!.First!.Height);
         }
         finally
         {

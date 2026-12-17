@@ -1,0 +1,132 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 e34c1a671beae1f89c3c292304f9020d4a571de6524c9f3f5af1ab2857262dbd
+--- play
+   Park                                                                                                                                                                                                        Score: 0      Moves: 0
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+  Park
+  You are in a park. There is a wooden bench and a stone bench here. You can go south.
+  
+  You can see a blue coat, a coffre noir (which is closed) and a coffre blanc (which is closed) here.
+  
+> > Please enter a filename [story.scr]:    Park                                                                                                                                                                                                        Score: 0      Moves: 0
+  Start of a transcript of
+  
+  Parser test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 0
+  Do you mean the coffre noir or the coffre blanc?
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 1
+  You open the coffre blanc, revealing nothing.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 2
+  Park
+  You are in a park. There is a wooden bench and a stone bench here. You can go south.
+  
+  You can see a blue coat, a coffre noir (which is closed) and a coffre blanc (which is open but empty) here.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 3
+  You're carrying a red coat.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 4
+  Dropped.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 4
+  Do you mean the wooden bench or the stone bench?
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 5
+  a stone bench
+  
+> >    Room                                                                                                                                                                                                        Score: 0      Moves: 6
+  Room
+  You are in a room. There is a wooden bench here and a park to the north.
+  
+  You can see a stone bench here.
+  
+> >    Room                                                                                                                                                                                                        Score: 0      Moves: 7
+  a stone bench
+  
+> >    Room                                                                                                                                                                                                        Score: 0      Moves: 8
+  a wooden bench
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 9
+  Park
+  
+  You can see a red coat, a blue coat, a coffre noir (which is closed) and a coffre blanc (which is open but empty) here.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 9
+  Do you mean the wooden bench or the stone bench?
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 10
+  You enter the wooden bench.
+  
+> >    Park                                                                                                                                                                                                        Score: 0      Moves: 10
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+
+> open coffre
+Do you mean the coffre noir or the coffre blanc?
+
+> blanc
+You open the coffre blanc, revealing nothing.
+
+> look
+Park
+You are in a park. There is a wooden bench and a stone bench here. You can go
+south.
+
+You can see a blue coat, a coffre noir (which is closed) and a coffre blanc
+(which is open but empty) here.
+
+> i
+You're carrying a red coat.
+
+> drop coat
+Dropped.
+
+> x bench
+Do you mean the wooden bench or the stone bench?
+
+> stone
+a stone bench
+
+> s
+Room
+You are in a room. There is a wooden bench here and a park to the north.
+
+You can see a stone bench here.
+
+> x bench
+a stone bench
+
+> x wooden bench
+a wooden bench
+
+> n
+Park
+
+You can see a red coat, a blue coat, a coffre noir (which is closed) and a
+coffre blanc (which is open but empty) here.
+
+> sit on bench
+Do you mean the wooden bench or the stone bench?
+
+> wooden
+You enter the wooden bench.
+
+> quit
+Are you sure you want to quit? yes
+

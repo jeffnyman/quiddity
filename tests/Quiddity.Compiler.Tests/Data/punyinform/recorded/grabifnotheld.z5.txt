@@ -1,0 +1,249 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 8aa1aa7e38b0911ff1b402260f89b2b2cc20cc77dcefec17ad6cb91d68528a0c
+--- play
+   Lit Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  _GrabIfNotHeld test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+  Lit Room
+  You are in a brightly lit room.
+  
+  You can see gizmo and box (which contains a dust) here.
+  
+> > Please enter a filename [story.scr]:    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 0
+  Start of a transcript of
+  
+  _GrabIfNotHeld test
+  A parser test suite for PunyInform.
+  Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 1
+  (first taking gizmo)
+  You can't unlock that.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 2
+  You're carrying gizmo.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 3
+  gizmo: Dropped.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 4
+  (first taking gizmo)
+  Futile.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 5
+  You're carrying gizmo.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 6
+  gizmo: Dropped.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 7
+  (first taking gizmo)
+  You put gizmo into box.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 8
+  You are empty handed.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 8
+  You are not carrying anything.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 9
+  Already there.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 10
+  You are empty handed.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 10
+  You are not carrying anything.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 11
+  (first taking gizmo)
+  You can't wear that.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 12
+  You're carrying gizmo.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 13
+  gizmo: Dropped.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 14
+  dust: Dropped.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 15
+  You are empty handed.
+  
+> >    Lit Room                                                                                                                                                                                                    Score: 0      Moves: 16
+  Lit Room
+  You are in a brightly lit room.
+  
+  You can see a dust, gizmo and box (which is empty) here.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 17
+  Another Room
+  You are in a brightly lit room.
+  
+  You can see a green book, a blue book and Sally here.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 18
+  Samarkand is a city in south-eastern Uzbekistan.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 18
+  At the moment, even the simplest questions confuse you.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 18
+  At the moment, even the simplest questions confuse you.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 18
+  At the moment, even the simplest questions confuse you.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 18
+  At the moment, even the simplest questions confuse you.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 19
+  Taken.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 19
+  At the moment, even the simplest questions confuse you.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 19
+  At the moment, even the simplest questions confuse you.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 20
+  (assuming to Sally)
+  Sally doesn't seem interested.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 21
+  Sally doesn't seem interested.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 22
+  Sally doesn't seem interested.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 22
+  You can only do that to something animate.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 22
+  I only understood you as far as "show green" but then you lost me.
+  
+> >    Another Room                                                                                                                                                                                                Score: 0      Moves: 22
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+_GrabIfNotHeld test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 SR
+
+> pry box with gizmo
+(first taking gizmo)
+You can't unlock that.
+
+> i
+You're carrying gizmo.
+
+> drop all
+gizmo: Dropped.
+
+> throw gizmo at box
+(first taking gizmo)
+Futile.
+
+> i
+You're carrying gizmo.
+
+> drop all
+gizmo: Dropped.
+
+> insert gizmo in box
+(first taking gizmo)
+You put gizmo into box.
+
+> i
+You are empty handed.
+
+> drop all
+You are not carrying anything.
+
+> transfer gizmo to box
+Already there.
+
+> i
+You are empty handed.
+
+> drop all
+You are not carrying anything.
+
+> put on gizmo
+(first taking gizmo)
+You can't wear that.
+
+> i
+You're carrying gizmo.
+
+> drop all
+gizmo: Dropped.
+
+> empty box
+dust: Dropped.
+
+> i
+You are empty handed.
+
+> look
+Lit Room
+You are in a brightly lit room.
+
+You can see a dust, gizmo and box (which is empty) here.
+
+> s
+Another Room
+You are in a brightly lit room.
+
+You can see a green book, a blue book and Sally here.
+
+> what is samarkand
+Samarkand is a city in south-eastern Uzbekistan.
+
+> what is book
+At the moment, even the simplest questions confuse you.
+
+> what is green book
+At the moment, even the simplest questions confuse you.
+
+> what is green
+At the moment, even the simplest questions confuse you.
+
+> what is sdasfafaf
+At the moment, even the simplest questions confuse you.
+
+> take green
+Taken.
+
+> what is green
+At the moment, even the simplest questions confuse you.
+
+> what is green book
+At the moment, even the simplest questions confuse you.
+
+> show green
+(assuming to Sally)
+Sally doesn't seem interested.
+
+> show green to sally
+Sally doesn't seem interested.
+
+> show sally green
+Sally doesn't seem interested.
+
+> show green to blue
+You can only do that to something animate.
+
+> show green blue
+I only understood you as far as "show green" but then you lost me.
+
+> quit
+Are you sure you want to quit? yes
+

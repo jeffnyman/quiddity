@@ -18,27 +18,19 @@ namespace Quiddity.Ephemeris.ZMachine.Objects;
 /// Like the header, this is a view over memory rather than a copy. The
 /// tree changes constantly during play, so every read goes to memory.
 ///
-/// The layout here is the one of Version 4 onward, [zm 12.3.2]: up to
-/// 65535 objects of 14 bytes, with 48 attributes and 63 properties.
+/// The layout differs between Version 3 and Version 4 onward in almost
+/// every dimension: how many objects, attributes, and properties there
+/// can be, how wide the tree links are, and how a property's size is
+/// encoded. Each difference is resolved once, in the constructor, so the
+/// rest of the class reads the same way for every version.
 /// </remarks>
 public sealed class ObjectTable
 {
-    // [zm 12.3.2] 48 attribute bits in 6 bytes, then parent, sibling,
-    // and child as words, then the property table address.
-    internal const int EntrySize = 14;
-    private const int ParentOffset = 6;
-    private const int SiblingOffset = 8;
-    private const int ChildOffset = 10;
-    internal const int PropertiesOffset = 12;
-
-    /// <summary>The highest object number the layout allows.</summary>
-    public const int MaxObjects = 65535;
-
-    /// <summary>The number of attributes each object has.</summary>
-    public const int AttributeCount = 48;
-
-    /// <summary>The highest property number the layout allows.</summary>
-    public const int MaxPropertyNumber = 63;
+    // [zm 12.3.1] and [zm 12.3.2] The two entry layouts.
+    private readonly bool _early;
+    private readonly int _parentOffset;
+    private readonly int _siblingOffset;
+    private readonly int _childOffset;
 
     private readonly ZMemory _memory;
     private readonly ZTextDecoder _text;
@@ -51,6 +43,36 @@ public sealed class ObjectTable
 
         _memory = memory;
         _text = text;
+        _early = header.Version == ZMachineVersion.V3;
+
+        if (_early)
+        {
+            // [zm 12.3.1] Up to 255 objects of 9 bytes: 32 attribute bits
+            // in 4 bytes, then parent, sibling, and child as single bytes,
+            // then the property table address.
+            MaxObjects = 255;
+            AttributeCount = 32;
+            MaxPropertyNumber = 31;
+            EntrySize = 9;
+            _parentOffset = 4;
+            _siblingOffset = 5;
+            _childOffset = 6;
+            PropertiesOffset = 7;
+        }
+        else
+        {
+            // [zm 12.3.2] Up to 65535 objects of 14 bytes: 48 attribute
+            // bits in 6 bytes, then parent, sibling, and child as words,
+            // then the property table address.
+            MaxObjects = 65535;
+            AttributeCount = 48;
+            MaxPropertyNumber = 63;
+            EntrySize = 14;
+            _parentOffset = 6;
+            _siblingOffset = 8;
+            _childOffset = 10;
+            PropertiesOffset = 12;
+        }
 
         // [zm 12.1]
         Address = header.ObjectTableAddress;
@@ -61,6 +83,23 @@ public sealed class ObjectTable
 
         Count = DeduceCount();
     }
+
+    /// <summary>The highest object number the layout allows.</summary>
+    public int MaxObjects { get; }
+
+    /// <summary>The number of attributes each object has.</summary>
+    public int AttributeCount { get; }
+
+    /// <summary>The highest property number the layout allows.</summary>
+    public int MaxPropertyNumber { get; }
+
+    /// <summary>The size in bytes of an object's entry.</summary>
+    internal int EntrySize { get; }
+
+    /// <summary>
+    /// Where in an entry the address of the object's property table is.
+    /// </summary>
+    internal int PropertiesOffset { get; }
 
     /// <summary>[zm 12.1] The byte address of the table.</summary>
     public int Address { get; }
@@ -85,8 +124,8 @@ public sealed class ObjectTable
     /// The value a property has for any object that does not provide it.
     /// </summary>
     /// <remarks>
-    /// [zm 12.2] Entry n of the defaults table, which holds 63 words from
-    /// Version 4.
+    /// [zm 12.2] Entry n of the defaults table, which holds 31 words in
+    /// Version 3 and 63 from Version 4.
     /// </remarks>
     public ushort PropertyDefault(int property)
     {
@@ -114,19 +153,19 @@ public sealed class ObjectTable
     }
 
     /// <summary>The object's parent, or 0 for none.</summary>
-    public int Parent(int obj) => ReadLink(obj, ParentOffset);
+    public int Parent(int obj) => ReadLink(obj, _parentOffset);
 
     /// <summary>The object's next sibling, or 0 for none.</summary>
-    public int Sibling(int obj) => ReadLink(obj, SiblingOffset);
+    public int Sibling(int obj) => ReadLink(obj, _siblingOffset);
 
     /// <summary>The object's first child, or 0 for none.</summary>
-    public int Child(int obj) => ReadLink(obj, ChildOffset);
+    public int Child(int obj) => ReadLink(obj, _childOffset);
 
-    public void SetParent(int obj, int parent) => WriteLink(obj, ParentOffset, parent);
+    public void SetParent(int obj, int parent) => WriteLink(obj, _parentOffset, parent);
 
-    public void SetSibling(int obj, int sibling) => WriteLink(obj, SiblingOffset, sibling);
+    public void SetSibling(int obj, int sibling) => WriteLink(obj, _siblingOffset, sibling);
 
-    public void SetChild(int obj, int child) => WriteLink(obj, ChildOffset, child);
+    public void SetChild(int obj, int child) => WriteLink(obj, _childOffset, child);
 
     /// <summary>
     /// Whether an attribute flag is set on an object.
@@ -266,6 +305,12 @@ public sealed class ObjectTable
     {
         var size = _memory.ReadByte(dataAddress - 1);
 
+        if (_early)
+        {
+            // [zm 12.4.1] 32 times the length minus one, plus the number.
+            return (size >> 5) + 1;
+        }
+
         if ((size & 0x80) != 0)
         {
             // [zm 12.4.2.1] The second of two size bytes, with the length
@@ -371,6 +416,30 @@ public sealed class ObjectTable
     {
         var first = _memory.ReadByte(address);
 
+        if (_early)
+        {
+            // [zm 12.4.1] A size byte of 0 ends the list.
+            if (first == 0)
+            {
+                block = default;
+                return false;
+            }
+
+            // [zm 12.4.1] The byte is 32 times the length minus one, plus
+            // the number, so the number is the bottom five bits. Anything
+            // else that is a multiple of 32 would have number 0, which the
+            // standard says is illegal.
+            var number = first & 0x1F;
+            if (number == 0)
+            {
+                throw new InvalidDataException(
+                    $"The property size byte ${first:X2} at {address:X4} is a multiple of 32, which is not allowed.");
+            }
+
+            block = new PropertyBlock(number, address + 1, (first >> 5) + 1);
+            return true;
+        }
+
         // [zm 12.4.2] The number is the bottom six bits of the first byte,
         // and a number of 0 ends the list.
         var propertyNumber = first & 0x3F;
@@ -399,14 +468,25 @@ public sealed class ObjectTable
 
     private int ReadLink(int obj, int offset)
     {
-        return _memory.ReadWord(ObjectAddress(obj) + offset);
+        var address = ObjectAddress(obj) + offset;
+
+        return _early ? _memory.ReadByte(address) : _memory.ReadWord(address);
     }
 
     private void WriteLink(int obj, int offset, int value)
     {
         RequireObjectOrNothing(value);
 
-        _memory.WriteWord(ObjectAddress(obj) + offset, (ushort)value);
+        var address = ObjectAddress(obj) + offset;
+
+        if (_early)
+        {
+            _memory.WriteByte(address, (byte)value);
+        }
+        else
+        {
+            _memory.WriteWord(address, (ushort)value);
+        }
     }
 
     private (int Address, byte Mask) AttributeLocation(int obj, int attribute)

@@ -1,0 +1,125 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 c7108598eab0ae42bfddf1704c0af03297804dd8646973e68c45a80f5f4c954a
+--- play
+ The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+The Library
+You are in a library.
+
+You can see John and a apple here.
+
+> Please enter a filename [story.scr]:  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 1
+grammar 3 0
+"Okay, I'm aiming."
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 2
+grammar 3 0
+answer words 3 from 3
+There is no reply.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 3
+grammar 3 0
+answer words 1 from 3
+There is no reply.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 4
+grammar 3 0
+order ##Take
+John has better things to do.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 5
+grammar 3 1
+I have nothing
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 6
+grammar 3 0
+answer words 2 from 3
+There is no reply.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 7
+grammar 3 0
+Why do you want me to close the apple.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 8
+grammar 3 0
+I switch off the apple.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 9
+grammar 3 0
+I eat
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 10
+grammar 3 0
+answer words 2 from 3
+There is no reply.
+
+>  The Library                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Score: 0        Moves: 10
+Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+> john, take aim
+grammar 3 0
+"Okay, I'm aiming."
+
+> john, take take aim
+grammar 3 0
+answer words 3 from 3
+There is no reply.
+
+> john, hello
+grammar 3 0
+answer words 1 from 3
+There is no reply.
+
+> john, take me
+grammar 3 0
+order ##Take
+John has better things to do.
+
+> john, jump
+grammar 3 1
+I have nothing
+
+> john, open apple
+grammar 3 0
+answer words 2 from 3
+There is no reply.
+
+> john, close apple
+grammar 3 0
+Why do you want me to close the apple.
+
+> john, close off apple
+grammar 3 0
+I switch off the apple.
+
+> john, eat apple
+grammar 3 0
+I eat
+
+> john, drink apple
+grammar 3 0
+answer words 2 from 3
+There is no reply.
+
+> quit
+Are you sure you want to quit? yes
+

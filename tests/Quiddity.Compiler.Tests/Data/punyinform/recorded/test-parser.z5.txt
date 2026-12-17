@@ -1,0 +1,858 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 e4b204359b089a67e244f0cb70043a864d37c106177233ed8215fb56a9c8c4ff
+--- play
+   Huge library                                                                                                                                                                                                       Time: 9:30 AM
+  Welcome to the Testbench... This is where all sorts of PunyInform features are tried out. Don't expect much of a game here. Currently, you can win by putting stuff in the box, or lose by checking out the sun by the river or by pushing John around.
+  Testbench
+  A sandbox for PunyInform development
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+  
+  Huge library
+  You are in an old and deserted library. There is an exit leading south and a toilet to the east.
+  
+  You can also see a Orb, a light switch, a sweater, an aquarium (which is open but empty), a box (which is closed), a ladder (on which is a sticker), John, an infinite bag (providing light) (which is open but empty) and an electric torch (Ugly as sin) here.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:30 AM
+  Come again?
+  
+> > Please enter a filename [story.scr]:    Huge library                                                                                                                                                                                                       Time: 9:30 AM
+  Start of a transcript of
+  
+  Testbench
+  A sandbox for PunyInform development
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:35 AM
+  You can only refer to single objects when talking to others.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:40 AM
+  (assuming to John)
+  Rule life, action Answer, noun 0, second John, consult 2 1, special_number 0
+  John ignores your question.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:45 AM
+  Rule life, action Answer, noun 0, second John, consult 2 1, special_number 0
+  John ignores your question.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:45 AM
+  I don't understand that sentence.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:45 AM
+  (first taking the sweater)
+  I don't understand that sentence.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:45 AM
+  I only understood you as far as "feed sweater" but then you lost me.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:50 AM
+  sweater: Dropped.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 9:55 AM
+  A look in that direction reveals nothing new.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:00 AM
+  A look in that direction reveals nothing new.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:05 AM
+  (assuming the toilet door)
+  You open the toilet door.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:05 AM
+  I only understood you as far as "sit" but then you lost me.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:10 AM
+  It's very sturdy. On the ladder is a sticker.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:15 AM
+  It's very sturdy. On the ladder is a sticker.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:15 AM
+  I only understood you as far as "again" but then you lost me.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:20 AM
+  You can't go that way.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:25 AM
+  You can't go that way.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:25 AM
+  I only understood you as far as "again" but then you lost me.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:30 AM
+  The south can't contain things.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:35 AM
+  The sweater can't contain things.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:40 AM
+  You aren't holding it.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:45 AM
+  You can't put something on itself.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:50 AM
+  You can't put something inside itself.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 10:55 AM
+  You need to be more specific.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:00 AM
+  You can't go that way.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:05 AM
+  You can't enter that.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:05 AM
+  I think you wanted to say "go (some direction)". Please try again.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:05 AM
+  I think you wanted to say "get something". Please try again.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:10 AM
+  There is nothing special about the Orb.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:15 AM
+  *Frobbing Orb as requested.
+> >    Huge library                                                                                                                                                                                                       Time: 11:20 AM
+  It's very sturdy. On the ladder is a sticker.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:25 AM
+  *******************You can't frob that!
+> >    Huge library                                                                                                                                                                                                       Time: 11:30 AM
+  *You can't frob that!
+> >    Huge library                                                                                                                                                                                                       Time: 11:30 AM
+  It: ladder
+  Him: nothing
+  Her: nothing
+  Them: nothing
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:30 AM
+  I only understood you as far as "get ladder" but then you lost me.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:30 AM
+  You can only do that to something animate.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:35 AM
+  How would you go about opening a ladder?
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:40 AM
+  2
+> >    Huge library                                                                                                                                                                                                       Time: 11:45 AM
+  2
+> >    Huge library                                                                                                                                                                                                       Time: 11:45 AM
+  You can't see any such thing.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:45 AM
+  You can't see any such thing.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:55 AM
+  You are empty handed.
+  
+  You are empty handed.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:55 AM
+  You can't use multiple objects with that verb.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:55 AM
+  I only understood you as far as "i" but then you lost me.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:55 AM
+  You can't use multiple objects with that verb.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 11:55 AM
+  You are not carrying anything.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:00 PM
+  Taken.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:00 PM
+  I think you wanted to say "put all in something". Please try again.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:05 PM
+  electric torch: You already have it.
+  John: I don't suppose John would care for that.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:10 PM
+  You open the box, revealing a red book.
+  
+  [The score has just gone up by 3 points.]
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:15 PM
+  red book: Yay, got rid of the red book!
+  
+  [The score has just gone down by 1 point.]
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:20 PM
+  You're carrying a red book and an electric torch (Ugly as sin).
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:20 PM
+  I think you wanted to say "put all in something". Please try again.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:20 PM
+  I don't understand that sentence.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:20 PM
+  I only understood you as far as "put all except in" but then you lost me.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:25 PM
+  electric torch: You put the electric torch into the box.
+  
+  [The score has just gone up by 1 point.]
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:30 PM
+  electric torch: Yay, got rid of the electric torch!
+  
+  [The score has just gone down by 1 point.]
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:35 PM
+  electric torch: You put the electric torch into the box.
+  
+  [The score has just gone up by 1 point.]
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:40 PM
+  You're carrying a red book.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:45 PM
+  red book: Dropped.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:45 PM
+  Sorry, I don't understand what "xyzzy" means.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:45 PM
+  Sorry, I don't understand what "xyzzy" means.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:45 PM
+  Sorry, I don't understand what "xyzzy" means.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:45 PM
+  You can't see any such thing.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:45 PM
+  You can't see any such thing.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:45 PM
+  You can't see any such thing.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:45 PM
+  Purloined.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:50 PM
+  You're carrying that stupid old pink book.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 12:55 PM
+  Taken.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 1:00 PM
+  Dropped.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 1:05 PM
+  sweater: Taken.
+  pink book: You dared taking the pink book. Bravo!
+  Orb: You are carrying too many things already.
+  electric torch: You are carrying too many things already.
+  ladder: You are carrying too many things already.
+  infinite bag: You are carrying too many things already.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 1:05 PM
+  Sorry, I don't understand what "dsdasdsa" means.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 1:10 PM
+  "Hey, don't push!", John yells.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 1:15 PM
+  "I'm gonna make you regret that!", John mutters.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 1:20 PM
+  "This is your final warning!", John says.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 1:25 PM
+  Wow, this is a huge car park!
+  
+  Car Park
+  You are in a car park in front of the library. You can enter to the north. There is a river off to the east.
+  
+  An old and torn green book is here.
+  
+  A blue book is standing on a shelf. Looking at the blue book makes you dizzy.
+  
+  A little red car is parked here.
+  
+  You can also see a key and a lead weight here.
+  
+  [The score has just gone up by 5 points.]
+  
+> >    Car Park                                                                                                                                                                                                           Time: 1:30 PM
+  pink book: Dropped.
+  sweater: Dropped.
+  red book: Dropped.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 1:35 PM
+  little red car: That's fixed in place.
+  east: You cant pick that up!
+  
+> >    Car Park                                                                                                                                                                                                           Time: 1:40 PM
+  blue book: The blue box starts ticking...
+  pink book: You dared taking the pink book. Bravo!
+  red book: The blue book does not want to be near the red book and jumps out of your grasp and lands on the floor.
+  green book: Taken.
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 1:45 PM
+  pink book: Dropped.
+  red book: Dropped.
+  green book: Dropped.
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 1:50 PM
+  blue book: The blue box starts ticking...
+  green book: Taken.
+  red book: The blue book does not want to be near the red book and jumps out of your grasp and lands on the floor.
+  pink book: You dared taking the pink book. Bravo!
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 1:55 PM
+  green book: Dropped.
+  red book: Dropped.
+  pink book: Dropped.
+  
+  The box goes BOOM.
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 2:00 PM
+  green book: Taken.
+  red book: Taken.
+  pink book: You dared taking the pink book. Bravo!
+  blue book: You are carrying too many things already.
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 2:05 PM
+  green book: Dropped.
+  red book: Dropped.
+  pink book: Dropped.
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 2:10 PM
+  green book: Taken.
+  pink book: You dared taking the pink book. Bravo!
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 2:15 PM
+  green book: Dropped.
+  pink book: Dropped.
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 2:20 PM
+  The blue box starts ticking...
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 2:25 PM
+  You already have it.
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 2:30 PM
+  You already have it.
+  
+  The blue book glows annoyingly.
+  
+> >    Car Park                                                                                                                                                                                                           Time: 2:30 PM
+  Do you mean the green book, the red book or the pink book?
+  
+> >    Huge library                                                                                                                                                                                                       Time: 2:35 PM
+  Huge library
+  
+  You can also see a Orb, a light switch, an aquarium (which is open but empty), a box (which contains an electric torch (Ugly as sin)), a ladder (on which is a sticker), John and an infinite bag (providing light) (which is open but empty) here.
+  
+  The box goes BOOM.
+  
+  The blue book glows annoyingly.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 2:40 PM
+  Taken.
+  
+  The blue book glows annoyingly.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 2:40 PM
+  You can't see any such thing.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 2:45 PM
+  You're carrying an infinite bag (providing light) (which is open but empty) and a blue book (providing light).
+  
+  The blue book glows annoyingly.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 2:50 PM
+  You're carrying:
+    an infinite bag (providing light) (which is open but empty)
+    a blue book (providing light)
+  
+  The blue book glows annoyingly.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 2:55 PM
+  You're carrying an infinite bag (providing light) (which is open but empty) and a blue book (providing light).
+  
+  The blue book glows annoyingly.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 3:00 PM
+  blue book: Dropped.
+  infinite bag: Dropped.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 3:00 PM
+  (assuming to John)
+  I think you wanted to say "feed something to someone". Please try again.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 3:00 PM
+  I think you wanted to say "feed John something". Please try again.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 3:05 PM
+  (first taking the ladder)
+  (assuming to John)
+  Rule life, action Give, noun the ladder, second John, special_number 0
+  John doesn't appear to be interested.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 3:10 PM
+  The electric torch is currently switched off.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 3:10 PM
+  I only understood you as far as "x torch" but then you lost me.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 3:10 PM
+  I only understood you as far as "x torch torch" but then you lost me.
+  
+> >    Huge library                                                                                                                                                                                                       Time: 3:10 PM
+> You ain't no quitter eh? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Testbench
+A sandbox for PunyInform development
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 DR
+
+> john, take torch and sweater
+You can only refer to single objects when talking to others.
+
+> say test
+(assuming to John)
+Rule life, action Answer, noun 0, second John, consult 2 1, special_number 0
+John ignores your question.
+
+> say test to john
+Rule life, action Answer, noun 0, second John, consult 2 1, special_number 0
+John ignores your question.
+
+> feed door with torch
+I don't understand that sentence.
+
+> feed sweater with ladder
+(first taking the sweater)
+I don't understand that sentence.
+
+> feed sweater with ladder
+I only understood you as far as "feed sweater" but then you lost me.
+
+> drop all
+sweater: Dropped.
+
+> look north
+A look in that direction reveals nothing new.
+
+> x north
+A look in that direction reveals nothing new.
+
+> open
+(assuming the toilet door)
+You open the toilet door.
+
+> sit ladder
+I only understood you as far as "sit" but then you lost me.
+
+> look at ladder
+It's very sturdy. On the ladder is a sticker.
+
+> look ladder
+It's very sturdy. On the ladder is a sticker.
+
+> again me
+I only understood you as far as "again" but then you lost me.
+
+> n
+You can't go that way.
+
+> again
+You can't go that way.
+
+> again me
+I only understood you as far as "again" but then you lost me.
+
+> put sweater in s
+The south can't contain things.
+
+> empty sweater
+The sweater can't contain things.
+
+> drop sweater
+You aren't holding it.
+
+> put ladder on ladder
+You can't put something on itself.
+
+> put ladder in ladder
+You can't put something inside itself.
+
+> john, take all
+You need to be more specific.
+
+> go n
+You can't go that way.
+
+> go sweater
+You can't enter that.
+
+> go
+I think you wanted to say "go (some direction)". Please try again.
+
+> get
+I think you wanted to say "get something". Please try again.
+
+> x orb
+There is nothing special about the Orb.
+
+> frob it
+*Frobbing Orb as requested.
+> x ladder
+It's very sturdy. On the ladder is a sticker.
+
+> frob ladder
+*******************You can't frob that!
+> frob it
+*You can't frob that!
+> pronouns
+It: ladder
+Him: nothing
+Her: nothing
+Them: nothing
+
+> get ladder and
+I only understood you as far as "get ladder" but then you lost me.
+
+> kiss ladder
+You can only do that to something animate.
+
+> open it
+How would you go about opening a ladder?
+
+> type abc on ladder
+2
+> type abc into ladder
+2
+> close close door
+You can't see any such thing.
+
+> open close door
+You can't see any such thing.
+
+> i.i
+You are empty handed.
+
+You are empty handed.
+
+> open torch and ladder
+You can't use multiple objects with that verb.
+
+> i blue
+I only understood you as far as "i" but then you lost me.
+
+> open all
+You can't use multiple objects with that verb.
+
+> put all
+You are not carrying anything.
+
+> take torch.
+Taken.
+
+> put all
+I think you wanted to say "put all in something". Please try again.
+
+> take torch and john
+electric torch: You already have it.
+John: I don't suppose John would care for that.
+
+> open box
+You open the box, revealing a red book.
+
+[The score has just gone up by 3 points.]
+
+> get all from box
+red book: Yay, got rid of the red book!
+
+[The score has just gone down by 1 point.]
+
+> i
+You're carrying a red book and an electric torch (Ugly as sin).
+
+> put all
+I think you wanted to say "put all in something". Please try again.
+
+> put all except
+I don't understand that sentence.
+
+> put all except in box
+I only understood you as far as "put all except in" but then you lost me.
+
+> put all except book in box
+electric torch: You put the electric torch into the box.
+
+[The score has just gone up by 1 point.]
+
+> take all from box
+electric torch: Yay, got rid of the electric torch!
+
+[The score has just gone down by 1 point.]
+
+> put all except red book in box
+electric torch: You put the electric torch into the box.
+
+[The score has just gone up by 1 point.]
+
+> i
+You're carrying a red book.
+
+> drop all
+red book: Dropped.
+
+> get red book, xyzzy and torch
+Sorry, I don't understand what "xyzzy" means.
+
+> get xyzzy and torch
+Sorry, I don't understand what "xyzzy" means.
+
+> get xyzzy
+Sorry, I don't understand what "xyzzy" means.
+
+> x green
+You can't see any such thing.
+
+> get green
+You can't see any such thing.
+
+> read green
+You can't see any such thing.
+
+> purloin pink book
+Purloined.
+
+> i
+You're carrying that stupid old pink book.
+
+> take book
+Taken.
+
+> drop pink
+Dropped.
+
+> take all
+sweater: Taken.
+pink book: You dared taking the pink book. Bravo!
+Orb: You are carrying too many things already.
+electric torch: You are carrying too many things already.
+ladder: You are carrying too many things already.
+infinite bag: You are carrying too many things already.
+
+> push dsdasdsa
+Sorry, I don't understand what "dsdasdsa" means.
+
+> oops john
+"Hey, don't push!", John yells. 
+
+> g
+"I'm gonna make you regret that!", John mutters. 
+
+> push john
+"This is your final warning!", John says. 
+
+> s
+Wow, this is a huge car park!
+
+Car Park
+You are in a car park in front of the library. You can enter to the north. There
+is a river off to the east.
+
+An old and torn green book is here.
+
+A blue book is standing on a shelf. Looking at the blue book makes you dizzy.
+
+A little red car is parked here.
+
+You can also see a key and a lead weight here.
+
+[The score has just gone up by 5 points.]
+
+> drop all
+pink book: Dropped.
+sweater: Dropped.
+red book: Dropped.
+
+> take car and east
+little red car: That's fixed in place.
+east: You cant pick that up!
+
+> get blue and all books
+blue book: The blue box starts ticking...
+pink book: You dared taking the pink book. Bravo!
+red book: The blue book does not want to be near the red book and jumps out of
+your grasp and lands on the floor.
+green book: Taken.
+
+The blue book glows annoyingly.
+
+> drop all
+pink book: Dropped.
+red book: Dropped.
+green book: Dropped.
+
+The blue book glows annoyingly.
+
+> get blue book and all books but blue
+blue book: The blue box starts ticking...
+green book: Taken.
+red book: The blue book does not want to be near the red book and jumps out of
+your grasp and lands on the floor.
+pink book: You dared taking the pink book. Bravo!
+
+The blue book glows annoyingly.
+
+> drop all
+green book: Dropped.
+red book: Dropped.
+pink book: Dropped.
+
+The box goes BOOM.
+
+The blue book glows annoyingly.
+
+> take books
+green book: Taken.
+red book: Taken.
+pink book: You dared taking the pink book. Bravo!
+blue book: You are carrying too many things already.
+
+The blue book glows annoyingly.
+
+> drop all
+green book: Dropped.
+red book: Dropped.
+pink book: Dropped.
+
+The blue book glows annoyingly.
+
+> take pinkish
+green book: Taken.
+pink book: You dared taking the pink book. Bravo!
+
+The blue book glows annoyingly.
+
+> drop all
+green book: Dropped.
+pink book: Dropped.
+
+The blue book glows annoyingly.
+
+> get blue and blue and blue
+The blue box starts ticking...
+
+The blue book glows annoyingly.
+
+> get blue and blue
+You already have it.
+
+The blue book glows annoyingly.
+
+> get blue
+You already have it.
+
+The blue book glows annoyingly.
+
+> take book
+Do you mean the green book, the red book or the pink book?
+
+> n
+
+Huge library
+
+You can also see a Orb, a light switch, an aquarium (which is open but empty), a
+box (which contains an electric torch (Ugly as sin)), a ladder (on which is a
+sticker), John and an infinite bag (providing light) (which is open but empty)
+here.
+
+The box goes BOOM.
+
+The blue book glows annoyingly.
+
+> take bag
+Taken.
+
+The blue book glows annoyingly.
+
+> put sweater in bag
+You can't see any such thing.
+
+> i
+You're carrying an infinite bag (providing light) (which is open but empty) and
+a blue book (providing light).
+
+The blue book glows annoyingly.
+
+> i tall
+You're carrying:
+  an infinite bag (providing light) (which is open but empty)
+  a blue book (providing light)
+
+The blue book glows annoyingly.
+
+> i wide
+You're carrying an infinite bag (providing light) (which is open but empty) and
+a blue book (providing light).
+
+The blue book glows annoyingly.
+
+> drop all
+blue book: Dropped.
+infinite bag: Dropped.
+
+> feed
+(assuming to John)
+I think you wanted to say "feed something to someone". Please try again.
+
+> feed john
+I think you wanted to say "feed John something". Please try again.
+
+> feed ladder
+(first taking the ladder)
+(assuming to John)
+Rule life, action Give, noun the ladder, second John, special_number 0
+John doesn't appear to be interested.
+
+> x torch
+The electric torch is currently switched off.
+
+> x torch now
+I only understood you as far as "x torch" but then you lost me.
+
+> x torch torch now
+I only understood you as far as "x torch torch" but then you lost me.
+
+> quit
+You ain't no quitter eh? yes
+

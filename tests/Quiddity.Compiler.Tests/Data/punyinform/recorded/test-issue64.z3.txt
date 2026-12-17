@@ -1,0 +1,202 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 cf6e9de054573dbf91ceec2bb517448fd0b7e95bcede5fb033aec2890b7d80b4
+--- play
+ Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+Room
+You are in a room.
+
+You can see a apple, a banana, Bob and a bush here.
+
+> Please enter a filename [story.scr]:  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+I don't know what "it" refers to.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+(first taking the apple)
+I don't know what "him" refers to.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+I think you wanted to say "give apple to someone". Please try again.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 0
+I don't know what "him" refers to.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 1
+There is nothing special about the apple.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 2
+There is nothing special about Bob.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 3
+Bob doesn't seem interested.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 4
+You can't put something on itself.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 5
+You can't put something inside itself.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 6
+You find a pineapple. You take it.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 7
+You're carrying a pineapple and a apple.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 8
+pineapple: Dropped.
+apple: Dropped.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 9
+Room
+You are in a room.
+
+You can see a apple, a banana, Bob and a bush here.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 10
+You are empty handed.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 11
+apple: Taken.
+banana: Taken.
+bush: Taken.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 12
+Taken.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 13
+pineapple: Dropped.
+bush: Dropped.
+banana: Dropped.
+apple: Dropped.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 14
+You are empty handed.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 15
+Taken.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 16
+You're carrying a pineapple.
+
+> Please enter a filename [story.sav]:  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 16
+Failed restore.
+
+>  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 17
+(first taking the apple)
+You eat the apple. Not bad.
+
+
+  *** You have won ***
+
+In that game you scored 0 out of a possible 0, in 17 turns.
+
+Would you like to RESTART, RESTORE or QUIT? Please enter a filename [sdsda]:  Room                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Score: 0        Moves: 17
+Failed restore.
+
+Would you like to RESTART, RESTORE or QUIT? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Parser test
+A parser test suite for PunyInform.
+Release 1 / Serial number 200827 / Inform v6.45 PunyInform v6.9 R
+
+> give it to him
+I don't know what "it" refers to.
+
+> give apple to him
+(first taking the apple)
+I don't know what "him" refers to.
+
+> give it
+I think you wanted to say "give apple to someone". Please try again.
+
+> give him
+I don't know what "him" refers to.
+
+> x apple
+There is nothing special about the apple.
+
+> x bob
+There is nothing special about Bob.
+
+> give it to him
+Bob doesn't seem interested.
+
+> put apple on apple
+You can't put something on itself.
+
+> put apple in apple
+You can't put something inside itself.
+
+> search bush
+You find a pineapple. You take it.
+
+> i
+You're carrying a pineapple and a apple.
+
+> drop all
+pineapple: Dropped.
+apple: Dropped.
+
+> look
+Room
+You are in a room.
+
+You can see a apple, a banana, Bob and a bush here.
+
+> i
+You are empty handed.
+
+> take all
+apple: Taken.
+banana: Taken.
+bush: Taken.
+
+> take pineapple
+Taken.
+
+> drop all
+pineapple: Dropped.
+bush: Dropped.
+banana: Dropped.
+apple: Dropped.
+
+> i
+You are empty handed.
+
+> take pineapple
+Taken.
+
+> i
+You're carrying a pineapple.
+
+> restore
+Failed restore.
+
+> eat apple
+(first taking the apple)
+You eat the apple. Not bad.
+
+
+  *** You have won ***
+
+In that game you scored 0 out of a possible 0, in 17 turns.
+
+Would you like to RESTART, RESTORE or QUIT? restore
+Failed restore.
+
+Would you like to RESTART, RESTORE or QUIT? quit

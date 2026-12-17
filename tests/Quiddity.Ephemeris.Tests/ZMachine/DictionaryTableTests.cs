@@ -46,7 +46,7 @@ public class DictionaryTableTests
             Separators.CopyTo(Bytes, at);
             at += Separators.Length;
 
-            EntryLength = ZTextEncoder.EncodedLength + dataBytes;
+            EntryLength = encoder.EncodedLength + dataBytes;
             Bytes[at++] = (byte)EntryLength;
             PutWord(at, sorted ? entries.Count : -entries.Count);
             at += 2;

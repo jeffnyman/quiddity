@@ -1,0 +1,56 @@
+--- inform6
+Inform 6.45 for Linux (in development)
+--- exit 0
+--- story sha256 723902ea909cd81263371b1efbb07abb409f852d0d3ccb5e3d56b106a7f88635
+--- play
+   The Library                                                                                                                                                                                                               Moves: 0
+  And so the story begins...
+  
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+  The Library
+  You are in a library.
+  
+  You can see a box (which is open but empty) here.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 0
+  Come again?
+  
+> > Please enter a filename [story.scr]:    The Library                                                                                                                                                                                                               Moves: 0
+  Start of a transcript of
+  
+  Minimal
+  A sample game which uses PunyInform.
+  Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+  
+> >    The Library                                                                                                                                                                                                               Moves: 0
+  I think you wanted to say "type1 something into something". Please try again.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 0
+  I think you wanted to say "type2 something into something". Please try again.
+  
+> >    The Library                                                                                                                                                                                                               Moves: 1
+> >    The Library                                                                                                                                                                                                               Moves: 1
+> Are you sure you want to quit? 
+--- exit 0
+--- transcript
+Start of a transcript of
+
+Minimal
+A sample game which uses PunyInform.
+Release 1 / Serial number 250101 / Inform v6.45 PunyInform v6.9 R
+
+> type1 box
+I think you wanted to say "type1 something into something". Please try again.
+
+> type2 box
+I think you wanted to say "type2 something into something". Please try again.
+
+> type3 box in sdas
+
+> quit
+Are you sure you want to quit? yes
+
