@@ -71,6 +71,12 @@ public sealed class IdeSettings
     /// </summary>
     public string Inform6Arguments { get; set; } = "";
 
+    /// <summary>The author last given for a new project or program, offered for the next.</summary>
+    public string Author { get; set; } = "";
+
+    /// <summary>The folder a new project or program was last made in, offered for the next; null until one has been.</summary>
+    public string? NewFolder { get; set; }
+
     /// <summary>Where the window was, and its size, when it was last closed; null until it has been.</summary>
     public WindowPlace? Window { get; set; }
 
@@ -117,6 +123,7 @@ public sealed class IdeSettings
     {
         if (string.IsNullOrWhiteSpace(EditorFont)) EditorFont = SerifFonts;
         Inform6Arguments ??= "";
+        Author ??= "";
         EditorFontSize = double.IsFinite(EditorFontSize)
             ? Math.Clamp(EditorFontSize, SmallestFontSize, LargestFontSize)
             : DefaultFontSize;

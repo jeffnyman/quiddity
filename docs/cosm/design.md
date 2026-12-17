@@ -50,6 +50,7 @@ Cosm treats a project as a set of files from the start:
 - The Source panel lists `story.ni`, then each file a heading names, in order, with its heading (even if the file doesn't exist yet), then any other `.i7` file in the materials' Source folder.
 - Opening a named file that doesn't exist yet begins it with the heading it has to open with.
 - The `source:` links of the Results (a problem's line) and of the Index take you to the right file and line.
+- **New...** begins an Inform 7 project or an Inform 6 program in a folder you choose, with a title and an author (the last folder and author are offered again), and opens it. A project is made by the library's `Story.CreateProject`: a title line and a room, so it builds at once, and a new IFID. The manuals' "create a new project" links for examples use the same dialog, with the example's title and source and no author to ask for. Opening or beginning something else saves the editors first. Checked by hand on Windows: a project, both kinds of Inform 6 program (built with the Inform 6 library 6/11), an example's link, and the refusal to make one over another.
 - **Open in Browser**, beside the tabs while the Index is shown, opens a copy of the Index in your web browser (`CompilationContext.WriteBrowserIndex`, the same copy `quiddity-inbuild -browser-index` writes into the project's `.materials/Browser Index`). If the project has no Index yet, it's built first. Checked by hand on Windows: the button shows only on the Index tab, and the copy is written and opened.
 
 ## Definitions, Hover and Completion
@@ -64,7 +65,7 @@ As with the language server, these are definitions, not references, and they're 
 
 ## Inform 6 Programs
 
-Cosm opens an Inform 6 program in place of an Inform project: **Open...** offers both, and `cosm story.inf` opens one from the command line. It works through the same library calls the language server uses, `CompilationContext.CheckInform6` and `BuildInform6`.
+Cosm opens an Inform 6 program in place of an Inform project: **Open...** offers both, and `cosm story.inf` opens one from the command line. **New...** offers both too: a new program is one `.inf` file, either a `Main` routine that prints the title, or a room using the Inform 6 library (`Parser`, `VerbLib` and `Grammar`), whose folder has to be given in IDE Settings. It works through the same library calls the language server uses, `CompilationContext.CheckInform6` and `BuildInform6`.
 
 - **The Source panel** lists the program's main file, then the files Inform 6 read when it last checked the program (the files it includes, wherever they are), each by its path within the program's folder, or by its name if it's elsewhere.
 - **Checking as you type.** A moment after each change to an Inform 6 file, the program is compiled again from the editors' text, saved or not, into a story file that's thrown away. Its errors (red) and warnings (amber) are underlined on their lines, and the status line counts them. A check still running when another begins is abandoned.
