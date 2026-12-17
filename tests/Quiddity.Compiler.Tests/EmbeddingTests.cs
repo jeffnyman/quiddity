@@ -331,6 +331,39 @@ public sealed class EmbeddingTests
     }
 
     [Fact]
+    public void CreatesProjects()
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-new-");
+        try
+        {
+            // A title line, the author and a room, which compiles at once; and a new IFID
+            var story = Story.CreateProject(folder.FullName, "The \"Lost\" Key: A Tale?", "Jeff Nyman");
+            var bundle = Path.Combine(folder.FullName, "The Lost Key A Tale.inform");
+            Assert.Equal(bundle, story.ProjectPath);
+            Assert.Equal("\"The 'Lost' Key: A Tale?\" by Jeff Nyman\n\nThe Starting Room is a room.\n",
+                File.ReadAllText(Path.Combine(bundle, "Source", "story.ni")));
+            Assert.Matches("^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\n$", File.ReadAllText(Path.Combine(bundle, "uuid.txt")));
+            var compiled = Shared(() => Context().Compile(story));
+            Assert.True(compiled.Succeeded, compiled.Output);
+
+            // No author, or a story of its own; and nothing made over what is there
+            Story.CreateProject(folder.FullName, "Plain");
+            Assert.Equal("\"Plain\"\n\nThe Starting Room is a room.\n", File.ReadAllText(Path.Combine(folder.FullName, "Plain.inform", "Source", "story.ni")));
+            Story.CreateProject(folder.FullName, "Given", "Ignored", "The Lab is a room.\n");
+            Assert.Equal("The Lab is a room.\n", File.ReadAllText(Path.Combine(folder.FullName, "Given.inform", "Source", "story.ni")));
+            Assert.Throws<IOException>(() => Story.CreateProject(folder.FullName, "Plain"));
+            Assert.Throws<ArgumentException>(() => Story.CreateProject(folder.FullName, "???"));
+
+            Assert.Equal("A B", Story.ProjectName("  A   <B>.. "));
+            Assert.Equal("", Story.ProjectName("*:|"));
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    [Fact]
     public void BuildsInform6ProgramsIntoStoryFiles()
     {
         var folder = Directory.CreateTempSubdirectory("quiddity-i6-");

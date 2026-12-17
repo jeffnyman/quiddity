@@ -29,7 +29,7 @@ if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
 - `Compile` gives you what the compiler printed, each problem as a record (its code, its message, and the places in the source it refers to), and the generated Inform 6.
 - `Build` also gives you the story file and, with `Release = true`, the Blorb.
 - Both take an `IProgress<CompilationProgress>`, which is told the compiler's percentage and stage, and a `CancellationToken`.
-- A story is either an `.inform` project on disk or source text by itself, which is compiled in a temporary project.
+- A story is either an `.inform` project on disk or source text by itself, which is compiled in a temporary project. `Story.CreateProject` makes a new project on disk, as the Inform apps do: its `story.ni` (a title line and a room, or source you give) and a `uuid.txt` with a new IFID.
 - A context can be used from several threads at once.
 - If your program compiles again and again, like an editor or a language server, it'll compile about a fifth quicker with server garbage collection: `<ServerGarbageCollection>true</ServerGarbageCollection>` in its project file.
 

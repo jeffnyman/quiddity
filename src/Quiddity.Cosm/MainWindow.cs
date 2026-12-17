@@ -114,6 +114,12 @@ public sealed partial class MainWindow : Window
             (file, line) => GoTo(file, line), say => stage.Text = say, BaseOptions);
         extensions.ExtensionsChanged += RefreshExtensions;
 
+        var newInform7 = new MenuItem { Header = "Inform 7 Project..." };
+        newInform7.Click += async (_, _) => await CreateAsync(NewKind.Inform7Project);
+        var newInform6 = new MenuItem { Header = "Inform 6 Program..." };
+        newInform6.Click += async (_, _) => await CreateAsync(NewKind.Inform6Program);
+        var newProject = new Button { Content = "New...", Flyout = new MenuFlyout { Items = { newInform7, newInform6 } } };
+        ToolTip.SetTip(newProject, "Begin a new Inform project, or a new Inform 6 program");
         var openInform7 = new MenuItem { Header = "Inform 7 Project..." };
         openInform7.Click += async (_, _) => await ChooseProjectAsync();
         var openInform6 = new MenuItem { Header = "Inform 6 Program..." };
@@ -142,7 +148,7 @@ public sealed partial class MainWindow : Window
             Orientation = Orientation.Horizontal,
             Spacing = 6,
             Margin = new Thickness(6),
-            Children = { openProject, build, play, release, cancel, progress, stage },
+            Children = { newProject, openProject, build, play, release, cancel, progress, stage },
         };
         var showSettings = new Button { Content = "IDE Settings..." };
         ToolTip.SetTip(showSettings, "The editor's font and size, the size of the pages, and where the panels go");
@@ -455,6 +461,18 @@ public sealed partial class MainWindow : Window
         if (chosen is [var folder] && folder.TryGetLocalPath() is { } path) Load(new InformProject(path));
     }
 
+    /// <summary>
+    /// Begins a new Inform 7 project or Inform 6 program, from a documentation example if one
+    /// is given, and opens it in place of whatever was open.
+    /// </summary>
+    private async Task CreateAsync(NewKind kind, (string Title, string Source)? example = null)
+    {
+        if (await new NewProjectWindow(kind, settings, example) { Icon = Icon }.ShowDialog<string?>(this) is not { } made) return;
+        if (kind == NewKind.Inform7Project) Load(new InformProject(made));
+        else LoadProgram(made);
+        stage.Text = $"Created {Path.GetFileName(made)}";
+    }
+
     private void Load(InformProject loaded)
     {
         if (!File.Exists(loaded.Story))
@@ -462,6 +480,7 @@ public sealed partial class MainWindow : Window
             stage.Text = $"No source text in {loaded.Path}";
             return;
         }
+        SaveAll();
         checkSoon.Stop();
         checking?.Cancel();
         program = null;
@@ -1114,6 +1133,12 @@ public sealed partial class MainWindow : Window
                 if (call is not null && extensions.Call(call, args))
                 {
                     pages.SelectedItem = extensionsTab;
+                }
+                else if (call == "createNewProject" && args.Length > 1)
+                {
+                    var title = System.Text.RegularExpressions.Regex.Replace(DecodePasteCode(args[0]), @"^Example\s*-\s*", "",
+                        System.Text.RegularExpressions.RegexOptions.IgnoreCase).Trim();
+                    _ = CreateAsync(NewKind.Inform7Project, (title, DecodePasteCode(args[1])));
                 }
                 else if (call == "pasteCode" && args.Length > 0 && editors.SelectedItem is TabItem tab &&
                     open.Find(o => o.Tab == tab) is { } o)

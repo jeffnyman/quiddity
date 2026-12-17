@@ -33,6 +33,8 @@ You can also run it from a clone of this repository:
 dotnet run --project src/Quiddity.Cosm -- path/to/Story.inform
 ```
 
+To start something new, choose **New...**, then **Inform 7 Project...** or **Inform 6 Program...**, and give it a title, an author and a folder (Cosm remembers the last ones you gave). A new project begins with its title, its author and a room, so it builds right away. A new Inform 6 program is a single `.inf` file: either one that prints its title and stops, or one with a room that uses the Inform 6 library, which you'll need to point Cosm at (see below). The manuals' links that start a new project from an example work too.
+
 Once a project has been built, the editor knows what the story's names mean. Rest the pointer on one to see what it is and where it was made. Press F12 (or Ctrl-click, Cmd-click on a Mac) to go there. Press Ctrl+Space to complete the names and phrases that begin with what you've typed. These work the way the language server's do, described [below](#in-an-editor).
 
 Cosm opens Inform 6 programs too. Choose **Open...**, then **Inform 6 Program...**, and pick the program's main `.inf` file (or name it on the command line, `cosm path/to/story.inf`). Inform 6 checks the program a moment after each change, saved or not, and its errors and warnings are underlined where they lie, in the program or in the files it includes, which are listed beside it. Hover, F12 and Ctrl+Space work from the names the program defines. **Build** compiles it, and the story file is written beside the program, as `inform6` would write it; the Results list the errors and warnings, each linked to its line. **Play** compiles it and plays the story in the Story tab. The program's `!%` lines are followed, and you can give Inform 6 more switches and paths in IDE Settings, such as `+include_path=` for where your library is.
@@ -165,7 +167,7 @@ var built = context.Build(Story.FromProject("Hello.inform"));
 if (built.Succeeded) File.WriteAllBytes("Hello.ulx", built.StoryFile!);
 ```
 
-A story is either a project on disk or source text by itself. Each problem in the source text also comes back as a record, with the places in the source it refers to:
+A story is either a project on disk or source text by itself. `Story.CreateProject` makes a new project on disk, the way the Inform apps do: its `story.ni` (a title line and a room, or source you give) and a `uuid.txt` with a new IFID. Each problem in the source text also comes back as a record, with the places in the source it refers to:
 
 ```csharp
 foreach (var problem in compiled.Problems)
