@@ -27,6 +27,10 @@ Cosm is Quiddity's own IDE. [docs/cosm/design.md](docs/cosm/design.md) describes
     <td width="50%" valign="top"><a href="assets/screenshots/cosm-layout.png"><img src="assets/screenshots/thumbs/cosm-layout.png" alt="Another layout: the source list on the right, the editor above the pages"></a><br>Another layout: the source list on the right, the editor above the pages</td>
     <td width="50%" valign="top"><a href="assets/screenshots/cosm-inform6.png"><img src="assets/screenshots/thumbs/cosm-inform6.png" alt="An Inform 6 program: its errors underlined as it's typed, and each in the Results, linked to its line"></a><br>An Inform 6 program: its errors underlined as it's typed, and each in the Results, linked to its line</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-new-program.png"><img src="assets/screenshots/thumbs/cosm-new-program.png" alt="Beginning a new Inform 6 program, with one of the two Inform 6 libraries Quiddity includes"></a><br>Beginning a new Inform 6 program, with one of the two Inform 6 libraries Quiddity includes</td>
+    <td width="50%" valign="top"><a href="assets/screenshots/cosm-punyinform.png"><img src="assets/screenshots/thumbs/cosm-punyinform.png" alt="The new program, using PunyInform, built and played in the Story tab"></a><br>The new program, using PunyInform, built and played in the Story tab</td>
+  </tr>
 </table>
 
 ## In VS Code

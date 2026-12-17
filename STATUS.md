@@ -37,6 +37,7 @@ When Inform moves on, Quiddity follows by moving to a new reference commit and r
 - **The language server** (`quiddity-lsp`) gives editors the compiler's problems, an outline, go to definition, hover, and completion (and for Inform 6 programs, Inform 6's errors, definitions, hover and completion), along with building, playing, testing and the rest.
 - **The VS Code extension** ([editors/vscode](editors/vscode)) is a full Inform environment in VS Code: building and releasing, the manuals and the Index, extensions, playing with pictures and sounds, tests, and the Skein.
 - **Cosm** (`src/Quiddity.Cosm`) is a desktop IDE that does all of that in its own process. It begins new projects and Inform 6 programs, and it opens Inform 6 programs too, with their errors marked as you type, definitions, hover and completion, and compiling and playing them.
+- **The Inform 6 libraries.** The Inform 6 Library and PunyInform come with Quiddity, unmodified, and Inform 6 programs that include either are given them, in Cosm, the language server and the library alike. A weekly job brings in new releases of both.
 - **The Index** can be copied for any web browser, and it's also available as data, which is what go to definition, hover and completion are built on, in the language server and in Cosm alike. The browser copy has an Explore page made from that data, with a search over everything and the map. Directory extensions can add sections of their own to the data and the Explore page.
 
 ## What's Not Done Yet

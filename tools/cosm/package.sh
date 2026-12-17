@@ -37,6 +37,7 @@ dotnet publish "$root/src/Quiddity.Cosm" -c Release -r "$rid" -p:PublishAot=true
 rm -rf "$app"/*.pdb "$app"/*.dbg "$app"/*.dSYM "$app/Internal"
 cp -Rp "$internal" "$app/Internal"
 cp "$root/LICENSE" "$root/NOTICE" "$root/CHANGES-FROM-UPSTREAM.md" "$app/"
+case "$rid" in linux-*) "$root/tools/inform6-libraries/capitals.sh" "$app/Inform6Libraries" ;; esac
 "$app/cosm" --version
 # The kits must stay compiled, as they are kept with their times: if a build compiled one
 # again, it would try to write where Cosm is installed, which can be read-only. So build a

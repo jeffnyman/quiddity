@@ -37,6 +37,21 @@ uses it under the Artistic License 2.0.
   https://github.com/DavidKinder/Inform6
   Reference commit: b310a50 (Inform 6.45 in development, release 1645)
 
+The Inform 6 libraries
+----------------------
+Quiddity includes two libraries for Inform 6 programs, unmodified, from the
+releases recorded in upstream/inform6-libraries/libraries.json:
+
+The Inform 6 Library is copyright (c) Graham Nelson 1993-2004 and David
+Griffith 2012-2025. It is offered under either the traditional Inform license
+or the Artistic License 2.0, at the user's choice; Quiddity uses it under the
+Artistic License 2.0 (its COPYING and ARTISTIC files are kept with it).
+  https://gitlab.com/DavidGriffith/inform6lib
+
+PunyInform is copyright (c) 2019 Fredrik Ramsberg and Johan Berntsson, and is
+published under the MIT License (its LICENSE file is kept with it).
+  https://github.com/johanberntsson/PunyInform
+
 Glulxe and CheapGlk
 -------------------
 Ephemeris, Quiddity's interpreter, includes ports of the Glulxe interpreter

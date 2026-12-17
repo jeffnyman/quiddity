@@ -15,11 +15,11 @@ out=$(cd "$out" && pwd)
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 
-# Inform's resources and inter's pipelines, as building quiddity-inbuild installs them
-# beside it
+# Inform's resources, inter's pipelines and the Inform 6 libraries, as building
+# quiddity-inbuild installs them beside it
 dotnet build "$root/src/Quiddity.InbuildTool" -c Release -p:Version="$version" -o "$scratch/inbuild" -nologo -v q
 mkdir "$scratch/resources"
-cp -R "$scratch/inbuild/Internal" "$scratch/inbuild/Pipelines" "$scratch/resources/"
+cp -R "$scratch/inbuild/Internal" "$scratch/inbuild/Pipelines" "$scratch/inbuild/Inform6Libraries" "$scratch/resources/"
 
 # The kits, compiled by building a project for each virtual machine. The tool is run by
 # its own executable, as it finds the other tools' resources beside it; and inbuild

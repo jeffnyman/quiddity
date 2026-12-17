@@ -91,6 +91,9 @@ jobs:
             msg '{"jsonrpc":"2.0","method":"exit"}'; } | "$package/quiddity-lsp" > lsp.log
           grep -q '"documentSymbolProvider":true' lsp.log
           ls Hello.inform/Build/output.ulx Hello.inform/Build/output.gblorb Hello.materials/Release/Hello.gblorb
+          # The Inform 6 libraries are beside the tools, with the capitalized names on Linux
+          ls "$package/Inform6Libraries/standard/parser.h" "$package/Inform6Libraries/punyinform/puny.h"
+          if [ "$RUNNER_OS" = Linux ]; then test -L "$package/Inform6Libraries/standard/Parser.h"; fi
       - name: Package Cosm
         shell: bash
         env:
@@ -119,6 +122,11 @@ jobs:
           esac
           "$cosm" --version | tee cosm.log
           grep -qx "cosm $VERSION" cosm.log
+          case "$RUNNER_OS" in
+            Windows) ls "$LOCALAPPDATA/Programs/Cosm/Inform6Libraries/standard/parser.h" ;;
+            macOS) ls /tmp/cosm/Cosm.app/Contents/Resources/Inform6Libraries/standard/parser.h ;;
+            Linux) test -L /usr/lib/cosm/Inform6Libraries/standard/Parser.h ;;
+          esac
       - uses: actions/upload-artifact@v7
         with:
           name: quiddity-${{ matrix.rid }}

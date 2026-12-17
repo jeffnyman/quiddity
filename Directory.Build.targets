@@ -8,10 +8,12 @@
     the tools it runs within itself, so it can be run from any directory. The kits are
     compiled into the copy when first needed. Copied by a target, rather than as items, so
     that the copy does not flow into the outputs of projects that reference it, such as
-    the tests.
+    the tests. The Inform 6 libraries Quiddity includes are installed beside it too, as
+    Inform6Libraries, where the library finds them for Inform 6 programs.
   -->
   <ItemGroup Condition="'$(QuiddityInstallsResources)' == 'true'">
     <QuiddityResource Include="$(MSBuildThisFileDirectory)upstream/Internal/**/*" />
+    <QuiddityInform6Library Include="$(MSBuildThisFileDirectory)upstream/inform6-libraries/**/*" />
     <QuiddityGrammar Include="$(MSBuildThisFileDirectory)upstream/src/inform7/Syntax.preform" />
   </ItemGroup>
 
@@ -22,12 +24,16 @@
   <Target Name="QuiddityInstallResources" AfterTargets="Build" Condition="'$(QuiddityInstallsResources)' == 'true'">
     <Copy SourceFiles="@(QuiddityResource)" SkipUnchangedFiles="true"
           DestinationFiles="@(QuiddityResource->'$(OutDir)Internal/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(QuiddityInform6Library)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityInform6Library->'$(OutDir)Inform6Libraries/%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(QuiddityGrammar)" SkipUnchangedFiles="true" DestinationFolder="$(OutDir)$(QuiddityEnglishBundle)" />
   </Target>
 
   <Target Name="QuiddityPublishResources" AfterTargets="Publish" Condition="'$(QuiddityInstallsResources)' == 'true'">
     <Copy SourceFiles="@(QuiddityResource)" SkipUnchangedFiles="true"
           DestinationFiles="@(QuiddityResource->'$(PublishDir)Internal/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(QuiddityInform6Library)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityInform6Library->'$(PublishDir)Inform6Libraries/%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(QuiddityGrammar)" SkipUnchangedFiles="true" DestinationFolder="$(PublishDir)$(QuiddityEnglishBundle)" />
   </Target>
 

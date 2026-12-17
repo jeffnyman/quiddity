@@ -12,6 +12,9 @@ public sealed partial class CompilationContext
     /// the program's own folder, and throws away the story file it makes: for an editor,
     /// which shows them where they lie. The program's <c>!%</c> lines are followed, as
     /// <c>inform6</c> follows them, so it can choose its own virtual machine and library.
+    /// A program using one of the Inform 6 libraries Quiddity includes (see
+    /// <see cref="Inform6Libraries.Used"/>) finds its files after its own folder's, unless
+    /// <paramref name="arguments"/> or the program's <c>!%</c> lines give an <c>include_path</c>.
     /// </summary>
     /// <param name="sourceFile">The program's main source file, such as <c>story.inf</c>.</param>
     /// <param name="arguments">
@@ -86,7 +89,7 @@ public sealed partial class CompilationContext
 #pragma warning disable QUIDDITY001 // The library's own experimental records
                 SymbolsDefined = (symbols, files) => definitions = new Inform6Definitions([.. symbols.Select(Inform6Definitions.Of)], files),
             };
-            string[] args = [.. arguments ?? [], source, Path.Combine(scratch.FullName, "story")];
+            string[] args = [.. LibraryArguments(source, arguments, sourceText), .. arguments ?? [], source, Path.Combine(scratch.FullName, "story")];
             var code = IntestPrograms.OnThread(IntestPrograms.InProcessToolsStack, () => compiler.Run(args));
             var succeeded = code == 0 && !problems.Any(p => p.Severity == ProblemSeverity.Problem);
             if (keep is null)
@@ -133,6 +136,39 @@ public sealed partial class CompilationContext
                 // The story file is only thrown away
             }
         }
+    }
+
+    /// <summary>
+    /// The include path that gives a program the library it uses, after its own folder: none
+    /// if it uses none, or says where to find what it includes, or is given an include path.
+    /// </summary>
+    private IEnumerable<string> LibraryArguments(string source, IReadOnlyList<string>? arguments, Func<string, string?>? sourceText)
+    {
+        if (arguments?.Any(a => a.Contains("include_path", StringComparison.Ordinal)) == true) yield break;
+        string text;
+        try
+        {
+            text = sourceText?.Invoke(source) ?? File.ReadAllText(source);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            yield break; // Inform 6 reports it
+        }
+        if (Inform6Libraries.SetsIcl(text, "include_path") || Inform6Libraries.Used(text) is not { } library) yield break;
+        var folder = Path.Combine(Options.Inform6LibrariesDirectory ?? Inform6Libraries.DefaultDirectory, Inform6Libraries.FolderName(library));
+        // The program's own folder in full: Inform 6 puts a separator only after a path ending
+        // in a letter or digit, so "." would not do
+        static string Slashed(string path) => Path.GetFullPath(path).TrimEnd('/', '\\').Replace('\\', '/');
+        if (!Directory.Exists(folder)) yield break;
+        yield return $"+include_path={Slashed(Path.GetDirectoryName(source)!)},{Slashed(folder)}";
+
+        // The Inform 6 Library's files are all lower case, but its language file is named by
+        // language_name, which is English by default: lower case too, for systems that tell
+        // the difference, unless the caller or program names a language
+        if (library == Inform6Library.Standard &&
+            arguments?.Any(a => a.Contains("language_name", StringComparison.Ordinal)) != true &&
+            !Inform6Libraries.SetsIcl(text, "language_name"))
+            yield return "+language_name=english";
     }
 
     private static Problem ProblemOf(Inform6Message message)

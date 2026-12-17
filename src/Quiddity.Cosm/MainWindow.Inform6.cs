@@ -116,6 +116,9 @@ public sealed partial class MainWindow
     }
 
     /// <summary>The switches and paths <c>inform6</c> is given, from the IDE's settings.</summary>
+    /// <summary>For an Inform 6 program: the libraries Quiddity includes, installed with Cosm.</summary>
+    private static CompilationOptions Inform6Options() => new() { Inform6LibrariesDirectory = Installed.PathOf("Inform6Libraries") };
+
     private IReadOnlyList<string> Inform6Arguments() => Inform6Program.Arguments(settings.Inform6Arguments);
 
     /// <summary>
@@ -132,7 +135,7 @@ public sealed partial class MainWindow
         var (main, arguments, token) = (program.Path, Inform6Arguments(), mine.Token);
         try
         {
-            var result = await Task.Run(() => new CompilationContext().CheckInform6(main, arguments,
+            var result = await Task.Run(() => new CompilationContext(Inform6Options()).CheckInform6(main, arguments,
                 file => texts.GetValueOrDefault(Path.GetFullPath(file)), token), token);
             if (checking == mine && program?.Path == main) Learn(result, quietly: true);
         }
@@ -204,7 +207,7 @@ public sealed partial class MainWindow
         var clock = Stopwatch.StartNew();
         try
         {
-            var result = await Task.Run(() => new CompilationContext().BuildInform6(main, arguments, cancellationToken: token), token);
+            var result = await Task.Run(() => new CompilationContext(Inform6Options()).BuildInform6(main, arguments, cancellationToken: token), token);
             if (program?.Path != main) return null;
             Learn(result, quietly: false);
             stage.Text = result.Succeeded

@@ -29,10 +29,11 @@ public sealed class NewProjectWindow : Window
     private readonly TextBox title = new() { MinWidth = 360, PlaceholderText = "The Example Story" };
     private readonly TextBox author = new() { MinWidth = 360 };
     private readonly TextBox folder = new() { MinWidth = 360 };
-    private readonly CheckBox withLibrary = new()
+    private readonly ComboBox library = new()
     {
-        Content = "Use the Inform 6 library (Parser, VerbLib and Grammar)",
-        IsChecked = true,
+        ItemsSource = new[] { "The Inform 6 Library", "PunyInform", "None" },
+        SelectedIndex = 0,
+        MinWidth = 360,
     };
     private readonly TextBlock makes = new() { TextWrapping = TextWrapping.Wrap, MaxWidth = 520, Opacity = 0.75, HorizontalAlignment = HorizontalAlignment.Left };
     private readonly TextBlock failed = new() { Foreground = Brushes.IndianRed, TextWrapping = TextWrapping.Wrap, MaxWidth = 520, IsVisible = false, HorizontalAlignment = HorizontalAlignment.Left };
@@ -78,7 +79,7 @@ public sealed class NewProjectWindow : Window
                 if (f.Length == 0 || !Path.IsPathRooted(f)) throw new ArgumentException("The folder is needed, as a full path.");
                 var made = kind == NewKind.Inform7Project
                     ? Story.CreateProject(f, t, a, example?.Source).ProjectPath!
-                    : Inform6Program.Create(f, t, a, withLibrary.IsChecked == true);
+                    : Inform6Program.Create(f, t, a, Library());
                 if (example is null) settings.Author = a;
                 settings.NewFolder = f;
                 settings.Save();
@@ -95,7 +96,7 @@ public sealed class NewProjectWindow : Window
         var form = new Grid
         {
             ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"),
-            RowDefinitions = new RowDefinitions(example is null ? "Auto,Auto,Auto" : "Auto,Auto"),
+            RowDefinitions = new RowDefinitions(example is null ? "Auto,Auto,Auto,Auto" : "Auto,Auto"),
             ColumnSpacing = 12,
             RowSpacing = 10,
         };
@@ -110,12 +111,17 @@ public sealed class NewProjectWindow : Window
         Put(form, Label("Folder"), folderRow, 0);
         Put(form, folder, folderRow, 1);
         Put(form, browse, folderRow, 2);
+        if (kind == NewKind.Inform6Program)
+        {
+            Put(form, Label("Library"), 3, 0);
+            Put(form, library, 3, 1);
+        }
 
         var about = kind == NewKind.Inform7Project
             ? example is null
                 ? "The project begins with its title, its author and one room, so it compiles at once."
                 : "The project's source is the example's."
-            : "The program is a single .inf file. Using the library needs the library's folder in IDE Settings, as +include_path=...";
+            : "The program is a single .inf file. With a library, it begins as a story with one room. Quiddity includes both libraries, and gives a program the one it includes, unless an include path is set in IDE Settings.";
         var panel = new StackPanel
         {
             Margin = new Thickness(16),
@@ -126,7 +132,6 @@ public sealed class NewProjectWindow : Window
                 form,
             },
         };
-        if (kind == NewKind.Inform6Program) panel.Children.Add(withLibrary);
         panel.Children.Add(makes);
         panel.Children.Add(failed);
         panel.Children.Add(new StackPanel
@@ -143,6 +148,14 @@ public sealed class NewProjectWindow : Window
             title.SelectAll();
         };
     }
+
+    /// <summary>The library chosen for a new Inform 6 program, if any.</summary>
+    private Inform6Library? Library() => library.SelectedIndex switch
+    {
+        0 => Inform6Library.Standard,
+        1 => Inform6Library.PunyInform,
+        _ => null,
+    };
 
     /// <summary>Says what will be made, and where.</summary>
     private void ShowMakes()

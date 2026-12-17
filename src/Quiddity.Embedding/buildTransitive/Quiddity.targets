@@ -2,9 +2,9 @@
 
   <!--
     From the NuGet package Quiddity: Inform's built-in resources, with their kits compiled,
-    and inter's own pipelines, copied beside the program as Internal and Pipelines when it
-    is built or published, where Quiddity.CompilationContext and the tools it runs look
-    for them by default.
+    inter's own pipelines, and the Inform 6 libraries Quiddity includes, copied beside the
+    program as Internal, Pipelines and Inform6Libraries when it is built or published,
+    where Quiddity.CompilationContext and the tools it runs look for them by default.
   -->
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)../resources/**/*"

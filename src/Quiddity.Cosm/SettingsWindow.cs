@@ -51,7 +51,7 @@ public sealed class SettingsWindow : Window
     };
     private readonly TextBox inform6Arguments = new()
     {
-        PlaceholderText = "-v8 +include_path=C:/Inform/lib",
+        PlaceholderText = "-v8",
         FontFamily = new FontFamily(IdeSettings.MonospacedFonts),
         MinWidth = 320,
     };
@@ -168,8 +168,9 @@ public sealed class SettingsWindow : Window
         Put(more, inform6Arguments, 9, 1);
         var inform6Note = new TextBlock
         {
-            Text = "Given to Inform 6 before the program, as on its command line, such as where its library is. " +
-                   "A program's own !% lines are followed too.",
+            Text = "Given to Inform 6 before the program, as on its command line, such as -v8. " +
+                   "A program that includes the Inform 6 Library or PunyInform is given the copy Quiddity includes, " +
+                   "unless an +include_path is set here (or on its !% lines). A program's own !% lines are followed too.",
             Opacity = 0.7,
             FontSize = 12,
             TextWrapping = TextWrapping.Wrap,

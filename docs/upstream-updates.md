@@ -109,3 +109,7 @@ Run every test project, one at a time, in Release, then `tools/test-compiler-sam
 - The Inform version named in [README.md](../README.md), [STATUS.md](../STATUS.md) and the package's description (`src/Quiddity.Embedding/PACKAGE.md`), if it changed.
 
 When the pull request is merged, the new reference build replaces the old one in WSL.
+
+## The Inform 6 Libraries
+
+The Inform 6 libraries Quiddity includes (`upstream/inform6-libraries`) aren't part of Inform's repository, and they're updated on their own. Every Monday the workflow `.github/workflows/inform6-libraries.yml` runs `tools/inform6-libraries/update.py`, which looks for a newer release of each library (a version tag of the Inform 6 Library on GitLab, the latest GitHub release of PunyInform). If it finds one, it brings in that release's files unchanged, records the tag and commit in `libraries.json`, runs `Inform6LibraryTests`, and opens a pull request saying how the tests went. Pull requests opened by a workflow don't start CI, so close and reopen one to run it. The script can also be run by hand, and `--force` brings in each library's newest release again.

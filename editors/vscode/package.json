@@ -458,7 +458,7 @@
           },
           "default": [],
           "scope": "machine-overridable",
-          "markdownDescription": "Switches and path settings for Inform 6, as on its command line, when it compiles an Inform 6 program (an `.inf` file) for its errors: for example `[\"-G\", \"+include_path=/path/to/library\"]` for Glulx and a library. Relative paths are from the program's folder. A program's own `!%` lines are followed too."
+          "markdownDescription": "Switches and path settings for Inform 6, as on its command line, when it compiles an Inform 6 program (an `.inf` file) for its errors: for example `[\"-G\"]` for Glulx. A program that includes the Inform 6 Library or PunyInform is given the copy Quiddity includes, unless an `+include_path` is set here (or on its `!%` lines). Relative paths are from the program's folder. A program's own `!%` lines are followed too."
         },
         "quiddity.internalPath": {
           "type": "string",
