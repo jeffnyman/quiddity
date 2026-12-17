@@ -26,6 +26,7 @@ dotnet publish "$root/src/Quiddity.LanguageServer" -c Release -r "$rid" -p:Publi
 # the other tools, which are compiled into them
 rm -rf "$stage"/*.pdb "$stage"/*.dbg "$stage"/*.dSYM "$stage"/*.runtimeconfig.json "$stage"/*.deps.json
 cp "$root/LICENSE" "$root/NOTICE" "$root/CHANGES-FROM-UPSTREAM.md" "$stage/"
+case "$rid" in linux-*) "$root/tools/inform6-libraries/capitals.sh" "$stage/Inform6Libraries" ;; esac
 cat > "$stage/README.txt" <<TEXT
 Quiddity $version ($rid)
 

@@ -24,46 +24,19 @@ public sealed class Inform6Program
     public string Name => System.IO.Path.GetFileName(Path);
 
     /// <summary>
-    /// Begins a new program, <c>Title.inf</c> in <paramref name="folder"/>: one that prints a
-    /// line and stops, or, using the Inform 6 library, a story with one room (which needs the
-    /// library's folder in the Inform 6 settings). Its path; it is an error if it exists already.
+    /// Begins a new program, <c>Title.inf</c> in <paramref name="folder"/>, using a library
+    /// Quiddity includes, or none (see <see cref="Inform6Libraries.NewProgram"/>). Its path; it
+    /// is an error if it exists already.
     /// </summary>
-    public static string Create(string folder, string title, string author, bool withLibrary)
+    public static string Create(string folder, string title, string author, Inform6Library? library)
     {
         var name = Story.ProjectName(title);
         if (name.Length == 0) throw new ArgumentException("The title has no characters usable in a file's name.");
         var file = System.IO.Path.Combine(folder, name + ".inf");
         if (File.Exists(file) || Directory.Exists(file)) throw new IOException($"{file} already exists.");
         Directory.CreateDirectory(folder);
-        File.WriteAllText(file, Template(title.Trim(), author.Trim(), withLibrary));
+        File.WriteAllText(file, Inform6Libraries.NewProgram(title, author, library));
         return file;
-    }
-
-    /// <summary>
-    /// The text a new program begins with. Inform 6 strings have no escape for a double
-    /// quotation mark (they print <c>~</c> as one), so any in the title or author become that.
-    /// </summary>
-    public static string Template(string title, string author, bool withLibrary)
-    {
-        static string Quoted(string s) => s.Replace('"', '~');
-        var by = author.Length > 0 ? $" by {author}" : "";
-        if (!withLibrary)
-            return $"! {title}{by}\n\n" +
-                "[ Main;\n" +
-                $"    print \"{Quoted(title)}^\";\n" +
-                "];\n";
-        return $"! {title}{by}\n\n" +
-            $"Constant Story \"{Quoted(title)}\";\n" +
-            $"Constant Headline \"^An Interactive Fiction{Quoted(by)}^\";\n\n" +
-            "Include \"Parser\";\n" +
-            "Include \"VerbLib\";\n\n" +
-            "Object Starting_Room \"Starting Room\"\n" +
-            "  with description \"An empty room.\",\n" +
-            "  has light;\n\n" +
-            "[ Initialise;\n" +
-            "    location = Starting_Room;\n" +
-            "];\n\n" +
-            "Include \"Grammar\";\n";
     }
 
     /// <summary>Whether a file is the main source file of an Inform 6 program, as Cosm opens one: an <c>.inf</c> or <c>.i6</c> file.</summary>

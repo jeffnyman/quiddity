@@ -38,6 +38,14 @@ public sealed record CompilationOptions
     public string? LegacyExtensionsDirectory { get; init; }
 
     /// <summary>
+    /// The Inform 6 libraries Quiddity includes, for <see cref="CompilationContext.CheckInform6"/>
+    /// and <see cref="CompilationContext.BuildInform6"/>: by default, those installed beside the
+    /// running program (<see cref="Inform6Libraries.DefaultDirectory"/>). A program using one of
+    /// them is given it, unless an <c>include_path</c> is given, by the caller or the program.
+    /// </summary>
+    public string? Inform6LibrariesDirectory { get; init; }
+
+    /// <summary>
     /// The directory against which relative paths are resolved, and in which the tools run.
     /// By default, the process's current directory, read when a run begins. Runs with
     /// different working directories can be made at once.

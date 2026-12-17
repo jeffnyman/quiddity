@@ -1,0 +1,133 @@
+// Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
+
+using Xunit;
+
+namespace Quiddity.Compiler.Tests;
+
+/// <summary>
+/// The Inform 6 libraries Quiddity includes (upstream/inform6-libraries): which a program
+/// uses, that the programs a new one begins with compile with them, and that a program is
+/// given its library only when nothing says where its includes are.
+/// </summary>
+public sealed class Inform6LibraryTests
+{
+    private static readonly string Libraries = Path.Combine(Staging.RepositoryRoot, "upstream", "inform6-libraries");
+
+    private static CompilationContext Context(string? libraries = null) =>
+        new(new CompilationOptions { Inform6LibrariesDirectory = libraries ?? Libraries });
+
+    [Fact]
+    public void TellsWhichLibraryAProgramUses()
+    {
+        Assert.Equal(Inform6Library.Standard, Inform6Libraries.Used("Include \"Parser\";\nInclude \"VerbLib\";\n"));
+        Assert.Equal(Inform6Library.Standard, Inform6Libraries.Used("  include \"grammar.h\";"));
+        Assert.Equal(Inform6Library.PunyInform, Inform6Libraries.Used("Include \"globals.h\";\nInclude \"parser\";\nInclude \"puny.h\";\n"));
+        Assert.Null(Inform6Libraries.Used("! Include \"Parser\";\n[ Main; ];\n"));
+        Assert.Null(Inform6Libraries.Used("Include \"lamps\";\n"));
+    }
+
+    [Theory]
+    [InlineData(null, new string[0], ".z5")]
+    [InlineData(Inform6Library.Standard, new string[0], ".z5")]
+    [InlineData(Inform6Library.Standard, new[] { "-G" }, ".ulx")]
+    [InlineData(Inform6Library.PunyInform, new string[0], ".z5")]
+    [InlineData(Inform6Library.PunyInform, new[] { "-v3" }, ".z3")]
+    public void NewProgramsCompileWithTheirLibrary(Inform6Library? library, string[] arguments, string extension)
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-i6lib-");
+        try
+        {
+            var main = Path.Combine(folder.FullName, "lantern.inf");
+            File.WriteAllText(main, Inform6Libraries.NewProgram("The \"Brass\" Lantern", "Jeff Nyman", library));
+            var built = Context().BuildInform6(main, arguments);
+            Assert.True(built.Succeeded, built.Output);
+            Assert.Empty(built.Problems);
+            Assert.Equal(Path.Combine(folder.FullName, "lantern" + extension), built.StoryFilePath);
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    [Theory]
+    [InlineData(Inform6Library.Standard, new string[0])]
+    [InlineData(Inform6Library.Standard, new[] { "-G" })]
+    [InlineData(Inform6Library.PunyInform, new string[0])]
+    public async Task NewProgramsPlay(Inform6Library library, string[] arguments)
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-i6lib-");
+        try
+        {
+            var main = Path.Combine(folder.FullName, "lantern.inf");
+            File.WriteAllText(main, Inform6Libraries.NewProgram("Lantern", "Jeff Nyman", library));
+            var built = Context().BuildInform6(main, arguments);
+            Assert.True(built.Succeeded, built.Output);
+            using var session = PlaySession.Open(built.StoryFile!, new PlayOptions { WorkingDirectory = folder.FullName });
+            var turns = await session.PlayCommandsAsync(["look"]);
+            var opening = turns[0].Pause.MainWindowText();
+            Assert.Contains("An Interactive Fiction by Jeff Nyman", opening, StringComparison.Ordinal);
+            Assert.Contains("Starting Room", opening, StringComparison.Ordinal);
+            Assert.Contains("An empty room.", turns[1].Pause.MainWindowText(), StringComparison.Ordinal);
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    [Fact]
+    public void FindsTheProgramsOwnFilesFirst()
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-i6lib-");
+        try
+        {
+            // A grammar.h of the program's own (the library's, with more) is found before the library's
+            var main = Path.Combine(folder.FullName, "own.inf");
+            File.WriteAllText(main, Inform6Libraries.NewProgram("Own", "", Inform6Library.Standard));
+            File.WriteAllText(Path.Combine(folder.FullName, "grammar.h"),
+                File.ReadAllText(Path.Combine(Libraries, "standard", "grammar.h")) + "\nInclude \"lamps\";\n");
+            File.WriteAllText(Path.Combine(folder.FullName, "lamps.h"), "Constant LAMPS;\n");
+            var checkedOwn = Context().CheckInform6(main);
+            Assert.True(checkedOwn.Succeeded, checkedOwn.Output);
+#pragma warning disable QUIDDITY001 // The files the program read
+            var read = checkedOwn.Inform6Definitions!.Files.Select(Path.GetFullPath).ToList();
+#pragma warning restore QUIDDITY001
+            Assert.Contains(Path.Combine(folder.FullName, "grammar.h"), read, StringComparer.OrdinalIgnoreCase);
+            Assert.Contains(Path.Combine(folder.FullName, "lamps.h"), read, StringComparer.OrdinalIgnoreCase);
+            Assert.Contains(Path.GetFullPath(Path.Combine(Libraries, "standard", "parser.h")), read, StringComparer.OrdinalIgnoreCase);
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    [Fact]
+    public void GivesNoLibraryWhenAnIncludePathIsGiven()
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-i6lib-");
+        try
+        {
+            var main = Path.Combine(folder.FullName, "given.inf");
+            var program = Inform6Libraries.NewProgram("Given", "", Inform6Library.Standard);
+            File.WriteAllText(main, program);
+            Assert.True(Context().CheckInform6(main).Succeeded);
+
+            // By the caller, by the program's own !% lines, or with no libraries to give
+            Assert.False(Context().CheckInform6(main, ["+include_path=nowhere"]).Succeeded);
+            File.WriteAllText(main, "!% +include_path=nowhere\n" + program);
+            Assert.False(Context().CheckInform6(main).Succeeded);
+            File.WriteAllText(main, program);
+            Assert.False(Context(Path.Combine(folder.FullName, "none")).CheckInform6(main).Succeeded);
+
+            // The editor's text of the program, not the file's, says which library it uses
+            File.WriteAllText(main, "[ Main; ];\n");
+            Assert.True(Context().CheckInform6(main, sourceText: path => path == main ? program : null).Succeeded);
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+}

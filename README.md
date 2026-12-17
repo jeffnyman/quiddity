@@ -19,11 +19,12 @@ The name has a second life in Clive Barker's fiction, which is where Quiddity's 
 ## What's Here
 
 - **The toolchain.** Each of Inform's command-line tools has a Quiddity counterpart: `quiddity` (the compiler, `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. `quiddity-inbuild` runs the whole chain, from source text to a released story, in one process.
-- **Cosm, the IDE.** A desktop IDE for Inform 7 that runs the whole toolchain in its own process. More on it below.
+- **Cosm, the IDE.** A desktop IDE for Inform 7 that runs the whole toolchain in its own process. It starts new projects, and it opens, checks, builds and plays Inform 6 programs too. More on it below.
 - **The VS Code extension.** [Quiddity for Visual Studio Code](editors/vscode) gives you Inform 7 and Inform 6 in VS Code: problems as you write, building and releasing, the manuals and the Index, playing and testing, and the Skein.
 - **The language server.** `quiddity-lsp` gives any editor that speaks the Language Server Protocol the compiler's problems, an outline, go to definition, hover, and completion, and Inform 6's errors, definitions, hover and completion for Inform 6 programs. The VS Code extension uses it, and it works in editors like Neovim too.
 - **The library.** The [Quiddity](https://www.nuget.org/packages/Quiddity) NuGet package runs all of this from .NET code, without starting a process.
 - **Ephemeris, the interpreter.** It plays Glulx and Z-machine (versions 5 and 8) stories, and it's what Cosm, the extension, and the library play stories with.
+- **The Inform 6 libraries.** The [Inform 6 Library](https://gitlab.com/DavidGriffith/inform6lib) and [PunyInform](https://github.com/johanberntsson/PunyInform) come with Quiddity, unmodified, so an Inform 6 program that includes either one just works, in Cosm, the extension and the library alike. A weekly job brings in each new release.
 
 [USING.md](USING.md) shows how to use each of these, and [STATUS.md](STATUS.md) says where the project stands and how it's tested.
 
@@ -32,7 +33,7 @@ The name has a second life in Clive Barker's fiction, which is where Quiddity's 
 Each [release](https://github.com/jeffnyman/quiddity/releases) has:
 
 - **Cosm** for Windows (an installer), macOS on Apple silicon (a disk image), and Linux (a `.deb` and a tarball).
-- **The tools** (`quiddity-inbuild` and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS on Apple silicon. Each is a native program that doesn't need .NET installed, and comes with Inform's resources and compiled kits beside it.
+- **The tools** (`quiddity-inbuild` and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS on Apple silicon. Each is a native program that doesn't need .NET installed, and comes with Inform's resources and compiled kits beside it, along with the Inform 6 libraries.
 
 On a Mac or on Linux, you can install the tools with [Homebrew](https://brew.sh) instead:
 
@@ -48,7 +49,7 @@ Releases are marked as pre-releases while the version of Inform that Quiddity fo
 
 ## Cosm, the IDE
 
-Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7. It's an Avalonia application, and it runs everything in its own process. You can edit a project's source (including headings kept in files of their own, with hover, go to definition and completion), build and release it, read the Results, the Index and the manuals, play the story, keep its Skein and Transcript, run its tests, and manage extensions. I didn't try to copy the layout of the Inform apps: the panels can be closed, resized and rearranged as you like.
+Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7. It's an Avalonia application, and it runs everything in its own process. You can start a new project (or begin one from an example in the manuals), edit a project's source (including headings kept in files of their own, with hover, go to definition and completion), build and release it, read the Results, the Index and the manuals, play the story, keep its Skein and Transcript, run its tests, and manage extensions. It works with Inform 6 programs too: it starts them, with either of the libraries Quiddity includes, marks their errors as you type, and builds and plays them. I didn't try to copy the layout of the Inform apps: the panels can be closed, resized and rearranged as you like.
 
 It's still a prototype. It's been checked on Windows and Linux, but not yet on a Mac. [docs/cosm/design.md](docs/cosm/design.md) describes how it's put together.
 
