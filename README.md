@@ -1,4 +1,6 @@
-# Quiddity
+<h1 align="center">
+  <img src="assets/quiddity-title.png" width="380" alt="Quiddity">
+</h1>
 
 <p align="center">
   <a href="https://github.com/jeffnyman/quiddity/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jeffnyman/quiddity/ci.yml?branch=main&style=for-the-badge&label=ci" alt="CI"></a>
@@ -15,6 +17,10 @@ The goal is a compiler that produces exactly the same output as Inform 7 does, b
 *Quiddity* is an old word for the "whatness" of a thing: what it essentially is, as opposed to the accidents of how it happens to be made. That's the whole idea of the project. The compiler moves from literate C into C#, and its accidents (the language, the memory model, the build tooling) are free to change. Its substance (the stories it accepts, the code it generates, the problems it reports) has to arrive intact.
 
 The name has a second life in Clive Barker's fiction, which is where Quiddity's interpreter, Ephemeris, and its IDE, Cosm, get their names. [Why "Quiddity"?](docs/whence.md) tells the whole story, and [Received According to the Receiver](docs/meditation.md) is a longer meditation on what porting a compiler means.
+
+<p align="center">
+  <img src="assets/quiddity-logo.png" width="180" alt="The Quiddity Q">
+</p>
 
 ## What's Here
 
