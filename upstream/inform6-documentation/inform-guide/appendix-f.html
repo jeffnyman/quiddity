@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en" data-page="appendix-f">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix F: Veneer Routines Reference - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html" class="active" aria-current="page">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-F">Appendix F: Veneer Routines Reference</h1>
+<p>This appendix lists and documents every compiler-generated <strong>veneer routine</strong>.
+The veneer is a layer of run-time support code that the compiler automatically
+inserts into the output file. It bridges the gap between language constructs and
+the underlying virtual machine capabilities.</p>
+<h2 id="sec-F-1">§F.1 What Are Veneer Routines?<a class="heading-anchor" href="#sec-F-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When you write Inform 6 code that uses high-level features - property access,
+message passing, <code>metaclass()</code>, <code>move</code>, <code>give</code>, article printing, and so on -
+the compiler must translate these into sequences of virtual machine
+instructions. Many of these operations are too complex for inline code, so the
+compiler emits small <strong>veneer routines</strong>: self-contained functions compiled from
+built-in source text held inside the compiler itself.</p>
+<p>The key characteristics of veneer routines are:</p>
+<ol>
+<li>
+<p><strong>Demand-driven compilation.</strong> A veneer routine is only compiled into the
+output if the program actually uses the language feature that requires it.
+During code generation, the compiler tracks which routines are needed and
+emits only those at the end of compilation.</p>
+</li>
+<li>
+<p><strong>Dependency chains.</strong> Many veneer routines call other veneer routines. When
+one is marked as needed, it recursively marks all its dependencies. For
+example, marking <code>CA__Pr</code> (the message-passing routine) also marks
+<code>Z__Region</code>, <code>Cl__Ms</code>, <code>RT__Err</code>, and others.</p>
+</li>
+<li>
+<p><strong>Replaceable.</strong> If the program (or a library it includes) defines a routine
+with the <strong>same name</strong> (matching is case-sensitive) as a veneer routine, the
+compiler uses the programmer-supplied version instead of the built-in one.
+The standard library replaces several veneer routines with more capable
+versions (e.g., <code>R_Process</code>, <code>PrintShortName</code>, <code>EnglishNumber</code>, <code>CInDefArt</code>,
+<code>Box__Routine</code>). See <a href="#sec-F-11" class="xref">§F.11</a> for the full list and for a note on the article
+routines, where a casing difference means <code>DefArt</code>/<code>InDefArt</code>/ <code>CDefArt</code> are
+<em>not</em> in fact overridden.</p>
+</li>
+<li>
+<p><strong>Platform-specific implementations.</strong> Each veneer routine has separate
+Z-machine and Glulx implementations. The Z-machine versions use Z-code
+opcodes; the Glulx versions use Glulx opcodes and memory layout. The compiler
+selects the appropriate set based on the compilation target.</p>
+</li>
+<li>
+<p><strong>Debug-aware.</strong> Many veneer routines include conditional tracing code,
+compiled only when <code>DEBUG</code> or <code>INFIX</code> is defined. This allows the run-time to
+report object moves, property changes, attribute changes, and message sends
+to aid debugging.</p>
+</li>
+</ol>
+<p>There are exactly <strong>48</strong> veneer routines (numbered 0-47).</p>
+<h2 id="sec-F-2">§F.2 How Veneer Routines Are Compiled<a class="heading-anchor" href="#sec-F-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compilation of veneer routines follows this process:</p>
+<ol>
+<li>
+<p><strong>During code generation</strong>, when the compiler encounters a language construct
+that requires a veneer routine (e.g., the <code>.</code> property-read operator
+compiling to a call to <code>RV__Pr</code>), it calls <code>veneer_routine(code)</code> which marks
+the routine as <code>VR_CALLED</code> and recursively marks all its dependencies.</p>
+</li>
+<li>
+<p><strong>At the end of the compilation pass</strong>, <code>compile_veneer()</code> is invoked. It
+iterates over all 48 veneer slots. For each routine marked <code>VR_CALLED</code>:</p>
+<ul>
+<li>If the routine's name is <strong>unknown</strong> (not yet defined in the symbol table),
+the compiler concatenates the routine's built-in source fragments and
+compiles them as an Inform routine.</li>
+<li>If the routine's name is <strong>already defined</strong> as a <code>Routine</code> symbol, the
+compiler uses the existing definition. This is how <code>Replace</code> works for
+veneer routines - the programmer's definition takes priority.</li>
+<li>If the name is defined but not as a routine, the compiler reports an error.</li>
+</ul>
+</li>
+<li>
+<p>This process repeats in a loop because compiling one veneer routine may mark
+additional dependencies as needed. The loop continues until it marks no new
+routines.</p>
+</li>
+</ol>
+<h3 id="appendix-f--using-replace-with-veneer-routines">Using <code>Replace</code> with Veneer Routines<a class="heading-anchor" href="#appendix-f--using-replace-with-veneer-routines" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>You can override any veneer routine by defining a routine with the same name in
+your source code. The standard library does this for several routines. When you
+write:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Replace</span> PrintShortName;
+
+[ PrintShortName obj;
+    <span class="tok-comment">! Your custom implementation</span>
+    ...
+];
+</code></pre>
+<p>The compiler will use your version instead of the built-in veneer code. This
+works because the compiler compiles veneer routines only at the end of the pass;
+if the symbol is already defined, it skips the veneer source.</p>
+<h2 id="sec-F-3">§F.3 Complete Veneer Routine Listing<a class="heading-anchor" href="#sec-F-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following table lists all 48 veneer routines by their index number, name,
+and functional category.</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Name</th>
+<th>Category</th>
+<th>Both VMs?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>Box__Routine</code></td>
+<td>Statement support</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>R_Process</code></td>
+<td>Action processing</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>DefArt</code></td>
+<td>Printing</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>InDefArt</code></td>
+<td>Printing</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>CDefArt</code></td>
+<td>Printing</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>CInDefArt</code></td>
+<td>Printing</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>PrintShortName</code></td>
+<td>Printing</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>EnglishNumber</code></td>
+<td>Printing</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>Print__PName</code></td>
+<td>Printing</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>WV__Pr</code></td>
+<td>Property write</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>RV__Pr</code></td>
+<td>Property read</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>CA__Pr</code></td>
+<td>Message passing / property call</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>IB__Pr</code></td>
+<td>Property pre-increment</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>IA__Pr</code></td>
+<td>Property post-increment</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>DB__Pr</code></td>
+<td>Property pre-decrement</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>DA__Pr</code></td>
+<td>Property post-decrement</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>RA__Pr</code></td>
+<td>Property address read</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>RL__Pr</code></td>
+<td>Property length read</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>RA__Sc</code></td>
+<td>Superclass (::) operator</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>OP__Pr</code></td>
+<td><code>provides</code> operator</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>OC__Cl</code></td>
+<td><code>ofclass</code> operator</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>Copy__Primitive</code></td>
+<td>Object deep copy</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>RT__Err</code></td>
+<td>Run-time error reporting</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>Z__Region</code></td>
+<td>Value type detection</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>Unsigned__Compare</code></td>
+<td>Unsigned comparison</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>Meta__class</code></td>
+<td><code>metaclass()</code> function</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>CP__Tab</code></td>
+<td>Common property table search</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>Cl__Ms</code></td>
+<td>Class message dispatch</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>RT__ChT</code></td>
+<td>Checked <code>move</code></td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>RT__ChR</code></td>
+<td>Checked <code>remove</code></td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>RT__ChG</code></td>
+<td>Checked <code>give</code></td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>RT__ChGt</code></td>
+<td>Checked <code>give ~</code> (remove attribute)</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>RT__ChPS</code></td>
+<td>Checked property store (<code>.</code> write)</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>RT__ChPR</code></td>
+<td>Checked property read (<code>.</code> read)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>RT__TrPS</code></td>
+<td>Trace property setting</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>RT__ChLDB</code></td>
+<td>Checked byte load (<code>-&gt;</code> read)</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>RT__ChLDW</code></td>
+<td>Checked word load (<code>--&gt;</code> read)</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>RT__ChSTB</code></td>
+<td>Checked byte store (<code>-&gt;</code> write)</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>RT__ChSTW</code></td>
+<td>Checked word store (<code>--&gt;</code> write)</td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>RT__ChPrintC</code></td>
+<td>Checked <code>print (char)</code></td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>RT__ChPrintA</code></td>
+<td>Checked <code>print (address)</code></td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>RT__ChPrintS</code></td>
+<td>Checked <code>print (string)</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>RT__ChPrintO</code></td>
+<td>Checked <code>print (object)</code></td>
+<td>Yes (different implementations)</td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>OB__Move</code></td>
+<td>Low-level object move</td>
+<td><strong>Glulx only</strong></td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>OB__Remove</code></td>
+<td>Low-level object remove</td>
+<td><strong>Glulx only</strong></td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>Print__Addr</code></td>
+<td>Print dictionary word by address</td>
+<td><strong>Glulx only</strong></td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>Glk__Wrap</code></td>
+<td>Glk dispatch wrapper</td>
+<td><strong>Glulx only</strong></td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>Dynam__String</code></td>
+<td>Dynamic string (printing variable)</td>
+<td><strong>Glulx only</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note on Glulx-only routines (43-47):</strong> The Z-machine has built-in opcodes for
+object tree manipulation (<code>@insert_obj</code>, <code>@remove_obj</code>), dictionary word
+printing (<code>@print_addr</code>), and no Glk or dynamic string system. Glulx lacks these
+opcodes, so the veneer must provide them in software.</p>
+<h2 id="sec-F-4">§F.4 Printing Routines (0-8)<a class="heading-anchor" href="#sec-F-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These routines implement print rule syntax and article printing. The standard
+library is expected to replace most of them with more capable versions. The
+veneer provides minimal fallbacks so that programs which do not include the
+library can still compile.</p>
+<h3 id="sec-F-4-1">§F.4.1 <code>Box__Routine</code> (Index 0)<a class="heading-anchor" href="#sec-F-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Implements the <code>box</code> statement, which displays quoted text in a
+centered box on the upper window.</p>
+<p><strong>Invoked by:</strong> The <code>box</code> statement.</p>
+<p><strong>Signature:</strong> <code>Box__Routine(maxw, table)</code></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>maxw</code> - the width (in characters) of the widest line in the box.</li>
+<li><code>table</code> - address of a word array. Entry 0 is the number of lines; entries 1
+through <em>n</em> are packed string addresses for each line.</li>
+</ul>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> Splits the screen, opens the upper window, centers the box
+text using <code>@set_cursor</code> and <code>style reverse</code>, then transcribes the box content
+to the transcript stream (<code>@output_stream $ffff</code>).</li>
+<li>[Glulx] Calls <code>glk($0086, 7)</code> to set a block-quote style, prints each line
+with a newline, then restores <code>glk($0086, 0)</code> for normal style. This is a
+simplified implementation; the library typically provides a more sophisticated
+version.</li>
+</ul>
+<p><strong>Typically replaced by:</strong> The standard library, which provides a more
+full-featured box display.</p>
+<h3 id="sec-F-4-2">§F.4.2 <code>R_Process</code> (Index 1)<a class="heading-anchor" href="#sec-F-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Processes a generated action at run-time. This is the entry point
+for action execution via the <code>&lt;&lt;Action&gt;&gt;</code> and <code>&lt;Action&gt;</code> syntax.</p>
+<p><strong>Invoked by:</strong> Action statements (<code>&lt;&lt;Action noun second&gt;&gt;</code>).</p>
+<p><strong>Signature:</strong> <code>R_Process(a, b, c, d)</code></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>a</code> - the action number.</li>
+<li><code>b</code> - the noun (first argument).</li>
+<li><code>c</code> - the second argument.</li>
+<li><code>d</code> - optional; if nonzero, the actor for the action.</li>
+</ul>
+<p><strong>Veneer behavior:</strong> The minimal veneer implementation prints a diagnostic:
+<code>Action &lt;a b c&gt;</code> or <code>Action &lt;a b c, d&gt;</code>. This lets non-library programs compile
+action statements without errors, though the actions will not be processed.</p>
+<p><strong>Typically replaced by:</strong> The standard library's action processing system.</p>
+<h3 id="sec-F-4-3">§F.4.3 <code>DefArt</code> (Index 2)<a class="heading-anchor" href="#sec-F-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints the definite article form of an object's name (e.g., &quot;the
+lamp&quot;).</p>
+<p><strong>Invoked by:</strong> The <code>print (the) obj</code> and <code>print (DefArt) obj</code> syntax.</p>
+<p><strong>Signature:</strong> <code>DefArt(obj)</code></p>
+<p><strong>Veneer behavior:</strong> Prints <code>the</code> followed by the object's short name.</p>
+<p><strong>Not overridden by the library:</strong> The standard library defines its own article
+routine <code>Defart</code> (lowercase &quot;art&quot;), which is a <em>different</em>, case-sensitive
+symbol from the veneer's <code>DefArt</code>. The veneer <code>DefArt</code> therefore remains in
+force; the library calls its own <code>Defart</code> directly. See <a href="#sec-F-11" class="xref">§F.11</a>.</p>
+<h3 id="sec-F-4-4">§F.4.4 <code>InDefArt</code> (Index 3)<a class="heading-anchor" href="#sec-F-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints the indefinite article form of an object's name (e.g., &quot;a
+lamp&quot;).</p>
+<p><strong>Invoked by:</strong> The <code>print (a) obj</code> and <code>print (InDefArt) obj</code> syntax.</p>
+<p><strong>Signature:</strong> <code>InDefArt(obj)</code></p>
+<p><strong>Veneer behavior:</strong> Prints <code>a</code> followed by the object's short name.</p>
+<p><strong>Not overridden by the library:</strong> The standard library defines <code>Indefart</code>
+(lowercase &quot;art&quot;), a different case-sensitive symbol from the veneer's
+<code>InDefArt</code>, so this veneer routine is not replaced. See <a href="#sec-F-11" class="xref">§F.11</a>.</p>
+<h3 id="sec-F-4-5">§F.4.5 <code>CDefArt</code> (Index 4)<a class="heading-anchor" href="#sec-F-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints the capitalized definite article form (e.g., &quot;The lamp&quot;).</p>
+<p><strong>Invoked by:</strong> The <code>print (The) obj</code> and <code>print (CDefArt) obj</code> syntax.</p>
+<p><strong>Signature:</strong> <code>CDefArt(obj)</code></p>
+<p><strong>Veneer behavior:</strong> Prints <code>The</code> followed by the object's short name.</p>
+<p><strong>Not overridden by the library:</strong> The standard library defines <code>CDefart</code>
+(lowercase &quot;art&quot;), a different case-sensitive symbol from the veneer's
+<code>CDefArt</code>, so this veneer routine is not replaced. See <a href="#sec-F-11" class="xref">§F.11</a>.</p>
+<h3 id="sec-F-4-6">§F.4.6 <code>CInDefArt</code> (Index 5)<a class="heading-anchor" href="#sec-F-4-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints the capitalized indefinite article form (e.g., &quot;A lamp&quot;).</p>
+<p><strong>Invoked by:</strong> The <code>print (A) obj</code> and <code>print (CInDefArt) obj</code> syntax.</p>
+<p><strong>Signature:</strong> <code>CInDefArt(obj)</code></p>
+<p><strong>Veneer behavior:</strong> Prints <code>A</code> followed by the object's short name.</p>
+<p><strong>Typically replaced by:</strong> The standard library.</p>
+<h3 id="sec-F-4-7">§F.4.7 <code>PrintShortName</code> (Index 6)<a class="heading-anchor" href="#sec-F-4-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints the short name of an object, or a type description for
+non-object values.</p>
+<p><strong>Invoked by:</strong> The <code>print (name) obj</code> and <code>print (PrintShortName) obj</code> syntax
+and also used internally by other veneer routines for diagnostic output.</p>
+<p><strong>Signature:</strong> <code>PrintShortName(obj)</code></p>
+<p><strong>Behavior:</strong> Uses <code>metaclass()</code> to determine the type of the value:</p>
+<ul>
+<li><code>0</code> (nothing): prints <code>nothing</code></li>
+<li><code>Object</code>: prints the object's short name via <code>@print_obj</code> [Z-machine] or by
+streaming the name string from <code>GOBJFIELD_NAME</code> [Glulx]</li>
+<li><code>Class</code>: prints <code>class</code> followed by the object's short name</li>
+<li><code>Routine</code>: prints <code>(routine at &lt;address&gt;)</code></li>
+<li><code>String</code>: prints <code>(string at &lt;address&gt;)</code></li>
+</ul>
+<p><strong>Typically replaced by:</strong> The standard library, which provides more
+sophisticated name printing including <code>short_name</code> property support and
+language-specific handling.</p>
+<h3 id="sec-F-4-8">§F.4.8 <code>EnglishNumber</code> (Index 7)<a class="heading-anchor" href="#sec-F-4-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints a number in English words (e.g., 5 → &quot;five&quot;).</p>
+<p><strong>Invoked by:</strong> The <code>print (number) n</code> and <code>print (EnglishNumber) n</code> syntax.</p>
+<p><strong>Signature:</strong> <code>EnglishNumber(obj)</code></p>
+<p><strong>Veneer behavior:</strong> prints the number in decimal digits. The name &quot;English&quot; is
+historical; the veneer version does not actually produce English words.</p>
+<p><strong>Typically replaced by:</strong> The standard library's <code>LanguageNumber</code> routine
+(routed through <code>EnglishNumber</code>), which prints numbers as English words for
+values up to a language-specific limit.</p>
+<h3 id="sec-F-4-9">§F.4.9 <code>Print__PName</code> (Index 8)<a class="heading-anchor" href="#sec-F-4-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints the name of a property, given its identifier number. Used
+for diagnostic messages (e.g., in <code>RT__Err</code>).</p>
+<p><strong>Invoked by:</strong> The <code>print (property) id</code> syntax.</p>
+<p><strong>Signature:</strong> <code>Print__PName(prop)</code></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>prop</code> - the property identifier. May include class-encoding bits for
+inherited properties.</li>
+</ul>
+<p><strong>Behavior:</strong></p>
+<p>If the property identifier has class-encoding bits set (the upper bits encode a
+class index from <code>#classes_table</code>), the routine first prints the class name
+followed by <code>::</code>, then decodes the actual property number.</p>
+<ul>
+<li><strong>[Z-machine]</strong> If <code>prop</code> has <code>$c000</code> set, the class index is in the low byte
+(<code>prop &amp; $ff</code>) and the property index is in bits 8-13 or 8-14 depending on
+whether bit 15 is set.</li>
+<li>[Glulx] If <code>prop</code> has any bits set in the upper 16 bits (<code>$FFFF0000</code>), the
+class index is in the low 16 bits, and the property index is obtained by
+shifting right 16.</li>
+</ul>
+<p>After decoding, the routine looks up the property name in <code>#identifiers_table</code>.
+If <code>OMIT_SYMBOL_TABLE</code> is defined, it prints <code>&lt;number N&gt;</code> instead.</p>
+<h2 id="sec-F-5">§F.5 Object-Oriented System Routines (9-20)<a class="heading-anchor" href="#sec-F-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These routines implement the run-time half of Inform's object-oriented
+programming system. They handle property access, message passing, the class
+system operators (<code>provides</code>, <code>ofclass</code>), and the superclass <code>::</code> operator.</p>
+<blockquote>
+<p><strong>Note:</strong> These routines are never needed for programs that use only Inform 5
+features (simple property access via common properties and no class system).</p>
+</blockquote>
+<h3 id="sec-F-5-1">§F.5.1 <code>WV__Pr</code> (Index 9) - Write Value to Property<a class="heading-anchor" href="#sec-F-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Writes a value to an individual property of an object.</p>
+<p><strong>Invoked by:</strong> The <code>obj.prop = value</code> assignment when <code>prop</code> is an individual
+(non-common) property.</p>
+<p><strong>Signature:</strong> <code>WV__Pr(obj, identifier, value)</code></p>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>Looks up the property address via <code>obj..&amp;identifier</code> [Z-machine] or <code>obj.&amp;id</code>
+[Glulx].</li>
+<li>If the address is 0 (property not found), calls <code>RT__Err</code> with <code>&quot;write to&quot;</code>
+and returns.</li>
+<li>In debug mode, if tracing is active, calls <code>RT__TrPS</code> to trace the property
+setting.</li>
+<li>Writes <code>value</code> to the first word of the property data (<code>x--&gt;0 = value</code>).</li>
+</ol>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>, <code>RT__TrPS</code></p>
+<h3 id="sec-F-5-2">§F.5.2 <code>RV__Pr</code> (Index 10) - Read Value from Property<a class="heading-anchor" href="#sec-F-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Reads a value from an individual property of an object.</p>
+<p><strong>Invoked by:</strong> The <code>obj.prop</code> expression when <code>prop</code> is an individual
+(non-common) property.</p>
+<p><strong>Signature:</strong> <code>RV__Pr(obj, identifier)</code></p>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>Looks up the property address.</li>
+<li>If not found:
+<ul>
+<li>[Z-machine] If <code>identifier</code> is in the common property range (1-63) and the
+property length ≤ 2, returns the common property value directly
+(<code>obj.identifier</code>). Otherwise calls <code>RT__Err</code>.</li>
+<li>[Glulx] If <code>identifier</code> is in the common property range (1 to
+<code>INDIV_PROP_START</code>-1), returns the default value from <code>#cpv__start--&gt;id</code>.
+Otherwise calls <code>RT__Err</code>.</li>
+</ul>
+</li>
+<li>[Z-machine] If found but the property data length &gt; 2, calls <code>RT__Err</code> (with
+no extra argument in v3, and an extra <code>size</code> argument of 2 in v5+) because
+the <code>.</code> operator requires a 1- or 2-byte property.</li>
+<li>Returns the first word of the property data (<code>x--&gt;0</code>).</li>
+</ol>
+<p><strong>Dependencies:</strong> <code>RT__Err</code></p>
+<h3 id="sec-F-5-3">§F.5.3 <code>CA__Pr</code> (Index 11) - Call/Print/Read Property<a class="heading-anchor" href="#sec-F-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> The central message-passing routine. Implements <code>obj.prop(args)</code>
+for all forms: calling a routine stored in a property, printing a string, or
+returning a bare value.</p>
+<p><strong>Invoked by:</strong> The <code>obj.prop()</code> and <code>obj.prop(a, b, ...)</code> message-send syntax.</p>
+<p><strong>Signature:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> <code>CA__Pr(obj, id, a, b, c, d, e, f)</code> - up to 6 explicit
+arguments (uses <code>@check_arg_count</code> to detect how many were passed).</li>
+<li>[Glulx] <code>CA__Pr(obj, id, ...)</code> - variable-argument using <code>_vararg_count</code>.</li>
+</ul>
+<p><strong>Behavior:</strong></p>
+<p>This is the most complex veneer routine. Its logic is:</p>
+<ol>
+<li>
+<p><strong>Non-object values.</strong> If <code>obj</code> is not a valid object (outside the object
+range), <code>Z__Region</code> is called:</p>
+<ul>
+<li>Region 2 (routine): If <code>id == call</code>, sets <code>sender</code>/<code>self</code> and calls the
+routine via <code>indirect()</code> [Z-machine] or <code>@call</code> [Glulx].</li>
+<li>Region 3 (string): If <code>id == print</code>, prints the string. If
+<code>id == print_to_array</code>, captures the string output into a byte array.</li>
+<li>Otherwise: jumps to <code>Call__Error</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Class methods.</strong> If <code>obj</code> is a class (i.e., <code>obj in Class</code>), and <code>id</code> is
+one of the five built-in class messages (<code>create</code>, <code>recreate</code>, <code>destroy</code>,
+<code>remaining</code>, <code>copy</code>), delegates to <code>Cl__Ms</code>.</p>
+</li>
+<li>
+<p><strong>Debug tracing.</strong> If <code>DEBUG</code> is defined and <code>debug_flag &amp; 1</code> is set, it
+prints a trace message showing the object, property, and arguments. **</p>
+</li>
+<li>
+<p><strong>Common properties (id 1-63).</strong> Looks up the property data. If it isn't
+found, it falls back to the property defaults table.</p>
+</li>
+<li>
+<p><strong>Individual properties.</strong> Looks up via <code>obj..&amp;id</code>. If not found, reports an
+error via <code>RT__Err</code>.</p>
+</li>
+<li>
+<p><strong>Iterates over the property data words.</strong> For each word in the property
+data:</p>
+<ul>
+<li>If the value is <code>$ffff</code> (Z-machine) or <code>-1</code>, returns false.</li>
+<li>If the value is a routine (region 2), saves/restores <code>sender</code>, <code>self</code>, and
+<code>sw__var</code>, then calls the routine with all passed arguments. If the routine
+returns nonzero, it returns that value.</li>
+<li>If the value is a string (region 3), prints it with a newline and returns
+true.</li>
+<li>Otherwise (bare value), returns the value.</li>
+</ul>
+</li>
+<li>
+<p>If all property data entries were processed without a nonzero return, returns
+false.</p>
+</li>
+</ol>
+<p><strong>Dependencies:</strong> <code>Z__Region</code>, <code>Cl__Ms</code>, <code>RT__Err</code>, <code>RA__Pr</code> [Glulx], <code>RL__Pr</code>
+[Glulx], <code>PrintShortName</code> [Glulx], <code>Print__PName</code> [Glulx], <code>Glk__Wrap</code> [Glulx]</p>
+<p><strong>Z-machine limitation:</strong> In Z-code version 3, <code>CA__Pr</code> generates a compile
+error: &quot;Object message calls are not supported in v3.&quot;</p>
+<h3 id="sec-F-5-4">§F.5.4 <code>IB__Pr</code> (Index 12) - Pre-Increment Property<a class="heading-anchor" href="#sec-F-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Implements <code>++(obj.prop)</code> for individual properties.</p>
+<p><strong>Invoked by:</strong> The <code>++obj.prop</code> expression.</p>
+<p><strong>Signature:</strong> <code>IB__Pr(obj, identifier)</code></p>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>Looks up the property address via <code>obj..&amp;identifier</code> [Z-machine] or
+<code>obj.&amp;identifier</code> [Glulx].</li>
+<li>If not found, calls <code>RT__Err(&quot;increment&quot;, obj, identifier)</code>.</li>
+<li>In debug mode, traces the new value.</li>
+<li>Returns <code>++(x--&gt;0)</code> - increments the value in place and returns the new
+value.</li>
+</ol>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>, <code>RT__TrPS</code></p>
+<h3 id="sec-F-5-5">§F.5.5 <code>IA__Pr</code> (Index 13) - Post-Increment Property<a class="heading-anchor" href="#sec-F-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Implements <code>(obj.prop)++</code> for individual properties.</p>
+<p><strong>Invoked by:</strong> The <code>obj.prop++</code> expression.</p>
+<p><strong>Signature:</strong> <code>IA__Pr(obj, identifier)</code></p>
+<p><strong>Behavior:</strong> Same as <code>IB__Pr</code> except returns <code>(x--&gt;0)++</code> - returns the old
+value and then increments.</p>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>, <code>RT__TrPS</code></p>
+<h3 id="sec-F-5-6">§F.5.6 <code>DB__Pr</code> (Index 14) - Pre-Decrement Property<a class="heading-anchor" href="#sec-F-5-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Implements <code>--(obj.prop)</code> for individual properties.</p>
+<p><strong>Invoked by:</strong> The <code>--obj.prop</code> expression.</p>
+<p><strong>Signature:</strong> <code>DB__Pr(obj, identifier)</code></p>
+<p><strong>Behavior:</strong> Same structure as <code>IB__Pr</code> but decrements: returns <code>--(x--&gt;0)</code>.</p>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>, <code>RT__TrPS</code></p>
+<h3 id="sec-F-5-7">§F.5.7 <code>DA__Pr</code> (Index 15) - Post-Decrement Property<a class="heading-anchor" href="#sec-F-5-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Implements <code>(obj.prop)--</code> for individual properties.</p>
+<p><strong>Invoked by:</strong> The <code>obj.prop--</code> expression.</p>
+<p><strong>Signature:</strong> <code>DA__Pr(obj, identifier)</code></p>
+<p><strong>Behavior:</strong> Same structure as <code>IA__Pr</code> but decrements: returns <code>(x--&gt;0)--</code>.</p>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>, <code>RT__TrPS</code></p>
+<h3 id="sec-F-5-8">§F.5.8 <code>RA__Pr</code> (Index 16) - Read Property Address<a class="heading-anchor" href="#sec-F-5-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Returns the byte address of a property's data for a given object,
+or 0 if the object does not provide that property.</p>
+<p><strong>Invoked by:</strong> The <code>obj.&amp;prop</code> expression for individual properties.</p>
+<p><strong>Signature:</strong> <code>RA__Pr(obj, identifier)</code></p>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong> Handles three cases based on bit-flags in <code>identifier</code>:</p>
+<ol>
+<li><strong>Common properties</strong> (identifier 1-63): returns <code>obj.&amp;identifier</code> directly
+using the Z-machine's built-in property mechanism.</li>
+<li><strong>Inherited common properties</strong> (<code>$4000</code> flag): Looks up the class from
+<code>#classes_table</code>, verifies <code>ofclass</code>, and navigates the class's property
+table using <code>CP__Tab</code>.</li>
+<li><strong>Inherited individual properties</strong> (<code>$8000</code> flag): Looks up the class,
+verifies <code>ofclass</code>, and walks the individual property table counting
+entries.</li>
+<li><strong>Simple individual properties</strong>: Searches <code>obj.3</code> (the individual property
+table) for a matching identifier, considering the private-access flag
+(<code>$8000</code> on the identifier when <code>self == obj</code>).</li>
+</ol>
+</li>
+<li>
+<p><strong>[Glulx]</strong> The logic is simpler because of the uniform property table format:</p>
+<ol>
+<li>If <code>id</code> has upper 16 bits set, it's an inherited property (class::prop).
+Decodes the class index, verifies <code>ofclass</code>, shifts to get the real
+property id, and searches the class's property table.</li>
+<li>Calls <code>CP__Tab(obj, id)</code> to search the object's property table.</li>
+<li>If <code>obj</code> is a class (not via inheritance lookup), only class-system
+properties (<code>INDIV_PROP_START</code> through <code>INDIV_PROP_START+7</code>) are
+accessible.</li>
+<li>Checks the private-access bit (bit 72 of the property entry, i.e.,
+<code>@aloadbit prop 72</code>). If the property is private and <code>self ~= obj</code>,
+returns 0.</li>
+<li>Returns <code>prop--&gt;1</code> (the data address field of the property entry).</li>
+</ol>
+</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>CP__Tab</code> [Z-machine], <code>OC__Cl</code> [Glulx], <code>CP__Tab</code> [Glulx]</p>
+<h3 id="sec-F-5-9">§F.5.9 <code>RL__Pr</code> (Index 17) - Read Property Length<a class="heading-anchor" href="#sec-F-5-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Returns the byte length of a property value for a given object, or
+0 if the property is not provided.</p>
+<p><strong>Invoked by:</strong> The <code>obj.#prop</code> expression for individual properties.</p>
+<p><strong>Signature:</strong> <code>RL__Pr(obj, identifier)</code></p>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong> For common properties (1-63), returns <code>obj.#identifier</code>. For
+individual properties, looks up via <code>obj..&amp;identifier</code>, then decodes the
+length from the property header byte. The encoding differs between v3 (length
+= 1 + high bits / 32) and v5+ (two-byte size field with <code>$C0</code> mask).</p>
+</li>
+<li>
+<p><strong>[Glulx]</strong> Same class-inheritance and private-access checks as <code>RA__Pr</code>.
+Returns <code>WORDSIZE * ix</code> where <code>ix</code> is the length field from the property entry
+structure (<code>@aloads prop 1 ix</code>).</p>
+</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>OC__Cl</code> [Glulx], <code>CP__Tab</code> [Glulx]</p>
+<h3 id="sec-F-5-10">§F.5.10 <code>RA__Sc</code> (Index 18) - Superclass Operator<a class="heading-anchor" href="#sec-F-5-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Implements the <code>class::property</code> (superclass) operator. Returns a
+compound property identifier that encodes both the class and the property.</p>
+<p><strong>Invoked by:</strong> The <code>Class::prop</code> expression.</p>
+<p><strong>Signature:</strong> <code>RA__Sc(cla, identifier)</code></p>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong> Verifies that <code>cla</code> is indeed a class (either in metaclass 1
+or is one of the four built-in classes, or has object number ≤ 4). Searches
+<code>#classes_table</code> for the class. Returns a compound identifier:</p>
+<ul>
+<li>For common properties (&lt; 64): <code>$4000 + identifier * $100 + j</code> where <code>j</code> is
+the class's index in <code>#classes_table</code>.</li>
+<li>For individual properties: <code>$8000 + k * $100 + j</code> where <code>k</code> is the position
+of the property within the class's individual property table.</li>
+</ul>
+</li>
+<li>
+<p><strong>[Glulx]</strong> Returns <code>id * $10000 + j</code> where <code>j</code> is the class's index in
+<code>#classes_table</code>. The simpler encoding reflects Glulx's 32-bit word size.</p>
+</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>RT__Err</code> [both], <code>OC__Cl</code> [Glulx]</p>
+<h3 id="sec-F-5-11">§F.5.11 <code>OP__Pr</code> (Index 19) - Object Provides Property<a class="heading-anchor" href="#sec-F-5-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Tests whether a given object provides a given property. Implements
+the <code>provides</code> operator.</p>
+<p><strong>Invoked by:</strong> The <code>obj provides prop</code> expression.</p>
+<p><strong>Signature:</strong> <code>OP__Pr(obj, identifier)</code></p>
+<p><strong>Return value:</strong> True if the object provides the property, false otherwise.</p>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong></p>
+<ol>
+<li>If <code>obj</code> is out of the valid object range, checks <code>Z__Region</code>:
+<ul>
+<li>Region 2 (routine): provides <code>call</code> only.</li>
+<li>Region 3 (string): provides <code>print</code> and <code>print_to_array</code> only.</li>
+<li>Otherwise: false.</li>
+</ul>
+</li>
+<li>For common properties (&lt; 64): returns true if <code>obj.&amp;identifier ~= 0</code>.</li>
+<li>For individual properties: returns true if <code>obj..&amp;identifier ~= 0</code>.</li>
+<li>For class-system properties (64-71) on class objects (<code>obj in 1</code>): returns
+true.</li>
+</ol>
+</li>
+<li>
+<p><strong>[Glulx]</strong> Uses <code>Z__Region</code> for type checking and <code>RA__Pr</code> for the actual
+property lookup. Classes always provide class-system properties
+(<code>INDIV_PROP_START</code> to <code>INDIV_PROP_START+7</code>).</p>
+</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>Z__Region</code> [Z-machine], <code>RA__Pr</code> [Glulx], <code>Z__Region</code> [Glulx]</p>
+<h3 id="sec-F-5-12">§F.5.12 <code>OC__Cl</code> (Index 20) - Object Of Class<a class="heading-anchor" href="#sec-F-5-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Tests whether a given object is a member of a given class.
+Implements the <code>ofclass</code> operator.</p>
+<p><strong>Invoked by:</strong> The <code>obj ofclass cla</code> expression.</p>
+<p><strong>Signature:</strong> <code>OC__Cl(obj, cla)</code></p>
+<p><strong>Return value:</strong> True if <code>obj</code> is of class <code>cla</code>, false otherwise.</p>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong></p>
+<ol>
+<li>If <code>obj</code> is outside the object range:
+<ul>
+<li>If <code>cla</code> is 3 (Routine metaclass) or 4 (String metaclass), checks
+<code>Z__Region</code> for a match.</li>
+<li>Otherwise: false.</li>
+</ul>
+</li>
+<li>If <code>cla == 1</code> (Class metaclass): true if <code>obj</code> is a class (<code>obj</code> ≤ 4 or
+<code>obj</code> is in the Class object).</li>
+<li>If <code>cla == 2</code> (Object metaclass): true if <code>obj</code> is an ordinary object (not
+a class).</li>
+<li>If <code>cla == 3</code> or <code>4</code>: false (only non-object values can be String or
+Routine).</li>
+<li>If <code>cla</code> is not itself a class (<code>cla notin 1</code>): error.</li>
+<li>Reads property 2 (<code>class</code> property) of <code>obj</code>, which contains a word array
+of class references. Searches this array for <code>cla</code>.</li>
+</ol>
+</li>
+<li>
+<p><strong>[Glulx]</strong> Same logical structure but uses <code>Z__Region</code> for type detection,
+checks against the four named metaclass objects (<code>Class</code>, <code>Object</code>, <code>String</code>,
+<code>Routine</code>), and reads the class list from property 2 with <code>WORDSIZE</code>-based
+length calculation.</p>
+</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>Z__Region</code>, <code>RT__Err</code> [Z-machine]; <code>RA__Pr</code>, <code>RL__Pr</code>,
+<code>Z__Region</code>, <code>RT__Err</code> [Glulx]</p>
+<h2 id="sec-F-6">§F.6 Utility Routines (21-27)<a class="heading-anchor" href="#sec-F-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These routines provide fundamental services used by many other veneer routines.</p>
+<h3 id="sec-F-6-1">§F.6.1 <code>Copy__Primitive</code> (Index 21) - Deep Object Copy<a class="heading-anchor" href="#sec-F-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Performs a deep copy of one object's data onto another. Used by the
+class system for <code>create</code>, <code>recreate</code>, <code>destroy</code>, and <code>copy</code> operations.</p>
+<p><strong>Invoked by:</strong> <code>Cl__Ms</code> (class message dispatch).</p>
+<p><strong>Signature:</strong> <code>Copy__Primitive(o1, o2)</code> - copies o2's data onto o1.</p>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong></p>
+<ol>
+<li>Copies all 48 attributes from o2 to o1.</li>
+<li>Copies all common properties (1-63, except 2 and 3) where both objects have
+the property and the sizes match.</li>
+<li>Copies individual properties: walks o2's individual property table
+(<code>o2.3</code>), and for each entry, finds the matching entry in o1's table and
+copies the data bytes if the sizes match.</li>
+</ol>
+</li>
+<li>
+<p><strong>[Glulx]</strong></p>
+<ol>
+<li>Copies all attribute bytes (<code>NUM_ATTR_BYTES</code>).</li>
+<li>Iterates through o2's property table (accessed via <code>GOBJFIELD_PROPTAB</code>).
+For each property, finds the corresponding entry in o1 via <code>CP__Tab</code>. If
+found and lengths match, copies the property data and the flags word.</li>
+</ol>
+</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>CP__Tab</code> [Glulx]</p>
+<h3 id="sec-F-6-2">§F.6.2 <code>RT__Err</code> (Index 22) - Run-Time Error Reporter<a class="heading-anchor" href="#sec-F-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints diagnostic messages for run-time errors detected by the
+veneer's checked operations.</p>
+<p><strong>Invoked by:</strong> Nearly all veneer routines that perform validity checks.</p>
+<p><strong>Signature:</strong> <code>RT__Err(crime, obj, id, size)</code></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>crime</code> - the error code or a string address. When negative, jumps to the
+property-error handler. When a string, the string is used in the message.</li>
+<li><code>obj</code> - the object involved (or a value, depending on the error).</li>
+<li><code>id</code> - additional context (property id, target object, etc.).</li>
+<li><code>size</code> - used for array bounds and property size errors.</li>
+</ul>
+<p><strong>Error codes and their messages:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>class &lt;obj&gt;: 'create' can have 0 to 3 parameters only</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>tried to test ~in~ or ~notin~ of &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>tried to test ~has~ or ~hasnt~ of &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>4-11</td>
+<td><code>tried to find the ~parent/child/sibling/etc.~ of &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>tried to use ~objectloop~ of &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>tried to use ~}~ at end of ~objectloop~ of &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>tried to ~give~ an attribute to &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>tried to ~remove~ &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>tried to ~move~ &lt;obj&gt; to &lt;id&gt;</code> (source invalid)</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>tried to ~move~ &lt;obj&gt; to &lt;id&gt;</code> (destination invalid)</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>tried to ~move~ &lt;obj&gt; to &lt;id&gt;, which would make a loop</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>tried to ~give~ or test ~has~ or ~hasnt~ with a non-attribute on the object &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>tried to divide by zero</code></td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>tried to find the ~.&amp;~ of &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>tried to find the ~.#~ of &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>tried to find the ~.~ of &lt;obj&gt;</code></td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>tried to read outside memory using -&gt;</code></td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>tried to read outside memory using --&gt;</code></td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>tried to write outside memory using -&gt;</code></td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>tried to write outside memory using --&gt;</code></td>
+</tr>
+<tr>
+<td>28-31</td>
+<td>Array bounds errors with detailed array name and index information</td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>objectloop broken because the object &lt;obj&gt; was moved while the loop passed through it</code></td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>tried to print (char) &lt;obj&gt;, which is not a valid ZSCII character code for output</code> (Glulx: <code>...valid Glk character code for output</code>)</td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>tried to print (address) on something not the byte address of a string</code> (Glulx: <code>...not the address of a dict word</code>)</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>tried to print (string) on something not a string</code></td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>tried to print (object) on something not an object or class</code></td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>tried to call Glulx print_to_array with only one argument</code> [Glulx only]</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>tried to change printing variable &lt;obj&gt;; must be 0 to &lt;max&gt;</code> [Glulx only]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Property-error path:</strong> When <code>crime</code> is negative (a string address), the
+routine prints <code>(object number &lt;obj&gt;) has no property &lt;id&gt; to &lt;crime&gt;</code>. If
+<code>OMIT_SYMBOL_TABLE</code> is not defined, it also reports whether the property exists
+for any object.</p>
+<p><strong>Array-error path (codes 28-31):</strong> The <code>size</code> parameter encodes both the array
+type (bits 0-2: 0/1=byte, 2=string, 3=table, 4=buffer) and the access mode (bit
+3 for <code>--&gt;</code>, bit 4 for <code>-&gt;</code>). The <code>p</code> parameter is used as an index into
+<code>#array_names_offset</code> to print the array name (unless <code>OMIT_SYMBOL_TABLE</code> is
+defined).</p>
+<h3 id="sec-F-6-3">§F.6.3 <code>Z__Region</code> (Index 23) - Value Type Detection<a class="heading-anchor" href="#sec-F-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Determines what region of the address space a value falls into.
+Returns 1 for objects, 2 for code (routine addresses), 3 for strings, and 0 for
+none of the above.</p>
+<p><strong>Invoked by:</strong> <code>metaclass()</code>, <code>provides</code>, <code>ofclass</code>, <code>CA__Pr</code>, and various
+runtime checks.</p>
+<p><strong>Signature:</strong> <code>Z__Region(addr)</code></p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Return</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Not a valid reference (or <code>nothing</code>/<code>-1</code>)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>An object number</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A code address (routine)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A string address</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong> Checks:</p>
+<ol>
+<li>If <code>addr</code> is 0 or -1, returns 0.</li>
+<li>If the address (after shifting for v6/v7 packed addressing) exceeds
+<code>$001A--&gt;0</code> (the story file length), returns 0.</li>
+<li>If <code>addr</code> is in the object range (1 to <code>#largest_object-255</code>), returns 1.</li>
+<li>For v6/v7 with odd/even packing: tests bit 0 to distinguish strings from
+code. For other versions: compares against <code>#strings_offset</code> and
+<code>#code_offset</code> thresholds.</li>
+</ol>
+</li>
+<li>
+<p><strong>[Glulx]</strong> Checks:</p>
+<ol>
+<li>If <code>addr &lt; 36</code>, returns 0 (below minimum valid address).</li>
+<li>If <code>addr &gt;= memory size</code> (<code>@getmemsize</code>), returns 0.</li>
+<li>Reads the byte at <code>addr</code>:
+<ul>
+<li><code>$E0</code> or above → string (return 3)</li>
+<li><code>$C0</code> to <code>$DF</code> → code (return 2)</li>
+<li><code>$70</code> to <code>$7F</code> and <code>addr &gt;= header field 2</code> (object area start) → object
+(return 1)</li>
+</ul>
+</li>
+<li>Otherwise returns 0.</li>
+</ol>
+</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>Unsigned__Compare</code> [Z-machine]; <code>Unsigned__Compare</code> [Glulx]</p>
+<h3 id="sec-F-6-4">§F.6.4 <code>Unsigned__Compare</code> (Index 24) - Unsigned Integer Comparison<a class="heading-anchor" href="#sec-F-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Compares two values as unsigned integers. Returns 1 if x &gt; y, 0 if
+x == y, -1 if x &lt; y.</p>
+<p><strong>Invoked by:</strong> <code>Z__Region</code>, <code>RT__ChLDB</code>, <code>RT__ChLDW</code>, <code>RT__ChSTB</code>, <code>RT__ChSTW</code>,
+and <code>RT__ChPrintA</code>.</p>
+<p><strong>Signature:</strong> <code>Unsigned__Compare(x, y)</code></p>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong> Since Z-machine arithmetic is signed 16-bit, unsigned
+comparison requires special handling:</p>
+<ol>
+<li>If x == y, return 0.</li>
+<li>If x &lt; 0 and y &gt;= 0, x is larger (its high bit is set), return 1.</li>
+<li>If x &gt;= 0 and y &lt; 0, y is larger; return -1.</li>
+<li>Otherwise, compare <code>x &amp; $7fff</code> vs <code>y &amp; $7fff</code>.</li>
+</ol>
+</li>
+<li>
+<p><strong>[Glulx]</strong> Uses native unsigned comparison opcodes:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@jleu</span> x y ?lesseq;
+<span class="tok-keyword">return</span> <span class="tok-num">1</span>;
+.lesseq;
+<span class="tok-asm">@jeq</span> x y ?equal;
+<span class="tok-keyword">return</span> -<span class="tok-num">1</span>;
+.equal;
+<span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+</code></pre>
+</li>
+</ul>
+<h3 id="sec-F-6-5">§F.6.5 <code>Meta__class</code> (Index 25) - Metaclass Function<a class="heading-anchor" href="#sec-F-6-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Returns the metaclass of a value. This implements the built-in
+<code>metaclass()</code> function.</p>
+<p><strong>Invoked by:</strong> The <code>metaclass(x)</code> expression.</p>
+<p><strong>Signature:</strong> <code>Meta__class(obj)</code></p>
+<p><strong>Return value:</strong> One of <code>Class</code>, <code>Object</code>, <code>Routine</code>, <code>String</code>, or 0 (for
+invalid values).</p>
+<p><strong>Behavior:</strong></p>
+<p>Calls <code>Z__Region(obj)</code>:</p>
+<ul>
+<li>Region 2 → <code>Routine</code></li>
+<li>Region 3 → <code>String</code></li>
+<li>Region 1:
+<ul>
+<li>[Z-machine] If <code>obj in 1</code> (in the Class metaclass object) or <code>obj &lt;= 4</code> →
+<code>Class</code>. Otherwise → <code>Object</code>.</li>
+<li>[Glulx] If <code>obj in Class</code> or <code>obj</code> is one of <code>Class</code>, <code>String</code>, <code>Routine</code>,
+<code>Object</code> → <code>Class</code>. Otherwise → <code>Object</code>.</li>
+</ul>
+</li>
+<li>Region 0 → false (0).</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>Z__Region</code></p>
+<h3 id="sec-F-6-6">§F.6.6 <code>CP__Tab</code> (Index 26) - Common Property Table Search<a class="heading-anchor" href="#sec-F-6-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Searches a property table for a given property identifier. This
+mimics the Z-machine's <code>@get_prop_addr</code> opcode for the veneer's use and provides
+the core property lookup mechanism in Glulx.</p>
+<p><strong>Invoked by:</strong> <code>RA__Pr</code>, <code>RL__Pr</code>, <code>Copy__Primitive</code>.</p>
+<p><strong>Signature:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> <code>CP__Tab(x, id)</code> where <code>x</code> is the address of the property
+table.</li>
+<li>[Glulx] <code>CP__Tab(obj, id)</code> where <code>obj</code> is the object.</li>
+</ul>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong> Walks the property table starting at address <code>x</code>. For each
+entry, reads the property number from the size/number byte:</p>
+<ul>
+<li>v3: property number = <code>n &amp; $1f</code>, length = <code>(n / $20) + 1</code></li>
+<li>v5+: if the size byte has bit 7 set, the next byte gives the length (masked
+with <code>$3f</code>); otherwise, bit 6 indicates length 2, else length 1. Property
+number = <code>n &amp; $3f</code>.</li>
+<li>If the property number matches <code>id</code>, returns the data address.</li>
+<li>If <code>id == -1</code>, returns the address of the first byte past the table end
+(used for table-length calculations).</li>
+</ul>
+</li>
+<li>
+<p><strong>[Glulx]</strong> Reads the property table from <code>obj--&gt;GOBJFIELD_PROPTAB</code>. The table
+starts with a count word, followed by 10-byte property entries. Uses the
+<code>@binarysearch</code> opcode for efficient lookup:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@binarysearch</span> id <span class="tok-num">2</span> otab <span class="tok-num">10</span> max <span class="tok-num">0</span> <span class="tok-num">0</span> res;
+</code></pre>
+<p>Returns the address of the matching property entry structure (not the data
+address - the data address is at <code>res--&gt;1</code>).</p>
+</li>
+</ul>
+<h3 id="sec-F-6-7">§F.6.7 <code>Cl__Ms</code> (Index 27) - Class Message Dispatch<a class="heading-anchor" href="#sec-F-6-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Implements the five built-in message-receiving properties of Class
+objects: <code>create</code>, <code>recreate</code>, <code>destroy</code>, <code>remaining</code>, and <code>copy</code>.</p>
+<p><strong>Invoked by:</strong> <code>CA__Pr</code> when the target object is a class and the property is
+one of these five identifiers.</p>
+<p><strong>Signature:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> <code>Cl__Ms(obj, id, y, a, b, c, d)</code> where <code>y</code> is the argument
+count.</li>
+<li>[Glulx] <code>Cl__Ms(obj, id, ...)</code> using variable arguments.</li>
+</ul>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>
+<p><code>create</code>: If the class has more than one child (the last child is the
+prototype, appended last during class compilation), removes the first child
+from the class via <code>child(obj)</code> - which is the most-recently-returned
+available instance, not the prototype - calls <code>create</code> on it if provided, and
+returns the new instance. The prototype (last child) is never reached by
+<code>child(obj)</code> while other children exist, so it is never removed.</p>
+</li>
+<li>
+<p><code>recreate(a)</code>: Verifies <code>a ofclass obj</code>, calls <code>a.destroy()</code> if provided
+[Glulx only - the Z-machine version does not call destroy first], copies the
+prototype's data onto <code>a</code> via <code>Copy__Primitive</code>, and calls <code>a.create(...)</code> if
+provided.</p>
+</li>
+<li>
+<p><code>destroy(a)</code>: Verifies <code>a ofclass obj</code>, calls <code>a.destroy()</code> if provided,
+copies the prototype's data onto <code>a</code>, and moves <code>a</code> back into the class
+(returning it to the pool).</p>
+</li>
+<li>
+<p><code>remaining</code>: Returns <code>children(obj) - 1</code> (the number of available instances,
+excluding the prototype).</p>
+</li>
+<li>
+<p><code>copy(a, b)</code>: Verifies both <code>a</code> and <code>b</code> are of class <code>obj</code>, then calls
+<code>Copy__Primitive(a, b)</code>.</p>
+</li>
+</ul>
+<p><strong>Z-machine limitation:</strong> In v3, class messages generate a compile error.</p>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>, <code>Copy__Primitive</code>, <code>OB__Remove</code> [Glulx], <code>OB__Move</code>
+[Glulx], <code>OC__Cl</code> [Glulx], <code>OP__Pr</code> [Glulx]</p>
+<h2 id="sec-F-7">§F.7 Run-Time Checked Operations (28-42)<a class="heading-anchor" href="#sec-F-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When the compiler switch <code>-S</code> (strict mode) is active (the default), or when
+<code>DEBUG</code> is defined, the compiler compiles many operations with run-time safety
+checks. Instead of emitting the raw opcode directly, the compiler emits a call
+to a checking veneer routine that validates the operation first.</p>
+<p>When strict checking is disabled (with <code>-~S</code>), the compiler emits the raw
+opcodes directly, bypassing these routines entirely. This produces smaller,
+faster code but offers no protection against invalid operations.</p>
+<h3 id="sec-F-7-1">§F.7.1 <code>RT__ChT</code> (Index 28) - Checked Move<a class="heading-anchor" href="#sec-F-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a <code>move obj1 to obj2</code> statement.</p>
+<p><strong>Invoked by:</strong> The <code>move</code> statement when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChT(obj1, obj2)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ol>
+<li>Verifies <code>obj1</code> is a valid, non-class object:
+<ul>
+<li>[Z-machine] <code>obj1 &gt;= 5</code>, <code>obj1 &lt;= #largest_object-255</code>, and not in
+metaclass 1 (<code>obj1 notin 1</code>). Error 16 if invalid.</li>
+<li>[Glulx] <code>obj1 ~= 0</code>, <code>Z__Region(obj1) == 1</code>, not a metaclass object, and
+not in <code>Class</code>. Error 16 if invalid.</li>
+</ul>
+</li>
+<li>Verifies <code>obj2</code> similarly. Error 17 if invalid.</li>
+<li>Checks that moving <code>obj1</code> into <code>obj2</code> would not create a containment loop by
+walking up from <code>obj2</code> through its parents. Error 18 if a loop would result.</li>
+<li>In debug mode, prints a trace message.</li>
+<li>Performs the move:
+<ul>
+<li>[Z-machine] <code>@insert_obj obj1 obj2</code></li>
+<li>[Glulx] <code>OB__Move(obj1, obj2)</code></li>
+</ul>
+</li>
+</ol>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>; <code>Z__Region</code>, <code>OB__Move</code> [Glulx]</p>
+<h3 id="sec-F-7-2">§F.7.2 <code>RT__ChR</code> (Index 29) - Checked Remove<a class="heading-anchor" href="#sec-F-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a <code>remove obj1</code> statement.</p>
+<p><strong>Invoked by:</strong> The <code>remove</code> statement when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChR(obj1)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ol>
+<li>Verifies <code>obj1</code> is a valid, non-class object. Error 15 if invalid.</li>
+<li>In debug mode, prints a trace message.</li>
+<li>Performs the removal:
+<ul>
+<li>[Z-machine] <code>@remove_obj obj1</code></li>
+<li>[Glulx] <code>OB__Remove(obj1)</code></li>
+</ul>
+</li>
+</ol>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>; <code>Z__Region</code>, <code>OB__Remove</code> [Glulx]</p>
+<h3 id="sec-F-7-3">§F.7.3 <code>RT__ChG</code> (Index 30) - Checked Give Attribute<a class="heading-anchor" href="#sec-F-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a <code>give obj1 a</code> statement.</p>
+<p><strong>Invoked by:</strong> The <code>give</code> statement when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChG(obj1, a)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ol>
+<li>Verifies <code>obj1</code> is a valid, non-class object. Error 14 if invalid.</li>
+<li>Verifies the attribute number is in range:
+<ul>
+<li>[Z-machine] <code>a &gt;= 0 &amp;&amp; a &lt; 48</code>.</li>
+<li>[Glulx] <code>a &gt;= 0 &amp;&amp; a &lt; NUM_ATTR_BYTES * 8</code>. Error 19 if out of range.</li>
+</ul>
+</li>
+<li>If <code>obj1</code> already has attribute <code>a</code>, returns without action (optimization).</li>
+<li>In debug mode, prints a trace message (unless the attribute is <code>workflag</code>).</li>
+<li>Gives the attribute:
+<ul>
+<li>[Z-machine] <code>@set_attr obj1 a</code></li>
+<li>[Glulx] <code>give obj1 a</code> (compiled as Inform statement)</li>
+</ul>
+</li>
+</ol>
+<p><strong>Dependencies:</strong> <code>RT__Err</code></p>
+<h3 id="sec-F-7-4">§F.7.4 <code>RT__ChGt</code> (Index 31) - Checked Remove Attribute<a class="heading-anchor" href="#sec-F-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a <code>give obj1 ~a</code> statement (removing an
+attribute).</p>
+<p><strong>Invoked by:</strong> The <code>give obj ~attr</code> statement when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChGt(obj1, a)</code></p>
+<p><strong>Checks performed:</strong> Same as <code>RT__ChG</code>, except:</p>
+<ul>
+<li>If <code>obj1</code> does <strong>not</strong> have attribute <code>a</code>, returns without action.</li>
+<li>Clears the attribute:
+<ul>
+<li>[Z-machine] <code>@clear_attr obj1 a</code></li>
+<li>[Glulx] <code>give obj1 ~a</code></li>
+</ul>
+</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>RT__Err</code></p>
+<h3 id="sec-F-7-5">§F.7.5 <code>RT__ChPS</code> (Index 32) - Checked Property Store<a class="heading-anchor" href="#sec-F-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a common property write (<code>obj.prop = val</code>).</p>
+<p><strong>Invoked by:</strong> Common property assignment with strict checking.</p>
+<p><strong>Signature:</strong> <code>RT__ChPS(obj, prop, val)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> Verifies <code>obj</code> is valid, has the property, and the property
+length ≤ 2. Error <code>&quot;set&quot;</code> if invalid. Then <code>@put_prop obj prop val</code>.</li>
+<li>[Glulx] Verifies <code>obj</code> is valid and not a metaclass/class object. Delegates
+the actual write to <code>WV__Pr</code>.</li>
+<li>In debug mode, calls <code>RT__TrPS</code> to trace the change.</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>, <code>RT__TrPS</code>; <code>WV__Pr</code> [Glulx]</p>
+<h3 id="sec-F-7-6">§F.7.6 <code>RT__ChPR</code> (Index 33) - Checked Property Read<a class="heading-anchor" href="#sec-F-7-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a common property read (<code>obj.prop</code>).</p>
+<p><strong>Invoked by:</strong> Common property read with strict checking.</p>
+<p><strong>Signature:</strong> <code>RT__ChPR(obj, prop)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> Verifies <code>obj</code> is valid and property length ≤ 2. On error,
+uses obj=2 as a fallback. Then <code>@get_prop obj prop</code>.</li>
+<li>[Glulx] Verifies <code>obj</code> is valid. Delegates the actual read to <code>RV__Pr</code>.</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>RT__Err</code>; <code>RV__Pr</code> [Glulx]</p>
+<h3 id="sec-F-7-7">§F.7.7 <code>RT__TrPS</code> (Index 34) - Trace Property Setting<a class="heading-anchor" href="#sec-F-7-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints a trace message when a property value is changed. This is a
+debug-only helper.</p>
+<p><strong>Invoked by:</strong> <code>WV__Pr</code>, <code>IB__Pr</code>, <code>IA__Pr</code>, <code>DB__Pr</code>, <code>DA__Pr</code>, <code>RT__ChPS</code></p>
+<ul>
+<li>always guarded by <code>#ifdef DEBUG</code> or <code>#ifdef INFIX</code>.</li>
+</ul>
+<p><strong>Signature:</strong> <code>RT__TrPS(obj, prop, val)</code></p>
+<p><strong>Output:</strong> <code>[Setting &lt;obj&gt;.&lt;prop&gt; to &lt;val&gt;]</code> followed by a newline.</p>
+<h3 id="sec-F-7-8">§F.7.8 <code>RT__ChLDB</code> (Index 35) - Checked Byte Load<a class="heading-anchor" href="#sec-F-7-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a byte-array read (<code>base-&gt;offset</code>).</p>
+<p><strong>Invoked by:</strong> The <code>-&gt;</code> operator when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChLDB(base, offset)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> Computes <code>a = base + offset</code>. If
+<code>a &gt;= #readable_memory_offset</code>, error 24.</li>
+<li>[Glulx] Computes <code>a = base + offset</code>. If <code>a &gt;= memory size</code> (<code>@getmemsize</code>),
+error 24.</li>
+</ul>
+<p><strong>On success:</strong> Returns the byte value via <code>@loadb</code> [Z-machine] or <code>@aloadb</code>
+[Glulx].</p>
+<p><strong>Dependencies:</strong> <code>Unsigned__Compare</code>, <code>RT__Err</code></p>
+<h3 id="sec-F-7-9">§F.7.9 <code>RT__ChLDW</code> (Index 36) - Checked Word Load<a class="heading-anchor" href="#sec-F-7-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a word-array read (<code>base--&gt;offset</code>).</p>
+<p><strong>Invoked by:</strong> The <code>--&gt;</code> operator when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChLDW(base, offset)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> <code>a = base + 2*offset</code>. If <code>a &gt;= #readable_memory_offset</code>,
+error 25.</li>
+<li>[Glulx] <code>a = base + WORDSIZE*offset</code>. If <code>a &gt;= memory size</code>, error 25.</li>
+</ul>
+<p><strong>On success:</strong> Returns the word value via <code>@loadw</code> [Z-machine] or <code>@aload</code>
+[Glulx].</p>
+<p><strong>Dependencies:</strong> <code>Unsigned__Compare</code>, <code>RT__Err</code></p>
+<h3 id="sec-F-7-10">§F.7.10 <code>RT__ChSTB</code> (Index 37) - Checked Byte Store<a class="heading-anchor" href="#sec-F-7-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a byte-array write (<code>base-&gt;offset = val</code>).</p>
+<p><strong>Invoked by:</strong> The <code>-&gt;</code> store operator when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChSTB(base, offset, val)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong> Computes <code>a = base + offset</code>. Checks that <code>a</code> falls within one
+of the writable memory regions:</p>
+<ul>
+<li><code>#array__start</code> to <code>#array__end</code> (global arrays)</li>
+<li><code>#cpv__start</code> to <code>#cpv__end</code> (common property values)</li>
+<li><code>#ipv__start</code> to <code>#ipv__end</code> (individual property values)</li>
+<li>Address <code>$0011</code> (the flags2 byte in the Z-machine header) Error 26 if
+outside all writable regions.</li>
+</ul>
+</li>
+<li>
+<p><strong>[Glulx]</strong> Computes <code>a = base + offset</code>. Checks that <code>a &lt; memory size</code>
+(<code>@getmemsize</code>) and <code>a &gt;= RAM start</code> (header field at word 2). Error 26 if
+outside writable RAM.</p>
+</li>
+</ul>
+<p><strong>On success:</strong> Stores via <code>@storeb</code> [Z-machine] or <code>@astoreb</code> [Glulx].</p>
+<p><strong>Dependencies:</strong> <code>Unsigned__Compare</code>, <code>RT__Err</code></p>
+<h3 id="sec-F-7-11">§F.7.11 <code>RT__ChSTW</code> (Index 38) - Checked Word Store<a class="heading-anchor" href="#sec-F-7-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs a word-array write (<code>base--&gt;offset = val</code>).</p>
+<p><strong>Invoked by:</strong> The <code>--&gt;</code> store operator when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChSTW(base, offset, val)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ul>
+<li>
+<p><strong>[Z-machine]</strong> <code>a = base + 2*offset</code>. Same writable-region checks as
+<code>RT__ChSTB</code>, plus address <code>$0010</code> (flags2 word). Error 27 if outside.</p>
+</li>
+<li>
+<p><strong>[Glulx]</strong> <code>a = base + WORDSIZE*offset</code>. Same RAM-range check as <code>RT__ChSTB</code>.
+Error 27 if outside.</p>
+</li>
+</ul>
+<p><strong>On success:</strong> Stores via <code>@storew</code> [Z-machine] or <code>@astore</code> [Glulx].</p>
+<p><strong>Dependencies:</strong> <code>Unsigned__Compare</code>, <code>RT__Err</code></p>
+<h3 id="sec-F-7-12">§F.7.12 <code>RT__ChPrintC</code> (Index 39) - Checked Print Char<a class="heading-anchor" href="#sec-F-7-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs <code>print (char) c</code>.</p>
+<p><strong>Invoked by:</strong> The <code>print (char)</code> statement when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChPrintC(c)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> The character must be one of: 0, 9, 11, 13, 32-126, or 155-251
+(the valid ZSCII output range). Error 33 otherwise.</li>
+<li>[Glulx] The character must not be in the control-character ranges: <code>c &lt; 10</code>,
+or <code>10 &lt; c &lt; 32</code>, or <code>126 &lt; c &lt; 160</code>. Error 33 otherwise. If valid and
+<code>c &lt; 256</code>, uses <code>@streamchar</code>; if <code>c &gt;= 256</code>, uses <code>@streamunichar</code>.</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>RT__Err</code></p>
+<h3 id="sec-F-7-13">§F.7.13 <code>RT__ChPrintA</code> (Index 40) - Checked Print Address<a class="heading-anchor" href="#sec-F-7-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs <code>print (address) a</code>.</p>
+<p><strong>Invoked by:</strong> The <code>print (address)</code> statement when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChPrintA(a)</code></p>
+<p><strong>Checks performed:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> If <code>a &gt;= #readable_memory_offset</code>, error 34. Otherwise,
+<code>@print_addr a</code>.</li>
+<li>[Glulx] If <code>a &lt; 36</code> or <code>a &gt;= memory size</code>, error 34. If <code>a-&gt;0 ~= $60</code> (not a
+dictionary word marker byte), error 34. Otherwise calls <code>Print__Addr(a)</code>.</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>Unsigned__Compare</code>, <code>RT__Err</code>; <code>Print__Addr</code> [Glulx]</p>
+<p><strong>Note:</strong> In Glulx, <code>print (address)</code> can only print dictionary words (entries
+beginning with <code>$60</code>), unlike the Z-machine where it prints any byte-addressed
+string.</p>
+<h3 id="sec-F-7-14">§F.7.14 <code>RT__ChPrintS</code> (Index 41) - Checked Print String<a class="heading-anchor" href="#sec-F-7-14" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs <code>print (string) a</code>.</p>
+<p><strong>Invoked by:</strong> The <code>print (string)</code> statement when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChPrintS(a)</code></p>
+<p><strong>Checks performed:</strong> If <code>Z__Region(a) ~= 3</code>, error 35.</p>
+<p><strong>On success:</strong> <code>@print_paddr a</code> [Z-machine] or <code>@streamstr a</code> [Glulx].</p>
+<p><strong>Dependencies:</strong> <code>Z__Region</code>, <code>RT__Err</code></p>
+<h3 id="sec-F-7-15">§F.7.15 <code>RT__ChPrintO</code> (Index 42) - Checked Print Object<a class="heading-anchor" href="#sec-F-7-15" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Validates and performs <code>print (object) a</code>.</p>
+<p><strong>Invoked by:</strong> The <code>print (object)</code> statement when strict checking is enabled.</p>
+<p><strong>Signature:</strong> <code>RT__ChPrintO(a)</code></p>
+<p><strong>Checks performed:</strong> If <code>Z__Region(a) ~= 1</code>, error 36.</p>
+<p><strong>On success:</strong></p>
+<ul>
+<li><strong>[Z-machine]</strong> <code>@print_obj a</code></li>
+<li>[Glulx] Loads the name string from <code>obj--&gt;GOBJFIELD_NAME</code> and streams it with
+<code>@streamstr</code>.</li>
+</ul>
+<p><strong>Dependencies:</strong> <code>Z__Region</code>, <code>RT__Err</code></p>
+<h2 id="sec-F-8">§F.8 Glulx-Only Routines (43-47)<a class="heading-anchor" href="#sec-F-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These five routines exist only in the Glulx veneer. They implement operations
+that the Z-machine handles via built-in opcodes, but that Glulx must perform in
+software.</p>
+<h3 id="sec-F-8-1">§F.8.1 <code>OB__Move</code> (Index 43) - Low-Level Object Move<a class="heading-anchor" href="#sec-F-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Moves an object within the Glulx object tree. This is the Glulx
+equivalent of the Z-machine's <code>@insert_obj</code> opcode.</p>
+<p><strong>Invoked by:</strong> <code>RT__ChT</code> (checked move) and <code>Cl__Ms</code> (class message dispatch).</p>
+<p><strong>Signature:</strong> <code>OB__Move(obj, dest)</code></p>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>Reads <code>obj</code>'s current parent from <code>obj--&gt;GOBJFIELD_PARENT</code>.</li>
+<li>If obj has a parent, unlinks obj from its parent's child list:
+<ul>
+<li>If obj is the first child, updates <code>parent--&gt;GOBJFIELD_CHILD</code> to
+<code>obj--&gt;GOBJFIELD_SIBLING</code>.</li>
+<li>Otherwise, walks the sibling chain to find obj and patches the link.</li>
+</ul>
+</li>
+<li>Sets <code>obj--&gt;GOBJFIELD_SIBLING</code> to <code>dest--&gt;GOBJFIELD_CHILD</code> (the current first
+child of dest).</li>
+<li>Sets <code>obj--&gt;GOBJFIELD_PARENT</code> to <code>dest</code>.</li>
+<li>Sets <code>dest--&gt;GOBJFIELD_CHILD</code> to <code>obj</code> (making obj the new first child).</li>
+</ol>
+<p><strong>Glulx object field offsets</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Word Offset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GOBJFIELD_CHAIN</code></td>
+<td><code>1 + NUM_ATTR_BYTES/4</code></td>
+</tr>
+<tr>
+<td><code>GOBJFIELD_NAME</code></td>
+<td><code>2 + NUM_ATTR_BYTES/4</code></td>
+</tr>
+<tr>
+<td><code>GOBJFIELD_PROPTAB</code></td>
+<td><code>3 + NUM_ATTR_BYTES/4</code></td>
+</tr>
+<tr>
+<td><code>GOBJFIELD_PARENT</code></td>
+<td><code>4 + NUM_ATTR_BYTES/4</code></td>
+</tr>
+<tr>
+<td><code>GOBJFIELD_SIBLING</code></td>
+<td><code>5 + NUM_ATTR_BYTES/4</code></td>
+</tr>
+<tr>
+<td><code>GOBJFIELD_CHILD</code></td>
+<td><code>6 + NUM_ATTR_BYTES/4</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-F-8-2">§F.8.2 <code>OB__Remove</code> (Index 44) - Low-Level Object Remove<a class="heading-anchor" href="#sec-F-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Removes an object from the Glulx object tree. This is the Glulx
+equivalent of the Z-machine's <code>@remove_obj</code> opcode.</p>
+<p><strong>Invoked by:</strong> <code>RT__ChR</code> (checked remove) and <code>Cl__Ms</code>.</p>
+<p><strong>Signature:</strong> <code>OB__Remove(obj)</code></p>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>Reads <code>obj--&gt;GOBJFIELD_PARENT</code>. If 0 (no parent), returns immediately.</li>
+<li>Unlinks obj from its parent's child list (same unlinking logic as
+<code>OB__Move</code>).</li>
+<li>Sets <code>obj--&gt;GOBJFIELD_SIBLING</code> to 0.</li>
+<li>Sets <code>obj--&gt;GOBJFIELD_PARENT</code> to 0.</li>
+</ol>
+<h3 id="sec-F-8-3">§F.8.3 <code>Print__Addr</code> (Index 45) - Print Dictionary Word Address<a class="heading-anchor" href="#sec-F-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Prints a dictionary word given its memory address. In Glulx,
+<code>print (address)</code> can print only dictionary words, unlike the Z-machine, which
+prints any byte-addressed string.</p>
+<p><strong>Invoked by:</strong> <code>RT__ChPrintA</code> (checked print address).</p>
+<p><strong>Signature:</strong> <code>Print__Addr(addr)</code></p>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>If <code>addr-&gt;0 ~= $60</code> (not a dictionary word marker), prints a diagnostic:
+<code>(&lt;addr&gt;: not dict word)</code>.</li>
+<li>Otherwise, iterates through the word data (bytes 1 to <code>DICT_WORD_SIZE</code>):
+<ul>
+<li>If <code>DICT_IS_UNICODE</code> is not defined, reads bytes with <code>addr-&gt;ix</code>.</li>
+<li>If <code>DICT_IS_UNICODE</code> is defined, reads words with <code>addr--&gt;ix</code>.</li>
+<li>Stops at a zero character.</li>
+<li>Prints each character with <code>print (char) ch</code>.</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec-F-8-4">§F.8.4 <code>Glk__Wrap</code> (Index 46) - Glk Dispatch Wrapper<a class="heading-anchor" href="#sec-F-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Wraps the <code>@glk</code> opcode to provide a callable-routine interface for
+Glk calls. This allows Glk functions to be invoked from Inform source code with
+a familiar calling convention.</p>
+<p><strong>Invoked by:</strong> The <code>glk($selector, args...)</code> syntax in Inform source code.</p>
+<p><strong>Signature:</strong> <code>Glk__Wrap(callid, ...)</code> - variable arguments.</p>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>Pops the first argument from the stack as <code>callid</code> (the Glk function
+selector).</li>
+<li>Decrements <code>_vararg_count</code> by 1 (since <code>callid</code> is not passed to Glk).</li>
+<li>Calls <code>@glk callid _vararg_count retval</code>.</li>
+<li>Returns <code>retval</code>.</li>
+</ol>
+<h3 id="sec-F-8-5">§F.8.5 <code>Dynam__String</code> (Index 47) - Dynamic String Assignment<a class="heading-anchor" href="#sec-F-8-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Purpose:</strong> Sets a dynamic string (printing variable) to a given value. Dynamic
+strings are referenced by <code>@(N)</code> in printed text and can be changed at run-time.</p>
+<p><strong>Invoked by:</strong> The <code>string</code> statement (<code>string N &quot;text&quot;</code> or
+<code>string N routine</code>).</p>
+<p><strong>Signature:</strong> <code>Dynam__String(num, val)</code></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>num</code> - the printing variable number (0-based index).</li>
+<li><code>val</code> - the new value: a string address, routine address, or any printable
+value.</li>
+</ul>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>Validates that <code>num</code> is in range: <code>0 &lt;= num &lt; #dynam_string_table--&gt;0</code>. Error
+40 if out of range.</li>
+<li>Sets <code>(#dynam_string_table)--&gt;(num + 1) = val</code>. The dynamic string table's
+first entry is the count; entries 1 onward are the current values.</li>
+</ol>
+<p><strong>Dependencies:</strong> <code>RT__Err</code></p>
+<h2 id="sec-F-9">§F.9 Veneer Routine Dependencies<a class="heading-anchor" href="#sec-F-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When the compiler marks a veneer routine as needed, it recursively marks all
+routines that the first routine calls. The following table shows the complete
+dependency graph for each veneer routine, separated by target platform.</p>
+<h3 id="sec-F-9-1">§F.9.1 Z-Machine Dependencies<a class="heading-anchor" href="#sec-F-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Depends On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WV__Pr</code></td>
+<td><code>RT__TrPS</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RV__Pr</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>CA__Pr</code></td>
+<td><code>Z__Region</code>, <code>Cl__Ms</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>IB__Pr</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code></td>
+</tr>
+<tr>
+<td><code>IA__Pr</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code></td>
+</tr>
+<tr>
+<td><code>DB__Pr</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code></td>
+</tr>
+<tr>
+<td><code>DA__Pr</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code></td>
+</tr>
+<tr>
+<td><code>RA__Pr</code></td>
+<td><code>CP__Tab</code></td>
+</tr>
+<tr>
+<td><code>RA__Sc</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>OP__Pr</code></td>
+<td><code>Z__Region</code></td>
+</tr>
+<tr>
+<td><code>OC__Cl</code></td>
+<td><code>Z__Region</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>Z__Region</code></td>
+<td><code>Unsigned__Compare</code></td>
+</tr>
+<tr>
+<td><code>Meta__class</code></td>
+<td><code>Z__Region</code></td>
+</tr>
+<tr>
+<td><code>Cl__Ms</code></td>
+<td><code>RT__Err</code>, <code>Copy__Primitive</code></td>
+</tr>
+<tr>
+<td><code>RT__ChT</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChR</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChG</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChGt</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPS</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPR</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChLDB</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChLDW</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChSTB</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChSTW</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPrintC</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPrintA</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPrintS</code></td>
+<td><code>RT__Err</code>, <code>Z__Region</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPrintO</code></td>
+<td><code>RT__Err</code>, <code>Z__Region</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-F-9-2">§F.9.2 Glulx Dependencies<a class="heading-anchor" href="#sec-F-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Depends On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PrintShortName</code></td>
+<td><code>Meta__class</code></td>
+</tr>
+<tr>
+<td><code>Print__PName</code></td>
+<td><code>PrintShortName</code></td>
+</tr>
+<tr>
+<td><code>WV__Pr</code></td>
+<td><code>RA__Pr</code>, <code>RT__TrPS</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RV__Pr</code></td>
+<td><code>RA__Pr</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>CA__Pr</code></td>
+<td><code>RA__Pr</code>, <code>RL__Pr</code>, <code>PrintShortName</code>, <code>Print__PName</code>, <code>Z__Region</code>, <code>Cl__Ms</code>, <code>Glk__Wrap</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>IB__Pr</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code></td>
+</tr>
+<tr>
+<td><code>IA__Pr</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code></td>
+</tr>
+<tr>
+<td><code>DB__Pr</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code></td>
+</tr>
+<tr>
+<td><code>DA__Pr</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code></td>
+</tr>
+<tr>
+<td><code>RA__Pr</code></td>
+<td><code>OC__Cl</code>, <code>CP__Tab</code></td>
+</tr>
+<tr>
+<td><code>RL__Pr</code></td>
+<td><code>OC__Cl</code>, <code>CP__Tab</code></td>
+</tr>
+<tr>
+<td><code>RA__Sc</code></td>
+<td><code>OC__Cl</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>OP__Pr</code></td>
+<td><code>RA__Pr</code>, <code>Z__Region</code></td>
+</tr>
+<tr>
+<td><code>OC__Cl</code></td>
+<td><code>RA__Pr</code>, <code>RL__Pr</code>, <code>Z__Region</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>Copy__Primitive</code></td>
+<td><code>CP__Tab</code></td>
+</tr>
+<tr>
+<td><code>Z__Region</code></td>
+<td><code>Unsigned__Compare</code></td>
+</tr>
+<tr>
+<td><code>CP__Tab</code></td>
+<td><code>Z__Region</code></td>
+</tr>
+<tr>
+<td><code>Meta__class</code></td>
+<td><code>Z__Region</code></td>
+</tr>
+<tr>
+<td><code>Cl__Ms</code></td>
+<td><code>OC__Cl</code>, <code>OP__Pr</code>, <code>RT__Err</code>, <code>Copy__Primitive</code>, <code>OB__Remove</code>, <code>OB__Move</code></td>
+</tr>
+<tr>
+<td><code>RT__ChG</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChGt</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChR</code></td>
+<td><code>RT__Err</code>, <code>Z__Region</code>, <code>OB__Remove</code></td>
+</tr>
+<tr>
+<td><code>RT__ChT</code></td>
+<td><code>RT__Err</code>, <code>Z__Region</code>, <code>OB__Move</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPS</code></td>
+<td><code>RT__Err</code>, <code>RT__TrPS</code>, <code>WV__Pr</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPR</code></td>
+<td><code>RT__Err</code>, <code>RV__Pr</code></td>
+</tr>
+<tr>
+<td><code>RT__ChLDB</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChLDW</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChSTB</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChSTW</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPrintC</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPrintA</code></td>
+<td><code>Unsigned__Compare</code>, <code>RT__Err</code>, <code>Print__Addr</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPrintS</code></td>
+<td><code>RT__Err</code>, <code>Z__Region</code></td>
+</tr>
+<tr>
+<td><code>RT__ChPrintO</code></td>
+<td><code>RT__Err</code>, <code>Z__Region</code></td>
+</tr>
+<tr>
+<td><code>Print__Addr</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+<tr>
+<td><code>Dynam__String</code></td>
+<td><code>RT__Err</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-F-10">§F.10 Language Constructs and Their Veneer Routines<a class="heading-anchor" href="#sec-F-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section maps language constructs to the veneer routines the compiler
+invokes when compiling them.</p>
+<table>
+<thead>
+<tr>
+<th>Language Construct</th>
+<th>Veneer Routine(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>box &quot;text&quot;</code></td>
+<td><code>Box__Routine</code></td>
+</tr>
+<tr>
+<td><code>&lt;&lt;Action noun second&gt;&gt;</code></td>
+<td><code>R_Process</code></td>
+</tr>
+<tr>
+<td><code>print (the) obj</code></td>
+<td><code>DefArt</code></td>
+</tr>
+<tr>
+<td><code>print (a) obj</code></td>
+<td><code>InDefArt</code></td>
+</tr>
+<tr>
+<td><code>print (The) obj</code></td>
+<td><code>CDefArt</code></td>
+</tr>
+<tr>
+<td><code>print (A) obj</code></td>
+<td><code>CInDefArt</code></td>
+</tr>
+<tr>
+<td><code>print (name) obj</code></td>
+<td><code>PrintShortName</code></td>
+</tr>
+<tr>
+<td><code>print (number) n</code></td>
+<td><code>EnglishNumber</code></td>
+</tr>
+<tr>
+<td><code>print (property) id</code></td>
+<td><code>Print__PName</code></td>
+</tr>
+<tr>
+<td><code>print (char) c</code></td>
+<td><code>RT__ChPrintC</code> (strict)</td>
+</tr>
+<tr>
+<td><code>print (address) a</code></td>
+<td><code>RT__ChPrintA</code> (strict) / <code>Print__Addr</code> (Glulx, non-strict)</td>
+</tr>
+<tr>
+<td><code>print (string) a</code></td>
+<td><code>RT__ChPrintS</code> (strict)</td>
+</tr>
+<tr>
+<td><code>print (object) a</code></td>
+<td><code>RT__ChPrintO</code> (strict)</td>
+</tr>
+<tr>
+<td><code>obj.prop</code> (read, individual)</td>
+<td><code>RV__Pr</code></td>
+</tr>
+<tr>
+<td><code>obj.prop</code> (read, common, strict)</td>
+<td><code>RT__ChPR</code></td>
+</tr>
+<tr>
+<td><code>obj.prop = val</code> (write, individual)</td>
+<td><code>WV__Pr</code></td>
+</tr>
+<tr>
+<td><code>obj.prop = val</code> (write, common, strict)</td>
+<td><code>RT__ChPS</code></td>
+</tr>
+<tr>
+<td><code>obj.&amp;prop</code></td>
+<td><code>RA__Pr</code></td>
+</tr>
+<tr>
+<td><code>obj.#prop</code></td>
+<td><code>RL__Pr</code></td>
+</tr>
+<tr>
+<td><code>obj.prop(args)</code></td>
+<td><code>CA__Pr</code></td>
+</tr>
+<tr>
+<td><code>++obj.prop</code></td>
+<td><code>IB__Pr</code></td>
+</tr>
+<tr>
+<td><code>obj.prop++</code></td>
+<td><code>IA__Pr</code></td>
+</tr>
+<tr>
+<td><code>--obj.prop</code></td>
+<td><code>DB__Pr</code></td>
+</tr>
+<tr>
+<td><code>obj.prop--</code></td>
+<td><code>DA__Pr</code></td>
+</tr>
+<tr>
+<td><code>Class::prop</code></td>
+<td><code>RA__Sc</code></td>
+</tr>
+<tr>
+<td><code>obj provides prop</code></td>
+<td><code>OP__Pr</code></td>
+</tr>
+<tr>
+<td><code>obj ofclass cla</code></td>
+<td><code>OC__Cl</code></td>
+</tr>
+<tr>
+<td><code>metaclass(x)</code></td>
+<td><code>Meta__class</code></td>
+</tr>
+<tr>
+<td><code>move obj to dest</code> (strict)</td>
+<td><code>RT__ChT</code></td>
+</tr>
+<tr>
+<td><code>remove obj</code> (strict)</td>
+<td><code>RT__ChR</code></td>
+</tr>
+<tr>
+<td><code>give obj attr</code> (strict)</td>
+<td><code>RT__ChG</code></td>
+</tr>
+<tr>
+<td><code>give obj ~attr</code> (strict)</td>
+<td><code>RT__ChGt</code></td>
+</tr>
+<tr>
+<td><code>base-&gt;offset</code> (strict)</td>
+<td><code>RT__ChLDB</code></td>
+</tr>
+<tr>
+<td><code>base--&gt;offset</code> (strict)</td>
+<td><code>RT__ChLDW</code></td>
+</tr>
+<tr>
+<td><code>base-&gt;offset = val</code> (strict)</td>
+<td><code>RT__ChSTB</code></td>
+</tr>
+<tr>
+<td><code>base--&gt;offset = val</code> (strict)</td>
+<td><code>RT__ChSTW</code></td>
+</tr>
+<tr>
+<td><code>glk($selector, args)</code></td>
+<td><code>Glk__Wrap</code> [Glulx]</td>
+</tr>
+<tr>
+<td><code>string N val</code></td>
+<td><code>Dynam__String</code> [Glulx]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-F-11">§F.11 Library Replacements<a class="heading-anchor" href="#sec-F-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The standard library (6.12.8) replaces several veneer routines with more capable
+versions. When the library is included, its definitions take priority over the
+built-in veneer code. The following routines are typically replaced:</p>
+<table>
+<thead>
+<tr>
+<th>Veneer Routine</th>
+<th>Library Replacement Location</th>
+<th>Enhancement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R_Process</code></td>
+<td><code>parser.h</code></td>
+<td>Full action processing with <code>before</code>/<code>after</code> hooks</td>
+</tr>
+<tr>
+<td><code>CInDefArt</code></td>
+<td><code>parser.h</code></td>
+<td>Capitalized indefinite article, honoring <code>proper</code>, the <code>article</code> property, and plurals</td>
+</tr>
+<tr>
+<td><code>PrintShortName</code></td>
+<td><code>parser.h</code></td>
+<td>Supports <code>short_name</code> property</td>
+</tr>
+<tr>
+<td><code>EnglishNumber</code></td>
+<td><code>parser.h</code></td>
+<td>Delegates to <code>LanguageNumber</code> (defined in <code>english.h</code>) for English-word output</td>
+</tr>
+<tr>
+<td><code>Box__Routine</code></td>
+<td><code>parser.h</code></td>
+<td>Enhanced box quote display</td>
+</tr>
+</tbody>
+</table>
+<p>A veneer routine is overridden only when the program defines a routine of the
+<strong>same name</strong> (Inform 6 identifiers are case-sensitive). Note a subtlety with
+the article routines: of <code>DefArt</code>, <code>InDefArt</code>, <code>CDefArt</code>, and <code>CInDefArt</code>, only
+<code>CInDefArt</code> is replaced as above. The library's other article routines are
+spelled <code>Defart</code>, <code>Indefart</code>, and <code>CDefart</code> (lowercase &quot;art&quot;, in <code>parser.h</code>) -
+because these names do not match the veneer routines
+<code>DefArt</code>/<code>InDefArt</code>/<code>CDefArt</code>, they do <strong>not</strong> override them. They are separate
+routines the library calls by name itself; the compiler's <code>(the)</code>, <code>(a)</code>, and
+<code>(A)</code> print rules continue to use the built-in veneer versions.</p>
+<p>Programs that do not include the standard library get minimal veneer
+implementations that provide basic functionality sufficient for simple programs.</p>
+<h2 id="sec-F-12">§F.12 The Initial Routine (<code>Main__</code>)<a class="heading-anchor" href="#sec-F-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>In addition to the 48 veneer routines, the compiler generates one more piece of
+veneer code: the <strong>initial routine</strong>. This is the very first routine in the
+output file, placed at the start of the code area. It is named <code>Main__</code> (with
+two underscores) and serves as the entry point for the virtual machine.</p>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>
+<p><strong>[Z-machine]</strong> Calls <code>Main</code> (the user's entry-point routine) using
+<code>@call_vs</code> (v4+) or <code>@call</code> (v3), storing the result in a temporary variable.
+Then executes <code>@quit</code> to end the program.</p>
+</li>
+<li>
+<p><strong>[Glulx]</strong> Calls <code>Main</code> using <code>@call</code> with zero arguments, discarding the
+result. Then executes <code>@return 0</code>.</p>
+</li>
+</ol>
+<p>The initial routine exists because the VM begins execution with an empty stack
+frame and specific constraints (e.g., it must end with <code>quit</code> rather than
+<code>return</code> in Z-code v1-5). By wrapping <code>Main</code> in this trampoline, the compiler
+avoids imposing these constraints on the user's <code>Main</code> routine.</p>
+<p>This routine does not appear in the veneer routine table and cannot be replaced
+via <code>Replace</code>.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="appendix-e.html"><span class="pn-dir">Previous</span><span class="pn-title">Appendix E: Compiler Switches Reference</span></a><a class="pn pn-next" href="appendix-g.html"><span class="pn-dir">Next</span><span class="pn-title">Appendix G: System Constants Reference</span></a></nav>
+</main>
+</div>
+</body>
+</html>

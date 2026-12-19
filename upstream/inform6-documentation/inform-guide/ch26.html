@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch26">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 26: The Z-Machine Architecture - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html" class="active" aria-current="page">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-26">Chapter 26: The Z-Machine Architecture</h1>
+<p><strong>[Z-machine]</strong> This chapter describes the architecture of the Z-machine virtual
+machine as targeted by the compiler. The Z-machine is the primary compilation
+target and was originally designed by Infocom in the early 1980s to run
+interactive fiction portably across many different hardware platforms. The
+compiler produces story files that conform to the Z-machine specification, and
+understanding the underlying architecture helps with advanced optimization,
+debugging, and writing assembly-level code.</p>
+<h2 id="sec-26-1">26.1 History and Versions<a class="heading-anchor" href="#sec-26-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The Z-machine exists in several versions, numbered 3 through 8. Each version
+extends the previous one with additional capabilities, larger address spaces, or
+new instructions. The compiler supports all six versions and assigns each an
+internal name.</p>
+<p>The compiler's <code>select_version()</code> function configures the following parameters
+for each version:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Internal Name</th>
+<th>Scale Factor</th>
+<th>Length Scale Factor</th>
+<th>Extended Memory Map</th>
+<th>Instruction Set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Standard</td>
+<td>2</td>
+<td>2</td>
+<td>No</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Plus</td>
+<td>4</td>
+<td>4</td>
+<td>No</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Advanced</td>
+<td>4</td>
+<td>4</td>
+<td>No</td>
+<td>5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Graphical</td>
+<td>4</td>
+<td>8</td>
+<td>Yes</td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extended Alternate</td>
+<td>4</td>
+<td>8</td>
+<td>Yes</td>
+<td>5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extended</td>
+<td>8</td>
+<td>8</td>
+<td>No</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>scale factor</strong> is the packed address multiplier. The story file stores
+routine and string addresses in a packed format, so you need to multiply them by
+the scale factor to get the real byte address. A larger scale factor allows
+addressing a larger memory space but requires that routines and strings be
+aligned to the corresponding boundary.</p>
+<p>The <strong>length scale factor</strong> converts the file length stored in the header (bytes
+26-27) into actual bytes. For most versions, it equals the scale factor, but
+versions 6 and 7 use a length scale factor of 8 regardless of their scale
+factor.</p>
+<p>The <strong>extended memory map</strong> applies only to versions 6 and 7. These versions use
+separate routine and string offset values (stored in header bytes 40-43) to
+extend the addressable space for packed addresses.</p>
+<h3 id="sec-26-1-1">26.1.1 Instruction Sets vs. Version Numbers<a class="heading-anchor" href="#sec-26-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An important distinction in the compiler is that the <strong>version number</strong> and the
+<strong>instruction set number</strong> are not always the same. Versions 7 and 8 both use
+instruction set 5. Version 6 has its own instruction set (6), which contains
+graphical opcodes. The compiler sets this as follows:</p>
+<pre><code>version_number:        3  4  5  6  7  8
+instruction_set_number: 3  4  5  6  5  5
+</code></pre>
+<p>This means that versions 7 and 8 accept the same opcodes as version 5. Version 6
+accepts all version 5 opcodes plus the graphical opcodes (<code>draw_picture</code>,
+<code>picture_data</code>, <code>move_window</code>, etc.) that are exclusive to version 6.</p>
+<h3 id="sec-26-1-2">26.1.2 Version Selection<a class="heading-anchor" href="#sec-26-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The target version is selected with the <code>-v</code> compiler switch (on the command
+line, via an <code>!% -v5</code> header comment, or in an ICL command file). See <a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>
+for the switch and <a href="ch12.html#sec-12-7-1" class="xref">§12.7.1</a> for what each version provides.</p>
+<h2 id="sec-26-2">26.2 Memory Map: Dynamic, Static, and High Memory<a class="heading-anchor" href="#sec-26-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A Z-machine story file is divided into three regions, each with different access
+rules at runtime:</p>
+<ol>
+<li>
+<p><strong>Dynamic memory</strong> - from byte 0 to the start of static memory. This region
+can be both read and written at runtime. It contains the header,
+abbreviations table, object table, property values, global variables, and
+dynamic arrays.</p>
+</li>
+<li>
+<p><strong>Static memory</strong> - from the static memory base address (header bytes 14-15)
+to the start of high memory. This region is read-only at runtime. It contains
+the grammar tables, action routine addresses, the dictionary, and static
+arrays.</p>
+</li>
+<li>
+<p><strong>High memory</strong> - from the high memory base address (header bytes 4-5) to the
+end of the file. This region contains executable code (routines) and the
+static string pool. High memory is addressed via packed addresses rather than
+byte addresses.</p>
+</li>
+</ol>
+<h3 id="sec-26-2-1">26.2.1 Construction Order<a class="heading-anchor" href="#sec-26-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler builds the story file sequentially. The following listing shows the
+order in which sections are laid out, grouped by memory region:</p>
+<p><strong>Dynamic memory (byte <code>0x00</code> to <code>grammar_table_at - 1</code>):</strong></p>
+<ol>
+<li>Header - 64 bytes (<code>0x00</code>-<code>0x3F</code>)</li>
+<li>Low strings pool - starts at <code>0x40</code>, with a default &quot;empty&quot; string</li>
+<li>Abbreviations table - 96 entries × 2 bytes (192 bytes)</li>
+<li>Header extension table - variable length</li>
+<li>Character set table - 78 bytes (only if the alphabet has been modified)</li>
+<li>Unicode translation table - variable length (only if ZSCII definitions have
+been modified)</li>
+<li>Property defaults table - 31 words for v3, 63 words for v4+</li>
+<li>Object table - 9 bytes per object for v3, 14 bytes per object for v4+</li>
+<li>Property value tables - variable length, one per object</li>
+<li>Class prototype numbers table - 2 bytes per class, plus 2 trailing zeros</li>
+<li>Identifier names table (unless <code>$OMIT_SYMBOL_TABLE</code> is set)</li>
+<li>Individual property values table</li>
+<li>Global variables and dynamic arrays</li>
+<li>Terminating characters table (v5+ only)</li>
+</ol>
+<p><strong>Static memory (<code>grammar_table_at</code> to <code>Write_Code_At - 1</code>):</strong></p>
+<ol start="15">
+<li>Grammar tables - index table plus per-verb grammar lines</li>
+<li>Action routine addresses - 2 bytes per action</li>
+<li>General parsing routine addresses (GV1/GV3 only)</li>
+<li>Adjectives table (GV1/GV3 only)</li>
+<li>Dictionary</li>
+<li>Static arrays</li>
+<li>Padding to code area boundary</li>
+</ol>
+<p><strong>High memory (<code>Write_Code_At</code> onwards):</strong></p>
+<ol start="22">
+<li>Code area - compiled routines</li>
+<li>String pool - static strings</li>
+</ol>
+<p>The boundary between dynamic and static memory is recorded in header bytes 14-15
+as the address of the grammar table. The boundary between static and high memory
+is recorded in header bytes 4-5 as the <code>Write_Code_At</code> address.</p>
+<h3 id="sec-26-2-2">26.2.2 Alignment Requirements<a class="heading-anchor" href="#sec-26-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The code area must start at an address that is a multiple of the
+<code>length_scale_factor</code>. The compiler inserts padding bytes (zeros) between the
+static arrays and the code area to achieve this alignment. It also ensures that
+the first routine has a packed address of at least 256, so that all routine
+packed addresses are large enough to be encoded as long constants.</p>
+<p>When the <code>-B</code> (oddeven packing) switch is used, the compiler additionally
+requires the code area start to be aligned to twice the scale factor, and the
+string pool to be offset by one scale factor from code, allowing routines and
+strings to occupy interleaved address ranges.</p>
+<h2 id="sec-26-3">26.3 The Header<a class="heading-anchor" href="#sec-26-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The first 64 bytes of every Z-machine story file form the header. The compiler
+writes these bytes in <code>construct_storyfile_z()</code> after all other sections have
+been assembled, so that all addresses are known. The following table documents
+every header field as set by the Inform 6.44 compiler:</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Version number</td>
+<td>Z-machine version (3-8)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Flags 1</td>
+<td>Bit 1: status line type (0 = score/turns, 1 = hours:mins)</td>
+</tr>
+<tr>
+<td>2-3</td>
+<td>Release number</td>
+<td>The <code>Release</code> directive value, big-endian</td>
+</tr>
+<tr>
+<td>4-5</td>
+<td>High memory base</td>
+<td>Byte address where high memory begins (<code>Write_Code_At</code>)</td>
+</tr>
+<tr>
+<td>6-7</td>
+<td>Initial PC / Main</td>
+<td>v3-5, v7-8: byte address of first instruction in <code>Main__</code> (= <code>Write_Code_At + 1</code>). v6: packed address of <code>Main__</code></td>
+</tr>
+<tr>
+<td>8-9</td>
+<td>Dictionary</td>
+<td>Byte address of the dictionary table</td>
+</tr>
+<tr>
+<td>10-11</td>
+<td>Object table</td>
+<td>Byte address of the property defaults table (objects follow immediately)</td>
+</tr>
+<tr>
+<td>12-13</td>
+<td>Global variables</td>
+<td>Byte address of the global variables area</td>
+</tr>
+<tr>
+<td>14-15</td>
+<td>Static memory base</td>
+<td>Byte address where static memory begins (= grammar table address)</td>
+</tr>
+<tr>
+<td>16-17</td>
+<td>Flags 2</td>
+<td>Feature flags, auto-populated from assembled opcodes</td>
+</tr>
+<tr>
+<td>18-23</td>
+<td>Serial number</td>
+<td>Six ASCII characters in YYMMDD format</td>
+</tr>
+<tr>
+<td>24-25</td>
+<td>Abbreviations table</td>
+<td>Byte address of the abbreviations table</td>
+</tr>
+<tr>
+<td>26-27</td>
+<td>File length</td>
+<td>Length of the file divided by the length scale factor (filled in at output time)</td>
+</tr>
+<tr>
+<td>28-29</td>
+<td>Checksum</td>
+<td>Unsigned sum of all bytes from <code>0x40</code> onwards (filled in at output time)</td>
+</tr>
+<tr>
+<td>30-31</td>
+<td>Interpreter number/version</td>
+<td>Set to 0 by the compiler; filled in by the interpreter at runtime</td>
+</tr>
+<tr>
+<td>32-33</td>
+<td>Screen height/width</td>
+<td>Set to 0; filled in by the interpreter</td>
+</tr>
+<tr>
+<td>34-37</td>
+<td>Screen dimensions in units</td>
+<td>Set to 0; filled in by the interpreter</td>
+</tr>
+<tr>
+<td>38-39</td>
+<td>Font dimensions</td>
+<td>Set to 0; filled in by the interpreter</td>
+</tr>
+<tr>
+<td>40-41</td>
+<td>Routines offset</td>
+<td>v6/v7 only: offset for computing routine packed addresses</td>
+</tr>
+<tr>
+<td>42-43</td>
+<td>Strings offset</td>
+<td>v6/v7 only: offset for computing string packed addresses</td>
+</tr>
+<tr>
+<td>44-45</td>
+<td>Default background/foreground colour</td>
+<td>Byte 44 background, byte 45 foreground; both set to 0 by the compiler</td>
+</tr>
+<tr>
+<td>46-47</td>
+<td>Terminating characters table</td>
+<td>v5+: byte address of the terminating characters table</td>
+</tr>
+<tr>
+<td>48-49</td>
+<td>Output stream 3 width</td>
+<td>Set to 0; used at runtime</td>
+</tr>
+<tr>
+<td>50-51</td>
+<td>Standard revision number</td>
+<td>Set to 0 by the compiler</td>
+</tr>
+<tr>
+<td>52-53</td>
+<td>Alphabet table address</td>
+<td>Byte address of the custom alphabet table, if <code>alphabet_modified</code> is true; otherwise 0</td>
+</tr>
+<tr>
+<td>54-55</td>
+<td>Header extension table</td>
+<td>Byte address of the header extension table</td>
+</tr>
+<tr>
+<td>56-59</td>
+<td>(Reserved)</td>
+<td>Set to 0</td>
+</tr>
+<tr>
+<td>60-63</td>
+<td>Inform version</td>
+<td>Four ASCII characters encoding the compiler version (e.g., <code>6.44</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-26-3-1">26.3.1 Flags 2<a class="heading-anchor" href="#sec-26-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The Flags 2 word (header bytes 16-17) is automatically populated by the compiler
+based on which opcodes have been assembled. Each opcode in the compiler's opcode
+table has a <code>flags2_set</code> field; if an opcode with a non-zero <code>flags2_set</code> value
+is assembled, the corresponding bit in Flags 2 is set. The known flag bits are:</p>
+<table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>Meaning</th>
+<th>Set by opcode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Game wants pictures</td>
+<td><code>draw_picture</code>, <code>picture_data</code>, <code>erase_picture</code>, <code>picture_table</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Game wants undo</td>
+<td><code>save_undo</code>, <code>restore_undo</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Game wants mouse</td>
+<td><code>read_mouse</code>, <code>mouse_window</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Game wants colour</td>
+<td><code>set_colour</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Game wants sound</td>
+<td><code>sound_effect</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Game wants menus</td>
+<td><code>make_menu</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-26-3-2">26.3.2 Header Extension Table<a class="heading-anchor" href="#sec-26-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The header extension table provides additional header fields beyond the base 64
+bytes. Header bytes 54-55 store its address. The first word of the table gives
+the number of extension words that follow. The compiler uses 1-based indexing
+for the extension words:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Length</td>
+<td>Number of extension words following this word</td>
+</tr>
+<tr>
+<td>1</td>
+<td>(Reserved)</td>
+<td>Set to 0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(Reserved)</td>
+<td>Set to 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Unicode table</td>
+<td>Byte address of the Unicode translation table (if ZSCII has been modified)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Flags 3</td>
+<td>Additional feature flags (ZSpec 1.1); controlled by <code>$ZCODE_HEADER_FLAGS_3</code></td>
+</tr>
+</tbody>
+</table>
+<p>The compiler ensures the extension table has at least 3 words if a Unicode
+translation table is needed, and at least 4 words if Flags 3 are in use.</p>
+<h2 id="sec-26-4">26.4 Object Table Layout<a class="heading-anchor" href="#sec-26-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The object table is one of the most important data structures in the Z-machine.
+It consists of two parts: the <strong>property defaults table</strong> and the <strong>object
+entries</strong> themselves.</p>
+<h3 id="sec-26-4-1">26.4.1 Property Defaults Table<a class="heading-anchor" href="#sec-26-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The property defaults table immediately precedes the object entries. It provides
+default values for common properties (those that an object does not explicitly
+define):</p>
+<ul>
+<li><strong>Version 3:</strong> 31 entries (properties 1-31), each a 2-byte word. Total size:
+62 bytes.</li>
+<li><strong>Version 4+:</strong> 63 entries (properties 1-63), each a 2-byte word. Total size:
+126 bytes.</li>
+</ul>
+<p>The compiler writes a zero word for property 1 (<code>name</code>) before the loop that
+fills properties 2 and above, so the <code>name</code> property's default value is
+always 0. The table must be word-aligned in the story file.</p>
+<h3 id="sec-26-4-2">26.4.2 Object Entries<a class="heading-anchor" href="#sec-26-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each object entry is a fixed-size record in the object table. The format depends
+on the Z-machine version:</p>
+<p><strong>Version 3 (9 bytes per object):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-3</td>
+<td>4 bytes</td>
+<td>Attribute flags (32 attributes, bit 7 of byte 0 = attribute 0)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1 byte</td>
+<td>Parent object number (0-255)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1 byte</td>
+<td>Sibling object number (0-255)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1 byte</td>
+<td>Child object number (0-255)</td>
+</tr>
+<tr>
+<td>7-8</td>
+<td>2 bytes</td>
+<td>Property table address (byte address)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Version 4+ (14 bytes per object):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-5</td>
+<td>6 bytes</td>
+<td>Attribute flags (48 attributes, bit 7 of byte 0 = attribute 0)</td>
+</tr>
+<tr>
+<td>6-7</td>
+<td>2 bytes</td>
+<td>Parent object number (0-65535)</td>
+</tr>
+<tr>
+<td>8-9</td>
+<td>2 bytes</td>
+<td>Sibling object number (0-65535)</td>
+</tr>
+<tr>
+<td>10-11</td>
+<td>2 bytes</td>
+<td>Child object number (0-65535)</td>
+</tr>
+<tr>
+<td>12-13</td>
+<td>2 bytes</td>
+<td>Property table address (byte address)</td>
+</tr>
+</tbody>
+</table>
+<p>The single-byte tree pointers in version 3 limit the total number of objects
+to 255. Versions 4+ use 2-byte pointers, supporting up to 65535 objects.</p>
+<h3 id="sec-26-4-3">26.4.3 Attribute Storage<a class="heading-anchor" href="#sec-26-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Attributes are stored as bit fields in the first bytes of each object entry. The
+bit ordering places attribute 0 in the most significant bit (bit 7) of the first
+byte. Thus attribute <em>n</em> is stored in bit <code>(7 - (n % 8))</code> of byte <code>(n / 8)</code>.</p>
+<h3 id="sec-26-4-4">26.4.4 Property Tables<a class="heading-anchor" href="#sec-26-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each object's property table is located at the address stored in the object
+entry. The property table begins with a text length byte followed by Z-encoded
+text giving the object's short name, then a sequence of property entries.</p>
+<p>Each property entry has a size-and-number byte (or bytes in v4+ for properties
+longer than 2 bytes of data) followed by the property data. Properties are
+stored in descending order of property number, terminated by a zero byte.</p>
+<p>The internal compiler structure for a Z-code object is:</p>
+<pre data-lang="c"><code class="language-c"><span class="tok-keyword">typedef</span> <span class="tok-keyword">struct</span> objecttz {
+    uchar atts[<span class="tok-num">6</span>];       <span class="tok-comment">/* attribute bytes */</span>
+    <span class="tok-keyword">int</span> parent;          <span class="tok-comment">/* parent object number */</span>
+    <span class="tok-keyword">int</span> next;            <span class="tok-comment">/* sibling object number */</span>
+    <span class="tok-keyword">int</span> child;           <span class="tok-comment">/* child object number */</span>
+    <span class="tok-keyword">int</span> propsize;        <span class="tok-comment">/* size of property table */</span>
+    int32 symbol;        <span class="tok-comment">/* name symbol, or 0 */</span>
+} objecttz;
+</code></pre>
+<h2 id="sec-26-5">26.5 Dictionary Layout<a class="heading-anchor" href="#sec-26-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The dictionary table stores the game's vocabulary - every word that the parser
+can recognize. The table has three parts:</p>
+<h3 id="sec-26-5-1">26.5.1 Separator List<a class="heading-anchor" href="#sec-26-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The dictionary begins with a list of word-separator characters. The compiler
+always writes three separators: <code>.</code> <code>,</code> <code>&quot;</code>. The first byte gives the count (3),
+followed by the separator characters.</p>
+<h3 id="sec-26-5-2">26.5.2 Entry Length and Count<a class="heading-anchor" href="#sec-26-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>After the separators, one byte gives the length of each dictionary entry,
+followed by a 2-byte word giving the total number of entries.</p>
+<h3 id="sec-26-5-3">26.5.3 Dictionary Entries<a class="heading-anchor" href="#sec-26-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each entry consists of Z-encoded text followed by data bytes:</p>
+<p><strong>Version 3 (7 bytes per entry):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-3</td>
+<td>4 bytes</td>
+<td>Z-encoded text (6 Z-characters = up to 6 resolved characters)</td>
+</tr>
+<tr>
+<td>4-6</td>
+<td>3 bytes</td>
+<td>Data bytes (flags and grammar information)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Version 4+ (9 bytes per entry, or 8 with <code>$ZCODE_LESS_DICT_DATA</code>):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-5</td>
+<td>6 bytes</td>
+<td>Z-encoded text (9 Z-characters = up to 9 resolved characters)</td>
+</tr>
+<tr>
+<td>6-8</td>
+<td>3 bytes</td>
+<td>Data bytes (flags and grammar information)</td>
+</tr>
+</tbody>
+</table>
+<p>When the compiler setting <code>$ZCODE_LESS_DICT_DATA</code> is enabled, v4+ entries use
+only 2 data bytes (8 bytes total), omitting one data byte.</p>
+<p>Dictionary entries are stored in sorted order (alphabetical by their Z-encoded
+form) to allow binary search at runtime. The compiler computes the final sort
+order and writes entries in that order.</p>
+<h2 id="sec-26-6">26.6 Grammar Table Layout<a class="heading-anchor" href="#sec-26-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The grammar table defines the verb grammar that the parser uses to interpret
+player input. The compiler supports three grammar table formats: GV1 (grammar
+version 1), GV2, and GV3. The compiler selects the format at compile time, which
+affects the structure of the grammar lines.</p>
+<h3 id="sec-26-6-1">26.6.1 Grammar Table Index<a class="heading-anchor" href="#sec-26-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All grammar versions share the same index structure. The table begins with
+<code>no_Inform_verbs × 2</code> bytes - a word address for each verb pointing to that
+verb's grammar line table.</p>
+<p>Each per-verb table starts with a 1-byte line count, followed by the grammar
+lines for that verb. If a verb was marked as unused by the dead-code eliminator,
+its line count is 0.</p>
+<h3 id="sec-26-6-2">26.6.2 GV1: Fixed-Length Records<a class="heading-anchor" href="#sec-26-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Grammar version 1 uses fixed-length 8-byte records for each grammar line:</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1 byte</td>
+<td>Number of noun tokens that precede the action</td>
+</tr>
+<tr>
+<td>1-6</td>
+<td>6 bytes</td>
+<td>Token data (up to 6 tokens, unused slots are zero)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1 byte</td>
+<td>Action number</td>
+</tr>
+</tbody>
+</table>
+<p>In GV1, tokens with values less than 180 are counted as &quot;noun&quot; tokens. Routine
+addresses and action numbers are backpatched after the story file is assembled.</p>
+<h3 id="sec-26-6-3">26.6.3 GV2: Variable-Length Records<a class="heading-anchor" href="#sec-26-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Grammar version 2 uses variable-length records. Each grammar line consists of:</p>
+<ol>
+<li><strong>Action word</strong> (2 bytes): encodes the action number and token information</li>
+<li><strong>Token sequence</strong>: 3-byte triples (<code>&lt;bytecode&gt; &lt;dat&gt; &lt;dat&gt;</code>) per token</li>
+<li><strong>Terminator</strong>: a byte with value 15 (<code>0x0F</code>) marks the end of the token
+sequence (the terminator byte has no <code>&lt;dat&gt;</code> bytes following it)</li>
+</ol>
+<p>The action word encodes:</p>
+<ul>
+<li>Bits 0-9: action number (0-1023)</li>
+<li>Bit 10: reverse flag</li>
+<li>Bits 11-15: not used in GV2 (token count is implicit from the terminator)</li>
+</ul>
+<h3 id="sec-26-6-4">26.6.4 GV3: Compact Variable-Length Records<a class="heading-anchor" href="#sec-26-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Grammar version 3 is similar to GV2 but omits the <code>0x0F</code> terminator byte.
+Instead, the token count is encoded directly in the action word:</p>
+<ol>
+<li><strong>Action word</strong> (2 bytes): bits 0-9 = action number, bits 3-7 of the high
+byte encode the token count (extracted as <code>(high_byte &amp; 0xF8) &gt;&gt; 3</code>)</li>
+<li><strong>Token sequence</strong>: exactly <code>token_count</code> pairs of bytes</li>
+</ol>
+<p>This format is more compact than GV2 because it eliminates the per-line
+terminator byte.</p>
+<h2 id="sec-26-7">26.7 The Story File Format<a class="heading-anchor" href="#sec-26-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A Z-machine story file is a single binary file containing all of the data
+structures described in this chapter. The compiler assembles the file in a
+single pass through <code>construct_storyfile_z()</code>, writing sections in the order
+described in <a href="#sec-26-2" class="xref">§26.2</a>.</p>
+<h3 id="sec-26-7-1">26.7.1 Address Resolution and Backpatching<a class="heading-anchor" href="#sec-26-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>During compilation, the compiler cannot determine many addresses until it has
+generated all code. The compiler uses a <strong>backpatching</strong> system to record these
+unresolved references and fix them up after the story file is fully assembled.</p>
+<p>The backpatching system uses <strong>marker values</strong> to classify each reference that
+needs resolution. When a value is written into the story file or code area, it
+may be tagged with a marker indicating what kind of address adjustment is
+needed.</p>
+<p>The following marker types are used:</p>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NULL_MV</code></td>
+<td>No adjustment needed</td>
+</tr>
+<tr>
+<td><code>DWORD_MV</code></td>
+<td>Dictionary word - adjusted to byte address within dictionary</td>
+</tr>
+<tr>
+<td><code>STRING_MV</code></td>
+<td>String literal - adjusted by <code>strings_offset / scale_factor</code></td>
+</tr>
+<tr>
+<td><code>INCON_MV</code></td>
+<td>System constant - resolved to its value</td>
+</tr>
+<tr>
+<td><code>IROUTINE_MV</code></td>
+<td>Internal routine - adjusted by <code>code_offset / scale_factor</code></td>
+</tr>
+<tr>
+<td><code>VROUTINE_MV</code></td>
+<td>Veneer routine - resolved via the veneer routine address table, then adjusted by code offset</td>
+</tr>
+<tr>
+<td><code>ARRAY_MV</code></td>
+<td>Internal array - adjusted by <code>variables_offset</code> (with compact globals adjustment if applicable)</td>
+</tr>
+<tr>
+<td><code>STATIC_ARRAY_MV</code></td>
+<td>Static array - adjusted by <code>static_arrays_offset</code></td>
+</tr>
+<tr>
+<td><code>NO_OBJS_MV</code></td>
+<td>Number of objects - resolved to the total object count</td>
+</tr>
+<tr>
+<td><code>INHERIT_MV</code></td>
+<td>Inherited common property value - looked up from the property values table</td>
+</tr>
+<tr>
+<td><code>INDIVPT_MV</code></td>
+<td>Individual property table address - adjusted by <code>individuals_offset</code></td>
+</tr>
+<tr>
+<td><code>INHERIT_INDIV_MV</code></td>
+<td>Inherited individual property value - resolved from the individual property table</td>
+</tr>
+<tr>
+<td><code>MAIN_MV</code></td>
+<td>Reference to <code>Main</code> routine - resolved to the Main symbol's value</td>
+</tr>
+<tr>
+<td><code>SYMBOL_MV</code></td>
+<td>General symbol reference - resolved to the symbol's value</td>
+</tr>
+<tr>
+<td><code>VARIABLE_MV</code></td>
+<td>Global variable (Glulx only)</td>
+</tr>
+<tr>
+<td><code>ACTION_MV</code></td>
+<td>Action reference (Glulx, and Z-code when <code>GRAMMAR_META_FLAG</code> is set)</td>
+</tr>
+<tr>
+<td><code>OBJECT_MV</code></td>
+<td>Internal object (Glulx only)</td>
+</tr>
+<tr>
+<td><code>ERROR_MV</code></td>
+<td>Error marker - indicates a prior compilation error</td>
+</tr>
+</tbody>
+</table>
+<p>After the entire story file has been laid out in memory, the compiler calls
+<code>backpatch_zmachine_image_z()</code> to walk through all recorded backpatch entries
+and apply the appropriate adjustments. It also backpatches the symbol name
+table, action routine addresses, and grammar token routine addresses separately.</p>
+<h3 id="sec-26-7-2">26.7.2 Code Area<a class="heading-anchor" href="#sec-26-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The code area contains all compiled routines, packed sequentially. Each routine
+begins with a header (described in <a href="ch27.html#sec-27" class="xref">§27</a>) followed by the routine's instructions.
+Routine addresses in the story file are stored as packed addresses - that is,
+the byte address divided by the scale factor.</p>
+<h3 id="sec-26-7-3">26.7.3 String Pool<a class="heading-anchor" href="#sec-26-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The string pool follows the code area (or is interleaved with it when odd-even
+packing is used). It contains all static string literals used in the program,
+Z-encoded and packed. String addresses are also stored as packed addresses.</p>
+<h3 id="sec-26-7-4">26.7.4 File Size Limits<a class="heading-anchor" href="#sec-26-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>After assembling the complete file, the compiler checks whether it exceeds the
+version-specific size limit:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Maximum Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>128 KB (<code>0x20000</code> bytes)</td>
+</tr>
+<tr>
+<td>4, 5</td>
+<td>256 KB (<code>0x40000</code> bytes)</td>
+</tr>
+<tr>
+<td>6, 7, 8</td>
+<td>512 KB (<code>0x80000</code> bytes)</td>
+</tr>
+</tbody>
+</table>
+<p>If the file exceeds the limit, the compiler reports a fatal error. For versions
+6 and 7 with extended memory maps, the compiler additionally checks that the
+code area and strings area individually fit within the packed address range
+(<code>scale_factor × 0x10000</code> bytes each).</p>
+<h2 id="sec-26-8">26.8 Z-Machine Limitations by Version<a class="heading-anchor" href="#sec-26-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following table summarises the key limitations that vary between Z-machine
+versions, as determined by the compiler source code:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>v3</th>
+<th>v4</th>
+<th>v5</th>
+<th>v6</th>
+<th>v7</th>
+<th>v8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum story file size</td>
+<td>128 KB</td>
+<td>256 KB</td>
+<td>256 KB</td>
+<td>512 KB</td>
+<td>512 KB</td>
+<td>512 KB</td>
+</tr>
+<tr>
+<td>Packed address scale factor</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Maximum objects</td>
+<td>255</td>
+<td>65535</td>
+<td>65535</td>
+<td>65535</td>
+<td>65535</td>
+<td>65535</td>
+</tr>
+<tr>
+<td>Attributes per object</td>
+<td>32</td>
+<td>48</td>
+<td>48</td>
+<td>48</td>
+<td>48</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Common properties</td>
+<td>31</td>
+<td>63</td>
+<td>63</td>
+<td>63</td>
+<td>63</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Global variables</td>
+<td>240</td>
+<td>240</td>
+<td>240</td>
+<td>240</td>
+<td>240</td>
+<td>240</td>
+</tr>
+<tr>
+<td>Maximum verbs</td>
+<td>255</td>
+<td>255</td>
+<td>255</td>
+<td>255</td>
+<td>255</td>
+<td>255</td>
+</tr>
+<tr>
+<td>Maximum actions</td>
+<td>256/1024*</td>
+<td>256/1024*</td>
+<td>256/1024*</td>
+<td>256/1024*</td>
+<td>256/1024*</td>
+<td>256/1024*</td>
+</tr>
+<tr>
+<td>Dictionary word resolution</td>
+<td>6 chars</td>
+<td>9 chars</td>
+<td>9 chars</td>
+<td>9 chars</td>
+<td>9 chars</td>
+<td>9 chars</td>
+</tr>
+<tr>
+<td>Object entry size</td>
+<td>9 bytes</td>
+<td>14 bytes</td>
+<td>14 bytes</td>
+<td>14 bytes</td>
+<td>14 bytes</td>
+<td>14 bytes</td>
+</tr>
+<tr>
+<td>Dict entry size</td>
+<td>7 bytes</td>
+<td>9 bytes</td>
+<td>9 bytes</td>
+<td>9 bytes</td>
+<td>9 bytes</td>
+<td>9 bytes</td>
+</tr>
+<tr>
+<td>Instruction set</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Extended memory map</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Status line</td>
+<td>Score/time</td>
+<td>Score/time</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Terminating chars table</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p><em>* Action limits depend on the grammar version used: GV1 allows 256 actions,
+while GV2/GV3 allow 1024 actions.</em></p>
+<h3 id="sec-26-8-1">26.8.1 Readable Memory Limit<a class="heading-anchor" href="#sec-26-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Regardless of the maximum file size, the Z-machine limits <strong>readable memory</strong>
+(dynamic + static memory). This area must fit within the first 64 KB (<code>0xFFFE</code>
+bytes) of the story file. If the combined size of dynamic and static memory
+exceeds this limit, the compiler reports an error:</p>
+<blockquote>
+<p>This program has overflowed the maximum readable-memory size of the Z-machine
+format.</p>
+</blockquote>
+<p>This can occur with very large games that have many objects, properties, grammar
+lines, or dictionary entries.</p>
+<h3 id="sec-26-8-2">26.8.2 Global Variables<a class="heading-anchor" href="#sec-26-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All Z-machine versions support exactly 240 global variables, stored as 16-bit
+words in a 480-byte area. The compiler defines <code>MAX_ZCODE_GLOBAL_VARS</code> as 240.
+Variable numbers 0-15 are local variables; variable 0 is the stack pointer.
+Variable numbers 16-255 map to the 240 globals.</p>
+<p>When the <code>$ZCODE_COMPACT_GLOBALS</code> setting is enabled, the compiler writes only
+the globals that are actually used, followed immediately by dynamic arrays. This
+can save space in the dynamic memory area, but the compiler must adjust
+backpatch calculations to account for the different layout.</p>
+<h2 id="sec-26-9">26.9 ZSCII Character Encoding<a class="heading-anchor" href="#sec-26-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The Z-machine uses its own character encoding called <strong>ZSCII</strong> (Zork Standard
+Code for Information Interchange). The compiler handles conversion between
+several character representations during compilation.</p>
+<h3 id="sec-26-9-1">26.9.1 Character Representations<a class="heading-anchor" href="#sec-26-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler works with six different character representations:</p>
+<table>
+<thead>
+<tr>
+<th>Representation</th>
+<th>Size</th>
+<th>Range</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ASCII</td>
+<td>7-bit</td>
+<td><code>$20</code>-<code>$7E</code></td>
+<td>Plain ASCII printable characters</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>8-bit</td>
+<td><code>$00</code>-<code>$FF</code></td>
+<td>Raw bytes from the source file</td>
+</tr>
+<tr>
+<td>ISO</td>
+<td>8-bit</td>
+<td><code>$00</code>-<code>$FF</code></td>
+<td>ASCII or ISO 8859-1 through 8859-9, depending on <code>character_set_setting</code></td>
+</tr>
+<tr>
+<td>ZSCII</td>
+<td>10-bit</td>
+<td>0-1023</td>
+<td>The Z-machine's native character set</td>
+</tr>
+<tr>
+<td>Textual</td>
+<td>sequence</td>
+<td>-</td>
+<td>Escape sequences such as <code>@'e</code> (e-acute) or <code>@{03A3}</code> (Greek sigma)</td>
+</tr>
+<tr>
+<td>Unicode</td>
+<td>16-bit</td>
+<td>0-65535</td>
+<td>A unifying representation for all characters</td>
+</tr>
+</tbody>
+</table>
+<p>Conversion can always proceed downward through this list (ASCII → Source → ISO →
+ZSCII → Unicode) but generally not upward, since information may be lost.</p>
+<h3 id="sec-26-9-2">26.9.2 The Z-Machine Alphabet<a class="heading-anchor" href="#sec-26-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>ZSCII text in the story file is encoded using <strong>Z-characters</strong> - a compressed
+representation based on three 26-entry alphabets: A0 (lowercase), A1
+(uppercase), and A2 (punctuation and digits). The default contents of each
+alphabet are tabulated in <strong>Appendix I <a href="appendix-i.html#sec-I-3-1" class="xref">§I.3.1</a></strong>.</p>
+<p>Special Z-character values switch between alphabets and trigger abbreviations:</p>
+<ul>
+<li>Z-char 0: space</li>
+<li>Z-char 1: abbreviation (table 0)</li>
+<li>Z-char 2: abbreviation (table 1) [v3: shift to A1]</li>
+<li>Z-char 3: abbreviation (table 2) [v3: shift to A2]</li>
+<li>Z-char 4: shift to A1 [v3: shift-lock to A1]</li>
+<li>Z-char 5: shift to A2 [v3: shift-lock to A2]</li>
+<li>Z-chars 6-31: the 26 letters of the current alphabet</li>
+</ul>
+<p>In alphabet A2, position 0 (Z-char 6) is special: it introduces a two-Z-char
+literal ZSCII code (used for characters not in any alphabet). Position 1
+(Z-char 7) represents a newline character.</p>
+<p>The <code>Zcharacter</code> directive lets you customize the alphabet by modifying the
+<code>alphabet[][]</code> array in the compiler. If you modify the alphabet, the compiler
+writes the custom alphabet table into the story file and records its address in
+header bytes 52-53.</p>
+<h3 id="sec-26-9-3">26.9.3 Z-Character Encoding<a class="heading-anchor" href="#sec-26-9-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Z-characters are 5 bits each. They are packed three per 2-byte word in
+big-endian format:</p>
+<pre><code>Bit:  15  14 13 12 11 10  9  8  7  6  5  4  3  2  1  0
+     [T] [---char 1---] [---char 2---] [---char 3---]
+</code></pre>
+<ul>
+<li>Bit 15: termination flag. Set to 1 in the last word of the string; 0 in all
+preceding words.</li>
+<li>Bits 14-10: first Z-character</li>
+<li>Bits 9-5: second Z-character</li>
+<li>Bits 4-0: third Z-character</li>
+</ul>
+<p>If a string's length is not a multiple of three Z-characters, it is padded with
+Z-char 5 (shift-to-A2) characters.</p>
+<h3 id="sec-26-9-4">26.9.4 Accented Characters<a class="heading-anchor" href="#sec-26-9-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>ZSCII values 155 and above represent accented and special characters. The
+compiler defines 69 standard accented characters starting at ZSCII 155, as
+specified by the Z-Machine Standard version 0.2:</p>
+<table>
+<thead>
+<tr>
+<th>ZSCII</th>
+<th>Character</th>
+<th>ZSCII</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>155</td>
+<td>ä (a-umlaut)</td>
+<td>169</td>
+<td>á (a-acute)</td>
+</tr>
+<tr>
+<td>156</td>
+<td>ö (o-umlaut)</td>
+<td>170</td>
+<td>é (e-acute)</td>
+</tr>
+<tr>
+<td>157</td>
+<td>ü (u-umlaut)</td>
+<td>171</td>
+<td>í (i-acute)</td>
+</tr>
+<tr>
+<td>158</td>
+<td>Ä (A-umlaut)</td>
+<td>172</td>
+<td>ó (o-acute)</td>
+</tr>
+<tr>
+<td>159</td>
+<td>Ö (O-umlaut)</td>
+<td>173</td>
+<td>ú (u-acute)</td>
+</tr>
+<tr>
+<td>160</td>
+<td>Ü (U-umlaut)</td>
+<td>174</td>
+<td>ý (y-acute)</td>
+</tr>
+<tr>
+<td>161</td>
+<td>ß (eszett)</td>
+<td>175</td>
+<td>Á (A-acute)</td>
+</tr>
+<tr>
+<td>162</td>
+<td>» (right guillemet)</td>
+<td>176</td>
+<td>É (E-acute)</td>
+</tr>
+<tr>
+<td>163</td>
+<td>« (left guillemet)</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<p>The complete list of 69 characters is defined by the compiler's internal
+<code>accents</code> string. These characters can be entered in source code using the <code>@</code>
+escape notation (e.g., <code>@:a</code> for ä, <code>@'e</code> for é).</p>
+<h3 id="sec-26-9-5">26.9.5 Unicode Translation Table<a class="heading-anchor" href="#sec-26-9-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When ZSCII character definitions are modified (using the <code>Zcharacter</code>
+directive), the compiler writes a <strong>Unicode translation table</strong> into the story
+file, mapping ZSCII values 155 and above to their Unicode code points. It stores
+its address in word 3 of the header extension table; the table's byte format is
+given in <strong>Appendix I <a href="appendix-i.html#sec-I-10" class="xref">§I.10</a></strong>.</p>
+<h3 id="sec-26-9-6">26.9.6 Conversion Grids<a class="heading-anchor" href="#sec-26-9-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler maintains several lookup tables (called &quot;grids&quot;) for efficient
+character conversion:</p>
+<ul>
+<li><code>source_to_iso_grid[256]</code> - filters source characters into valid ISO</li>
+<li><code>iso_to_unicode_grid[256]</code> - maps ISO characters to Unicode code points</li>
+<li><code>iso_to_alphabet_grid[256]</code> - maps ISO characters to positions in the
+Z-machine alphabet (0-77), or to negative values for characters that exist in
+ZSCII but not in the alphabet, or to -5 for characters not in ZSCII at all</li>
+<li><code>zscii_to_unicode_grid[0x61]</code> - maps the ZSCII accented-character range (155
+onward) to Unicode code points</li>
+</ul>
+<p>These grids must be kept consistent with each other. Changing one structure
+(such as the alphabet table or the character set setting) may require rebuilding
+several others. The compiler maintains these dependency relationships
+internally.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch25.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 25: Library Routines and Utility Functions</span></a><a class="pn pn-next" href="ch27.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 27: Z-Machine Instruction Set (Assembly)</span></a></nav>
+</main>
+</div>
+</body>
+</html>

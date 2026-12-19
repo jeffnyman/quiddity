@@ -6,6 +6,7 @@
     <RootNamespace>Quiddity.Cosm</RootNamespace>
     <QuiddityInstallsResources>true</QuiddityInstallsResources>
     <QuiddityInstallsDocumentation>true</QuiddityInstallsDocumentation>
+    <QuiddityInstallsInform6Documentation>true</QuiddityInstallsInform6Documentation>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\quiddity-icon.ico</ApplicationIcon>
@@ -44,6 +45,7 @@
     <None Include="..\..\editors\vscode\media\skein.js;..\..\editors\vscode\media\skein.css"
           Link="Skein\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="Skein\skein.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Inform6Docs\index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- The same grammars as the VS Code extension's, for the same coloring -->

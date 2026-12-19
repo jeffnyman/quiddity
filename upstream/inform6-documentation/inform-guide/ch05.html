@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch05">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5: Statements and Control Flow - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html" class="active" aria-current="page">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-5">Chapter 5: Statements and Control Flow</h1>
+<p>This chapter describes every statement form recognized by the compiler and the
+control-flow constructs that determine the order in which statements execute.</p>
+<h2 id="sec-5-1">5.1 Expression Statements<a class="heading-anchor" href="#sec-5-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Any valid expression followed by a semicolon is a statement. The compiler
+evaluates the expression for its side effects and discards the result.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main x;
+    x = <span class="tok-num">42</span>;              <span class="tok-comment">! assignment expression</span>
+    x++;                 <span class="tok-comment">! increment expression</span>
+    MyRoutine(x);        <span class="tok-comment">! function call expression</span>
+    x + <span class="tok-num">1</span>;               <span class="tok-comment">! legal but pointless - result discarded</span>
+];
+</code></pre>
+<p>An expression statement is the most common form of statement. Assignments,
+function calls, and increment/decrement operations are all expressions in the
+language, so they become statements simply by appending a semicolon.</p>
+<h2 id="sec-5-2">5.2 Compound Statements (Blocks)<a class="heading-anchor" href="#sec-5-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Braces group a sequence of statements into a single <strong>compound statement</strong> (or
+<strong>block</strong>). Anywhere the grammar expects a single statement, a block may appear
+instead.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (x &gt; <span class="tok-num">0</span>) {
+    <span class="tok-keyword">print</span> <span class="tok-str">"x is positive.<span class="tok-esc">^</span>"</span>;
+    x = <span class="tok-num">0</span>;
+    ResetState();
+}
+</code></pre>
+<p>Blocks may be nested to any depth. A block may also be empty:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">while</span> (Advance()) { }   <span class="tok-comment">! loop until Advance() returns false</span>
+</code></pre>
+<h2 id="sec-5-3">5.3 <code>if</code> / <code>else</code><a class="heading-anchor" href="#sec-5-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>An <code>if</code> statement lets you choose between two execution paths. If the condition
+is true, the <code>if</code> branch executes; otherwise, the optional <code>else</code> branch
+executes.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (score &gt; <span class="tok-num">100</span>)
+    <span class="tok-keyword">print</span> <span class="tok-str">"You win!<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (door <span class="tok-keyword">has</span> open) {
+    <span class="tok-keyword">print</span> <span class="tok-str">"The door is already open.<span class="tok-esc">^</span>"</span>;
+} <span class="tok-keyword">else</span> {
+    <span class="tok-keyword">give</span> door open;
+    <span class="tok-keyword">print</span> <span class="tok-str">"You open the door.<span class="tok-esc">^</span>"</span>;
+}
+</code></pre>
+<h3 id="sec-5-3-1">5.3.1 Dangling <code>else</code><a class="heading-anchor" href="#sec-5-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When <code>if</code> statements are nested without braces, an <code>else</code> binds to the <strong>nearest
+preceding unmatched <code>if</code></strong>. This is the classic &quot;dangling else&quot; rule.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! The else belongs to the inner if, not the outer one.</span>
+<span class="tok-keyword">if</span> (x &gt; <span class="tok-num">0</span>)
+    <span class="tok-keyword">if</span> (x &gt; <span class="tok-num">100</span>)
+        <span class="tok-keyword">print</span> <span class="tok-str">"Large.<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">else</span>
+        <span class="tok-keyword">print</span> <span class="tok-str">"Small but positive.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>To associate the <code>else</code> with the outer <code>if</code>, use braces:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (x &gt; <span class="tok-num">0</span>) {
+    <span class="tok-keyword">if</span> (x &gt; <span class="tok-num">100</span>)
+        <span class="tok-keyword">print</span> <span class="tok-str">"Large.<span class="tok-esc">^</span>"</span>;
+} <span class="tok-keyword">else</span> {
+    <span class="tok-keyword">print</span> <span class="tok-str">"Non-positive.<span class="tok-esc">^</span>"</span>;
+}
+</code></pre>
+<h3 id="sec-5-3-2">5.3.2 <code>if</code> with <code>rtrue</code> / <code>rfalse</code> Shorthand<a class="heading-anchor" href="#sec-5-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A common idiom combines <code>if</code> with an immediate return:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (x == <span class="tok-num">0</span>) <span class="tok-keyword">rfalse</span>;     <span class="tok-comment">! return false immediately</span>
+<span class="tok-keyword">if</span> (x &gt; <span class="tok-num">10</span>) <span class="tok-keyword">rtrue</span>;      <span class="tok-comment">! return true immediately</span>
+</code></pre>
+<h2 id="sec-5-4">5.4 <code>switch</code><a class="heading-anchor" href="#sec-5-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>switch</code> statement provides multi-way branching based on the value of an
+expression. Unlike C, each case is <strong>independent</strong> - there is no fall-through
+from one case to the next.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">switch</span> (color) {
+    <span class="tok-num">1</span>: <span class="tok-keyword">print</span> <span class="tok-str">"red"</span>;
+    <span class="tok-num">2</span>: <span class="tok-keyword">print</span> <span class="tok-str">"green"</span>;
+    <span class="tok-num">3</span>: <span class="tok-keyword">print</span> <span class="tok-str">"blue"</span>;
+    default: <span class="tok-keyword">print</span> <span class="tok-str">"unknown"</span>;
+}
+</code></pre>
+<h3 id="sec-5-4-1">5.4.1 Multiple Values per Case<a class="heading-anchor" href="#sec-5-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A single case arm can match several values separated by commas:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">switch</span> (ch) {
+    <span class="tok-dict">'a'</span>, <span class="tok-dict">'e'</span>, <span class="tok-dict">'i'</span>, <span class="tok-dict">'o'</span>, <span class="tok-dict">'u'</span>:
+        <span class="tok-keyword">print</span> <span class="tok-str">"vowel"</span>;
+    default:
+        <span class="tok-keyword">print</span> <span class="tok-str">"consonant"</span>;
+}
+</code></pre>
+<h3 id="sec-5-4-2">5.4.2 Case Ranges<a class="heading-anchor" href="#sec-5-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>to</code> keyword specifies an inclusive range of values:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">switch</span> (n) {
+    <span class="tok-num">1</span> <span class="tok-keyword">to</span> <span class="tok-num">5</span>:   <span class="tok-keyword">print</span> <span class="tok-str">"small"</span>;
+    <span class="tok-num">6</span> <span class="tok-keyword">to</span> <span class="tok-num">10</span>:  <span class="tok-keyword">print</span> <span class="tok-str">"medium"</span>;
+    <span class="tok-num">11</span> <span class="tok-keyword">to</span> <span class="tok-num">99</span>: <span class="tok-keyword">print</span> <span class="tok-str">"large"</span>;
+    default:  <span class="tok-keyword">print</span> <span class="tok-str">"out of range"</span>;
+}
+</code></pre>
+<p>Ranges and individual values may be mixed freely on the same case arm.</p>
+<h3 id="sec-5-4-3">5.4.3 Case Expressions<a class="heading-anchor" href="#sec-5-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Case values may be <strong>parenthesized compile-time constant expressions</strong>, not
+merely bare literals or named constants.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> BASE = <span class="tok-num">10</span>;
+
+[ ShowRange n;
+    <span class="tok-keyword">switch</span> (n) {
+        (BASE * <span class="tok-num">2</span>):
+            <span class="tok-keyword">print</span> <span class="tok-str">"Double the base.<span class="tok-esc">^</span>"</span>;
+        (BASE | <span class="tok-num">$80</span>):
+            <span class="tok-keyword">print</span> <span class="tok-str">"Base with high bit.<span class="tok-esc">^</span>"</span>;
+        default:
+            <span class="tok-keyword">print</span> <span class="tok-str">"Something else.<span class="tok-esc">^</span>"</span>;
+    }
+];
+</code></pre>
+<p>The parentheses are required so the compiler can distinguish a case expression
+from an ordinary statement at the <strong>start</strong> of a case clause. Without them, the
+first value of a case must be a single literal or named constant (optionally
+with a unary minus). After that first value, subsequent values - whether
+following <code>,</code> or <code>to</code> - are parsed as ordinary compile-time constant expressions
+and may use arithmetic with or without extra parentheses.</p>
+<h3 id="sec-5-4-4">5.4.4 No Fall-Through<a class="heading-anchor" href="#sec-5-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each case is independent. Once the statements in a case have finished executing,
+control continues after the closing brace of the switch. Unlike C, execution
+never falls through to the next case, so there is no need for a <code>break</code>
+statement. (A <code>break</code> inside a case is still legal and jumps past the closing
+brace, as described in <a href="#sec-5-9" class="xref">§5.9</a>; it is rarely needed.)</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">switch</span> (command) {
+    <span class="tok-num">1</span>: <span class="tok-keyword">print</span> <span class="tok-str">"one"</span>;    <span class="tok-comment">! after printing, jumps past the switch</span>
+    <span class="tok-num">2</span>: <span class="tok-keyword">print</span> <span class="tok-str">"two"</span>;    <span class="tok-comment">! independent - never reached from case 1</span>
+}
+</code></pre>
+<h3 id="sec-5-4-5">5.4.5 <code>default</code><a class="heading-anchor" href="#sec-5-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>default</code> case matches any value not matched by the preceding cases. It is
+optional and, if present, must be the last case in the switch body.</p>
+<h2 id="sec-5-5">5.5 <code>for</code> Loops<a class="heading-anchor" href="#sec-5-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>for</code> loop follows the same three-part structure as in C, but uses
+<strong>colons</strong> (<code>:</code>) to separate the parts, not semicolons.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">for</span> ( initializer : condition : update ) statement
+</code></pre>
+<blockquote>
+<p><strong>Warning:</strong> Using semicolons instead of colons is a common mistake for
+programmers coming from C. The compiler will accept semicolons with a warning,
+but the correct separator is the colon.</p>
+</blockquote>
+<h3 id="sec-5-5-1">5.5.1 Basic <code>for</code> Loop<a class="heading-anchor" href="#sec-5-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">[ CountToTen i;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">1</span> : i &lt;= <span class="tok-num">10</span> : i++)
+        <span class="tok-keyword">print</span> i, <span class="tok-str">" "</span>;
+    <span class="tok-keyword">new_line</span>;
+];
+</code></pre>
+<h3 id="sec-5-5-2">5.5.2 Omitting Parts<a class="heading-anchor" href="#sec-5-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Any of the three parts may be omitted. An omitted condition is treated as always
+true, creating a loop that runs until a <code>break</code>, <code>return</code>, or other transfer of
+control.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">for</span> (::)               <span class="tok-comment">! infinite loop - all three parts empty</span>
+    <span class="tok-keyword">if</span> (finished) <span class="tok-keyword">break</span>;
+
+<span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : i &lt; n :)  <span class="tok-comment">! no update - must be handled in the body</span>
+    i = NextPrime(i);
+
+<span class="tok-keyword">for</span> (: i &gt; <span class="tok-num">0</span> : i--)    <span class="tok-comment">! no initializer</span>
+    ProcessItem(i);
+</code></pre>
+<p>The colons must always be present; an empty specification <code>for ()</code> (no colons at
+all) is <strong>not</strong> accepted by the compiler. To write an infinite loop, use
+<code>for (::)</code>.</p>
+<h3 id="sec-5-5-3">5.5.3 Multiple Expressions in Initializer or Update<a class="heading-anchor" href="#sec-5-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The initializer and the update parts may each be a comma-separated sequence of
+expressions. The condition part, by contrast, is a single expression evaluated
+as a Boolean.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ PairLoop i j;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">0</span>, j = <span class="tok-num">100</span> : i &lt; j : i++, j--) {
+        <span class="tok-keyword">print</span> i, <span class="tok-str">" "</span>, j, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+    }
+];
+</code></pre>
+<p>Both <code>i = 0, j = 100</code> (initializer) and <code>i++, j--</code> (update) are
+comma-expressions: the comma operator evaluates each sub-expression in turn for
+its side effects.</p>
+<h2 id="sec-5-6">5.6 <code>while</code> Loops<a class="heading-anchor" href="#sec-5-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Before each iteration, a <code>while</code> loop tests its condition. If the condition is
+already false when the loop begins, the body is skipped entirely.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ DrainPool pool;
+    <span class="tok-keyword">while</span> (pool &gt; <span class="tok-num">0</span>) {
+        <span class="tok-keyword">print</span> <span class="tok-str">"Draining...<span class="tok-esc">^</span>"</span>;
+        pool = pool - <span class="tok-num">10</span>;
+    }
+];
+</code></pre>
+<h2 id="sec-5-7">5.7 <code>do</code> ... <code>until</code><a class="heading-anchor" href="#sec-5-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A <code>do</code>-<code>until</code> loop checks its condition after each iteration, guaranteeing that
+the body executes at least once. It then continues repeating until the condition
+becomes true, which is why the keyword is <code>until</code> rather than <code>while</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ GetInput ch;
+    <span class="tok-keyword">do</span> {
+        <span class="tok-keyword">print</span> <span class="tok-str">"Enter Y or N: "</span>;
+        ch = ReadKeyPress();
+    } <span class="tok-keyword">until</span> (ch == <span class="tok-dict">'Y'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'N'</span>);
+    <span class="tok-keyword">return</span> ch;
+];
+</code></pre>
+<p>The condition is enclosed in parentheses, and the construct ends with a
+semicolon after the closing parenthesis.</p>
+<blockquote>
+<p><strong>Contrast with C:</strong> In C the equivalent construct is
+<code>do { ... } while (condition)</code> with positive logic. The <code>until</code> loop uses
+negative logic: the loop exits when the condition is <strong>true</strong>.</p>
+</blockquote>
+<h2 id="sec-5-8">5.8 <code>objectloop</code><a class="heading-anchor" href="#sec-5-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>objectloop</code> statement iterates over objects in the game's object tree. It
+has several forms, each selecting a different subset of objects.</p>
+<h3 id="sec-5-8-1">5.8.1 All Objects<a class="heading-anchor" href="#sec-5-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The simplest form iterates over every object in the game:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ CountItems count obj;
+    count = <span class="tok-num">0</span>;
+    <span class="tok-keyword">objectloop</span> (obj)
+        <span class="tok-keyword">if</span> (obj <span class="tok-keyword">has</span> takeable)
+            count++;
+    <span class="tok-keyword">return</span> count;
+];
+</code></pre>
+<p>The loop variable visits objects in internal numbering order (approximately the
+order they were defined in the source code).</p>
+<h3 id="sec-5-8-2">5.8.2 Children of a Parent (<code>in</code>)<a class="heading-anchor" href="#sec-5-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To iterate over the immediate children of a specific parent object:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ListContents container obj;
+    <span class="tok-keyword">print</span> <span class="tok-str">"The "</span>, (name) container, <span class="tok-str">" contains:<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">objectloop</span> (obj <span class="tok-keyword">in</span> container) {
+        <span class="tok-keyword">print</span> <span class="tok-str">"  "</span>, (a) obj, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+    }
+];
+</code></pre>
+<h3 id="sec-5-8-3">5.8.3 Scope Proximity (<code>near</code>)<a class="heading-anchor" href="#sec-5-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To iterate over objects that are &quot;near&quot; another object - that is, objects
+sharing the same parent:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ShowNearby obj x;
+    <span class="tok-keyword">objectloop</span> (x near obj)
+        <span class="tok-keyword">print</span> (The) x, <span class="tok-str">" is nearby.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="sec-5-8-4">5.8.4 Starting Object (<code>from</code>)<a class="heading-anchor" href="#sec-5-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To iterate starting from a particular object, walking through its siblings:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ListSiblings start obj;
+    <span class="tok-keyword">objectloop</span> (obj from start)
+        <span class="tok-keyword">print</span> (The) obj, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>The loop variable is set to <code>start</code> and then advances along <code>start</code>'s own
+sibling chain (i.e., each subsequent value is the sibling of the previous one),
+ending when the chain runs out. Note that this means the loop visits <code>start</code> and
+the objects after <code>start</code> in its parent's child list, but <strong>not</strong> any earlier
+siblings.</p>
+<h3 id="sec-5-8-5">5.8.5 Class Membership (<code>ofclass</code>)<a class="heading-anchor" href="#sec-5-8-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To iterate over instances of a particular class:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Weapon;
+Weapon -&gt; sword <span class="tok-str">"sword"</span> <span class="tok-keyword">with</span> name <span class="tok-dict">'sword'</span>;
+Weapon -&gt; axe <span class="tok-str">"axe"</span> <span class="tok-keyword">with</span> name <span class="tok-dict">'axe'</span>;
+
+[ ListWeapons w;
+    <span class="tok-keyword">objectloop</span> (w <span class="tok-keyword">ofclass</span> Weapon)
+        <span class="tok-keyword">print</span> (The) w, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="sec-5-8-6">5.8.6 Attribute Test (<code>has</code>)<a class="heading-anchor" href="#sec-5-8-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To iterate over objects that possess a particular attribute:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ CountLitObjects count obj;
+    count = <span class="tok-num">0</span>;
+    <span class="tok-keyword">objectloop</span> (obj <span class="tok-keyword">has</span> light)
+        count++;
+    <span class="tok-keyword">return</span> count;
+];
+</code></pre>
+<h3 id="sec-5-8-7">5.8.7 Property Test (<code>provides</code>)<a class="heading-anchor" href="#sec-5-8-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To iterate over objects that define a given property (whether common or
+individual):</p>
+<pre data-lang="inform6"><code class="language-inform6">[ CallEveryDescribe obj;
+    <span class="tok-keyword">objectloop</span> (obj <span class="tok-keyword">provides</span> describe)
+        obj.describe();
+];
+</code></pre>
+<p>The <code>provides</code> filter visits every object whose property table or
+inherited-class chain supplies the named property; if the property is absent,
+the object is skipped.</p>
+<h3 id="sec-5-8-8">5.8.8 General Condition Form<a class="heading-anchor" href="#sec-5-8-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A general Boolean condition may be placed after the loop variable. The loop
+iterates over all objects and executes the body only for those where the
+condition is true:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">objectloop</span> (obj <span class="tok-keyword">has</span> edible &amp;&amp; obj <span class="tok-keyword">in</span> player)
+    <span class="tok-keyword">print</span> (The) obj, <span class="tok-str">" looks tasty.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h3 id="sec-5-8-9">5.8.9 Modifying the Object Tree During <code>objectloop</code><a class="heading-anchor" href="#sec-5-8-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For an <code>objectloop (x in parent)</code>, at the end of each iteration - after the body
+has finished executing - the compiler advances the loop variable by taking <em>the
+sibling of the current value of <code>x</code></em>. This means that modifying the object tree
+during iteration needs care:</p>
+<ul>
+<li>If the body <code>move</code>s <code>x</code> somewhere else, the next iteration will visit whatever
+sibling <code>x</code> now has under its new parent - almost certainly not what you
+wanted.</li>
+<li>If the body <code>remove</code>s <code>x</code>, its sibling is <code>0</code> (nothing), so the loop ends
+early.</li>
+<li>Moving or removing <em>other</em> children of the same parent during the loop can
+also produce unpredictable results.</li>
+</ul>
+<p>If you need to modify the tree while iterating, a robust approach is first to
+collect the relevant objects into a temporary list, then process that list.</p>
+<h2 id="sec-5-9">5.9 <code>break</code> and <code>continue</code><a class="heading-anchor" href="#sec-5-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>break</code> keyword halts execution of the innermost loop entirely. Conversely,
+<code>continue</code> bypasses the remaining code in the current iteration and proceeds
+directly to the loop's next condition check or update.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ FindFirst arr len i;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : i &lt; len : i++) {
+        <span class="tok-keyword">if</span> (arr--&gt;i == <span class="tok-num">0</span>) <span class="tok-keyword">continue</span>;    <span class="tok-comment">! skip zero entries</span>
+        <span class="tok-keyword">if</span> (arr--&gt;i == -<span class="tok-num">1</span>) <span class="tok-keyword">break</span>;      <span class="tok-comment">! stop at sentinel</span>
+        ProcessEntry(arr--&gt;i);
+    }
+];
+</code></pre>
+<p>Both <code>break</code> and <code>continue</code> apply only to loops and (in the case of <code>break</code>)
+<code>switch</code> blocks. Using them outside a loop or <code>switch</code> body produces a
+compile-time error. In a <code>switch</code>, <code>break</code> jumps past the closing brace - the
+same effect as reaching the end of a case, so it is rarely needed. <code>continue</code>
+applies only to loops, not to <code>switch</code>.</p>
+<h2 id="sec-5-10">5.10 <code>return</code>, <code>rtrue</code>, <code>rfalse</code><a class="heading-anchor" href="#sec-5-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These statements exit the current routine and return a value to the caller.</p>
+<h3 id="sec-5-10-1">5.10.1 <code>return</code><a class="heading-anchor" href="#sec-5-10-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>return</code> statement returns an explicit value:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Max a b;
+    <span class="tok-keyword">if</span> (a &gt; b) <span class="tok-keyword">return</span> a;
+    <span class="tok-keyword">return</span> b;
+];
+</code></pre>
+<p><code>return</code> with no expression is equivalent to <code>rtrue</code> - it always returns <code>true</code>
+(1), regardless of what kind of routine you are in. The &quot;return-true-by-default&quot;
+versus &quot;return-false-by-default&quot; distinction applies only when execution reaches
+the end of a routine <em>without</em> an explicit <code>return</code>: stand-alone routines
+implicitly return <code>true</code>, while embedded routines (such as those used as
+property values; see <a href="ch06.html#sec-6" class="xref">§6</a>) implicitly return <code>false</code>.</p>
+<h3 id="sec-5-10-2">5.10.2 <code>rtrue</code> and <code>rfalse</code><a class="heading-anchor" href="#sec-5-10-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These are shorthand for <code>return true</code> and <code>return false</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ IsAdult age;
+    <span class="tok-keyword">if</span> (age &gt;= <span class="tok-num">18</span>) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<p>The compiler optimizes these into single Z-machine instructions.</p>
+<h2 id="sec-5-11">5.11 <code>print</code> Statement<a class="heading-anchor" href="#sec-5-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>print</code> statement accepts a comma-separated list of <strong>print items</strong>. Each
+item can be a string literal, a numeric expression, or a format specifier,
+making <code>print</code> one of the language's most versatile statements.</p>
+<h3 id="sec-5-11-1">5.11.1 String Literals<a class="heading-anchor" href="#sec-5-11-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A double-quoted string prints its text literally. The caret character <code>^</code> in a
+string translates to a newline:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"Hello, world!<span class="tok-esc">^</span>"</span>;       <span class="tok-comment">! prints: Hello, world! (then newline)</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"Line 1.<span class="tok-esc">^</span>Line 2.<span class="tok-esc">^</span>"</span>;    <span class="tok-comment">! prints two lines</span>
+</code></pre>
+<h3 id="sec-5-11-2">5.11.2 Integer Expressions<a class="heading-anchor" href="#sec-5-11-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A bare expression (not in quotes) prints as a signed decimal integer:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"The answer is "</span>, <span class="tok-num">6</span> * <span class="tok-num">7</span>, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! prints: The answer is 42.</span>
+</code></pre>
+<h3 id="sec-5-11-3">5.11.3 Format Specifiers<a class="heading-anchor" href="#sec-5-11-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Parenthesized keywords control how a value is printed:</p>
+<table>
+<thead>
+<tr>
+<th>Specifier</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(number) expr</code></td>
+<td>Print integer as English words via <code>EnglishNumber</code> (e.g., &quot;forty-two&quot;)</td>
+</tr>
+<tr>
+<td><code>(char) expr</code></td>
+<td>Print the character with the given ZSCII/Unicode code</td>
+</tr>
+<tr>
+<td><code>(string) expr</code></td>
+<td>Print the string at the given packed address</td>
+</tr>
+<tr>
+<td><code>(address) expr</code></td>
+<td>Print the string at the given byte address (dictionary word)</td>
+</tr>
+<tr>
+<td><code>(name) expr</code></td>
+<td>Print the short name of an object</td>
+</tr>
+<tr>
+<td><code>(object) expr</code></td>
+<td>Print the short name of an object (low-level, no article)</td>
+</tr>
+<tr>
+<td><code>(a) expr</code></td>
+<td>Print the object name with an indefinite article (&quot;a sword&quot;)</td>
+</tr>
+<tr>
+<td><code>(an) expr</code></td>
+<td>Synonym for <code>(a)</code></td>
+</tr>
+<tr>
+<td><code>(A) expr</code></td>
+<td>Print the object name with a capitalized indefinite article (&quot;A sword&quot;)</td>
+</tr>
+<tr>
+<td><code>(the) expr</code></td>
+<td>Print the object name with a definite article (&quot;the sword&quot;)</td>
+</tr>
+<tr>
+<td><code>(The) expr</code></td>
+<td>Print with a capitalized definite article (&quot;The sword&quot;)</td>
+</tr>
+<tr>
+<td><code>(property) expr</code></td>
+<td>Print the name of a property (debugging aid)</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6">[ Describe obj;
+    <span class="tok-keyword">print</span> <span class="tok-str">"You see "</span>, (a) obj, <span class="tok-str">" here. "</span>;
+    <span class="tok-keyword">print</span> (The) obj, <span class="tok-str">" looks interesting.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="sec-5-11-4">5.11.4 Custom Print Rules<a class="heading-anchor" href="#sec-5-11-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A routine name in parentheses calls that routine with the expression as its
+single argument. The routine should print something and return:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ BoldPrint txt;
+    <span class="tok-keyword">style</span> bold;
+    <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) txt;
+    <span class="tok-keyword">style</span> roman;
+];
+
+[ Main;
+    <span class="tok-keyword">print</span> <span class="tok-str">"This is "</span>, (BoldPrint) <span class="tok-str">"important"</span>, <span class="tok-str">" text.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>This mechanism supports user-defined formatting and is used extensively by the
+standard library to print object names.</p>
+<h3 id="sec-5-11-5">5.11.5 Multiple Print Items<a class="heading-anchor" href="#sec-5-11-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Commas separate items. The compiler generates code to print each item in
+sequence:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"Score: "</span>, score, <span class="tok-str">" / "</span>, max_score, <span class="tok-str">" ("</span>, (number) score, <span class="tok-str">")<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h2 id="sec-5-12">5.12 <code>print_ret</code><a class="heading-anchor" href="#sec-5-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>print_ret</code> statement prints its arguments (exactly like <code>print</code>), then
+prints a newline, and then returns <code>true</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Greet name;
+    <span class="tok-keyword">print_ret</span> <span class="tok-str">"Hello, "</span>, (<span class="tok-keyword">string</span>) name, <span class="tok-str">"!"</span>;
+    <span class="tok-comment">! equivalent to: print "Hello, ..."; new_line; rtrue;</span>
+];
+</code></pre>
+<p>A bare double-quoted string as a statement is syntactic sugar for <code>print_ret</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Greet;
+    <span class="tok-str">"Hello, adventurer!"</span>;
+    <span class="tok-comment">! identical to: print_ret "Hello, adventurer!";</span>
+];
+</code></pre>
+<h2 id="sec-5-13">5.13 <code>new_line</code><a class="heading-anchor" href="#sec-5-13" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>new_line</code> statement prints a newline character. It compiles to the single
+Z-machine <code>@new_line</code> opcode and is equivalent to <code>print &quot;^&quot;</code> (which the
+compiler also reduces to a bare <code>@new_line</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"First line."</span>;
+<span class="tok-keyword">new_line</span>;
+<span class="tok-keyword">print</span> <span class="tok-str">"Second line."</span>;
+<span class="tok-keyword">new_line</span>;
+</code></pre>
+<h2 id="sec-5-14">5.14 <code>spaces</code><a class="heading-anchor" href="#sec-5-14" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>spaces</code> statement prints a given number of space characters:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Indent depth;
+    <span class="tok-keyword">spaces</span> depth * <span class="tok-num">4</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Indented text.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>The argument is any expression that evaluates to a non-negative integer. If the
+value is zero or negative, no spaces are printed.</p>
+<h2 id="sec-5-15">5.15 <code>box</code><a class="heading-anchor" href="#sec-5-15" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>box</code> statement displays a text box centered on the screen, typically used
+for title screens or quotations. Each argument is a string that becomes one line
+of the box:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ShowTitle;
+    <span class="tok-keyword">box</span> <span class="tok-str">"The Lurking Horror"</span>
+        <span class="tok-str">"An Interactive Fiction"</span>
+        <span class="tok-str">"by Dave Lebling"</span>;
+];
+</code></pre>
+<p>The <code>box</code> statement is a Z-machine feature and uses the upper window. On Version
+3, it has no visible effect, and the compiler emits a warning when the statement
+is used in a Version 3 game. The box is typically displayed briefly and then
+erased.</p>
+<h2 id="sec-5-16">5.16 <code>font on/off</code> and <code>style</code><a class="heading-anchor" href="#sec-5-16" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These statements control text presentation.</p>
+<h3 id="sec-5-16-1">5.16.1 <code>font on</code> / <code>font off</code><a class="heading-anchor" href="#sec-5-16-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Switches between the normal proportional font and a fixed-width font:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">font</span> off;
+<span class="tok-keyword">print</span> <span class="tok-str">"  FIXED WIDTH TEXT  <span class="tok-esc">^</span>"</span>;
+<span class="tok-keyword">font</span> on;
+<span class="tok-keyword">print</span> <span class="tok-str">"Back to normal.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>On Z-machine Versions 3 and 4, <code>font on</code>/<code>font off</code> is compiled as code that
+clears or sets the &quot;force fixed-pitch font&quot; flag (bit 1) in the header's <em>Flags
+2</em> word - <code>font on</code> clears the bit (allow proportional text), <code>font off</code> sets it
+(force fixed-pitch); whether this produces any visible effect depends on the
+interpreter. On Version 5+, the statement maps to the <code>@set_font</code> opcode,
+selecting font 1 (<code>on</code>, normal font) or font 4 (<code>off</code>, fixed-pitch font).</p>
+<h3 id="sec-5-16-2">5.16.2 <code>style</code><a class="heading-anchor" href="#sec-5-16-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>style</code> statement selects a text style. Available styles are:</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>style roman</code></td>
+<td>Normal text (cancels all styles)</td>
+</tr>
+<tr>
+<td><code>style bold</code></td>
+<td><strong>Bold</strong> text</td>
+</tr>
+<tr>
+<td><code>style underline</code></td>
+<td>Underlined text</td>
+</tr>
+<tr>
+<td><code>style reverse</code></td>
+<td>Reverse video (swapped foreground/background)</td>
+</tr>
+<tr>
+<td><code>style fixed</code></td>
+<td>Fixed-width (monospace) font</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6">[ Emphasize;
+    <span class="tok-keyword">style</span> bold;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Important!"</span>;
+    <span class="tok-keyword">style</span> roman;
+    <span class="tok-keyword">new_line</span>;
+];
+</code></pre>
+<p>Styles may be combined on some interpreters, but portable code should use only
+one style at a time, resetting with <code>style roman</code> between changes.</p>
+<p>The <code>style</code> statement is available from Z-machine Version 4 onwards and compiles
+to the <code>@set_text_style</code> opcode.</p>
+<h2 id="sec-5-17">5.17 <code>inversion</code><a class="heading-anchor" href="#sec-5-17" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>inversion</code> statement prints the compiler version string that was embedded
+in the story file header at compile time:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ShowVersion;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Compiled with Inform "</span>;
+    <span class="tok-keyword">inversion</span>;
+    <span class="tok-keyword">new_line</span>;
+];
+</code></pre>
+<p>This reads bytes 60-63 of the story file header (the &quot;Inform version&quot; field).</p>
+<h2 id="sec-5-18">5.18 <code>read</code><a class="heading-anchor" href="#sec-5-18" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>read</code> statement reads a line of player input into a buffer and parse
+arrays:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ GetCommand buffer parse;
+    <span class="tok-keyword">read</span> buffer parse;
+];
+</code></pre>
+<p>The first argument is the <strong>text buffer</strong> array (to receive the raw typed
+characters), and the second is the <strong>parse buffer</strong> array (to receive the
+tokenized words).</p>
+<h3 id="sec-5-18-1">5.18.1 Version-Dependent Behavior<a class="heading-anchor" href="#sec-5-18-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>On Z-machine Version 3, <code>read</code> also updates the status line before accepting
+input. The statement form of <code>read</code> does not yield a value; to capture the
+terminating character on Version 5+ (where the underlying <code>@aread</code> opcode stores
+a result), use the assembly form:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ GetInput buffer parse result;
+    <span class="tok-asm">@aread</span> buffer parse -&gt; result;
+    <span class="tok-keyword">if</span> (result == <span class="tok-num">13</span>)
+        <span class="tok-keyword">print</span> <span class="tok-str">"(Pressed Enter.)<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="sec-5-18-2">5.18.2 Status-Line Routine<a class="heading-anchor" href="#sec-5-18-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>On Version 4+, <code>read</code> can accept a third argument - a routine to call
+immediately before accepting input. On Version 4, this is typically used to
+redraw the status line (since Version 4 does not update it automatically the way
+Version 3 does):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">read</span> buffer parse DrawStatusLine;
+</code></pre>
+<p>The routine is called once each time the <code>read</code> statement executes, just before
+the interpreter begins waiting for input. For true timed input (periodic
+callbacks while waiting), use the <code>@aread</code> assembly instruction with its time
+interval and routine operands.</p>
+<h2 id="sec-5-19">5.19 <code>give</code><a class="heading-anchor" href="#sec-5-19" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>give</code> statement sets or clears attributes on an object. To set an
+attribute, name it directly. To clear an attribute, prefix it with <code>~</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">give</span> lamp light;         <span class="tok-comment">! set the 'light' attribute</span>
+<span class="tok-keyword">give</span> lamp ~light;        <span class="tok-comment">! clear the 'light' attribute</span>
+</code></pre>
+<p>Use spaces to separate multiple attributes when setting or clearing them in a
+single <code>give</code> statement.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">give</span> treasure light ~concealed scored;
+<span class="tok-comment">! sets light, clears concealed, sets scored</span>
+</code></pre>
+<h2 id="sec-5-20">5.20 <code>move</code> and <code>remove</code><a class="heading-anchor" href="#sec-5-20" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These statements manipulate the object tree, the central data structure that
+represents spatial containment in a game.</p>
+<h3 id="sec-5-20-1">5.20.1 <code>move</code><a class="heading-anchor" href="#sec-5-20-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>move</code> statement places an object as a child of another object:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">move</span> sword <span class="tok-keyword">to</span> player;        <span class="tok-comment">! player now carries the sword</span>
+<span class="tok-keyword">move</span> player <span class="tok-keyword">to</span> DarkRoom;     <span class="tok-comment">! player enters DarkRoom</span>
+</code></pre>
+<p>The keyword <code>to</code> is required. If the object is already a child of another
+parent, it is first removed from its current parent before being inserted under
+the new one.</p>
+<h3 id="sec-5-20-2">5.20.2 <code>remove</code><a class="heading-anchor" href="#sec-5-20-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>remove</code> statement detaches an object from the object tree entirely, making
+it parentless:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">remove</span> sword;    <span class="tok-comment">! the sword is now nowhere - not in any room or container</span>
+</code></pre>
+<p>A removed object has no parent or siblings and retains its children (if any). It
+can be reinserted later with <code>move</code>.</p>
+<h2 id="sec-5-21">5.21 <code>jump</code> and Labels<a class="heading-anchor" href="#sec-5-21" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>jump</code> statement transfers control unconditionally to a named label. Labels
+are declared with a dot prefix and terminated with a semicolon:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Example x;
+    <span class="tok-keyword">if</span> (x == <span class="tok-num">0</span>) <span class="tok-keyword">jump</span> skip;
+    <span class="tok-keyword">print</span> <span class="tok-str">"x is not zero.<span class="tok-esc">^</span>"</span>;
+    .skip;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Done.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>Labels are local to the enclosing routine. The name after <code>jump</code> must match a
+label declared (with <code>.</code>) somewhere in the same routine. Forward references are
+permitted - you can jump to a label that appears later in the source.</p>
+<blockquote>
+<p><strong>Style note:</strong> The use of <code>jump</code> and labels is generally discouraged in favor
+of structured control flow (<code>if</code>, <code>while</code>, loops). They exist primarily for
+low-level code and as a compilation target for macros.</p>
+</blockquote>
+<h2 id="sec-5-22">5.22 <code>quit</code>, <code>save</code>, <code>restore</code><a class="heading-anchor" href="#sec-5-22" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These statements manage the game session itself.</p>
+<h3 id="sec-5-22-1">5.22.1 <code>quit</code><a class="heading-anchor" href="#sec-5-22-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>quit</code> statement terminates the program immediately:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ GiveUp;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Goodbye!<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">quit</span>;
+];
+</code></pre>
+<h3 id="sec-5-22-2">5.22.2 <code>save</code> and <code>restore</code><a class="heading-anchor" href="#sec-5-22-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>save</code> statement saves the entire game state to a file. The <code>restore</code>
+statement loads a previously saved state. The statement form of each takes a
+label that is branched to in two situations: when the save succeeds, and when
+execution resumes after a successful restore (on V5+, the underlying opcode
+yields 1 for a successful save and 2 when control returns after a restore, so
+the branch fires in both cases). This branching semantics is inherited from the
+early Z-machine versions:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ TrySave;
+    <span class="tok-keyword">save</span> Saved;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Save failed.<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">rfalse</span>;
+    .Saved;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Saved (or just restored).<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">rtrue</span>;
+];
+</code></pre>
+<p>This statement form works on every Z-machine version. On Version 5+, the
+underlying opcodes also produce a result value, but to capture it, you must drop
+down to the assembly form (<code>@save</code>, <code>@restore</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6">[ DoSave flag;
+    <span class="tok-asm">@save</span> -&gt; flag;       <span class="tok-comment">! Z-machine V5+: result stored in flag</span>
+    <span class="tok-keyword">if</span> (flag == <span class="tok-num">0</span>) {
+        <span class="tok-keyword">print</span> <span class="tok-str">"Save failed.<span class="tok-esc">^</span>"</span>;
+        <span class="tok-keyword">rfalse</span>;
+    }
+    <span class="tok-keyword">print</span> <span class="tok-str">"Saved (or just restored).<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">rtrue</span>;
+];
+</code></pre>
+<p>For most game code, the high-level <code>save label;</code> / <code>restore label;</code> form is
+sufficient.</p>
+<h2 id="sec-5-23">5.23 <code>string</code><a class="heading-anchor" href="#sec-5-23" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>string</code> statement assigns a string value to one of the Z-machine's dynamic
+string variables (low strings). These are numbered slots that can be referenced
+in printed text:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main;
+    <span class="tok-keyword">string</span> <span class="tok-num">0</span> <span class="tok-str">"world"</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Hello, <span class="tok-esc">@00</span>!<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! prints: Hello, world!</span>
+    <span class="tok-keyword">string</span> <span class="tok-num">0</span> <span class="tok-str">"Inform"</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Hello, <span class="tok-esc">@00</span>!<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! prints: Hello, Inform!</span>
+];
+</code></pre>
+<p>The first argument is the slot number. By default, slots <code>0</code> through <code>31</code> are
+available (this is the default value of the <code>$MAX_DYNAMIC_STRINGS</code> memory
+setting that controls the dynamic-string table size). On Glulx, the default is
+larger - 100 slots (0 through 99). The maximum number of slots can be raised -
+up to 96 in Z-code (the Z-code-only ceiling does not apply to Glulx) - by
+passing the setting on the command line, e.g.,
+<code>inform '$MAX_DYNAMIC_STRINGS=64' ...</code>, or as an ICL directive,
+<code>$MAX_DYNAMIC_STRINGS=...</code>, in the source. The second argument is a string
+literal. The <code>@00</code> notation in printed strings expands to whatever string is
+currently assigned to slot 0.</p>
+<p>Dynamic strings allow text to change at runtime without rebuilding the string.
+This is useful for the player's name, gender-specific pronouns, and other
+variable text.</p>
+<h2 id="sec-5-24">5.24 Assembly Language (<code>@</code>)<a class="heading-anchor" href="#sec-5-24" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The language allows direct embedding of virtual machine instructions using the
+<code>@</code> prefix. This provides access to low-level operations not exposed by any
+high-level statement.</p>
+<h3 id="sec-5-24-1">5.24.1 Z-Machine Assembly<a class="heading-anchor" href="#sec-5-24-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A Z-machine assembly instruction has the form:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> opcode operand1 operand2 ... ;
+</code></pre>
+<h4 id="ch05--store-instructions">Store Instructions<a class="heading-anchor" href="#ch05--store-instructions" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>Instructions that produce a result use <code>-&gt;</code> to specify the destination variable:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> mul <span class="tok-num">6</span> <span class="tok-num">7</span> -&gt; result;         <span class="tok-comment">! result = 6 * 7</span>
+<span class="tok-asm">@</span> random <span class="tok-num">100</span> -&gt; roll;        <span class="tok-comment">! roll = random number 1-100</span>
+<span class="tok-asm">@</span> loadw table <span class="tok-num">0</span> -&gt; value;    <span class="tok-comment">! value = table--&gt;0</span>
+</code></pre>
+<h4 id="ch05--branch-instructions">Branch Instructions<a class="heading-anchor" href="#ch05--branch-instructions" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>Instructions that branch use <code>?</code> for &quot;branch if true&quot; and <code>?~</code> for &quot;branch if
+false&quot;, followed by a label name:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> je x <span class="tok-num">0</span> ?is_zero;           <span class="tok-comment">! jump to .is_zero if x == 0</span>
+<span class="tok-asm">@</span> jg x <span class="tok-num">100</span> ?~not_big;        <span class="tok-comment">! jump to .not_big if x &lt;= 100</span>
+</code></pre>
+<p>The special labels <code>rtrue</code> and <code>rfalse</code> may be used as branch targets:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> je x <span class="tok-num">0</span> ?<span class="tok-keyword">rtrue</span>;              <span class="tok-comment">! return true if x == 0</span>
+</code></pre>
+<h4 id="ch05--combined-store-and-branch">Combined Store and Branch<a class="heading-anchor" href="#ch05--combined-store-and-branch" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>Some instructions both store a result and branch:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> scan_table val table len -&gt; result ?found;
+.found;
+<span class="tok-keyword">print</span> <span class="tok-str">"Found at address "</span>, result, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h4 id="ch05--text-instructions">Text Instructions<a class="heading-anchor" href="#ch05--text-instructions" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>Certain opcodes (such as <code>@print</code>) embed literal text directly:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> <span class="tok-keyword">print</span> <span class="tok-str">"Hello from assembly.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h3 id="sec-5-24-2">5.24.2 Glulx Assembly<a class="heading-anchor" href="#sec-5-24-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Glulx assembly uses the same <code>@</code> prefix but with Glulx opcode names and
+conventions:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> add <span class="tok-num">10</span> <span class="tok-num">20</span> result;           <span class="tok-comment">! result = 10 + 20 (store is the last operand)</span>
+<span class="tok-asm">@</span> random <span class="tok-num">100</span> roll;            <span class="tok-comment">! roll = random number in 0-99</span>
+</code></pre>
+<p>In Glulx, the store destination is the <strong>last operand</strong> rather than being
+preceded by <code>-&gt;</code>.</p>
+<p>Branch syntax for Glulx uses <code>?</code> similarly:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> jeq x <span class="tok-num">0</span> ?is_zero;           <span class="tok-comment">! jump if x == 0</span>
+</code></pre>
+<h3 id="sec-5-24-3">5.24.3 Custom Opcode Encoding<a class="heading-anchor" href="#sec-5-24-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For opcodes not known to the compiler, a string descriptor specifies the format.
+For the Z-machine:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> <span class="tok-str">"TYPE:CODE"</span> operands ...
+</code></pre>
+<p>Where <code>TYPE</code> is the opcode class (<code>0OP</code>, <code>1OP</code>, <code>2OP</code>, <code>VAR</code>, <code>EXT</code>, <code>VAR_LONG</code>,
+<code>EXT_LONG</code>) and <code>CODE</code> is the decimal opcode number. Optional flags may follow:
+<code>S</code> (stores), <code>B</code> (branches), <code>T</code> (text), <code>I</code> (indirect variable reference), and
+<code>F</code> followed by a decimal number (declares that the opcode requires a particular
+bit of the story-file's <em>Flags 2</em> header word to be set when the game uses it).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> <span class="tok-str">"2OP:20S"</span> x y -&gt; result;    <span class="tok-comment">! Z-machine opcode 20 (2-operand, stores)</span>
+</code></pre>
+<p>For Glulx:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> <span class="tok-str">"FlagsCount:CodeNum"</span> operands ...
+</code></pre>
+<p>Where <code>Flags</code> includes <code>S</code> (store), <code>SS</code> (two stores), <code>B</code> (branch), <code>R</code>
+(execution never continues after the opcode), and <code>Count</code> is the number of
+operands (0-9).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> <span class="tok-str">"S4:123"</span> a b c result;      <span class="tok-comment">! Glulx: opcode 123 with 4 operands (3 loads + store)</span>
+</code></pre>
+<h3 id="sec-5-24-4">5.24.4 Inline Byte and Word Data<a class="heading-anchor" href="#sec-5-24-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Assembly directives can inject raw bytes or words into the instruction stream:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> -&gt; <span class="tok-num">$8B</span> <span class="tok-num">$04</span> <span class="tok-num">$D2</span>;              <span class="tok-comment">! insert literal bytes</span>
+<span class="tok-asm">@</span> --&gt; <span class="tok-num">$00FF</span> <span class="tok-num">$1234</span>;             <span class="tok-comment">! insert literal words (big-endian)</span>
+</code></pre>
+<p>This is an advanced feature useful for encoding custom opcodes or data tables
+directly in the output.</p>
+<h3 id="sec-5-24-5">5.24.5 Indirect Variable References<a class="heading-anchor" href="#sec-5-24-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Some Z-machine opcodes take &quot;indirect&quot; variable references - they operate on a
+variable whose number is given by an operand. The compiler marks these with
+square brackets:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span> pull [result];               <span class="tok-comment">! pull from stack into variable #result</span>
+<span class="tok-asm">@</span> inc [counter];               <span class="tok-comment">! increment variable #counter</span>
+</code></pre>
+<h3 id="sec-5-24-6">5.24.6 When to Use Assembly<a class="heading-anchor" href="#sec-5-24-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Assembly is appropriate for:</p>
+<ul>
+<li>Accessing Z-machine or Glulx features with no high-level equivalent (e.g.,
+<code>@set_colour</code>, <code>@gestalt</code>, <code>@glk</code>).</li>
+<li>Performance-critical inner loops where high-level overhead matters.</li>
+<li>Implementing functionality that targets a specific virtual machine version.</li>
+<li>Interfacing with interpreter extensions or non-standard opcodes.</li>
+</ul>
+<p>For most game programming, high-level statements are preferred.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch04.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 4: Expressions and Operators</span></a><a class="pn pn-next" href="ch06.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 6: Routines</span></a></nav>
+</main>
+</div>
+</body>
+</html>

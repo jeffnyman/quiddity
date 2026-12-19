@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en" data-page="appendix-j">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix J: Inform 6 BNF Grammar - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html" class="active" aria-current="page">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-J">Appendix J: Inform 6 BNF Grammar</h1>
+<p>This appendix provides a formal grammar specification of the language as
+accepted by the compiler targeting both Z-machine and Glulx virtual machines.
+The grammar is expressed in a variant of Backus-Naur Form (BNF).</p>
+<p><strong>Notation conventions:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::=</code></td>
+<td>&quot;is defined as&quot;</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>alternatives (logical OR)</td>
+</tr>
+<tr>
+<td><code>[ ... ]</code></td>
+<td>optional (zero or one occurrence)</td>
+</tr>
+<tr>
+<td><code>{ ... }</code></td>
+<td>repetition (zero or more occurrences)</td>
+</tr>
+<tr>
+<td><code>{ ... }+</code></td>
+<td>repetition (one or more occurrences)</td>
+</tr>
+<tr>
+<td><code>'keyword'</code></td>
+<td>a literal keyword or token (case-insensitive)</td>
+</tr>
+<tr>
+<td><code>&quot;text&quot;</code></td>
+<td>a literal separator or operator</td>
+</tr>
+<tr>
+<td><em>italic</em></td>
+<td>a nonterminal symbol</td>
+</tr>
+<tr>
+<td><code>CAPS</code></td>
+<td>a terminal token class from the lexer</td>
+</tr>
+<tr>
+<td><code>(* ... *)</code></td>
+<td>a prose comment or constraint</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-J-1">§J.1 Program Structure<a class="heading-anchor" href="#sec-J-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A program is a sequence of top-level constructs - directives, routine
+definitions, and class-instantiated object definitions - processed until
+end-of-file or the <code>End</code> directive.</p>
+<pre><code>program
+    ::= { top-level-construct }
+
+top-level-construct
+    ::= routine-definition
+    |   class-instantiation
+    |   directive
+</code></pre>
+<p>A <em>routine-definition</em> begins with <code>[</code> and a <em>class-instantiation</em> begins with a
+symbol whose type is <code>CLASS_T</code>. Everything else at the top level is a
+<em>directive</em>.</p>
+<pre><code>routine-definition
+    ::= "[" IDENTIFIER [ "*" ] { local-variable-name } ";"
+        routine-body
+        "]" ";"
+
+class-instantiation
+    ::= CLASS-NAME body-of-definition ";"
+    (* Where CLASS-NAME is a previously declared class symbol.
+       This is syntactic sugar for creating an instance of that class. *)
+</code></pre>
+<p>The <code>*</code> debug marker must appear before any local variable names (i.e., when no
+locals have yet been declared).</p>
+<h2 id="sec-J-2">§J.2 Lexical Elements<a class="heading-anchor" href="#sec-J-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-J-2-1">§J.2.1 Character Set<a class="heading-anchor" href="#sec-J-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Source files use the ASCII character set (bytes 0x20-0x7E plus whitespace
+characters 0x09 tab, 0x0A newline, 0x0D carriage return). The compiler
+recognizes the Latin-1 range (0xA1-0xFF) in string literals and character
+constants.</p>
+<h3 id="sec-J-2-2">§J.2.2 Comments<a class="heading-anchor" href="#sec-J-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>line-comment
+    ::= "!" { any-character-except-newline } NEWLINE
+</code></pre>
+<p>Comments begin with <code>!</code> and extend to the end of the line. Inform 6 has no block
+comments.</p>
+<h3 id="sec-J-2-3">§J.2.3 Identifiers<a class="heading-anchor" href="#sec-J-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>IDENTIFIER
+    ::= ( letter | "_" ) { letter | digit | "_" }
+
+letter
+    ::= "a" | ... | "z" | "A" | ... | "Z"
+
+digit
+    ::= "0" | ... | "9"
+</code></pre>
+<p>Identifiers are case-insensitive. The maximum length is implementation-defined
+(limited by available memory).</p>
+<h3 id="sec-J-2-4">§J.2.4 Numeric Literals<a class="heading-anchor" href="#sec-J-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>numeric-literal
+    ::= decimal-literal
+    |   hex-literal
+    |   binary-literal
+    |   float-literal          (* Glulx only *)
+
+decimal-literal
+    ::= digit { digit }
+    |   "-" digit { digit }
+
+hex-literal
+    ::= "$" hex-digit { hex-digit }
+
+binary-literal
+    ::= "$$" bin-digit { bin-digit }
+
+float-literal
+    ::= "$+" float-chars       (* positive float; Glulx only *)
+    |   "$-" float-chars       (* negative float; Glulx only *)
+    |   "$&lt;+" float-chars      (* positive float, low word; Glulx double *)
+    |   "$&lt;-" float-chars      (* negative float, low word; Glulx double *)
+    |   "$&gt;+" float-chars      (* positive float, high word; Glulx double *)
+    |   "$&gt;-" float-chars      (* negative float, high word; Glulx double *)
+
+hex-digit
+    ::= digit | "a" | ... | "f" | "A" | ... | "F"
+
+bin-digit
+    ::= "0" | "1"
+</code></pre>
+<h3 id="sec-J-2-5">§J.2.5 String Literals<a class="heading-anchor" href="#sec-J-2-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>double-quoted-string
+    ::= '"' { string-character | escape-sequence } '"'
+
+string-character
+    ::= any-character-except-quote-caret-tilde-at
+
+escape-sequence
+    ::= "^"                    (* newline *)
+    |   "~"                    (* literal double-quote *)
+    |   "@@" decimal-digits    (* ZSCII by number *)
+    |   "@{" hex-digits "}"    (* Unicode by hex codepoint *)
+    |   "@'" accent-code       (* accent escape - see Appendix I *)
+    |   "@" IDENTIFIER         (* named accent - see Appendix I *)
+</code></pre>
+<h3 id="sec-J-2-6">§J.2.6 Character Constants<a class="heading-anchor" href="#sec-J-2-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>single-quoted-constant
+    ::= "'" character-or-escape "'"
+
+character-or-escape
+    ::= any-single-character
+    |   "@{" hex-digits "}"
+    |   "@'" accent-code
+    |   "@" IDENTIFIER
+</code></pre>
+<h3 id="sec-J-2-7">§J.2.7 Dictionary Words<a class="heading-anchor" href="#sec-J-2-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>dictionary-word-literal
+    ::= "'" { dict-char }+ "'"
+    [ "//" dict-flags ]
+
+dict-char
+    ::= any-character-except-quote-and-separator
+
+dict-flags
+    ::= { [ "~" ] ( "p" | "s" | "n" ) }
+    (* p = plural, s = singular, n = noun;
+       a leading "~" negates the flag (e.g. "//~p" clears the plural bit) *)
+</code></pre>
+<p>Dictionary word literals in single quotes with length ≥ 2 are dictionary
+entries, not character constants.</p>
+<h3 id="sec-J-2-8">§J.2.8 Hash Tokens<a class="heading-anchor" href="#sec-J-2-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>hash-token
+    ::= "##" IDENTIFIER        (* action name → action number *)
+    |   "#a$" IDENTIFIER       (* legacy: action number *)
+    |   "#r$" IDENTIFIER       (* legacy: routine packed address *)
+    |   "#n$" IDENTIFIER       (* legacy: dictionary word address *)
+    |   "#g$" IDENTIFIER       (* legacy: global variable number *)
+    |   "#w$" IDENTIFIER       (* removed: now raises a compile-time error *)
+    |   "#" IDENTIFIER         (* system constant *)
+</code></pre>
+<h3 id="sec-J-2-9">§J.2.9 System Constants<a class="heading-anchor" href="#sec-J-2-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>system-constant
+    ::= "#" system-constant-name
+
+system-constant-name
+    ::= 'adjectives_table'    | 'actions_table'       | 'classes_table'
+    |   'identifiers_table'   | 'preactions_table'    | 'version_number'
+    |   'largest_object'      | 'strings_offset'      | 'code_offset'
+    |   'dict_par1'           | 'dict_par2'           | 'dict_par3'
+    |   'actual_largest_object'
+    |   'static_memory_offset'| 'array_names_offset'  | 'readable_memory_offset'
+    |   'cpv__start'          | 'cpv__end'            | 'ipv__start'
+    |   'ipv__end'            | 'array__start'        | 'array__end'
+    |   'lowest_attribute_number'   | 'highest_attribute_number'
+    |   'attribute_names_array'
+    |   'lowest_property_number'    | 'highest_property_number'
+    |   'property_names_array'
+    |   'lowest_action_number'      | 'highest_action_number'
+    |   'action_names_array'
+    |   'lowest_fake_action_number' | 'highest_fake_action_number'
+    |   'fake_action_names_array'
+    |   'lowest_routine_number'     | 'highest_routine_number'
+    |   'routines_array'            | 'routine_names_array'
+    |   'routine_flags_array'
+    |   'lowest_global_number'      | 'highest_global_number'
+    |   'globals_array'             | 'global_names_array'
+    |   'global_flags_array'
+    |   'lowest_array_number'       | 'highest_array_number'
+    |   'arrays_array'              | 'array_names_array'
+    |   'array_flags_array'
+    |   'lowest_constant_number'    | 'highest_constant_number'
+    |   'constants_array'           | 'constant_names_array'
+    |   'lowest_class_number'       | 'highest_class_number'
+    |   'class_objects_array'
+    |   'lowest_object_number'      | 'highest_object_number'
+    |   'oddeven_packing'
+    |   'grammar_table'             | 'dictionary_table'
+    |   'dynam_string_table'
+    |   'highest_meta_action_number'
+</code></pre>
+<h3 id="sec-J-2-10">§J.2.10 Separators and Operators<a class="heading-anchor" href="#sec-J-2-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The lexer recognizes the following separator tokens. <a href="#sec-J" class="xref">§ J</a>. 7 defines their role
+as operators.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Symbol</th>
+<th>Token</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;</code></td>
+<td>ARROW</td>
+<td><code>--&gt;</code></td>
+<td>DARROW</td>
+</tr>
+<tr>
+<td><code>--</code></td>
+<td>DEC</td>
+<td><code>-</code></td>
+<td>MINUS</td>
+</tr>
+<tr>
+<td><code>++</code></td>
+<td>INC</td>
+<td><code>+</code></td>
+<td>PLUS</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>TIMES</td>
+<td><code>/</code></td>
+<td>DIVIDE</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>REMAINDER</td>
+<td><code>||</code></td>
+<td>LOGOR</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>ARTOR</td>
+<td><code>&amp;&amp;</code></td>
+<td>LOGAND</td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>ARTAND</td>
+<td><code>~~</code></td>
+<td>LOGNOT</td>
+</tr>
+<tr>
+<td><code>~=</code></td>
+<td>NOTEQUAL</td>
+<td><code>~</code></td>
+<td>ARTNOT</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>CONDEQUALS</td>
+<td><code>=</code></td>
+<td>SETEQUALS</td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>GE</td>
+<td><code>&gt;</code></td>
+<td>GREATER</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>LE</td>
+<td><code>&lt;</code></td>
+<td>LESS</td>
+</tr>
+<tr>
+<td><code>(</code></td>
+<td>OPENB</td>
+<td><code>)</code></td>
+<td>CLOSEB</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>COMMA</td>
+<td><code>.&amp;</code></td>
+<td>PROPADD</td>
+</tr>
+<tr>
+<td><code>.#</code></td>
+<td>PROPNUM</td>
+<td><code>..&amp;</code></td>
+<td>MPROPADD</td>
+</tr>
+<tr>
+<td><code>..#</code></td>
+<td>MPROPNUM</td>
+<td><code>..</code></td>
+<td>MESSAGE</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>PROPERTY</td>
+<td><code>::</code></td>
+<td>SUPERCLASS</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>COLON</td>
+<td><code>@</code></td>
+<td>AT</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>SEMICOLON</td>
+<td><code>[</code></td>
+<td>OPEN_SQUARE</td>
+</tr>
+<tr>
+<td><code>]</code></td>
+<td>CLOSE_SQUARE</td>
+<td><code>{</code></td>
+<td>OPEN_BRACE</td>
+</tr>
+<tr>
+<td><code>}</code></td>
+<td>CLOSE_BRACE</td>
+<td><code>$</code></td>
+<td>DOLLAR</td>
+</tr>
+<tr>
+<td><code>##</code></td>
+<td>HASHHASH</td>
+<td><code>#</code></td>
+<td>HASH</td>
+</tr>
+<tr>
+<td><code>?~</code></td>
+<td>NBRANCH</td>
+<td><code>?</code></td>
+<td>BRANCH</td>
+</tr>
+<tr>
+<td><code>#a$</code></td>
+<td>HASHADOLLAR</td>
+<td><code>#g$</code></td>
+<td>HASHGDOLLAR</td>
+</tr>
+<tr>
+<td><code>#n$</code></td>
+<td>HASHNDOLLAR</td>
+<td><code>#r$</code></td>
+<td>HASHRDOLLAR</td>
+</tr>
+<tr>
+<td><code>#w$</code></td>
+<td>HASHWDOLLAR</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-J-2-11">§J.2.11 Keywords<a class="heading-anchor" href="#sec-J-2-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Keywords are context-sensitive in Inform 6 - the lexer turns keyword groups on
+and off depending on what construct is being parsed.</p>
+<p><strong>Statement keywords</strong> - active inside routine bodies:</p>
+<blockquote>
+<p><code>box</code> <code>break</code> <code>continue</code> <code>default</code> <code>do</code> <code>else</code> <code>font</code> <code>for</code> <code>give</code> <code>if</code>
+<code>inversion</code> <code>jump</code> <code>move</code> <code>new_line</code> <code>objectloop</code> <code>print</code> <code>print_ret</code> <code>quit</code>
+<code>read</code> <code>remove</code> <code>restore</code> <code>return</code> <code>rfalse</code> <code>rtrue</code> <code>save</code> <code>spaces</code> <code>string</code>
+<code>style</code> <code>switch</code> <code>until</code> <code>while</code></p>
+</blockquote>
+<p><strong>Condition keywords</strong> - active inside expressions:</p>
+<blockquote>
+<p><code>has</code> <code>hasnt</code> <code>in</code> <code>notin</code> <code>ofclass</code> <code>or</code> <code>provides</code></p>
+</blockquote>
+<p><strong>System function keywords</strong> - active inside expressions:</p>
+<blockquote>
+<p><code>child</code> <code>children</code> <code>elder</code> <code>eldest</code> <code>indirect</code> <code>metaclass</code> <code>parent</code> <code>random</code>
+<code>sibling</code> <code>younger</code> <code>youngest</code> <code>glk</code></p>
+</blockquote>
+<p><strong>Directive keywords</strong> - active at the top level:</p>
+<blockquote>
+<p><code>abbreviate</code> <code>array</code> <code>attribute</code> <code>class</code> <code>constant</code> <code>default</code> <code>dictionary</code>
+<code>end</code> <code>endif</code> <code>extend</code> <code>fake_action</code> <code>global</code> <code>ifdef</code> <code>ifndef</code> <code>ifnot</code> <code>ifv3</code>
+<code>ifv5</code> <code>iftrue</code> <code>iffalse</code> <code>import</code> <code>include</code> <code>link</code> <code>lowstring</code> <code>message</code>
+<code>nearby</code> <code>object</code> <code>origsource</code> <code>property</code> <code>release</code> <code>replace</code> <code>serial</code>
+<code>switches</code> <code>statusline</code> <code>stub</code> <code>system_file</code> <code>trace</code> <code>undef</code> <code>verb</code> <code>version</code>
+<code>zcharacter</code></p>
+</blockquote>
+<p><strong>Segment markers</strong> - active in object/class bodies:</p>
+<blockquote>
+<p><code>class</code> <code>has</code> <code>private</code> <code>with</code></p>
+</blockquote>
+<p><strong>Misc keywords</strong> - active in print statements and other contexts:</p>
+<blockquote>
+<p><code>char</code> <code>name</code> <code>the</code> <code>a</code> <code>an</code> <code>The</code> <code>number</code> <code>roman</code> <code>reverse</code> <code>bold</code>
+<code>underline</code> <code>fixed</code> <code>on</code> <code>off</code> <code>to</code> <code>address</code> <code>string</code> <code>object</code> <code>near</code> <code>from</code>
+<code>property</code> <code>A</code></p>
+</blockquote>
+<p><strong>Directive sub-keywords</strong> :</p>
+<blockquote>
+<p><code>alias</code> <code>long</code> <code>additive</code> <code>score</code> <code>time</code> <code>noun</code> <code>held</code> <code>multi</code> <code>multiheld</code>
+<code>multiexcept</code> <code>multiinside</code> <code>creature</code> <code>special</code> <code>number</code> <code>scope</code> <code>topic</code>
+<code>reverse</code> <code>meta</code> <code>only</code> <code>replace</code> <code>first</code> <code>last</code> <code>string</code> <code>table</code> <code>buffer</code>
+<code>data</code> <code>initial</code> <code>initstr</code> <code>with</code> <code>private</code> <code>has</code> <code>class</code> <code>error</code> <code>fatalerror</code>
+<code>warning</code> <code>terminating</code> <code>static</code> <code>individual</code></p>
+</blockquote>
+<h2 id="sec-J-3">§J.3 Directives<a class="heading-anchor" href="#sec-J-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>All directives are terminated by <code>;</code>. Directives may optionally be prefixed with
+<code>#</code> when used at the top level. Inside routine bodies and object definitions,
+only certain directives are permitted and must be prefixed with <code>#</code>.</p>
+<h3 id="sec-J-3-1">§J.3.1 Permitted Internal Directives<a class="heading-anchor" href="#sec-J-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When used inside a routine body or object/class definition (with <code>#</code> prefix),
+only these directives are allowed:</p>
+<pre><code>internal-directive
+    ::= '#' ( 'Ifdef' | 'Ifndef' | 'Iftrue' | 'Iffalse'
+            | 'Ifv3' | 'Ifv5' | 'Ifnot' | 'Endif'
+            | 'Message' | 'Origsource' | 'Trace' ) ... ";"
+</code></pre>
+<h3 id="sec-J-3-2">§J.3.2 Abbreviate<a class="heading-anchor" href="#sec-J-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>abbreviate-directive
+    ::= 'Abbreviate' STRING { STRING } ";"
+</code></pre>
+<p>Declares one or more abbreviation strings for Z-machine text compression. The
+hard ceiling is 96 abbreviations in Z-code; the default <code>$MAX_ABBREVS</code> setting
+is 64, and the 96-slot pool is shared with <code>$MAX_DYNAMIC_STRINGS</code>. In Glulx
+mode, the 96-abbreviation ceiling and the <code>$MAX_ABBREVS</code>/<code>$MAX_DYNAMIC_STRINGS</code>
+pool do not apply, but the directive is still accepted, and its abbreviations
+are used for string compression.</p>
+<h3 id="sec-J-3-3">§J.3.3 Array<a class="heading-anchor" href="#sec-J-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>array-directive
+    ::= 'Array' IDENTIFIER [ 'static' ] array-type array-initializer ";"
+
+array-type
+    ::= "-&gt;"                   (* byte array *)
+    |   "--&gt;"                  (* word array *)
+    |   'string'               (* byte array with length prefix *)
+    |   'table'                (* word array with length prefix *)
+    |   'buffer'               (* byte array with word-sized length prefix *)
+
+array-initializer
+    ::= numeric-expression                (* count of zero-filled entries *)
+    |   expression { expression }         (* list of initial values *)
+    |   STRING                            (* ASCII character values *)
+    |   "[" expression { [ ";" ] expression } "]"
+                                          (* bracketed list of values *)
+</code></pre>
+<p>When the initializer is a single expression followed by <code>;</code>, it is the number of
+entries (initialized to zero). When multiple expressions appear before <code>;</code>, they
+are the data values. A <code>string</code> array has a single-byte length at index 0; a
+<code>table</code> array has a length word at index 0; a <code>buffer</code> array has a word-sized
+length at byte offset 0.</p>
+<h3 id="sec-J-3-4">§J.3.4 Attribute<a class="heading-anchor" href="#sec-J-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>attribute-directive
+    ::= 'Attribute' IDENTIFIER [ 'alias' IDENTIFIER ] ";"
+</code></pre>
+<h3 id="sec-J-3-5">§J.3.5 Class<a class="heading-anchor" href="#sec-J-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>class-directive
+    ::= 'Class' IDENTIFIER [ "(" numeric-expression ")" ]
+        body-of-definition ";"
+</code></pre>
+<p>The optional parenthesized expression specifies how many duplicate instances to
+create.</p>
+<h3 id="sec-J-3-6">§J.3.6 Constant<a class="heading-anchor" href="#sec-J-3-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>constant-directive
+    ::= 'Constant' constant-def { "," constant-def } ";"
+
+constant-def
+    ::= IDENTIFIER [ [ "=" ] constant-expression ]
+</code></pre>
+<p>If no value is given, the constant is defined with value 0.</p>
+<h3 id="sec-J-3-7">§J.3.7 Default<a class="heading-anchor" href="#sec-J-3-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>default-directive
+    ::= 'Default' IDENTIFIER [ "=" ] constant-expression ";"
+</code></pre>
+<p>Defines a constant only if it has not already been defined.</p>
+<h3 id="sec-J-3-8">§J.3.8 Dictionary<a class="heading-anchor" href="#sec-J-3-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>dictionary-directive
+    ::= 'Dictionary' dict-word [ constant-expression [ constant-expression ] ] ";"
+
+dict-word
+    ::= DICTIONARY-WORD
+    |   STRING
+</code></pre>
+<p>Creates a dictionary entry with optional flag values for <code>dict_par1</code> and
+<code>dict_par3</code>.</p>
+<h3 id="sec-J-3-9">§J.3.9 End<a class="heading-anchor" href="#sec-J-3-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>end-directive
+    ::= 'End' ";"
+</code></pre>
+<p>Terminates compilation immediately.</p>
+<h3 id="sec-J-3-10">§J.3.10 Extend<a class="heading-anchor" href="#sec-J-3-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>extend-directive
+    ::= 'Extend' extend-mode ";"
+
+extend-mode
+    ::= 'only' verb-words mode-keyword grammar-body
+    |   verb-word mode-keyword grammar-body
+
+mode-keyword
+    ::= [ 'replace' | 'first' | 'last' ]
+
+verb-words
+    ::= verb-word { verb-word }
+
+verb-word
+    ::= STRING
+</code></pre>
+<p>See <a href="#sec-J-5" class="xref">§J.5</a> for <em>grammar-body</em>.</p>
+<h3 id="sec-J-3-11">§J.3.11 Fake_Action<a class="heading-anchor" href="#sec-J-3-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>fake-action-directive
+    ::= 'Fake_Action' IDENTIFIER ";"
+</code></pre>
+<h3 id="sec-J-3-12">§J.3.12 Global<a class="heading-anchor" href="#sec-J-3-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>global-directive
+    ::= 'Global' IDENTIFIER [ [ "=" ] constant-expression ] ";"
+</code></pre>
+<h3 id="sec-J-3-13">§J.3.13 Conditional Compilation<a class="heading-anchor" href="#sec-J-3-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>ifdef-directive
+    ::= 'Ifdef' IDENTIFIER ";"
+
+ifndef-directive
+    ::= 'Ifndef' IDENTIFIER ";"
+
+ifv3-directive
+    ::= 'Ifv3' ";"
+    (* True when targeting Z-machine version ≤ 3 *)
+
+ifv5-directive
+    ::= 'Ifv5' ";"
+    (* True when targeting Z-machine version &gt; 3 *)
+
+iftrue-directive
+    ::= 'Iftrue' constant-expression ";"
+    (* True when expression evaluates to non-zero *)
+
+iffalse-directive
+    ::= 'Iffalse' constant-expression ";"
+    (* True when expression evaluates to zero *)
+
+ifnot-directive
+    ::= 'Ifnot' ";"
+    (* Inverts the sense of the most recent If... *)
+
+endif-directive
+    ::= 'Endif' ";"
+</code></pre>
+<p><code>Ifdef</code> checks whether a symbol is defined. The special form <code>VN_nnnn</code> (where
+<code>nnnn</code> is a 4-digit number) is considered defined if the compiler version number
+is ≥ <code>nnnn</code>. Conditional directives may be nested up to 32 levels deep.</p>
+<h3 id="sec-J-3-14">§J.3.14 Import (Deprecated)<a class="heading-anchor" href="#sec-J-3-14" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>import-directive
+    ::= 'Import' ... ";"
+    (* No longer supported; produces an error *)
+</code></pre>
+<h3 id="sec-J-3-15">§J.3.15 Include<a class="heading-anchor" href="#sec-J-3-15" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>include-directive
+    ::= 'Include' STRING ";"
+</code></pre>
+<p>The string is a filename. If it begins with <code>&gt;</code>, the file is loaded from the
+same directory as the current source file rather than from the include path.</p>
+<h3 id="sec-J-3-16">§J.3.16 Link (Deprecated)<a class="heading-anchor" href="#sec-J-3-16" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>link-directive
+    ::= 'Link' STRING ";"
+    (* No longer supported; produces an error *)
+</code></pre>
+<h3 id="sec-J-3-17">§J.3.17 Lowstring<a class="heading-anchor" href="#sec-J-3-17" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>Z-machine only.</li>
+</ul>
+<pre><code>lowstring-directive
+    ::= 'Lowstring' IDENTIFIER STRING ";"
+</code></pre>
+<h3 id="sec-J-3-18">§J.3.18 Message<a class="heading-anchor" href="#sec-J-3-18" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>message-directive
+    ::= 'Message' STRING ";"
+    |   'Message' 'error' STRING ";"
+    |   'Message' 'fatalerror' STRING ";"
+    |   'Message' 'warning' STRING ";"
+</code></pre>
+<h3 id="sec-J-3-19">§J.3.19 Nearby<a class="heading-anchor" href="#sec-J-3-19" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>See <a href="#sec-J-4" class="xref">§J.4</a>.</p>
+<h3 id="sec-J-3-20">§J.3.20 Object<a class="heading-anchor" href="#sec-J-3-20" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>See <a href="#sec-J-4" class="xref">§J.4</a>.</p>
+<h3 id="sec-J-3-21">§J.3.21 Origsource<a class="heading-anchor" href="#sec-J-3-21" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>origsource-directive
+    ::= 'Origsource' [ STRING [ NUMBER [ NUMBER ] ] ] ";"
+</code></pre>
+<p>With no arguments, clears the original-source annotation. With arguments, sets
+the original source filename and optionally line and character number.</p>
+<h3 id="sec-J-3-22">§J.3.22 Property<a class="heading-anchor" href="#sec-J-3-22" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>property-directive
+    ::= 'Property' { 'long' | 'additive' | 'individual' } IDENTIFIER
+        [ 'alias' IDENTIFIER
+        | constant-expression ] ";"
+</code></pre>
+<p>The keywords <code>long</code>, <code>additive</code>, and <code>individual</code> may appear in any order (and
+any number) before the property name. The <code>long</code> keyword is accepted for
+compatibility but is deprecated - all properties are now automatically long. The
+<code>individual</code> keyword explicitly creates an individual property (in which case no
+<code>alias</code> clause or default value is permitted, and <code>individual</code> is incompatible
+with <code>additive</code>). The <code>alias</code> clause is incompatible with <code>additive</code>.</p>
+<h3 id="sec-J-3-23">§J.3.23 Release<a class="heading-anchor" href="#sec-J-3-23" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>release-directive
+    ::= 'Release' constant-expression ";"
+</code></pre>
+<h3 id="sec-J-3-24">§J.3.24 Replace<a class="heading-anchor" href="#sec-J-3-24" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>replace-directive
+    ::= 'Replace' IDENTIFIER [ IDENTIFIER ] ";"
+</code></pre>
+<p>The first identifier is the routine to be replaced. The optional second
+identifier receives the original definition of the replaced routine.</p>
+<h3 id="sec-J-3-25">§J.3.25 Serial<a class="heading-anchor" href="#sec-J-3-25" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>serial-directive
+    ::= 'Serial' STRING ";"
+</code></pre>
+<p>The string must be exactly 6 digits (a date in <code>YYMMDD</code> format).</p>
+<h3 id="sec-J-3-26">§J.3.26 Statusline<a class="heading-anchor" href="#sec-J-3-26" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>statusline-directive
+    ::= 'Statusline' ( 'score' | 'time' ) ";"
+</code></pre>
+<h3 id="sec-J-3-27">§J.3.27 Stub<a class="heading-anchor" href="#sec-J-3-27" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>stub-directive
+    ::= 'Stub' IDENTIFIER NUMBER ";"
+</code></pre>
+<p>The number (0-4) specifies how many local variables the stub routine has. The
+stub is only created if the identifier has not been defined.</p>
+<h3 id="sec-J-3-28">§J.3.28 Switches (Deprecated)<a class="heading-anchor" href="#sec-J-3-28" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>switches-directive
+    ::= 'Switches' UNQUOTED-TEXT ";"
+</code></pre>
+<h3 id="sec-J-3-29">§J.3.29 System_file<a class="heading-anchor" href="#sec-J-3-29" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>system-file-directive
+    ::= 'System_file' ";"
+</code></pre>
+<p>Declares the current source file as a system file (affecting <code>Replace</code>
+behavior).</p>
+<h3 id="sec-J-3-30">§J.3.30 Trace<a class="heading-anchor" href="#sec-J-3-30" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>trace-directive
+    ::= 'Trace' [ trace-keyword ] [ 'on' | 'off' | NUMBER ] ";"
+
+trace-keyword
+    ::= 'dictionary' | 'symbols' | 'objects' | 'verbs'
+    |   'assembly' | 'expressions' | 'lines' | 'tokens' | 'linker'
+</code></pre>
+<p>Without a keyword, defaults to <code>assembly</code>. <code>dictionary</code>, <code>symbols</code>, <code>objects</code>,
+and <code>verbs</code> display a table immediately; the others set a tracing level.</p>
+<h3 id="sec-J-3-31">§J.3.31 Undef<a class="heading-anchor" href="#sec-J-3-31" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>undef-directive
+    ::= 'Undef' IDENTIFIER ";"
+</code></pre>
+<p>Removes a previously defined constant from the symbol table.</p>
+<h3 id="sec-J-3-32">§J.3.32 Verb<a class="heading-anchor" href="#sec-J-3-32" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>See <a href="#sec-J-5" class="xref">§J.5</a>.</p>
+<h3 id="sec-J-3-33">§J.3.33 Version (Deprecated)<a class="heading-anchor" href="#sec-J-3-33" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>version-directive
+    ::= 'Version' constant-expression ";"
+</code></pre>
+<p>Sets the Z-machine version (3-8). Deprecated in favor of command-line switches.</p>
+<h3 id="sec-J-3-34">§J.3.34 Zcharacter<a class="heading-anchor" href="#sec-J-3-34" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>Z-machine only.</li>
+</ul>
+<pre><code>zcharacter-directive
+    ::= 'Zcharacter' STRING STRING STRING ";"
+    |   'Zcharacter' CHARACTER-CONSTANT ";"
+    |   'Zcharacter' 'table' [ "+" ] { NUMBER | CHARACTER-CONSTANT } ";"
+    |   'Zcharacter' 'terminating' { NUMBER } ";"
+</code></pre>
+<p>The three-string form defines new Z-machine alphabets A0, A1, and A2.</p>
+<h2 id="sec-J-4">§J.4 Object and Class Definitions<a class="heading-anchor" href="#sec-J-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-J-4-1">§J.4.1 Object<a class="heading-anchor" href="#sec-J-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>object-definition
+    ::= 'Object' [ arrows ] [ IDENTIFIER ] [ STRING ] [ parent-ref ]
+        body-of-definition ";"
+
+nearby-definition
+    ::= 'Nearby' [ IDENTIFIER ] [ STRING ] body-of-definition ";"
+
+arrows
+    ::= "-&gt;" { "-&gt;" }
+</code></pre>
+<p>The <em>arrows</em> syntax is an alternative to <code>Nearby</code> for setting the object's
+parent. Each <code>-&gt;</code> represents one level of tree depth; <code>Nearby</code> is equivalent to
+a single <code>-&gt;</code>.</p>
+<p>The header components are parsed in order:</p>
+<ol>
+<li>Optional sequence of <code>-&gt;</code> arrows (not with <code>Nearby</code>)</li>
+<li>Optional internal name (an identifier)</li>
+<li>Optional textual short name (a double-quoted string)</li>
+<li>Optional parent object (a previously defined object or class name)</li>
+</ol>
+<pre><code>parent-ref
+    ::= OBJECT-NAME | CLASS-NAME
+</code></pre>
+<h3 id="sec-J-4-2">§J.4.2 Class<a class="heading-anchor" href="#sec-J-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>class-definition
+    ::= 'Class' IDENTIFIER [ "(" constant-expression ")" ]
+        body-of-definition ";"
+</code></pre>
+<h3 id="sec-J-4-3">§J.4.3 Body of Definition<a class="heading-anchor" href="#sec-J-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>body-of-definition
+    ::= { segment }
+
+segment
+    ::= 'with' property-list
+    |   'private' property-list
+    |   'has' attribute-list
+    |   'class' class-list
+</code></pre>
+<p>Segments may appear in any order and may be separated by commas. Each segment is
+terminated by the start of the next segment, a comma, or <code>;</code>.</p>
+<h3 id="sec-J-4-4">§J.4.4 Property List<a class="heading-anchor" href="#sec-J-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>property-list
+    ::= property-entry { "," property-entry }
+
+property-entry
+    ::= IDENTIFIER { property-value }
+
+property-value
+    ::= expression
+    |   embedded-routine
+    |   STRING                 (* in 'name' property: treated as dict word *)
+    |   DICTIONARY-WORD        (* in 'name' property *)
+
+embedded-routine
+    ::= "[" [ "*" ] { local-variable-name } ";" routine-body "]"
+</code></pre>
+<p>A property with no values is initialized to 0. The <code>name</code> property (property
+number 1) treats double-quoted strings as dictionary words rather than static
+strings. Embedded routines are named <code>ObjectName.PropertyName</code> (for objects) or
+<code>ClassName::PropertyName</code> (for classes).</p>
+<h3 id="sec-J-4-5">§J.4.5 Attribute List<a class="heading-anchor" href="#sec-J-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>attribute-list
+    ::= { [ "~" ] IDENTIFIER }
+</code></pre>
+<p>Attributes are separated by whitespace. The <code>~</code> prefix clears the attribute
+rather than setting it.</p>
+<h3 id="sec-J-4-6">§J.4.6 Class List<a class="heading-anchor" href="#sec-J-4-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>class-list
+    ::= CLASS-NAME { CLASS-NAME }
+</code></pre>
+<p>A class may not inherit from itself.</p>
+<h2 id="sec-J-5">§J.5 Verb and Grammar Definitions<a class="heading-anchor" href="#sec-J-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-J-5-1">§J.5.1 Verb Directive<a class="heading-anchor" href="#sec-J-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>verb-directive
+    ::= 'Verb' [ 'meta' ] verb-words
+        ( "=" verb-word | grammar-body ) ";"
+
+verb-words
+    ::= verb-word { verb-word }
+
+verb-word
+    ::= STRING                 (* English verb word, e.g., "take" *)
+</code></pre>
+<p>The <code>= &quot;existing-verb&quot;</code> form makes the new verb synonymous with an existing one.
+Otherwise, one or more grammar lines follow.</p>
+<h3 id="sec-J-5-2">§J.5.2 Grammar Body<a class="heading-anchor" href="#sec-J-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>grammar-body
+    ::= { grammar-line }
+
+grammar-line
+    ::= "*" { grammar-token } "-&gt;" IDENTIFIER [ 'reverse' ] [ 'meta' ]
+</code></pre>
+<p>The <code>*</code> introduces each grammar line. The identifier after <code>-&gt;</code> is the action
+name. <code>reverse</code> swaps noun and second (grammar version 2 or later only). <code>meta</code>
+marks this action as a meta-action; it requires <code>$GRAMMAR_META_FLAG</code> to be set,
+but works in any grammar version.</p>
+<h3 id="sec-J-5-3">§J.5.3 Grammar Tokens<a class="heading-anchor" href="#sec-J-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>grammar-token
+    ::= 'noun'                 (* standard noun phrase *)
+    |   'held'                 (* object held by player *)
+    |   'multi'                (* multiple objects *)
+    |   'multiheld'            (* multiple held objects *)
+    |   'multiexcept'          (* multiple except one *)
+    |   'multiinside'          (* multiple inside *)
+    |   'creature'             (* animate object *)
+    |   'special'              (* special token *)
+    |   'number'               (* numeric input *)
+    |   'topic'                (* text topic; grammar version 2+ only *)
+    |   DICTIONARY-WORD [ "/" DICTIONARY-WORD { "/" DICTIONARY-WORD } ]
+                               (* preposition with optional alternatives *)
+    |   'noun' "=" IDENTIFIER  (* noun with filter routine *)
+    |   'scope' "=" IDENTIFIER (* custom scope routine *)
+    |   IDENTIFIER             (* general parsing routine *)
+    |   ATTRIBUTE-NAME         (* filter by attribute *)
+</code></pre>
+<p>The <code>/</code> separator allows alternative prepositions within a single token position
+(e.g., <code>'in'/'inside'/'into'</code>).</p>
+<h2 id="sec-J-6">§J.6 Routines<a class="heading-anchor" href="#sec-J-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-J-6-1">§J.6.1 Routine Definition<a class="heading-anchor" href="#sec-J-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>routine-definition
+    ::= "[" IDENTIFIER [ "*" ] { local-variable-name } ";"
+        routine-body
+        "]" ";"
+
+local-variable-name
+    ::= IDENTIFIER
+</code></pre>
+<p>The <code>*</code> before the local variables enables debug tracing for this routine. It
+must appear before any local variable names. A routine may have at most 15 local
+variables in Z-code (including parameters) or up to 118 in Glulx.</p>
+<h3 id="sec-J-6-2">§J.6.2 Routine Body<a class="heading-anchor" href="#sec-J-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>routine-body
+    ::= { statement | switch-case | default-case }
+</code></pre>
+<p>At the top level of a routine (not inside a <code>switch</code> block), the compiler also
+accepts switch cases and a <code>default</code> clause, forming an implicit switch on the
+global variable <code>sw__var</code>. This is the &quot;action routine&quot; pattern.</p>
+<h3 id="sec-J-6-3">§J.6.3 Switch-Case at Routine Level<a class="heading-anchor" href="#sec-J-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>switch-case
+    ::= case-values ":" statement-sequence
+
+default-case
+    ::= 'default' ":" statement-sequence
+
+case-values
+    ::= case-value { "," case-value }
+
+case-value
+    ::= constant-expression [ 'to' constant-expression ]
+</code></pre>
+<h2 id="sec-J-7">§J.7 Expressions<a class="heading-anchor" href="#sec-J-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-J-7-1">§J.7.1 Expression Grammar<a class="heading-anchor" href="#sec-J-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The Inform 6 expression parser is a shift-reduce parser with a precedence table.
+The following grammar is equivalent to the parser's behavior.</p>
+<pre><code>expression
+    ::= assignment-expression { "," assignment-expression }
+
+assignment-expression
+    ::= logical-expression [ "=" assignment-expression ]
+
+logical-expression
+    ::= logical-unary-expression { ( "&amp;&amp;" | "||" ) logical-unary-expression }
+
+logical-unary-expression
+    ::= [ "~~" ] comparison-expression
+
+comparison-expression
+    ::= or-expression [ comparison-operator or-expression ]
+
+comparison-operator
+    ::= "==" | "~=" | "&gt;" | "&gt;=" | "&lt;" | "&lt;="
+    |   'has' | 'hasnt' | 'in' | 'notin' | 'ofclass' | 'provides'
+
+or-expression
+    ::= additive-expression { 'or' additive-expression }
+
+additive-expression
+    ::= multiplicative-expression { ( "+" | "-" ) multiplicative-expression }
+
+multiplicative-expression
+    ::= unary-expression { ( "*" | "/" | "%" | "&amp;" | "|" ) unary-expression }
+
+unary-expression
+    ::= [ "~" ] array-expression
+
+array-expression
+    ::= unary-minus-expression { ( "-&gt;" | "--&gt;" ) unary-minus-expression }
+
+unary-minus-expression
+    ::= [ "-" ] inc-dec-expression
+
+inc-dec-expression
+    ::= "++" property-expression
+    |   "--" property-expression
+    |   property-expression [ "++" | "--" ]
+
+property-expression
+    ::= call-expression { property-operator IDENTIFIER }
+
+property-operator
+    ::= ".&amp;" | ".#" | "..&amp;" | "..#"
+    |   "." | ".."
+    |   "::"
+
+call-expression
+    ::= primary-expression { "(" [ expression { "," expression } ] ")" }
+
+primary-expression
+    ::= IDENTIFIER
+    |   numeric-literal
+    |   STRING
+    |   DICTIONARY-WORD
+    |   "##" IDENTIFIER                     (* action value *)
+    |   "#" system-constant-name            (* system constant *)
+    |   system-function-call
+    |   "(" expression ")"
+    |   action-expression
+</code></pre>
+<h3 id="sec-J-7-2">§J.7.2 Operator Precedence Table<a class="heading-anchor" href="#sec-J-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following table gives the complete operator precedence, from lowest
+(level 0) to highest (level 14), as defined in the compiler's operator table.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Operators</th>
+<th>Assoc.</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>,</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Comma (sequence)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>=</code></td>
+<td>Right</td>
+<td>Binary</td>
+<td>Assignment</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>&amp;&amp;</code> <code>||</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Logical AND, OR</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>~~</code></td>
+<td>Right</td>
+<td>Prefix</td>
+<td>Logical NOT</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>==</code> <code>~=</code></td>
+<td>-</td>
+<td>Binary</td>
+<td>Equality, inequality</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>&gt;</code> <code>&gt;=</code> <code>&lt;</code> <code>&lt;=</code></td>
+<td>-</td>
+<td>Binary</td>
+<td>Relational</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>has</code> <code>hasnt</code></td>
+<td>-</td>
+<td>Binary</td>
+<td>Attribute test</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>in</code> <code>notin</code></td>
+<td>-</td>
+<td>Binary</td>
+<td>Object tree test</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>ofclass</code> <code>provides</code></td>
+<td>-</td>
+<td>Binary</td>
+<td>Class/property test</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>or</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Condition alternative</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>+</code> <code>-</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Addition, subtraction</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>*</code> <code>/</code> <code>%</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Multiplication, division, remainder</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>&amp;</code> <code>|</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Bitwise AND, OR</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>~</code></td>
+<td>Right</td>
+<td>Prefix</td>
+<td>Bitwise NOT</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>-&gt;</code> <code>--&gt;</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Byte/word array access</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>-</code> (unary)</td>
+<td>Right</td>
+<td>Prefix</td>
+<td>Unary minus</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>++</code> <code>--</code></td>
+<td>Right</td>
+<td>Prefix</td>
+<td>Pre-increment, pre-decrement</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>++</code> <code>--</code></td>
+<td>Right</td>
+<td>Postfix</td>
+<td>Post-increment, post-decrement</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>.&amp;</code> <code>.#</code> <code>..&amp;</code> <code>..#</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Property address/length</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>(</code> <code>)</code></td>
+<td>Left</td>
+<td>-</td>
+<td>Function call</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>.</code> <code>..</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Property/message access</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>::</code></td>
+<td>Left</td>
+<td>Binary</td>
+<td>Superclass property access</td>
+</tr>
+<tr>
+<td>14</td>
+<td>(push)</td>
+<td>-</td>
+<td>-</td>
+<td>Stack push (Glulx only, internal)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-J-7-3">§J.7.3 Compound Assignment and Mutation Operators<a class="heading-anchor" href="#sec-J-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler internally generates compound operators for assignment and
+increment/decrement applied to array elements and properties. These are not
+directly written in source code but arise from combining operators:</p>
+<table>
+<thead>
+<tr>
+<th>Source Pattern</th>
+<th>Internal Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a-&gt;b = v</code></td>
+<td>ARROW_SETEQUALS</td>
+<td>Byte array entry assignment</td>
+</tr>
+<tr>
+<td><code>a--&gt;b = v</code></td>
+<td>DARROW_SETEQUALS</td>
+<td>Word array entry assignment</td>
+</tr>
+<tr>
+<td><code>obj..p = v</code></td>
+<td>MESSAGE_SETEQUALS</td>
+<td>Individual property assignment</td>
+</tr>
+<tr>
+<td><code>obj.p = v</code></td>
+<td>PROPERTY_SETEQUALS</td>
+<td>Common property assignment</td>
+</tr>
+<tr>
+<td><code>++a-&gt;b</code></td>
+<td>ARROW_INC</td>
+<td>Byte array entry pre-increment</td>
+</tr>
+<tr>
+<td><code>a-&gt;b++</code></td>
+<td>ARROW_POST_INC</td>
+<td>Byte array entry post-increment</td>
+</tr>
+<tr>
+<td><code>--a-&gt;b</code></td>
+<td>ARROW_DEC</td>
+<td>Byte array entry pre-decrement</td>
+</tr>
+<tr>
+<td><code>a-&gt;b--</code></td>
+<td>ARROW_POST_DEC</td>
+<td>Byte array entry post-decrement</td>
+</tr>
+<tr>
+<td><code>++obj.p</code></td>
+<td>PROPERTY_INC</td>
+<td>Property pre-increment</td>
+</tr>
+<tr>
+<td><code>obj.p++</code></td>
+<td>PROPERTY_POST_INC</td>
+<td>Property post-increment</td>
+</tr>
+<tr>
+<td><code>--obj.p</code></td>
+<td>PROPERTY_DEC</td>
+<td>Property pre-decrement</td>
+</tr>
+<tr>
+<td><code>obj.p--</code></td>
+<td>PROPERTY_POST_DEC</td>
+<td>Property post-decrement</td>
+</tr>
+<tr>
+<td><code>++a--&gt;b</code></td>
+<td>DARROW_INC</td>
+<td>Word array entry pre-increment</td>
+</tr>
+<tr>
+<td><code>a--&gt;b++</code></td>
+<td>DARROW_POST_INC</td>
+<td>Word array entry post-increment</td>
+</tr>
+<tr>
+<td><code>--a--&gt;b</code></td>
+<td>DARROW_DEC</td>
+<td>Word array entry pre-decrement</td>
+</tr>
+<tr>
+<td><code>a--&gt;b--</code></td>
+<td>DARROW_POST_DEC</td>
+<td>Word array entry post-decrement</td>
+</tr>
+<tr>
+<td><code>++obj..p</code></td>
+<td>MESSAGE_INC</td>
+<td>Individual property pre-increment</td>
+</tr>
+<tr>
+<td><code>obj..p++</code></td>
+<td>MESSAGE_POST_INC</td>
+<td>Individual property post-increment</td>
+</tr>
+<tr>
+<td><code>--obj..p</code></td>
+<td>MESSAGE_DEC</td>
+<td>Individual property pre-decrement</td>
+</tr>
+<tr>
+<td><code>obj..p--</code></td>
+<td>MESSAGE_POST_DEC</td>
+<td>Individual property post-decrement</td>
+</tr>
+<tr>
+<td><code>obj.p(...)</code></td>
+<td>PROP_CALL</td>
+<td>Call to common property routine</td>
+</tr>
+<tr>
+<td><code>obj..p(...)</code></td>
+<td>MESSAGE_CALL</td>
+<td>Call to individual property routine</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-J-7-4">§J.7.4 System Function Calls<a class="heading-anchor" href="#sec-J-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>system-function-call
+    ::= 'parent' "(" expression ")"
+    |   'child' "(" expression ")"
+    |   'children' "(" expression ")"
+    |   'sibling' "(" expression ")"
+    |   'elder' "(" expression ")"
+    |   'eldest' "(" expression ")"
+    |   'younger' "(" expression ")"
+    |   'youngest' "(" expression ")"
+    |   'metaclass' "(" expression ")"
+    |   'random' "(" expression { "," expression } ")"
+    |   'indirect' "(" expression { "," expression } ")"
+    |   'glk' "(" expression { "," expression } ")"
+                                    (* Glulx only; variadic - exempt from
+                                       the system-function argument-count
+                                       limit *)
+</code></pre>
+<p>When <code>random</code> is called with multiple arguments, it selects one at random.</p>
+<h3 id="sec-J-7-5">§J.7.5 Action Expressions<a class="heading-anchor" href="#sec-J-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>action-expression
+    ::= "&lt;" action-spec "&gt;"
+    |   "&lt;&lt;" action-spec "&gt;&gt;"
+
+action-spec
+    ::= action-name [ expression [ expression ] [ "," expression ] ]
+
+action-name
+    ::= IDENTIFIER             (* bare action name, resolved to ##Name *)
+    |   "(" expression ")"     (* computed action value *)
+</code></pre>
+<p>The single-bracket form <code>&lt;...&gt;</code> calls <code>R_Process()</code>. The double-bracket form
+<code>&lt;&lt;...&gt;&gt;</code> calls <code>R_Process()</code> and then returns <code>true</code>. The arguments after the
+action name are noun, second, and actor (the actor being preceded by a comma).</p>
+<h3 id="sec-J-7-6">§J.7.6 Constant Expressions<a class="heading-anchor" href="#sec-J-7-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <em>constant-expression</em> is an expression that can be fully evaluated at compile
+time. It appears in directive contexts (array sizes, <code>Constant</code> values, <code>Iftrue</code>
+conditions, etc.). Only literal values, previously defined constants, and simple
+arithmetic on constants are permitted.</p>
+<h2 id="sec-J-8">§J.8 Statements<a class="heading-anchor" href="#sec-J-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-J-8-1">§J.8.1 Statement Grammar<a class="heading-anchor" href="#sec-J-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>statement
+    ::= expression-statement
+    |   compound-statement
+    |   if-statement
+    |   switch-statement
+    |   while-statement
+    |   do-until-statement
+    |   for-statement
+    |   objectloop-statement
+    |   print-statement
+    |   print-ret-statement
+    |   string-print-statement
+    |   return-statement
+    |   break-statement
+    |   continue-statement
+    |   jump-statement
+    |   give-statement
+    |   move-statement
+    |   remove-statement
+    |   read-statement
+    |   action-statement
+    |   box-statement
+    |   font-statement
+    |   style-statement
+    |   new-line-statement
+    |   spaces-statement
+    |   string-statement
+    |   inversion-statement
+    |   quit-statement
+    |   save-statement
+    |   restore-statement
+    |   assembly-statement
+    |   label-definition
+
+statement-sequence
+    ::= { statement }
+</code></pre>
+<h3 id="sec-J-8-2">§J.8.2 Expression Statement<a class="heading-anchor" href="#sec-J-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>expression-statement
+    ::= expression ";"
+</code></pre>
+<h3 id="sec-J-8-3">§J.8.3 Compound Statement (Block)<a class="heading-anchor" href="#sec-J-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>compound-statement
+    ::= "{" statement-sequence "}"
+</code></pre>
+<h3 id="sec-J-8-4">§J.8.4 If Statement<a class="heading-anchor" href="#sec-J-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>if-statement
+    ::= 'if' "(" expression ")" statement-or-block [ 'else' statement-or-block ]
+
+statement-or-block
+    ::= compound-statement
+    |   statement
+</code></pre>
+<h3 id="sec-J-8-5">§J.8.5 Switch Statement<a class="heading-anchor" href="#sec-J-8-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>switch-statement
+    ::= 'switch' "(" expression ")" "{" { switch-case } [ default-case ] "}"
+
+switch-case
+    ::= case-values ":" statement-sequence
+
+default-case
+    ::= 'default' ":" statement-sequence
+
+case-values
+    ::= case-value { "," case-value }
+
+case-value
+    ::= constant-expression [ 'to' constant-expression ]
+</code></pre>
+<p>Case values must be compile-time constants. The <code>to</code> keyword specifies an
+inclusive range. In Z-code, you can test up to 3 values in a single branch
+instruction; in Glulx, only 1.</p>
+<h3 id="sec-J-8-6">§J.8.6 While Statement<a class="heading-anchor" href="#sec-J-8-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>while-statement
+    ::= 'while' "(" expression ")" statement-or-block
+</code></pre>
+<h3 id="sec-J-8-7">§J.8.7 Do-Until Statement<a class="heading-anchor" href="#sec-J-8-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>do-until-statement
+    ::= 'do' statement-or-block 'until' "(" expression ")" ";"
+</code></pre>
+<p>Note: unlike C's <code>do-while</code>, Inform uses <code>until</code> (the loop continues while the
+condition is <em>false</em>).</p>
+<h3 id="sec-J-8-8">§J.8.8 For Statement<a class="heading-anchor" href="#sec-J-8-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>for-statement
+    ::= 'for' "(" [ for-init ] ":" [ expression ] ":" [ expression ] ")"
+        statement-or-block
+
+for-init
+    ::= expression
+</code></pre>
+<p><strong>Important:</strong> Inform uses <code>:</code> (colon) to separate the three parts of a <code>for</code>
+loop, not <code>;</code> (semicolon) as in C. A <code>;</code> in this position produces a warning and
+is treated as <code>:</code>.</p>
+<h3 id="sec-J-8-9">§J.8.9 Objectloop Statement<a class="heading-anchor" href="#sec-J-8-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>objectloop-statement
+    ::= 'objectloop' "(" objectloop-header ")" statement-or-block
+
+objectloop-header
+    ::= IDENTIFIER                             (* iterate all objects *)
+    |   IDENTIFIER 'near' expression           (* objects sharing the object's parent *)
+    |   IDENTIFIER 'from' expression           (* the object and its later siblings *)
+    |   IDENTIFIER 'in' expression             (* children of object - Inform 5 style *)
+    |   IDENTIFIER condition-expression        (* filter expression *)
+</code></pre>
+<p>The <code>near</code> form iterates over the objects that share a parent with the given
+object - that is, the children of the object's parent (the object itself and its
+siblings). The <code>from</code> form starts at the given object and iterates through it
+and its later siblings. The <code>in</code> form iterates over the direct children of the
+given object (an Inform 5 style retained for compatibility, as it runs through
+the children in a different order from the equivalent <code>objectloop (x in obj)</code>
+filter form).</p>
+<p>When only an identifier is given (no keyword), the loop iterates over all
+objects from 1 to the highest object number, optionally filtered by the
+condition expression.</p>
+<h3 id="sec-J-8-10">§J.8.10 Print Statement<a class="heading-anchor" href="#sec-J-8-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>print-statement
+    ::= 'print' print-list ";"
+
+print-ret-statement
+    ::= 'print_ret' print-list ";"
+
+string-print-statement
+    ::= STRING ";"
+    (* Equivalent to: print_ret STRING; *)
+
+print-list
+    ::= print-item { "," print-item }
+
+print-item
+    ::= STRING
+    |   expression                         (* prints as signed number *)
+    |   "(" print-format ")" expression
+    |   "(" IDENTIFIER ")" expression      (* custom print routine *)
+
+print-format
+    ::= 'char'                             (* print single character *)
+    |   'address'                          (* print string at byte address *)
+    |   'string'                           (* print string at packed address *)
+    |   'a'                                (* print with indefinite article *)
+    |   'an'                               (* synonym for 'a' *)
+    |   'the'                              (* print with definite article *)
+    |   'The'                              (* capitalized definite article *)
+    |   'A'                                (* capitalized indefinite article *)
+    |   'name'                             (* print object short name *)
+    |   'number'                           (* print number in words *)
+    |   'property'                         (* print property name *)
+    |   'object'                           (* low-level object name *)
+</code></pre>
+<p><code>print_ret</code> additionally prints a newline and returns <code>true</code>.</p>
+<p>A bare double-quoted string as a statement is equivalent to
+<code>print_ret &quot;string&quot;;</code>.</p>
+<h3 id="sec-J-8-11">§J.8.11 Return Statements<a class="heading-anchor" href="#sec-J-8-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>return-statement
+    ::= 'return' [ expression ] ";"
+    (* Without expression, returns true *)
+
+rtrue-statement
+    ::= 'rtrue' ";"
+
+rfalse-statement
+    ::= 'rfalse' ";"
+</code></pre>
+<h3 id="sec-J-8-12">§J.8.12 Break and Continue<a class="heading-anchor" href="#sec-J-8-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>break-statement
+    ::= 'break' ";"
+
+continue-statement
+    ::= 'continue' ";"
+</code></pre>
+<h3 id="sec-J-8-13">§J.8.13 Jump and Labels<a class="heading-anchor" href="#sec-J-8-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>jump-statement
+    ::= 'jump' IDENTIFIER ";"
+
+label-definition
+    ::= "." IDENTIFIER ";"
+</code></pre>
+<p>Labels are prefixed with <code>.</code> and terminated with <code>;</code>.</p>
+<h3 id="sec-J-8-14">§J.8.14 Give Statement<a class="heading-anchor" href="#sec-J-8-14" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>give-statement
+    ::= 'give' expression give-list ";"
+
+give-list
+    ::= give-item { give-item }
+
+give-item
+    ::= [ "~" ] expression
+</code></pre>
+<p>The <code>~</code> prefix clears the attribute rather than setting it.</p>
+<h3 id="sec-J-8-15">§J.8.15 Move and Remove Statements<a class="heading-anchor" href="#sec-J-8-15" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>move-statement
+    ::= 'move' expression 'to' expression ";"
+
+remove-statement
+    ::= 'remove' expression ";"
+</code></pre>
+<h3 id="sec-J-8-16">§J.8.16 Read Statement<a class="heading-anchor" href="#sec-J-8-16" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>read-statement
+    ::= 'read' expression expression [ expression ] ";"
+</code></pre>
+<p>Arguments are: text buffer, parse table, and optional status-line routine
+(Z-machine version 4+ only). In Z-machine version 5+, the <code>aread</code> opcode is
+used; in version 3-4, <code>sread</code> is used.</p>
+<h3 id="sec-J-8-17">§J.8.17 Box Statement<a class="heading-anchor" href="#sec-J-8-17" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>box-statement
+    ::= 'box' STRING { STRING } ";"
+</code></pre>
+<p>Displays a centred box of text (uses the <code>Box__Routine</code> veneer). Available on
+both the Z-machine and Glulx.</p>
+<h3 id="sec-J-8-18">§J.8.18 Font and Style Statements<a class="heading-anchor" href="#sec-J-8-18" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>font-statement
+    ::= 'font' ( 'on' | 'off' ) ";"
+
+style-statement
+    ::= 'style' style-keyword ";"
+
+style-keyword
+    ::= 'roman' | 'bold' | 'reverse' | 'underline' | 'fixed'
+</code></pre>
+<p><code>font off</code> enables fixed-pitch; <code>font on</code> restores proportional. The <code>style</code>
+statement requires Z-machine version 4 or later.</p>
+<h3 id="sec-J-8-19">§J.8.19 Other Statements<a class="heading-anchor" href="#sec-J-8-19" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>new-line-statement
+    ::= 'new_line' ";"
+
+spaces-statement
+    ::= 'spaces' expression ";"
+
+string-statement
+    ::= 'string' expression ( STRING | constant-expression ) ";"
+    (* Sets a dynamic string table entry: first argument is the
+       table index, second is the replacement text or a string
+       address *)
+
+inversion-statement
+    ::= 'inversion' ";"
+    (* Prints the compiler version *)
+
+quit-statement
+    ::= 'quit' ";"
+
+save-statement
+    ::= 'save' LABEL ";"           (* Z-machine only *)
+
+restore-statement
+    ::= 'restore' LABEL ";"        (* Z-machine only *)
+</code></pre>
+<p>The label in <code>save</code>/<code>restore</code> is the target to branch to on success. These
+statements are Z-machine only; in Glulx, save and restore are handled through
+the <code>@save</code> and <code>@restore</code> assembly instructions or through library routines.</p>
+<h3 id="sec-J-8-20">§J.8.20 Assembly Statement<a class="heading-anchor" href="#sec-J-8-20" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>assembly-statement
+    ::= "@" opcode-name { assembly-operand } [ "-&gt;" store-operand ]
+        [ "?" [ "~" ] branch-label ] ";"
+
+assembly-operand
+    ::= expression
+
+store-operand
+    ::= IDENTIFIER | 'sp'
+
+branch-label
+    ::= IDENTIFIER | 'rtrue' | 'rfalse'
+</code></pre>
+<p>The <code>@</code> prefix invokes a Z-machine or Glulx instruction directly. The <code>-&gt;</code>
+before a store operand indicates where to store the result. The <code>?</code> indicates a
+branch; <code>?~</code> branches on the opposite condition.</p>
+<p>In Glulx, the <code>sp</code> keyword denotes the stack pointer as a store or load target.</p>
+<h2 id="sec-J-9">§J.9 Expression Contexts<a class="heading-anchor" href="#sec-J-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler parses expressions differently depending on context, affecting
+which operators and forms are permitted.</p>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Description</th>
+<th>Restrictions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VOID</td>
+<td>Statement expression</td>
+<td>Comma allowed; value discarded</td>
+</tr>
+<tr>
+<td>CONDITION</td>
+<td>Boolean test</td>
+<td>Result used as branch condition</td>
+</tr>
+<tr>
+<td>CONSTANT</td>
+<td>Compile-time</td>
+<td>Must evaluate to constant</td>
+</tr>
+<tr>
+<td>QUANTITY</td>
+<td>Value expression</td>
+<td>Standard expression</td>
+</tr>
+<tr>
+<td>ACTION_Q</td>
+<td>Action name</td>
+<td>Restricted to action values</td>
+</tr>
+<tr>
+<td>ASSEMBLY</td>
+<td>Assembly operand</td>
+<td>No <code>-&gt;</code> operator</td>
+</tr>
+<tr>
+<td>ARRAY</td>
+<td>Array initializer</td>
+<td>Values must be compile-time constants</td>
+</tr>
+<tr>
+<td>FORINIT</td>
+<td>For-loop init</td>
+<td>No <code>::</code> operator</td>
+</tr>
+<tr>
+<td>RETURN_Q</td>
+<td>Return value</td>
+<td>Bare property names allowed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-J-10">§J.10 Lexer Disambiguation Rules<a class="heading-anchor" href="#sec-J-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The lexer applies several context-dependent disambiguation rules when
+tokenizing.</p>
+<h3 id="sec-J-10-1">§J.10.1 Unary Minus vs. Binary Minus<a class="heading-anchor" href="#sec-J-10-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-</code> token is treated as unary minus (UNARY_MINUS) when preceded by:</p>
+<ul>
+<li>An operator</li>
+<li>An open parenthesis <code>(</code></li>
+<li>The start of an expression</li>
+</ul>
+<p>Otherwise, it is binary minus (subtraction).</p>
+<h3 id="sec-J-10-2">§J.10.2 Pre-increment vs. Post-increment<a class="heading-anchor" href="#sec-J-10-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>++</code> token is treated as post-increment (POST_INC) when preceded by:</p>
+<ul>
+<li>A variable</li>
+<li>A close parenthesis <code>)</code></li>
+<li>A number</li>
+</ul>
+<p>Otherwise, it is pre-increment. The same rule applies to <code>--</code>.</p>
+<h3 id="sec-J-10-3">§J.10.3 Comma as Operator vs. Separator<a class="heading-anchor" href="#sec-J-10-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>,</code> token terminates the expression only when both:</p>
+<ul>
+<li>The bracket nesting level is 0, <em>and</em></li>
+<li>The expression context does not allow commas - that is, any context other than
+VOID_CONTEXT or FORINIT_CONTEXT (a <code>for</code>-loop initializer is rewritten to
+VOID_CONTEXT before this test, so both keep the comma as the operator)</li>
+</ul>
+<p>Otherwise it is the comma operator. In particular, a comma nested inside
+brackets (nesting level greater than 0) is always the comma operator, regardless
+of context - so in <code>x = (a, b)</code> the inner comma is the operator - and in
+VOID_CONTEXT or FORINIT_CONTEXT it is the operator even at bracket level 0.</p>
+<h3 id="sec-J-10-4">§J.10.4 Arrow as Operator vs. Separator<a class="heading-anchor" href="#sec-J-10-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-&gt;</code> token is treated as the byte-array operator only when:</p>
+<ul>
+<li>The expression context allows arrows (not ASSEMBLY_CONTEXT)</li>
+</ul>
+<p>In assembly context, <code>-&gt;</code> is a store separator.</p>
+<h2 id="sec-J-11">§J.11 Array Type Summary<a class="heading-anchor" href="#sec-J-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Keyword</th>
+<th>Entry Size</th>
+<th>Length Prefix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Byte array</td>
+<td><code>-&gt;</code></td>
+<td>1 byte</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Word array</td>
+<td><code>--&gt;</code></td>
+<td>2 bytes (Z) / 4 bytes (G)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>String array</td>
+<td><code>string</code></td>
+<td>1 byte</td>
+<td>1 byte at index 0</td>
+</tr>
+<tr>
+<td>Table array</td>
+<td><code>table</code></td>
+<td>2 bytes (Z) / 4 bytes (G)</td>
+<td>1 entry at index 0</td>
+</tr>
+<tr>
+<td>Buffer array</td>
+<td><code>buffer</code></td>
+<td>1 byte</td>
+<td>1 word at byte offset 0</td>
+</tr>
+</tbody>
+</table>
+<p><code>static</code> arrays are placed in read-only memory.</p>
+<h2 id="sec-J-12">§J.12 Grammar Version Differences<a class="heading-anchor" href="#sec-J-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler supports three grammar table encodings, selected by the
+<code>Grammar__Version</code> constant:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Availability</th>
+<th>Max Tokens/Line</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Z-code only</td>
+<td>6</td>
+<td>Legacy format; 3 bytes/token</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Z-code and Glulx</td>
+<td>no fixed limit</td>
+<td>Default; 3 bytes/token (Z), 5 bytes/token (Glulx)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Z-code only</td>
+<td>31</td>
+<td>Compact; 2 bytes/token</td>
+</tr>
+</tbody>
+</table>
+<p>Grammar version 1 does not support the <code>topic</code> token type or the
+per-grammar-line <code>reverse</code> keyword. (Per-action <code>meta</code> is independent of grammar
+version - it is gated by <code>$GRAMMAR_META_FLAG</code>.) Grammar version 3 is a compact
+encoding where the token count is embedded in the action word, eliminating the
+terminator byte.</p>
+<h2 id="sec-J-13">§J.13 Complete Token Type Summary<a class="heading-anchor" href="#sec-J-13" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>SYMBOL_TT</td>
+<td>Identifier (variable, routine, object, class, etc.)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>NUMBER_TT</td>
+<td>Numeric literal</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DQ_TT</td>
+<td>Double-quoted string literal</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SQ_TT</td>
+<td>Single-quoted character/dictionary word</td>
+</tr>
+<tr>
+<td>4</td>
+<td>UQ_TT</td>
+<td>Unquoted text (identifiers when symbol table is disabled)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>SEP_TT</td>
+<td>Separator or operator token</td>
+</tr>
+<tr>
+<td>6</td>
+<td>EOF_TT</td>
+<td>End of file</td>
+</tr>
+<tr>
+<td>100</td>
+<td>STATEMENT_TT</td>
+<td>Statement keyword</td>
+</tr>
+<tr>
+<td>101</td>
+<td>SEGMENT_MARKER_TT</td>
+<td>Object body segment marker (<code>with</code>/<code>has</code>/<code>class</code>/<code>private</code>)</td>
+</tr>
+<tr>
+<td>102</td>
+<td>DIRECTIVE_TT</td>
+<td>Compiler directive keyword</td>
+</tr>
+<tr>
+<td>103</td>
+<td>CND_TT</td>
+<td>Condition keyword (<code>has</code>/<code>in</code>/<code>or</code>/etc.)</td>
+</tr>
+<tr>
+<td>105</td>
+<td>SYSFUN_TT</td>
+<td>System function keyword</td>
+</tr>
+<tr>
+<td>106</td>
+<td>LOCAL_VARIABLE_TT</td>
+<td>Local variable name</td>
+</tr>
+<tr>
+<td>107</td>
+<td>OPCODE_NAME_TT</td>
+<td>Assembly opcode name</td>
+</tr>
+<tr>
+<td>108</td>
+<td>MISC_KEYWORD_TT</td>
+<td>Miscellaneous keyword (print formats, etc.)</td>
+</tr>
+<tr>
+<td>109</td>
+<td>DIR_KEYWORD_TT</td>
+<td>Directive sub-keyword</td>
+</tr>
+<tr>
+<td>110</td>
+<td>TRACE_KEYWORD_TT</td>
+<td>Trace option keyword</td>
+</tr>
+<tr>
+<td>111</td>
+<td>SYSTEM_CONSTANT_TT</td>
+<td>System constant (<code>#name</code>)</td>
+</tr>
+<tr>
+<td>112</td>
+<td>OPCODE_MACRO_TT</td>
+<td>Pseudo-opcode macro (Glulx: <code>pull</code>/<code>push</code>/<code>dload</code>/<code>dstore</code>)</td>
+</tr>
+<tr>
+<td>200</td>
+<td>OP_TT</td>
+<td>Operator (internal expression tree)</td>
+</tr>
+<tr>
+<td>201</td>
+<td>ENDEXP_TT</td>
+<td>End of expression (internal)</td>
+</tr>
+<tr>
+<td>202</td>
+<td>SUBOPEN_TT</td>
+<td>Subexpression open <code>(</code> (internal)</td>
+</tr>
+<tr>
+<td>203</td>
+<td>SUBCLOSE_TT</td>
+<td>Subexpression close <code>)</code> (internal)</td>
+</tr>
+<tr>
+<td>204</td>
+<td>LARGE_NUMBER_TT</td>
+<td>Large constant (internal)</td>
+</tr>
+<tr>
+<td>205</td>
+<td>SMALL_NUMBER_TT</td>
+<td>Small constant 0-255 (internal)</td>
+</tr>
+<tr>
+<td>206</td>
+<td>VARIABLE_TT</td>
+<td>Variable reference (internal)</td>
+</tr>
+<tr>
+<td>207</td>
+<td>DICTWORD_TT</td>
+<td>Dictionary word value (internal)</td>
+</tr>
+<tr>
+<td>208</td>
+<td>ACTION_TT</td>
+<td>Action number (internal)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-J-14">§J.14 Symbol Types<a class="heading-anchor" href="#sec-J-14" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROUTINE_T</td>
+<td>Stand-alone or embedded routine</td>
+</tr>
+<tr>
+<td>LABEL_T</td>
+<td>Jump label within a routine</td>
+</tr>
+<tr>
+<td>CONSTANT_T</td>
+<td>Named constant</td>
+</tr>
+<tr>
+<td>GLOBAL_VARIABLE_T</td>
+<td>Global variable</td>
+</tr>
+<tr>
+<td>ARRAY_T</td>
+<td>Dynamic array</td>
+</tr>
+<tr>
+<td>STATIC_ARRAY_T</td>
+<td>Static (ROM) array</td>
+</tr>
+<tr>
+<td>OBJECT_T</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>CLASS_T</td>
+<td>Class</td>
+</tr>
+<tr>
+<td>ATTRIBUTE_T</td>
+<td>Attribute</td>
+</tr>
+<tr>
+<td>PROPERTY_T</td>
+<td>Common property</td>
+</tr>
+<tr>
+<td>INDIVIDUAL_PROPERTY_T</td>
+<td>Individual property</td>
+</tr>
+<tr>
+<td>FAKE_ACTION_T</td>
+<td>Fake action</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-J-15">§J.15 Collected Syntax Diagrams<a class="heading-anchor" href="#sec-J-15" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section collects the major syntactic forms for quick reference.</p>
+<h3 id="appendix-j--routine">Routine<a class="heading-anchor" href="#appendix-j--routine" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">[ Name * arg1 arg2 ... argN ;
+    ... statements ...
+]  ;
+</code></pre>
+<h3 id="appendix-j--object">Object<a class="heading-anchor" href="#appendix-j--object" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  [-&gt;]  name  <span class="tok-str">"short name"</span>  parent
+    <span class="tok-keyword">with</span>  prop1 val1,
+          prop2 [ locals ; ... ],
+    <span class="tok-keyword">has</span>   attr1 attr2 ~attr3,
+    <span class="tok-keyword">class</span> SuperClass
+;
+</code></pre>
+<h3 id="appendix-j--class">Class<a class="heading-anchor" href="#appendix-j--class" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span>  ClassName(N)
+    <span class="tok-keyword">with</span>  prop1 val1,
+    <span class="tok-keyword">has</span>   attr1
+;
+</code></pre>
+<h3 id="appendix-j--array">Array<a class="heading-anchor" href="#appendix-j--array" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span>  name  --&gt;  <span class="tok-num">100</span>;              <span class="tok-comment">! 100 zero-filled words</span>
+<span class="tok-directive">Array</span>  name  -&gt;   <span class="tok-num">10</span> <span class="tok-num">20</span> <span class="tok-num">30</span>;         <span class="tok-comment">! 3 bytes: 10, 20, 30</span>
+<span class="tok-directive">Array</span>  name  table  [ <span class="tok-num">1</span>; <span class="tok-num">2</span>; <span class="tok-num">3</span> ];    <span class="tok-comment">! table with length prefix</span>
+<span class="tok-directive">Array</span>  name  <span class="tok-keyword">string</span> <span class="tok-str">"Hello"</span>;        <span class="tok-comment">! string array with length prefix</span>
+<span class="tok-directive">Array</span>  name  buffer <span class="tok-num">80</span>;             <span class="tok-comment">! buffer with word-sized length prefix</span>
+<span class="tok-directive">Array</span>  name  static --&gt; <span class="tok-num">256</span>;        <span class="tok-comment">! static (ROM) word array</span>
+</code></pre>
+<h3 id="appendix-j--verb">Verb<a class="heading-anchor" href="#appendix-j--verb" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span>  meta  <span class="tok-str">"save"</span> <span class="tok-str">"store"</span>
+    * <span class="tok-str">"game"</span>                    -&gt; Save
+    * <span class="tok-str">"transcript"</span>              -&gt; ScriptOn
+;
+</code></pre>
+<h3 id="appendix-j--extend">Extend<a class="heading-anchor" href="#appendix-j--extend" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span>  only  <span class="tok-str">"take"</span> <span class="tok-str">"get"</span>  replace
+    * multi                     -&gt; Take
+    * <span class="tok-dict">'off'</span> noun                -&gt; Disrobe
+;
+</code></pre>
+<h3 id="appendix-j--conditional-compilation">Conditional Compilation<a class="heading-anchor" href="#appendix-j--conditional-compilation" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span>  DEBUG;
+    ...
+<span class="tok-meta">#Ifnot</span>;
+    ...
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<h3 id="appendix-j--action-statements">Action Statements<a class="heading-anchor" href="#appendix-j--action-statements" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">&lt;Take lamp&gt;;                    <span class="tok-comment">! Call Take action on lamp</span>
+&lt;&lt;Drop sword&gt;&gt;;                 <span class="tok-comment">! Call Drop on sword, then return true</span>
+&lt;PutOn ball table&gt;;             <span class="tok-comment">! Two-noun action</span>
+&lt;Take ball, thief&gt;;             <span class="tok-comment">! Action with actor</span>
+</code></pre>
+<h3 id="appendix-j--for-loop">For Loop<a class="heading-anchor" href="#appendix-j--for-loop" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : i &lt; <span class="tok-num">10</span> : i++)  { ... }
+</code></pre>
+<h3 id="appendix-j--objectloop">Objectloop<a class="heading-anchor" href="#appendix-j--objectloop" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">objectloop</span> (x <span class="tok-keyword">in</span> location)  { ... }
+<span class="tok-keyword">objectloop</span> (x near player)  { ... }
+<span class="tok-keyword">objectloop</span> (x <span class="tok-keyword">has</span> edible)   { ... }
+<span class="tok-keyword">objectloop</span> (x)              { ... }     <span class="tok-comment">! all objects</span>
+</code></pre>
+<h2 id="sec-J-16">§J.16 Differences from Other Language Grammars<a class="heading-anchor" href="#sec-J-16" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Several aspects of Inform 6's grammar differ from common programming languages
+in ways that may surprise programmers:</p>
+<ol>
+<li>
+<p><strong>Colon in <code>for</code> loops.</strong> The separator is <code>:</code> not <code>;</code>.</p>
+</li>
+<li>
+<p><strong><code>do ... until</code> (not <code>do ... while</code>).</strong> The loop repeats while the condition
+is false, the opposite of C.</p>
+</li>
+<li>
+<p><strong>Case-insensitive keywords and identifiers.</strong> <code>If</code>, <code>IF</code>, and <code>if</code> are all
+the same.</p>
+</li>
+<li>
+<p><strong>Context-sensitive keywords.</strong> <code>has</code>, <code>in</code>, <code>with</code>, <code>class</code>, <code>string</code>,
+<code>table</code>, etc., are only keywords in specific parsing contexts. You can use
+them as identifiers elsewhere.</p>
+</li>
+<li>
+<p><strong>The <code>or</code> operator.</strong> Unlike <code>||</code> (logical OR), <code>or</code> provides alternative
+values within a comparison: <code>if (x == 1 or 2 or 3)</code>.</p>
+</li>
+<li>
+<p><strong>Property syntax in expressions.</strong> The <code>.</code>, <code>..</code>, <code>.&amp;</code>, <code>.#</code>, <code>..&amp;</code>, <code>..#</code>
+operators for property access have distinct semantics and precedence levels -
+<code>.</code> and <code>..</code> are at level 12 while <code>.&amp;</code>, <code>.#</code>, <code>..&amp;</code>, <code>..#</code> are at level 10.</p>
+</li>
+<li>
+<p><strong>No <code>else if</code> keyword.</strong> Chained conditionals are written as
+<code>if ... else if ...</code> (two separate keywords), not a single <code>elseif</code>.</p>
+</li>
+<li>
+<p><strong>Routine brackets.</strong> Routines are delimited by <code>[</code> and <code>]</code>, not <code>{</code> and <code>}</code>.
+Use braces only for compound statements within routine bodies.</p>
+</li>
+<li>
+<p><strong>Action statements.</strong> The <code>&lt;Action&gt;</code> and <code>&lt;&lt;Action&gt;&gt;</code> forms are unique
+statement types with their own syntax.</p>
+</li>
+<li>
+<p><strong>The <code>give</code> statement.</strong> Attribute manipulation uses its own statement form
+rather than assignment operators.</p>
+</li>
+</ol>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="appendix-i.html"><span class="pn-dir">Previous</span><span class="pn-title">Appendix I: ASCII, ZSCII, and Unicode Tables</span></a><span class="pn pn-empty"></span></nav>
+</main>
+</div>
+</body>
+</html>

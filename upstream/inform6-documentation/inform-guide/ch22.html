@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch22">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 22: Timers, Daemons, and Scheduling - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html" class="active" aria-current="page">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-22">Chapter 22: Timers, Daemons, and Scheduling</h1>
+<p>The standard library provides three complementary mechanisms for executing code
+at regular intervals or after a delay: <strong>daemons</strong>, which run every turn until
+stopped; <strong>timers</strong>, which count down a specified number of turns and then fire;
+and the <strong><code>each_turn</code> property</strong>, which runs every turn for objects currently in
+scope. All three are processed during the end-of-turn sequence described in <a href="ch16.html#sec-16" class="xref">§16</a>,
+after the player's action has been resolved. This chapter provides a complete
+reference for all three mechanisms, including the underlying data structures,
+the turn-end execution order, and the real-time clock used for time-of-day
+games.</p>
+<h2 id="sec-22-1">22.1 Overview of Scheduled Events<a class="heading-anchor" href="#sec-22-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Interactive fiction proceeds in discrete turns. After each player command is
+parsed and executed, the library runs a sequence of end-of-turn tasks. Three of
+those tasks invoke author-supplied code:</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Property</th>
+<th>Activation</th>
+<th>Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daemon</td>
+<td><code>daemon</code></td>
+<td><code>StartDaemon(obj)</code></td>
+<td>Until <code>StopDaemon(obj)</code></td>
+</tr>
+<tr>
+<td>Timer</td>
+<td><code>time_out</code></td>
+<td><code>StartTimer(obj, n)</code></td>
+<td>Fires once after <em>n</em> turns</td>
+</tr>
+<tr>
+<td>Each-turn</td>
+<td><code>each_turn</code></td>
+<td>Automatic (in scope)</td>
+<td>Every turn while in scope</td>
+</tr>
+</tbody>
+</table>
+<p>Daemons and timers share a common activation pool, and four library routines
+manage them. The <code>each_turn</code> property, by contrast, requires no explicit
+activation - it runs automatically for every object currently in scope.</p>
+<h2 id="sec-22-2">22.2 The Timer/Daemon Pool<a class="heading-anchor" href="#sec-22-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-22-2-1">22.2.1 <code>the_timers</code> Array<a class="heading-anchor" href="#sec-22-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Daemons and timers are tracked in a single word array called <code>the_timers</code>,
+declared in <code>parser.h</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifndef</span> MAX_TIMERS;
+<span class="tok-directive">Constant</span> MAX_TIMERS  <span class="tok-num">32</span>;
+<span class="tok-meta">#Endif</span>;
+<span class="tok-directive">Array</span>  the_timers  --&gt; MAX_TIMERS;
+</code></pre>
+<p>Each slot in <code>the_timers</code> holds either <code>0</code> (empty), an object reference (for a
+timer), or an object reference with the high bit set (for a daemon). The global
+variable <code>active_timers</code> records the high-water mark - the number of slots that
+have been used, which determines how far the library scans when processing the
+array.</p>
+<p>The maximum number of concurrently active timers and daemons is <code>MAX_TIMERS</code>,
+which defaults to 32. A game that needs more can define a larger value before
+including the library:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> MAX_TIMERS <span class="tok-num">64</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+</code></pre>
+<p>If a <code>StartDaemon</code> or <code>StartTimer</code> call would exceed the pool size, the library
+raises runtime error 4, whose message begins &quot;Too many timers/daemons are active
+simultaneously.&quot;</p>
+<h3 id="sec-22-2-2">22.2.2 The <code>WORD_HIGHBIT</code> Constant<a class="heading-anchor" href="#sec-22-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The pool distinguishes daemons and timers with a single bit. For each daemon
+entry, the library stores <code>WORD_HIGHBIT + obj</code> rather than <code>obj</code> alone. The
+constant is platform-specific:</p>
+<p><strong>[Z-machine]</strong> <code>WORD_HIGHBIT</code> is <code>$8000</code> (bit 15 of a 16-bit word).</p>
+<p><strong>[Glulx]</strong> <code>WORD_HIGHBIT</code> is <code>$80000000</code> (bit 31 of a 32-bit word).</p>
+<p>The library tests <code>the_timers--&gt;i &amp; WORD_HIGHBIT</code> (a bitwise AND) to distinguish
+daemon entries from timer entries, and recovers the object with
+<code>the_timers--&gt;i &amp; ~WORD_HIGHBIT</code> (masking off the high bit).</p>
+<h2 id="sec-22-3">22.3 Daemons<a class="heading-anchor" href="#sec-22-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A <strong>daemon</strong> is a background process attached to an object. Once started, the
+object's <code>daemon</code> property routine is called every turn until the daemon is
+explicitly stopped. Daemons are useful for continuous processes: a ticking
+clock, a wandering NPC, a slowly filling room, or any event that recurs
+indefinitely.</p>
+<h3 id="sec-22-3-1">22.3.1 The <code>daemon</code> Property<a class="heading-anchor" href="#sec-22-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object that will use a daemon must provide a <code>daemon</code> property containing a
+routine:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  old_clock <span class="tok-str">"grandfather clock"</span> hallway
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'grandfather'</span> <span class="tok-dict">'clock'</span> <span class="tok-dict">'old'</span>,
+        description <span class="tok-str">"A tall grandfather clock with a swinging pendulum."</span>,
+        daemon [;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">in</span> location)
+                <span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">^</span>The grandfather clock ticks solemnly.<span class="tok-esc">^</span>"</span>;
+        ];
+</code></pre>
+<p>The <code>daemon</code> property is declared in <code>linklpa.h</code> as a common property. Its
+default value is <code>0</code> (no daemon). The property routine receives no arguments,
+and its return value is ignored.</p>
+<h3 id="sec-22-3-2">22.3.2 <code>StartDaemon(obj)</code><a class="heading-anchor" href="#sec-22-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Activates the daemon for <code>obj</code>. The object is added to the <code>the_timers</code> pool
+with the <code>WORD_HIGHBIT</code> flag set. If the daemon is already running, the call
+returns <code>false</code> and does nothing.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ StartDaemon obj i;
+    <span class="tok-keyword">for</span> (i=<span class="tok-num">0</span> : i&lt;active_timers : i++)
+        <span class="tok-keyword">if</span> (the_timers--&gt;i == WORD_HIGHBIT + obj) <span class="tok-keyword">rfalse</span>;
+    <span class="tok-keyword">for</span> (i=<span class="tok-num">0</span> : i&lt;active_timers : i++)
+        <span class="tok-keyword">if</span> (the_timers--&gt;i == <span class="tok-num">0</span>) <span class="tok-keyword">jump</span> FoundTSlot3;
+    i = active_timers++;
+    <span class="tok-keyword">if</span> (i &gt;= MAX_TIMERS) RunTimeError(<span class="tok-num">4</span>);
+  .FoundTSlot3;
+    the_timers--&gt;i = WORD_HIGHBIT + obj;
+];
+</code></pre>
+<p>The routine first scans for a duplicate entry. If none is found, it searches for
+an empty slot (a <code>0</code> entry). If no empty slot exists, it extends the high-water
+mark. If that would exceed <code>MAX_TIMERS</code>, runtime error 4 is raised - but note
+that <code>StartDaemon</code> does <strong>not</strong> <code>return</code> after the error: execution falls
+through and still writes the slot. This differs from <code>StartTimer</code>, which does
+<code>{ RunTimeError(4); return; }</code> and aborts on overflow.</p>
+<p>Usage:</p>
+<pre data-lang="inform6"><code class="language-inform6">StartDaemon(old_clock);
+</code></pre>
+<h3 id="sec-22-3-3">22.3.3 <code>StopDaemon(obj)</code><a class="heading-anchor" href="#sec-22-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Deactivates the daemon for <code>obj</code> by clearing its slot in the <code>the_timers</code> array.
+If the daemon is not currently running, the call returns <code>false</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ StopDaemon obj i;
+    <span class="tok-keyword">for</span> (i=<span class="tok-num">0</span> : i&lt;active_timers : i++)
+        <span class="tok-keyword">if</span> (the_timers--&gt;i == WORD_HIGHBIT + obj) <span class="tok-keyword">jump</span> FoundTSlot4;
+    <span class="tok-keyword">rfalse</span>;
+  .FoundTSlot4;
+    the_timers--&gt;i = <span class="tok-num">0</span>;
+];
+</code></pre>
+<p>Usage:</p>
+<pre data-lang="inform6"><code class="language-inform6">StopDaemon(old_clock);
+</code></pre>
+<h3 id="sec-22-3-4">22.3.4 Daemon Example<a class="heading-anchor" href="#sec-22-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A wandering NPC that moves to a random adjacent room each turn:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  guard <span class="tok-str">"palace guard"</span> throne_room
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'palace'</span> <span class="tok-dict">'guard'</span>,
+        description <span class="tok-str">"A stern-looking guard in ceremonial armor."</span>,
+        daemon [ dest;
+            dest = random(parent(<span class="tok-literal">self</span>).n_to, parent(<span class="tok-literal">self</span>).s_to,
+                          parent(<span class="tok-literal">self</span>).e_to, parent(<span class="tok-literal">self</span>).w_to);
+            <span class="tok-keyword">while</span> (dest == <span class="tok-num">0</span> <span class="tok-keyword">or</span> <span class="tok-literal">nothing</span>)
+                dest = random(parent(<span class="tok-literal">self</span>).n_to, parent(<span class="tok-literal">self</span>).s_to,
+                              parent(<span class="tok-literal">self</span>).e_to, parent(<span class="tok-literal">self</span>).w_to);
+            <span class="tok-keyword">move</span> <span class="tok-literal">self</span> <span class="tok-keyword">to</span> dest;
+            <span class="tok-keyword">if</span> (dest == location)
+                <span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">^</span>The palace guard marches in.<span class="tok-esc">^</span>"</span>;
+            <span class="tok-keyword">if</span> (parent(<span class="tok-literal">self</span>) == location &amp;&amp; dest ~= location)
+                <span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">^</span>The palace guard marches away.<span class="tok-esc">^</span>"</span>;
+        ],
+  <span class="tok-keyword">has</span>   animate;
+
+<span class="tok-comment">! In Initialise():</span>
+[ Initialise;
+    location = throne_room;
+    StartDaemon(guard);
+];
+</code></pre>
+<h2 id="sec-22-4">22.4 Timers<a class="heading-anchor" href="#sec-22-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A <strong>timer</strong> is a countdown attached to an object. When started, the object's
+<code>time_left</code> property is set to a count. Each turn, the library decrements
+<code>time_left</code> by one. When it reaches zero, the object's <code>time_out</code> property
+routine is called, and the timer is automatically removed from the pool.</p>
+<h3 id="sec-22-4-1">22.4.1 Timer Properties<a class="heading-anchor" href="#sec-22-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Two properties govern timers:</p>
+<ul>
+<li>
+<p><strong><code>time_left</code></strong> - a numeric property that holds the number of turns remaining.
+The library decrements it each turn. The object <em>must</em> provide this property
+(the library checks with <code>.&amp;time_left</code>); if it does not, runtime error 5 is
+raised.</p>
+</li>
+<li>
+<p><strong><code>time_out</code></strong> - a property routine (declared as additive) that is called when
+<code>time_left</code> reaches zero. This is the timer's &quot;fire&quot; event.</p>
+</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  bomb <span class="tok-str">"ticking bomb"</span> cellar
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'ticking'</span> <span class="tok-dict">'bomb'</span>,
+        description [;
+            <span class="tok-keyword">print</span> <span class="tok-str">"A bomb with a fuse. "</span>;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span>.time_left &gt; <span class="tok-num">0</span>)
+                <span class="tok-keyword">print</span> <span class="tok-str">"It will go off in "</span>, <span class="tok-literal">self</span>.time_left, <span class="tok-str">" turns.<span class="tok-esc">^</span>"</span>;
+            <span class="tok-keyword">else</span>
+                <span class="tok-str">"It looks inert."</span>;
+        ],
+        time_left <span class="tok-num">0</span>,
+        time_out [;
+            deadflag = <span class="tok-num">1</span>;
+            <span class="tok-str">"<span class="tok-esc">^</span>The bomb explodes with a deafening roar!"</span>;
+        ];
+</code></pre>
+<h3 id="sec-22-4-2">22.4.2 <code>StartTimer(obj, turns)</code><a class="heading-anchor" href="#sec-22-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Activates a timer on <code>obj</code>, setting its <code>time_left</code> property to <code>turns</code>. The
+object is added to the <code>the_timers</code> pool. If the timer is already running, the
+call returns <code>false</code> and does nothing.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ StartTimer obj timer i;
+    <span class="tok-keyword">for</span> (i=<span class="tok-num">0</span> : i&lt;active_timers : i++)
+        <span class="tok-keyword">if</span> (the_timers--&gt;i == obj) <span class="tok-keyword">rfalse</span>;
+    <span class="tok-keyword">for</span> (i=<span class="tok-num">0</span> : i&lt;active_timers : i++)
+        <span class="tok-keyword">if</span> (the_timers--&gt;i == <span class="tok-num">0</span>) <span class="tok-keyword">jump</span> FoundTSlot;
+    i = active_timers++;
+    <span class="tok-keyword">if</span> (i &gt;= MAX_TIMERS) { RunTimeError(<span class="tok-num">4</span>); <span class="tok-keyword">return</span>; }
+  .FoundTSlot;
+    <span class="tok-keyword">if</span> (obj.&amp;time_left == <span class="tok-num">0</span>) { RunTimeError(<span class="tok-num">5</span>, obj, time_left); <span class="tok-keyword">return</span>; }
+    the_timers--&gt;i = obj; obj.time_left = timer;
+];
+</code></pre>
+<p>The routine validates that <code>obj</code> provides a <code>time_left</code> property by checking
+<code>obj.&amp;time_left</code>. If the object lacks this property, it raises runtime error 5
+and does not start the timer.</p>
+<p>Usage:</p>
+<pre data-lang="inform6"><code class="language-inform6">StartTimer(bomb, <span class="tok-num">10</span>);   <span class="tok-comment">! Bomb explodes in 10 turns</span>
+</code></pre>
+<h3 id="sec-22-4-3">22.4.3 <code>StopTimer(obj)</code><a class="heading-anchor" href="#sec-22-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Deactivates the timer for <code>obj</code>, clears its slot in <code>the_timers</code>, and resets
+<code>time_left</code> to zero. If the timer is not running, the call returns <code>false</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ StopTimer obj i;
+    <span class="tok-keyword">for</span> (i=<span class="tok-num">0</span> : i&lt;active_timers : i++)
+        <span class="tok-keyword">if</span> (the_timers--&gt;i == obj) <span class="tok-keyword">jump</span> FoundTSlot2;
+    <span class="tok-keyword">rfalse</span>;
+  .FoundTSlot2;
+    <span class="tok-keyword">if</span> (obj.&amp;time_left == <span class="tok-num">0</span>) { RunTimeError(<span class="tok-num">5</span>, obj, time_left); <span class="tok-keyword">return</span>; }
+    the_timers--&gt;i = <span class="tok-num">0</span>; obj.time_left = <span class="tok-num">0</span>;
+];
+</code></pre>
+<p>Usage:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Player defuses the bomb:</span>
+before [;
+    Disarm:
+        <span class="tok-keyword">if</span> (noun == bomb &amp;&amp; bomb.time_left &gt; <span class="tok-num">0</span>) {
+            StopTimer(bomb);
+            <span class="tok-str">"You carefully cut the fuse. The bomb is disarmed."</span>;
+        }
+],
+</code></pre>
+<h3 id="sec-22-4-4">22.4.4 Restarting a Timer<a class="heading-anchor" href="#sec-22-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Because <code>StartTimer</code> returns <code>false</code> if the timer is already running, you can't
+restart a timer without stopping it first. To reset a running timer to a new
+countdown:</p>
+<pre data-lang="inform6"><code class="language-inform6">StopTimer(bomb);
+StartTimer(bomb, <span class="tok-num">5</span>);   <span class="tok-comment">! Reset to 5 turns</span>
+</code></pre>
+<p>Alternatively, you can directly modify the <code>time_left</code> property of a running
+timer without stopping and restarting it:</p>
+<pre data-lang="inform6"><code class="language-inform6">bomb.time_left = <span class="tok-num">5</span>;    <span class="tok-comment">! Reset countdown without removing from pool</span>
+</code></pre>
+<p>This works because the library decrements <code>time_left</code> each turn; it does not
+read the value from the pool.</p>
+<h3 id="sec-22-4-5">22.4.5 Timer Example<a class="heading-anchor" href="#sec-22-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A lantern with limited fuel:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  lantern <span class="tok-str">"brass lantern"</span> startroom
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'brass'</span> <span class="tok-dict">'lantern'</span> <span class="tok-dict">'lamp'</span>,
+        description <span class="tok-str">"A well-polished brass lantern."</span>,
+        time_left <span class="tok-num">0</span>,
+        time_out [;
+            <span class="tok-keyword">give</span> <span class="tok-literal">self</span> ~light;
+            <span class="tok-keyword">give</span> <span class="tok-literal">self</span> ~on;
+            StopDaemon(<span class="tok-literal">self</span>);
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">in</span> location || IndirectlyContains(player, <span class="tok-literal">self</span>))
+                <span class="tok-str">"<span class="tok-esc">^</span>Your lantern flickers and goes out!"</span>;
+        ],
+        before [;
+            SwitchOn:
+                StartTimer(<span class="tok-literal">self</span>, <span class="tok-num">200</span>);  <span class="tok-comment">! 200 turns of fuel</span>
+                <span class="tok-keyword">give</span> <span class="tok-literal">self</span> light;
+            SwitchOff:
+                StopTimer(<span class="tok-literal">self</span>);
+                <span class="tok-keyword">give</span> <span class="tok-literal">self</span> ~light;
+        ],
+  <span class="tok-keyword">has</span>   switchable;
+</code></pre>
+<h2 id="sec-22-5">22.5 The <code>each_turn</code> Property<a class="heading-anchor" href="#sec-22-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>each_turn</code> property provides a simpler form of per-turn processing that
+does not require explicit activation or deactivation. Every turn, the library
+calls the <code>each_turn</code> routine of every object currently in <strong>scope</strong> (see <a href="ch23.html#sec-23" class="xref">§23</a>
+for the full definition of scope). If the object is out of scope - for example,
+in a different room - its <code>each_turn</code> routine is not called.</p>
+<h3 id="sec-22-5-1">22.5.1 Declaration<a class="heading-anchor" href="#sec-22-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>each_turn</code> property is declared additive in <code>linklpa.h</code>, meaning that when
+a class defines <code>each_turn</code> and an instance also defines it, both routines run.
+The property can be either a routine or a string:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  dripping_tap <span class="tok-str">"dripping tap"</span> bathroom
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'dripping'</span> <span class="tok-dict">'tap'</span> <span class="tok-dict">'faucet'</span>,
+        each_turn [;
+            <span class="tok-keyword">if</span> (random(<span class="tok-num">3</span>) == <span class="tok-num">1</span>)
+                <span class="tok-str">"<span class="tok-esc">^</span>Drip... drip... drip..."</span>;
+        ];
+</code></pre>
+<p>If <code>each_turn</code> is a string, the string is printed (with a newline) each turn.</p>
+<h3 id="sec-22-5-2">22.5.2 Scope Dependency<a class="heading-anchor" href="#sec-22-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The crucial distinction between <code>each_turn</code> and daemons is scope dependency. A
+daemon runs every turn regardless of where the object is in the game world. An
+<code>each_turn</code> routine runs only when the object is in the player's scope -
+typically, when the object is in the same room as the player (or in a
+transparent or open container accessible from the player's location).</p>
+<p>This makes <code>each_turn</code> ideal for ambient effects: sounds, smells, and visual
+descriptions that should occur only when the player is present. Use daemons for
+processes that must continue regardless of the player's location.</p>
+<h3 id="sec-22-5-3">22.5.3 Execution Order<a class="heading-anchor" href="#sec-22-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>each_turn</code> routines are called by <code>RunEachTurnProperties()</code>, which uses the
+scope mechanism with <code>EACH_TURN_REASON</code> to iterate over all in-scope objects.
+The scope-scanning algorithm (see <a href="ch23.html#sec-23-1" class="xref">§23.1</a>) determines the order by traversing the
+object tree depth-first, starting from the player's location and the player's
+inventory. Within a single container, children are processed in the order of the
+object tree's sibling chain (from <code>child</code> following <code>sibling</code> links), not in
+object-number order (see <a href="ch23.html#sec-23-1-4" class="xref">§23.1.4</a>).</p>
+<h3 id="sec-22-5-4">22.5.4 <code>each_turn</code> on Rooms<a class="heading-anchor" href="#sec-22-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The player's current location (i.e., the room object) can also have an
+<code>each_turn</code> property. The library calls the location's <code>each_turn</code> routine each
+turn, just as it would for any other in-scope object. This provides a convenient
+way to implement per-room ambient effects:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  forest <span class="tok-str">"Dark Forest"</span>
+  <span class="tok-keyword">with</span>  description <span class="tok-str">"Tall pines block most of the light."</span>,
+        each_turn [;
+            <span class="tok-keyword">switch</span> (random(<span class="tok-num">4</span>)) {
+                <span class="tok-num">1</span>: <span class="tok-str">"<span class="tok-esc">^</span>An owl hoots in the distance."</span>;
+                <span class="tok-num">2</span>: <span class="tok-str">"<span class="tok-esc">^</span>A branch snaps somewhere nearby."</span>;
+                <span class="tok-num">3</span>: <span class="tok-str">"<span class="tok-esc">^</span>The wind whispers through the trees."</span>;
+            }
+        ],
+  <span class="tok-keyword">has</span>   light;
+</code></pre>
+<h2 id="sec-22-6">22.6 The End-of-Turn Sequence<a class="heading-anchor" href="#sec-22-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>After the player's action has been fully processed (including <code>before</code>, the
+action routine, and <code>after</code> - see <a href="ch18.html#sec-18" class="xref">§18</a>), the library executes the <strong>end-of-turn
+sequence</strong>. This is defined as a property of the <code>InformLibrary</code> object in
+<code>parser.h</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">end_turn_sequence [;
+    AdvanceWorldClock();        <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    RunTimersAndDaemons();      <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    RunEachTurnProperties();    <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">if</span> (TimePasses() == <span class="tok-num">0</span>)
+        LibraryExtensions.RunAll(ext_timepasses);
+                                <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    AdjustLight();              <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    NoteObjectAcquisitions();
+],
+</code></pre>
+<p>The six steps, in order:</p>
+<h3 id="sec-22-6-1">22.6.1 Step 1: <code>AdvanceWorldClock()</code><a class="heading-anchor" href="#sec-22-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Increments the turn counter and, for time-of-day games, advances the game clock
+(<code>the_time</code>) by the configured rate. See <a href="#sec-22-7" class="xref">§22.7</a> for details on the time-of-day
+system.</p>
+<h3 id="sec-22-6-2">22.6.2 Step 2: <code>RunTimersAndDaemons()</code><a class="heading-anchor" href="#sec-22-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Scans the <code>the_timers</code> array from slot 0 to <code>active_timers - 1</code>. For each
+non-zero entry:</p>
+<ul>
+<li>
+<p>If the entry has <code>WORD_HIGHBIT</code> set, it is a <strong>daemon</strong>. The library calls
+<code>RunRoutines(obj, daemon)</code>, which invokes the object's <code>daemon</code> property
+routine.</p>
+</li>
+<li>
+<p>Otherwise, it is a <strong>timer</strong>. The library checks <code>obj.time_left</code> <em>first</em>: if
+it is already zero, the timer fires - the library stops it (via <code>StopTimer</code>)
+and calls <code>RunRoutines(obj, time_out)</code>. Otherwise it decrements
+<code>obj.time_left</code> by one. (Note the order: the zero check precedes the
+decrement, so a timer whose <code>time_left</code> is already zero fires at the next
+check rather than being treated as inactive.)</p>
+</li>
+</ul>
+<p>If any daemon or timer sets <code>deadflag</code> to a non-zero value, the sequence aborts
+immediately and the death/victory sequence begins.</p>
+<p><strong>Processing order:</strong> Timers and daemons are processed in the order they appear
+in the <code>the_timers</code> array, which corresponds to the order in which they were
+started (subject to slot reuse when earlier slots are freed by stopping).</p>
+<h3 id="sec-22-6-3">22.6.3 Step 3: <code>RunEachTurnProperties()</code><a class="heading-anchor" href="#sec-22-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Calls the <code>each_turn</code> property of every object currently in scope, using the
+scope mechanism with <code>EACH_TURN_REASON</code>. This routine invokes <code>DoScopeAction</code>
+for each in-scope object, which in turn calls <code>PrintOrRun(obj, each_turn)</code> if
+the property exists.</p>
+<p>If any <code>each_turn</code> routine sets <code>deadflag</code>, the sequence aborts.</p>
+<h3 id="sec-22-6-4">22.6.4 Step 4: <code>TimePasses()</code><a class="heading-anchor" href="#sec-22-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Calls the game author's <code>TimePasses()</code> entry point, if defined (see <a href="ch24.html#sec-24-16" class="xref">§24.16</a>). If
+<code>TimePasses()</code> returns <code>false</code> (or is not defined), the library also calls any
+registered library extension routines. This entry point is the last opportunity
+for per-turn processing before the library adjusts lighting.</p>
+<h3 id="sec-22-6-5">22.6.5 Step 5: <code>AdjustLight()</code><a class="heading-anchor" href="#sec-22-6-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Recalculates whether the player's location is lit or dark, and transitions
+between light and darkness as necessary. See <a href="ch23.html#sec-23-2" class="xref">§23.2</a> for details on the
+light-propagation algorithm.</p>
+<h3 id="sec-22-6-6">22.6.6 Step 6: <code>NoteObjectAcquisitions()</code><a class="heading-anchor" href="#sec-22-6-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Sets the <code>moved</code> attribute on any objects in the player's possession that have
+not yet been marked as moved. For each such object that also carries the
+<code>scored</code> attribute, <code>OBJECT_SCORE</code> is added to both <code>score</code> and <code>things_score</code> -
+this is how the library awards points the first time a treasure is picked up.</p>
+<h3 id="sec-22-6-7">22.6.7 <code>deadflag</code> Checks<a class="heading-anchor" href="#sec-22-6-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The first five steps are each followed by a check of the global variable
+<code>deadflag</code>; the final step, <code>NoteObjectAcquisitions()</code>, has none, since no later
+step remains to skip. When a check finds <code>deadflag</code> non-zero (indicating the
+player has died, won, or reached another terminal state), the remaining steps
+are skipped, and the library proceeds to the death/victory sequence.</p>
+<h2 id="sec-22-7">22.7 The Time-of-Day System<a class="heading-anchor" href="#sec-22-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library includes a time-of-day clock for games that track the passage of
+hours and minutes rather than (or in addition to) a simple turn counter. This is
+primarily used for displaying the time on the status line.</p>
+<h3 id="sec-22-7-1">22.7.1 Enabling the Clock<a class="heading-anchor" href="#sec-22-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To enable the time-of-day display, the source file must include:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Statusline</span> time;
+</code></pre>
+<p>This causes the status line to display the current time instead of the score and
+turn count. Three global variables control the clock:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>the_time</code></td>
+<td>Current time in minutes since midnight (0-1439).</td>
+</tr>
+<tr>
+<td><code>time_rate</code></td>
+<td>Minutes advanced per turn (positive or negative).</td>
+</tr>
+<tr>
+<td><code>time_step</code></td>
+<td>Internal fractional accumulator (negative rates).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-22-7-2">22.7.2 <code>SetTime(time, rate)</code><a class="heading-anchor" href="#sec-22-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Initializes the game clock. <code>time</code> is the starting time in minutes since
+midnight (e.g., <code>540</code> for 9:00 AM). <code>rate</code> is the number of minutes that pass
+per turn.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Initialise;
+    location = bedroom;
+    SetTime(<span class="tok-num">9</span>*<span class="tok-num">60</span>, <span class="tok-num">1</span>);   <span class="tok-comment">! Start at 9:00 AM, 1 minute per turn</span>
+];
+</code></pre>
+<p>If <code>rate</code> is positive, the clock advances by <code>rate</code> minutes every turn. If
+<code>rate</code> is negative, the clock advances by 1 minute every <code>|rate|</code> turns - useful
+for slower-paced games.</p>
+<p>The implementation in <code>parser.h</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ SetTime t s;
+    the_time = t; time_rate = s; time_step = <span class="tok-num">0</span>;
+    <span class="tok-keyword">if</span> (s &lt; <span class="tok-num">0</span>) time_step = <span class="tok-num">0</span>-s;
+];
+</code></pre>
+<h3 id="sec-22-7-3">22.7.3 Clock Advancement<a class="heading-anchor" href="#sec-22-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each turn, <code>AdvanceWorldClock()</code> advances the clock according to <code>time_rate</code>:</p>
+<ul>
+<li>
+<p>If <code>time_rate &gt;= 0</code>: <code>the_time</code> is incremented by <code>time_rate</code> minutes. If
+<code>the_time</code> reaches or exceeds 1440 (midnight), it wraps around. (When
+<code>time_rate</code> is zero, the clock does not advance automatically, but the game
+can still modify <code>the_time</code> directly or call <code>SetTime</code>.)</p>
+</li>
+<li>
+<p>If <code>time_rate &lt; 0</code>: the internal <code>time_step</code> counter is decremented. When
+<code>time_step</code> reaches zero, <code>the_time</code> is incremented by 1 minute and
+<code>time_step</code> is reset to <code>|time_rate|</code>. This effectively advances the clock by
+one minute every <code>|time_rate|</code> turns.</p>
+</li>
+<li>
+<p>If <code>time_rate == 0</code>: this falls into the <code>&gt;= 0</code> branch above, so zero is
+added, and the clock does not advance. The game can still modify <code>the_time</code>
+directly or call <code>SetTime</code>.</p>
+</li>
+</ul>
+<h3 id="sec-22-7-4">22.7.4 Displaying the Time<a class="heading-anchor" href="#sec-22-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When <code>Statusline time</code> is in effect, <code>DisplayStatus()</code> loads the current hour
+and minute into <code>sline1</code> and <code>sline2</code>. This runs on every platform:</p>
+<pre data-lang="inform6"><code class="language-inform6">sline1 = the_time / <span class="tok-num">60</span>;
+sline2 = the_time % <span class="tok-num">60</span>;
+</code></pre>
+<p>How those values are then drawn and formatted depends on the platform and, on
+the Z-machine, the story-file version:</p>
+<p><strong>[Z-machine]</strong> In Version 3, the interpreter draws the status line in hardware;
+the library supplies only the hour and minute values, and the interpreter
+formats them (12-hour versus 24-hour display is interpreter-dependent). In
+Version 4 and later, the library draws the status line itself in
+<code>DrawStatusLine()</code>, printing the time by calling
+<code>LanguageTimeOfDay(sline1, sline2)</code>. (Version 6 provides its own
+<code>DrawStatusLine</code> that does not use <code>LanguageTimeOfDay</code>.)</p>
+<p><strong>[Glulx]</strong> The library always draws the status line in <code>DrawStatusLine()</code>,
+printing the time with the same <code>LanguageTimeOfDay(sline1, sline2)</code> call.</p>
+<p><code>LanguageTimeOfDay</code> formats the time in 12-hour form with an &quot;am&quot; or &quot;pm&quot; suffix
+(for example, &quot;9:05 AM&quot;); it is defined in the language-definition file
+<code>english.h</code>.</p>
+<h3 id="sec-22-7-5">22.7.5 Real-Time Events<a class="heading-anchor" href="#sec-22-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Z-machine]</strong> The Z-machine specification (versions 4+) supports a <strong>real-time
+input</strong> feature. The interpreter can interrupt keyboard input after a specified
+number of tenths of a second and call a callback routine. This is implemented
+with the timed variant of the <code>read</code> (or <code>aread</code>) opcode:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@aread</span> buffer parse time routine -&gt; result;
+</code></pre>
+<p>Here <code>time</code> is the timeout in tenths of a second and <code>routine</code> is a packed
+address of a routine to call when the timeout expires. If the routine returns
+<code>true</code>, input is terminated as if the player had pressed Enter.</p>
+<p>The standard library does not provide a high-level interface for real-time
+input; using it requires direct assembly language. A game that wants a timer to
+fire every 5 seconds during input would embed a <code>@aread</code> call with <code>time</code> set to
+50 (50 tenths of a second = 5 seconds).</p>
+<p><strong>[Glulx]</strong> Glulx provides timer events through the Glk timer mechanism. The
+game calls <code>glk_request_timer_events(milliseconds)</code> to start receiving
+<code>evtype_Timer</code> events at the specified interval, and
+<code>glk_request_timer_events(0)</code> to stop. Timer events are received through
+<code>glk_select()</code> and can be handled in the game's event loop.</p>
+<h2 id="sec-22-8">22.8 Interactions Between Mechanisms<a class="heading-anchor" href="#sec-22-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-22-8-1">22.8.1 Daemons vs. Timers<a class="heading-anchor" href="#sec-22-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A single object can have both a daemon and a timer active at the same time. They
+occupy separate slots in the <code>the_timers</code> array (distinguished by
+<code>WORD_HIGHBIT</code>). The daemon runs every turn; the timer counts down
+independently. When the timer fires, the daemon continues unless you explicitly
+stop it.</p>
+<h3 id="sec-22-8-2">22.8.2 Daemons vs. <code>each_turn</code><a class="heading-anchor" href="#sec-22-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object can have both a <code>daemon</code> property and an <code>each_turn</code> property. The
+daemon runs every turn regardless of scope; <code>each_turn</code> runs only when the
+object is in scope. Both can be active at the same time. The daemon is processed
+in step 2 of the end-of-turn sequence; <code>each_turn</code> is processed in step 3.</p>
+<p>A common pattern is to use a daemon for global bookkeeping and <code>each_turn</code> for
+player-visible effects:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  volcano <span class="tok-str">"Mount Doom"</span> landscape
+  <span class="tok-keyword">with</span>  daemon [;
+            <span class="tok-literal">self</span>.pressure = <span class="tok-literal">self</span>.pressure + random(<span class="tok-num">3</span>);
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span>.pressure &gt; <span class="tok-num">100</span>) {
+                deadflag = <span class="tok-num">1</span>;
+                <span class="tok-str">"<span class="tok-esc">^</span>The volcano erupts catastrophically!"</span>;
+            }
+        ],
+        each_turn [;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span>.pressure &gt; <span class="tok-num">80</span>)
+                <span class="tok-str">"<span class="tok-esc">^</span>The ground trembles beneath your feet."</span>;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span>.pressure &gt; <span class="tok-num">50</span>)
+                <span class="tok-str">"<span class="tok-esc">^</span>You hear a distant rumbling from the volcano."</span>;
+        ],
+        pressure <span class="tok-num">0</span>;
+</code></pre>
+<h3 id="sec-22-8-3">22.8.3 Stopping a Timer from Its Own <code>time_out</code><a class="heading-anchor" href="#sec-22-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>It is safe for a <code>time_out</code> routine to call <code>StartTimer</code> on itself to create a
+repeating timer:</p>
+<pre data-lang="inform6"><code class="language-inform6">time_out [;
+    <span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">^</span>The church bells chime the hour.<span class="tok-esc">^</span>"</span>;
+    StartTimer(<span class="tok-literal">self</span>, <span class="tok-num">60</span>);   <span class="tok-comment">! Chime again in 60 turns</span>
+],
+</code></pre>
+<p>The library clears the timer slot <em>before</em> calling <code>time_out</code>, so <code>StartTimer</code>
+finds the slot empty and reuses it.</p>
+<h3 id="sec-22-8-4">22.8.4 Stopping a Daemon from Its Own <code>daemon</code> Routine<a class="heading-anchor" href="#sec-22-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>It is safe for a daemon routine to call <code>StopDaemon(self)</code>. The library does not
+re-process the cleared slot in the same turn.</p>
+<h2 id="sec-22-9">22.9 Debugging Timers and Daemons<a class="heading-anchor" href="#sec-22-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-22-9-1">22.9.1 The <code>TIMERS</code> (or <code>DAEMONS</code>) Debug Verb<a class="heading-anchor" href="#sec-22-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the game is compiled in debug mode (<code>-D</code>), the player can type <code>TIMERS</code> (or
+its synonym <code>DAEMONS</code>) to turn on the timer/daemon listing; the library replies
+&quot;[Timers listing on.]&quot; (<code>TIMERS OFF</code> or <code>DAEMONS OFF</code> turns it off again). While
+the listing is on, the library prints one line for each active pool entry each
+turn, giving the object's short name followed by either &quot;daemon&quot; or &quot;timer with
+<em>N</em> turns to go&quot;:</p>
+<pre><code>grandfather clock: daemon
+ticking bomb: timer with 7 turns to go
+</code></pre>
+<h3 id="sec-22-9-2">22.9.2 Inspecting the Pool<a class="heading-anchor" href="#sec-22-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>In debug mode, the <code>the_timers</code> array can be inspected directly. Each slot
+contains either <code>0</code> (empty), a bare object number (timer), or
+<code>WORD_HIGHBIT + object_number</code> (daemon).</p>
+<h3 id="sec-22-9-3">22.9.3 Common Pitfalls<a class="heading-anchor" href="#sec-22-9-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>
+<p><strong>Forgetting <code>time_left</code>:</strong> If an object is used with <code>StartTimer</code> but does
+not provide a <code>time_left</code> property, the library raises runtime error 5. Always
+include <code>time_left 0</code> in the object definition.</p>
+</li>
+<li>
+<p><strong>Exceeding <code>MAX_TIMERS</code>:</strong> If more than <code>MAX_TIMERS</code> daemons and timers are
+active simultaneously, <code>StartDaemon</code> or <code>StartTimer</code> raises runtime error 4.
+If needed, increase <code>MAX_TIMERS</code> before including the library.</p>
+</li>
+<li>
+<p><strong>Pool fragmentation:</strong> Stopping and starting many timers/daemons can leave
+empty slots in the middle of the array. The library handles this correctly (it
+scans for empty slots when starting a new entry), but <code>active_timers</code> only
+grows; it never shrinks. This means the scan range may exceed the number of
+active entries. In practice, this is harmless, as scanning 32 slots is
+negligible.</p>
+</li>
+<li>
+<p><strong>Order dependence:</strong> If two daemons interact (e.g., one sets a variable that
+another reads), their execution order depends on their order in the
+<code>the_timers</code> array, which is the order in which they were started. Relying on
+this order is fragile; use explicit state management instead.</p>
+</li>
+</ul>
+<h2 id="sec-22-10">22.10 Summary of Routines and Properties<a class="heading-anchor" href="#sec-22-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Routine / Property</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StartDaemon(obj)</code></td>
+<td>Activate daemon for <code>obj</code></td>
+</tr>
+<tr>
+<td><code>StopDaemon(obj)</code></td>
+<td>Deactivate daemon for <code>obj</code></td>
+</tr>
+<tr>
+<td><code>StartTimer(obj, turns)</code></td>
+<td>Start countdown timer on <code>obj</code></td>
+</tr>
+<tr>
+<td><code>StopTimer(obj)</code></td>
+<td>Cancel countdown timer on <code>obj</code></td>
+</tr>
+<tr>
+<td><code>SetTime(time, rate)</code></td>
+<td>Set game clock and advance rate</td>
+</tr>
+<tr>
+<td><code>daemon</code> property</td>
+<td>Routine called every turn while active</td>
+</tr>
+<tr>
+<td><code>time_out</code> property</td>
+<td>Routine called when timer reaches zero</td>
+</tr>
+<tr>
+<td><code>time_left</code> property</td>
+<td>Turns remaining on active timer</td>
+</tr>
+<tr>
+<td><code>each_turn</code> property</td>
+<td>Routine called every turn while in scope</td>
+</tr>
+<tr>
+<td><code>the_timers</code> array</td>
+<td>Pool of active timers and daemons</td>
+</tr>
+<tr>
+<td><code>active_timers</code> global</td>
+<td>High-water mark of pool usage</td>
+</tr>
+<tr>
+<td><code>MAX_TIMERS</code> constant</td>
+<td>Maximum pool size (default 32)</td>
+</tr>
+<tr>
+<td><code>the_time</code> global</td>
+<td>Game clock in minutes since midnight</td>
+</tr>
+<tr>
+<td><code>time_rate</code> global</td>
+<td>Clock advance rate (minutes/turn)</td>
+</tr>
+</tbody>
+</table>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch21.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 21: Printing and Output</span></a><a class="pn pn-next" href="ch23.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 23: Scope, Light, and Visibility</span></a></nav>
+</main>
+</div>
+</body>
+</html>

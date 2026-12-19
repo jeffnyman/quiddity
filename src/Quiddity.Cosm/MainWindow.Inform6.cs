@@ -89,6 +89,7 @@ public sealed partial class MainWindow
             tab.IsVisible = inform7;
         if (pages.SelectedItem is TabStripItem { IsVisible: false }) pages.SelectedIndex = 0;
         release.IsVisible = inform7;
+        allDocumentation.IsVisible = !inform7 && pages.SelectedIndex == 2;
         projectSettings.IsVisible = inform7;
         extensionsHeading.IsVisible = inform7;
         extensionTree.IsVisible = inform7;

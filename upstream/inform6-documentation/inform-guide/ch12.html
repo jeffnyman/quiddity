@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12: Compiler Switches and Settings - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html" class="active" aria-current="page">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-12">Chapter 12: Compiler Switches and Settings</h1>
+<p>This chapter provides a comprehensive reference for every switch, path option,
+memory setting, and trace option recognized by the compiler. <a href="ch11.html#sec-11" class="xref">§11</a> explains how to
+invoke the compiler and where options may be supplied (command line, ICL files,
+<code>!%</code> header comments); it documents in detail what each option does.</p>
+<h2 id="sec-12-1">12.1 Dash Switches<a class="heading-anchor" href="#sec-12-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Dash switches are single-character flags prefixed with <code>-</code>. They control the
+compiler's target platform, output format, debugging features, and diagnostic
+behavior. Many accept an optional numeric suffix to select a specific level or
+mode; when no suffix is given, the switch toggles on.</p>
+<p>A switch can be negated by inserting a tilde (<code>~</code>) between the dash and the
+letter. For example, <code>-~S</code> turns off strict error checking, and <code>-~H</code> turns off
+Huffman compression.</p>
+<h3 id="sec-12-1-1">12.1.1 Lowercase Switches<a class="heading-anchor" href="#sec-12-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-a</code></td>
+<td>Trace assembly language</td>
+</tr>
+<tr>
+<td><code>-c</code></td>
+<td>Concise error messages</td>
+</tr>
+<tr>
+<td><code>-d</code></td>
+<td>Contract double spaces after full stops in text</td>
+</tr>
+<tr>
+<td><code>-e</code></td>
+<td>Economy mode - use declared abbreviations to compress text</td>
+</tr>
+<tr>
+<td><code>-f</code></td>
+<td>Frequencies mode - show abbreviation frequency data</td>
+</tr>
+<tr>
+<td><code>-g</code></td>
+<td>Trace function calls at runtime</td>
+</tr>
+<tr>
+<td><code>-h</code></td>
+<td>Print help information</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>Ignore in-file <code>Switches</code> directive</td>
+</tr>
+<tr>
+<td><code>-k</code></td>
+<td>Output debugging information file</td>
+</tr>
+<tr>
+<td><code>-q</code></td>
+<td>Quiet about obsolete usages</td>
+</tr>
+<tr>
+<td><code>-r</code></td>
+<td>Record all game text to <code>gametext.txt</code></td>
+</tr>
+<tr>
+<td><code>-s</code></td>
+<td>Print compilation statistics</td>
+</tr>
+<tr>
+<td><code>-u</code></td>
+<td>Calculate most useful text abbreviations (slow)</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Set target virtual machine version</td>
+</tr>
+<tr>
+<td><code>-w</code></td>
+<td>Suppress all warning messages</td>
+</tr>
+<tr>
+<td><code>-x</code></td>
+<td>Print <code>#</code> for every 100 lines compiled</td>
+</tr>
+<tr>
+<td><code>-z</code></td>
+<td>Print memory map of the compiled story file</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12-1-2">12.1.2 Uppercase Switches<a class="heading-anchor" href="#sec-12-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-B</code></td>
+<td>Big memory model - use separate packing offsets for routines and strings (V6/V7 only)</td>
+</tr>
+<tr>
+<td><code>-C</code></td>
+<td>Character set selection</td>
+</tr>
+<tr>
+<td><code>-D</code></td>
+<td>Define the <code>DEBUG</code> constant automatically</td>
+</tr>
+<tr>
+<td><code>-E</code></td>
+<td>Error message format</td>
+</tr>
+<tr>
+<td><code>-G</code></td>
+<td>Compile to Glulx format instead of Z-machine</td>
+</tr>
+<tr>
+<td><code>-H</code></td>
+<td>Huffman string compression (Glulx; on by default)</td>
+</tr>
+<tr>
+<td><code>-R</code></td>
+<td>RISC OS file type format (platform-specific)</td>
+</tr>
+<tr>
+<td><code>-S</code></td>
+<td>Strict runtime error checking - define <code>STRICT_MODE</code> (on by default)</td>
+</tr>
+<tr>
+<td><code>-T</code></td>
+<td>Throwback error reporting (Archimedes only)</td>
+</tr>
+<tr>
+<td><code>-V</code></td>
+<td>Print compiler version and exit immediately</td>
+</tr>
+<tr>
+<td><code>-W</code></td>
+<td>Z-code header extension table size</td>
+</tr>
+<tr>
+<td><code>-X</code></td>
+<td>Compile with INFIX debugging support - define <code>INFIX</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12-1-3">12.1.3 Switch Details<a class="heading-anchor" href="#sec-12-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>-a</code> - Assembly Trace</strong></p>
+<p>Prints a trace of the assembly-language instructions generated for each
+function. This is the primary tool for understanding how the compiler translates
+source code into virtual machine instructions. The switch accepts a numeric
+suffix to control verbosity:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-a</code> or <code>-a1</code></td>
+<td>Show assembly instructions</td>
+</tr>
+<tr>
+<td><code>-a2</code></td>
+<td>Also show hex byte encoding of each instruction</td>
+</tr>
+<tr>
+<td><code>-a3</code></td>
+<td>Also show branch offset optimization decisions</td>
+</tr>
+<tr>
+<td><code>-a4</code></td>
+<td>Most verbose - include all internal detail</td>
+</tr>
+</tbody>
+</table>
+<p>Assembly tracing produces large amounts of output. It is most useful when
+applied to a small test file or when debugging a specific routine.</p>
+<p><strong><code>-c</code> - Concise Errors</strong></p>
+<p>Suppresses the source context lines that normally accompany error messages.
+Useful when piping compiler output to an IDE or tool that parses only the error
+location and message text.</p>
+<p><strong><code>-d</code> - Double Space Contraction</strong></p>
+<p>Controls how the compiler handles consecutive spaces in game text:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-d</code> or <code>-d1</code></td>
+<td>Contract double spaces after full stops (<code>.</code>) in printed text</td>
+</tr>
+<tr>
+<td><code>-d2</code></td>
+<td>Also contract double spaces after exclamation marks (<code>!</code>) and question marks (<code>?</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>-e</code> - Economy Mode</strong></p>
+<p>Enables the use of declared <code>Abbreviate</code> strings to compress game text. Without
+this switch, <code>Abbreviate</code> directives are accepted but ignored. Economy mode can
+significantly reduce the size of the string pool.</p>
+<p><strong><code>-f</code> - Frequencies</strong></p>
+<p>Displays how frequently each declared abbreviation was used and roughly how many
+bytes it saved, useful when judging the value of a set of abbreviations. Only
+meaningful when used with <code>-e</code> (economy mode).</p>
+<p><strong><code>-g</code> - Runtime Function Tracing</strong></p>
+<p>Inserts calls at the start of functions so that function names are printed at
+runtime when they are called. The numeric suffix controls which functions are
+traced:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-g</code> or <code>-g1</code></td>
+<td>Trace calls to user-defined functions only</td>
+</tr>
+<tr>
+<td><code>-g2</code></td>
+<td>Also trace calls to library functions</td>
+</tr>
+<tr>
+<td><code>-g3</code></td>
+<td>Trace all function calls, including veneer routines</td>
+</tr>
+</tbody>
+</table>
+<p>This switch adds overhead to the compiled game and is intended for debugging
+only.</p>
+<p><strong><code>-h</code> - Help</strong></p>
+<p>Prints help information and exits:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-h</code> or <code>-h0</code></td>
+<td>General help and usage summary</td>
+</tr>
+<tr>
+<td><code>-h1</code></td>
+<td>Show file-naming conventions</td>
+</tr>
+<tr>
+<td><code>-h2</code></td>
+<td>List all available dash switches</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>-i</code> - Ignore In-File Switches</strong></p>
+<p>Causes the compiler to skip any <code>Switches</code> directive found inside the source
+file. It does not affect <code>!%</code> header comments or command-line options. Useful
+when overriding a source file's settings without editing it.</p>
+<p><strong><code>-k</code> - Debug File</strong></p>
+<p>Outputs a debugging information file named <code>gameinfo.dbg</code>. This file is in XML
+format. The debug file contains source-level information (function names, line
+numbers, local variables) that an interpreter or debugging tool can use to
+provide source-level debugging. See <a href="ch34.html#sec-34-4" class="xref">§34.4</a> for the debug file's format and
+contents.</p>
+<p><strong><code>-q</code> - Quiet About Obsolete Usages</strong></p>
+<p>Suppresses warnings about deprecated language features and obsolete coding
+patterns.</p>
+<p><strong><code>-r</code> - Record Text</strong></p>
+<p>Writes all compiled game text to a transcript file named <code>gametext.txt</code>. The
+format of this file is controlled by the <code>$TRANSCRIPT_FORMAT</code> setting: 0 for
+human-readable (default) and 1 for machine-parseable.</p>
+<p><strong><code>-s</code> - Statistics</strong></p>
+<p>Prints a detailed statistical summary of the compiled story file, including
+counts and sizes for objects, properties, dictionary entries, action routines,
+grammar entries, code size, and string space. Each line shows how much of the
+available resource has been used, making it easy to see whether you are
+approaching any limits.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> Statistics include Z-machine-specific areas such as the
+abbreviation table, the alphabet table, and the breakdown of high memory into
+readable, code, and string areas.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> Statistics include Glulx-specific information such as the amount
+of RAM vs. ROM, string compression ratios (when Huffman encoding is enabled
+with <code>-H</code>), and the stack size allocation.</p>
+</blockquote>
+<p><strong><code>-u</code> - Abbreviation Optimization</strong></p>
+<p>Analyses all game text to determine the most space-efficient set of
+abbreviations. This process is computationally expensive and may take several
+minutes for a large game. The results can be used in <code>Abbreviate</code> directives and
+then applied with <code>-e</code>.</p>
+<p><strong><code>-v</code> - Version Selection</strong></p>
+<p>Sets the Z-machine version for the compiled story file:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Z-machine version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-v3</code></td>
+<td>Version 3</td>
+</tr>
+<tr>
+<td><code>-v4</code></td>
+<td>Version 4</td>
+</tr>
+<tr>
+<td><code>-v5</code></td>
+<td>Version 5 (default)</td>
+</tr>
+<tr>
+<td><code>-v6</code></td>
+<td>Version 6</td>
+</tr>
+<tr>
+<td><code>-v7</code></td>
+<td>Version 7</td>
+</tr>
+<tr>
+<td><code>-v8</code></td>
+<td>Version 8</td>
+</tr>
+</tbody>
+</table>
+<p>When compiling for Glulx (with <code>-G</code>), the <code>-v</code> switch specifies the Glulx VM
+version instead, using dotted notation: <code>-v3.1.0</code>, <code>-v3.1.2</code>, etc. See <a href="#sec-12-7" class="xref">§12.7</a> for
+details on what each version provides.</p>
+<p><strong><code>-w</code> - Suppress Warnings</strong></p>
+<p>Suppresses all non-fatal warning messages. Errors are still reported.</p>
+<p><strong><code>-x</code> - Progress Indicator</strong></p>
+<p>Prints a <code>#</code> character for every 100 lines of source code compiled, providing a
+simple visual progress indicator for large compilations.</p>
+<p><strong><code>-z</code> - Memory Map</strong></p>
+<p>Prints a map of the compiled story file's layout in the virtual machine's
+address space. See the <code>$!MAP</code> trace option for more detailed variants.</p>
+<p><strong><code>-B</code> - Big Memory Model</strong></p>
+<p>Enables separate packing offsets for routines and strings, used in Z-machine
+versions 6 and 7. This allows the routine and string areas to each occupy a
+larger portion of the address space. In other versions, this switch has no
+effect.</p>
+<p><strong><code>-C</code> - Character Set</strong></p>
+<p>Selects the character encoding used to interpret source file bytes:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Encoding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-C0</code></td>
+<td>Plain ASCII (0x20-0x7E)</td>
+</tr>
+<tr>
+<td><code>-C1</code></td>
+<td>ISO 8859-1 (Latin-1) - default</td>
+</tr>
+<tr>
+<td><code>-C2</code></td>
+<td>ISO 8859-2 (Latin-2)</td>
+</tr>
+<tr>
+<td><code>-C3</code></td>
+<td>ISO 8859-3 (Latin-3)</td>
+</tr>
+<tr>
+<td><code>-C4</code></td>
+<td>ISO 8859-4 (Latin-4)</td>
+</tr>
+<tr>
+<td><code>-C5</code></td>
+<td>ISO 8859-5 (Cyrillic)</td>
+</tr>
+<tr>
+<td><code>-C6</code></td>
+<td>ISO 8859-6 (Arabic)</td>
+</tr>
+<tr>
+<td><code>-C7</code></td>
+<td>ISO 8859-7 (Greek)</td>
+</tr>
+<tr>
+<td><code>-C8</code></td>
+<td>ISO 8859-8 (Hebrew)</td>
+</tr>
+<tr>
+<td><code>-C9</code></td>
+<td>ISO 8859-9 (Latin-5 / Turkish)</td>
+</tr>
+<tr>
+<td><code>-Cu</code></td>
+<td>UTF-8</td>
+</tr>
+</tbody>
+</table>
+<p>When <code>-Cu</code> is selected, the compiler reads source files as UTF-8 and supports
+the full Unicode range in string literals and character constants.</p>
+<p><strong><code>-D</code> - Define DEBUG</strong></p>
+<p>Automatically defines the <code>DEBUG</code> constant at the start of compilation. This is
+equivalent to placing <code>Constant DEBUG;</code> at the top of the source file. When
+<code>DEBUG</code> is defined, the standard library enables its built-in debugging verbs
+(PURLOIN, TREE, SHOWOBJ, etc.).</p>
+<p><strong><code>-E</code> - Error Format</strong></p>
+<p>Selects the format in which error and warning messages are printed. This is
+useful for integrating the compiler with editors and IDEs that parse error
+output to jump to the offending source line.</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Format style</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-E0</code></td>
+<td>Archimedes / RISC OS style (default on Unix/Linux and most platforms)</td>
+</tr>
+<tr>
+<td><code>-E1</code></td>
+<td>Microsoft style (default on Windows)</td>
+</tr>
+<tr>
+<td><code>-E2</code></td>
+<td>Macintosh MPW style (default on Mac MPW builds)</td>
+</tr>
+</tbody>
+</table>
+<p>A bare <code>-E</code> with no digit is equivalent to <code>-E1</code> (Microsoft style).</p>
+<p>The three styles render the same diagnostic differently. For an error at line 42
+of <code>game.inf</code>:</p>
+<p><code>-E0</code> (Archimedes / RISC OS) - the filename in double quotes, then the line
+number:</p>
+<pre><code>"game.inf", line 42: Error:  Expected ';' but found x
+</code></pre>
+<p>For errors in the main source file, the filename is omitted (showing only
+<code>line 42: Error:  ...</code>); filenames are always shown for errors in included
+files.</p>
+<p><code>-E1</code> (Microsoft) - the <code>file(line)</code> form recognized by Microsoft Visual Studio
+and many Windows editors:</p>
+<pre><code>game.inf(42): Error:  Expected ';' but found x
+</code></pre>
+<p><code>-E2</code> (Macintosh MPW) - the Macintosh Programmer's Workshop format:</p>
+<pre><code>File "game.inf"; Line 42	# Error:  Expected ';' but found x
+</code></pre>
+<p>The default format is platform-dependent (the compile-time
+<code>DEFAULT_ERROR_FORMAT</code>: <code>0</code> on most platforms, <code>1</code> on PCs/Windows, <code>2</code> on Mac
+MPW builds) and can always be overridden explicitly.</p>
+<p><strong><code>-G</code> - Glulx Target</strong></p>
+<p>Compiles to Glulx format instead of Z-machine. When this switch is active,
+several Z-machine-specific switches (such as <code>-v3</code>-<code>-v8</code> and <code>-B</code>) become
+irrelevant, and Glulx-specific settings (such as <code>$MAX_STACK_SIZE</code> and
+<code>$GLULX_OBJECT_EXT_BYTES</code>) become available.</p>
+<p><strong><code>-H</code> - Huffman Compression</strong></p>
+<p>Enables Huffman encoding for string compression in Glulx output. This is on by
+default when compiling for Glulx; use <code>-~H</code> to turn it off. Has no effect in
+Z-machine mode (which uses its own built-in string compression).</p>
+<p><strong><code>-S</code> - Strict Mode</strong></p>
+<p>Defines the <code>STRICT_MODE</code> constant, which enables runtime error checking in the
+compiled game (such as array bounds checking and argument count validation).
+This is enabled by default; use <code>-~S</code> to turn it off for production releases
+where the slight performance gain matters. Selecting a Z-machine version below 5
+turns strict mode off automatically unless <code>-S</code> (or <code>-~S</code>) is given explicitly.
+See <a href="ch34.html#sec-34-1-2" class="xref">§34.1.2</a> for the specific runtime checks strict mode inserts.</p>
+<p><strong><code>-V</code> - Version</strong></p>
+<p>Prints the compiler version string and exits immediately without compiling.</p>
+<p><strong><code>-W</code> - Header Extension Words</strong></p>
+<p>Use this option to set the number of words in the Z-code header extension table.
+If omitted, the default is <code>-W3</code>. This is a specialized setting relevant only to
+Z-machine output.</p>
+<pre><code>inform -W5 adventure.inf
+</code></pre>
+<p><strong><code>-X</code> - INFIX Debugging</strong></p>
+<p>Defines the <code>INFIX</code> constant and compiles the game with support for the Infix
+debugger. Infix is a powerful source-level debugger built into the game itself,
+allowing the player to examine and modify objects, properties, variables, and
+routines at runtime. Available for Z-machine only; if <code>-X</code> is given when
+compiling for Glulx, the compiler prints a notice and turns the switch off. See
+<a href="ch34.html#sec-34-2" class="xref">§34.2</a> for the Infix debugger's runtime commands and usage.</p>
+<h2 id="sec-12-2">12.2 Compound Switches<a class="heading-anchor" href="#sec-12-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Multiple single-character switches can be combined into a single argument. The
+compiler processes each character in the string from left to right:</p>
+<pre><code>inform -v5Ds adventure.inf
+</code></pre>
+<p>This is equivalent to:</p>
+<pre><code>inform -v5 -D -s adventure.inf
+</code></pre>
+<p>It sets the Z-machine version to 5, defines <code>DEBUG</code>, and enables statistics
+output.</p>
+<h3 id="sec-12-2-1">12.2.1 Ordering Rules<a class="heading-anchor" href="#sec-12-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Order matters when a switch requires a following character as a value. The value
+character must immediately follow its switch letter:</p>
+<ul>
+<li><code>-v5D</code> is correct - version 5, then DEBUG</li>
+<li><code>-Dv5</code> is correct - DEBUG, then version 5</li>
+<li><code>-5v</code> is <strong>incorrect</strong> - <code>5</code> is not a valid switch</li>
+</ul>
+<p>Similarly, <code>-E1s</code> sets the error format to Microsoft-style and turns on
+statistics, but <code>-sE1</code> sets statistics and then error format 1.</p>
+<h3 id="sec-12-2-2">12.2.2 Negation in Compound Switches<a class="heading-anchor" href="#sec-12-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The tilde negation prefix applies to the immediately following character:</p>
+<pre><code>inform -D~Ss adventure.inf
+</code></pre>
+<p>This defines <code>DEBUG</code>, turns <strong>off</strong> strict mode, and turns on statistics.</p>
+<h2 id="sec-12-3">12.3 Path Options<a class="heading-anchor" href="#sec-12-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Path options use the <code>+</code> prefix and control where the compiler searches for
+include files and where it writes output files. They can appear on the command
+line, in ICL files, and in <code>!%</code> header comments - the header processor accepts
+any command that <code>icl_command()</code> accepts, which includes <code>+</code> path options. Only
+<code>--</code> long-form options are unavailable in ICL files and <code>!%</code> headers.</p>
+<h3 id="sec-12-3-1">12.3.1 Setting Include Paths<a class="heading-anchor" href="#sec-12-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The most common path option sets the search path for <code>Include</code> files:</p>
+<pre><code>inform +include_path=i6lib adventure.inf
+</code></pre>
+<p>The short form omits the <code>include_path=</code> prefix:</p>
+<pre><code>inform +i6lib adventure.inf
+</code></pre>
+<p>Both forms set the directory where the compiler looks for files specified in
+<code>Include</code> directives.</p>
+<h3 id="sec-12-3-2">12.3.2 Multiple Directories<a class="heading-anchor" href="#sec-12-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Multiple directories can be specified in a single path option, separated by
+commas:</p>
+<pre><code>inform +include_path=i6lib,contrib,extensions adventure.inf
+</code></pre>
+<p>The compiler searches the directories in the order listed, left to right. The
+path separator is always a comma (<code>,</code>) regardless of the operating system.</p>
+<h3 id="sec-12-3-3">12.3.3 Adding to Paths<a class="heading-anchor" href="#sec-12-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>++</code> prefix (double plus) adds a directory to an existing path rather than
+replacing it. The newly added directory is searched <strong>first</strong>, before any
+previously set directories:</p>
+<pre><code>inform +include_path=i6lib ++include_path=mylib adventure.inf
+</code></pre>
+<p>Here <code>mylib</code> is searched first, then <code>i6lib</code>.</p>
+<h3 id="sec-12-3-4">12.3.4 Other Path Variables<a class="heading-anchor" href="#sec-12-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler recognizes several path variable names:</p>
+<table>
+<thead>
+<tr>
+<th>Path variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>include_path</code></td>
+<td>Directories for <code>Include</code> file search</td>
+</tr>
+<tr>
+<td><code>source_path</code></td>
+<td>Directory for the main source file</td>
+</tr>
+<tr>
+<td><code>code_path</code></td>
+<td>Directory for compiled output files</td>
+</tr>
+<tr>
+<td><code>icl_path</code></td>
+<td>Directory for ICL command files</td>
+</tr>
+<tr>
+<td><code>debugging_name</code></td>
+<td>Path/name of the <code>-k</code> debug file (default <code>gameinfo.dbg</code>)</td>
+</tr>
+<tr>
+<td><code>transcript_name</code></td>
+<td>Path/name of the <code>-r</code> game-text transcript (default <code>gametext.txt</code>)</td>
+</tr>
+<tr>
+<td><code>language_name</code></td>
+<td>Natural-language library file to use (default <code>English</code>)</td>
+</tr>
+<tr>
+<td><code>charset_map</code></td>
+<td>Path to a character-set mapping file</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12-3-5">12.3.5 Long Option Syntax<a class="heading-anchor" href="#sec-12-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Paths may also be set using long options:</p>
+<pre><code>inform --path include_path=i6lib adventure.inf
+inform --addpath include_path=mylib adventure.inf
+</code></pre>
+<p>The <code>--addpath</code> form is equivalent to <code>++</code>.</p>
+<h2 id="sec-12-4">12.4 Dollar Memory Settings<a class="heading-anchor" href="#sec-12-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Dollar settings use the <code>$SETTING=value</code> syntax to control compiler memory
+allocation, dictionary parameters, output format details, and other numeric
+configuration values. They can appear on the command line, in ICL files, or in
+<code>!%</code> header comments.</p>
+<h3 id="sec-12-4-1">12.4.1 Syntax<a class="heading-anchor" href="#sec-12-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $DICT_WORD_SIZE=9 adventure.inf
+</code></pre>
+<p>The setting name is case-insensitive - the compiler upper-cases it before
+matching, so <code>$dict_word_size=9</code> and <code>$DICT_WORD_SIZE=9</code> are equivalent. (The
+value after the <code>=</code>, however, is left untouched.) Most settings take a
+non-negative integer value. The long option equivalent is:</p>
+<pre><code>inform --opt DICT_WORD_SIZE=9 adventure.inf
+</code></pre>
+<p>To display all current settings and their values, use <code>$LIST</code>:</p>
+<pre><code>inform $LIST
+</code></pre>
+<h3 id="sec-12-4-2">12.4.2 Defining Arbitrary Constants<a class="heading-anchor" href="#sec-12-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>$#</code> prefix defines a numeric constant visible to the source code:</p>
+<pre><code>inform $#MAX_SCORE=1000 adventure.inf
+</code></pre>
+<p>This is equivalent to <code>Constant MAX_SCORE 1000;</code> at the top of the source file.
+The long option form is <code>--define MAX_SCORE=1000</code>.</p>
+<h3 id="sec-12-4-3">12.4.3 Dictionary and Text Settings<a class="heading-anchor" href="#sec-12-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These settings control how the compiler builds the dictionary and handles text
+data:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Z-code default</th>
+<th>Glulx default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$DICT_WORD_SIZE</code></td>
+<td>always 6 (fatal error if set otherwise)</td>
+<td>9</td>
+<td>Bytes of encoded text per dictionary word. In Z-code, the setting is always 6 - any other explicit value is a fatal error (even <code>4</code> for v3, which uses only 4 of those 6 bytes for Z-characters). The compiler auto-sizes the encoded text field (6 Z-characters in v3; 9 Z-characters in v4+) within the fixed 6-byte slot; see note below. In Glulx, it is freely adjustable; longer values let the parser distinguish longer words.</td>
+</tr>
+<tr>
+<td><code>$DICT_CHAR_SIZE</code></td>
+<td>1</td>
+<td>1</td>
+<td>Bytes per character in dictionary words. Set to 4 in Glulx to support full Unicode dictionary entries. In Z-code, this is always 1.</td>
+</tr>
+<tr>
+<td><code>$MAX_ABBREVS</code></td>
+<td>64</td>
+<td>N/A</td>
+<td>Maximum number of <code>Abbreviate</code> directives. Z-code only; not meaningful in Glulx. In Z-code, <code>$MAX_ABBREVS</code> and <code>$MAX_DYNAMIC_STRINGS</code> share a pool of exactly 96 slots and must sum to 96.</td>
+</tr>
+<tr>
+<td><code>$MAX_DYNAMIC_STRINGS</code></td>
+<td>32</td>
+<td>100</td>
+<td>Maximum number of string substitution variables (<code>@00</code>, <code>@(0)</code>, etc.). In Z-code, <code>$MAX_ABBREVS</code> and <code>$MAX_DYNAMIC_STRINGS</code> share a pool of exactly 96 slots and must sum to 96.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note (Z-code <code>$DICT_WORD_SIZE</code>):</strong> In Z-code the entry size is always 6
+bytes. Explicitly setting <code>$DICT_WORD_SIZE</code> to any value other than 6 for a
+Z-code target is a fatal error (even <code>$DICT_WORD_SIZE=4</code> for v3, since the
+6-byte field is fixed regardless of version). The v3 dictionary uses only 4 of
+those 6 bytes for Z-character data, but the field width itself is
+non-negotiable. The safest course is to omit the setting entirely for Z-code
+projects.</p>
+</blockquote>
+<h3 id="sec-12-4-4">12.4.4 Grammar and Action Settings<a class="heading-anchor" href="#sec-12-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Z-code default</th>
+<th>Glulx default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$GRAMMAR_VERSION</code></td>
+<td>1</td>
+<td>2</td>
+<td>Grammar table format version. Version 1 is the classic Infocom format; version 2 is the standard Inform format; version 3 (added in 6.43) extends version 2 with additional features and is available for Z-code only (Glulx supports only version 2).</td>
+</tr>
+<tr>
+<td><code>$INDIV_PROP_START</code></td>
+<td>64</td>
+<td>256</td>
+<td>First individual property number. Properties below this value are common properties; those at or above it are individual properties.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12-4-5">12.4.5 Z-Code Specific Settings<a class="heading-anchor" href="#sec-12-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These settings apply only when compiling for the Z-machine:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$NUM_ATTR_BYTES</code></td>
+<td>6</td>
+<td>Number of bytes used for attribute flags. Each byte provides 8 attributes, so the default gives 48 attributes. The Z-machine specification fixes this at 6.</td>
+</tr>
+<tr>
+<td><code>$ZCODE_HEADER_EXT_WORDS</code></td>
+<td>3</td>
+<td>Number of words in the Z-code header extension table. Most games use the default of 3.</td>
+</tr>
+<tr>
+<td><code>$ZCODE_HEADER_FLAGS_3</code></td>
+<td>0</td>
+<td>Value of the Flags 3 word in the header extension table, as defined in the Z-Machine Standard 1.1.</td>
+</tr>
+<tr>
+<td><code>$ZCODE_FILE_END_PADDING</code></td>
+<td>1</td>
+<td>If 1, pad the game file to a multiple of 512 bytes. Set to 0 to omit the padding.</td>
+</tr>
+<tr>
+<td><code>$ZCODE_MAX_INLINE_STRING</code></td>
+<td>32</td>
+<td>Maximum length of a string literal that can be assembled inline (as a sequence of Z-characters) rather than placed in the string pool.</td>
+</tr>
+<tr>
+<td><code>$ZCODE_COMPACT_GLOBALS</code></td>
+<td>0</td>
+<td>If 1, reuse global variable slots that are declared but never written. This can save a small amount of header space.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12-4-6">12.4.6 Glulx Specific Settings<a class="heading-anchor" href="#sec-12-4-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These settings apply only when compiling for Glulx:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$NUM_ATTR_BYTES</code></td>
+<td>7</td>
+<td>Number of bytes for attribute flags. The value must be 3 greater than a multiple of 4 (for example, 7, 11, 15, ...). The default of 7 provides 56 attributes.</td>
+</tr>
+<tr>
+<td><code>$MAX_STACK_SIZE</code></td>
+<td>4096</td>
+<td>Sets the maximum interpreter stack size, in bytes. Increase this value if deeply recursive programs encounter stack overflow errors at runtime. Values are rounded up to the nearest multiple of 256.</td>
+</tr>
+<tr>
+<td><code>$GLULX_OBJECT_EXT_BYTES</code></td>
+<td>0</td>
+<td>Additional bytes allocated in each object's data block (any non-negative value). These extra bytes are available for custom use by the game or library.</td>
+</tr>
+<tr>
+<td><code>$MEMORY_MAP_EXTENSION</code></td>
+<td>0</td>
+<td>Number of extra zero bytes appended to the end of the game file. It can be used to reserve writable memory for runtime use. Values are rounded up to the nearest multiple of 256.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12-4-7">12.4.7 Compiler Internals<a class="heading-anchor" href="#sec-12-4-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$HASH_TAB_SIZE</code></td>
+<td>512</td>
+<td>Size of the hash tables used by the compiler's symbol banks. Larger values can speed up the compilation of very large programs at the cost of memory.</td>
+</tr>
+<tr>
+<td><code>$TRANSCRIPT_FORMAT</code></td>
+<td>0</td>
+<td>Format of the <code>gametext.txt</code> file produced by <code>-r</code>. Set to 0 for human-readable or 1 for machine-parseable output.</td>
+</tr>
+<tr>
+<td><code>$SERIAL</code></td>
+<td>0</td>
+<td>A six-digit serial number (0-999999) to embed in the story file header. When set to 0 (the default), the compiler uses the current date in YYMMDD format.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12-4-8">12.4.8 Removed Settings<a class="heading-anchor" href="#sec-12-4-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Many memory settings that existed in earlier versions of the compiler have been
+removed. Attempting to use a removed setting produces a warning message
+explaining that it is obsolete. Such settings can be safely removed.</p>
+<h2 id="sec-12-5">12.5 Special Dollar Settings<a class="heading-anchor" href="#sec-12-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Several dollar settings function as boolean flags (0 or 1) that enable specific
+compiler features. These merit individual discussion because they significantly
+affect the compiled output.</p>
+<h3 id="sec-12-5-1">12.5.1 <code>$OMIT_UNUSED_ROUTINES</code><a class="heading-anchor" href="#sec-12-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $OMIT_UNUSED_ROUTINES=1 adventure.inf
+</code></pre>
+<p>When set to 1, the compiler performs dead-code elimination: any routine that is
+never called (directly or indirectly from the main entry point) is omitted from
+the compiled game file. This can substantially reduce the output size,
+especially when using a large library where many routines go unused.</p>
+<p>The analysis is conservative - if a routine's address is stored in a variable or
+property (i.e., it is used as a function value), it is considered reachable even
+if it is never explicitly called.</p>
+<p>See also <code>$WARN_UNUSED_ROUTINES</code> to identify unused routines without removing
+them.</p>
+<h3 id="sec-12-5-2">12.5.2 <code>$WARN_UNUSED_ROUTINES</code><a class="heading-anchor" href="#sec-12-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $WARN_UNUSED_ROUTINES=2 adventure.inf
+</code></pre>
+<p>Controls warnings about routines that are compiled but never called:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>No warnings (default)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Warn about unused routines in the game source only</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Warn about unused routines in both game source and library files</td>
+</tr>
+</tbody>
+</table>
+<p>This is a diagnostic companion to <code>$OMIT_UNUSED_ROUTINES</code>. Running with level 2
+can reveal dead code in the library that may be eliminated.</p>
+<h3 id="sec-12-5-3">12.5.3 <code>$OMIT_SYMBOL_TABLE</code><a class="heading-anchor" href="#sec-12-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $OMIT_SYMBOL_TABLE=1 adventure.inf
+</code></pre>
+<p>When set to 1, the compiler skips compiling property, array, and symbol names
+into the output file. This reduces the game file size but has several
+consequences:</p>
+<ul>
+<li><code>print (property) p</code> prints a number instead of a name.</li>
+<li>Runtime error messages omit symbol names.</li>
+<li>Constants that reference symbol names are not available.</li>
+</ul>
+<p>This is suitable for production releases where file size is more important than
+debugging convenience.</p>
+<h3 id="sec-12-5-4">12.5.4 <code>$ZCODE_LESS_DICT_DATA</code><a class="heading-anchor" href="#sec-12-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $ZCODE_LESS_DICT_DATA=1 adventure.inf
+</code></pre>
+<p><strong>Z-code only.</strong> Reduces each dictionary entry from 3 data bytes to 2. This
+saves one byte per dictionary word, which can be significant in games with very
+large dictionaries pressing up against Z-machine size limits.</p>
+<p>Restrictions: When this setting is enabled, the <code>#dict_par3</code> system constant is
+not available, and grammar version 1 cannot be used.</p>
+<h3 id="sec-12-5-5">12.5.5 <code>$DICT_IMPLICIT_SINGULAR</code><a class="heading-anchor" href="#sec-12-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $DICT_IMPLICIT_SINGULAR=1 adventure.inf
+</code></pre>
+<p>When set to 1, dictionary words that appear in a noun context automatically
+receive the singular (<code>//s</code>) flag unless the plural (<code>//p</code>) flag has been
+explicitly set. This allows the library to distinguish singular from plural
+nouns without requiring the author to mark every singular word manually.</p>
+<p>Added in compiler version 6.43.</p>
+<h3 id="sec-12-5-6">12.5.6 <code>$DICT_TRUNCATE_FLAG</code><a class="heading-anchor" href="#sec-12-5-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $DICT_TRUNCATE_FLAG=1 adventure.inf
+</code></pre>
+<p>Controls the meaning of the dictionary flag bit 6:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Flag 6 is set on all verb words (legacy behavior, default)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Flag 6 is set on words that were truncated beyond <code>$DICT_WORD_SIZE</code> characters</td>
+</tr>
+</tbody>
+</table>
+<p>When set to 1, the flag provides useful information: it lets the game detect
+that a player's input word was longer than the dictionary's resolution and may
+have been ambiguous.</p>
+<h3 id="sec-12-5-7">12.5.7 <code>$GRAMMAR_META_FLAG</code><a class="heading-anchor" href="#sec-12-5-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $GRAMMAR_META_FLAG=1 adventure.inf
+</code></pre>
+<p>When set to 1, it enables per-action meta flags in the grammar table. Normally,
+the &quot;meta&quot; attribute (meaning an action that is out-of-world, like SAVE or QUIT)
+is stored on verb dictionary words. With this setting, each action can be marked
+as meta, and meta action numbers are sorted before non-meta ones.</p>
+<p>When enabled, the compiler defines a constant <code>#highest_meta_action_number</code> that
+the library can use at runtime to test whether an action is meta quickly.</p>
+<p>Test for this feature using <code>#ifdef GRAMMAR_META_FLAG</code> rather than checking the
+value.</p>
+<h3 id="sec-12-5-8">12.5.8 <code>$LONG_DICT_FLAG_BUG</code><a class="heading-anchor" href="#sec-12-5-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $LONG_DICT_FLAG_BUG=0 adventure.inf
+</code></pre>
+<p>Controls backward compatibility with a long-standing bug in how the <code>//p</code>
+(plural) flag was applied to dictionary words longer than <code>$DICT_WORD_SIZE</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Retain old buggy behavior (default)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Use correct flag handling</td>
+</tr>
+</tbody>
+</table>
+<p>The default of 1 preserves compatibility with existing games. Set to 0 only when
+developing new games or when you are certain the fix does not affect your
+project.</p>
+<h3 id="sec-12-5-9">12.5.9 <code>$STRIP_UNREACHABLE_LABELS</code><a class="heading-anchor" href="#sec-12-5-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $STRIP_UNREACHABLE_LABELS=1 adventure.inf
+</code></pre>
+<p>When set to 1 (the default), the compiler removes labels in generated code that
+can never be reached. This is a minor optimization that slightly reduces code
+size without affecting behavior. Set to 0 only if you suspect a compiler
+code-generation bug related to label stripping.</p>
+<h2 id="sec-12-6">12.6 Trace Options<a class="heading-anchor" href="#sec-12-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Trace options provide fine-grained control over compiler diagnostic output. They
+use the <code>$!</code> prefix and replace several older dash switches, as well as the
+<code>Trace</code> directive.</p>
+<h3 id="sec-12-6-1">12.6.1 Syntax<a class="heading-anchor" href="#sec-12-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>inform $!STATS adventure.inf
+inform $!MAP=2 adventure.inf
+</code></pre>
+<p>The simple form <code>$!TRACEOPT</code> sets the named option to level 1. The form
+<code>$!TRACEOPT=N</code> sets it to a specific level. All trace options default to level 0
+(off). The bare form <code>$!</code> (with no option name) prints a list of all supported
+trace options.</p>
+<p>The long option equivalents are:</p>
+<pre><code>inform --trace STATS adventure.inf
+inform --trace MAP=2 adventure.inf
+inform --helptrace adventure.inf
+</code></pre>
+<h3 id="sec-12-6-2">12.6.2 Complete Trace Option Reference<a class="heading-anchor" href="#sec-12-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Trace option</th>
+<th>Levels</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$!ACTIONS</code></td>
+<td>1-2</td>
+<td>Show all actions defined. Level 2 also lists them as they are defined during compilation.</td>
+</tr>
+<tr>
+<td><code>$!ASM</code></td>
+<td>1-4</td>
+<td>Trace assembly (same as <code>-a</code>). Level 1: instructions. Level 2: add hex encoding. Level 3: add branch optimization. Level 4: maximum detail.</td>
+</tr>
+<tr>
+<td><code>$!BPATCH</code></td>
+<td>1-2</td>
+<td>Show backpatch results. Level 2 also shows markers as they are added during compilation.</td>
+</tr>
+<tr>
+<td><code>$!DICT</code></td>
+<td>1-2</td>
+<td>Display the dictionary table. Level 2 also shows the byte encoding of each entry.</td>
+</tr>
+<tr>
+<td><code>$!EXPR</code></td>
+<td>1-3</td>
+<td>Show expression parse trees. Higher levels show progressively more internal detail.</td>
+</tr>
+<tr>
+<td><code>$!FILES</code></td>
+<td>1</td>
+<td>List all files opened during compilation.</td>
+</tr>
+<tr>
+<td><code>$!FINDABBREVS</code></td>
+<td>1-2</td>
+<td>Show decisions during abbreviation optimization (<code>-u</code>). Level 2 includes three-letter-block analysis.</td>
+</tr>
+<tr>
+<td><code>$!FREQ</code></td>
+<td>1</td>
+<td>Show abbreviation frequency data (same as <code>-f</code>). Only meaningful with <code>-e</code>.</td>
+</tr>
+<tr>
+<td><code>$!MAP</code></td>
+<td>1-3</td>
+<td>Print memory map (same as <code>-z</code>). Level 2 adds percentage utilization. Level 3 adds byte counts.</td>
+</tr>
+<tr>
+<td><code>$!MEM</code></td>
+<td>1</td>
+<td>Show the compiler's own internal memory allocations.</td>
+</tr>
+<tr>
+<td><code>$!OBJECTS</code></td>
+<td>1</td>
+<td>Display the object tree table.</td>
+</tr>
+<tr>
+<td><code>$!PROPS</code></td>
+<td>1</td>
+<td>Show all attributes and properties defined.</td>
+</tr>
+<tr>
+<td><code>$!RUNTIME</code></td>
+<td>1-3</td>
+<td>Insert runtime function call tracing (same as <code>-g</code>). Level 1: user functions. Level 2: add library. Level 3: add veneer.</td>
+</tr>
+<tr>
+<td><code>$!STATS</code></td>
+<td>1</td>
+<td>Print compilation statistics (same as <code>-s</code>).</td>
+</tr>
+<tr>
+<td><code>$!SYMBOLS</code></td>
+<td>1-2</td>
+<td>Display the symbol table. Level 2 also shows compiler-defined symbols.</td>
+</tr>
+<tr>
+<td><code>$!SYMDEF</code></td>
+<td>1</td>
+<td>Show each symbol as it is noticed and defined. Useful for debugging name conflicts.</td>
+</tr>
+<tr>
+<td><code>$!TOKENS</code></td>
+<td>1-3</td>
+<td>Show token lexing. Level 2 adds token types. Level 3 adds lexical context.</td>
+</tr>
+<tr>
+<td><code>$!VERBS</code></td>
+<td>1</td>
+<td>Display the verb grammar table.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12-6-3">12.6.3 Relationship to Dash Switches<a class="heading-anchor" href="#sec-12-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Several trace options have equivalent dash switches:</p>
+<table>
+<thead>
+<tr>
+<th>Trace option</th>
+<th>Equivalent switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$!ASM</code></td>
+<td><code>-a</code></td>
+</tr>
+<tr>
+<td><code>$!FREQ</code></td>
+<td><code>-f</code></td>
+</tr>
+<tr>
+<td><code>$!MAP</code></td>
+<td><code>-z</code></td>
+</tr>
+<tr>
+<td><code>$!RUNTIME</code></td>
+<td><code>-g</code></td>
+</tr>
+<tr>
+<td><code>$!STATS</code></td>
+<td><code>-s</code></td>
+</tr>
+</tbody>
+</table>
+<p>The trace option form is preferred in new projects because it supports multiple
+levels and is more self-documenting. In older compiler versions, additional dash
+switches existed for some of the information now provided by trace options;
+these switches have been removed.</p>
+<h2 id="sec-12-7">12.7 Target Selection<a class="heading-anchor" href="#sec-12-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler can produce output for two virtual machines: the Z-machine and
+Glulx. The target is selected with the <code>-v</code> and <code>-G</code> switches and affects nearly
+every aspect of compilation, from the available address space to the dictionary
+format.</p>
+<h3 id="sec-12-7-1">12.7.1 Z-Machine Versions<a class="heading-anchor" href="#sec-12-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The Z-machine exists in several versions. The compiler supports versions 3
+through 8, selected with the <code>-v</code> switch. The default is version 5.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Max size</th>
+<th>Scale factor</th>
+<th>Notable features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V3</strong></td>
+<td>128 KB</td>
+<td>2</td>
+<td>Original Infocom format. Status line. No bold/italic. 32 attributes. 1-byte property numbers. Score or time display.</td>
+</tr>
+<tr>
+<td><strong>V4</strong></td>
+<td>256 KB</td>
+<td>4</td>
+<td>64 KB of dynamic memory. Bold/italic text. Timed keyboard input. 48 attributes.</td>
+</tr>
+<tr>
+<td><strong>V5</strong></td>
+<td>256 KB</td>
+<td>4</td>
+<td>The standard version for modern games. Full instruction set. Undo support. Unicode extensions. Recommended unless you have a reason to choose otherwise.</td>
+</tr>
+<tr>
+<td><strong>V6</strong></td>
+<td>512 KB</td>
+<td>4</td>
+<td>Graphical version. Proportional fonts, pictures, sound, mouse input. Extended memory map. Rarely used; limited interpreter support.</td>
+</tr>
+<tr>
+<td><strong>V7</strong></td>
+<td>512 KB</td>
+<td>4</td>
+<td>Extended memory map (like V6) with the V5 instruction set. No graphics. Rarely used.</td>
+</tr>
+<tr>
+<td><strong>V8</strong></td>
+<td>512 KB</td>
+<td>8</td>
+<td>Largest Z-machine format. Same instruction set as V5 but with a higher scale factor that doubles the address space for routines and strings. Suitable for large text-heavy games that exceed V5 limits.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Internal parameters by version:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>V3</th>
+<th>V4</th>
+<th>V5</th>
+<th>V6</th>
+<th>V7</th>
+<th>V8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instruction set</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Packed address scale</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Length scale factor</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Extended memory map</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-12-7-2">12.7.2 Glulx<a class="heading-anchor" href="#sec-12-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Glulx is selected with the <code>-G</code> switch:</p>
+<pre><code>inform -G adventure.inf
+</code></pre>
+<p>Glulx is a 32-bit virtual machine designed to overcome the Z-machine's size
+limitations. It supports:</p>
+<ul>
+<li>A 32-bit address space (up to 4 GB, though practical limits are much lower).</li>
+<li>Unlimited objects, properties, attributes (beyond the Z-machine's fixed
+maximums).</li>
+<li>Full Unicode string handling.</li>
+<li>32-bit integers (vs. 16-bit in the Z-machine).</li>
+<li>Larger stack and more local variables.</li>
+<li>Huffman-compressed strings (enabled by default with <code>-H</code>).</li>
+<li>The Glk I/O system for input, output, graphics, and sound.</li>
+</ul>
+<p>When compiling for Glulx, several settings use different defaults (for example,
+<code>$DICT_WORD_SIZE</code> defaults to 9 - and unlike Z-code, where it is fixed at 6 and
+any attempt to change it is a fatal error, in Glulx it is freely adjustable -
+see <a href="#sec-12-4-3" class="xref">§12.4.3</a>), and Z-machine-specific settings like <code>$ZCODE_HEADER_EXT_WORDS</code> are
+ignored.</p>
+<h3 id="sec-12-7-3">12.7.3 Specifying the Glulx VM Version<a class="heading-anchor" href="#sec-12-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When in Glulx mode, the <code>-v</code> switch specifies the target Glulx VM version using
+dotted notation:</p>
+<pre><code>inform -G -v3.1.2 adventure.inf
+</code></pre>
+<p>If no <code>-v</code> switch is given in Glulx mode, the compiler targets a default Glulx
+version appropriate for the features used. The Glulx version determines which VM
+opcodes and capabilities are available to the compiled game; most interpreters
+support version 3.1.2 or later.</p>
+<h3 id="sec-12-7-4">12.7.4 Choosing a Target<a class="heading-anchor" href="#sec-12-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For most new interactive fiction projects:</p>
+<ul>
+<li>Use <strong>Z-machine V5</strong> (the default) for games of moderate size that need
+maximum interpreter compatibility. Nearly every Z-machine interpreter supports
+V5.</li>
+<li>Use <strong>Z-machine V8</strong> for large Z-machine games that exceed V5's 256 KB limit
+but must remain in Z-machine format.</li>
+<li>Use <strong>Glulx</strong> for games that need large dictionaries, many objects, full
+Unicode, or multimedia capabilities. Glulx interpreters are widely available
+on all major platforms.</li>
+</ul>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch11.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 11: Invoking the Compiler</span></a><a class="pn pn-next" href="ch13.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 13: Compilation Model</span></a></nav>
+</main>
+</div>
+</body>
+</html>

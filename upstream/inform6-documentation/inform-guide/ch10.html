@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10: Compiler Directives - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html" class="active" aria-current="page">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-10">Chapter 10: Compiler Directives</h1>
+<p>Compiler directives are top-level instructions processed at compile time. They
+define program structure, declare data, configure compilation, and control
+conditional inclusion. Unlike statements (which appear inside routines),
+directives appear at the outermost level of source files, with a few exceptions
+noted in <a href="#sec-10-12" class="xref">§10.12</a>.</p>
+<p>Directives are not case-sensitive. The following declarations are equivalent:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> varname;
+GLOBAL varname;
+global varname;
+</code></pre>
+<p>Directives may optionally be written with a <code>#</code> prefix:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Global</span> varname;
+</code></pre>
+<p>For top-level directives, the <code>#</code> is optional. However, the small set of
+directives permitted inside routines and object definitions (<a href="#sec-10-12" class="xref">§10.12</a>) must use
+the <code>#</code> prefix.</p>
+<h2 id="sec-10-1">10.1 Data Definition Directives<a class="heading-anchor" href="#sec-10-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-10-1-1">10.1.1 Constant<a class="heading-anchor" href="#sec-10-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Constant</code> directive defines a named compile-time constant. It has several
+forms:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> MAX_ITEMS;               <span class="tok-comment">! defines MAX_ITEMS with value 0</span>
+<span class="tok-directive">Constant</span> MAX_ITEMS = <span class="tok-num">20</span>;          <span class="tok-comment">! defines with an explicit value</span>
+<span class="tok-directive">Constant</span> MAX_ITEMS <span class="tok-num">20</span>;            <span class="tok-comment">! equivalent (= is optional)</span>
+<span class="tok-directive">Constant</span> TOTAL = MAX_ITEMS * <span class="tok-num">3</span>;   <span class="tok-comment">! computed from a constant expression</span>
+</code></pre>
+<p>Multiple constants may be declared in a single directive,separated by commas:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> NORTH = <span class="tok-num">1</span>, SOUTH = <span class="tok-num">2</span>, EAST = <span class="tok-num">3</span>, WEST = <span class="tok-num">4</span>;
+</code></pre>
+<p>A constant cannot normally be redefined: a second <code>Constant</code> directive for the
+same name produces a compiler error, regardless of whether the value matches.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> DEBUG;           <span class="tok-comment">! first definition (value 0)</span>
+<span class="tok-comment">! Constant DEBUG;         ! ERROR: name already in use</span>
+<span class="tok-comment">! Constant DEBUG = 1;     ! ERROR: name already in use</span>
+</code></pre>
+<p>To make a constant defined only when not already defined elsewhere, use the
+<code>Default</code> directive (see <a href="#sec-10-1-4" class="xref">§10.1.4</a>). To explicitly remove a previous definition so
+the name can be reassigned, use the <code>Undef</code> directive (see <a href="#sec-10-9-1" class="xref">§10.9.1</a>); after
+<code>Undef</code>, a subsequent <code>Constant</code> declaration for the same name is accepted:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> GAME_VERSION = <span class="tok-num">1</span>;
+<span class="tok-directive">Undef</span> GAME_VERSION;
+<span class="tok-directive">Constant</span> GAME_VERSION = <span class="tok-num">2</span>;     <span class="tok-comment">! now GAME_VERSION is 2</span>
+</code></pre>
+<p>Constants defined with no value are typically used as flags to be tested with
+<code>#Ifdef</code> (see <a href="#sec-10-5-1" class="xref">§10.5.1</a>).</p>
+<h3 id="sec-10-1-2">10.1.2 Global<a class="heading-anchor" href="#sec-10-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Global</code> directive declares a global variable. See <a href="ch03.html#sec-3-1" class="xref">§3.1</a> for a full
+discussion of global variable storage and limits.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> turn_count;            <span class="tok-comment">! initialized to 0</span>
+<span class="tok-directive">Global</span> score = <span class="tok-num">100</span>;           <span class="tok-comment">! initialized to 100</span>
+<span class="tok-directive">Global</span> score <span class="tok-num">100</span>;             <span class="tok-comment">! equivalent (= is optional)</span>
+</code></pre>
+<p>It is safe to declare a global variable more than once. At most one declaration
+should give an initial value. Providing the same compile-time constant value in
+multiple declarations is also accepted.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> The Z-machine provides exactly <strong>240</strong> global variable slots.
+Seven are reserved by the compiler for internal use, leaving <strong>233</strong> for
+user-declared globals.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> Glulx places no fixed upper bound on the number of global
+variables; they are allocated dynamically.</p>
+</blockquote>
+<h3 id="sec-10-1-3">10.1.3 Array<a class="heading-anchor" href="#sec-10-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Array</code> directive declares an array. See <a href="ch08.html#sec-8" class="xref">§8</a> for full documentation of array
+types, initializers, and access patterns.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> inventory -&gt; <span class="tok-num">20</span>;
+<span class="tok-directive">Array</span> exits --&gt; <span class="tok-num">50</span>;
+<span class="tok-directive">Array</span> title <span class="tok-keyword">string</span> <span class="tok-str">"Zork"</span>;
+<span class="tok-directive">Array</span> scores table <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">0</span>;
+<span class="tok-directive">Array</span> input_buffer buffer <span class="tok-num">120</span>;
+<span class="tok-directive">Array</span> flags static -&gt; <span class="tok-num">1</span> <span class="tok-num">0</span> <span class="tok-num">1</span> <span class="tok-num">0</span>;
+</code></pre>
+<h3 id="sec-10-1-4">10.1.4 Default<a class="heading-anchor" href="#sec-10-1-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Default</code> directive defines a constant only if it has not already been
+defined. This is the primary mechanism by which library files provide default
+values that games can override.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Default</span> MAX_CARRIED <span class="tok-num">100</span>;
+<span class="tok-directive">Default</span> AMUSING_PROVIDED <span class="tok-num">0</span>;
+</code></pre>
+<p>If the name is already defined (whether by <code>Constant</code>, as a routine name, or any
+other symbol), the <code>Default</code> directive has no effect. A typical pattern is:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! In the game file (compiled first):</span>
+<span class="tok-directive">Constant</span> MAX_CARRIED <span class="tok-num">10</span>;
+
+<span class="tok-comment">! In a library file (included later):</span>
+<span class="tok-directive">Default</span> MAX_CARRIED <span class="tok-num">100</span>;    <span class="tok-comment">! no effect - MAX_CARRIED is already 10</span>
+</code></pre>
+<h2 id="sec-10-2">10.2 Object and Class Directives<a class="heading-anchor" href="#sec-10-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-10-2-1">10.2.1 Object<a class="heading-anchor" href="#sec-10-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Object</code> directive declares an object. See <a href="ch07.html#sec-7-1" class="xref">§7.1</a> for the full syntax and
+detailed discussion.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span> study
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'brass'</span> <span class="tok-dict">'lamp'</span>,
+         description <span class="tok-str">"A well-polished brass lamp."</span>,
+    <span class="tok-keyword">has</span>  light;
+</code></pre>
+<h3 id="sec-10-2-2">10.2.2 Nearby<a class="heading-anchor" href="#sec-10-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Nearby</code> directive is equivalent to <code>Object -&gt;</code>. It places the new object as
+a child of the most recently declared object at the previous nesting level.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> study <span class="tok-str">"Study"</span>;
+
+<span class="tok-directive">Nearby</span> desk <span class="tok-str">"oak desk"</span>
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'oak'</span> <span class="tok-dict">'desk'</span>,
+         description <span class="tok-str">"A sturdy desk."</span>;
+
+<span class="tok-directive">Nearby</span> chair <span class="tok-str">"wooden chair"</span>
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'wooden'</span> <span class="tok-dict">'chair'</span>;
+</code></pre>
+<p>This is equivalent to:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> study <span class="tok-str">"Study"</span>;
+<span class="tok-directive">Object</span> -&gt; desk <span class="tok-str">"oak desk"</span> ...;
+<span class="tok-directive">Object</span> -&gt; chair <span class="tok-str">"wooden chair"</span> ...;
+</code></pre>
+<h3 id="sec-10-2-3">10.2.3 Class<a class="heading-anchor" href="#sec-10-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Class</code> directive declares a class. See <a href="ch07.html#sec-7-6" class="xref">§7.6</a> for the full syntax and <a href="ch07.html#sec-7-7" class="xref">§7.7</a>
+for the inheritance rules.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Treasure(<span class="tok-num">10</span>)
+    <span class="tok-keyword">with</span> value <span class="tok-num">0</span>,
+         description <span class="tok-str">"A precious treasure."</span>,
+    <span class="tok-keyword">has</span>  scored;
+</code></pre>
+<h3 id="sec-10-2-4">10.2.4 Attribute<a class="heading-anchor" href="#sec-10-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Attribute</code> directive declares a boolean attribute that can be assigned to
+objects with the <code>has</code> keyword and tested at runtime with <code>has</code> and <code>hasnt</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Attribute</span> light;
+<span class="tok-directive">Attribute</span> edible;
+<span class="tok-directive">Attribute</span> locked alias lockable;   <span class="tok-comment">! alias for an existing attribute</span>
+</code></pre>
+<p>The <code>alias</code> form creates a second name for an existing attribute. Both names
+refer to the same underlying bit.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> The Z-machine (version 4 and later) supports up to <strong>48</strong>
+attributes (numbered 0-47). Z-machine version 3 supports only 32. The compiler
+and library reserve some of these.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> The number of attributes is controlled by the <code>$NUM_ATTR_BYTES</code>
+setting. The default is 7 bytes (56 attributes), but this can be increased.</p>
+</blockquote>
+<h3 id="sec-10-2-5">10.2.5 Property<a class="heading-anchor" href="#sec-10-2-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Property</code> directive declares a common property. There are several forms:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Property</span> door_dir;                   <span class="tok-comment">! common property, no default</span>
+<span class="tok-directive">Property</span> capacity <span class="tok-num">100</span>;               <span class="tok-comment">! common property with default value</span>
+<span class="tok-directive">Property</span> additive describe;          <span class="tok-comment">! additive: inherited values accumulate</span>
+<span class="tok-directive">Property</span> individual preference;      <span class="tok-comment">! individual property</span>
+<span class="tok-directive">Property</span> door_dir alias door_to;     <span class="tok-comment">! alias for an existing property</span>
+</code></pre>
+<p>The <code>additive</code> keyword causes a property's values to accumulate through the
+inheritance chain rather than being overridden. The library uses this for
+properties such as <code>name</code>.</p>
+<p>The <code>individual</code> keyword declares a property that is stored per object rather
+than in the common property table. Individual properties have no default value
+and cannot be combined with <code>additive</code> - the compiler rejects that combination
+with an explicit error (<code>'individual' incompatible with 'additive'</code>). The
+<code>alias</code> keyword likewise does not apply to an individual property (an
+<code>individual</code> declaration is processed and finishes before any <code>alias</code> clause
+would take effect).</p>
+<p>The <code>long</code> keyword is accepted for backward compatibility but has no effect on
+the output. Using it produces an obsolete-usage warning.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> The Z-machine (version 4 and later) allows up to <strong>63</strong> common
+properties (numbered 1-63). Slots <code>2</code> (the class-inheritance table) and <code>3</code>
+(the instance-variables table) are reserved by the compiler for internal use,
+leaving <strong>61</strong> common properties available for use. Slot <code>1</code> is <code>name</code>, which
+the compiler predeclares as a built-in additive property; the standard library
+does not declare it. (Z-machine version 3 supports only 29 common properties.)</p>
+</blockquote>
+<h2 id="sec-10-3">10.3 Source Organization Directives<a class="heading-anchor" href="#sec-10-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-10-3-1">10.3.1 Include<a class="heading-anchor" href="#sec-10-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Use the <code>Include</code> directive to insert the contents of another source file at the
+current location in the source.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;          <span class="tok-comment">! searches include path</span>
+<span class="tok-directive">Include</span> <span class="tok-str">"&gt;MyExtras"</span>;       <span class="tok-comment">! searches same directory as current file</span>
+</code></pre>
+<p>The <code>&quot;&gt;&quot;</code> prefix tells the compiler to look for the file in the same directory
+as the main source file (the one named on the command line) - not the directory
+of whichever included file the <code>Include</code> directive appears in. Without it, the
+compiler searches each directory specified by the <code>+include_path</code> command-line
+option (or, if that option is empty, looks up the bare filename through the
+operating system, which typically resolves to the current working directory).</p>
+<p>Files are included textually: the effect is as if the contents of the included
+file replaced the <code>Include</code> directive.</p>
+<h3 id="sec-10-3-2">10.3.2 Link<a class="heading-anchor" href="#sec-10-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Link</code> directive was formerly used to link precompiled modules. This
+directive now produces a compiler error.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Link</span> <span class="tok-str">"module"</span>;             <span class="tok-comment">! ERROR in compiler 6.40+</span>
+</code></pre>
+<h3 id="sec-10-3-3">10.3.3 Replace<a class="heading-anchor" href="#sec-10-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Replace</code> directive allows a routine defined later in the compilation
+process (typically in a library file) to be replaced with a new definition.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Replace</span> DrawStatusLine;
+
+[ DrawStatusLine;
+    <span class="tok-comment">! Custom status line drawing code</span>
+    <span class="tok-asm">@set_cursor</span> <span class="tok-num">1</span> <span class="tok-num">1</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"My Custom Status"</span>;
+];
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;          <span class="tok-comment">! the library's DrawStatusLine is ignored</span>
+</code></pre>
+<p>A second form preserves access to the original routine under a new name:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Replace</span> BurnSub OriginalBurnSub;
+
+[ BurnSub;
+    <span class="tok-keyword">if</span> (noun == candle) <span class="tok-keyword">return</span> OriginalBurnSub();
+    <span class="tok-str">"You shouldn't play with fire."</span>;
+];
+</code></pre>
+<p>When multiple definitions of a replaced routine exist, the last-defined version
+in a normal file takes precedence. Definitions in <code>System_file</code> files and the
+veneer are only used if no normal-file definition exists.</p>
+<h3 id="sec-10-3-4">10.3.4 Stub<a class="heading-anchor" href="#sec-10-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Stub</code> directive creates a minimal do-nothing routine if no routine with
+that name has been defined. The routine takes a specified number of local
+variables (0-4) and returns <code>false</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Stub</span> AfterLife <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> ChooseObjects <span class="tok-num">2</span>;
+</code></pre>
+<p><code>Stub</code> is used by the library to provide default entry points. If the game
+defines its own version of the routine, the stub is not created.</p>
+<h3 id="sec-10-3-5">10.3.5 System_file<a class="heading-anchor" href="#sec-10-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>System_file</code> directive marks the current source file as a system file (a
+library or infrastructure file, rather than game author code).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">System_file</span>;
+</code></pre>
+<p>This affects how errors and warnings are reported: the compiler may suppress or
+reformat messages originating from system files. It also affects <code>Replace</code>
+precedence (<a href="#sec-10-3-3" class="xref">§10.3.3</a>): definitions in system files are overridden by definitions
+in normal files.</p>
+<h2 id="sec-10-4">10.4 Compilation Configuration<a class="heading-anchor" href="#sec-10-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-10-4-1">10.4.1 Release<a class="heading-anchor" href="#sec-10-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Release</code> directive sets the release number stored in the story file header.</p>
+<pre data-lang="inform6"><code class="language-inform6">Release <span class="tok-num">7</span>;
+</code></pre>
+<p>The release number is a single integer. It does not affect compilation but is
+embedded in the output file for version-tracking purposes.</p>
+<h3 id="sec-10-4-2">10.4.2 Serial<a class="heading-anchor" href="#sec-10-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Serial</code> directive sets the six-character serial number stored in the story
+file header. By default, the compiler uses the current date in <code>YYMMDD</code> format.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Serial</span> <span class="tok-str">"250115"</span>;           <span class="tok-comment">! must be exactly 6 digits in a string</span>
+</code></pre>
+<h3 id="sec-10-4-3">10.4.3 Statusline<a class="heading-anchor" href="#sec-10-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Statusline</code> directive controls the format of the status line displayed by
+the interpreter.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Statusline</span> score;          <span class="tok-comment">! show score and turns (default)</span>
+<span class="tok-directive">Statusline</span> time;           <span class="tok-comment">! show the time of day</span>
+</code></pre>
+<p>This directive sets a flag in the story file header. Its effect depends on the
+interpreter honoring the flag.</p>
+<h3 id="sec-10-4-4">10.4.4 Version<a class="heading-anchor" href="#sec-10-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Version</code> directive sets the Z-machine version number for the output file.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Version</span> <span class="tok-num">5</span>;                 <span class="tok-comment">! compile for Z-machine version 5</span>
+</code></pre>
+<p>Valid values are 3, 4, 5, 6, 7, and 8. This directive generates a deprecation
+warning; the preferred method is the <code>-v</code> command-line switch or <code>!% -v5</code> header
+comment.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> This directive applies only to Z-machine compilation. It has
+no effect when compiling for Glulx.</p>
+</blockquote>
+<h3 id="sec-10-4-5">10.4.5 Switches<a class="heading-anchor" href="#sec-10-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Switches</code> directive passes command-line switch options from within the
+source file.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Switches</span> v5s;              <span class="tok-comment">! equivalent to command-line -v5 -s</span>
+</code></pre>
+<p>This directive is deprecated and generates a warning. Use <code>!%</code> header comments
+instead:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% -v5</span>
+<span class="tok-comment">!% -s</span>
+</code></pre>
+<p>The <code>Switches</code> directive must appear before the first constant or routine
+definition.</p>
+<h2 id="sec-10-5">10.5 Conditional Compilation<a class="heading-anchor" href="#sec-10-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Conditional compilation directives control which sections of source code are
+compiled by evaluating conditions at compile time. They can be nested up to 32
+levels deep.</p>
+<p>Every opening directive (<code>Ifdef</code>, <code>Ifndef</code>, <code>Iftrue</code>, <code>Iffalse</code>, <code>IFV3</code>, <code>IFV5</code>)
+must be matched by a closing <strong><code>Endif</code></strong> directive. The <code>Endif</code> directive takes
+no arguments and is terminated by <code>;</code> like any other directive. An <code>Ifnot</code>
+directive (see <a href="#sec-10-5-3" class="xref">§10.5.3</a>) may optionally appear once between the opening directive
+and its <code>Endif</code> to introduce an &quot;else&quot; branch.</p>
+<h3 id="sec-10-5-1">10.5.1 Ifdef and Ifndef<a class="heading-anchor" href="#sec-10-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>Ifdef</code> compiles a block only if a named symbol is defined. <code>Ifndef</code> is the
+inverse.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> DEBUG;
+[ DebugPrint txt;
+    <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) txt, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+];
+<span class="tok-meta">#Endif</span>;
+
+<span class="tok-meta">#Ifndef</span> CUSTOM_BANNER;
+[ Banner;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Welcome to the game!<span class="tok-esc">^</span>"</span>;
+];
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>The tested symbol can be any identifier: a constant, a global variable, a
+routine name, an object, a class, or an attribute. The test checks only whether
+the symbol has been defined at the point of the directive.</p>
+<p>A special pseudo-symbol of the form <code>VN_nnnn</code> is recognized by <code>Ifdef</code> and
+<code>Ifndef</code> for testing the compiler version: <code>VN_nnnn</code> is considered defined when
+the compiler version number is at least <em>nnnn</em>. Compiler version numbers use the
+form <code>1644</code> for Inform 6.44, <code>1640</code> for 6.40, and so on. <code>VN_nnnn</code> is not a real
+symbol and cannot be referenced in any other context.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> VN_1640;
+<span class="tok-comment">! Code requiring compiler 6.40 or later</span>
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<h3 id="sec-10-5-2">10.5.2 Iftrue and Iffalse<a class="heading-anchor" href="#sec-10-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>Iftrue</code> compiles a block when a constant expression evaluates to a nonzero
+(true) value. <code>Iffalse</code> compiles when the expression evaluates to zero (false).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Iftrue</span> MAX_ITEMS &gt; <span class="tok-num">50</span>;
+<span class="tok-directive">Array</span> large_inventory --&gt; MAX_ITEMS;
+<span class="tok-meta">#Endif</span>;
+
+<span class="tok-meta">#Iffalse</span> WORDSIZE == <span class="tok-num">2</span>;
+<span class="tok-comment">! This code is only compiled on Glulx (WORDSIZE is 4).</span>
+<span class="tok-directive">Global</span> extra_data;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>The expression must be evaluable at compile time, using only constants,
+compiler-defined symbols, and arithmetic operators.</p>
+<h3 id="sec-10-5-3">10.5.3 Ifnot<a class="heading-anchor" href="#sec-10-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>Ifnot</code> provides an else-branch for any conditional directive. It must appear
+between the opening <code>Ifdef</code>/<code>Ifndef</code>/<code>Iftrue</code>/<code>Iffalse</code>/<code>IFV3</code>/<code>IFV5</code> and the
+closing <code>Endif</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> TARGET_ZCODE;
+<span class="tok-comment">! Z-machine-specific code</span>
+<span class="tok-directive">Constant</span> HEADER_SIZE <span class="tok-num">64</span>;
+<span class="tok-meta">#Ifnot</span>;
+<span class="tok-comment">! Glulx-specific code</span>
+<span class="tok-directive">Constant</span> HEADER_SIZE <span class="tok-num">36</span>;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>Each conditional block may contain at most one <code>Ifnot</code>.</p>
+<h3 id="sec-10-5-4">10.5.4 IFV3 and IFV5<a class="heading-anchor" href="#sec-10-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>IFV3</code> compiles a block only when targeting Z-machine version 3.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#IFV3</span>;
+<span class="tok-comment">! V3-only code (e.g., limited status line handling)</span>
+<span class="tok-meta">#Endif</span>;
+
+<span class="tok-meta">#IFV5</span>;
+<span class="tok-comment">! V4+ and Glulx code</span>
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>Despite its name, <code>IFV5</code> does not restrict compilation to version 5
+specifically. It covers all versions from 4 onward, including Glulx. The name is
+a historical artifact. <code>IFV3</code> is equivalent to:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> TARGET_ZCODE;
+<span class="tok-meta">#Iftrue</span> (<span class="tok-meta">#version_number</span> &lt;= <span class="tok-num">3</span>);
+<span class="tok-comment">! ...</span>
+<span class="tok-meta">#Endif</span>;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<h3 id="sec-10-5-5">10.5.5 Nesting and Scope<a class="heading-anchor" href="#sec-10-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Conditional directives can be nested up to 32 levels deep:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> TARGET_ZCODE;
+    <span class="tok-meta">#Iftrue</span> (<span class="tok-meta">#version_number</span> &gt;= <span class="tok-num">5</span>);
+        <span class="tok-meta">#Ifdef</span> DEBUG;
+        <span class="tok-comment">! Z-code v5+ debug-only code</span>
+        <span class="tok-meta">#Endif</span>;
+    <span class="tok-meta">#Endif</span>;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>Conditional compilation is one of the few directive categories that can appear
+inside routines and object definitions when prefixed with <code>#</code> (see <a href="#sec-10-12" class="xref">§10.12</a>):</p>
+<pre data-lang="inform6"><code class="language-inform6">[ MyRoutine;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Starting...<span class="tok-esc">^</span>"</span>;
+    <span class="tok-meta">#Ifdef</span> DEBUG;
+    <span class="tok-keyword">print</span> <span class="tok-str">"[Debug mode active]<span class="tok-esc">^</span>"</span>;
+    <span class="tok-meta">#Endif</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h2 id="sec-10-6">10.6 Text and Character Directives<a class="heading-anchor" href="#sec-10-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-10-6-1">10.6.1 Abbreviate<a class="heading-anchor" href="#sec-10-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Abbreviate</code> directive declares a text string to be used for Z-machine text
+compression. Abbreviations are only created when the economy (<code>-e</code>) switch is
+active; without it, the directive is silently skipped.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Abbreviate</span> <span class="tok-str">"the "</span>;
+<span class="tok-directive">Abbreviate</span> <span class="tok-str">"You "</span>;
+<span class="tok-directive">Abbreviate</span> <span class="tok-str">"ing "</span>;
+</code></pre>
+<p>Abbreviations reduce the size of the encoded text in the story file. The
+compiler substitutes frequently occurring strings with compact tokens.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> The number of abbreviations is controlled by <code>$MAX_ABBREVS</code>.
+The hard ceiling is <strong>96</strong>, but <code>$MAX_ABBREVS</code> and <code>$MAX_DYNAMIC_STRINGS</code> must
+sum to exactly 96, so raising one requires lowering the other (their defaults
+are 64 and 32). Abbreviation strings may be of any length (earlier compiler
+versions limited them to 64 characters).</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> The <code>Abbreviate</code> directive has no effect when compiling for Glulx,
+which uses a different text encoding.</p>
+</blockquote>
+<h3 id="sec-10-6-2">10.6.2 Lowstring<a class="heading-anchor" href="#sec-10-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Lowstring</code> directive defines an encoded string placed in low memory (the
+same pool used by the abbreviations table, near the start of the story file).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Lowstring</span> MyText <span class="tok-str">"Hello, world!"</span>;
+</code></pre>
+<p>The constant <code>MyText</code> holds the byte address of the string divided by 2. On
+Z-machine version 3, packed string addresses are also computed as byte addresses
+divided by 2, so <code>MyText</code> is itself a packed string address and can be printed
+directly:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) MyText;     <span class="tok-comment">! Z-machine v3 only</span>
+</code></pre>
+<p>On Z-machine versions 4 and later, packed string addresses use a larger scale
+factor (4 in v4-7, 8 in v8), so <code>MyText</code> is <strong>not</strong> a packed address.
+<code>print (string) MyText</code> would misdecode the address. To print the string by its
+byte address, multiply by 2 and use <code>print (address)</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> (address) (<span class="tok-num">2</span> * MyText);   <span class="tok-comment">! Z-machine v4+</span>
+</code></pre>
+<p><code>Lowstring</code> is rarely needed; it exists for backward compatibility with
+Inform 5. The more common approach for dynamic string references is the <code>string</code>
+statement.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> <code>Lowstring</code> is supported only on the Z-machine.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> <code>Lowstring</code> is not supported on Glulx.</p>
+</blockquote>
+<h3 id="sec-10-6-3">10.6.3 Zcharacter<a class="heading-anchor" href="#sec-10-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Zcharacter</code> directive customizes the Z-character alphabet table used to
+encode text in the story file, and (in one form) configures additional
+parser-terminating characters.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> <span class="tok-dict">'ä'</span>;                         <span class="tok-comment">! Add a character to the alphabet</span>
+<span class="tok-directive">Zcharacter</span> <span class="tok-str">"abcdefghijklmnopqrstuvwxyz"</span> <span class="tok-comment">! redefine all three alphabet rows</span>
+           <span class="tok-str">"ABCDEFGHIJKLMNOPQRSTUVWXYZ"</span>
+           <span class="tok-str">"0123456789.,!?_#'/<span class="tok-esc">@{5c}</span>-:()"</span>;
+<span class="tok-directive">Zcharacter</span> table <span class="tok-dict">'a'</span> <span class="tok-dict">'b'</span> <span class="tok-dict">'c'</span>;           <span class="tok-comment">! define the ZSCII-to-Unicode table</span>
+<span class="tok-directive">Zcharacter</span> table + <span class="tok-dict">'@{e9}'</span> <span class="tok-dict">'@{e8}'</span>;     <span class="tok-comment">! Add to the existing table</span>
+<span class="tok-directive">Zcharacter</span> terminating <span class="tok-num">129</span> <span class="tok-num">130</span>;         <span class="tok-comment">! add input-terminating ZSCII codes</span>
+</code></pre>
+<p>The five forms are:</p>
+<ul>
+<li><strong>Single character</strong> (<code>Zcharacter 'c'</code>) - adds one character to the
+Z-character alphabet so that it encodes more compactly.</li>
+<li><strong>Three alphabet strings</strong> - redefines the three rows of the Z-character
+alphabet table from scratch. The first two strings (alphabets A0 and A1) must
+each contain exactly 26 characters; the third (A2) must contain exactly 23
+characters and fills positions 3-25 of A2 (positions 0 and 1 are fixed by the
+Z-machine standard, and the compiler fixes position 2 to hold the tilde
+character). A literal backslash is written with the Unicode escape <code>@{5c}</code>,
+since a bare <code>\</code> inside a string is a line-continuation marker rather than a
+character. See <a href="ch01.html#sec-1-1-4" class="xref">§1.1.4</a>.</li>
+<li><strong><code>table</code> form</strong> - defines the ZSCII-to-Unicode mapping for ZSCII codes 155
+onward (the extra-character range).</li>
+<li><strong><code>table +</code> form</strong> - appends to the existing ZSCII-to-Unicode mapping rather
+than replacing it.</li>
+<li><strong><code>terminating</code> form</strong> - declares additional ZSCII codes that terminate a
+keyboard input read (in addition to the default Enter, ZSCII 13). Up to 32
+such codes may be declared. The terminating-characters table is emitted to the
+story file only when targeting Z-machine version 5 or later; on versions 3 and
+4, the directive is silently ignored. See <a href="ch01.html#sec-1-1-4" class="xref">§1.1.4</a>.</li>
+</ul>
+<p>Characters not in the alphabet require multi-byte escape sequences when encoded
+into Z-machine text.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> <code>Zcharacter</code> applies only to Z-machine text encoding.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> <code>Zcharacter</code> is not supported when compiling for Glulx (the
+compiler reports an error); Glulx uses Unicode strings natively.</p>
+</blockquote>
+<h2 id="sec-10-7">10.7 Dictionary and Action Directives<a class="heading-anchor" href="#sec-10-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-10-7-1">10.7.1 Dictionary<a class="heading-anchor" href="#sec-10-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Dictionary</code> directive forces a word into the dictionary and optionally sets
+flag values. See <a href="ch09.html#sec-9-6" class="xref">§9.6</a> for full dictionary documentation.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Dictionary</span> <span class="tok-dict">'plugh'</span>;                <span class="tok-comment">! add word with no special flags</span>
+<span class="tok-directive">Dictionary</span> <span class="tok-dict">'xyzzy'</span> <span class="tok-num">128</span>;            <span class="tok-comment">! add word and set dict_par1 flag</span>
+<span class="tok-directive">Dictionary</span> <span class="tok-dict">'abracadabra'</span> <span class="tok-num">128</span> <span class="tok-num">4</span>;    <span class="tok-comment">! set both dict_par1 and dict_par3</span>
+</code></pre>
+<p>If the word already exists, the flag values are bitwise-OR'd with the existing
+flags. This directive cannot set the <code>dict_par2</code> field (verb number).</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> Flag values must be in the range 0-255 (one byte).</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> Flag values must be in the range 0-65535 (two bytes).</p>
+</blockquote>
+<h3 id="sec-10-7-2">10.7.2 Verb and Extend<a class="heading-anchor" href="#sec-10-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Verb</code> directive defines verb grammar, and <code>Extend</code> modifies existing
+grammar. These are documented fully in Part 3 (the parser and grammar system).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'take'</span> <span class="tok-dict">'get'</span>
+    * noun                  -&gt; Take
+    * <span class="tok-dict">'off'</span> worn            -&gt; Disrobe;
+
+<span class="tok-directive">Extend</span> <span class="tok-dict">'take'</span>
+    * <span class="tok-dict">'inventory'</span>           -&gt; Inv;
+</code></pre>
+<p>Two <code>Verb</code> declarations for the same word are accepted (equivalent to
+<code>Extend last</code>), but this usage generates a warning. The <code>Extend</code> form is
+preferred.</p>
+<h3 id="sec-10-7-3">10.7.3 Fake_Action<a class="heading-anchor" href="#sec-10-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Fake_Action</code> directive declares a fake action. Fake actions have action
+numbers but no associated grammar - they cannot be triggered by player input.
+They are used for <code>before</code>/<code>after</code> hooks and internal signaling.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Fake_Action</span> Salute;
+
+<span class="tok-directive">Object</span> guard <span class="tok-str">"guard"</span>
+    <span class="tok-keyword">with</span> before [;
+        Salute: <span class="tok-str">"The guard salutes you back!"</span>;
+    ];
+</code></pre>
+<p>A fake action can be sent to an object using the action-invocation syntax:</p>
+<pre data-lang="inform6"><code class="language-inform6">&lt;Salute guard&gt;;
+</code></pre>
+<h2 id="sec-10-8">10.8 Informational Directives<a class="heading-anchor" href="#sec-10-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-10-8-1">10.8.1 Message<a class="heading-anchor" href="#sec-10-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Message</code> directive prints a message during compilation. It does not affect
+the compiled output.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Message</span> <span class="tok-str">"Compiling the main game file..."</span>;
+<span class="tok-directive">Message</span> warning <span class="tok-str">"This feature is experimental."</span>;
+<span class="tok-directive">Message</span> error <span class="tok-str">"Missing required constant STORY_NAME."</span>;
+<span class="tok-directive">Message</span> fatalerror <span class="tok-str">"Cannot continue without STORY_NAME."</span>;
+</code></pre>
+<p>The <code>warning</code> form issues a compiler warning. The <code>error</code> form issues a
+non-fatal error (compilation continues, but no output file is produced). The
+<code>fatalerror</code> form halts compilation immediately.</p>
+<p><code>Message</code> can be used inside routines with the <code>#</code> prefix (see <a href="#sec-10-12" class="xref">§10.12</a>):</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Init;
+    <span class="tok-meta">#Message</span> <span class="tok-str">"Compiling Init routine..."</span>;
+    location = study;
+];
+</code></pre>
+<h3 id="sec-10-8-2">10.8.2 Trace<a class="heading-anchor" href="#sec-10-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Trace</code> directive adjusts trace and diagnostic settings during compilation.
+The compiler-side <code>$!</code> trace settings (see Appendix D and Appendix E for the
+full 18-option set) are generally preferred for configuring the same trace
+levels from the command line or a header comment. Still, the directive form is
+not formally deprecated and emits no warning. It retains the unique ability to
+print tables and to change trace levels partway through compilation.</p>
+<p>The directive recognizes a fixed set of trace keywords, defined in the
+compiler's <code>trace_keywords</code> group:</p>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assembly</code></td>
+<td>Set the assembly-trace level (also the default if no keyword is given)</td>
+</tr>
+<tr>
+<td><code>expressions</code></td>
+<td>Set the expression-tree trace level</td>
+</tr>
+<tr>
+<td><code>tokens</code></td>
+<td>Set the token-lexing trace level</td>
+</tr>
+<tr>
+<td><code>dictionary</code></td>
+<td>Print the dictionary table at this point in compilation</td>
+</tr>
+<tr>
+<td><code>objects</code></td>
+<td>Print the object tree at this point in compilation</td>
+</tr>
+<tr>
+<td><code>symbols</code></td>
+<td>Print the symbol table (<code>Trace symbols 2</code> adds compiler-defined symbols)</td>
+</tr>
+<tr>
+<td><code>verbs</code></td>
+<td>Print the verb-grammar table at this point in compilation</td>
+</tr>
+<tr>
+<td><code>lines</code></td>
+<td>Recognized but <strong>not implemented</strong> (warning emitted)</td>
+</tr>
+<tr>
+<td><code>linker</code></td>
+<td>Recognized but <strong>not implemented</strong> (warning emitted)</td>
+</tr>
+<tr>
+<td><code>on</code> / <code>off</code></td>
+<td>Modifiers used after a trace keyword to enable (level 1) or turn off (level 0) it</td>
+</tr>
+</tbody>
+</table>
+<p>Examples:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Trace</span> dictionary;          <span class="tok-comment">! print dictionary as of this point</span>
+<span class="tok-directive">Trace</span> objects;             <span class="tok-comment">! print object tree as of this point</span>
+<span class="tok-directive">Trace</span> symbols;             <span class="tok-comment">! print symbol table</span>
+<span class="tok-directive">Trace</span> symbols <span class="tok-num">2</span>;           <span class="tok-comment">! ...with compiler-defined symbols too</span>
+<span class="tok-directive">Trace</span> verbs;               <span class="tok-comment">! print the grammar table as of this point</span>
+<span class="tok-directive">Trace</span> assembly on;         <span class="tok-comment">! enable assembly tracing</span>
+<span class="tok-directive">Trace</span> assembly off;        <span class="tok-comment">! turn off assembly tracing</span>
+<span class="tok-directive">Trace</span> expressions <span class="tok-num">2</span>;       <span class="tok-comment">! set expression trace to level 2</span>
+<span class="tok-directive">Trace</span> tokens on;           <span class="tok-comment">! enable token tracing</span>
+</code></pre>
+<p>The bare form <code>Trace;</code> and the numeric form <code>Trace N;</code> are both equivalent to
+<code>Trace assembly N;</code> (with <code>N</code> defaulting to 1).</p>
+<p>Inside the compiler, the larger family of 18 <code>$!</code> trace options (<code>$!ACTIONS</code>,
+<code>$!ASM</code>, <code>$!BPATCH</code>, <code>$!DICT</code>, <code>$!EXPR</code>, <code>$!FILES</code>, <code>$!FINDABBREVS</code>, <code>$!FREQ</code>,
+<code>$!MAP</code>, <code>$!MEM</code>, <code>$!OBJECTS</code>, <code>$!PROPS</code>, <code>$!RUNTIME</code>, <code>$!STATS</code>, <code>$!SYMBOLS</code>,
+<code>$!SYMDEF</code>, <code>$!TOKENS</code>, <code>$!VERBS</code>) covers strictly more diagnostic categories -
+including several (memory map, abbreviation frequencies, action listings) that
+the directive form cannot reach. New code should generally prefer the <code>$!</code>
+settings; see Appendix D for full details.</p>
+<h3 id="sec-10-8-3">10.8.3 Origsource<a class="heading-anchor" href="#sec-10-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Origsource</code> directive marks the following source lines as having originated
+from a different file, primarily for tools that generate code from other
+languages (such as Inform 7).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Origsource</span> <span class="tok-str">"story.ni"</span> <span class="tok-num">42</span> <span class="tok-num">1</span>;   <span class="tok-comment">! lines from story.ni, line 42, char 1</span>
+<span class="tok-comment">! ... generated code ...</span>
+<span class="tok-directive">Origsource</span>;                   <span class="tok-comment">! reset to current file position</span>
+</code></pre>
+<p>The declaration holds until the next <code>Origsource</code> directive but does not apply
+to included files. Error messages and debug output will reference the declared
+source location rather than the actual I6 file position.</p>
+<h2 id="sec-10-9">10.9 Symbol Management<a class="heading-anchor" href="#sec-10-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-10-9-1">10.9.1 Undef<a class="heading-anchor" href="#sec-10-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Undef</code> directive removes a previously defined constant.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> BETA_TEST;
+<span class="tok-comment">! ... code that uses #Ifdef BETA_TEST ...</span>
+<span class="tok-directive">Undef</span> BETA_TEST;
+<span class="tok-comment">! ... from here, #Ifdef BETA_TEST will be false ...</span>
+</code></pre>
+<p><code>Undef</code> only works on constants defined with <code>Constant</code>. It cannot undefine
+globals, routines, objects, or other symbol types. If the named constant was
+never defined, the directive does nothing.</p>
+<p>Keep in mind that both <code>Constant</code> declarations and <code>Undef</code> directives take
+effect only from the point where they appear. A constant is not defined before
+its declaration, and it remains defined until an <code>Undef</code> directive is
+encountered.</p>
+<h2 id="sec-10-10">10.10 End Directive<a class="heading-anchor" href="#sec-10-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>End</code> directive marks the end of the source file. Everything after <code>End;</code> is
+ignored by the compiler.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Hello!<span class="tok-esc">^</span>"</span>;
+];
+
+<span class="tok-directive">End</span>;
+
+The compiler completely ignores this text.
+It could be notes, design documents, <span class="tok-keyword">or</span> anything.
+</code></pre>
+<p><code>End</code> is rarely used explicitly, since reaching the physical end of the source
+file has the same effect.</p>
+<h2 id="sec-10-11">10.11 Import<a class="heading-anchor" href="#sec-10-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>Import</code> directive was formerly part of the module-linking system, which
+allowed precompiled modules to share symbols. This directive produces a compiler
+error.</p>
+<h2 id="sec-10-12">10.12 Directives Allowed Inside Routines<a class="heading-anchor" href="#sec-10-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Most directives can only appear at the top level of a source file, outside
+routine and object definitions. The following directives may also appear inside
+routines and object bodies when prefixed with <code>#</code>:</p>
+<ul>
+<li><strong>Conditional compilation</strong>: <code>#Ifdef</code>, <code>#Ifndef</code>, <code>#Iftrue</code>, <code>#Iffalse</code>,
+<code>#Ifnot</code>, <code>#Endif</code>, <code>#IFV3</code>, <code>#IFV5</code></li>
+<li><strong>Informational</strong>: <code>#Message</code>, <code>#Trace</code></li>
+<li><strong>Source tracking</strong>: <code>#Origsource</code></li>
+</ul>
+<p>The <code>#</code> prefix is mandatory in this context. Omitting it produces a compiler
+error.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> torch <span class="tok-str">"torch"</span>
+    <span class="tok-keyword">with</span> description [;
+        <span class="tok-keyword">print</span> <span class="tok-str">"A wooden torch"</span>;
+        <span class="tok-meta">#Ifdef</span> LIT_DESCRIPTIONS;
+        <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> light) <span class="tok-keyword">print</span> <span class="tok-str">" (lit)"</span>;
+        <span class="tok-meta">#Endif</span>;
+        <span class="tok-str">"."</span>;
+    ],
+    <span class="tok-meta">#Ifdef</span> BURNABLE;
+    before [;
+        Burn: <span class="tok-keyword">give</span> <span class="tok-literal">self</span> light; <span class="tok-str">"You light the torch."</span>;
+    ],
+    <span class="tok-meta">#Endif</span>;
+    <span class="tok-keyword">has</span> ;
+</code></pre>
+<p>Inside routines, these directives are most commonly used for conditional
+compilation of platform-specific or debug code:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ MovePlayer dest;
+    <span class="tok-meta">#Ifdef</span> DEBUG;
+    <span class="tok-keyword">print</span> <span class="tok-str">"[Moving player to "</span>, (name) dest, <span class="tok-str">"]<span class="tok-esc">^</span>"</span>;
+    <span class="tok-meta">#Endif</span>;
+
+    PlayerTo(dest);
+
+    <span class="tok-meta">#Iftrue</span> MAX_ITEMS &gt; <span class="tok-num">100</span>;
+    CheckEncumbrance();
+    <span class="tok-meta">#Endif</span>;
+];
+</code></pre>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch09.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 9: The Dictionary</span></a><a class="pn pn-next" href="ch11.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 11: Invoking the Compiler</span></a></nav>
+</main>
+</div>
+</body>
+</html>
