@@ -520,7 +520,7 @@ public sealed partial class MainWindow : Window
         skein.Load(loaded.Path);
         tests.Refresh();
         extensions.Load(loaded.Path);
-        Open(loaded.SourceFiles()[0]);
+        FocusSoon(Open(loaded.SourceFiles()[0]));
         if (File.Exists(Path.Combine(loaded.IndexFolder, "Welcome.html"))) index.Navigate(server.Address("index", "Welcome.html"));
     }
 
@@ -680,6 +680,7 @@ public sealed partial class MainWindow : Window
         };
         editor.Options.IndentationSize = 4;
         editor.Options.ConvertTabsToSpaces = false;
+        WideCaret.Attach(editor);
         AttachDefinitions(editor);
         var path = Path.GetFullPath(file.Path);
         editor.TextArea.TextView.BackgroundRenderers.Add(new ProblemMarkers(() => MarksIn(path)));
@@ -697,6 +698,10 @@ public sealed partial class MainWindow : Window
         editors.SelectedItem = o.Tab;
         return o;
     }
+
+    /// <summary>Puts the keyboard's focus in a file's editor, once it has been laid out, ready to type in.</summary>
+    private static void FocusSoon(OpenFile o) =>
+        Dispatcher.UIThread.Post(() => o.Editor.TextArea.Focus(), DispatcherPriority.Loaded);
 
     private void SaveAll()
     {

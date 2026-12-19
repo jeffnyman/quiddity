@@ -74,7 +74,7 @@ public sealed partial class MainWindow
         editors.Items.Clear();
         ShowMode();
         RefreshFiles();
-        Open(program.FileFor(program.Path));
+        FocusSoon(Open(program.FileFor(program.Path)));
         _ = CheckProgramAsync();
     }
 
