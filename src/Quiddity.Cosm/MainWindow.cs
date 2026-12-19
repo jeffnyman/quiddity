@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -129,7 +130,10 @@ public sealed partial class MainWindow : Window
         openInform7.Click += async (_, _) => await ChooseProjectAsync();
         var openInform6 = new MenuItem { Header = "Inform 6 Program..." };
         openInform6.Click += async (_, _) => await ChooseProgramAsync();
-        var openProject = new Button { Content = "Open...", Flyout = new MenuFlyout { Items = { openInform7, openInform6 } } };
+        var openRecent = new MenuItem { Header = "Recent" };
+        var openMenu = new MenuFlyout { Items = { openInform7, openInform6, new Separator(), openRecent } };
+        openMenu.Opening += (_, _) => ListRecent(openRecent);
+        var openProject = new Button { Content = "Open...", Flyout = openMenu };
         ToolTip.SetTip(openProject, "Open an Inform project (a .inform folder), or an Inform 6 program (an .inf file)");
         checkSoon.Tick += async (_, _) =>
         {
@@ -298,8 +302,10 @@ public sealed partial class MainWindow : Window
             {
             }
         };
-        if (projectPath is not null && Inform6Program.IsProgram(projectPath)) LoadProgram(projectPath);
-        else if (projectPath is not null) Load(new InformProject(projectPath));
+        // Started with nothing to open, Cosm opens what was open last, if it still can
+        if (projectPath is null && settings.ReopenLast && settings.Recent is [var last, ..] && (File.Exists(last) || Directory.Exists(last)))
+            projectPath = last;
+        if (projectPath is not null) OpenPath(projectPath);
         Opened += async (_, _) =>
         {
             if (playAtOnce) await PlayAsync();
@@ -493,6 +499,36 @@ public sealed partial class MainWindow : Window
         stage.Text = $"Created {Path.GetFileName(made)}";
     }
 
+    /// <summary>Opens an Inform project or an Inform 6 program, by its path.</summary>
+    private void OpenPath(string path)
+    {
+        if (Inform6Program.IsProgram(path)) LoadProgram(path);
+        else Load(new InformProject(path));
+    }
+
+    /// <summary>The Open menu's Recent: what was opened most recently, which still exists, the latest first.</summary>
+    private void ListRecent(MenuItem recent)
+    {
+        recent.Items.Clear();
+        foreach (var path in settings.Recent.Where(p => File.Exists(p) || Directory.Exists(p)))
+        {
+            // Its header is a TextBlock, so that an underscore in a name is not taken for an access key
+            var text = $"{Path.GetFileName(path)}  ({Path.GetDirectoryName(path)})";
+            var item = new MenuItem { Header = new TextBlock { Text = text } };
+            AutomationProperties.SetName(item, text);
+            item.Click += (_, _) => OpenPath(path);
+            recent.Items.Add(item);
+        }
+        recent.IsEnabled = recent.Items.Count > 0;
+    }
+
+    /// <summary>Records a project or program as opened, for the Open menu's Recent and for reopening.</summary>
+    private void Remember(string path)
+    {
+        settings.Opened(path);
+        settings.Save();
+    }
+
     private void Load(InformProject loaded)
     {
         if (!File.Exists(loaded.Story))
@@ -500,6 +536,7 @@ public sealed partial class MainWindow : Window
             stage.Text = $"No source text in {loaded.Path}";
             return;
         }
+        Remember(loaded.Path);
         SaveAll();
         checkSoon.Stop();
         checking?.Cancel();
@@ -520,7 +557,7 @@ public sealed partial class MainWindow : Window
         skein.Load(loaded.Path);
         tests.Refresh();
         extensions.Load(loaded.Path);
-        Open(loaded.SourceFiles()[0]);
+        FocusSoon(Open(loaded.SourceFiles()[0]));
         if (File.Exists(Path.Combine(loaded.IndexFolder, "Welcome.html"))) index.Navigate(server.Address("index", "Welcome.html"));
     }
 
@@ -680,6 +717,7 @@ public sealed partial class MainWindow : Window
         };
         editor.Options.IndentationSize = 4;
         editor.Options.ConvertTabsToSpaces = false;
+        WideCaret.Attach(editor);
         AttachDefinitions(editor);
         var path = Path.GetFullPath(file.Path);
         editor.TextArea.TextView.BackgroundRenderers.Add(new ProblemMarkers(() => MarksIn(path)));
@@ -697,6 +735,10 @@ public sealed partial class MainWindow : Window
         editors.SelectedItem = o.Tab;
         return o;
     }
+
+    /// <summary>Puts the keyboard's focus in a file's editor, once it has been laid out, ready to type in.</summary>
+    private static void FocusSoon(OpenFile o) =>
+        Dispatcher.UIThread.Post(() => o.Editor.TextArea.Focus(), DispatcherPriority.Loaded);
 
     private void SaveAll()
     {

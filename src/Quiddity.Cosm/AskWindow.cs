@@ -17,6 +17,8 @@ public sealed class AskWindow : Window
     {
         Title = title;
         SizeToContent = SizeToContent.WidthAndHeight;
+        // Over the window it belongs to, not wherever the system puts a new window
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
         CanResize = false;
         var ok = new Button { Content = yes, IsDefault = true };
         var cancel = new Button { Content = "Cancel", IsCancel = true };

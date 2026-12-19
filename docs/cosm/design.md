@@ -29,6 +29,10 @@ There are no two facing pages. The window has panels, each of which can be close
 
 The Source panel's two lists, the project's source files and its extensions, each fold away under their heading (Source, Extensions) and open again when you click it.
 
+The dividers between panels, which are dragged to resize them, are drawn in a gray for each theme (`CosmDividerBrush` in `App.axaml`), darker as the pointer passes over them. The editor draws its own text cursor (`WideCaret`), 2 pixels wide in the text's color, since AvaloniaEdit's own is half a pixel wide, too faint on a high-resolution screen, and can't be widened. Opening a project or program puts the cursor in its first file, ready to type. Dialogs open centered over the window.
+
+Not done: indenting the lines a long line wraps onto, as the VS Code extension does. AvaloniaEdit has the settings for it (`InheritWordWrapIndentation`, `WordWrapIndentation`), but gives the indent to Avalonia's text formatter as a paragraph's `Indent`, which Avalonia 12.2 applies only to a paragraph's first line, so wrapped lines are never indented (reported as [AvaloniaEdit#646](https://github.com/AvaloniaUI/AvaloniaEdit/issues/646)).
+
 A build's problems are shown in the Results, as the compiler writes them, each linked to its line. There's no separate list of them. A build that fails with no problem in the source (say, because a tool couldn't run) shows the last lines it wrote in the Results instead.
 
 Where the panels go is one of Cosm's settings (see below): the source list on the left or the right, the editors and pages side by side or one above the other, and the pages after the editors or before them. Every panel stays in one grid however it's placed, because a browser view taken out of the window loses its page. For the same reason, panels can't be dragged around freely.
@@ -86,11 +90,12 @@ Still to design: following a `(see "...")` heading from the editor; a project ou
 The pages are served to the browser view by a small HTTP server on the loopback address (`PageServer`), rather than opened as local files, which each engine restricts in its own way. Every address begins with a random secret, so no other program can read the project through it. Each HTML page is rewritten as it's served:
 
 - the apps' image addresses (`inform:/doc_images/...` and the like) are pointed at Inform's images on the server;
+- Inform's own pages (the manuals, the Index, the Results and the extension pages) that have Inform's dark design get the colors that put it right where it's hard to read, as the VS Code extension gives them (`INFORM_DARK_FIXES` in `editors/vscode/src/common/pages.ts`): the manuals' banners dark gray, so their white arrows show, and so on;
 - a script ahead of the page's own provides the apps' `window.Project`, whose calls (pasting an example into the source, installing an extension) come back to Cosm through the view's `invokeCSharpAction` bridge.
 
 Links the browser can't follow are caught as navigation starts: `source:` opens the file at its line, `inform:/...html` opens the manuals there, and web links open in your browser.
 
-To do: the older `inform:/docN.html` links and the `inform://Extensions/...` links (the extension's page viewer already handles both), dark versions of the pages (as the extension has), and Back and Forward.
+To do: the older `inform:/docN.html` links and the `inform://Extensions/...` links (the extension's page viewer already handles both), and Back and Forward.
 
 ## Playing
 
@@ -100,7 +105,7 @@ The original plan was to draw natively, through Ephemeris's `IGlkHost`. But the 
 
 Cancel stops a story that runs on without asking for input. A story's saved games, transcripts and other files are kept beside the story file, in the project's Build folder, under a name the player is asked for. The pane's text is sized with the pages (see Settings) when a story starts.
 
-Checked by hand on Windows (WebView2): a story with pictures and sounds played, commands typed, a game saved and restored, and a story that runs forever stopped. On Linux through WSLg (WebKitGTK): the same story started, with its picture and the input line. Not yet checked: macOS, where WKWebView may hold sound back until the player first types or clicks in the story (which the pane allows for).
+Checked by hand on Windows (WebView2): a story with pictures and sounds played, commands typed, a game saved and restored, and a story that runs forever stopped. On Linux through WSLg (WebKitGTK): the same story started, with its picture and the input line. On a Mac with Apple silicon (WKWebView): a story built and played, including a PunyInform story for version 3 with its status line. Not yet checked there: sound, which WKWebView may hold back until the player first types or clicks in the story (which the pane allows for).
 
 ## The Skein
 
@@ -166,6 +171,7 @@ Cosm's settings are kept between runs in `ide-settings.json` in your local appli
 - **The size of the pages** (the Results, the Index and the manuals), from 50% to 300%. The browser views don't offer a zoom of their own on every platform, so the page server sets CSS `zoom` on each page as it serves it, and narrows the page by as much (its width in `vw`, which the zoom enlarges again) so it still fits the view and its text rewraps, just as with a browser's zoom. Pages already shown are resized by script. A page that won't wrap (the manuals' contents heading, for one) is cut off, as it would be in a narrower view.
 - **The window's place and size** are kept when it closes, along with whether it was maximized, and it opens there again. With none kept (the first time), or if that place is no longer on any screen (say, a screen was taken away), it opens centered on the main screen, at 1400 by 900 or nine tenths of a smaller screen. A window opened maximized gets the kept size when it's restored.
 - **Where the panels go:** the source files on the left or the right; the editor and pages side by side or one above the other; and the pages after the editor (to its right, or below it) or before it. The window is laid out again as each is chosen.
+- **What was opened last.** Cosm keeps the projects and programs opened most recently, the latest first (up to 8), which **Open... > Recent** lists. Started with nothing to open, it opens the latest again, unless **Reopen the last project or program when Cosm starts** is turned off in IDE Settings.
 - **Inform 6's switches and paths**, for Inform 6 programs, written as on `inform6`'s command line (`-v8`). An `+include_path` here replaces the libraries Quiddity includes. Changing them checks the open program again.
 
 The window carries Quiddity's icon, for now (`assets/quiddity-icon.png`), and on Windows the program does too (`assets/quiddity-icon.ico`, made from the PNG at 16 to 256 pixels).
@@ -186,7 +192,7 @@ None of them is signed. Windows warns before the installer runs, and macOS refus
 
 `cosm [PROJECT.inform | PROGRAM.inf] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]` opens a project and lists its files (with IE-0003 files under their headings). From there it edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, shows the Results (with a build's problems linked to their file and line), the Index and the manuals, plays the story, keeps its Skein, shows its Transcript, runs its tests, and manages its extensions. Ctrl+S saves, F5 or Ctrl+B builds, Ctrl+R plays, F12 goes to a definition, Ctrl+Space completes, and IDE Settings chooses the editor's font and size, the size of the pages, and where the panels go.
 
-Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program that behaves the same. Not yet checked: macOS (WKWebView).
+Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program that behaves the same. On a Mac with Apple silicon (WKWebView): a new project built, its Index, the manuals and their links, the editor's fonts and sizes, the window's place kept, the Skein and the Transcript.
 
 ## Open Questions
 

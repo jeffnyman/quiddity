@@ -42,7 +42,7 @@ When Inform moves on, Quiddity follows by moving to a new reference commit and r
 
 ## What's Not Done Yet
 
-- **Cosm on a Mac.** It's built and packaged for macOS, but it hasn't been tried on a real Mac yet. Neither has the Homebrew formula.
+- **Cosm on an Intel Mac.** Cosm, the Homebrew formula and the extension with the Homebrew tools have been tried on a Mac with Apple silicon, where they work. There's no build for Intel Macs, and the formula hasn't been tried on one.
 - **Signing.** Nothing is signed, so systems hold back the downloads the first time (see [USING.md](USING.md#unsigned-downloads)).
 - **References.** Go to definition and hover find where things are defined, not what a particular word refers to. Knowing that a given "it" means the beaker would need the compiler to record its parse of every sentence.
 - **The Index as data** is still marked experimental, and may change.

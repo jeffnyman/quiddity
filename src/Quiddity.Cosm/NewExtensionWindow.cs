@@ -25,6 +25,8 @@ public sealed partial class NewExtensionWindow : Window
     {
         Title = "New Extension";
         SizeToContent = SizeToContent.WidthAndHeight;
+        // Over the window it belongs to, not wherever the system puts a new window
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
         CanResize = false;
         if (storySource is not null && StoryAuthor().Match(storySource) is { Success: true } m) author.Text = m.Groups["author"].Value.Trim();
 

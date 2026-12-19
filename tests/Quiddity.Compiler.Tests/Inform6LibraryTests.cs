@@ -163,4 +163,37 @@ public sealed class Inform6LibraryTests
             folder.Delete(true);
         }
     }
+
+    [Fact]
+    public void SaysFirstWhyTheLibraryFailsForEarlyVersions()
+    {
+        var folder = Directory.CreateTempSubdirectory("quiddity-i6lib-");
+        try
+        {
+            var main = Path.Combine(folder.FullName, "early.inf");
+            var program = Inform6Libraries.NewProgram("Early", "", Inform6Library.Standard);
+            File.WriteAllText(main, program);
+            // From a switch, or from the program's own !% lines; and for no other version or library
+            foreach (var (text, arguments, version) in new[] { (program, new[] { "-v3" }, 3), (program, new[] { "-v4" }, 4), ("!% -v3\n" + program, [], 3) })
+            {
+                File.WriteAllText(main, text);
+                var checkedProgram = Context().CheckInform6(main, arguments);
+                Assert.False(checkedProgram.Succeeded);
+                Assert.True(checkedProgram.Problems.Count > 1);
+                Assert.Equal(CompilationContext.StandardLibraryVersionProblem(version), checkedProgram.Problems[0].Message);
+                Assert.Empty(checkedProgram.Problems[0].Locations);
+            }
+            File.WriteAllText(main, program);
+            Assert.Empty(Context().CheckInform6(main, ["-v5"]).Problems);
+            File.WriteAllText(main, Inform6Libraries.NewProgram("Early", "", Inform6Library.PunyInform));
+            Assert.Empty(Context().CheckInform6(main, ["-v3"]).Problems);
+            File.WriteAllText(main, "[ Main; @save_undo sp; ];\n");
+            Assert.DoesNotContain(Context().CheckInform6(main, ["-v3"]).Problems,
+                p => p.Message.StartsWith("The Inform 6 Library", StringComparison.Ordinal));
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
 }

@@ -60,6 +60,7 @@ public sealed partial class MainWindow
             stage.Text = $"No Inform 6 program at {path}";
             return;
         }
+        Remember(path);
         SaveAll();
         checkSoon.Stop();
         checking?.Cancel();
@@ -74,7 +75,7 @@ public sealed partial class MainWindow
         editors.Items.Clear();
         ShowMode();
         RefreshFiles();
-        Open(program.FileFor(program.Path));
+        FocusSoon(Open(program.FileFor(program.Path)));
         _ = CheckProgramAsync();
     }
 

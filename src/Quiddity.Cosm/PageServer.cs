@@ -153,7 +153,7 @@ public sealed partial class PageServer : IDisposable
         if (!file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal) || !File.Exists(file)) return NotFound();
         var extension = Path.GetExtension(file).ToLowerInvariant();
         if (extension is ".html" or ".htm")
-            return (HttpStatusCode.OK, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Rewrite(File.ReadAllText(file), rest[..slash] is not ("play" or "skein"))));
+            return (HttpStatusCode.OK, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Rewrite(File.ReadAllText(file), rest[..slash] is not ("play" or "skein"), rest[..slash] is not ("play" or "skein" or "i6" or "i6docs"))));
         return (HttpStatusCode.OK, ContentType(extension), File.ReadAllBytes(file));
     }
 
@@ -161,7 +161,8 @@ public sealed partial class PageServer : IDisposable
         (HttpStatusCode.NotFound, "text/plain", "Not found"u8.ToArray());
 
     /// <summary>A page as served: its images found on this server, and the apps' hooks and its size ahead of its own scripts.</summary>
-    private string Rewrite(string html, bool zoom)
+    /// <param name="inform">Whether it is one of Inform's own pages (the manuals, the Index, the Results, the extension pages), whose dark design gets <see cref="InformDarkFixes"/>.</param>
+    private string Rewrite(string html, bool zoom, bool inform)
     {
         html = ImageReference().Replace(html, m => m.Groups[1].Value + "/" + secret + "/imagery/" + m.Groups[2].Value + "/");
         html = LocalPictureReference().Replace(html, m =>
@@ -173,8 +174,12 @@ public sealed partial class PageServer : IDisposable
         });
         var head = HeadTag().Match(html);
         var at = head.Success ? head.Index + head.Length : 0;
+        // Ahead of the page's own styles, which win but for these, which are made to outrank them
+        var fixes = inform && DarkDesign().IsMatch(html)
+            ? "<style>@media (prefers-color-scheme: dark) { :root:root { " + InformDarkFixes + " } }</style>"
+            : "";
         // The play pane sizes its text itself, and measures it: zoom would upset its measures
-        return html.Insert(at, "<script>" + BridgeScript + (zoom ? ZoomScript(Zoom) : "") + "</script>");
+        return html.Insert(at, fixes + "<script>" + BridgeScript + (zoom ? ZoomScript(Zoom) : "") + "</script>");
     }
 
     /// <summary>
@@ -203,6 +208,23 @@ public sealed partial class PageServer : IDisposable
 
     [GeneratedRegex("""(["'=(])file://((?:/?[A-Za-z]:)?/[^"'\s>)]+?\.(?:jpe?g|png|gif))(?=["'\s>)])""", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
     private static partial Regex LocalPictureReference();
+
+    /// <summary>
+    /// Colors that put right Inform's dark design where it is hard to read, as the VS Code
+    /// extension does (INFORM_DARK_FIXES in editors/vscode/src/common/pages.ts, which says
+    /// what each is for): the banner of a manual page, dark gray so its white arrows show,
+    /// with its running head light; banner links and index letters hovered over; the code
+    /// of examples; and the RB and WI cues beside examples.
+    /// </summary>
+    private const string InformDarkFixes =
+        "--documentation-duplex-paper-colour: #333333; " +
+        "--documentation-nav-background-colour: #e0e0e0; " +
+        "--documentation-nav-active-link-colour: #ff8080; " +
+        "--index-dull-blue-colour: #a8c4ff; " +
+        "--example-see-also-colour: #505050;";
+
+    [GeneratedRegex(@"prefers-color-scheme\s*:\s*dark", RegexOptions.CultureInvariant)]
+    private static partial Regex DarkDesign();
 
     [GeneratedRegex("<head[^>]*>", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex HeadTag();
