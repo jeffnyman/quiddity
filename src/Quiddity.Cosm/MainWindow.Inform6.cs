@@ -60,6 +60,7 @@ public sealed partial class MainWindow
             stage.Text = $"No Inform 6 program at {path}";
             return;
         }
+        Remember(path);
         SaveAll();
         checkSoon.Stop();
         checking?.Cancel();

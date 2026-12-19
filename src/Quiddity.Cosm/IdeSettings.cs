@@ -77,6 +77,24 @@ public sealed class IdeSettings
     /// <summary>The folder a new project or program was last made in, offered for the next; null until one has been.</summary>
     public string? NewFolder { get; set; }
 
+    /// <summary>Whether Cosm, started with nothing to open, opens what was opened last.</summary>
+    public bool ReopenLast { get; set; } = true;
+
+    /// <summary>The projects and programs opened most recently, the latest first, by their paths.</summary>
+    public List<string> Recent { get; set; } = [];
+
+    /// <summary>How many <see cref="Recent"/> keeps.</summary>
+    public const int RecentKept = 8;
+
+    /// <summary>Puts a project or program first among <see cref="Recent"/>, once.</summary>
+    public void Opened(string path)
+    {
+        path = Path.GetFullPath(path);
+        Recent.RemoveAll(p => string.Equals(p, path, OperatingSystem.IsLinux() ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase));
+        Recent.Insert(0, path);
+        if (Recent.Count > RecentKept) Recent.RemoveRange(RecentKept, Recent.Count - RecentKept);
+    }
+
     /// <summary>Where the window was, and its size, when it was last closed; null until it has been.</summary>
     public WindowPlace? Window { get; set; }
 
@@ -124,6 +142,7 @@ public sealed class IdeSettings
         if (string.IsNullOrWhiteSpace(EditorFont)) EditorFont = SerifFonts;
         Inform6Arguments ??= "";
         Author ??= "";
+        Recent = Recent?.Where(p => !string.IsNullOrWhiteSpace(p)).Take(RecentKept).ToList() ?? [];
         EditorFontSize = double.IsFinite(EditorFontSize)
             ? Math.Clamp(EditorFontSize, SmallestFontSize, LargestFontSize)
             : DefaultFontSize;

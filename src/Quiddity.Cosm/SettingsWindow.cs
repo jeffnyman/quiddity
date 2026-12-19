@@ -10,7 +10,7 @@ namespace Quiddity.Cosm;
 /// <summary>
 /// Chooses the font the source text is shown in, from those installed, and its size; the
 /// size of the pages (the Results, the Index and the manuals); where the window's panels
-/// go; whether builds use the legacy extensions area; and what Inform 6 programs are compiled with. Each change is shown at once, in the window as well as in the sample here.
+/// go; whether builds use the legacy extensions area; what Inform 6 programs are compiled with; and whether Cosm reopens what was open last. Each change is shown at once, in the window as well as in the sample here.
 /// </summary>
 public sealed class SettingsWindow : Window
 {
@@ -49,6 +49,7 @@ public sealed class SettingsWindow : Window
             TextWrapping = TextWrapping.Wrap,
         },
     };
+    private readonly CheckBox reopen = new() { Content = "Reopen the last project or program when Cosm starts" };
     private readonly TextBox inform6Arguments = new()
     {
         PlaceholderText = "-v8",
@@ -82,6 +83,7 @@ public sealed class SettingsWindow : Window
         arrangement.SelectedIndex = settings.Stacked ? 1 : 0;
         pagesPlace.SelectedIndex = settings.PagesFirst ? 1 : 0;
         legacy.IsChecked = settings.UseLegacyExtensions;
+        reopen.IsChecked = settings.ReopenLast;
         inform6Arguments.Text = settings.Inform6Arguments;
 
         fonts.SelectionChanged += (_, _) =>
@@ -122,6 +124,12 @@ public sealed class SettingsWindow : Window
             Changed();
         };
 
+        reopen.IsCheckedChanged += (_, _) =>
+        {
+            settings.ReopenLast = reopen.IsChecked == true;
+            Changed();
+        };
+
         inform6Arguments.TextChanged += (_, _) =>
         {
             settings.Inform6Arguments = inform6Arguments.Text ?? "";
@@ -132,7 +140,7 @@ public sealed class SettingsWindow : Window
         done.Click += (_, _) => Close();
         // The font's settings above its sample, the rest below; their labels line up
         var form = Form(2);
-        var more = Form(11);
+        var more = Form(13);
         Put(form, new TextBlock { Text = "Source text font", VerticalAlignment = VerticalAlignment.Center }, 0, 0);
         Put(form, fonts, 0, 1);
         Put(form, new TextBlock { Text = "Size", VerticalAlignment = VerticalAlignment.Center }, 1, 0);
@@ -179,6 +187,11 @@ public sealed class SettingsWindow : Window
         };
         Grid.SetColumnSpan(inform6Note, 2);
         Put(more, inform6Note, 10, 0);
+        var startingHeading = new TextBlock { Text = "Starting", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
+        Grid.SetColumnSpan(startingHeading, 2);
+        Put(more, startingHeading, 11, 0);
+        Grid.SetColumnSpan(reopen, 2);
+        Put(more, reopen, 12, 0);
         Content = new StackPanel
         {
             [Grid.IsSharedSizeScopeProperty] = true,
