@@ -26,6 +26,8 @@ public sealed class FileNameWindow : Window
         };
         Title = (request.ForWriting ? "Save a " : "Open a ") + what;
         SizeToContent = SizeToContent.WidthAndHeight;
+        // Over the window it belongs to, not wherever the system puts a new window
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
         CanResize = false;
         name.Text = request.DefaultName;
         var ok = new Button { Content = request.ForWriting ? "Save" : "Open", IsDefault = true };

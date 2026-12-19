@@ -66,6 +66,8 @@ public sealed class SettingsWindow : Window
         Title = "IDE Settings";
         Width = 560;
         SizeToContent = SizeToContent.Height;
+        // Over the window it belongs to, not wherever the system puts a new window
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
         CanResize = false;
 
         fonts.Items.Add(Choice("Serif (default)", IdeSettings.SerifFonts));

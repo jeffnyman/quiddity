@@ -47,6 +47,8 @@ public sealed class NewProjectWindow : Window
         this.kind = kind;
         Title = kind == NewKind.Inform7Project ? "New Inform 7 Project" : "New Inform 6 Program";
         SizeToContent = SizeToContent.WidthAndHeight;
+        // Over the window it belongs to, not wherever the system puts a new window
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
         CanResize = false;
         author.Text = settings.Author;
         folder.Text = settings.NewFolder is { } last && Directory.Exists(last) ? last : DefaultFolder();

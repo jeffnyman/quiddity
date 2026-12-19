@@ -27,6 +27,8 @@ public sealed class ProjectSettingsWindow : Window
     {
         Title = "Project Settings";
         SizeToContent = SizeToContent.WidthAndHeight;
+        // Over the window it belongs to, not wherever the system puts a new window
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
         CanResize = false;
         var settings = ProjectSettings.Of(project);
         (settings.Format == StoryFormat.ZMachine ? zMachine : glulx).IsChecked = true;
