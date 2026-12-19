@@ -29,6 +29,10 @@ There are no two facing pages. The window has panels, each of which can be close
 
 The Source panel's two lists, the project's source files and its extensions, each fold away under their heading (Source, Extensions) and open again when you click it.
 
+The dividers between panels, which are dragged to resize them, are drawn in a gray for each theme (`CosmDividerBrush` in `App.axaml`), darker as the pointer passes over them. The editor draws its own text cursor (`WideCaret`), 2 pixels wide in the text's color, since AvaloniaEdit's own is half a pixel wide, too faint on a high-resolution screen, and can't be widened. Opening a project or program puts the cursor in its first file, ready to type. Dialogs open centered over the window.
+
+Not done: indenting the lines a long line wraps onto, as the VS Code extension does. AvaloniaEdit has the settings for it (`InheritWordWrapIndentation`, `WordWrapIndentation`), but gives the indent to Avalonia's text formatter as a paragraph's `Indent`, which Avalonia 12.2 applies only to a paragraph's first line, so wrapped lines are never indented.
+
 A build's problems are shown in the Results, as the compiler writes them, each linked to its line. There's no separate list of them. A build that fails with no problem in the source (say, because a tool couldn't run) shows the last lines it wrote in the Results instead.
 
 Where the panels go is one of Cosm's settings (see below): the source list on the left or the right, the editors and pages side by side or one above the other, and the pages after the editors or before them. Every panel stays in one grid however it's placed, because a browser view taken out of the window loses its page. For the same reason, panels can't be dragged around freely.
@@ -86,11 +90,12 @@ Still to design: following a `(see "...")` heading from the editor; a project ou
 The pages are served to the browser view by a small HTTP server on the loopback address (`PageServer`), rather than opened as local files, which each engine restricts in its own way. Every address begins with a random secret, so no other program can read the project through it. Each HTML page is rewritten as it's served:
 
 - the apps' image addresses (`inform:/doc_images/...` and the like) are pointed at Inform's images on the server;
+- Inform's own pages (the manuals, the Index, the Results and the extension pages) that have Inform's dark design get the colors that put it right where it's hard to read, as the VS Code extension gives them (`INFORM_DARK_FIXES` in `editors/vscode/src/common/pages.ts`): the manuals' banners dark gray, so their white arrows show, and so on;
 - a script ahead of the page's own provides the apps' `window.Project`, whose calls (pasting an example into the source, installing an extension) come back to Cosm through the view's `invokeCSharpAction` bridge.
 
 Links the browser can't follow are caught as navigation starts: `source:` opens the file at its line, `inform:/...html` opens the manuals there, and web links open in your browser.
 
-To do: the older `inform:/docN.html` links and the `inform://Extensions/...` links (the extension's page viewer already handles both), dark versions of the pages (as the extension has), and Back and Forward.
+To do: the older `inform:/docN.html` links and the `inform://Extensions/...` links (the extension's page viewer already handles both), and Back and Forward.
 
 ## Playing
 
@@ -166,6 +171,7 @@ Cosm's settings are kept between runs in `ide-settings.json` in your local appli
 - **The size of the pages** (the Results, the Index and the manuals), from 50% to 300%. The browser views don't offer a zoom of their own on every platform, so the page server sets CSS `zoom` on each page as it serves it, and narrows the page by as much (its width in `vw`, which the zoom enlarges again) so it still fits the view and its text rewraps, just as with a browser's zoom. Pages already shown are resized by script. A page that won't wrap (the manuals' contents heading, for one) is cut off, as it would be in a narrower view.
 - **The window's place and size** are kept when it closes, along with whether it was maximized, and it opens there again. With none kept (the first time), or if that place is no longer on any screen (say, a screen was taken away), it opens centered on the main screen, at 1400 by 900 or nine tenths of a smaller screen. A window opened maximized gets the kept size when it's restored.
 - **Where the panels go:** the source files on the left or the right; the editor and pages side by side or one above the other; and the pages after the editor (to its right, or below it) or before it. The window is laid out again as each is chosen.
+- **What was opened last.** Cosm keeps the projects and programs opened most recently, the latest first (up to 8), which **Open... > Recent** lists. Started with nothing to open, it opens the latest again, unless **Reopen the last project or program when Cosm starts** is turned off in IDE Settings.
 - **Inform 6's switches and paths**, for Inform 6 programs, written as on `inform6`'s command line (`-v8`). An `+include_path` here replaces the libraries Quiddity includes. Changing them checks the open program again.
 
 The window carries Quiddity's icon, for now (`assets/quiddity-icon.png`), and on Windows the program does too (`assets/quiddity-icon.ico`, made from the PNG at 16 to 256 pixels).
