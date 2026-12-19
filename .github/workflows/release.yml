@@ -123,9 +123,12 @@ jobs:
           "$cosm" --version | tee cosm.log
           grep -qx "cosm $VERSION" cosm.log
           case "$RUNNER_OS" in
-            Windows) ls "$LOCALAPPDATA/Programs/Cosm/Inform6Libraries/standard/parser.h" ;;
-            macOS) ls /tmp/cosm/Cosm.app/Contents/Resources/Inform6Libraries/standard/parser.h ;;
-            Linux) test -L /usr/lib/cosm/Inform6Libraries/standard/Parser.h ;;
+            Windows) ls "$LOCALAPPDATA/Programs/Cosm/Inform6Libraries/standard/parser.h" \
+                "$LOCALAPPDATA/Programs/Cosm/Inform6Documentation/inform-guide/index.html" ;;
+            macOS) ls /tmp/cosm/Cosm.app/Contents/Resources/Inform6Libraries/standard/parser.h \
+                /tmp/cosm/Cosm.app/Contents/Resources/Inform6Documentation/inform-guide/index.html ;;
+            Linux) test -L /usr/lib/cosm/Inform6Libraries/standard/Parser.h
+                   ls /usr/lib/cosm/Inform6Documentation/inform-guide/index.html ;;
           esac
       - uses: actions/upload-artifact@v7
         with:

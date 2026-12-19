@@ -1,7 +1,8 @@
 name: Inform 6 libraries
 
 # Once a week, looks for new releases of the Inform 6 libraries Quiddity includes
-# (upstream/inform6-libraries), and opens a pull request that brings in any it finds,
+# (upstream/inform6-libraries) and of the Inform 6 documentation Cosm includes
+# (upstream/inform6-documentation), and opens a pull request that brings in any it finds,
 # with what the tests of the libraries make of them. Pull requests opened by a workflow
 # don't start other workflows, so close and reopen one to run CI on it.
 
@@ -25,7 +26,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          changes=$(python3 tools/inform6-libraries/update.py)
+          changes=$(python3 tools/inform6-libraries/update.py; python3 tools/inform6-documentation/update.py)
           echo "$changes"
           { echo 'changes<<END'; echo "$changes"; echo END; } >> "$GITHUB_OUTPUT"
           echo "branch=chore/inform6-libraries-$(echo "$changes" | awk '{print $1 "-" $4}' | paste -sd- -)" >> "$GITHUB_OUTPUT"
@@ -57,13 +58,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git add upstream/inform6-libraries
+          git add upstream/inform6-libraries upstream/inform6-documentation
           git commit -m "chore(inform6-libraries): update $summary"
           git push origin "$BRANCH"
           if [ "$TESTED" = success ]; then result="The tests of the libraries (Inform6LibraryTests) pass with the new releases."
           else result="**The tests of the libraries (Inform6LibraryTests) fail with the new releases.** The workflow run's log has the details."; fi
           body=$(printf '%s\n\n```\n%s\n```\n\n%s\n\n%s\n\n%s\n' \
-            "New releases of the Inform 6 libraries Quiddity includes, brought in unchanged by tools/inform6-libraries/update.py:" \
+            "New releases of the Inform 6 libraries or documentation Quiddity includes, brought in unchanged by tools/inform6-libraries/update.py and tools/inform6-documentation/update.py:" \
             "$CHANGES" "$result" \
             "Before merging, check each library's release notes and CHANGES-FROM-UPSTREAM.md, NOTICE and the docs for anything that names its version." \
             "Pull requests opened by a workflow don't start CI: close and reopen this one to run it.")

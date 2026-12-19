@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch23">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 23: Scope, Light, and Visibility - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html" class="active" aria-current="page">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-23">Chapter 23: Scope, Light, and Visibility</h1>
+<p><strong>Scope</strong> determines which objects the player can refer to in commands.
+<strong>Light</strong> determines whether the player can see. Together, these two systems
+form the visibility model that governs what the player can perceive and interact
+with. This chapter provides a complete reference for both systems: the
+scope-determination algorithm, visibility ceilings, light propagation, and the
+routines that query and manipulate scope.</p>
+<h2 id="sec-23-1">23.1 The Scope Determination Algorithm<a class="heading-anchor" href="#sec-23-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Scope is not a fixed set - it is computed dynamically each time the parser needs
+to resolve a noun phrase, and again in non-parsing contexts: during action
+processing for <code>react_before</code> and <code>react_after</code>, and at the end of each turn for
+<code>each_turn</code>. The algorithm answers one question: &quot;Which objects can the current
+actor refer to right now?&quot;</p>
+<h3 id="sec-23-1-1">23.1.1 When Scope Is Computed<a class="heading-anchor" href="#sec-23-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Scope is computed in several contexts, each identified by a <strong>scope reason</strong>
+constant:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PARSING_REASON</code></td>
+<td>0</td>
+<td>Normal command parsing</td>
+</tr>
+<tr>
+<td><code>TALKING_REASON</code></td>
+<td>1</td>
+<td>NPC conversation</td>
+</tr>
+<tr>
+<td><code>EACH_TURN_REASON</code></td>
+<td>2</td>
+<td>Running <code>each_turn</code> properties</td>
+</tr>
+<tr>
+<td><code>REACT_BEFORE_REASON</code></td>
+<td>3</td>
+<td>Running <code>react_before</code> properties</td>
+</tr>
+<tr>
+<td><code>REACT_AFTER_REASON</code></td>
+<td>4</td>
+<td>Running <code>react_after</code> properties</td>
+</tr>
+<tr>
+<td><code>LOOPOVERSCOPE_REASON</code></td>
+<td>5</td>
+<td><code>LoopOverScope()</code> iteration</td>
+</tr>
+<tr>
+<td><code>TESTSCOPE_REASON</code></td>
+<td>6</td>
+<td><code>TestScope()</code> query</td>
+</tr>
+</tbody>
+</table>
+<p>The global variable <code>scope_reason</code> holds the current reason. During parsing, the
+scope callback (<code>ScopeWithin_O</code>) attempts to match each in-scope object against
+the player's noun phrase. During non-parsing contexts, it invokes the
+appropriate property or callback instead.</p>
+<h3 id="sec-23-1-2">23.1.2 The Scope Ceiling<a class="heading-anchor" href="#sec-23-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Before searching for objects, the library determines the <strong>scope ceiling</strong> - the
+highest point in the object tree from which the search begins. The routine
+<code>ScopeCeiling(person)</code> walks up the tree from <code>person</code>'s location, passing
+through any object that is transparent, a supporter, or an open container, and
+stops when it reaches an object that blocks visibility:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ScopeCeiling person act;
+    act = parent(person);
+    <span class="tok-keyword">if</span> (act == <span class="tok-num">0</span>) <span class="tok-keyword">return</span> person;
+    <span class="tok-keyword">if</span> (person == player &amp;&amp; location == thedark) <span class="tok-keyword">return</span> thedark;
+    <span class="tok-keyword">while</span> (parent(act)~=<span class="tok-num">0</span> &amp;&amp; (act <span class="tok-keyword">has</span> transparent || act <span class="tok-keyword">has</span> supporter ||
+                             (act <span class="tok-keyword">has</span> container &amp;&amp; act <span class="tok-keyword">has</span> open)))
+        act = parent(act);
+    <span class="tok-keyword">return</span> act;
+];
+</code></pre>
+<p>For most games, the scope ceiling is the room the player is in. But if the
+player is inside a closed, opaque container, the scope ceiling is that
+container - the player can only see and interact with objects inside the
+container.</p>
+<p>The <code>IsSeeThrough</code> helper determines whether an object allows scope to pass
+through:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ IsSeeThrough o;
+    <span class="tok-keyword">if</span> (o <span class="tok-keyword">has</span> supporter <span class="tok-keyword">or</span> transparent ||
+       (o <span class="tok-keyword">has</span> container &amp;&amp; o <span class="tok-keyword">has</span> open))
+        <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<p>An object is &quot;see-through&quot; if it is:</p>
+<ul>
+<li>A <strong>supporter</strong> (objects on top are always visible),</li>
+<li><strong>Transparent</strong> (the <code>transparent</code> attribute is set), or</li>
+<li>An <strong>open container</strong> (both <code>container</code> and <code>open</code> are set).</li>
+</ul>
+<h3 id="sec-23-1-3">23.1.3 <code>SearchScope</code>: The Main Algorithm<a class="heading-anchor" href="#sec-23-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The core of the scope system is <code>SearchScope(domain1, domain2, context)</code>. It
+populates the set of in-scope objects by searching two domains (typically the
+player's location and the player object itself) and respecting any custom scope
+overrides.</p>
+<p>The algorithm proceeds in this order:</p>
+<p><strong>Priority 1 - Custom scope token:</strong> If the parser is matching a grammar token
+that specifies a custom scope routine (via the <code>scope=RoutineName</code> token syntax;
+see <a href="ch20.html#sec-20" class="xref">§20</a>), that routine is called first with <code>scope_stage</code> set to 2. If it
+returns <code>true</code>, the search ends.</p>
+<p><strong>Priority 2 - <code>MULTIINSIDE</code> special case:</strong> If the grammar context is
+<code>MULTIINSIDE_TOKEN</code> (for commands like &quot;take all from box&quot;), scope is restricted
+to the contents of the specified container.</p>
+<p><strong>Priority 3 - <code>InScope()</code> entry point:</strong> If the actor is one of the search
+domains, the library calls the game author's <code>InScope(actor)</code> entry point (if
+defined). If <code>InScope</code> returns <code>true</code>, the standard search is skipped entirely -
+the game has complete control over what is in scope.</p>
+<p><strong>Priority 4 - Standard search:</strong> The library searches <code>domain1</code> and <code>domain2</code>
+using <code>ScopeWithin</code>:</p>
+<ol>
+<li>If the domain is a container or supporter, its own entry is processed by
+<code>ScopeWithin_O</code>.</li>
+<li><code>ScopeWithin</code> iterates over the domain's children, calling <code>ScopeWithin_O</code>
+for each.</li>
+<li><code>ScopeWithin_O</code> processes a single object:
+<ul>
+<li>If the scope reason is parsing, it attempts to match the object against the
+current noun phrase.</li>
+<li>If the scope reason is non-parsing, it invokes the appropriate callback
+(<code>DoScopeAction</code>).</li>
+<li>If the object has an <code>add_to_scope</code> property, its contents are also brought
+into scope (see <a href="#sec-23-5-3" class="xref">§23.5.3</a>).</li>
+<li>If the object is &quot;see-through&quot;, <code>ScopeWithin_O</code> recurses into its children.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Priority 5 - Darkness rule:</strong> Even in darkness, the actor is always in scope
+to themselves. If <code>thedark</code> is one of the domains, the library explicitly adds
+the actor and (if the actor is in a container or on a supporter) the actor's
+immediate parent.</p>
+<p><strong>Priority 6 - Compass:</strong> When parsing (not in <code>indef_mode</code>, i.e., not
+processing &quot;all&quot;), the compass directions are always in scope in rooms.
+<code>ScopeWithin</code> adds the <code>Compass</code> object's children (the direction objects) to
+scope.</p>
+<h3 id="sec-23-1-4">23.1.4 <code>ScopeWithin</code> and <code>ScopeWithin_O</code><a class="heading-anchor" href="#sec-23-1-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>ScopeWithin(domain, nosearch, context)</code> iterates over the children of <code>domain</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ScopeWithin domain nosearch context x y;
+    <span class="tok-keyword">if</span> (domain == <span class="tok-num">0</span>) <span class="tok-keyword">rtrue</span>;
+
+    <span class="tok-keyword">if</span> (indef_mode==<span class="tok-num">0</span> &amp;&amp; domain==actors_location
+        &amp;&amp; scope_reason==PARSING_REASON &amp;&amp; context~=CREATURE_TOKEN)
+            ScopeWithin(Compass);
+
+    x = child(domain);
+    <span class="tok-keyword">while</span> (x ~= <span class="tok-num">0</span>) {
+        y = sibling(x);
+        ScopeWithin_O(x, nosearch, context);
+        x = y;
+    }
+];
+</code></pre>
+<p>Note that <code>ScopeWithin</code> captures each object's sibling <em>before</em> calling
+<code>ScopeWithin_O</code>, in case <code>ScopeWithin_O</code> triggers code that moves the object in
+the tree (e.g., via an <code>each_turn</code> routine).</p>
+<p><code>ScopeWithin_O</code> processes a single object. It handles:</p>
+<ul>
+<li><strong>Pronoun matching:</strong> during parsing, checks whether the current input word is
+a pronoun (e.g., &quot;it&quot;, &quot;him&quot;, &quot;her&quot;) and, if that pronoun's current referent -
+held in the <code>LanguagePronouns</code> table, and mirrored by the <code>itobj</code>, <code>himobj</code>,
+and <code>herobj</code> globals - is this object, accepts the match. Pronoun assignment
+itself is done elsewhere by <code>PronounNotice()</code>.</li>
+<li><strong><code>add_to_scope</code>:</strong> if the object provides this property, additional objects
+are brought into scope (see <a href="#sec-23-5-3" class="xref">§23.5.3</a>).</li>
+<li><strong>Recursion:</strong> if the object is see-through (<code>IsSeeThrough</code>), the routine
+recurses into its children.</li>
+</ul>
+<h3 id="sec-23-1-5">23.1.5 Debug Mode and Scope<a class="heading-anchor" href="#sec-23-1-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When in debug mode, and a debugging verb (such as <code>TREE</code>, <code>SHOWOBJ</code>, or
+<code>GONEAR</code>) is being parsed, the scope algorithm is replaced entirely: <em>every
+object in the game</em> is placed in scope. This lets debug commands refer to any
+object, regardless of location.</p>
+<h2 id="sec-23-2">23.2 Light and Darkness<a class="heading-anchor" href="#sec-23-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library models light as a property that propagates through the object tree.
+A location is lit if any light source is reachable through open or transparent
+containers from the player's position. In darkness, the player cannot see
+objects (though they remain in the player's inventory scope) and room
+descriptions are suppressed.</p>
+<h3 id="sec-23-2-1">23.2.1 The <code>light</code> Attribute<a class="heading-anchor" href="#sec-23-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object with the <code>light</code> attribute is a light source. This can be a room
+(providing ambient illumination), a lamp, a torch, or any other object:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  torch <span class="tok-str">"flaming torch"</span> cave
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'flaming'</span> <span class="tok-dict">'torch'</span>,
+  <span class="tok-keyword">has</span>   light;
+</code></pre>
+<p>If a room has <code>light</code>, it is always lit. If a room does not have <code>light</code>, it is
+lit only if a light source is reachable from the player's position through the
+containment tree.</p>
+<h3 id="sec-23-2-2">23.2.2 <code>OffersLight(obj)</code><a class="heading-anchor" href="#sec-23-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>OffersLight</code> routine determines whether a given position in the object tree
+is illuminated. Starting from <code>obj</code>, it checks:</p>
+<ol>
+<li>Does <code>obj</code> itself have the <code>light</code> attribute? If so, return <code>true</code>.</li>
+<li>Does any child of <code>obj</code> provide light (via <code>HasLightSource</code>)? If so, return
+<code>true</code>.</li>
+<li>Can light pass through <code>obj</code>'s walls from the surrounding space? This depends
+on <code>obj</code>'s containment type:
+<ul>
+<li>If <code>obj</code> is a <strong>container</strong>, light can pass in only if <code>obj</code> is <code>open</code> or
+<code>transparent</code>.</li>
+<li>Otherwise (<code>obj</code> is not a container), light can pass in only if <code>obj</code> is
+<code>enterable</code>, <code>transparent</code>, or a <code>supporter</code>.</li>
+</ul>
+</li>
+<li>If light can pass through, recurse upward to <code>parent(obj)</code> to check whether
+the surrounding position is illuminated.</li>
+</ol>
+<pre data-lang="inform6"><code class="language-inform6">[ OffersLight i j;
+    <span class="tok-keyword">if</span> (i == <span class="tok-num">0</span>) <span class="tok-keyword">rfalse</span>;
+    <span class="tok-keyword">if</span> (i <span class="tok-keyword">has</span> light) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">objectloop</span> (j <span class="tok-keyword">in</span> i)
+        <span class="tok-keyword">if</span> (HasLightSource(j) == <span class="tok-num">1</span>) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">if</span> (i <span class="tok-keyword">has</span> container) {
+        <span class="tok-keyword">if</span> (i <span class="tok-keyword">has</span> open || i <span class="tok-keyword">has</span> transparent)
+            <span class="tok-keyword">return</span> OffersLight(parent(i));
+    }
+    <span class="tok-keyword">else</span> {
+        <span class="tok-keyword">if</span> (i <span class="tok-keyword">has</span> enterable || i <span class="tok-keyword">has</span> transparent || i <span class="tok-keyword">has</span> supporter)
+            <span class="tok-keyword">return</span> OffersLight(parent(i));
+    }
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<p>The recursion walks <em>up</em> the tree toward the room, checking whether light can
+reach the player's position from any light source above.</p>
+<h3 id="sec-23-2-3">23.2.3 <code>HasLightSource(obj)</code><a class="heading-anchor" href="#sec-23-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>HasLightSource</code> checks whether <code>obj</code> directly or indirectly provides light:</p>
+<ol>
+<li>If <code>obj</code> has the <code>light</code> attribute, return <code>true</code>.</li>
+<li>If <code>obj</code> is <code>enterable</code> or see-through, and does not hide its contents (see
+<code>HidesLightSource</code>), recursively check all children.</li>
+<li>If <code>obj</code> has an <code>add_to_scope</code> property, check those objects too.</li>
+</ol>
+<pre data-lang="inform6"><code class="language-inform6">[ HasLightSource i j ad;
+    <span class="tok-keyword">if</span> (i == <span class="tok-num">0</span>) <span class="tok-keyword">rfalse</span>;
+    <span class="tok-keyword">if</span> (i <span class="tok-keyword">has</span> light) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">if</span> (i <span class="tok-keyword">has</span> enterable || IsSeeThrough(i) == <span class="tok-num">1</span>)
+        <span class="tok-keyword">if</span> (~~(HidesLightSource(i)))
+            <span class="tok-keyword">objectloop</span> (j <span class="tok-keyword">in</span> i)
+                <span class="tok-keyword">if</span> (HasLightSource(j) == <span class="tok-num">1</span>) <span class="tok-keyword">rtrue</span>;
+    ad = i.&amp;add_to_scope;
+    <span class="tok-keyword">if</span> (parent(i) ~= <span class="tok-num">0</span> &amp;&amp; ad ~= <span class="tok-num">0</span>) {
+        <span class="tok-keyword">if</span> (metaclass(ad--&gt;<span class="tok-num">0</span>) == Routine) {
+            ats_hls = <span class="tok-num">0</span>; ats_flag = <span class="tok-num">1</span>;
+            RunRoutines(i, add_to_scope);
+            ats_flag = <span class="tok-num">0</span>; <span class="tok-keyword">if</span> (ats_hls == <span class="tok-num">1</span>) <span class="tok-keyword">rtrue</span>;
+        }
+        <span class="tok-keyword">else</span> {
+            <span class="tok-keyword">for</span> (j=<span class="tok-num">0</span> : (WORDSIZE*j)&lt;i.<span class="tok-meta">#add_to_scope</span> : j++)
+                <span class="tok-keyword">if</span> (HasLightSource(ad--&gt;j) == <span class="tok-num">1</span>) <span class="tok-keyword">rtrue</span>;
+        }
+    }
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h3 id="sec-23-2-4">23.2.4 <code>HidesLightSource(obj)</code><a class="heading-anchor" href="#sec-23-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Determines whether <code>obj</code> prevents light from escaping to its parent:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ HidesLightSource obj;
+    <span class="tok-keyword">if</span> (obj == player) <span class="tok-keyword">rfalse</span>;
+    <span class="tok-keyword">if</span> (obj <span class="tok-keyword">has</span> transparent <span class="tok-keyword">or</span> supporter) <span class="tok-keyword">rfalse</span>;
+    <span class="tok-keyword">if</span> (obj <span class="tok-keyword">has</span> container) <span class="tok-keyword">return</span> (obj <span class="tok-keyword">hasnt</span> open);
+    <span class="tok-keyword">return</span> (obj <span class="tok-keyword">hasnt</span> enterable);
+];
+</code></pre>
+<p>A closed container hides light. Transparent objects, supporters, and the player
+never hide light. A non-container, non-enterable object (such as a plain
+<code>Object</code>) also hides light from its contents - though in practice such objects
+rarely have contents.</p>
+<h3 id="sec-23-2-5">23.2.5 <code>AdjustLight()</code><a class="heading-anchor" href="#sec-23-2-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library calls <code>AdjustLight()</code> at the end of each turn (step 5 of the
+end-of-turn sequence; see <a href="ch22.html#sec-22-6" class="xref">§22.6</a>) to detect transitions between light and
+darkness:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ AdjustLight flag i;
+    i = lightflag;
+    lightflag = OffersLight(parent(player));
+
+    <span class="tok-keyword">if</span> (i == <span class="tok-num">0</span> &amp;&amp; lightflag == <span class="tok-num">1</span>) {
+        location = real_location;
+        <span class="tok-keyword">if</span> (flag == <span class="tok-num">0</span>) &lt;Look&gt;;
+    }
+
+    <span class="tok-keyword">if</span> (i == <span class="tok-num">1</span> &amp;&amp; lightflag == <span class="tok-num">0</span>) {
+        real_location = location; location = thedark;
+        <span class="tok-keyword">if</span> (flag == <span class="tok-num">0</span>) {
+            NoteArrival();
+            <span class="tok-keyword">return</span> L__M(<span class="tok-meta">#</span><span class="tok-meta">#Miscellany</span>, <span class="tok-num">9</span>);
+        }
+    }
+    <span class="tok-keyword">if</span> (i == <span class="tok-num">0</span> &amp;&amp; lightflag == <span class="tok-num">0</span>) location = thedark;
+];
+</code></pre>
+<p>If the lighting state changes, the library transitions between light and
+darkness:</p>
+<ul>
+<li><strong>Light acquired:</strong> <code>location</code> is updated from <code>thedark</code> to <code>real_location</code>,
+and a <code>Look</code> is performed to show the room.</li>
+<li><strong>Light lost:</strong> <code>real_location</code> is set to the current room and <code>location</code> is
+set to <code>thedark</code>. <code>NoteArrival()</code> is then called, but because <code>location</code> now
+equals <code>thedark</code> it returns before reaching the <code>NewRoom()</code> entry point.
+Finally, it prints a darkness message.</li>
+</ul>
+<p>The global <code>lightflag</code> records whether the player's current position is lit
+(<code>1</code>) or dark (<code>0</code>). The <code>location</code> variable holds <code>thedark</code> when the player is
+in darkness, while <code>real_location</code> always holds the actual room object.</p>
+<h2 id="sec-23-3">23.3 The <code>thedark</code> Object<a class="heading-anchor" href="#sec-23-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When the player is in darkness, the library sets <code>location</code> to a special object
+called <code>thedark</code>. This object acts as a proxy location: the parser uses it as
+the scope domain, and the <code>Look</code> action displays its description (the standard
+&quot;It is pitch dark&quot; message).</p>
+<p>Key properties of <code>thedark</code>:</p>
+<ul>
+<li><code>short_name</code>: prints &quot;Darkness&quot; (or the language-specific equivalent).</li>
+<li><code>description</code>: prints &quot;It is pitch dark, and you can't see a thing.&quot;</li>
+</ul>
+<p>The actual room is still stored in <code>real_location</code>. Library routines that need
+to operate on the real room (e.g., action processing) use <code>real_location</code> when
+<code>location == thedark</code>.</p>
+<h2 id="sec-23-4">23.4 Querying and Manipulating Scope<a class="heading-anchor" href="#sec-23-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library provides several routines for querying scope from game code and for
+customizing what is in scope.</p>
+<h3 id="sec-23-4-1">23.4.1 <code>TestScope(obj, actor)</code><a class="heading-anchor" href="#sec-23-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Tests whether <code>obj</code> is currently in scope for <code>actor</code>. If <code>actor</code> is <code>0</code> or
+omitted, the player is used.</p>
+<p>Returns <code>1</code> if <code>obj</code> is in scope, <code>0</code> if not.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ TestScope obj act a al sr x y;
+    x = parser_one; y = parser_two;
+    parser_one = obj; parser_two = <span class="tok-num">0</span>; a = actor; al = actors_location;
+    sr = scope_reason; scope_reason = TESTSCOPE_REASON;
+    <span class="tok-keyword">if</span> (act == <span class="tok-num">0</span>) actor = player; <span class="tok-keyword">else</span> actor = act;
+    actors_location = ScopeCeiling(actor);
+    SearchScope(actors_location, actor, <span class="tok-num">0</span>); scope_reason = sr; actor = a;
+    actors_location = al; parser_one = x; x = parser_two; parser_two = y;
+    <span class="tok-keyword">return</span> x;
+];
+</code></pre>
+<p>The routine performs a full scope search with <code>TESTSCOPE_REASON</code>. During this
+search, <code>DoScopeAction</code> checks whether each scanned object matches <code>parser_one</code>
+(the target) and sets <code>parser_two</code> to <code>1</code> if found.</p>
+<p>Usage:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (TestScope(golden_key))
+    <span class="tok-keyword">print</span> <span class="tok-str">"You can see the golden key.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h3 id="sec-23-4-2">23.4.2 <code>LoopOverScope(routine, actor)</code><a class="heading-anchor" href="#sec-23-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Calls <code>routine(obj)</code> for every object in scope for <code>actor</code>. If <code>actor</code> is <code>0</code>,
+it uses the player.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LoopOverScope routine act x y a al;
+    x = parser_one; y = scope_reason; a = actor; al = actors_location;
+    parser_one = routine;
+    <span class="tok-keyword">if</span> (act == <span class="tok-num">0</span>) actor = player; <span class="tok-keyword">else</span> actor = act;
+    actors_location = ScopeCeiling(actor);
+    scope_reason = LOOPOVERSCOPE_REASON;
+    SearchScope(actors_location, actor, <span class="tok-num">0</span>);
+    parser_one = x; scope_reason = y; actor = a; actors_location = al;
+];
+</code></pre>
+<p>The routine performs a full scope search with <code>LOOPOVERSCOPE_REASON</code>. For each
+in-scope object, <code>DoScopeAction</code> calls <code>parser_one(obj)</code> - that is, the
+user-supplied routine.</p>
+<p>Usage:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ CountLightSources obj;
+    <span class="tok-keyword">if</span> (obj <span class="tok-keyword">has</span> light) light_count++;
+];
+
+[ HowManyLights;
+    light_count = <span class="tok-num">0</span>;
+    LoopOverScope(CountLightSources);
+    <span class="tok-keyword">print</span> <span class="tok-str">"There are "</span>, light_count, <span class="tok-str">" light sources in scope.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="sec-23-4-3">23.4.3 <code>PlaceInScope(thing)</code><a class="heading-anchor" href="#sec-23-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Manually adds <code>thing</code> to the current scope. This routine is only meaningful when
+called from within an <code>InScope()</code> entry point, a custom scope token routine, or
+an <code>add_to_scope</code> property routine. Outside these contexts, it has no effect.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ PlaceInScope thing;
+    <span class="tok-keyword">if</span> (scope_reason~=PARSING_REASON <span class="tok-keyword">or</span> TALKING_REASON) {
+        DoScopeAction(thing); <span class="tok-keyword">rtrue</span>;
+    }
+    wn = match_from; TryGivenObject(thing); placed_in_flag = <span class="tok-num">1</span>;
+];
+</code></pre>
+<p>During parsing or NPC conversation (<code>PARSING_REASON</code> or <code>TALKING_REASON</code>),
+<code>PlaceInScope</code> attempts to match <code>thing</code> against the current noun phrase. During
+all other contexts (e.g., <code>EACH_TURN_REASON</code>), it invokes <code>DoScopeAction</code>
+directly.</p>
+<h3 id="sec-23-4-4">23.4.4 <code>ScopeWithin(obj)</code><a class="heading-anchor" href="#sec-23-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When called from a custom scope routine (see <a href="#sec-23-5-2" class="xref">§23.5.2</a>), <code>ScopeWithin</code> adds all
+the children of <code>obj</code> to scope, recursing into see-through containers. This is
+useful for bringing an object's entire contents into scope.</p>
+<h2 id="sec-23-5">23.5 Custom Scope Routines<a class="heading-anchor" href="#sec-23-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library provides three ways to customize what is in scope: the <code>InScope()</code>
+entry point, custom scope tokens, and the <code>add_to_scope</code> property.</p>
+<h3 id="sec-23-5-1">23.5.1 The <code>InScope()</code> Entry Point<a class="heading-anchor" href="#sec-23-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The game author can define an <code>InScope(actor)</code> routine that is called during
+every scope determination. It receives the actor whose scope is being computed
+(usually <code>player</code>). Inside <code>InScope</code>, the game can call <code>PlaceInScope(obj)</code> to
+add objects to scope.</p>
+<p>If <code>InScope</code> returns <code>true</code>, the library's standard scope search is <strong>skipped
+entirely</strong> - the game has full control over what is in scope. If it returns
+<code>false</code>, the library performs the standard search in addition to any objects
+placed by <code>InScope</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ InScope person;
+    <span class="tok-keyword">if</span> (person == player) {
+        PlaceInScope(magic_mirror);   <span class="tok-comment">! Always in scope</span>
+        <span class="tok-keyword">rfalse</span>;                       <span class="tok-comment">! Also do standard scope</span>
+    }
+];
+</code></pre>
+<p>To completely replace the standard scope for a given situation:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ InScope person;
+    <span class="tok-keyword">if</span> (person == player &amp;&amp; location == dream_world) {
+        PlaceInScope(dream_self);
+        PlaceInScope(dream_door);
+        PlaceInScope(dream_key);
+        <span class="tok-keyword">rtrue</span>;    <span class="tok-comment">! Skip standard scope entirely</span>
+    }
+    <span class="tok-keyword">rfalse</span>;       <span class="tok-comment">! Otherwise, use standard scope</span>
+];
+</code></pre>
+<h3 id="sec-23-5-2">23.5.2 Custom Scope Tokens<a class="heading-anchor" href="#sec-23-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Grammar lines can include a <code>scope=RoutineName</code> token, which defines a custom
+scope for that specific grammar line. The routine is called with <code>scope_stage</code>
+set to indicate the current phase:</p>
+<table>
+<thead>
+<tr>
+<th><code>scope_stage</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Pre-search: return <code>1</code> for a multiple-object token, else single</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Search: call <code>PlaceInScope</code>/<code>ScopeWithin</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Post-search: no objects matched</td>
+</tr>
+</tbody>
+</table>
+<p>During stage 2, the routine should call <code>PlaceInScope(obj)</code> for each object that
+should be matchable, or <code>ScopeWithin(domain)</code> to add all children of a domain.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ MyScopeRoutine;
+    <span class="tok-keyword">switch</span> (scope_stage) {
+        <span class="tok-num">1</span>: <span class="tok-keyword">rfalse</span>;              <span class="tok-comment">! Single-object token</span>
+        <span class="tok-num">2</span>: ScopeWithin(limbo);  <span class="tok-comment">! All objects in limbo are matchable</span>
+           <span class="tok-keyword">rtrue</span>;               <span class="tok-comment">! Don't also do standard scope</span>
+        <span class="tok-num">3</span>: <span class="tok-str">"You can't see any such thing in the spirit world."</span>;
+    }
+];
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'summon'</span>
+    * scope=MyScopeRoutine -&gt; Summon;
+</code></pre>
+<h3 id="sec-23-5-3">23.5.3 The <code>add_to_scope</code> Property<a class="heading-anchor" href="#sec-23-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object with an <code>add_to_scope</code> property can bring additional objects into
+scope whenever it is itself in scope. The property can be either:</p>
+<ul>
+<li>
+<p><strong>A list of objects:</strong> those objects are automatically added to scope (and
+checked for light sources).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  keyring <span class="tok-str">"keyring"</span> player
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'keyring'</span> <span class="tok-dict">'key'</span> <span class="tok-dict">'ring'</span>,
+        add_to_scope brass_key iron_key silver_key;
+</code></pre>
+</li>
+<li>
+<p><strong>A routine:</strong> the routine is called, and it should call <code>PlaceInScope(obj)</code>
+for each additional object.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  toolbelt <span class="tok-str">"tool belt"</span> player
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'tool'</span> <span class="tok-dict">'belt'</span>,
+        add_to_scope [;
+            PlaceInScope(hammer);
+            PlaceInScope(wrench);
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> open) PlaceInScope(screwdriver);
+        ];
+</code></pre>
+</li>
+</ul>
+<p>Objects brought into scope via <code>add_to_scope</code> are treated as if they were
+physically present - the parser can match them, <code>each_turn</code> runs on them, and
+they participate in <code>react_before</code>/<code>react_after</code> checks. However, they are <em>not</em>
+physically moved in the object tree; their actual parent remains unchanged.</p>
+<h2 id="sec-23-6">23.6 <code>FindVisibilityLevels()</code><a class="heading-anchor" href="#sec-23-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The routine <code>FindVisibilityLevels()</code> determines the <strong>visibility ceiling</strong> for
+display purposes. It returns the nesting depth from the player to the ceiling
+and stores the ceiling object in the global <code>visibility_ceiling</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ FindVisibilityLevels visibility_levels;
+    visibility_levels = <span class="tok-num">1</span>;
+    visibility_ceiling = parent(player);
+    <span class="tok-keyword">while</span> ((parent(visibility_ceiling)) &amp;&amp;
+           (visibility_ceiling <span class="tok-keyword">hasnt</span> container ||
+            visibility_ceiling <span class="tok-keyword">has</span> open <span class="tok-keyword">or</span> transparent)) {
+        visibility_ceiling = parent(visibility_ceiling);
+        visibility_levels++;
+    }
+    <span class="tok-keyword">return</span> visibility_levels;
+];
+</code></pre>
+<p>This is used primarily by <code>LookSub</code> to format the room description and by the
+status line drawing code.</p>
+<h2 id="sec-23-7">23.7 Light and Scope Interaction<a class="heading-anchor" href="#sec-23-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Scope and light interact in a specific way:</p>
+<ul>
+<li>
+<p><strong>In light</strong>, the standard scope algorithm includes all objects reachable
+through see-through containment from the scope ceiling.</p>
+</li>
+<li>
+<p><strong>In darkness</strong> (<code>location == thedark</code>):</p>
+<ul>
+<li>The actor is always in scope to themselves.</li>
+<li>The actor's inventory is in scope (by virtue of searching the actor as
+<code>domain2</code>).</li>
+<li>Objects in the room are generally <em>not</em> in scope, because the scope ceiling
+is <code>thedark</code> rather than the actual room.</li>
+<li>The actor's immediate container (if any) is in scope.</li>
+</ul>
+</li>
+</ul>
+<p>This means that in darkness, the player can still interact with carried objects
+(&quot;drop lamp&quot;, &quot;turn on torch&quot;) but cannot see or interact with room contents.</p>
+<p>A game can override this behavior through the <code>InScope()</code> entry point - for
+example, to allow the player to feel around in the dark:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ InScope person;
+    <span class="tok-keyword">if</span> (person == player &amp;&amp; location == thedark) {
+        <span class="tok-comment">! Allow touching nearby objects even in darkness</span>
+        ScopeWithin(real_location);
+        <span class="tok-keyword">rfalse</span>;   <span class="tok-comment">! Also add standard (inventory) scope</span>
+    }
+];
+</code></pre>
+<h2 id="sec-23-8">23.8 Summary of Routines and Properties<a class="heading-anchor" href="#sec-23-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Routine / Property</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TestScope(obj, actor)</code></td>
+<td>Is <code>obj</code> in scope for <code>actor</code>?</td>
+</tr>
+<tr>
+<td><code>LoopOverScope(routine, actor)</code></td>
+<td>Call <code>routine(obj)</code> for each in-scope obj</td>
+</tr>
+<tr>
+<td><code>PlaceInScope(thing)</code></td>
+<td>Add <code>thing</code> to current scope search</td>
+</tr>
+<tr>
+<td><code>ScopeWithin(domain)</code></td>
+<td>Add all children of <code>domain</code> to scope</td>
+</tr>
+<tr>
+<td><code>ScopeCeiling(person)</code></td>
+<td>Return the scope ceiling (search origin)</td>
+</tr>
+<tr>
+<td><code>IsSeeThrough(obj)</code></td>
+<td>Is <code>obj</code> transparent/open/supporter?</td>
+</tr>
+<tr>
+<td><code>OffersLight(obj)</code></td>
+<td>Is position <code>obj</code> illuminated?</td>
+</tr>
+<tr>
+<td><code>HasLightSource(obj)</code></td>
+<td>Does <code>obj</code> provide or contain light?</td>
+</tr>
+<tr>
+<td><code>HidesLightSource(obj)</code></td>
+<td>Does <code>obj</code> block light from contents?</td>
+</tr>
+<tr>
+<td><code>AdjustLight()</code></td>
+<td>Recalculate and apply lighting changes</td>
+</tr>
+<tr>
+<td><code>FindVisibilityLevels()</code></td>
+<td>Get nesting depth to visibility ceiling</td>
+</tr>
+<tr>
+<td><code>InScope(actor)</code></td>
+<td>Entry point: customize scope</td>
+</tr>
+<tr>
+<td><code>add_to_scope</code> property</td>
+<td>Bring extra objects into scope</td>
+</tr>
+<tr>
+<td><code>light</code> attribute</td>
+<td>Object provides illumination</td>
+</tr>
+<tr>
+<td><code>transparent</code> attribute</td>
+<td>Object contents visible / light passes</td>
+</tr>
+<tr>
+<td><code>thedark</code> object</td>
+<td>Proxy location during darkness</td>
+</tr>
+<tr>
+<td><code>location</code> global</td>
+<td>Current location (may be <code>thedark</code>)</td>
+</tr>
+<tr>
+<td><code>real_location</code> global</td>
+<td>Actual room (never <code>thedark</code>)</td>
+</tr>
+<tr>
+<td><code>lightflag</code> global</td>
+<td><code>1</code> if player position is lit</td>
+</tr>
+<tr>
+<td><code>scope_reason</code> global</td>
+<td>Reason for current scope search</td>
+</tr>
+</tbody>
+</table>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch22.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 22: Timers, Daemons, and Scheduling</span></a><a class="pn pn-next" href="ch24.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 24: Library Entry Points and Hooks</span></a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -81,7 +81,9 @@ public sealed partial class MainWindow : Window
     private string lastOutput = "";
     private CancellationTokenSource? building;
     private string? manualsFolder;
-    private bool manualsShown;
+    // Which documentation the Documentation tab last showed: Inform 7's manuals or Inform 6's
+    private string? manualsShown;
+    private readonly Button allDocumentation;
 
     public MainWindow(string? projectPath, bool buildAtOnce = false, string? page = null, bool playAtOnce = false)
     {
@@ -98,6 +100,9 @@ public sealed partial class MainWindow : Window
         player.RunningChanged += ShowRunning;
         // The VS Code extension's Skein pane, which shows the project's Skein
         server.Mount("skein", Installed.PathOf("Skein"));
+        // The Documentation tab's page for Inform 6 programs, and the documentation it links to
+        server.Mount("i6", Installed.PathOf("Inform6Docs"));
+        server.Mount("i6docs", Installed.PathOf("Inform6Documentation"));
         skein = new SkeinPane(skeinView, server, this, commands => PlayAsync(commands), () => BuildForStoryAsync(), say => stage.Text = say);
         skein.RunningChanged += ShowRunning;
         transcript = new TranscriptPane(skein);
@@ -198,9 +203,23 @@ public sealed partial class MainWindow : Window
         };
         ToolTip.SetTip(inBrowser, "Open a copy of the Index in your web browser");
         inBrowser.Click += async (_, _) => await OpenIndexInBrowserAsync();
+        // Inform 6's documentation is several books: this goes back to the page listing them
+        allDocumentation = new Button
+        {
+            Content = "All Documentation",
+            FontSize = 13,
+            Padding = new Thickness(8, 3),
+            Margin = new Thickness(6, 4),
+            VerticalAlignment = VerticalAlignment.Center,
+            IsVisible = false,
+        };
+        ToolTip.SetTip(allDocumentation, "Back to the list of Inform 6 documentation");
+        allDocumentation.Click += (_, _) => manuals.Navigate(server.Address("i6", "index.html"));
         var pagesTop = new DockPanel();
         DockPanel.SetDock(inBrowser, Dock.Right);
+        DockPanel.SetDock(allDocumentation, Dock.Right);
         pagesTop.Children.Add(inBrowser);
+        pagesTop.Children.Add(allDocumentation);
         pagesTop.Children.Add(pages);
         DockPanel.SetDock(pagesTop, Dock.Top);
         pagesPanel.Children.Add(pagesTop);
@@ -211,6 +230,7 @@ public sealed partial class MainWindow : Window
         {
             ShowPage(views);
             inBrowser.IsVisible = pages.SelectedIndex == 1;
+            allDocumentation.IsVisible = pages.SelectedIndex == 2 && program is not null;
             if (pages.SelectedIndex == 2) await ShowManualsAsync(null);
             if (pages.SelectedItem == skeinTab) OpenSkein();
             if (pages.SelectedItem == testsTab) tests.Refresh();
@@ -1170,6 +1190,16 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private async Task ShowManualsAsync(string? page)
     {
+        // An Inform 6 program has Inform 6's documentation instead
+        if (program is not null && page is null)
+        {
+            if (showPages.IsChecked != true) showPages.IsChecked = true;
+            pages.SelectedIndex = 2;
+            if (manualsShown == "inform6") return;
+            manualsShown = "inform6";
+            manuals.Navigate(server.Address("i6", "index.html"));
+            return;
+        }
         if (manualsFolder is null)
         {
             stage.Text = "Making the manuals...";
@@ -1188,8 +1218,8 @@ public sealed partial class MainWindow : Window
         if (showPages.IsChecked != true) showPages.IsChecked = true;
         pages.SelectedIndex = 2;
         // Choosing the tab again keeps the page it shows
-        if (page is null && manualsShown) return;
-        manualsShown = true;
+        if (page is null && manualsShown == "inform7") return;
+        manualsShown = "inform7";
         manuals.Navigate(server.Address("docs", page ?? "index.html"));
     }
 

@@ -38,6 +38,9 @@ rm -rf "$app"/*.pdb "$app"/*.dbg "$app"/*.dSYM "$app/Internal"
 cp -Rp "$internal" "$app/Internal"
 cp "$root/LICENSE" "$root/NOTICE" "$root/CHANGES-FROM-UPSTREAM.md" "$app/"
 case "$rid" in linux-*) "$root/tools/inform6-libraries/capitals.sh" "$app/Inform6Libraries" ;; esac
+for book in inform-guide dm4-remix; do
+  [ -f "$app/Inform6Documentation/$book/index.html" ] || { echo "package.sh: no $book in Inform6Documentation" >&2; exit 1; }
+done
 "$app/cosm" --version
 # The kits must stay compiled, as they are kept with their times: if a build compiled one
 # again, it would try to write where Cosm is installed, which can be read-only. So build a

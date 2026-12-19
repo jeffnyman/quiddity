@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch24">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 24: Library Entry Points and Hooks - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html" class="active" aria-current="page">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-24">Chapter 24: Library Entry Points and Hooks</h1>
+<p>A <strong>library entry point</strong> is a routine that the game author can define to
+customize the library's behavior at a specific moment during execution. The
+library checks whether each entry point exists (using the <code>Stub</code> mechanism or
+<code>#Ifdef</code> tests) and calls it when appropriate. Entry points provide the primary
+way to hook into the library's processing pipeline without modifying the library
+source code.</p>
+<p>This chapter provides a complete reference for every entry point recognized by
+library version 6.12.8. Entry points are listed in rough order of when they are
+called during a game session: startup, parsing, action processing, display, turn
+end, and death/victory.</p>
+<h2 id="sec-24-1">24.1 Entry Point Mechanism<a class="heading-anchor" href="#sec-24-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Most entry points are declared with the <code>Stub</code> directive in <code>grammar.h</code>, which
+creates a do-nothing default implementation if the game does not define the
+routine:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Stub</span> AfterLife         <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> AfterPrompt       <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> Amusing           <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> BeforeParsing     <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> ChooseObjects     <span class="tok-num">2</span>;
+<span class="tok-directive">Stub</span> DarkToDark        <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> DeathMessage      <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> Epilogue          <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> GamePostRoutine   <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> GamePreRoutine    <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> InScope           <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> LookRoutine       <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> NewRoom           <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> ObjectDoesNotFit  <span class="tok-num">2</span>;
+<span class="tok-directive">Stub</span> ParseNumber       <span class="tok-num">2</span>;
+<span class="tok-directive">Stub</span> ParserError       <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> PrintTaskName     <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> PrintVerb         <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> TimePasses        <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> UnknownVerb       <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> AfterSave         <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> AfterRestore      <span class="tok-num">1</span>;
+
+<span class="tok-meta">#Ifdef</span> TARGET_GLULX;
+<span class="tok-directive">Stub</span> HandleGlkEvent    <span class="tok-num">2</span>;
+<span class="tok-directive">Stub</span> IdentifyGlkObject <span class="tok-num">4</span>;
+<span class="tok-directive">Stub</span> InitGlkWindow     <span class="tok-num">1</span>;
+<span class="tok-meta">#Endif</span>; <span class="tok-comment">! TARGET_GLULX</span>
+</code></pre>
+<p>The number after each name is the argument count. <code>Stub</code> defines a function that
+takes the specified number of arguments and returns <code>false</code>.</p>
+<p>Two additional entry points use <code>#Ifndef</code> with custom default implementations
+rather than <code>Stub</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifndef</span> PrintRank;
+[ PrintRank; <span class="tok-str">"."</span>; ];
+<span class="tok-meta">#Endif</span>;
+
+<span class="tok-meta">#Ifndef</span> ParseNoun;
+[ ParseNoun obj; obj = obj; <span class="tok-keyword">return</span> -<span class="tok-num">1</span>; ];
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p><code>PrintRank</code> defaults to printing a full stop after the score line. <code>ParseNoun</code>
+defaults to returning -1 (meaning &quot;not handled&quot;).</p>
+<p>The <code>Initialise</code> routine is the only <strong>required</strong> entry point; the game will not
+compile without it.</p>
+<h2 id="sec-24-2">24.2 <code>Initialise()</code><a class="heading-anchor" href="#sec-24-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called once at the start of the game, before the first command is read. The game
+sets up initial conditions here.</p>
+<p><strong>When called:</strong> During library startup, before the banner is printed and before
+the first <code>Look</code>.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Print the banner, then perform an initial <code>Look</code>.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Print the banner, then perform an initial <code>Look</code> (same as 0).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Do not print the banner. The initial <code>Look</code> is still performed (unless <code>NOINITIAL_LOOK</code> is defined).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6">[ Initialise;
+    location = kitchen;
+    <span class="tok-keyword">move</span> lantern <span class="tok-keyword">to</span> player;
+    <span class="tok-str">"<span class="tok-esc">^</span>You wake up in the kitchen. Something smells burnt.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>The <code>location</code> variable <em>must</em> be set to a valid room object before
+<code>Initialise</code> returns, or the game will crash.</li>
+<li>If <code>Initialise</code> prints any text, it appears before the banner.</li>
+<li>A return value of 2 is useful when the game provides its own banner output
+inside <code>Initialise</code> and wants to suppress the library's default banner. The
+initial <code>Look</code> still runs; to suppress that too, compile with
+<code>Constant NOINITIAL_LOOK;</code> before including the library.</li>
+</ul>
+<h2 id="sec-24-3">24.3 <code>BeforeParsing()</code><a class="heading-anchor" href="#sec-24-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called at the start of each turn, after the player's input line has been read
+and tokenized but <em>before</em> the parser analyzes it.</p>
+<p><strong>When called:</strong> After the prompt is printed and the input line is read, but
+before the parser begins analysis.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_beforeparsing</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p>The parser proceeds regardless of the return value; it only controls whether
+<code>LibraryExtensions</code> get a chance to run.</p>
+<p><strong>Typical usage:</strong> Modifying the raw input buffer before parsing. This is useful
+for implementing command aliases, stripping punctuation, or performing custom
+pre-processing:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ BeforeParsing i;
+    <span class="tok-comment">! Replace the parsed word "x" with "examine" in the parse array.</span>
+    <span class="tok-comment">! parse-&gt;1 is the word count; parse--&gt;(i*2-1) holds the dictionary</span>
+    <span class="tok-comment">! address of word i, which can be overwritten directly.</span>
+    <span class="tok-keyword">for</span> (i=<span class="tok-num">1</span> : i&lt;=parse-&gt;<span class="tok-num">1</span> : i++)
+        <span class="tok-keyword">if</span> (parse--&gt;(i*<span class="tok-num">2</span>-<span class="tok-num">1</span>) == <span class="tok-dict">'x//'</span>)
+            parse--&gt;(i*<span class="tok-num">2</span>-<span class="tok-num">1</span>) = <span class="tok-dict">'examine'</span>;
+];
+</code></pre>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>The input buffer (<code>buffer</code>) and parse array (<code>parse</code>) are available for
+inspection and modification.</li>
+<li>Changes to the buffer or parse array affect all subsequent parsing.</li>
+</ul>
+<h2 id="sec-24-4">24.4 <code>UnknownVerb(word)</code><a class="heading-anchor" href="#sec-24-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called when the parser cannot find a verb matching the first word of the
+player's input.</p>
+<p><strong>When called:</strong> After the parser fails to find the word in the verb grammar
+tables.</p>
+<p><strong>Arguments:</strong> <code>word</code> - the dictionary value of the unrecognized word.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>The parser prints its standard &quot;That's not a verb I recognize.&quot; error.</td>
+</tr>
+<tr>
+<td>A dictionary word</td>
+<td>The parser retries using the returned word as the verb.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Mapping non-standard verbs to standard ones:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ UnknownVerb word;
+    <span class="tok-keyword">if</span> (word == <span class="tok-dict">'steal'</span>)  <span class="tok-keyword">return</span> <span class="tok-dict">'take'</span>;
+    <span class="tok-keyword">if</span> (word == <span class="tok-dict">'slay'</span>)   <span class="tok-keyword">return</span> <span class="tok-dict">'attack'</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h2 id="sec-24-5">24.5 <code>ParserError(etype)</code><a class="heading-anchor" href="#sec-24-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called when the parser encounters an error it would normally report with a
+library message.</p>
+<p><strong>When called:</strong> After the parser has determined that the input cannot be
+successfully parsed.</p>
+<p><strong>Arguments:</strong> <code>etype</code> - a constant identifying the type of error:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STUCK_PE</code></td>
+<td>1</td>
+<td>Input not recognized at all</td>
+</tr>
+<tr>
+<td><code>UPTO_PE</code></td>
+<td>2</td>
+<td>Verb recognized, but rest is gibberish</td>
+</tr>
+<tr>
+<td><code>NUMBER_PE</code></td>
+<td>3</td>
+<td>&quot;I didn't understand that number&quot;</td>
+</tr>
+<tr>
+<td><code>CANTSEE_PE</code></td>
+<td>4</td>
+<td>&quot;You can't see any such thing&quot;</td>
+</tr>
+<tr>
+<td><code>TOOLIT_PE</code></td>
+<td>5</td>
+<td>Command incomplete (&quot;...said too little&quot;)</td>
+</tr>
+<tr>
+<td><code>NOTHELD_PE</code></td>
+<td>6</td>
+<td>&quot;You aren't holding that&quot;</td>
+</tr>
+<tr>
+<td><code>MULTI_PE</code></td>
+<td>7</td>
+<td>Can't use multiple objects here</td>
+</tr>
+<tr>
+<td><code>MMULTI_PE</code></td>
+<td>8</td>
+<td>Can only use multiple objects once</td>
+</tr>
+<tr>
+<td><code>VAGUE_PE</code></td>
+<td>9</td>
+<td>&quot;I'm not sure what you are referring to&quot;</td>
+</tr>
+<tr>
+<td><code>EXCEPT_PE</code></td>
+<td>10</td>
+<td>&quot;You excepted something not included&quot;</td>
+</tr>
+<tr>
+<td><code>ANIMA_PE</code></td>
+<td>11</td>
+<td>Can only do that to something animate</td>
+</tr>
+<tr>
+<td><code>VERB_PE</code></td>
+<td>12</td>
+<td>&quot;That's not a verb I recognize.&quot;</td>
+</tr>
+<tr>
+<td><code>SCENERY_PE</code></td>
+<td>13</td>
+<td>&quot;That's not something you need to refer to&quot;</td>
+</tr>
+<tr>
+<td><code>ITGONE_PE</code></td>
+<td>14</td>
+<td>&quot;I can no longer see that&quot;</td>
+</tr>
+<tr>
+<td><code>JUNKAFTER_PE</code></td>
+<td>15</td>
+<td>Extra words after command</td>
+</tr>
+<tr>
+<td><code>TOOFEW_PE</code></td>
+<td>16</td>
+<td>&quot;Only N of those are available&quot;</td>
+</tr>
+<tr>
+<td><code>NOTHING_PE</code></td>
+<td>17</td>
+<td>&quot;Nothing to do&quot;</td>
+</tr>
+<tr>
+<td><code>ASKSCOPE_PE</code></td>
+<td>18</td>
+<td>Custom scope routine: error case</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>The error is handled; the parser requests new input.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>The library prints its default error message.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6">[ ParserError etype;
+    <span class="tok-keyword">if</span> (etype == CANTSEE_PE) {
+        <span class="tok-str">"You peer around but see nothing like that here."</span>;
+    }
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h2 id="sec-24-6">24.6 <code>ChooseObjects(obj, code)</code><a class="heading-anchor" href="#sec-24-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called during disambiguation and &quot;all&quot; processing to help the parser decide
+which objects to prefer.</p>
+<p><strong>When called:</strong> When the parser is choosing between ambiguous objects or
+deciding which objects to include in a &quot;take all&quot; set.</p>
+<p><strong>Arguments:</strong></p>
+<ul>
+<li><code>obj</code> - the object being considered.</li>
+<li><code>code</code> - which decision the parser is asking for:
+<ul>
+<li><code>0</code> = &quot;all&quot;/multiple processing: the parser does <em>not</em> currently intend to
+include this object in the set.</li>
+<li><code>1</code> = &quot;all&quot;/multiple processing: the parser <em>does</em> currently intend to
+include this object in the set.</li>
+<li><code>2</code> = disambiguation: the parser is scoring this object to decide which of
+several candidates the player most likely meant.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Return value for the &quot;all&quot;/multiple cases (code 0 or 1):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Accept the parser's tentative decision.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Force the object to be included in the set.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Force the object to be excluded from the set.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Return value for the disambiguation case (code 2):</strong> return a score from 0 to
+9, where higher numbers make the object more likely to be the one chosen. The
+returned value is multiplied by the constant <code>SCORE__CHOOSEOBJ</code> (1000) and that
+product is added to the object's match score, so each step is a strong influence
+on the choice.</p>
+<p><strong>Typical usage:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6">[ ChooseObjects obj code;
+    <span class="tok-comment">! During "take all" (code 0/1): never auto-include scenery</span>
+    <span class="tok-keyword">if</span> (code ~= <span class="tok-num">2</span> &amp;&amp; obj <span class="tok-keyword">has</span> scenery) <span class="tok-keyword">return</span> <span class="tok-num">2</span>;
+    <span class="tok-comment">! During disambiguation (code 2): prefer the lit torch</span>
+    <span class="tok-keyword">if</span> (code == <span class="tok-num">2</span> &amp;&amp; obj == torch &amp;&amp; torch <span class="tok-keyword">has</span> light) <span class="tok-keyword">return</span> <span class="tok-num">5</span>;
+    <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+];
+</code></pre>
+<h2 id="sec-24-7">24.7 <code>InScope(actor)</code><a class="heading-anchor" href="#sec-24-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called during every scope determination to allow the game to customize what
+objects are in scope.</p>
+<p><strong>When called:</strong> During scope computation (see <a href="ch23.html#sec-23-1-3" class="xref">§23.1.3</a>), after any custom scope
+token but before the standard scope search. Note that the <code>MULTIINSIDE</code> token
+also bypasses <code>InScope</code>: when the grammar context is <code>MULTIINSIDE_TOKEN</code>, scope
+is restricted to the contents of the specified container and <code>InScope</code> is not
+called.</p>
+<p><strong>Arguments:</strong> <code>actor</code> - the person whose scope is being computed (usually
+<code>player</code>).</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>Skip the standard scope search entirely.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>Perform the standard scope search in addition.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> See <a href="ch23.html#sec-23-5-1" class="xref">§23.5.1</a> for detailed examples.</p>
+<h2 id="sec-24-8">24.8 <code>GamePreRoutine()</code><a class="heading-anchor" href="#sec-24-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called before <em>every</em> action, before any <code>before</code> property is checked. This is
+the highest-priority action interceptor.</p>
+<p><strong>When called:</strong> After parsing is complete and the action variables (<code>action</code>,
+<code>noun</code>, <code>second</code>) are set, but before any <code>before</code> rules fire.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>The action is stopped; no further processing occurs.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>Processing continues normally.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Global rules that apply everywhere:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ GamePreRoutine;
+    <span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#Attack</span>)
+        <span class="tok-str">"Violence isn't the answer."</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h2 id="sec-24-9">24.9 <code>GamePostRoutine()</code><a class="heading-anchor" href="#sec-24-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called after an action has been fully processed, including <code>after</code> properties
+and <code>react_after</code> checks. This is the lowest-priority post-action hook.</p>
+<p><strong>When called:</strong> After the action routine has run and all <code>after</code> and
+<code>react_after</code> properties have been checked, and only called if no earlier
+handler returned <code>true</code>.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>Suppress any remaining post-action processing.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>Default behavior (no additional effect).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6">[ GamePostRoutine;
+    <span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#Take</span> &amp;&amp; noun == golden_idol)
+        <span class="tok-str">"The temple begins to rumble ominously..."</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h2 id="sec-24-10">24.10 <code>DarkToDark()</code><a class="heading-anchor" href="#sec-24-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called when the player moves from one dark location to another dark location (or
+stays in darkness after an action that might have changed the lighting).</p>
+<p><strong>When called:</strong> During location transitions when both the previous and new
+locations are dark.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_darktodark</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Warning the player of danger:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ DarkToDark;
+    <span class="tok-str">"You stumble in the darkness. Be careful - there may be a pit nearby!"</span>;
+];
+</code></pre>
+<p><strong>Notes:</strong> The library calls <code>DarkToDark()</code> before printing the &quot;It is pitch
+dark&quot; message when the player arrives at a dark location. A classic use is to
+kill the player after a certain number of moves in the dark.</p>
+<h2 id="sec-24-11">24.11 <code>NewRoom()</code><a class="heading-anchor" href="#sec-24-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called when the player enters a new room.</p>
+<p><strong>When called:</strong> After the player has been moved to a new location and floating
+objects have been repositioned, but before the room description is printed.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_newroom</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Triggering events on entering specific rooms:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ NewRoom;
+    <span class="tok-keyword">if</span> (location == treasure_room &amp;&amp; treasure_room <span class="tok-keyword">hasnt</span> visited)
+        <span class="tok-str">"You gasp at the sight of so much gold!"</span>;
+];
+</code></pre>
+<p><strong>Notes:</strong> <code>NewRoom()</code> is called by <code>NoteArrival()</code> whenever
+<code>location ~= lastdesc</code>. Because <code>lastdesc</code> starts at 0, this condition is true
+on the very first <code>Look</code> at game startup, so <code>NewRoom()</code> is called during the
+initial room description. <code>NoteArrival()</code> is reached via the <code>Look</code> action,
+<code>LookSub</code>, and <code>PlayerTo()</code>.</p>
+<h2 id="sec-24-12">24.12 <code>DeathMessage()</code><a class="heading-anchor" href="#sec-24-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called to print a custom death or victory message when <code>deadflag</code> is set to a
+value of 3 or higher.</p>
+<p><strong>When called:</strong> During the death/victory sequence, when <code>deadflag</code> holds a
+value other than 0, 1, or 2. The library automatically handles <code>deadflag</code> values
+1 (&quot;You have died&quot;) and 2 (&quot;You have won&quot;). For values 3 and above, the library
+calls <code>DeathMessage()</code>.</p>
+<p><strong>Arguments:</strong> None (the routine should check <code>deadflag</code> itself).</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_deathmessage</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> ASLEEP = <span class="tok-num">3</span>;
+<span class="tok-directive">Constant</span> ARRESTED = <span class="tok-num">4</span>;
+
+[ DeathMessage;
+    <span class="tok-keyword">switch</span> (deadflag) {
+        ASLEEP:   <span class="tok-keyword">print</span> <span class="tok-str">"You have fallen asleep"</span>;
+        ARRESTED: <span class="tok-keyword">print</span> <span class="tok-str">"You have been arrested"</span>;
+    }
+];
+</code></pre>
+<p><strong>Notes:</strong> The routine should <em>print</em> the message without a trailing newline
+(the library adds formatting around it). The standard form is &quot;You have died&quot; /
+&quot;You have won&quot; - custom messages conventionally follow the pattern &quot;You have
+...&quot; for consistency.</p>
+<h2 id="sec-24-13">24.13 <code>AfterLife()</code><a class="heading-anchor" href="#sec-24-13" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called after the game loop exits because <code>deadflag</code> is set, giving the game a
+chance to resurrect the player or modify the outcome.</p>
+<p><strong>When called:</strong> After <code>deadflag</code> has been set (to any non-zero value other than
+2), but before the death message is printed. When <code>deadflag</code> is 2 (victory),
+<code>AfterLife</code> is not called.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped. If <code>deadflag</code> has been reset to 0, the game continues.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_afterlife</code> hooks also run. If <code>deadflag</code> is still non-zero, the death/victory sequence proceeds.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Giving the player another chance:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ AfterLife;
+    <span class="tok-keyword">if</span> (deadflag == <span class="tok-num">1</span> &amp;&amp; lives_remaining &gt; <span class="tok-num">0</span>) {
+        lives_remaining--;
+        deadflag = <span class="tok-num">0</span>;
+        PlayerTo(hospital);
+        <span class="tok-str">"<span class="tok-esc">^</span>You wake up in a hospital bed. You have "</span>,
+            lives_remaining, <span class="tok-str">" lives remaining."</span>;
+    }
+];
+</code></pre>
+<h2 id="sec-24-14">24.14 <code>AfterPrompt()</code><a class="heading-anchor" href="#sec-24-14" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called after the command prompt has been printed, but before the library reads
+the player's input.</p>
+<p><strong>When called:</strong> After the <code>&gt;</code> prompt (or custom prompt) is displayed,
+immediately before the keyboard input routine is called.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_afterprompt</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Displaying extra information at the prompt, or modifying the
+prompt itself:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ AfterPrompt;
+    <span class="tok-keyword">print</span> <span class="tok-str">"(Health: "</span>, player_health, <span class="tok-str">") "</span>;
+];
+</code></pre>
+<h2 id="sec-24-15">24.15 <code>PrintVerb(word)</code><a class="heading-anchor" href="#sec-24-15" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called when the library needs to print a verb word (e.g., during command replay
+or <code>OOPS</code> correction).</p>
+<p><strong>When called:</strong> When the library is about to print a verb and wants to allow
+the game to override the default printing.</p>
+<p><strong>Arguments:</strong> <code>word</code> - the dictionary word value of the verb.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>The game has printed the verb; the library does nothing more.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>The library prints the verb using its default method.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-24-16">24.16 <code>TimePasses()</code><a class="heading-anchor" href="#sec-24-16" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called once per turn during the end-of-turn sequence, after daemons, timers, and
+<code>each_turn</code> routines have run, but before lighting is recalculated.</p>
+<p><strong>When called:</strong> Step 4 of the end-of-turn sequence (see <a href="ch22.html#sec-22-6-4" class="xref">§22.6.4</a>).</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_timepasses</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p>The main turn sequence proceeds regardless of the return value.</p>
+<p><strong>Typical usage:</strong> Per-turn global events:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ TimePasses;
+    <span class="tok-keyword">if</span> (hunger &gt; <span class="tok-num">0</span>) {
+        hunger--;
+        <span class="tok-keyword">if</span> (hunger == <span class="tok-num">0</span>) {
+            deadflag = <span class="tok-num">1</span>;
+            <span class="tok-str">"<span class="tok-esc">^</span>You collapse from hunger!"</span>;
+        }
+        <span class="tok-keyword">if</span> (hunger &lt; <span class="tok-num">10</span>) <span class="tok-str">"<span class="tok-esc">^</span>Your stomach growls."</span>;
+    }
+];
+</code></pre>
+<h2 id="sec-24-17">24.17 <code>LookRoutine()</code><a class="heading-anchor" href="#sec-24-17" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called after the <code>Look</code> action has completed its output.</p>
+<p><strong>When called:</strong> After the room name, description, and object list have been
+printed by <code>LookSub</code>.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_lookroutine</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Appending extra information to the room description:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LookRoutine;
+    <span class="tok-keyword">if</span> (location == garden &amp;&amp; rain_falling)
+        <span class="tok-str">"<span class="tok-esc">^</span>Rain is falling steadily."</span>;
+];
+</code></pre>
+<h2 id="sec-24-18">24.18 <code>PrintTaskName(task_number)</code><a class="heading-anchor" href="#sec-24-18" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called when the library prints the list of completed tasks for the <code>FULL SCORE</code>
+command.</p>
+<p><strong>When called:</strong> During <code>FullScoreSub</code>, for each completed task.</p>
+<p><strong>Arguments:</strong> <code>task_number</code> - the index of the completed task (0-based).</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>The game has printed the task name.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>The library uses its default output (if any).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6">[ PrintTaskName n;
+    <span class="tok-keyword">switch</span> (n) {
+        <span class="tok-num">0</span>: <span class="tok-str">"finding the hidden key"</span>;
+        <span class="tok-num">1</span>: <span class="tok-str">"opening the ancient door"</span>;
+        <span class="tok-num">2</span>: <span class="tok-str">"defeating the dragon"</span>;
+    }
+];
+</code></pre>
+<h2 id="sec-24-19">24.19 <code>ObjectDoesNotFit(obj, dest)</code><a class="heading-anchor" href="#sec-24-19" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called to let the game veto an object being placed somewhere, because it
+physically does not fit.</p>
+<p><strong>When called:</strong> Unconditionally during take/put/insert processing - for <code>Take</code>
+(and <code>Remove</code>) inside <code>AttemptToTakeObject</code>, and in <code>PutOnSub</code> and <code>InsertSub</code> -
+<em>before</em> the library's own capacity test runs. It is not gated on the
+destination being full.</p>
+<p><strong>Arguments:</strong></p>
+<ul>
+<li><code>obj</code> - the object the player is trying to move.</li>
+<li><code>dest</code> - the destination the object is being moved into or onto. For <code>Take</code>,
+this is the actor; for <code>PutOn</code>/<code>Insert</code>, it is the second object.</li>
+</ul>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>Reject the move. The game is expected to have printed its own message; the action then returns.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>Let processing continue. (If the destination is genuinely at capacity, the separate <code>AtFullCapacity</code> check then prints the standard &quot;no room&quot; message - that message does <em>not</em> come from this entry point.)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-24-20">24.20 <code>ParseNumber(buffer, length)</code><a class="heading-anchor" href="#sec-24-20" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called to parse a word as a number when the standard digit parser does not
+recognize it.</p>
+<p><strong>When called:</strong> During <code>TryNumber()</code> (see <a href="ch25.html#sec-25-6" class="xref">§25.6</a>), after <code>NumberWord()</code> has been
+tried but <em>before</em> the standard digit parser. If <code>ParseNumber</code> returns a
+non-zero value, that value is used, and digit parsing is skipped.</p>
+<p><strong>Arguments:</strong></p>
+<ul>
+<li><code>buffer</code> - byte address of the word text.</li>
+<li><code>length</code> - byte length of the word.</li>
+</ul>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>The word is not a number.</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>The numeric value of the word.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Handling number words in languages other than English, or
+supporting written-out numbers:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ParseNumber buf len;
+    <span class="tok-keyword">if</span> (len == <span class="tok-num">7</span> &amp;&amp; buf-&gt;<span class="tok-num">0</span> == <span class="tok-dict">'h'</span> &amp;&amp; buf-&gt;<span class="tok-num">1</span> == <span class="tok-dict">'u'</span> &amp;&amp; ...)  <span class="tok-comment">! "hundred"</span>
+        <span class="tok-keyword">return</span> <span class="tok-num">100</span>;
+    <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+];
+</code></pre>
+<h2 id="sec-24-21">24.21 <code>Epilogue()</code><a class="heading-anchor" href="#sec-24-21" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called when the game has ended, after the death/victory message is printed but
+<em>before</em> the end-of-game menu.</p>
+<p><strong>When called:</strong> Immediately after the death message, and before the library
+calls <code>ScoreSub</code>, <code>DisplayStatus</code>, and finally <code>AfterGameOver</code> (the
+<code>RESTART/RESTORE/QUIT</code> menu).</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong> Not checked.</p>
+<p><strong>Notes:</strong> This entry point was added in library 6.12. It is called
+unconditionally, regardless of <code>deadflag</code>.</p>
+<h2 id="sec-24-22">24.22 <code>AfterRestore()</code><a class="heading-anchor" href="#sec-24-22" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called after a game has been successfully restored from a saved file.</p>
+<p><strong>When called:</strong> After the <code>Restore</code> action succeeds and the game state has been
+loaded.</p>
+<p><strong>Arguments:</strong> The <code>Stub</code> declaration reserves one local variable, but the
+library's callers pass no arguments.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>The game has handled the restore notification; library extensions' <code>ext_afterrestore</code> hooks also run. The default &quot;Ok.&quot; message is suppressed.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>The library prints its default &quot;Ok.&quot; message. Library extensions are not run.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Reinitializing state that is not saved (e.g., screen
+dimensions, Glk window handles):</p>
+<pre data-lang="inform6"><code class="language-inform6">[ AfterRestore;
+    DrawStatusLine();
+    <span class="tok-keyword">rtrue</span>;
+];
+</code></pre>
+<p><strong>Notes:</strong> <code>AfterRestore</code> is declared via <code>Stub</code> in library 6.12.8. It is also
+called after a save-and-restore cycle in <code>SaveSub</code> (when the interpreter resumes
+from the save point).</p>
+<h2 id="sec-24-23">24.23 <code>AfterSave()</code><a class="heading-anchor" href="#sec-24-23" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called after a game has been successfully saved to a file.</p>
+<p><strong>When called:</strong> After the <code>Save</code> action succeeds.</p>
+<p><strong>Arguments:</strong> The <code>Stub</code> declaration reserves one local variable, but the
+library's callers pass no arguments.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>The game has handled the save notification; library extensions' <code>ext_aftersave</code> hooks also run. The default &quot;Ok.&quot; message is suppressed.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>The library prints its default &quot;Ok.&quot; message. Library extensions are not run.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6">[ AfterSave;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Game saved successfully.<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">rtrue</span>;
+];
+</code></pre>
+<h2 id="sec-24-24">24.24 <code>ParseNoun(obj)</code><a class="heading-anchor" href="#sec-24-24" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called during noun phrase matching to allow the game to override or supplement
+the standard name-matching algorithm.</p>
+<p><strong>When called:</strong> During <code>NounDomain()</code>, for each object being tested against the
+player's noun phrase. Called before the standard dictionary word matching.</p>
+<p><strong>Arguments:</strong> <code>obj</code> - the object being tested.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-1</td>
+<td>The routine has not handled this object; fall through to the standard name-matching algorithm. Library extensions' <code>ext_parsenoun</code> hooks are also tried.</td>
+</tr>
+<tr>
+<td>0</td>
+<td>No words matched; this object does not match the input.</td>
+</tr>
+<tr>
+<td><em>n</em> &gt; 0</td>
+<td>The number of words in the input that matched this object.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong> Matching objects whose names are generated dynamically or
+cannot be expressed with the <code>name</code> property:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ParseNoun obj w;
+    <span class="tok-keyword">if</span> (obj == numbered_locker) {
+        w = NextWord();
+        <span class="tok-keyword">if</span> (w == <span class="tok-dict">'locker'</span>) {
+            w = TryNumber(wn);
+            <span class="tok-keyword">if</span> (w == obj.locker_number) { wn++; <span class="tok-keyword">return</span> <span class="tok-num">2</span>; }
+            <span class="tok-keyword">return</span> <span class="tok-num">1</span>;
+        }
+        <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+    }
+    <span class="tok-keyword">return</span> -<span class="tok-num">1</span>;
+];
+</code></pre>
+<p><strong>Notes:</strong> <code>ParseNoun</code> uses <code>#Ifndef</code> rather than <code>Stub</code>. Its default
+implementation returns -1 (not handled). The <code>wn</code> variable points to the current
+word position; the routine may advance it.</p>
+<h2 id="sec-24-25">24.25 <code>PrintRank()</code><a class="heading-anchor" href="#sec-24-25" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called after the score is printed during the <code>Score</code> action, to print a ranking
+or comment on the player's score.</p>
+<p><strong>When called:</strong> After <code>ScoreSub</code> prints the current score and maximum.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_printrank</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6">[ PrintRank;
+    <span class="tok-keyword">print</span> <span class="tok-str">", earning you the rank of "</span>;
+    <span class="tok-keyword">if</span> (score &gt;= <span class="tok-num">100</span>)     <span class="tok-str">"Master Adventurer."</span>;
+    <span class="tok-keyword">if</span> (score &gt;= <span class="tok-num">50</span>)      <span class="tok-str">"Seasoned Explorer."</span>;
+    <span class="tok-str">"Novice."</span>;
+];
+</code></pre>
+<p><strong>Notes:</strong> <code>PrintRank</code> uses <code>#Ifndef</code> rather than <code>Stub</code>. Its default
+implementation prints <code>&quot;.&quot;</code> (a full stop).</p>
+<h2 id="sec-24-26">24.26 <code>Amusing()</code><a class="heading-anchor" href="#sec-24-26" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called when the player types <code>AMUSING</code> at the end-of-game menu after winning.</p>
+<p><strong>When called:</strong> During the <code>AfterGameOver</code> menu, when <code>deadflag</code> is 2 (victory)
+and the player selects the <code>AMUSING</code> option.</p>
+<p><strong>Arguments:</strong> None.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_amusing</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical usage:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> AMUSING_PROVIDED;
+
+[ Amusing;
+    <span class="tok-str">"Did you try typing <span class="tok-esc">~</span>xyzzy<span class="tok-esc">~</span>?<span class="tok-esc">^</span>
+     Did you find the secret passage behind the bookcase?"</span>;
+];
+</code></pre>
+<p><strong>Notes:</strong> The <code>AMUSING</code> option only appears in the end-of-game menu if the
+constant <code>AMUSING_PROVIDED</code> is defined. Define it with
+<code>Constant AMUSING_PROVIDED;</code> to enable the option. <code>Amusing</code> itself is declared
+via <code>Stub</code>.</p>
+<h2 id="sec-24-27">24.27 <code>HandleGlkEvent(event, context, buffer)</code> <em>(Glulx only)</em><a class="heading-anchor" href="#sec-24-27" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called when a Glk event is received during input, allowing the game to handle or
+override the event.</p>
+<p><strong>When called:</strong> Inside the Glk event loop, after a <code>glk_select()</code> call returns
+an event. Called for character input, line input, and timed-input contexts.</p>
+<p><strong>Arguments:</strong> Although the <code>Stub</code> declaration reserves two locals, the
+library's callers pass <strong>three</strong> arguments:</p>
+<ul>
+<li><code>event</code> - pointer to the Glk event structure.</li>
+<li><code>context</code> - <code>1</code> for character input (the <code>KeyCharPrimitive</code> and <code>KeyDelay</code>
+character-read paths), <code>0</code> for line input (<code>KeyboardPrimitive</code>).</li>
+<li><code>buffer</code> - the argument/input array supplied by the calling read routine
+(<code>gg_arguments</code> for the character paths, the line buffer for line input).</li>
+</ul>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>The event is not handled; library extensions' <code>ext_handleglkevent</code> hooks are also tried, then normal processing continues.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The event has been handled; the value in <code>gg_arguments--&gt;0</code> is used as the result.</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>Force the input loop to continue waiting (cancel any pending completion).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes:</strong> Only available when compiling for the Glulx target (<code>TARGET_GLULX</code>).
+Declared via <code>Stub</code> inside <code>#Ifdef TARGET_GLULX</code>. A <code>HandleGlkEvent</code> routine
+that inspects the third argument should declare three locals to receive it.</p>
+<h2 id="sec-24-28">24.28 <code>IdentifyGlkObject(phase, type, ref, rock)</code> <em>(Glulx only)</em><a class="heading-anchor" href="#sec-24-28" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called during Glk object recovery to let the game re-identify its custom Glk
+objects (windows, streams, file references) after a restore or restart.</p>
+<p><strong>When called:</strong> During <code>GGRecoverObjects()</code>, in three phases:</p>
+<ul>
+<li>Phase 0: Clear all game-held Glk references.</li>
+<li>Phase 1: Identify a specific Glk object. <code>type</code> is 0 for windows, 1 for
+streams, 2 for file references. <code>ref</code> is the Glk object reference, <code>rock</code> is
+its rock value.</li>
+<li>Phase 2: Tie up loose ends after all objects have been identified.</li>
+</ul>
+<p><strong>Arguments:</strong></p>
+<ul>
+<li><code>phase</code> - 0, 1, or 2 (see above).</li>
+<li><code>type</code> - object type (only meaningful in phase 1).</li>
+<li><code>ref</code> - the Glk object reference (only meaningful in phase 1).</li>
+<li><code>rock</code> - the rock value (only meaningful in phase 1).</li>
+</ul>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_identifyglkobject</code> hooks also run.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>Library extensions are skipped for this call.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes:</strong> Only available when compiling for the Glulx target (<code>TARGET_GLULX</code>).
+Declared via <code>Stub</code> with 4 arguments.</p>
+<h2 id="sec-24-29">24.29 <code>InitGlkWindow(rock)</code> <em>(Glulx only)</em><a class="heading-anchor" href="#sec-24-29" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Called during Glk window setup to let the game create or customize windows.</p>
+<p><strong>When called:</strong> During <code>GGInitialise()</code>, when the library is about to create or
+reconfigure Glk windows.</p>
+<p><strong>Arguments:</strong> <code>rock</code> - the rock value identifying the window to be created. The
+library uses <code>GG_MAINWIN_ROCK</code> for the main story window, <code>GG_STATUSWIN_ROCK</code>
+for the status line window, <code>GG_QUOTEWIN_ROCK</code> for quote box windows, 0 at the
+start of initialization, and 1 at the end.</p>
+<p><strong>Return value:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td>Library extensions' <code>ext_InitGlkWindow</code> hooks are also tried. If still <code>false</code>, the library creates the window with its default settings.</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>The game has handled window creation; the library skips its default window creation for this rock. When <code>rock</code> is 0 and <code>true</code> is returned, the entire default window setup is skipped.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes:</strong> Only available when compiling for the Glulx target (<code>TARGET_GLULX</code>).
+Declared via <code>Stub</code> with 1 argument.</p>
+<h2 id="sec-24-30">24.30 Summary Table<a class="heading-anchor" href="#sec-24-30" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following table lists all library entry points, their argument counts, when
+they are called, and whether they are required.</p>
+<table>
+<thead>
+<tr>
+<th>Entry Point</th>
+<th>Args</th>
+<th>When Called</th>
+<th>Required?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Initialise</code></td>
+<td>0</td>
+<td>Game startup</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td><code>BeforeParsing</code></td>
+<td>0</td>
+<td>Before each command is parsed</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>UnknownVerb</code></td>
+<td>1</td>
+<td>Verb not found in grammar</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>ParserError</code></td>
+<td>1</td>
+<td>Parser encounters an error</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>ParseNoun</code></td>
+<td>1</td>
+<td>During noun phrase matching</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>ChooseObjects</code></td>
+<td>2</td>
+<td>Disambiguation / &quot;all&quot; selection</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>InScope</code></td>
+<td>1</td>
+<td>Scope computation</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>GamePreRoutine</code></td>
+<td>0</td>
+<td>Before every action</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>GamePostRoutine</code></td>
+<td>0</td>
+<td>After every action</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>DarkToDark</code></td>
+<td>0</td>
+<td>Moving dark-to-dark</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>NewRoom</code></td>
+<td>0</td>
+<td>Entering a new room</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>LookRoutine</code></td>
+<td>0</td>
+<td>After <code>Look</code> output</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>PrintRank</code></td>
+<td>0</td>
+<td>After score is printed</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>DeathMessage</code></td>
+<td>0</td>
+<td>Death/victory (<code>deadflag</code> ≥ 3)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>AfterLife</code></td>
+<td>0</td>
+<td>After <code>deadflag</code> set (<code>deadflag</code> ≠ 2)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>Amusing</code></td>
+<td>0</td>
+<td>Player selects <code>AMUSING</code> after winning</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>AfterPrompt</code></td>
+<td>0</td>
+<td>After prompt, before input</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>TimePasses</code></td>
+<td>0</td>
+<td>End-of-turn processing</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>PrintVerb</code></td>
+<td>1</td>
+<td>Printing a verb word</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>PrintTaskName</code></td>
+<td>1</td>
+<td>Printing a task name in <code>FULL SCORE</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>ObjectDoesNotFit</code></td>
+<td>2</td>
+<td>Before placing an object (<code>Take</code>/<code>PutOn</code>/<code>Insert</code>)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>ParseNumber</code></td>
+<td>2</td>
+<td>Parsing a non-digit number</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>Epilogue</code></td>
+<td>0</td>
+<td>After death message, before end menu</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>AfterRestore</code></td>
+<td>1</td>
+<td>After successful restore</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>AfterSave</code></td>
+<td>1</td>
+<td>After successful save</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>HandleGlkEvent</code></td>
+<td>3</td>
+<td>Glk event received (Glulx only)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>IdentifyGlkObject</code></td>
+<td>4</td>
+<td>Glk object recovery (Glulx only)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>InitGlkWindow</code></td>
+<td>1</td>
+<td>Glk window setup (Glulx only)</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-24-31">24.31 Execution Order Summary<a class="heading-anchor" href="#sec-24-31" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following diagram shows the order in which entry points are called during a
+single turn of the main game loop (simplified):</p>
+<pre><code>1.  AfterPrompt()              - after prompt, before input
+2.  [Input is read]
+3.  BeforeParsing()            - after tokenization, before grammar parsing
+4.  [Parser runs]
+    4a. UnknownVerb(word)      - if verb not found
+    4b. ParserError(etype)     - if parse fails
+    4c. ParseNoun(obj)         - during noun matching
+    4d. ChooseObjects(obj,code)- during disambiguation
+    4e. InScope(actor)         - during scope computation
+5.  GamePreRoutine()           - before action
+6.  [before properties]
+7.  [Action routine]
+    7a. DarkToDark()           - during Go, if dark-to-dark transition
+    7b. NewRoom()              - during LookSub (via NoteArrival),
+                                  if location changed since last desc
+    7c. LookRoutine()          - at end of LookSub output
+8.  [after properties]
+9.  GamePostRoutine()          - after action
+10. [End-of-turn sequence]
+    10a. TimePasses()          - after daemons/timers/each_turn
+11. [If deadflag set]
+    11a. AfterLife()           - chance to resurrect (deadflag ≠ 2)
+    11b. DeathMessage()        - custom death text (deadflag ≥ 3)
+    11c. Epilogue()            - after death message
+    11d. PrintRank()           - after score display
+    11e. [End-of-game menu]
+    11f. Amusing()             - if player selects AMUSING
+</code></pre>
+<p>This is a simplified view; see <a href="ch18.html#sec-18-2" class="xref">§18.2</a> for the complete action pipeline and <a href="ch22.html#sec-22-6" class="xref">§22.6</a>
+for the end-of-turn sequence.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch23.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 23: Scope, Light, and Visibility</span></a><a class="pn pn-next" href="ch25.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 25: Library Routines and Utility Functions</span></a></nav>
+</main>
+</div>
+</body>
+</html>

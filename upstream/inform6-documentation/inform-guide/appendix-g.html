@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" data-page="appendix-g">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix G: System Constants Reference - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html" class="active" aria-current="page">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-G">Appendix G: System Constants Reference</h1>
+<p>This appendix provides a complete reference for all 63 system constants
+recognized by the Inform 6 compiler (version 6.44). System constants provide
+named access to compiler-internal values such as table addresses, symbol counts,
+and memory layout offsets. They are accessed using the <code>#</code> prefix in
+expressions:</p>
+<pre data-lang="inform6"><code class="language-inform6">x = <span class="tok-meta">#dictionary_table</span>;      <span class="tok-comment">! Address of the dictionary</span>
+x = <span class="tok-meta">#highest_object_number</span>;  <span class="tok-comment">! Number of the last object</span>
+</code></pre>
+<p>For the formal grammar, see <a href="appendix-j.html#sec-J-2-9" class="xref">§J.2.9</a>. For an overview of system constant syntax
+and the <code>#</code> prefix, see <a href="ch01.html#sec-1-10-4" class="xref">§1.10.4</a>.</p>
+<h2 id="sec-G-1">§G.1 Overview<a class="heading-anchor" href="#sec-G-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>System constants belong to the <code>SYSTEM_CONSTANT_TT</code> token type. When the
+compiler encounters <code>#</code> followed by one of the recognized names listed below, it
+resolves the name to an integer value. Some system constants are resolved
+immediately at compile time (those whose values depend only on the compiler
+version or settings). In contrast, others are backpatched - their final values
+are filled in during the linking phase after all tables have been laid out.</p>
+<p><strong>VM availability.</strong> Most system constants are available on both the Z-machine
+and Glulx, but some are restricted to one VM. The table entries below indicate
+availability with <strong>Z</strong> (Z-machine only), <strong>G</strong> (Glulx only), or <strong>Z/G</strong> (both).</p>
+<p><strong>Debug dependency.</strong> Several system constants refer to the symbol table
+embedded in the story file for debugging purposes. When <code>$OMIT_SYMBOL_TABLE</code> is
+set, these constants are unavailable and produce a compile-time error. The
+tables below mark them with †.</p>
+<h2 id="sec-G-2">§G.2 Compilation and Version Constants<a class="heading-anchor" href="#sec-G-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These constants provide information about the compilation itself.</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version_number</code></td>
+<td>Z</td>
+<td>The Z-machine version number being targeted (3, 4, 5, 6, 7, or 8). Resolved at compile time.</td>
+</tr>
+<tr>
+<td><code>oddeven_packing</code></td>
+<td>Z</td>
+<td>The state of the <code>-B</code> (odd/even packing) switch: 1 if enabled, 0 if disabled. Resolved at compile time. This switch controls whether routines and strings are packed to different address ranges.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-G-3">§G.3 Object and Class Constants<a class="heading-anchor" href="#sec-G-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These constants provide counts and table addresses related to objects and
+classes.</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>largest_object</code></td>
+<td>Z</td>
+<td>The highest object number with a base offset of 256, equal to 256 + (total number of objects) - 1. This is a legacy value used in some older Inform code.</td>
+</tr>
+<tr>
+<td><code>actual_largest_object</code></td>
+<td>Z</td>
+<td>The total count of objects defined in the game file, without any offset.</td>
+</tr>
+<tr>
+<td><code>lowest_object_number</code></td>
+<td>Z/G</td>
+<td>Always 1. The lowest valid object number.</td>
+</tr>
+<tr>
+<td><code>highest_object_number</code></td>
+<td>Z/G</td>
+<td>The highest valid object number. The valid range of object numbers is <code>#lowest_object_number</code> through <code>#highest_object_number</code> inclusive.</td>
+</tr>
+<tr>
+<td><code>lowest_class_number</code></td>
+<td>Z/G</td>
+<td>Always 0. Classes are numbered starting from 0.</td>
+</tr>
+<tr>
+<td><code>highest_class_number</code></td>
+<td>Z/G</td>
+<td>The index of the last class, equal to (total classes) - 1.</td>
+</tr>
+<tr>
+<td><code>class_objects_array</code></td>
+<td>Z</td>
+<td>Address of the class-numbers table. This table maps class indices to their corresponding object numbers.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-G-4">§G.4 Attribute Constants<a class="heading-anchor" href="#sec-G-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These constants provide the range and name table for attributes.</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lowest_attribute_number</code></td>
+<td>Z/G</td>
+<td>Always 0. Attributes are numbered from 0.</td>
+</tr>
+<tr>
+<td><code>highest_attribute_number</code></td>
+<td>Z</td>
+<td>The index of the last attribute, equal to (total attributes) - 1.</td>
+</tr>
+<tr>
+<td><code>attribute_names_array</code> †</td>
+<td>Z</td>
+<td>Address of the attribute-names table in the story file. Contains packed string addresses for attribute names, indexed by attribute number.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-G-5">§G.5 Property Constants<a class="heading-anchor" href="#sec-G-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These constants provide the range and name table for properties (including
+individual properties).</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lowest_property_number</code></td>
+<td>Z/G</td>
+<td>Always 1. Properties are numbered starting from 1.</td>
+</tr>
+<tr>
+<td><code>highest_property_number</code></td>
+<td>Z</td>
+<td>The number of the highest allocated individual property, equal to <code>no_individual_properties - 1</code>. This counter starts at <code>INDIV_PROP_START + 8</code> (above the eight class-system properties <code>create</code> ... <code>print_to_array</code>) and is incremented as each new individual property is allocated. Common properties have separate, lower numbers.</td>
+</tr>
+<tr>
+<td><code>property_names_array</code> †</td>
+<td>Z</td>
+<td>Address of the property-names table. Equal to the identifiers table address plus 2. Contains packed string addresses for property names.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-G-6">§G.6 Action Constants<a class="heading-anchor" href="#sec-G-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These constants provide counts, ranges, and name tables for actions and fake
+actions.</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lowest_action_number</code></td>
+<td>Z/G</td>
+<td>Always 0. Actions are numbered from 0.</td>
+</tr>
+<tr>
+<td><code>highest_action_number</code></td>
+<td>Z/G</td>
+<td>The index of the last action, equal to (total actions) - 1.</td>
+</tr>
+<tr>
+<td><code>action_names_array</code> †</td>
+<td>Z/G</td>
+<td>Address of the action-names table. Contains packed string addresses for action names. On Glulx, the address is in RAM.</td>
+</tr>
+<tr>
+<td><code>lowest_fake_action_number</code></td>
+<td>Z/G</td>
+<td>The starting number for fake actions. In grammar version 1: 256. In grammar versions 2 and 3: 4096. Resolved at compile time.</td>
+</tr>
+<tr>
+<td><code>highest_fake_action_number</code></td>
+<td>Z/G</td>
+<td>The number of the last fake action, equal to <code>lowest_fake_action_number</code> + (total fake actions) - 1.</td>
+</tr>
+<tr>
+<td><code>fake_action_names_array</code> †</td>
+<td>Z/G</td>
+<td>Address of the fake-action-names table. On Glulx, the address is in RAM.</td>
+</tr>
+<tr>
+<td><code>highest_meta_action_number</code></td>
+<td>Z/G</td>
+<td>The highest action number flagged as meta, or -1 (as a 16-bit value, <code>$FFFF</code> on Z-machine) if no meta actions exist. Requires <code>$GRAMMAR_META_FLAG</code> to be set; produces a compile-time error otherwise. See <a href="ch20.html#sec-20-1" class="xref">§20.1</a> for details on meta action sorting.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-G-7">§G.7 Table Address Constants<a class="heading-anchor" href="#sec-G-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These constants provide addresses of major compiler-generated tables in the
+story file.</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adjectives_table</code></td>
+<td>Z</td>
+<td>Address of the adjectives table. [Z-machine only; not implemented on Glulx.]</td>
+</tr>
+<tr>
+<td><code>actions_table</code></td>
+<td>Z/G</td>
+<td>Address of the actions table, which maps action numbers to routine addresses. On Glulx, this is the address of the action dispatch table.</td>
+</tr>
+<tr>
+<td><code>classes_table</code></td>
+<td>Z/G</td>
+<td>Address of the class-numbers table, mapping class indices to object numbers. On Glulx, the address is in RAM.</td>
+</tr>
+<tr>
+<td><code>identifiers_table</code> †</td>
+<td>Z/G</td>
+<td>Address of the identifiers table, which contains names of properties, attributes, and other symbols for debugging. On Glulx, the address is in RAM.</td>
+</tr>
+<tr>
+<td><code>preactions_table</code></td>
+<td>Z</td>
+<td>Address of the preactions table. [Z-machine only; not implemented on Glulx.]</td>
+</tr>
+<tr>
+<td><code>grammar_table</code></td>
+<td>Z/G</td>
+<td>Address of the grammar table (verb definitions). On Z-machine, this equals the static memory offset. On Glulx, this is the grammar table offset.</td>
+</tr>
+<tr>
+<td><code>dictionary_table</code></td>
+<td>Z/G</td>
+<td>Address of the dictionary in the story file.</td>
+</tr>
+<tr>
+<td><code>dynam_string_table</code></td>
+<td>G</td>
+<td>[Glulx only] Address of the dynamic string table, used for <code>@streamstr</code> and printing variables. On Glulx, this is the abbreviations offset.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-G-8">§G.8 Memory Layout Constants<a class="heading-anchor" href="#sec-G-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These constants provide addresses and offsets describing the memory layout of
+the compiled story file.</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strings_offset</code></td>
+<td>Z</td>
+<td>The packed address of the start of the strings area, divided by the Z-machine packing scale factor.</td>
+</tr>
+<tr>
+<td><code>code_offset</code></td>
+<td>Z</td>
+<td>The packed address of the start of the code area, divided by the Z-machine packing scale factor.</td>
+</tr>
+<tr>
+<td><code>static_memory_offset</code></td>
+<td>Z</td>
+<td>The byte address where static memory begins in the story file. On the Z-machine, this is also the grammar table location.</td>
+</tr>
+<tr>
+<td><code>readable_memory_offset</code></td>
+<td>Z</td>
+<td>The byte address where readable (writable) memory ends and the code area begins (the <code>Write_Code_At</code> boundary).</td>
+</tr>
+<tr>
+<td><code>cpv__start</code></td>
+<td>Z/G</td>
+<td>Start address of the common property values area. On Z-machine, this is the property values offset. On Glulx, this is the property defaults offset.</td>
+</tr>
+<tr>
+<td><code>cpv__end</code></td>
+<td>Z/G</td>
+<td>End address of the common property values area. Equal to the class-numbers table address. On Glulx, the address is in RAM.</td>
+</tr>
+<tr>
+<td><code>ipv__start</code></td>
+<td>Z</td>
+<td>Start address of the individual property values area.</td>
+</tr>
+<tr>
+<td><code>ipv__end</code></td>
+<td>Z</td>
+<td>End address of the individual property values area. Equal to the start of the global variables area.</td>
+</tr>
+<tr>
+<td><code>array__start</code></td>
+<td>Z</td>
+<td>Start address of the arrays area in the story file.</td>
+</tr>
+<tr>
+<td><code>array__end</code></td>
+<td>Z</td>
+<td>End address of the arrays area. Equal to the static memory offset.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-G-9">§G.9 Dictionary Parameter Constants<a class="heading-anchor" href="#sec-G-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These constants provide byte offsets within dictionary entries for accessing the
+flag fields. The library uses them to test dictionary word flags (such as noun,
+verb, and preposition markers).</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dict_par1</code></td>
+<td>Z/G</td>
+<td>Byte offset within a dictionary entry for the first flag field. On Z-machine v3: 4; on v4+: 6. On Glulx: <code>DICT_ENTRY_FLAG_POS + 1</code> (points to the lower byte of a two-byte flag field). Resolved at compile time.</td>
+</tr>
+<tr>
+<td><code>dict_par2</code></td>
+<td>Z/G</td>
+<td>Byte offset for the second flag field. On Z-machine v3: 5; on v4+: 7. On Glulx: <code>DICT_ENTRY_FLAG_POS + 3</code>. Resolved at compile time.</td>
+</tr>
+<tr>
+<td><code>dict_par3</code></td>
+<td>Z/G</td>
+<td>Byte offset for the third flag field. On Z-machine v3: 6; on v4+: 8. On Glulx: <code>DICT_ENTRY_FLAG_POS + 5</code>. Resolved at compile time. Unavailable when <code>$ZCODE_LESS_DICT_DATA</code> is set.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-G-10">§G.10 Symbol Table Constants<a class="heading-anchor" href="#sec-G-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These constant groups provide access to the compiler's symbol table data
+embedded in the story file. Debugging tools and the standard library primarily
+use them for runtime introspection. Each category of symbol follows a consistent
+pattern:</p>
+<ul>
+<li><code>lowest_X_number</code> - the first valid index (0 or 1 for most categories; 16 for
+global variables)</li>
+<li><code>highest_X_number</code> - the last valid index</li>
+<li><code>Xs_array</code> or <code>X_names_array</code> - address of the data/names table</li>
+<li><code>X_flags_array</code> - address of the flags table (where applicable)</li>
+</ul>
+<p>All name and flag arrays are only meaningful when the symbol table is included
+in the story file. Constants marked with † produce a compile-time error when
+<code>$OMIT_SYMBOL_TABLE</code> is set.</p>
+<h3 id="sec-G-10-1">§G.10.1 Routine Constants<a class="heading-anchor" href="#sec-G-10-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lowest_routine_number</code></td>
+<td>Z/G</td>
+<td>Always 0. Named routines are numbered from 0.</td>
+</tr>
+<tr>
+<td><code>highest_routine_number</code></td>
+<td>Z</td>
+<td>The index of the last named routine, equal to (total named routines) - 1.</td>
+</tr>
+<tr>
+<td><code>routines_array</code></td>
+<td>Z</td>
+<td>Address of the routines table. Contains packed addresses of all named routines.</td>
+</tr>
+<tr>
+<td><code>routine_names_array</code> †</td>
+<td>Z</td>
+<td>Address of the routine-names table. Contains packed string addresses for routine names.</td>
+</tr>
+<tr>
+<td><code>routine_flags_array</code></td>
+<td>Z</td>
+<td>Address of the routine-flags table. Contains a byte of flags for each routine.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-G-10-2">§G.10.2 Global Variable Constants<a class="heading-anchor" href="#sec-G-10-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lowest_global_number</code></td>
+<td>Z</td>
+<td>Always 16. On the Z-machine, variables 0-15 are reserved for the stack pointer (variable 0) and local variables (variables 1-15); global variables start at 16, so user globals start at 16. The compiler's own system variables (<code>self</code>, <code>sender</code>, <code>sw__var</code>, and temporaries) are also globals; in the default layout, they occupy the top of the range (numbers 249-255).</td>
+</tr>
+<tr>
+<td><code>highest_global_number</code></td>
+<td>Z</td>
+<td>The index of the last global variable, equal to 16 + (total user globals) - 1.</td>
+</tr>
+<tr>
+<td><code>globals_array</code></td>
+<td>Z/G</td>
+<td>Address of the global variables area. On Z-machine, this is the variables offset. On Glulx, this is the variables offset.</td>
+</tr>
+<tr>
+<td><code>global_names_array</code> †</td>
+<td>Z</td>
+<td>Address of the global-names table.</td>
+</tr>
+<tr>
+<td><code>global_flags_array</code></td>
+<td>Z</td>
+<td>Address of the global-flags table.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-G-10-3">§G.10.3 Array Constants<a class="heading-anchor" href="#sec-G-10-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lowest_array_number</code></td>
+<td>Z/G</td>
+<td>Always 0. Arrays are numbered from 0.</td>
+</tr>
+<tr>
+<td><code>highest_array_number</code></td>
+<td>Z</td>
+<td>The index of the last array, equal to (total arrays) - 1.</td>
+</tr>
+<tr>
+<td><code>arrays_array</code></td>
+<td>-</td>
+<td><strong>Not implemented.</strong> Defined in the compiler's symbol list but absent from both <code>value_of_system_constant_z</code> and <code>value_of_system_constant_g</code>; using <code>#arrays_array</code> produces a compile-time error (&quot;System constant not implemented in Z-code&quot; or &quot;...in Glulx&quot;).</td>
+</tr>
+<tr>
+<td><code>array_names_array</code></td>
+<td>Z</td>
+<td>Address of the array-names table.</td>
+</tr>
+<tr>
+<td><code>array_names_offset</code> †</td>
+<td>Z/G</td>
+<td>Address of the array-names offset within the identifiers table. On Glulx, the address is in RAM.</td>
+</tr>
+<tr>
+<td><code>array_flags_array</code></td>
+<td>Z</td>
+<td>Address of the array-flags table.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-G-10-4">§G.10.4 Named Constant Constants<a class="heading-anchor" href="#sec-G-10-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>VM</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lowest_constant_number</code></td>
+<td>Z/G</td>
+<td>Always 0. Named constants are numbered from 0.</td>
+</tr>
+<tr>
+<td><code>highest_constant_number</code></td>
+<td>Z</td>
+<td>The index of the last named constant, equal to (total named constants) - 1.</td>
+</tr>
+<tr>
+<td><code>constants_array</code></td>
+<td>-</td>
+<td><strong>Not implemented.</strong> Defined in the compiler's symbol list but absent from both <code>value_of_system_constant_z</code> and <code>value_of_system_constant_g</code>; using <code>#constants_array</code> produces a compile-time error (&quot;System constant not implemented in Z-code&quot; or &quot;...in Glulx&quot;).</td>
+</tr>
+<tr>
+<td><code>constant_names_array</code> †</td>
+<td>Z</td>
+<td>Address of the constant-names table.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-G-11">§G.11 VM Availability Summary<a class="heading-anchor" href="#sec-G-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following table summarizes which system constants each VM supports.
+Constants listed as &quot;Z&quot; produce a compile-time error if used when targeting
+Glulx, and vice versa.</p>
+<p><strong>Z-machine only</strong> (not implemented on Glulx):</p>
+<p><code>adjectives_table</code>, <code>preactions_table</code>, <code>version_number</code>, <code>largest_object</code>,
+<code>strings_offset</code>, <code>code_offset</code>, <code>actual_largest_object</code>,
+<code>static_memory_offset</code>, <code>readable_memory_offset</code>, <code>ipv__start</code>, <code>ipv__end</code>,
+<code>array__start</code>, <code>array__end</code>, <code>highest_attribute_number</code>,
+<code>attribute_names_array</code>, <code>highest_property_number</code>, <code>property_names_array</code>,
+<code>highest_routine_number</code>, <code>routines_array</code>, <code>routine_names_array</code>,
+<code>routine_flags_array</code>, <code>lowest_global_number</code>, <code>highest_global_number</code>,
+<code>global_names_array</code>, <code>global_flags_array</code>, <code>highest_array_number</code>,
+<code>array_names_array</code>, <code>array_flags_array</code>, <code>highest_constant_number</code>,
+<code>constant_names_array</code>, <code>class_objects_array</code>, <code>oddeven_packing</code>.</p>
+<p><strong>Not implemented on either VM</strong> (compile-time error if used):</p>
+<p><code>arrays_array</code>, <code>constants_array</code>.</p>
+<p><strong>Glulx only</strong>:</p>
+<p><code>dynam_string_table</code>.</p>
+<p><strong>Both VMs</strong>:</p>
+<p><code>actions_table</code>, <code>classes_table</code>, <code>identifiers_table</code>, <code>dict_par1</code>, <code>dict_par2</code>,
+<code>dict_par3</code>, <code>array_names_offset</code>, <code>cpv__start</code>, <code>cpv__end</code>,
+<code>lowest_attribute_number</code>, <code>lowest_property_number</code>, <code>lowest_action_number</code>,
+<code>highest_action_number</code>, <code>action_names_array</code>, <code>lowest_fake_action_number</code>,
+<code>highest_fake_action_number</code>, <code>fake_action_names_array</code>,
+<code>lowest_routine_number</code>, <code>globals_array</code>, <code>lowest_array_number</code>,
+<code>lowest_constant_number</code>, <code>lowest_class_number</code>, <code>highest_class_number</code>,
+<code>lowest_object_number</code>, <code>highest_object_number</code>, <code>grammar_table</code>,
+<code>dictionary_table</code>, <code>highest_meta_action_number</code>.</p>
+<h2 id="sec-G-12">§G.12 Usage Examples<a class="heading-anchor" href="#sec-G-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="appendix-g--iterating-over-all-actions">Iterating Over All Actions<a class="heading-anchor" href="#appendix-g--iterating-over-all-actions" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">[ ListActions i;
+    <span class="tok-keyword">for</span> (i = <span class="tok-meta">#lowest_action_number</span> : i &lt;= <span class="tok-meta">#highest_action_number</span> : i++)
+        <span class="tok-keyword">print</span> i, <span class="tok-str">": "</span>, (<span class="tok-keyword">string</span>) <span class="tok-meta">#action_names_array</span>--&gt;i, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="appendix-g--checking-the-z-machine-version">Checking the Z-machine Version<a class="heading-anchor" href="#appendix-g--checking-the-z-machine-version" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">[ CheckVersion;
+    <span class="tok-keyword">if</span> (<span class="tok-meta">#version_number</span> &gt;= <span class="tok-num">5</span>)
+        <span class="tok-keyword">print</span> <span class="tok-str">"Advanced Z-machine features available.<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">else</span>
+        <span class="tok-keyword">print</span> <span class="tok-str">"Running on Z-machine version "</span>, <span class="tok-meta">#version_number</span>, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="appendix-g--accessing-dictionary-flags">Accessing Dictionary Flags<a class="heading-anchor" href="#appendix-g--accessing-dictionary-flags" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">[ WordIsVerb w;
+    <span class="tok-comment">! Check the verb flag in the dictionary entry</span>
+    <span class="tok-keyword">if</span> ((w-&gt;<span class="tok-meta">#dict_par1</span>) &amp; <span class="tok-num">1</span>)
+        <span class="tok-keyword">print</span> <span class="tok-str">"This word is a verb.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="appendix-g--testing-for-meta-actions">Testing for Meta Actions<a class="heading-anchor" href="#appendix-g--testing-for-meta-actions" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Requires $GRAMMAR_META_FLAG to be set</span>
+[ IsMetaAction act;
+    <span class="tok-keyword">return</span> (act &lt;= <span class="tok-meta">#highest_meta_action_number</span>);
+];
+</code></pre>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="appendix-f.html"><span class="pn-dir">Previous</span><span class="pn-title">Appendix F: Veneer Routines Reference</span></a><a class="pn pn-next" href="appendix-h.html"><span class="pn-dir">Next</span><span class="pn-title">Appendix H: Standard Actions Reference</span></a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11: Invoking the Compiler - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html" class="active" aria-current="page">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-11">Chapter 11: Invoking the Compiler</h1>
+<p>The compiler translates source files into story files for either the Z-machine
+or the Glulx virtual machine. This chapter describes how to invoke the compiler
+from the command line, how it locates source and output files, and how to
+control its behavior through switches, path settings, and configuration files.</p>
+<h2 id="sec-11-1">11.1 Overview<a class="heading-anchor" href="#sec-11-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The general form of the command line is:</p>
+<pre><code>inform [options...] &lt;source&gt; [&lt;output&gt;]
+</code></pre>
+<p><code>source</code> is the source file to compile. <code>output</code>, if given, specifies the output
+filename exactly as written - the compiler will not alter it or add an
+extension. Options may appear in any order and may be interleaved with the
+filename arguments.</p>
+<p>The compiler reads the source file, processes any <code>Include</code> directives to pull
+in additional files, and produces a single output story file. By default, the
+compiler targets the Z-machine (version 5); the <code>-G</code> switch selects Glulx
+instead.</p>
+<p>A minimal compilation requires only a source filename:</p>
+<pre><code>inform adventure.inf
+</code></pre>
+<p>This compiles <code>adventure.inf</code> and produces <code>adventure.z5</code> (Z-machine version 5)
+in the current directory. To compile for Glulx:</p>
+<pre><code>inform -G adventure.inf
+</code></pre>
+<p>This produces <code>adventure.ulx</code> instead.</p>
+<h2 id="sec-11-2">11.2 Command-Line Options<a class="heading-anchor" href="#sec-11-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Options come in four styles, each identified by its leading character:</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Style</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-</code></td>
+<td>Switches (one or two letters)</td>
+<td><code>-v8 -s -D</code></td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Path settings</td>
+<td><code>+include_path=mylib</code></td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Compiler settings</td>
+<td><code>$DICT_WORD_SIZE=12</code></td>
+</tr>
+<tr>
+<td><code>(...)</code></td>
+<td>ICL file inclusion</td>
+<td><code>(setup.icl)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Multiple single-letter switches can be combined after a single dash:</p>
+<pre><code>inform -dexs adventure.inf
+</code></pre>
+<p>This enables the <code>-d</code>, <code>-e</code>, <code>-x</code>, and <code>-s</code> switches to be used simultaneously.</p>
+<h3 id="sec-11-2-1">11.2.1 Long Options<a class="heading-anchor" href="#sec-11-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Unix-style long options are also accepted on the command line. Each long option
+begins with <code>--</code> and takes zero or one argument:</p>
+<table>
+<thead>
+<tr>
+<th>Long option</th>
+<th>Equivalent</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--help</code></td>
+<td><code>-h</code></td>
+<td>Print help information</td>
+</tr>
+<tr>
+<td><code>--list</code></td>
+<td><code>$LIST</code></td>
+<td>List current compiler settings</td>
+</tr>
+<tr>
+<td><code>--opt SETTING=number</code></td>
+<td><code>$SETTING=number</code></td>
+<td>Set a compiler setting</td>
+</tr>
+<tr>
+<td><code>--define SYMBOL=number</code></td>
+<td><code>$#SYMBOL=number</code></td>
+<td>Define a constant</td>
+</tr>
+<tr>
+<td><code>--helpopt SETTING</code></td>
+<td><code>$?SETTING</code></td>
+<td>Explain a setting</td>
+</tr>
+<tr>
+<td><code>--path PATH=dir</code></td>
+<td><code>+PATH=dir</code></td>
+<td>Set a path</td>
+</tr>
+<tr>
+<td><code>--addpath PATH=dir</code></td>
+<td><code>++PATH=dir</code></td>
+<td>Add to a path</td>
+</tr>
+<tr>
+<td><code>--config file.icl</code></td>
+<td><code>(file.icl)</code></td>
+<td>Read an ICL file</td>
+</tr>
+<tr>
+<td><code>--trace TRACEOPT</code></td>
+<td><code>$!TRACEOPT</code></td>
+<td>Set a trace option</td>
+</tr>
+<tr>
+<td><code>--trace TRACEOPT=N</code></td>
+<td><code>$!TRACEOPT=N</code></td>
+<td>Set trace level</td>
+</tr>
+<tr>
+<td><code>--helptrace</code></td>
+<td><code>$!</code></td>
+<td>List all trace options</td>
+</tr>
+</tbody>
+</table>
+<p>Long options are only available on the command line; they cannot appear in ICL
+files or <code>!%</code> header comments.</p>
+<h2 id="sec-11-3">11.3 Source Files and Include Paths<a class="heading-anchor" href="#sec-11-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-11-3-1">11.3.1 Source File Conventions<a class="heading-anchor" href="#sec-11-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler reads a single top-level source file specified on the command line.
+By convention, source files use the extension <code>.inf</code> or <code>.i6</code>, and included
+header files use <code>.h</code>, though these conventions vary by platform. If the given
+filename has no extension, the compiler appends the default source extension
+(<code>.inf</code>) before opening the file.</p>
+<h3 id="sec-11-3-2">11.3.2 Include Search Order<a class="heading-anchor" href="#sec-11-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Additional source files are brought in with the <code>Include</code> directive (<a href="ch10.html#sec-10-3-1" class="xref">§10.3.1</a>).
+Where the compiler looks for the file depends on the form of the directive:</p>
+<ul>
+<li>If the filename already contains a directory separator, it is used as-is and
+no search path is applied.</li>
+<li>For <code>Include &quot;&gt;filename&quot;</code>, the compiler looks <strong>only</strong> in the directory of the
+main source file - the one named on the command line - regardless of which
+included file the directive appears in (the <code>&gt;</code> form is described in the next
+subsection).</li>
+<li>For an ordinary <code>Include &quot;filename&quot;</code>, the compiler searches the directories
+listed in the <strong>include path</strong>, in the order given (left to right). If the
+include path is unset (empty), the filename is used relative to the current
+working directory.</li>
+</ul>
+<h3 id="sec-11-3-3">11.3.3 The <code>&gt;</code> Prefix<a class="heading-anchor" href="#sec-11-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Include</code> directive supports a special <code>&gt;</code> prefix that restricts the search
+to the directory of the main source file:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Include</span> <span class="tok-str">"&gt;prologue.h"</span>;
+</code></pre>
+<p>This searches only in the directory of the main source file - the one named on
+the command line - regardless of which included file contains this directive. It
+is useful when the top-level source file needs to include a companion file that
+sits alongside it, regardless of how the include path is configured.</p>
+<h3 id="sec-11-3-4">11.3.4 Setting Include Paths<a class="heading-anchor" href="#sec-11-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Include paths are set with <code>+</code> options:</p>
+<pre><code>inform +include_path=i6lib adventure.inf
+</code></pre>
+<p>To specify multiple directories, separate them with commas:</p>
+<pre><code>inform +include_path=i6lib,contrib,extras adventure.inf
+</code></pre>
+<p>Use a double <code>+</code> to add a directory to the existing path instead of replacing
+it:</p>
+<pre><code>inform ++include_path=mylib adventure.inf
+</code></pre>
+<p>The newly added paths are searched first, before any previously configured
+paths.</p>
+<h3 id="sec-11-3-5">11.3.5 Other Path Variables<a class="heading-anchor" href="#sec-11-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler maintains several path variables, each governing where a particular
+kind of file is found or created:</p>
+<table>
+<thead>
+<tr>
+<th>Path variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_path</code></td>
+<td>directory for the top-level source file</td>
+</tr>
+<tr>
+<td><code>include_path</code></td>
+<td>Directories for included files</td>
+</tr>
+<tr>
+<td><code>code_path</code></td>
+<td>Directory for the output story file</td>
+</tr>
+<tr>
+<td><code>icl_path</code></td>
+<td>Directory for ICL command files</td>
+</tr>
+<tr>
+<td><code>debugging_name</code></td>
+<td>Path/name of the <code>-k</code> debug file (default <code>gameinfo.dbg</code>)</td>
+</tr>
+<tr>
+<td><code>transcript_name</code></td>
+<td>Path/name of the <code>-r</code> game-text transcript (default <code>gametext.txt</code>)</td>
+</tr>
+<tr>
+<td><code>language_name</code></td>
+<td>Natural-language library file to use (default <code>English</code>)</td>
+</tr>
+<tr>
+<td><code>charset_map</code></td>
+<td>Path to a character-set mapping file</td>
+</tr>
+</tbody>
+</table>
+<p>Each can be set with <code>+path_name=value</code>. For example:</p>
+<pre><code>inform +code_path=build adventure.inf
+</code></pre>
+<p>If a path variable is unset (empty), the current working directory is used.</p>
+<h2 id="sec-11-4">11.4 Output File Naming<a class="heading-anchor" href="#sec-11-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-11-4-1">11.4.1 Default Behavior<a class="heading-anchor" href="#sec-11-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When only one filename is given on the command line, the compiler derives the
+output filename from the source filename by stripping any directory path and
+extension, then appending the appropriate output extension.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> The output extension depends on the target version:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td><code>.z3</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>.z4</code></td>
+</tr>
+<tr>
+<td>5 (default)</td>
+<td><code>.z5</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>.z6</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>.z7</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>.z8</code></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> The output extension is <code>.ulx</code>.</p>
+</blockquote>
+<p>For example:</p>
+<pre><code>inform -v8 adventure.inf       → adventure.z8
+inform -G  adventure.inf       → adventure.ulx
+</code></pre>
+<p>If <code>code_path</code> is set, the output file is placed in that directory rather than
+the current directory.</p>
+<h3 id="sec-11-4-2">11.4.2 Explicit Output Filename<a class="heading-anchor" href="#sec-11-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When a second filename is given on the command line, it is used as the output
+filename exactly as specified - no extension is added or modified:</p>
+<pre><code>inform adventure.inf release/story.z5
+</code></pre>
+<p>This writes the compiled story to <code>release/story.z5</code> regardless of the target
+version.</p>
+<h2 id="sec-11-5">11.5 ICL (Inform Command Language) Files<a class="heading-anchor" href="#sec-11-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>ICL files provide a way to store frequently used compiler options in a reusable
+file rather than typing them on the command line each time.</p>
+<h3 id="sec-11-5-1">11.5.1 ICL File Format<a class="heading-anchor" href="#sec-11-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An ICL file is a plain text file (conventionally with the <code>.icl</code> extension)
+containing one command per line. Each line begins with a character that
+identifies its type:</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-</code></td>
+<td>Switch option</td>
+<td><code>-v8</code></td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Path setting</td>
+<td><code>+include_path=i6lib</code></td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Compiler setting</td>
+<td><code>$DICT_WORD_SIZE=12</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>Comment (ignored)</td>
+<td><code>! This is a comment</code></td>
+</tr>
+<tr>
+<td><code>(</code>...<code>)</code></td>
+<td>Nested ICL file</td>
+<td><code>(other.icl)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Lines that do not begin with one of these characters are treated as errors, with
+one exception: the <code>compile</code> command can appear in an ICL file to trigger
+compilation of a specified source file.</p>
+<h3 id="sec-11-5-2">11.5.2 Loading an ICL File<a class="heading-anchor" href="#sec-11-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To load an ICL file from the command line, enclose its name in parentheses:</p>
+<pre><code>inform (setup.icl) adventure.inf
+</code></pre>
+<p>Or use the long-option form:</p>
+<pre><code>inform --config setup.icl adventure.inf
+</code></pre>
+<h3 id="sec-11-5-3">11.5.3 Example ICL File<a class="heading-anchor" href="#sec-11-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An ICL file for a Glulx project might contain:</p>
+<pre><code>! glulx-setup.icl - options for our Glulx project
+-G
+-D
+-s
++include_path=i6lib,extensions
+$DICT_WORD_SIZE=12
+</code></pre>
+<h2 id="sec-11-6">11.6 The <code>!%</code> Header Comment Convention<a class="heading-anchor" href="#sec-11-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Compilation options can be embedded directly in the source file using special
+header comments. This is convenient because the file carries its own build
+configuration.</p>
+<h3 id="sec-11-6-1">11.6.1 Syntax<a class="heading-anchor" href="#sec-11-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Lines at the very beginning of a source file that start with <code>!%</code> are parsed as
+ICL commands. The <code>!%</code> prefix is stripped, and the remainder of the line is
+processed exactly as if it appeared in an ICL file or on the command line:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% -G</span>
+<span class="tok-comment">!% -s</span>
+<span class="tok-comment">!% +include_path=i6lib</span>
+<span class="tok-comment">!% $MAX_DYNAMIC_STRINGS=200</span>
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+
+[ Initialise;
+  location = Kitchen;
+];
+
+<span class="tok-directive">Object</span> Kitchen <span class="tok-str">"Kitchen"</span>
+  <span class="tok-keyword">with</span> description <span class="tok-str">"It's the kitchen."</span>,
+  <span class="tok-keyword">has</span> light;
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;
+</code></pre>
+<h3 id="sec-11-6-2">11.6.2 Placement Rules<a class="heading-anchor" href="#sec-11-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>!%</code> lines must appear at the very start of the source file. The compiler
+reads lines sequentially and stops scanning for <code>!%</code> commands as soon as it
+encounters a line that does not begin with <code>!%</code>. This means:</p>
+<ul>
+<li>Multiple <code>!%</code> lines are permitted; they are processed in order.</li>
+<li>Any non-<code>!%</code> line (including blank lines and regular <code>!</code> comments) terminates
+the header scanning. Subsequent <code>!%</code> lines in the file are treated as ordinary
+comments and do not affect compilation.</li>
+</ul>
+<h3 id="sec-11-6-3">11.6.3 Character Encoding<a class="heading-anchor" href="#sec-11-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>!%</code> header section is parsed before the source character encoding is
+determined - indeed, the header may itself specify the encoding (for example,
+<code>!% -Cu</code> to select UTF-8). Therefore, <code>!%</code> lines must contain only plain ASCII
+characters.</p>
+<h2 id="sec-11-7">11.7 Option Precedence<a class="heading-anchor" href="#sec-11-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-11-7-1">11.7.1 Processing Order<a class="heading-anchor" href="#sec-11-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Options are applied to the compiler's settings in the following order:</p>
+<ol>
+<li><strong>Built-in defaults</strong> - the compiler's internal default settings (Z-machine
+version 5, no debug flags, etc.).</li>
+<li><strong>Command-line arguments</strong> - processed left to right, including any ICL files
+loaded via <code>(file.icl)</code> or <code>--config</code>.</li>
+<li><strong><code>!%</code> header comments</strong> - options embedded at the top of the source file are
+applied last, just before compilation begins.</li>
+</ol>
+<h3 id="sec-11-7-2">11.7.2 Overriding Behavior<a class="heading-anchor" href="#sec-11-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For ordinary single- and two-letter switches (e.g., <code>-v8</code>, <code>-D</code>, <code>-S</code>), later
+applications overwrite the previous value, so the last setting in processing
+order wins. Within the command line itself, arguments are processed strictly
+left to right:</p>
+<pre><code>inform -v5 -v8 adventure.inf
+</code></pre>
+<p>This compiles to version 8 because <code>-v8</code> appears after <code>-v5</code>.</p>
+<p>Because <code>!%</code> header comments are applied after the command line, an option set
+in the header overrides the same switch given on the command line. For example,
+if <code>adventure.inf</code> begins with <code>!% -v5</code>, and you run:</p>
+<pre><code>inform -v8 adventure.inf
+</code></pre>
+<p>This produces a version-5 story file because the <code>!% -v5</code> header in the source
+file is processed after the command-line <code>-v8</code>, overriding it.</p>
+<p>Compiler settings introduced with <code>$</code> (such as <code>$DICT_WORD_SIZE=12</code>) behave
+differently. Each setting carries a precedence value that records where it came
+from, and a lower-precedence source can never overwrite a value already set by a
+higher-precedence source. The command line has higher precedence than <code>!%</code>
+header comments, so for <code>$</code> settings, the direction of override is reversed: a
+<code>$</code> setting given on the command line takes priority over the same setting in an
+<code>!%</code> header.</p>
+<h3 id="sec-11-7-3">11.7.3 The <code>-i</code> Switch<a class="heading-anchor" href="#sec-11-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>One switch interacts directly with this precedence scheme: <code>-i</code> tells the
+compiler to ignore any <code>Switches</code> directive embedded in the source file, while
+still honoring <code>!%</code> header comments and command-line options - useful for
+overriding a source file's embedded <code>Switches</code> directive without editing it. See
+<a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a> for the switch itself.</p>
+<h2 id="sec-11-8">11.8 Compiler Output and Feedback<a class="heading-anchor" href="#sec-11-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Several switches control the diagnostic and progress output that the compiler
+produces during a run. This section describes what that output is for; for the
+full definition of each switch - its levels, defaults, and negated forms - see
+<a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>.</p>
+<h3 id="sec-11-8-1">11.8.1 Banner<a class="heading-anchor" href="#sec-11-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the compiler starts, it prints a banner line identifying itself:</p>
+<pre><code>Inform 6.44 for Unix (11th September 2025)
+</code></pre>
+<p>The banner includes the version number, the platform, and the release date. By
+itself, a successful compilation prints only the banner.</p>
+<h3 id="sec-11-8-2">11.8.2 Statistics (<code>-s</code>)<a class="heading-anchor" href="#sec-11-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-s</code> switch produces a detailed statistical summary of the compiled story
+file - invaluable for understanding how large your game is and where resources
+are being consumed:</p>
+<pre><code>inform -s adventure.inf
+</code></pre>
+<h3 id="sec-11-8-3">11.8.3 Memory Map (<code>-z</code>)<a class="heading-anchor" href="#sec-11-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-z</code> switch (or the <code>$!MAP</code> trace option) prints a memory map showing the
+layout of the story file in the virtual machine's address space.</p>
+<h3 id="sec-11-8-4">11.8.4 Progress Indicator (<code>-x</code>)<a class="heading-anchor" href="#sec-11-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-x</code> switch prints a <code>#</code> character for every 100 lines of source code
+compiled - a simple progress indicator for large compilations.</p>
+<h3 id="sec-11-8-5">11.8.5 Concise Mode (<code>-c</code>)<a class="heading-anchor" href="#sec-11-8-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-c</code> switch produces more concise error messages, omitting the source
+context that is normally shown around each error - useful when piping compiler
+output to tools that parse error messages.</p>
+<h3 id="sec-11-8-6">11.8.6 Error Message Formats (<code>-E</code>)<a class="heading-anchor" href="#sec-11-8-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-E</code> switch selects the format in which errors and warnings are printed
+(<code>-E0</code> Archimedes/RISC OS, <code>-E1</code> Microsoft, <code>-E2</code> Macintosh MPW; platform-
+dependent by default), so that editors and IDEs can parse the output and jump to
+the offending line.</p>
+<h3 id="sec-11-8-7">11.8.7 Warning Suppression (<code>-w</code>)<a class="heading-anchor" href="#sec-11-8-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-w</code> switch suppresses all warning messages; the compiler still reports
+errors.</p>
+<h3 id="sec-11-8-8">11.8.8 Version Information (<code>-V</code>)<a class="heading-anchor" href="#sec-11-8-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-V</code> switch causes the compiler to exit immediately after printing the
+banner (see <a href="#sec-11-8-1" class="xref">§11.8.1</a>), without compiling anything - effectively a &quot;print version
+and quit&quot; command.</p>
+<h2 id="sec-11-9">11.9 Commonly Used Switch Reference<a class="heading-anchor" href="#sec-11-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following table summarises the most frequently used switches. A full list is
+available via <code>inform -h2</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-c</code></td>
+<td>Concise error messages</td>
+</tr>
+<tr>
+<td><code>-d</code></td>
+<td>Contract double spaces after full stops in text</td>
+</tr>
+<tr>
+<td><code>-e</code></td>
+<td>Economy mode: use declared abbreviations</td>
+</tr>
+<tr>
+<td><code>-h</code></td>
+<td>Print help information (<code>-h1</code> filenames, <code>-h2</code> switches)</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>Ignore in-file <code>Switches</code> directive</td>
+</tr>
+<tr>
+<td><code>-k</code></td>
+<td>Output debugging information to <code>gameinfo.dbg</code></td>
+</tr>
+<tr>
+<td><code>-q</code></td>
+<td>Quiet about obsolete usages</td>
+</tr>
+<tr>
+<td><code>-r</code></td>
+<td>Record all text to <code>gametext.txt</code></td>
+</tr>
+<tr>
+<td><code>-s</code></td>
+<td>Print compilation statistics</td>
+</tr>
+<tr>
+<td><code>-u</code></td>
+<td>Work out most useful abbreviations (very slow)</td>
+</tr>
+<tr>
+<td><code>-v3</code>...<code>-v8</code></td>
+<td>Set Z-machine version (default <code>-v5</code>)</td>
+</tr>
+<tr>
+<td><code>-w</code></td>
+<td>Suppress warning messages</td>
+</tr>
+<tr>
+<td><code>-x</code></td>
+<td>Print <code>#</code> for every 100 lines compiled</td>
+</tr>
+<tr>
+<td><code>-z</code></td>
+<td>Print memory map of the virtual machine</td>
+</tr>
+<tr>
+<td><code>-B</code></td>
+<td>Big memory model (V6/V7 only)</td>
+</tr>
+<tr>
+<td><code>-C0</code>...<code>-C9</code>, <code>-Cu</code></td>
+<td>Select source character set</td>
+</tr>
+<tr>
+<td><code>-D</code></td>
+<td>Automatically define <code>DEBUG</code> constant</td>
+</tr>
+<tr>
+<td><code>-E0</code>...<code>-E2</code></td>
+<td>Error message format</td>
+</tr>
+<tr>
+<td><code>-G</code></td>
+<td>Compile to Glulx format</td>
+</tr>
+<tr>
+<td><code>-H</code></td>
+<td>Huffman string compression (Glulx, on by default)</td>
+</tr>
+<tr>
+<td><code>-S</code></td>
+<td>Strict runtime error checking (on by default)</td>
+</tr>
+<tr>
+<td><code>-V</code></td>
+<td>Print version and exit</td>
+</tr>
+<tr>
+<td><code>-W</code> <em>n</em></td>
+<td>Set header extension table size (Z-code)</td>
+</tr>
+<tr>
+<td><code>-X</code></td>
+<td>Compile with INFIX debugging (Z-machine only)</td>
+</tr>
+</tbody>
+</table>
+<p>Switches can be negated with a tilde prefix (for example, <code>-~S</code> or <code>-~H</code>); see
+<a href="ch12.html#sec-12-1" class="xref">§12.1</a> for details.</p>
+<h2 id="sec-11-10">11.10 Putting It All Together<a class="heading-anchor" href="#sec-11-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Here are several complete invocation examples showing typical use cases.</p>
+<p><strong>Basic Z-machine compilation (version 5, the default):</strong></p>
+<pre><code>inform adventure.inf
+</code></pre>
+<p><strong>Compile to Z-machine version 8 with statistics:</strong></p>
+<pre><code>inform -v8 -s adventure.inf
+</code></pre>
+<p><strong>Compile to Glulx with debugging enabled:</strong></p>
+<pre><code>inform -G -D adventure.inf
+</code></pre>
+<p><strong>Set a custom include path and compile:</strong></p>
+<pre><code>inform +include_path=i6lib,contrib adventure.inf
+</code></pre>
+<p><strong>Use an ICL configuration file:</strong></p>
+<pre><code>inform (project.icl) adventure.inf
+</code></pre>
+<p><strong>Override output filename explicitly:</strong></p>
+<pre><code>inform -G adventure.inf builds/latest.ulx
+</code></pre>
+<p><strong>Embed all options in the source file using <code>!%</code>:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% -G</span>
+<span class="tok-comment">!% -D</span>
+<span class="tok-comment">!% -s</span>
+<span class="tok-comment">!% +include_path=i6lib</span>
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+<span class="tok-comment">! ... game source ...</span>
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;
+</code></pre>
+<p>Then compile with just:</p>
+<pre><code>inform adventure.inf
+</code></pre>
+<p><strong>Override an in-file <code>!%</code> <code>$</code> setting from the command line:</strong></p>
+<p>Because <code>$</code> compiler settings on the command line have higher precedence than
+those in <code>!%</code> header comments (<a href="#sec-11-7-2" class="xref">§11.7.2</a>), a command-line <code>$</code> setting overrides
+the same setting embedded in the source. For example, if a Glulx project's
+source contains <code>!% $DICT_WORD_SIZE=9</code>, you can still build with a 12-character
+dictionary by writing:</p>
+<pre><code>inform -G $DICT_WORD_SIZE=12 adventure.inf
+</code></pre>
+<p>(The <code>$DICT_WORD_SIZE</code> setting is meaningful only for Glulx targets. In Z-code,
+it is ignored: the compiler automatically sizes dictionary words to 4 bytes in
+version 3 and 6 bytes in version 4 and later, regardless of this setting. Note,
+however, that owing to a current compiler quirk, explicitly setting
+<code>$DICT_WORD_SIZE</code> for a Z-code game - on the command line, in an ICL file, or in
+an <code>!%</code> header - produces a fatal error, even when the value would match the
+version's actual byte size. See <a href="ch15.html#sec-15-7-1" class="xref">§15.7.1</a>.)</p>
+<p>Note that this reversal applies <em>only</em> to <code>$</code> settings. For ordinary switches
+such as <code>-v8</code>, the <code>!%</code> header is applied last and thus always takes precedence
+over the command line; switches embedded in <code>!%</code> cannot be overridden from the
+command line.</p>
+<p><strong>Use long options:</strong></p>
+<pre><code>inform -G --path include_path=i6lib --opt DICT_WORD_SIZE=12 --trace STATS adventure.inf
+</code></pre>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch10.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 10: Compiler Directives</span></a><a class="pn pn-next" href="ch12.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 12: Compiler Switches and Settings</span></a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch01">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: Lexical Structure - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html" class="active" aria-current="page">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-1">Chapter 1: Lexical Structure</h1>
+<p>This chapter describes the lexical structure of the language: how the source
+text is broken into tokens that form the parser's input. Understanding the
+lexical level is essential for writing correct programs and for interpreting
+compiler error messages that refer to unexpected tokens or illegal characters.</p>
+<h2 id="sec-1-1">1.1 Source File Encoding and Character Sets<a class="heading-anchor" href="#sec-1-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-1-1-1">1.1.1 Source Encoding<a class="heading-anchor" href="#sec-1-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Source files are streams of 8-bit bytes. The compiler interprets these bytes
+according to a <strong>character set setting</strong> that can be selected with the <code>-C</code>
+compiler switch:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Encoding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Plain ASCII (0x20-0x7E)</td>
+</tr>
+<tr>
+<td>1 (default)</td>
+<td>ISO 8859-1 (Latin-1)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ISO 8859-2 (Latin-2)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ISO 8859-3 (Latin-3)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ISO 8859-4 (Latin-4)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ISO 8859-5 (Cyrillic)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ISO 8859-6 (Arabic)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ISO 8859-7 (Greek)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ISO 8859-8 (Hebrew)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ISO 8859-9 (Latin-5)</td>
+</tr>
+</tbody>
+</table>
+<p>When a non-zero character set is selected, bytes in the range 0xA1-0xFF are
+treated as valid characters and are mapped through the <code>source_to_iso_grid</code>
+conversion table. Regardless of setting, bytes in the ASCII range 0x20-0x7E
+always have their standard ASCII meanings. The compiler also supports reading
+UTF-8-encoded source when Unicode mode is enabled with the <code>-Cu</code> switch.</p>
+<p>The compiler internally uses six character representations:</p>
+<ol>
+<li><strong>ASCII</strong> - the 7-bit subset (0x20-0x7E) common to all sets.</li>
+<li><strong>Source</strong> - raw bytes from the source file.</li>
+<li><strong>ISO</strong> - bytes interpreted according to the selected ISO 8859 character set.</li>
+<li><strong>ZSCII</strong> - the Z-machine's 10-bit character set (values 0-1023).</li>
+<li><strong>Textual</strong> - escape notation such as <code>@'e</code> for e-acute or <code>@{03a3}</code> for
+Unicode U+03A3.</li>
+<li><strong>Unicode</strong> - a unifying character set holding all representable characters
+(32-bit values).</li>
+</ol>
+<p>Conversion can always proceed downward through this list but generally not
+upward.</p>
+<p>There is a seventh form: sequences of 5-bit &quot;Z-chars&quot; which encode ZSCII into
+the story file in compressed form. Conversion between ZSCII and Z-char sequences
+is handled separately.</p>
+<h3 id="sec-1-1-2">1.1.2 ZSCII (Z-Machine Character Set)<a class="heading-anchor" href="#sec-1-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When compiling for the <strong>Z-machine</strong>, characters in strings and dictionary words
+are encoded in ZSCII, a 10-bit character set defined by the <em>Z-Machine Standards
+Document</em>. ZSCII values 32-126 correspond to standard ASCII. Values 155-251
+encode accented and special characters through a configurable mapping.</p>
+<p>The compiler maintains an <strong>alphabet table</strong> of three 26-letter alphabets (A0,
+A1, A2) used to compress ZSCII into 5-bit Z-characters:</p>
+<ul>
+<li><strong>Alphabet 0 (A0):</strong> lowercase letters and common characters.</li>
+<li><strong>Alphabet 1 (A1):</strong> uppercase letters and additional characters.</li>
+<li><strong>Alphabet 2 (A2):</strong> digits, punctuation, and special characters.</li>
+</ul>
+<p>Two positions in A2 have special meaning: position 0 is reserved as an escape
+code by the Z-Machine standard, and position 1 encodes newline (which is why <code>^</code>
+in strings produces a newline). The tilde character is also held in A2 - at
+position 19 in the default alphabet, or at position 2 when A2 has been redefined
+by the <code>Zcharacter</code> directive (see <a href="#sec-1-1-4" class="xref">§1.1.4</a>) - and is mapped by the language to
+the double-quote character (which is why <code>~</code> in strings produces <code>&quot;</code>).</p>
+<h3 id="sec-1-1-3">1.1.3 Unicode Support (Glulx)<a class="heading-anchor" href="#sec-1-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When compiling for <strong>Glulx</strong>, the full Unicode character set is available.
+Strings are stored as sequences of Unicode code points, and dictionary words can
+use either 1-byte or 4-byte characters depending on the <code>DICT_CHAR_SIZE</code> setting
+(1 for Latin characters, 4 for full Unicode).</p>
+<p>Unicode characters can be included in any string using the <code>@{hex}</code> escape
+notation, regardless of the target platform:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"Greek sigma: <span class="tok-esc">@{03A3}</span><span class="tok-esc">^</span>"</span>;
+<span class="tok-keyword">print</span> <span class="tok-str">"Em dash: <span class="tok-esc">@{2014}</span><span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h3 id="sec-1-1-4">1.1.4 The <code>Zcharacter</code> Directive<a class="heading-anchor" href="#sec-1-1-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Zcharacter</code> directive customizes the Z-machine's character encoding. It is
+only meaningful when compiling for the Z-machine; in Glulx mode, the compiler
+issues an error. There are several forms:</p>
+<p><strong>Redefine all three alphabets:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> <span class="tok-str">"abcdefghijklmnopqrstuvwxyz"</span>
+           <span class="tok-str">"ABCDEFGHIJKLMNOPQRSTUVWXYZ"</span>
+           <span class="tok-str">"0123456789.,!?_#'/-:()&gt;"</span>;
+</code></pre>
+<p>The A0 and A1 strings must each contain exactly 26 characters and replace
+alphabets A0 and A1. The A2 string must contain exactly 23 characters and fills
+positions 3-25 of A2. Positions 0 and 1 of A2 are fixed by the Z-machine
+standard: position 0 is an escape code, and position 1 is a newline (which is
+why <code>^</code> in strings produces a newline). The language fixes position 2 to hold
+the tilde character (which is why <code>~</code> in strings is encoded as the double-quote
+character).</p>
+<p><strong>Map a single Unicode character into the ZSCII table:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00E9}'</span>;
+</code></pre>
+<p>This attempts to place the given character (here, the e-acute, U+00E9) into an
+unused position in the alphabet table to improve encoding efficiency.</p>
+<p><strong>Define a ZSCII-to-Unicode mapping table:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> table
+    <span class="tok-dict">'@{00E0}'</span> <span class="tok-dict">'@{00E1}'</span> <span class="tok-dict">'@{00E2}'</span> <span class="tok-dict">'@{00E3}'</span> <span class="tok-dict">'@{00E4}'</span>;
+</code></pre>
+<p>This replaces the default ZSCII-to-Unicode mapping for characters 155 onward.
+Each entry can be a single-quoted character or a numeric Unicode code point. Use
+<code>table +</code> to extend the existing table rather than replacing it:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> table + <span class="tok-dict">'@{0100}'</span> <span class="tok-dict">'@{0101}'</span>;
+</code></pre>
+<p><strong>Define terminating characters:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> terminating <span class="tok-num">255</span>;
+</code></pre>
+<p>This declares additional ZSCII codes (beyond the default 13 for Enter) that
+terminate keyboard input. The value 255 is commonly used to mean &quot;any function
+key.&quot; You can specify up to 32 terminating characters.</p>
+<h3 id="sec-1-1-5">1.1.5 Line Endings<a class="heading-anchor" href="#sec-1-1-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler accepts all common line-ending conventions:</p>
+<ul>
+<li>Unix: LF (<code>\n</code>, 0x0A)</li>
+<li>Windows: CR+LF (<code>\r\n</code>, 0x0D 0x0A)</li>
+<li>Classic Mac: CR (<code>\r</code>, 0x0D)</li>
+</ul>
+<p>Form feed (0x0C) is converted to a line break. All line-ending styles are
+normalized internally; the compiler counts lines for error reporting regardless
+of the convention used.</p>
+<h2 id="sec-1-2">1.2 Comments<a class="heading-anchor" href="#sec-1-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The language has only <strong>single-line comments</strong>, introduced by the exclamation
+mark (<code>!</code>). The lexer discards everything from <code>!</code> to the end of the line:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! This entire line is a comment.</span>
+x = <span class="tok-num">42</span>;  <span class="tok-comment">! This comment follows a statement.</span>
+</code></pre>
+<p>There is no block comment syntax. To comment out multiple lines, each line must
+begin with <code>!</code> (or the lines can be removed using conditional compilation
+directives such as <code>#Ifdef</code>/<code>#Endif</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! The following lines are all commented out:</span>
+<span class="tok-comment">! x = 1;</span>
+<span class="tok-comment">! y = 2;</span>
+<span class="tok-comment">! z = 3;</span>
+</code></pre>
+<p>Comments inside quoted strings are not recognized - <code>!</code> is an ordinary character
+in string context:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"This is not a comment! It prints.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h2 id="sec-1-3">1.3 Tokens and Tokenization<a class="heading-anchor" href="#sec-1-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-1-3-1">1.3.1 How Tokenization Works<a class="heading-anchor" href="#sec-1-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The lexer reads source text one character at a time, with a 3-character
+lookahead. The character currently being processed is held in <code>current</code>, and the
+three characters ahead of it are held in <code>lookahead</code>, <code>lookahead2</code>, and
+<code>lookahead3</code>. It classifies each character using a precomputed 256-entry grid
+called the <strong>tokenizer grid</strong>, which maps each possible byte value to one of the
+following codes:</p>
+<table>
+<thead>
+<tr>
+<th>Grid Code</th>
+<th>Meaning</th>
+<th>Characters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WHITESPACE_CODE</code></td>
+<td>Whitespace (skipped)</td>
+<td>space, newline, carriage return</td>
+</tr>
+<tr>
+<td><code>COMMENT_CODE</code></td>
+<td>Comment start</td>
+<td><code>!</code></td>
+</tr>
+<tr>
+<td><code>DIGIT_CODE</code></td>
+<td>Decimal digit</td>
+<td><code>0</code>-<code>9</code></td>
+</tr>
+<tr>
+<td><code>RADIX_CODE</code></td>
+<td>Radix prefix</td>
+<td><code>$</code></td>
+</tr>
+<tr>
+<td><code>IDENTIFIER_CODE</code></td>
+<td>Identifier character</td>
+<td><code>a</code>-<code>z</code>, <code>A</code>-<code>Z</code>, <code>_</code></td>
+</tr>
+<tr>
+<td><code>QUOTE_CODE</code></td>
+<td>Single-quote delimiter</td>
+<td><code>'</code></td>
+</tr>
+<tr>
+<td><code>DQUOTE_CODE</code></td>
+<td>Double-quote delimiter</td>
+<td><code>&quot;</code></td>
+</tr>
+<tr>
+<td><code>EOF_CODE</code></td>
+<td>End of file</td>
+<td>NUL (0x00)</td>
+</tr>
+<tr>
+<td><em>separator range</em></td>
+<td>Separator token</td>
+<td>all punctuation and operators</td>
+</tr>
+</tbody>
+</table>
+<p>When the lexer encounters a character, it consults the grid and dispatches to
+the appropriate handler: whitespace is consumed silently, comments skip to
+end-of-line, digits start number parsing, and so on.</p>
+<h3 id="sec-1-3-2">1.3.2 Token Types<a class="heading-anchor" href="#sec-1-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Every token produced by the lexer has a <strong>type</strong> and a <strong>value</strong>. The primary
+lexer token types are:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Numeric Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYMBOL_TT</code></td>
+<td>0</td>
+<td>An identifier entered in the symbol table</td>
+</tr>
+<tr>
+<td><code>NUMBER_TT</code></td>
+<td>1</td>
+<td>A numeric literal (decimal, hexadecimal, binary, or float)</td>
+</tr>
+<tr>
+<td><code>DQ_TT</code></td>
+<td>2</td>
+<td>A double-quoted string literal</td>
+</tr>
+<tr>
+<td><code>SQ_TT</code></td>
+<td>3</td>
+<td>A single-quoted literal (character or dictionary word)</td>
+</tr>
+<tr>
+<td><code>UQ_TT</code></td>
+<td>4</td>
+<td>An unquoted identifier (when symbol-table entry is suppressed)</td>
+</tr>
+<tr>
+<td><code>SEP_TT</code></td>
+<td>5</td>
+<td>A separator or operator</td>
+</tr>
+<tr>
+<td><code>EOF_TT</code></td>
+<td>6</td>
+<td>End of file</td>
+</tr>
+</tbody>
+</table>
+<p>When an identifier matches a keyword in the current lexical context, it is
+returned as one of the higher-numbered keyword token types instead of
+<code>SYMBOL_TT</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STATEMENT_TT</code></td>
+<td>100</td>
+<td>Statement keyword (<code>if</code>, <code>while</code>, <code>for</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>SEGMENT_MARKER_TT</code></td>
+<td>101</td>
+<td>Object segment marker (<code>with</code>, <code>has</code>, <code>class</code>, <code>private</code>)</td>
+</tr>
+<tr>
+<td><code>DIRECTIVE_TT</code></td>
+<td>102</td>
+<td>Directive keyword (<code>Array</code>, <code>Global</code>, <code>Object</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>CND_TT</code></td>
+<td>103</td>
+<td>Condition keyword (<code>has</code>, <code>hasnt</code>, <code>in</code>, <code>notin</code>, <code>ofclass</code>, <code>or</code>, <code>provides</code>)</td>
+</tr>
+<tr>
+<td><code>SYSFUN_TT</code></td>
+<td>105</td>
+<td>System function (<code>parent</code>, <code>child</code>, <code>sibling</code>, <code>random</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>LOCAL_VARIABLE_TT</code></td>
+<td>106</td>
+<td>A local variable name</td>
+</tr>
+<tr>
+<td><code>OPCODE_NAME_TT</code></td>
+<td>107</td>
+<td>An assembly opcode name</td>
+</tr>
+<tr>
+<td><code>MISC_KEYWORD_TT</code></td>
+<td>108</td>
+<td>Miscellaneous keyword (<code>bold</code>, <code>roman</code>, <code>name</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>DIR_KEYWORD_TT</code></td>
+<td>109</td>
+<td>Directive keyword (<code>alias</code>, <code>long</code>, <code>additive</code>, <code>meta</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>TRACE_KEYWORD_TT</code></td>
+<td>110</td>
+<td>Trace keyword (<code>dictionary</code>, <code>symbols</code>, <code>on</code>, <code>off</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>SYSTEM_CONSTANT_TT</code></td>
+<td>111</td>
+<td>System constant (<code>#dictionary_table</code>, <code>#code_offset</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>OPCODE_MACRO_TT</code></td>
+<td>112</td>
+<td>Pseudo-opcode macro (Glulx-only: <code>push</code>, <code>pull</code>, <code>dload</code>, <code>dstore</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-1-3-3">1.3.3 Context-Sensitive Lexing<a class="heading-anchor" href="#sec-1-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Unlike many compilers, the lexer is <strong>not context-free</strong>. It has 8,192 possible
+lexical states, determined by 13 independent flags (one for each of the 11
+keyword groups - <code>opcode_names</code>, <code>directives</code>, <code>trace_keywords</code>,
+<code>segment_markers</code>, <code>directive_keywords</code>, <code>misc_keywords</code>, <code>statements</code>,
+<code>conditions</code>, <code>system_functions</code>, <code>system_constants</code>, <code>local_variables</code> - plus
+the <code>return_sp_as_variable</code> and <code>dont_enter_into_symbol_table</code> flags). The same
+identifier text can produce different token types depending on context. For
+example, <code>default</code> may be:</p>
+<ul>
+<li>A <code>DIRECTIVE_TT</code> when parsed as a top-level directive (<code>Default</code>).</li>
+<li>A <code>STATEMENT_TT</code> when parsed inside a <code>switch</code> block (<code>default:</code>).</li>
+</ul>
+<p>The higher-level parser controls which keyword groups are enabled before each
+call to the tokenizer, so that identifiers are correctly classified.</p>
+<p>The keyword groups are stored in a single hash table built at compiler startup.
+When an identifier is looked up, the lexer walks the hash collision chain and
+returns the first match whose group is currently enabled. Because the parser
+typically enables only the keyword group(s) relevant to the current syntactic
+context, collisions between groups rarely matter in practice. If no enabled
+keyword matches, the identifier is looked up in the symbol table and returned as
+<code>SYMBOL_TT</code>.</p>
+<h3 id="sec-1-3-4">1.3.4 Whitespace Handling<a class="heading-anchor" href="#sec-1-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Whitespace characters (spaces, tabs, newlines, carriage returns) serve only to
+separate tokens. The lexer consumes all consecutive whitespace and resumes
+tokenizing at the next non-whitespace character. Whitespace within quoted
+strings is, of course, significant and is handled by the string-scanning code
+(see <a href="#sec-1-6-3" class="xref">§1.6.3</a>).</p>
+<blockquote>
+<p>Note: tab characters are translated to spaces during the source-to-ISO
+preprocessing stage (in the <code>source_to_iso_grid</code> conversion table) before the
+tokenizer sees them; the tokenizer's whitespace classification proper
+recognizes only space (0x20), linefeed (0x0A), and carriage return (0x0D).</p>
+</blockquote>
+<h3 id="sec-1-3-5">1.3.5 Token Lookahead<a class="heading-anchor" href="#sec-1-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The lexer maintains a circular buffer of 6 token positions, allowing up to 5
+tokens to be &quot;put back&quot; for re-reading. This supports the limited lookahead
+required by the parser.</p>
+<h2 id="sec-1-4">1.4 Identifiers<a class="heading-anchor" href="#sec-1-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-1-4-1">1.4.1 Valid Identifier Characters<a class="heading-anchor" href="#sec-1-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An identifier begins with a <strong>letter</strong> (<code>a</code>-<code>z</code>, <code>A</code>-<code>Z</code>) or an <strong>underscore</strong>
+(<code>_</code>), and continues with any combination of letters, digits (<code>0</code>-<code>9</code>), and
+underscores:</p>
+<pre data-lang="inform6"><code class="language-inform6">x
+count
+_private
+myVariable2
+MAX_SCORE
+player_obj
+</code></pre>
+<p>Digits may not begin an identifier - <code>2ndPlace</code> is not a valid identifier (the
+lexer would read <code>2</code> as a number token and <code>ndPlace</code> as a separate identifier).</p>
+<h3 id="sec-1-4-2">1.4.2 Case Sensitivity<a class="heading-anchor" href="#sec-1-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The language is <strong>case-insensitive</strong> for identifiers (user-defined symbols). The
+symbol table uses case-insensitive comparison, so <code>MyVar</code>, <code>myvar</code>, and <code>MYVAR</code>
+all refer to the same symbol. The <code>Directive</code> keyword group is also matched
+case-insensitively, so directive names such as <code>Ifdef</code>, <code>IFDEF</code>, and <code>ifdef</code> are
+equivalent.</p>
+<p>Other keyword groups - statement keywords, condition operators, system
+functions, segment markers, miscellaneous keywords, etc. - are matched
+<strong>case-sensitively</strong>. The lexer recognizes <code>if</code> as the statement keyword but
+treats <code>If</code> or <code>IF</code> as ordinary identifier text. (For this reason, the
+<code>misc_keywords</code> group includes both <code>the</code>/<code>The</code> and <code>a</code>/<code>A</code> as distinct
+entries.)</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> score;
+<span class="tok-comment">! All of these refer to the same variable:</span>
+score = <span class="tok-num">10</span>;
+Score = <span class="tok-num">10</span>;
+SCORE = <span class="tok-num">10</span>;
+</code></pre>
+<p>The conventional style is to use lowercase for keywords, mixed case or lowercase
+for identifiers, and uppercase for named constants.</p>
+<h3 id="sec-1-4-3">1.4.3 Identifier Length<a class="heading-anchor" href="#sec-1-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Identifiers may be of <strong>any length</strong>.</p>
+<h3 id="sec-1-4-4">1.4.4 Reserved Words (Keywords)<a class="heading-anchor" href="#sec-1-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following identifiers are reserved as keywords in some or all contexts. They
+cannot be used as user-defined symbol names when the relevant keyword group is
+active.</p>
+<p><strong>Directives</strong> (top-level commands):</p>
+<p><code>Abbreviate</code>, <code>Array</code>, <code>Attribute</code>, <code>Class</code>, <code>Constant</code>, <code>Default</code>,
+<code>Dictionary</code>, <code>End</code>, <code>Endif</code>, <code>Extend</code>, <code>Fake_Action</code>, <code>Global</code>, <code>Ifdef</code>,
+<code>Ifndef</code>, <code>Ifnot</code>, <code>Ifv3</code>, <code>Ifv5</code>, <code>Iftrue</code>, <code>Iffalse</code>, <code>Import</code>, <code>Include</code>,
+<code>Link</code>, <code>Lowstring</code>, <code>Message</code>, <code>Nearby</code>, <code>Object</code>, <code>Origsource</code>, <code>Property</code>,
+<code>Release</code>, <code>Replace</code>, <code>Serial</code>, <code>Switches</code>, <code>Statusline</code>, <code>Stub</code>, <code>System_file</code>,
+<code>Trace</code>, <code>Undef</code>, <code>Verb</code>, <code>Version</code>, <code>Zcharacter</code>.</p>
+<p><strong>Statement keywords</strong> (inside routines):</p>
+<p><code>box</code>, <code>break</code>, <code>continue</code>, <code>default</code>, <code>do</code>, <code>else</code>, <code>font</code>, <code>for</code>, <code>give</code>,
+<code>if</code>, <code>inversion</code>, <code>jump</code>, <code>move</code>, <code>new_line</code>, <code>objectloop</code>, <code>print</code>,
+<code>print_ret</code>, <code>quit</code>, <code>read</code>, <code>remove</code>, <code>restore</code>, <code>return</code>, <code>rfalse</code>, <code>rtrue</code>,
+<code>save</code>, <code>spaces</code>, <code>string</code>, <code>style</code>, <code>switch</code>, <code>until</code>, <code>while</code>.</p>
+<p><strong>Condition operators</strong> (in expressions):</p>
+<p><code>has</code>, <code>hasnt</code>, <code>in</code>, <code>notin</code>, <code>ofclass</code>, <code>or</code>, <code>provides</code>.</p>
+<p><strong>System functions:</strong></p>
+<p><code>child</code>, <code>children</code>, <code>elder</code>, <code>eldest</code>, <code>indirect</code>, <code>parent</code>, <code>random</code>,
+<code>sibling</code>, <code>younger</code>, <code>youngest</code>, <code>metaclass</code>, <code>glk</code>.</p>
+<p><strong>Object segment markers</strong> (in object/class definitions):</p>
+<p><code>class</code>, <code>has</code>, <code>private</code>, <code>with</code>.</p>
+<p><strong>Miscellaneous keywords</strong> (in <code>print</code> statements, grammar, etc.):</p>
+<p><code>char</code>, <code>name</code>, <code>the</code>, <code>a</code>, <code>an</code>, <code>The</code>, <code>number</code>, <code>roman</code>, <code>reverse</code>, <code>bold</code>,
+<code>underline</code>, <code>fixed</code>, <code>on</code>, <code>off</code>, <code>to</code>, <code>address</code>, <code>string</code>, <code>object</code>, <code>near</code>,
+<code>from</code>, <code>property</code>, <code>A</code>.</p>
+<p><strong>Directive keywords</strong> (arguments to directives):</p>
+<p><code>alias</code>, <code>long</code>, <code>additive</code>, <code>score</code>, <code>time</code>, <code>noun</code>, <code>held</code>, <code>multi</code>,
+<code>multiheld</code>, <code>multiexcept</code>, <code>multiinside</code>, <code>creature</code>, <code>special</code>, <code>number</code>,
+<code>scope</code>, <code>topic</code>, <code>reverse</code>, <code>meta</code>, <code>only</code>, <code>replace</code>, <code>first</code>, <code>last</code>,
+<code>string</code>, <code>table</code>, <code>buffer</code>, <code>data</code>, <code>initial</code>, <code>initstr</code>, <code>with</code>, <code>private</code>,
+<code>has</code>, <code>class</code>, <code>error</code>, <code>fatalerror</code>, <code>warning</code>, <code>terminating</code>, <code>static</code>,
+<code>individual</code>.</p>
+<p><strong>Trace keywords:</strong></p>
+<p><code>dictionary</code>, <code>symbols</code>, <code>objects</code>, <code>verbs</code>, <code>assembly</code>, <code>expressions</code>, <code>lines</code>,
+<code>tokens</code>, <code>linker</code>, <code>on</code>, <code>off</code>.</p>
+<p>Because keyword recognition is context-dependent, some words appear in multiple
+lists (for example, <code>has</code> is both a condition operator and a segment marker).
+The parser enables the appropriate keyword group for each syntactic context.</p>
+<h2 id="sec-1-5">1.5 Numeric Literals<a class="heading-anchor" href="#sec-1-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-1-5-1">1.5.1 Decimal Integers<a class="heading-anchor" href="#sec-1-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A sequence of one or more decimal digits (<code>0</code>-<code>9</code>) forms a decimal integer
+literal:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-num">0</span>
+<span class="tok-num">42</span>
+<span class="tok-num">1000</span>
+<span class="tok-num">65535</span>
+</code></pre>
+<h3 id="sec-1-5-2">1.5.2 Hexadecimal Integers<a class="heading-anchor" href="#sec-1-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <code>$</code> prefix followed by one or more hexadecimal digits (<code>0</code>-<code>9</code>, <code>a</code>-<code>f</code>,
+<code>A</code>-<code>F</code>) forms a hexadecimal literal:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-num">$ff</span>       <span class="tok-comment">! 255</span>
+<span class="tok-num">$0A</span>       <span class="tok-comment">! 10</span>
+<span class="tok-num">$FFFF</span>     <span class="tok-comment">! 65535</span>
+<span class="tok-num">$DeadBeef</span> <span class="tok-comment">! 3735928559 (Glulx only - too large for Z-machine)</span>
+</code></pre>
+<p>If no valid hexadecimal digit follows <code>$</code>, the compiler reports an error:
+&quot;Hexadecimal number expected after '$'&quot;.</p>
+<h3 id="sec-1-5-3">1.5.3 Binary Integers<a class="heading-anchor" href="#sec-1-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <code>$$</code> prefix followed by one or more binary digits (<code>0</code> or <code>1</code>) forms a binary
+literal:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-num">$$11001010</span>   <span class="tok-comment">! 202</span>
+<span class="tok-num">$$10000000</span>   <span class="tok-comment">! 128</span>
+<span class="tok-num">$$1</span>          <span class="tok-comment">! 1</span>
+<span class="tok-num">$$0</span>          <span class="tok-comment">! 0</span>
+</code></pre>
+<p>If no valid binary digit follows <code>$$</code>, the compiler reports an error: &quot;Binary
+number expected after '$$'&quot;.</p>
+<h3 id="sec-1-5-4">1.5.4 Floating-Point Literals (Glulx Only)<a class="heading-anchor" href="#sec-1-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When compiling for Glulx, the <code>$</code> prefix can also introduce floating-point
+literals. A sign character (<code>+</code> or <code>-</code>) after <code>$</code> signals a 32-bit float:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-num">$</span>+<span class="tok-num">1</span>.<span class="tok-num">0</span>       <span class="tok-comment">! 1.0 as a 32-bit IEEE 754 float</span>
+<span class="tok-num">$</span>-<span class="tok-num">3</span>.<span class="tok-num">14</span>      <span class="tok-comment">! -3.14</span>
+<span class="tok-num">$</span>+<span class="tok-num">2</span>.<span class="tok-num">5</span>e10    <span class="tok-comment">! 2.5 × 10^10</span>
+<span class="tok-num">$</span>+<span class="tok-num">1</span>.<span class="tok-num">0</span>e-<span class="tok-num">3</span>    <span class="tok-comment">! 0.001</span>
+</code></pre>
+<p>For 64-bit doubles, use <code>$&gt;</code> for the high 32 bits and <code>$&lt;</code> for the low 32 bits:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-num">$</span>&gt;+<span class="tok-num">1</span>.<span class="tok-num">0</span>      <span class="tok-comment">! High word of 1.0 as a 64-bit double</span>
+<span class="tok-num">$</span>&lt;+<span class="tok-num">1</span>.<span class="tok-num">0</span>      <span class="tok-comment">! Low word of 1.0 as a 64-bit double</span>
+</code></pre>
+<p>Floating-point literals are not available in Z-code and produce a compile-time
+error if used.</p>
+<h3 id="sec-1-5-5">1.5.5 Negative Numbers<a class="heading-anchor" href="#sec-1-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Negative numbers are <strong>not</strong> single tokens. The expression <code>-5</code> is tokenized as
+two separate tokens: the minus separator (<code>-</code>) followed by the number <code>5</code>. The
+parser handles unary negation at the expression level.</p>
+<h3 id="sec-1-5-6">1.5.6 Value Ranges<a class="heading-anchor" href="#sec-1-5-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The range of valid integer values depends on the target platform:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Word Size</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z-machine</td>
+<td>16-bit signed</td>
+<td>-32768 to 32767</td>
+</tr>
+<tr>
+<td>Glulx</td>
+<td>32-bit signed</td>
+<td>-2,147,483,648 to 2,147,483,647</td>
+</tr>
+</tbody>
+</table>
+<p>Numeric literals are stored internally as 32-bit integers regardless of the
+target. Values that exceed the target word size are silently truncated.</p>
+<h2 id="sec-1-6">1.6 String Literals (Double-Quoted Strings)<a class="heading-anchor" href="#sec-1-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-1-6-1">1.6.1 Basic Strings<a class="heading-anchor" href="#sec-1-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A double-quoted string is delimited by <code>&quot;</code> characters:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"Hello, world!<span class="tok-esc">^</span>"</span>;
+<span class="tok-keyword">print</span> <span class="tok-str">"She said, <span class="tok-esc">~</span>Hello!<span class="tok-esc">~</span><span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>The string is scanned from the opening <code>&quot;</code> to the closing <code>&quot;</code>. Within a string,
+most characters represent themselves, but several escape sequences are
+recognized.</p>
+<h3 id="sec-1-6-2">1.6.2 Escape Sequences<a class="heading-anchor" href="#sec-1-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Strings use a set of escape sequences that differ from the C convention. The
+backslash is used only for line continuation, not for character escapes:</p>
+<table>
+<thead>
+<tr>
+<th>Sequence</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^</code></td>
+<td>Newline</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Double-quote character (<code>&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>@@</code> <em>decimal</em></td>
+<td>ZSCII character by decimal code (0-1023)</td>
+</tr>
+<tr>
+<td><code>@{</code> <em>hex</em> <code>}</code></td>
+<td>Unicode character by hexadecimal code point (up to 6 digits)</td>
+</tr>
+<tr>
+<td><code>@'</code> <em>X</em></td>
+<td>Accented character (e.g., <code>@'e</code> for e-acute)</td>
+</tr>
+<tr>
+<td>`@``<em>X</em></td>
+<td>Accented character with grave accent</td>
+</tr>
+<tr>
+<td><code>@^</code> <em>X</em></td>
+<td>Accented character with circumflex</td>
+</tr>
+<tr>
+<td><code>@:</code> <em>X</em></td>
+<td>Accented character with diaeresis/umlaut</td>
+</tr>
+<tr>
+<td><code>@~</code> <em>X</em></td>
+<td>Accented character with tilde</td>
+</tr>
+<tr>
+<td><code>@/</code> <em>X</em></td>
+<td>Accented character with slash (<code>@/o</code>, <code>@/O</code>)</td>
+</tr>
+<tr>
+<td><code>@o</code> <em>X</em></td>
+<td>Accented character with ring (<code>@oa</code>, <code>@oA</code>)</td>
+</tr>
+<tr>
+<td><code>@oe</code></td>
+<td>oe ligature</td>
+</tr>
+<tr>
+<td><code>@ae</code></td>
+<td>ae ligature</td>
+</tr>
+<tr>
+<td><code>@cc</code></td>
+<td>c-cedilla</td>
+</tr>
+<tr>
+<td><code>@ss</code></td>
+<td>German sharp-s (eszett)</td>
+</tr>
+<tr>
+<td><code>@th</code></td>
+<td>Icelandic thorn (lowercase)</td>
+</tr>
+<tr>
+<td><code>@et</code></td>
+<td>Icelandic eth (lowercase)</td>
+</tr>
+<tr>
+<td><code>@Th</code></td>
+<td>Icelandic thorn (uppercase)</td>
+</tr>
+<tr>
+<td><code>@Et</code></td>
+<td>Icelandic eth (uppercase)</td>
+</tr>
+<tr>
+<td><code>@LL</code></td>
+<td>Pound sign (£)</td>
+</tr>
+<tr>
+<td><code>@!!</code></td>
+<td>Inverted exclamation mark</td>
+</tr>
+<tr>
+<td><code>@??</code></td>
+<td>Inverted question mark</td>
+</tr>
+<tr>
+<td><code>@&gt;&gt;</code></td>
+<td>Right guillemet</td>
+</tr>
+<tr>
+<td><code>@&lt;&lt;</code></td>
+<td>Left guillemet</td>
+</tr>
+<tr>
+<td><code>@OE</code></td>
+<td>OE ligature (uppercase)</td>
+</tr>
+<tr>
+<td><code>@AE</code></td>
+<td>AE ligature (uppercase)</td>
+</tr>
+<tr>
+<td><code>@cC</code></td>
+<td>C-cedilla (uppercase)</td>
+</tr>
+<tr>
+<td><code>@</code> <em>dd</em></td>
+<td>Dynamic string (abbreviation) number <em>dd</em> (two digits, 00-99)</td>
+</tr>
+<tr>
+<td><code>@(</code> <em>sym</em> <code>)</code></td>
+<td>Dynamic string by symbol name or decimal number</td>
+</tr>
+</tbody>
+</table>
+<p>Examples:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"caf<span class="tok-esc">@'e</span><span class="tok-esc">^</span>"</span>;                  <span class="tok-comment">! prints: café</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"na<span class="tok-esc">@:i</span>ve<span class="tok-esc">^</span>"</span>;                 <span class="tok-comment">! prints: naïve</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"It costs <span class="tok-esc">@@219</span>.<span class="tok-esc">^</span>"</span>;         <span class="tok-comment">! prints: It costs £. (ZSCII 219 = £)</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">@{00C9}</span>lan<span class="tok-esc">^</span>"</span>;              <span class="tok-comment">! prints: Élan</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"She said, <span class="tok-esc">~</span>Hello.<span class="tok-esc">~</span><span class="tok-esc">^</span>"</span>;      <span class="tok-comment">! prints: She said, "Hello."</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">@&l</span>t;&lt;Bonjour<span class="tok-esc">@&g</span>t;&gt;<span class="tok-esc">^</span>"</span>;           <span class="tok-comment">! prints: «Bonjour»</span>
+</code></pre>
+<p>The <code>@@</code> escape is particularly useful for characters that have special meaning
+in strings. For example, <code>@@94</code> produces a literal circumflex (ASCII 94) without
+it being interpreted as a newline, and <code>@@126</code> produces a literal tilde without
+it being interpreted as a double-quote. Note that <code>@@</code> consumes the entire run
+of digits that follows it as a single decimal code, so a literal digit cannot
+immediately follow a <code>@@</code> escape: <code>@@219</code> written directly before <code>100</code> is read
+as the single code <code>219100</code>, not the pound sign followed by <code>100</code>.</p>
+<h3 id="sec-1-6-3">1.6.3 Line Continuation in Strings<a class="heading-anchor" href="#sec-1-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Strings may span multiple source lines. When a newline is encountered inside a
+double-quoted string, the compiler:</p>
+<ol>
+<li>Strips trailing spaces from the current line.</li>
+<li>If the last non-space character before the newline is <code>^</code> (the newline
+escape), no additional space is inserted.</li>
+<li>Otherwise, a single space is inserted in place of the line break.</li>
+<li>Leading whitespace on the continuation line is consumed.</li>
+</ol>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"This is a long string that
+       continues on the next line.<span class="tok-esc">^</span>"</span>;
+<span class="tok-comment">! Prints: This is a long string that continues on the next line.</span>
+</code></pre>
+<p>A backslash (<code>\</code>) at the end of a line provides explicit line continuation: the
+backslash, any trailing whitespace, and the newline are all consumed, and the
+string continues with the first character of the next line (after skipping
+leading whitespace):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"This is also a long \
+       string.<span class="tok-esc">^</span>"</span>;
+<span class="tok-comment">! Prints: This is also a long string.</span>
+</code></pre>
+<p>If <code>\</code> appears in a string but is not followed by whitespace and a newline, the
+compiler reports an error of the form &quot;Expected empty rest of line after \' in
+string but found ...&quot;, naming the character it found instead.</p>
+<h3 id="sec-1-6-4">1.6.4 String Length Limits<a class="heading-anchor" href="#sec-1-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>There is no fixed compile-time limit on string length. Strings are processed
+into Z-encoded text (for Z-machine) or Unicode sequences (for Glulx) and stored
+in the story file. The practical limit is the available memory in the story
+file.</p>
+<h2 id="sec-1-7">1.7 Character Literals (Single-Quoted Characters)<a class="heading-anchor" href="#sec-1-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A single character enclosed in single quotes produces a numeric value equal to
+the character's ZSCII (or Unicode) code:</p>
+<pre data-lang="inform6"><code class="language-inform6">x = <span class="tok-dict">'A'</span>;    <span class="tok-comment">! x = 65</span>
+x = <span class="tok-dict">'0'</span>;    <span class="tok-comment">! x = 48</span>
+x = <span class="tok-dict">' '</span>;    <span class="tok-comment">! x = 32</span>
+</code></pre>
+<p>Single-character literals are tokenized as <code>SQ_TT</code> tokens. The parser determines
+whether a single-quoted token is a character constant or a dictionary word based
+on its length: a single character between the quotes is a character constant
+(producing a number), while multiple characters form a dictionary word (see
+<a href="#sec-1-8" class="xref">§1.8</a>).</p>
+<p>Empty single quotes (<code>''</code>) are an error: &quot;No text between quotation marks ''&quot;.</p>
+<h2 id="sec-1-8">1.8 Dictionary Word Literals<a class="heading-anchor" href="#sec-1-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-1-8-1">1.8.1 Basic Dictionary Words<a class="heading-anchor" href="#sec-1-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When a single-quoted token contains more than one character, it is a
+<strong>dictionary word literal</strong> - a reference to an entry in the game's dictionary:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (noun == <span class="tok-dict">'lamp'</span>) <span class="tok-keyword">print</span> <span class="tok-str">"It's a lamp.<span class="tok-esc">^</span>"</span>;
+<span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#Take</span> &amp;&amp; noun == <span class="tok-dict">'key'</span>) <span class="tok-keyword">print</span> <span class="tok-str">"You take the key.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>The parser compiles dictionary words into addresses in the dictionary table. Two
+dictionary words are equal if and only if they refer to the same dictionary
+entry.</p>
+<h3 id="sec-1-8-2">1.8.2 Dictionary Word Length Limits<a class="heading-anchor" href="#sec-1-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Dictionary words are truncated to a maximum length: 6 characters in Z-machine
+v3, 9 in v4+, and <code>DICT_WORD_SIZE</code> characters (default 9) in Glulx. Characters
+beyond the limit are silently discarded. <a href="ch09.html#sec-9-3" class="xref">§9.3</a> covers the byte-level encoding,
+the <code>$DICT_WORD_SIZE</code> setting, and the Z-code truncation rules in full.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! In Z-machine v5: 'pineapples' is truncated to 'pineapple' (9 chars)</span>
+<span class="tok-comment">! and matches 'pineapple' (also 9 chars, so not truncated)</span>
+</code></pre>
+<h3 id="sec-1-8-3">1.8.3 Suffix Flags<a class="heading-anchor" href="#sec-1-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Dictionary words can carry <strong>suffix flags</strong> that annotate how the word is used
+in the game's grammar. The suffix <code>//</code> followed by flag characters is appended
+after the word - for example <code>//p</code> (plural), <code>//s</code> (singular), or <code>//n</code> (noun) -
+and flags can be combined and negated with <code>~</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-dict">'coins//p'</span>        <span class="tok-comment">! Mark 'coins' as plural</span>
+<span class="tok-dict">'gold//pn'</span>        <span class="tok-comment">! Mark 'gold' as both plural and noun</span>
+<span class="tok-dict">'knife//~p'</span>       <span class="tok-comment">! Clear the plural flag on 'knife'</span>
+</code></pre>
+<p>The <code>~</code> prefix toggles negation for the immediately following flag character.
+See <a href="ch09.html#sec-9-5" class="xref">§9.5</a> for the complete list of suffix flags and their values, and <a href="ch09.html#sec-9-4" class="xref">§9.4</a> for
+the flags the compiler sets automatically.</p>
+<h3 id="sec-1-8-4">1.8.4 Special Quoting with <code>@</code><a class="heading-anchor" href="#sec-1-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Single-quoted dictionary words may contain <code>@</code> escape sequences (the same ones
+used in double-quoted strings) for accented and special characters:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-dict">'caf@'</span>e<span class="tok-dict">'       ! The dictionary word "café"
+'</span>na<span class="tok-asm">@</span>:ive<span class="tok-dict">'      ! The dictionary word "naïve"
+</span></code></pre>
+<p>A <code>@</code> at the end of a single-quoted literal (before the closing <code>'</code>) is treated
+specially: the closing <code>'</code> does not terminate the literal if it immediately
+follows <code>@</code>. This allows the escape sequence to span across what would otherwise
+be the end of the literal.</p>
+<h2 id="sec-1-9">1.9 Separators and Operators<a class="heading-anchor" href="#sec-1-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-1-9-1">1.9.1 Complete List of Separator Tokens<a class="heading-anchor" href="#sec-1-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The lexer recognizes exactly <strong>49 separator tokens</strong>. They are matched using
+longest-match semantics - the lexer always tries to match the longest possible
+separator before falling back to shorter ones.</p>
+<p>The complete list, grouped by function:</p>
+<p><strong>Arithmetic operators:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td><code>PLUS_SEP</code></td>
+<td>Addition</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td><code>MINUS_SEP</code></td>
+<td>Subtraction / unary negation</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td><code>TIMES_SEP</code></td>
+<td>Multiplication</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td><code>DIVIDE_SEP</code></td>
+<td>Division</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td><code>REMAINDER_SEP</code></td>
+<td>Modulo (remainder)</td>
+</tr>
+<tr>
+<td><code>++</code></td>
+<td><code>INC_SEP</code></td>
+<td>Increment</td>
+</tr>
+<tr>
+<td><code>--</code></td>
+<td><code>DEC_SEP</code></td>
+<td>Decrement</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison operators:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td><code>CONDEQUALS_SEP</code></td>
+<td>Equality test</td>
+</tr>
+<tr>
+<td><code>~=</code></td>
+<td><code>NOTEQUAL_SEP</code></td>
+<td>Inequality test</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td><code>GREATER_SEP</code></td>
+<td>Greater than</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td><code>LESS_SEP</code></td>
+<td>Less than</td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td><code>GE_SEP</code></td>
+<td>Greater than or equal</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td><code>LE_SEP</code></td>
+<td>Less than or equal</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Logical and bitwise operators:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td><code>LOGAND_SEP</code></td>
+<td>Logical AND</td>
+</tr>
+<tr>
+<td>`</td>
+<td></td>
+<td>`</td>
+</tr>
+<tr>
+<td><code>~~</code></td>
+<td><code>LOGNOT_SEP</code></td>
+<td>Logical NOT</td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td><code>ARTAND_SEP</code></td>
+<td>Bitwise AND</td>
+</tr>
+<tr>
+<td>`</td>
+<td>`</td>
+<td><code>ARTOR_SEP</code></td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td><code>ARTNOT_SEP</code></td>
+<td>Bitwise NOT</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Assignment:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td><code>SETEQUALS_SEP</code></td>
+<td>Assignment</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Property and message access:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td><code>PROPERTY_SEP</code></td>
+<td>Property access</td>
+</tr>
+<tr>
+<td><code>..</code></td>
+<td><code>MESSAGE_SEP</code></td>
+<td>Message send</td>
+</tr>
+<tr>
+<td><code>.&amp;</code></td>
+<td><code>PROPADD_SEP</code></td>
+<td>Property data address</td>
+</tr>
+<tr>
+<td><code>.#</code></td>
+<td><code>PROPNUM_SEP</code></td>
+<td>Property data length</td>
+</tr>
+<tr>
+<td><code>..&amp;</code></td>
+<td><code>MPROPADD_SEP</code></td>
+<td>Individual property data address</td>
+</tr>
+<tr>
+<td><code>..#</code></td>
+<td><code>MPROPNUM_SEP</code></td>
+<td>Individual property data length</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Array access:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;</code></td>
+<td><code>ARROW_SEP</code></td>
+<td>Byte array access</td>
+</tr>
+<tr>
+<td><code>--&gt;</code></td>
+<td><code>DARROW_SEP</code></td>
+<td>Word array access</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Delimiters and punctuation:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(</code></td>
+<td><code>OPENB_SEP</code></td>
+<td>Open parenthesis</td>
+</tr>
+<tr>
+<td><code>)</code></td>
+<td><code>CLOSEB_SEP</code></td>
+<td>Close parenthesis</td>
+</tr>
+<tr>
+<td><code>[</code></td>
+<td><code>OPEN_SQUARE_SEP</code></td>
+<td>Open square bracket</td>
+</tr>
+<tr>
+<td><code>]</code></td>
+<td><code>CLOSE_SQUARE_SEP</code></td>
+<td>Close square bracket</td>
+</tr>
+<tr>
+<td><code>{</code></td>
+<td><code>OPEN_BRACE_SEP</code></td>
+<td>Open brace</td>
+</tr>
+<tr>
+<td><code>}</code></td>
+<td><code>CLOSE_BRACE_SEP</code></td>
+<td>Close brace</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td><code>COMMA_SEP</code></td>
+<td>Comma</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td><code>COLON_SEP</code></td>
+<td>Colon</td>
+</tr>
+<tr>
+<td><code>::</code></td>
+<td><code>SUPERCLASS_SEP</code></td>
+<td>Superclass operator</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td><code>SEMICOLON_SEP</code></td>
+<td>Semicolon</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Assembly and special:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@</code></td>
+<td><code>AT_SEP</code></td>
+<td>Assembly opcode prefix</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td><code>BRANCH_SEP</code></td>
+<td>Branch label (assembly)</td>
+</tr>
+<tr>
+<td><code>?~</code></td>
+<td><code>NBRANCH_SEP</code></td>
+<td>Branch-not label (assembly)</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td><code>DOLLAR_SEP</code></td>
+<td>Dollar (hex prefix / separator) - see note below</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note on <code>$</code> / <code>DOLLAR_SEP</code>:</strong> The tokenizer grid entry for <code>$</code> is overridden
+to <code>RADIX_CODE</code> at lexer initialization (<code>lexer.c:977</code>), so <code>$</code> always begins
+a numeric literal (hexadecimal, floating-point, or binary via <code>$$</code>). The
+<code>DOLLAR_SEP</code> token is therefore effectively unreachable in normal source; it
+exists in the separator table for completeness but is never produced during
+ordinary tokenization.</p>
+</blockquote>
+<p><strong>Hash-prefixed separators:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Separator</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#</code></td>
+<td><code>HASH_SEP</code></td>
+<td>Directive prefix (top level) / system-constant prefix (in expressions)</td>
+</tr>
+<tr>
+<td><code>##</code></td>
+<td><code>HASHHASH_SEP</code></td>
+<td>Action name prefix</td>
+</tr>
+<tr>
+<td><code>#a$</code></td>
+<td><code>HASHADOLLAR_SEP</code></td>
+<td>Action constant (legacy form of <code>##</code>)</td>
+</tr>
+<tr>
+<td><code>#g$</code></td>
+<td><code>HASHGDOLLAR_SEP</code></td>
+<td>Global variable index (within the globals array)</td>
+</tr>
+<tr>
+<td><code>#n$</code></td>
+<td><code>HASHNDOLLAR_SEP</code></td>
+<td>Dictionary word literal (legacy form of <code>'word'</code>)</td>
+</tr>
+<tr>
+<td><code>#r$</code></td>
+<td><code>HASHRDOLLAR_SEP</code></td>
+<td>Routine packed address (legacy form of bare routine name)</td>
+</tr>
+<tr>
+<td><code>#w$</code></td>
+<td><code>HASHWDOLLAR_SEP</code></td>
+<td>Obsolete - recognized by the lexer but rejected by the parser</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-1-9-2">1.9.2 Multi-Character Separator Matching<a class="heading-anchor" href="#sec-1-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Multi-character separators are matched greedily. Given the source text <code>--&gt;</code>,
+the lexer produces the single token <code>DARROW_SEP</code> rather than <code>MINUS_SEP</code>
+followed by <code>ARROW_SEP</code>. The matching algorithm:</p>
+<ol>
+<li>The first character is looked up in the tokenizer grid to find which
+separators begin with that character and how many.</li>
+<li>The lexer checks each candidate separator in order, comparing against
+lookahead characters. The first match wins.</li>
+<li>Candidates are ordered so that if one separator is an initial substring of
+another, the longer one appears first. This ensures greedy matching: a
+shorter separator cannot match prematurely when a longer one would also
+match.</li>
+</ol>
+<p>For example, the separators beginning with <code>.</code> are ordered: <code>.&amp;</code>, <code>.#</code>, <code>..&amp;</code>,
+<code>..#</code>, <code>..</code>, <code>.</code> - the two-character <code>.&amp;</code> and <code>.#</code> are not prefixes of the
+three-character <code>..&amp;</code> and <code>..#</code>, so their relative order does not matter. But
+<code>..</code> is a prefix of <code>..&amp;</code> and <code>..#</code>, so it comes after them; and <code>.</code> is a prefix
+of all the others, so it comes last.</p>
+<h2 id="sec-1-10">1.10 The Hash Character and Directives<a class="heading-anchor" href="#sec-1-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-1-10-1">1.10.1 <code>#</code> as Directive Prefix<a class="heading-anchor" href="#sec-1-10-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>At the top level of source code, the <code>#</code> character introduces a compiler
+directive. Although directives can be written without <code>#</code> in most cases, using
+<code>#</code> makes the directive nature explicit:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> DEBUG;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Debug mode enabled.<span class="tok-esc">^</span>"</span>;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>When <code>#</code> appears in the token stream, it is returned as <code>HASH_SEP</code>. The parser
+then reads the following identifier as a directive name.</p>
+<h3 id="sec-1-10-2">1.10.2 <code>##</code> for Action Constants<a class="heading-anchor" href="#sec-1-10-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>##</code> prefix before an action name produces the numeric value of that action:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#Take</span>) <span class="tok-keyword">print</span> <span class="tok-str">"You're taking something.<span class="tok-esc">^</span>"</span>;
+<span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#Drop</span>) <span class="tok-keyword">print</span> <span class="tok-str">"You're dropping something.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>When the lexer sees <code>##</code>, it reads the following identifier as part of the same
+token. The combined <code>##ActionName</code> is returned as a <code>SEP_TT</code> with value
+<code>HASHHASH_SEP</code>, and the identifier text is included in the token text. The
+parser then resolves the action name to its numeric constant value.</p>
+<p>The identifier following <code>##</code> must begin with a letter or underscore -
+whitespace between <code>##</code> and the name is not permitted.</p>
+<h3 id="sec-1-10-3">1.10.3 Legacy Compound Prefixes: <code>#a$</code>, <code>#g$</code>, <code>#n$</code>, <code>#r$</code>, <code>#w$</code><a class="heading-anchor" href="#sec-1-10-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These five compound separators are mostly historical; each survives chiefly to
+support Inform 5 source code. Whitespace between the prefix and the identifier
+is not permitted.</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#a$</code></td>
+<td>Action constant - legacy equivalent of <code>##</code>. <code>#a$Take</code> is the action number for <em>Take</em>. The compiler issues an obsolete-feature warning.</td>
+</tr>
+<tr>
+<td><code>#g$</code></td>
+<td>Global-variable <strong>index</strong> within the globals array. <code>#g$score</code> is the offset of <code>score</code> (so <code>score</code> is equivalent to <code>#globals_array--&gt;#g$score</code>); it is <em>not</em> the variable's address.</td>
+</tr>
+<tr>
+<td><code>#n$</code></td>
+<td>Dictionary-word literal - legacy equivalent of <code>'word'</code>. Its main remaining use is for one-character dictionary words such as <code>#n$a</code>, since <code>'a'</code> is the ZSCII value of the letter <code>a</code> rather than the dictionary entry for <code>&quot;a&quot;</code>.</td>
+</tr>
+<tr>
+<td><code>#r$</code></td>
+<td>Routine packed address - legacy equivalent of writing the routine name directly. The compiler issues an obsolete-feature warning.</td>
+</tr>
+<tr>
+<td><code>#w$</code></td>
+<td>Obsolete: removed in modern Inform 6. The lexer still recognizes the token, but the parser rejects it with an error.</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6">x = <span class="tok-meta">#r$Main</span>;       <span class="tok-comment">! Packed address of the Main routine (use 'Main' instead)</span>
+x = <span class="tok-meta">#n$a</span>;          <span class="tok-comment">! Dictionary entry for the single-character word "a"</span>
+x = <span class="tok-meta">#g$score</span>;      <span class="tok-comment">! Index of the global 'score' within the globals array</span>
+</code></pre>
+<p>For <code>#a$</code>, <code>#g$</code>, <code>#r$</code>, and <code>##</code>, the character following the prefix must be a
+letter or underscore (the start of an identifier); a digit in this position is
+rejected with the error &quot;Alphabetic character expected after ...&quot;. For <code>#n$</code> and
+<code>#w$</code>, the following character may be any non-whitespace character; only an
+immediately-following whitespace character is rejected, with the error
+&quot;Character expected after ...&quot;. After the first character, all six prefixes
+accept any combination of letters, digits, and underscores.</p>
+<h3 id="sec-1-10-4">1.10.4 System Constants<a class="heading-anchor" href="#sec-1-10-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>SYSTEM_CONSTANT_TT</code> keyword group provides named access to
+compiler-internal values. These are typically used with the <code>#</code> prefix or
+evaluated at compile time:</p>
+<pre data-lang="inform6"><code class="language-inform6">x = <span class="tok-meta">#dictionary_table</span>;      <span class="tok-comment">! Address of the dictionary</span>
+x = <span class="tok-meta">#highest_object_number</span>;  <span class="tok-comment">! Number of the last object</span>
+x = <span class="tok-meta">#grammar_table</span>;          <span class="tok-comment">! Address of the grammar table</span>
+</code></pre>
+<p>The complete list of all 63 system constants is:</p>
+<p><code>adjectives_table</code>, <code>actions_table</code>, <code>classes_table</code>, <code>identifiers_table</code>,
+<code>preactions_table</code>, <code>version_number</code>, <code>largest_object</code>, <code>strings_offset</code>,
+<code>code_offset</code>, <code>dict_par1</code>, <code>dict_par2</code>, <code>dict_par3</code>, <code>actual_largest_object</code>,
+<code>static_memory_offset</code>, <code>array_names_offset</code>, <code>readable_memory_offset</code>,
+<code>cpv__start</code>, <code>cpv__end</code>, <code>ipv__start</code>, <code>ipv__end</code>, <code>array__start</code>,
+<code>array__end</code>, <code>lowest_attribute_number</code>, <code>highest_attribute_number</code>,
+<code>attribute_names_array</code>, <code>lowest_property_number</code>, <code>highest_property_number</code>,
+<code>property_names_array</code>, <code>lowest_action_number</code>, <code>highest_action_number</code>,
+<code>action_names_array</code>, <code>lowest_fake_action_number</code>, <code>highest_fake_action_number</code>,
+<code>fake_action_names_array</code>, <code>lowest_routine_number</code>, <code>highest_routine_number</code>,
+<code>routines_array</code>, <code>routine_names_array</code>, <code>routine_flags_array</code>,
+<code>lowest_global_number</code>, <code>highest_global_number</code>, <code>globals_array</code>,
+<code>global_names_array</code>, <code>global_flags_array</code>, <code>lowest_array_number</code>,
+<code>highest_array_number</code>, <code>arrays_array</code>, <code>array_names_array</code>,
+<code>array_flags_array</code>, <code>lowest_constant_number</code>, <code>highest_constant_number</code>,
+<code>constants_array</code>, <code>constant_names_array</code>, <code>lowest_class_number</code>,
+<code>highest_class_number</code>, <code>class_objects_array</code>, <code>lowest_object_number</code>,
+<code>highest_object_number</code>, <code>oddeven_packing</code>, <code>grammar_table</code>, <code>dictionary_table</code>,
+<code>dynam_string_table</code>, <code>highest_meta_action_number</code>.</p>
+<p>For detailed descriptions, VM availability, and usage examples for each of these
+constants, see Appendix G (System Constants Reference).</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="conventions.html"><span class="pn-dir">Previous</span><span class="pn-title">Conventions Used in This Guide</span></a><a class="pn pn-next" href="ch02.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 2: Types and Values</span></a></nav>
+</main>
+</div>
+</body>
+</html>

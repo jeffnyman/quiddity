@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch17">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 17: The World Model - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html" class="active" aria-current="page">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-17">Chapter 17: The World Model</h1>
+<p>The standard library models the interactive fiction world as a tree of objects
+connected by containment relationships. Rooms form the geography, items populate
+the landscape, and attributes and properties give objects their physical
+characteristics - light, openability, wearability, and so on. This chapter
+describes the world model that the library builds on top of the object system.</p>
+<p>Attributes and properties appear throughout this Part wherever the system they
+serve is discussed; <a href="#sec-17-2" class="xref">§17.2</a> explains how the library declares them, and <strong>Appendix
+B</strong> is the complete catalog of every one.</p>
+<h2 id="sec-17-1">17.1 The Object Tree<a class="heading-anchor" href="#sec-17-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Every object in a program exists in a single global <strong>object tree</strong>. The tree is
+rooted at a virtual object 0 (the &quot;root object&quot;), which is never referenced
+directly. Each object has exactly one parent (or no parent, meaning it sits at
+the top level) and may have children and siblings.</p>
+<p>Four of the compiler's eight tree-navigation system functions (<a href="ch07.html#sec-7-3-1" class="xref">§7.3.1</a>) do most
+of the work in world-model code:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parent(obj)</code></td>
+<td>The object that contains <code>obj</code>, or <code>nothing</code></td>
+</tr>
+<tr>
+<td><code>child(obj)</code></td>
+<td>The first child of <code>obj</code>, or <code>nothing</code></td>
+</tr>
+<tr>
+<td><code>sibling(obj)</code></td>
+<td>The next sibling of <code>obj</code>, or <code>nothing</code></td>
+</tr>
+<tr>
+<td><code>children(obj)</code></td>
+<td>The number of direct children of <code>obj</code></td>
+</tr>
+</tbody>
+</table>
+<p>Two statements modify the tree:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">move</span> lantern <span class="tok-keyword">to</span> kitchen;    <span class="tok-comment">! Make lantern a child of kitchen</span>
+<span class="tok-keyword">remove</span> lantern;             <span class="tok-comment">! Detach lantern (set its parent to nothing)</span>
+</code></pre>
+<p>After <code>remove</code>, the object has no parent and is effectively out of play. It
+still exists and can be moved back into the tree at any time.</p>
+<h2 id="sec-17-2">17.2 Attributes, Properties, and the Library<a class="heading-anchor" href="#sec-17-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library's vocabulary for describing objects consists of <strong>attributes</strong>
+(single-bit boolean flags) and <strong>common properties</strong> (value slots present on
+every object). This section explains how the library declares them; the
+individual attributes and properties are then discussed throughout this Part,
+each in the section covering the system it serves, and <strong>Appendix B</strong> (<a href="appendix-b.html#sec-B-1-1" class="xref">§B.1.1</a>
+and <a href="appendix-b.html#sec-B-2-1" class="xref">§B.2.1</a>) tabulates every one with its number, default, and flags.</p>
+<h3 id="sec-17-2-1">17.2.1 Attributes<a class="heading-anchor" href="#sec-17-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Attributes are single-bit flags stored on each object. The language provides two
+operations for working with them:</p>
+<ul>
+<li><strong><code>give</code></strong> - sets or clears an attribute on an object.</li>
+<li><strong><code>has</code> / <code>hasnt</code></strong> - tests whether an object has or lacks an attribute.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">give</span> lamp light;          <span class="tok-comment">! Set the 'light' attribute</span>
+<span class="tok-keyword">give</span> lamp ~light;         <span class="tok-comment">! Clear the 'light' attribute</span>
+
+<span class="tok-keyword">if</span> (lamp <span class="tok-keyword">has</span> light)       <span class="tok-comment">! Test for the attribute</span>
+    <span class="tok-keyword">print</span> <span class="tok-str">"The lamp is lit."</span>;
+
+<span class="tok-keyword">if</span> (room <span class="tok-keyword">hasnt</span> visited)   <span class="tok-comment">! Test for absence</span>
+    <span class="tok-keyword">print</span> <span class="tok-str">"You haven't been here before."</span>;
+</code></pre>
+<p>The Z-machine supports up to 48 attributes per object; Glulx has no practical
+limit. The library defines 31 standard attributes (plus one conditional
+attribute, <code>infix__watching</code>, which exists only in Infix debugging builds - see
+<a href="ch34.html#sec-34-2" class="xref">§34.2</a>), leaving room for game-specific attributes.</p>
+<p>Attributes are declared in <code>linklpa.h</code> with the <code>Attribute</code> directive:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Attribute</span> animate;
+<span class="tok-directive">Attribute</span> open;
+<span class="tok-directive">Attribute</span> container;
+</code></pre>
+<p>The library, the parser, and the action routines in <code>verblib.h</code> all inspect
+these attributes to determine how objects behave. Setting the right combination
+of attributes is how the game author tells the library what kind of thing an
+object is - a container, a door, a wearable item, a light source, and so on.</p>
+<h3 id="sec-17-2-2">17.2.2 Common Properties<a class="heading-anchor" href="#sec-17-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Common properties are declared by the library using the <code>Property</code> directive in
+<code>linklpa.h</code>. Because they are common properties (as opposed to individual
+properties defined with <code>with</code>), every object in the game has a slot for each
+one, initialized to a default value.</p>
+<p>Key points about common properties:</p>
+<ul>
+<li>Each common property has a <strong>default value</strong>, typically <code>0</code>, <code>NULL</code>, or a
+specific constant such as <code>&quot;a&quot;</code> or <code>100</code>.</li>
+<li>Some properties are declared <strong>additive</strong> with <code>Property additive</code>. When a
+class defines an additive property and a subclass or instance also defines it,
+the values <strong>accumulate</strong> rather than replace each other. This is essential
+for action-handling properties like <code>before</code> and <code>after</code>.</li>
+<li>A property value can be a constant, a string, an object, a routine (embedded
+or named), or an array of values. The library interprets each property
+according to its own conventions.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! From linklpa.h - examples of property declarations:</span>
+<span class="tok-directive">Property</span> additive before NULL;      <span class="tok-comment">! Additive, default NULL</span>
+<span class="tok-directive">Property</span> article <span class="tok-str">"a"</span>;               <span class="tok-comment">! Non-additive, default "a"</span>
+<span class="tok-directive">Property</span> capacity <span class="tok-num">100</span>;              <span class="tok-comment">! Non-additive, default 100</span>
+<span class="tok-directive">Property</span> short_name <span class="tok-num">0</span>;              <span class="tok-comment">! Non-additive, default 0</span>
+</code></pre>
+<p>A property whose default is <code>NULL</code> (the VM-specific all-bits-set value) is
+treated differently from one whose default is <code>0</code>. The library tests for <code>NULL</code>
+to determine whether a property has been set at all, while <code>0</code> is often used as
+a valid &quot;no value&quot; or &quot;use the default behavior&quot; sentinel.</p>
+<h2 id="sec-17-3">17.3 Describing Rooms and Objects<a class="heading-anchor" href="#sec-17-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Several properties supply the text the library prints when describing the world.
+(The machinery that prints names and articles, and that lists objects -
+<code>short_name</code>, <code>article</code>, <code>invent</code>, <code>list_together</code>, and their relatives - is
+covered with the rest of the output system in <a href="ch21.html#sec-21-2" class="xref">§21.2</a> and <a href="ch21.html#sec-21-4" class="xref">§21.4</a>.)</p>
+<h3 id="sec-17-3-1">17.3.1 <code>description</code><a class="heading-anchor" href="#sec-17-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A string or routine printed when the player examines the object (the <code>Examine</code>
+action). For rooms, <code>description</code> is printed as part of the <code>Look</code> action's room
+description.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  painting <span class="tok-str">"oil painting"</span> gallery
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'oil'</span> <span class="tok-dict">'painting'</span>,
+        description [;
+            <span class="tok-keyword">print</span> <span class="tok-str">"A large oil painting of a stormy sea."</span>;
+            <span class="tok-keyword">if</span> (magnifying_glass <span class="tok-keyword">in</span> player)
+                <span class="tok-str">" In the corner you notice a tiny signature."</span>;
+            <span class="tok-str">""</span>;
+        ];
+</code></pre>
+<h3 id="sec-17-3-2">17.3.2 <code>initial</code><a class="heading-anchor" href="#sec-17-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A string or routine printed in room descriptions when the object is in its
+<strong>initial state</strong> - before the player has picked it up (before the <code>moved</code>
+attribute, <a href="#sec-17-14-2" class="xref">§17.14.2</a>, is set). For doors and containers, the library uses
+<code>when_open</code>/<code>when_closed</code> instead, based on whether the object currently has the
+<code>open</code> attribute.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  letter <span class="tok-str">"sealed letter"</span> desk
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'sealed'</span> <span class="tok-dict">'letter'</span>,
+        initial <span class="tok-str">"A sealed letter lies prominently on the desk."</span>,
+        description <span class="tok-str">"A letter sealed with red wax."</span>;
+</code></pre>
+<h3 id="sec-17-3-3">17.3.3 <code>when_open</code> and <code>when_closed</code><a class="heading-anchor" href="#sec-17-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Strings or routines printed in room descriptions for containers and doors,
+depending on whether the object currently has the <code>open</code> attribute.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  wardrobe <span class="tok-str">"oak wardrobe"</span> bedroom
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'oak'</span> <span class="tok-dict">'wardrobe'</span>,
+        when_open   <span class="tok-str">"An oak wardrobe stands here, its doors flung wide."</span>,
+        when_closed <span class="tok-str">"An oak wardrobe stands solidly against the wall."</span>,
+        description <span class="tok-str">"A handsome oak wardrobe."</span>,
+        capacity <span class="tok-num">10</span>,
+  <span class="tok-keyword">has</span>   container openable;
+</code></pre>
+<p>These properties take priority over <code>initial</code> for doors and containers.</p>
+<h3 id="sec-17-3-4">17.3.4 <code>when_on</code> and <code>when_off</code><a class="heading-anchor" href="#sec-17-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Strings or routines printed in room descriptions for switchable objects,
+depending on whether the object currently has the <code>on</code> attribute.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  radio <span class="tok-str">"transistor radio"</span> lounge
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'transistor'</span> <span class="tok-dict">'radio'</span>,
+        when_on  <span class="tok-str">"A transistor radio is playing softly."</span>,
+        when_off <span class="tok-str">"A transistor radio sits silent on the shelf."</span>,
+        description <span class="tok-str">"A battered transistor radio."</span>,
+  <span class="tok-keyword">has</span>   switchable;
+</code></pre>
+<p>These properties take priority over <code>initial</code> for switchable objects.</p>
+<h3 id="sec-17-3-5">17.3.5 <code>describe</code><a class="heading-anchor" href="#sec-17-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A routine called by the library when it wants to include this object in a room
+description. <strong>Additive</strong>, default <code>NULL</code>.</p>
+<p>If <code>describe</code> returns <code>true</code>, the library considers the object described and
+does not print any default text. If it returns <code>false</code>, the library falls back
+to <code>initial</code>, <code>when_open</code>/<code>when_closed</code>, or the standard listing.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  cat <span class="tok-str">"tabby cat"</span> garden
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'tabby'</span> <span class="tok-dict">'cat'</span>,
+        describe [;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">in</span> kitchen) <span class="tok-str">"A tabby cat sits on the counter."</span>;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">in</span> garden)  <span class="tok-str">"A tabby cat lounges in a sunny patch."</span>;
+            <span class="tok-keyword">rfalse</span>;
+        ],
+  <span class="tok-keyword">has</span>   animate;
+</code></pre>
+<h3 id="sec-17-3-6">17.3.6 <code>inside_description</code><a class="heading-anchor" href="#sec-17-3-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A string or routine printed when the player is <strong>inside</strong> this object (an
+<code>enterable</code> container or supporter, <a href="#sec-17-7-1" class="xref">§17.7.1</a>).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  wardrobe <span class="tok-str">"wardrobe"</span> bedroom
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'wardrobe'</span>,
+        inside_description
+            <span class="tok-str">"It's dark and cramped, surrounded by coats."</span>,
+        capacity <span class="tok-num">5</span>,
+  <span class="tok-keyword">has</span>   container enterable openable open;
+</code></pre>
+<h2 id="sec-17-4">17.4 Rooms and the Map<a class="heading-anchor" href="#sec-17-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Rooms are the top-level containers of the world model. A room is simply an
+object with no parent - it sits at the root level of the object tree. Everything
+the player can interact with is ultimately contained within a room (or within
+something contained within a room).</p>
+<h3 id="sec-17-4-1">17.4.1 Direction Properties<a class="heading-anchor" href="#sec-17-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Direction properties</strong> connect rooms. The library defines twelve standard
+directions:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Direction</th>
+<th>Property</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_to</code></td>
+<td>North</td>
+<td><code>s_to</code></td>
+<td>South</td>
+</tr>
+<tr>
+<td><code>e_to</code></td>
+<td>East</td>
+<td><code>w_to</code></td>
+<td>West</td>
+</tr>
+<tr>
+<td><code>ne_to</code></td>
+<td>Northeast</td>
+<td><code>nw_to</code></td>
+<td>Northwest</td>
+</tr>
+<tr>
+<td><code>se_to</code></td>
+<td>Southeast</td>
+<td><code>sw_to</code></td>
+<td>Southwest</td>
+</tr>
+<tr>
+<td><code>u_to</code></td>
+<td>Up</td>
+<td><code>d_to</code></td>
+<td>Down</td>
+</tr>
+<tr>
+<td><code>in_to</code></td>
+<td>In</td>
+<td><code>out_to</code></td>
+<td>Out</td>
+</tr>
+</tbody>
+</table>
+<p>A direction property can hold several types of value:</p>
+<ul>
+<li><strong>A room object</strong> - the player moves to that room.</li>
+<li><strong>A door object</strong> - the library consults the door's <code>door_to</code> property.</li>
+<li><strong>A routine</strong> - called at travel time; if it returns an object, the player
+moves there; if it prints a message and returns <code>true</code>, travel is blocked; if
+it returns <code>false</code> or <code>nothing</code>, the default &quot;can't go&quot; message is printed.</li>
+<li><strong>A string</strong> - printed as a refusal message (travel is blocked).</li>
+<li><strong><code>0</code> (false)</strong> - no exit in that direction.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  kitchen <span class="tok-str">"Kitchen"</span>
+  <span class="tok-keyword">with</span>  description <span class="tok-str">"A tidy kitchen with a door to the north."</span>,
+        n_to  dining_room,
+        s_to  <span class="tok-str">"The wall is solid brick."</span>,
+        e_to  [;
+            <span class="tok-keyword">if</span> (player <span class="tok-keyword">in</span> wheelchair) <span class="tok-str">"The doorway is too narrow."</span>;
+            <span class="tok-keyword">return</span> conservatory;
+        ],
+  <span class="tok-keyword">has</span>   light;
+</code></pre>
+<h3 id="sec-17-4-2">17.4.2 Customizing &quot;You can't go that way&quot;<a class="heading-anchor" href="#sec-17-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the player tries to go in a direction with no exit, the library prints a
+default message. The <code>cant_go</code> property on a room overrides this:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  cliff_edge <span class="tok-str">"Cliff Edge"</span>
+  <span class="tok-keyword">with</span>  description <span class="tok-str">"A narrow ledge overlooking the sea."</span>,
+        cant_go <span class="tok-str">"One wrong step and you'd plummet into the waves."</span>,
+        n_to  path,
+  <span class="tok-keyword">has</span>   light;
+</code></pre>
+<p><code>cant_go</code> may also be a routine, which is useful for providing
+direction-sensitive responses:</p>
+<pre data-lang="inform6"><code class="language-inform6">cant_go [;
+    <span class="tok-keyword">if</span> (noun == d_obj) <span class="tok-str">"It's a sheer drop!"</span>;
+    <span class="tok-str">"Dense undergrowth blocks your way."</span>;
+],
+</code></pre>
+<h2 id="sec-17-5">17.5 The Player Object<a class="heading-anchor" href="#sec-17-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library defines a default player object called <code>selfobj</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">SelfClass selfobj <span class="tok-str">"(self object)"</span>;
+</code></pre>
+<p><code>selfobj</code> is an instance of the internal <code>SelfClass</code>, which provides defaults
+for <code>short_name</code> (<code>YOURSELF__TX</code>, typically &quot;yourself&quot;), <code>capacity</code> (100), and
+<code>narrative_voice</code> (2, for second person). During initialization,
+<code>selfobj.capacity</code> is set to <code>MAX_CARRIED</code> (which also defaults to 100), and the
+global variable <code>player</code> is set to <code>selfobj</code>. Game code normally refers to
+<code>player</code>, not <code>selfobj</code>.</p>
+<h3 id="sec-17-5-1">17.5.1 Reassigning the Player<a class="heading-anchor" href="#sec-17-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>player</code> variable can be reassigned to a different object, typically via
+<code>ChangePlayer(obj)</code>. A game that starts with a custom player object sets it in
+<code>Initialise</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  captain <span class="tok-str">"Captain Marsh"</span>
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'captain'</span> <span class="tok-dict">'marsh'</span>,
+        short_name <span class="tok-str">"Captain Marsh"</span>,
+        description <span class="tok-str">"A weathered sea captain."</span>,
+        capacity MAX_CARRIED,
+  <span class="tok-keyword">has</span>   animate proper transparent;
+
+[ Initialise;
+    <span class="tok-keyword">move</span> captain <span class="tok-keyword">to</span> bridge;
+    ChangePlayer(captain);
+];
+</code></pre>
+<h3 id="sec-17-5-2">17.5.2 <code>location</code> vs <code>real_location</code><a class="heading-anchor" href="#sec-17-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library maintains two global variables for the player's position:</p>
+<ul>
+<li><strong><code>real_location</code></strong> - always holds the actual room the player is in.</li>
+<li><strong><code>location</code></strong> - normally the same as <code>real_location</code>, but set to <code>thedark</code>
+when the player is in an unlit room.</li>
+</ul>
+<p>Game code that needs the true room should use <code>real_location</code>. The <code>location</code>
+variable is what the library uses for description printing and scope
+calculations, so in darkness it reflects the <code>thedark</code> pseudo-room.</p>
+<h2 id="sec-17-6">17.6 Light and Darkness<a class="heading-anchor" href="#sec-17-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library determines whether the player can see by calling <code>OffersLight</code>,
+which recursively checks whether any object in the player's environment provides
+illumination. This section covers the world-model concepts; <a href="ch23.html#sec-23-2" class="xref">§23.2</a> documents the
+light-propagation routines in detail.</p>
+<h3 id="sec-17-6-1">17.6.1 The <code>light</code> Attribute<a class="heading-anchor" href="#sec-17-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Any object with the <code>light</code> attribute provides illumination. A room with <code>light</code>
+is always lit. A portable object with <code>light</code> (such as a torch) illuminates
+whatever containment chain it is part of.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  torch <span class="tok-str">"brass torch"</span>
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'brass'</span> <span class="tok-dict">'torch'</span>,
+        description <span class="tok-str">"A sturdy brass torch."</span>,
+  <span class="tok-keyword">has</span>   light;
+</code></pre>
+<h3 id="sec-17-6-2">17.6.2 How Light Propagates<a class="heading-anchor" href="#sec-17-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>OffersLight</code> starts from the player's immediate parent and works outward: an
+object provides light if it has the <code>light</code> attribute or contains a light source
+(checked via <code>HasLightSource</code>), and light escapes a container only when it is
+open or transparent. As a result, a lit torch inside an open box on a table in a
+dark room illuminates the room, but a lit torch inside a closed opaque chest
+does not. See <a href="ch23.html#sec-23-2-2" class="xref">§23.2.2</a> for the full <code>OffersLight</code> algorithm.</p>
+<h3 id="sec-17-6-3">17.6.3 The <code>thedark</code> Object<a class="heading-anchor" href="#sec-17-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When <code>OffersLight</code> returns false, the library sets <code>location</code> to the special
+<code>thedark</code> object - a pseudo-room whose name is <code>DARKNESS__TX</code> (default:
+&quot;Darkness&quot;) and whose description is <code>##Miscellany</code> message 17 (default: &quot;It is
+pitch dark, and you can't see a thing.&quot;). The object itself is defined in <a href="ch23.html#sec-23-3" class="xref">§23.3</a>.</p>
+<h3 id="sec-17-6-4">17.6.4 <code>AdjustLight</code><a class="heading-anchor" href="#sec-17-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>At the end of every turn - and whenever the player moves, via <code>PlayerTo</code> - the
+library calls <code>AdjustLight</code> to re-evaluate lighting, switching <code>location</code>
+between <code>real_location</code> and <code>thedark</code> and performing a <code>&lt;Look&gt;</code> or printing a
+darkness message as appropriate. See <a href="ch23.html#sec-23-2-5" class="xref">§23.2.5</a>.</p>
+<h3 id="sec-17-6-5">17.6.5 The <code>DarkToDark</code> Entry Point<a class="heading-anchor" href="#sec-17-6-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the player moves from one dark room to another dark room, the library calls
+the optional <code>DarkToDark</code> entry point. This is commonly used to kill the player
+for stumbling in the dark:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ DarkToDark;
+    deadflag = <span class="tok-num">1</span>;
+    <span class="tok-str">"You stumble in the darkness and fall into a chasm!"</span>;
+];
+</code></pre>
+<p>If <code>DarkToDark</code> returns false (or is not defined), the library passes control to
+<code>LibraryExtensions.RunAll(ext_darktodark)</code>.</p>
+<h2 id="sec-17-7">17.7 Containers and Supporters<a class="heading-anchor" href="#sec-17-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Two attributes give objects the ability to hold other objects physically:</p>
+<ul>
+<li><strong><code>container</code></strong> - other objects can be placed <strong>inside</strong> (with the <code>Insert</code>
+action, &quot;put X in Y&quot;).</li>
+<li><strong><code>supporter</code></strong> - other objects can be placed <strong>on top</strong> (with the <code>PutOn</code>
+action, &quot;put X on Y&quot;).</li>
+</ul>
+<p>An object should not normally have both <code>container</code> and <code>supporter</code>
+simultaneously; the combination is not meaningful, though the library does not
+enforce this as a hard prohibition.</p>
+<h3 id="sec-17-7-1">17.7.1 Related Attributes<a class="heading-anchor" href="#sec-17-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open</code></td>
+<td>Container is currently open (contents accessible)</td>
+</tr>
+<tr>
+<td><code>openable</code></td>
+<td>Container can be opened and closed by the player</td>
+</tr>
+<tr>
+<td><code>locked</code></td>
+<td>Container is locked shut</td>
+</tr>
+<tr>
+<td><code>lockable</code></td>
+<td>Container can be locked and unlocked</td>
+</tr>
+<tr>
+<td><code>transparent</code></td>
+<td>Contents visible even when closed</td>
+</tr>
+<tr>
+<td><code>enterable</code></td>
+<td>Player can enter the container or get on the supporter</td>
+</tr>
+</tbody>
+</table>
+<p>The library manages <code>open</code> through the <code>Open</code> and <code>Close</code> actions for <code>openable</code>
+objects (game code can also set it directly); without <code>openable</code>, attempts to
+open the object are refused. Likewise, a <code>locked</code> object cannot be opened until
+it is unlocked with the correct key (specified by <code>with_key</code>, <a href="#sec-17-8-1" class="xref">§17.8.1</a>), and
+without <code>lockable</code>, the <code>Lock</code> and <code>Unlock</code> actions are refused. For an
+<code>enterable</code> object, the player gets <strong>inside</strong> a container and <strong>on</strong> a
+supporter; the <code>inside_description</code> property (<a href="#sec-17-3-6" class="xref">§17.3.6</a>) then describes the
+interior.</p>
+<h3 id="sec-17-7-2">17.7.2 The <code>capacity</code> Property<a class="heading-anchor" href="#sec-17-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>capacity</code> property limits the number of objects a container or supporter
+can hold. The default value is 100. For the player object, <code>capacity</code> limits how
+many objects can be carried (set to <code>MAX_CARRIED</code>, which defaults to 100).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  wooden_box <span class="tok-str">"wooden box"</span> kitchen
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'wooden'</span> <span class="tok-dict">'box'</span>,
+        description <span class="tok-str">"A sturdy wooden box with a hinged lid."</span>,
+        capacity <span class="tok-num">5</span>,
+  <span class="tok-keyword">has</span>   container openable open;
+
+<span class="tok-directive">Object</span>  mantelpiece <span class="tok-str">"mantelpiece"</span> parlor
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'mantelpiece'</span> <span class="tok-dict">'mantel'</span>,
+        description <span class="tok-str">"A stone mantelpiece above the fireplace."</span>,
+        capacity <span class="tok-num">3</span>,
+  <span class="tok-keyword">has</span>   supporter scenery;
+</code></pre>
+<h3 id="sec-17-7-3">17.7.3 Scope and Containment<a class="heading-anchor" href="#sec-17-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Containment affects scope - the set of objects the parser considers available.
+Objects inside a <strong>closed opaque container</strong> are not in scope: the player cannot
+refer to them. If the container is <code>transparent</code> or <code>open</code>, the contents are in
+scope.</p>
+<h2 id="sec-17-8">17.8 Doors<a class="heading-anchor" href="#sec-17-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A <strong>door</strong> connects one room to another. The player interacts with it as a
+physical object (opening, closing, locking) and travels through it as a map
+connection.</p>
+<h3 id="sec-17-8-1">17.8.1 Door Attributes and Properties<a class="heading-anchor" href="#sec-17-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Attribute/Property</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>door</code> attribute</td>
+<td>Marks the object as a door</td>
+</tr>
+<tr>
+<td><code>openable</code></td>
+<td>The door can be opened and closed</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>The door is currently open</td>
+</tr>
+<tr>
+<td><code>lockable</code></td>
+<td>The door can be locked</td>
+</tr>
+<tr>
+<td><code>locked</code></td>
+<td>The door is currently locked</td>
+</tr>
+<tr>
+<td><code>with_key</code></td>
+<td>The object required to lock/unlock</td>
+</tr>
+<tr>
+<td><code>door_to</code></td>
+<td>The destination room (see below)</td>
+</tr>
+<tr>
+<td><code>door_dir</code></td>
+<td>The direction property this door occupies</td>
+</tr>
+<tr>
+<td><code>found_in</code></td>
+<td>The two rooms the door appears in</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>with_key</code> property names the key object the <code>Lock</code> and <code>Unlock</code> actions
+require the player to be holding. If <code>with_key</code> is <code>0</code> (unset; the default when
+not provided), the <code>Lock</code> and <code>Unlock</code> actions always fail - the library treats
+a missing <code>with_key</code> as &quot;no key fits&quot;, so the player cannot lock or unlock the
+object at all without a custom <code>before</code> rule. The same applies to lockable
+containers (<a href="#sec-17-7-1" class="xref">§17.7.1</a>).</p>
+<h3 id="sec-17-8-2">17.8.2 A Complete Door Example<a class="heading-anchor" href="#sec-17-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A two-way door must determine which room the player is going <em>to</em>, based on
+which room they are coming <em>from</em>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  oak_door <span class="tok-str">"oak door"</span>
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'oak'</span> <span class="tok-dict">'door'</span>,
+        description [;
+            <span class="tok-keyword">print</span> <span class="tok-str">"A heavy oak door"</span>;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> open) <span class="tok-str">". It stands open."</span>;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> locked) <span class="tok-str">". It is locked."</span>;
+            <span class="tok-str">". It is closed."</span>;
+        ],
+        when_open  <span class="tok-str">"An oak door stands open here."</span>,
+        when_closed <span class="tok-str">"A heavy oak door bars the way."</span>,
+        door_to [;
+            <span class="tok-keyword">if</span> (location == hallway) <span class="tok-keyword">return</span> study;
+            <span class="tok-keyword">return</span> hallway;
+        ],
+        door_dir [;
+            <span class="tok-keyword">if</span> (location == hallway) <span class="tok-keyword">return</span> n_to;
+            <span class="tok-keyword">return</span> s_to;
+        ],
+        found_in hallway study,
+        with_key brass_key,
+  <span class="tok-keyword">has</span>   door openable lockable locked static;
+</code></pre>
+<p>The rooms reference the door in their direction properties:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  hallway <span class="tok-str">"Hallway"</span>
+  <span class="tok-keyword">with</span>  description <span class="tok-str">"A long hallway stretching east to west."</span>,
+        n_to oak_door,
+  <span class="tok-keyword">has</span>   light;
+
+<span class="tok-directive">Object</span>  study <span class="tok-str">"Study"</span>
+  <span class="tok-keyword">with</span>  description <span class="tok-str">"A book-lined study."</span>,
+        s_to oak_door,
+  <span class="tok-keyword">has</span>   light;
+</code></pre>
+<h2 id="sec-17-9">17.9 Clothing<a class="heading-anchor" href="#sec-17-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The player can wear objects with the <code>clothing</code> attribute.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clothing</code></td>
+<td>The object can be worn</td>
+</tr>
+<tr>
+<td><code>worn</code></td>
+<td>The object is currently being worn</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>Wear</code> action puts on a piece of clothing (adding the <code>worn</code> attribute); the
+<code>Disrobe</code> action removes it. When the player tries to drop, give, put, insert,
+throw, or otherwise dispose of a worn item, the library performs an <strong>implicit
+<code>Disrobe</code></strong> first (via <code>ImplicitDisrobe</code>) and then continues with the requested
+action; the player does not have to take the item off explicitly.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  raincoat <span class="tok-str">"yellow raincoat"</span> cloakroom
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'yellow'</span> <span class="tok-dict">'raincoat'</span> <span class="tok-dict">'coat'</span> <span class="tok-dict">'rain'</span>,
+        description <span class="tok-str">"A bright yellow raincoat."</span>,
+  <span class="tok-keyword">has</span>   clothing;
+</code></pre>
+<h2 id="sec-17-10">17.10 Edible and Switchable Objects<a class="heading-anchor" href="#sec-17-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-17-10-1">17.10.1 Edible Objects<a class="heading-anchor" href="#sec-17-10-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The player can eat an object with the <code>edible</code> attribute. The <code>Eat</code> action
+removes the object from play:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  apple <span class="tok-str">"red apple"</span> kitchen
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'red'</span> <span class="tok-dict">'apple'</span>,
+        description <span class="tok-str">"A crisp red apple."</span>,
+  <span class="tok-keyword">has</span>   edible;
+</code></pre>
+<p>After <code>&gt;EAT APPLE</code>, the apple is removed from the object tree. A <code>before</code> rule
+on the <code>Eat</code> action can customize or prevent this.</p>
+<h3 id="sec-17-10-2">17.10.2 Switchable Objects<a class="heading-anchor" href="#sec-17-10-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object with the <code>switchable</code> attribute has an on/off state controlled by the
+<code>SwitchOn</code> and <code>SwitchOff</code> actions.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>switchable</code></td>
+<td>The object can be switched on and off</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>The object is currently switched on</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>when_on</code> and <code>when_off</code> properties (<a href="#sec-17-3-4" class="xref">§17.3.4</a>) provide room-description text
+for switchable objects:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  desk_lamp <span class="tok-str">"desk lamp"</span> study
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'desk'</span> <span class="tok-dict">'lamp'</span>,
+        description [;
+            <span class="tok-keyword">print</span> <span class="tok-str">"A green-shaded desk lamp"</span>;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> on) <span class="tok-str">". It casts a warm glow."</span>;
+            <span class="tok-str">". It is off."</span>;
+        ],
+        when_on  <span class="tok-str">"A desk lamp casts a warm glow here."</span>,
+        when_off <span class="tok-str">"A desk lamp sits dark on the table."</span>,
+  <span class="tok-keyword">has</span>   switchable;
+</code></pre>
+<p>A switchable object can also provide <code>light</code> that depends on its state. Combine
+<code>switchable</code> with a <code>before</code> rule:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  flashlight <span class="tok-str">"flashlight"</span> toolshed
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'flashlight'</span> <span class="tok-dict">'flash'</span> <span class="tok-dict">'light'</span> <span class="tok-dict">'torch'</span>,
+        description <span class="tok-str">"A heavy-duty flashlight."</span>,
+        before [;
+          SwitchOn:  <span class="tok-keyword">give</span> <span class="tok-literal">self</span> light;
+          SwitchOff: <span class="tok-keyword">give</span> <span class="tok-literal">self</span> ~light;
+        ],
+  <span class="tok-keyword">has</span>   switchable;
+</code></pre>
+<h2 id="sec-17-11">17.11 Scenery and Static Objects<a class="heading-anchor" href="#sec-17-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Three attributes control whether objects are listed in room descriptions and
+whether they can be picked up.</p>
+<h3 id="sec-17-11-1">17.11.1 <code>scenery</code><a class="heading-anchor" href="#sec-17-11-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object with <code>scenery</code> is considered part of the room's scenery. It is:</p>
+<ul>
+<li><strong>Not listed</strong> separately by <code>Look</code> (it should be mentioned in the room's
+<code>description</code> text instead).</li>
+<li><strong>Not takeable</strong> - attempts to take it print a refusal message.</li>
+</ul>
+<p>Scenery objects are still in scope and can be examined or otherwise interacted
+with; they are not listed automatically.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  fountain <span class="tok-str">"marble fountain"</span> courtyard
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'marble'</span> <span class="tok-dict">'fountain'</span>,
+        description <span class="tok-str">"Water cascades down tiers of carved marble."</span>,
+  <span class="tok-keyword">has</span>   scenery;
+</code></pre>
+<h3 id="sec-17-11-2">17.11.2 <code>static</code><a class="heading-anchor" href="#sec-17-11-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object with <code>static</code> cannot be taken, but is otherwise listed normally by
+<code>Look</code>. Use <code>static</code> for heavy or fixed objects that should still appear in the
+room's object list:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  anvil <span class="tok-str">"iron anvil"</span> forge
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'iron'</span> <span class="tok-dict">'anvil'</span>,
+        description <span class="tok-str">"A massive iron anvil, far too heavy to move."</span>,
+  <span class="tok-keyword">has</span>   static;
+</code></pre>
+<h3 id="sec-17-11-3">17.11.3 <code>concealed</code><a class="heading-anchor" href="#sec-17-11-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object with <code>concealed</code> is not listed by <code>Look</code> but <strong>can</strong> be referred to by
+name. This is useful for hidden objects that the player might discover through
+interaction:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  hidden_switch <span class="tok-str">"small switch"</span> hallway
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'small'</span> <span class="tok-dict">'switch'</span> <span class="tok-dict">'hidden'</span>,
+        description <span class="tok-str">"A small switch, barely visible."</span>,
+        before [;
+          Push: <span class="tok-keyword">give</span> oak_door ~locked;
+                <span class="tok-str">"Click! Something unlocks nearby."</span>;
+        ],
+  <span class="tok-keyword">has</span>   concealed scenery;
+</code></pre>
+<h2 id="sec-17-12">17.12 Animate Objects and NPCs<a class="heading-anchor" href="#sec-17-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-17-12-1">17.12.1 The <code>animate</code> Attribute<a class="heading-anchor" href="#sec-17-12-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>animate</code> attribute marks an object as a living being. Animate objects
+differ from inanimate ones in several ways:</p>
+<ul>
+<li>The parser accepts commands directed at it (&quot;guard, drop the sword&quot;).</li>
+<li>Actions like <code>Take</code> are refused (&quot;I don't suppose the guard would care for
+that.&quot;).</li>
+<li>The <code>life</code> property intercepts actions performed on the NPC.</li>
+</ul>
+<h3 id="sec-17-12-2">17.12.2 Gender Attributes<a class="heading-anchor" href="#sec-17-12-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Four attributes specify how the library refers to animate objects:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Pronoun</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>male</code></td>
+<td>he/him</td>
+<td>a king</td>
+</tr>
+<tr>
+<td><code>female</code></td>
+<td>she/her</td>
+<td>a queen</td>
+</tr>
+<tr>
+<td><code>neuter</code></td>
+<td>it</td>
+<td>a robot</td>
+</tr>
+<tr>
+<td><code>pluralname</code></td>
+<td>they</td>
+<td>the guards</td>
+</tr>
+</tbody>
+</table>
+<p>At least one gender attribute should be set on every animate object. Neuter
+pronouns are the default for inanimate objects, but <code>neuter</code> should be set
+explicitly on animate objects that are not male or female.</p>
+<h3 id="sec-17-12-3">17.12.3 The <code>life</code> Property<a class="heading-anchor" href="#sec-17-12-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>life</code> property handles actions directed <strong>at</strong> the NPC (such as attacking,
+kissing, or giving). It receives the triggering action in the <code>reason_code</code>
+variable - the value a bare case label such as <code>Attack:</code> switches on; <a href="ch18.html#sec-18-4" class="xref">§18.4</a>
+specifies the full set of actions that trigger it and its return-value contract.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  guard <span class="tok-str">"burly guard"</span> gatehouse
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'burly'</span> <span class="tok-dict">'guard'</span>,
+        description <span class="tok-str">"A burly guard in chain mail."</span>,
+        life [;
+          Attack: <span class="tok-str">"The guard parries your blow effortlessly."</span>;
+          Kiss:   <span class="tok-str">"The guard recoils in horror."</span>;
+          Give:
+            <span class="tok-keyword">if</span> (noun == gold_coin) {
+                <span class="tok-keyword">remove</span> gold_coin;
+                <span class="tok-str">"The guard pockets the coin and nods."</span>;
+            }
+            <span class="tok-str">"<span class="tok-esc">~</span>I don't want that,<span class="tok-esc">~</span> the guard growls."</span>;
+        ],
+  <span class="tok-keyword">has</span>   animate male;
+</code></pre>
+<h3 id="sec-17-12-4">17.12.4 The <code>orders</code> Property<a class="heading-anchor" href="#sec-17-12-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>orders</code> property handles commands given <strong>to</strong> the NPC (such as &quot;guard, go
+north&quot; or &quot;guard, take the sword&quot;). It receives <code>action</code> as the requested
+action; see <a href="ch18.html#sec-18-4" class="xref">§18.4</a> for the contract and <a href="ch18.html#sec-18-2" class="xref">§18.2</a> for where orders processing sits in
+the pipeline:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  robot <span class="tok-str">"service robot"</span> lab
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'service'</span> <span class="tok-dict">'robot'</span>,
+        description <span class="tok-str">"A battered service robot."</span>,
+        orders [;
+          Go:     <span class="tok-str">"The robot whirs but doesn't move."</span>;
+          Take:   <span class="tok-keyword">move</span> noun <span class="tok-keyword">to</span> <span class="tok-literal">self</span>;
+                  <span class="tok-keyword">print</span> <span class="tok-str">"The robot picks up "</span>, (the) noun, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+                  <span class="tok-keyword">rtrue</span>;
+          Drop:   <span class="tok-keyword">if</span> (noun <span class="tok-keyword">notin</span> <span class="tok-literal">self</span>) <span class="tok-str">"The robot isn't carrying that."</span>;
+                  <span class="tok-keyword">move</span> noun <span class="tok-keyword">to</span> parent(<span class="tok-literal">self</span>);
+                  <span class="tok-keyword">print</span> <span class="tok-str">"The robot puts down "</span>, (the) noun, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+                  <span class="tok-keyword">rtrue</span>;
+          default: <span class="tok-str">"The robot bleeps uncomprehendingly."</span>;
+        ],
+  <span class="tok-keyword">has</span>   animate neuter;
+</code></pre>
+<h3 id="sec-17-12-5">17.12.5 The <code>talkable</code> Attribute<a class="heading-anchor" href="#sec-17-12-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>talkable</code> attribute allows the player to address an object in conversation
+even if it is not <code>animate</code>. This is useful for objects like telephones,
+intercoms, or talking statues. An object with <code>talkable</code> can receive the
+conversation actions <code>Ask</code>, <code>Answer</code>, <code>Tell</code>, <code>AskFor</code>, and <code>AskTo</code> (the actions
+accepted by <code>CreatureTest</code>) and can have an <code>orders</code> property:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  intercom <span class="tok-str">"intercom"</span> airlock
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'intercom'</span>,
+        description <span class="tok-str">"A wall-mounted intercom."</span>,
+        life [;
+          Ask: <span class="tok-str">"A voice crackles: <span class="tok-esc">~</span>I can't help you with that.<span class="tok-esc">~</span>"</span>;
+          Tell: <span class="tok-str">"The voice says: <span class="tok-esc">~</span>Understood.<span class="tok-esc">~</span>"</span>;
+        ],
+  <span class="tok-keyword">has</span>   talkable static;
+</code></pre>
+<h3 id="sec-17-12-6">17.12.6 Conversation Actions<a class="heading-anchor" href="#sec-17-12-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library provides three actions for NPC conversation:</p>
+<ul>
+<li><strong><code>Ask</code></strong> - &quot;ask guard about sword&quot; (<code>noun</code> = guard, <code>second</code> = topic)</li>
+<li><strong><code>Tell</code></strong> - &quot;tell guard about dragon&quot; (<code>noun</code> = guard, <code>second</code> = topic)</li>
+<li><strong><code>Answer</code></strong> - &quot;say yes to guard&quot; (<code>noun</code> = topic, <code>second</code> = guard)</li>
+</ul>
+<p>These are typically handled in the NPC's <code>life</code> property.</p>
+<h2 id="sec-17-13">17.13 Found-In (Floating Objects)<a class="heading-anchor" href="#sec-17-13" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Some objects should appear in multiple rooms - the sky, background sounds, or a
+companion who follows the player. The <code>found_in</code> property automatically makes an
+object &quot;float&quot; into the correct room.</p>
+<h3 id="sec-17-13-1">17.13.1 Using <code>found_in</code><a class="heading-anchor" href="#sec-17-13-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>found_in</code> property takes a list of rooms, a class, or a routine:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Appear in specific rooms</span>
+<span class="tok-directive">Object</span>  sky <span class="tok-str">"sky"</span>
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'sky'</span>,
+        description <span class="tok-str">"A clear blue sky stretches overhead."</span>,
+        found_in  garden courtyard cliff_edge,
+  <span class="tok-keyword">has</span>   scenery;
+
+<span class="tok-comment">! Appear in all outdoor rooms (using a routine)</span>
+<span class="tok-directive">Object</span>  birdsong <span class="tok-str">"birdsong"</span>
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'birdsong'</span> <span class="tok-dict">'bird'</span> <span class="tok-dict">'song'</span> <span class="tok-dict">'singing'</span>,
+        description <span class="tok-str">"A pleasant chorus of birdsong."</span>,
+        found_in [;
+            <span class="tok-keyword">if</span> (location <span class="tok-keyword">has</span> light &amp;&amp; location <span class="tok-keyword">provides</span> outdoor
+                &amp;&amp; location.outdoor == <span class="tok-literal">true</span>) <span class="tok-keyword">rtrue</span>;
+            <span class="tok-keyword">rfalse</span>;
+        ],
+  <span class="tok-keyword">has</span>   scenery;
+</code></pre>
+<p>When <code>found_in</code> is a routine, it should return true if the object should be
+present in the current <code>location</code>, or false otherwise. When <code>found_in</code> is a
+list, each entry may be a room object or a class (the object floats into any
+room that is an instance of that class).</p>
+<h3 id="sec-17-13-2">17.13.2 How <code>MoveFloatingObjects</code> Works<a class="heading-anchor" href="#sec-17-13-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each time the player moves, the library calls <code>MoveFloatingObjects</code>. This
+routine iterates over every object in the game. For each object with a
+<code>found_in</code> property (that does not have the <code>absent</code> attribute):</p>
+<ol>
+<li>If <code>found_in</code> is a routine, call it and check the return value.</li>
+<li>If <code>found_in</code> is a list, check whether <code>location</code> matches any entry.</li>
+<li>If the object should be present, <code>move</code> it to <code>location</code>.</li>
+<li>If not, <code>remove</code> it from the tree.</li>
+</ol>
+<h3 id="sec-17-13-3">17.13.3 The <code>absent</code> Attribute<a class="heading-anchor" href="#sec-17-13-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Giving a floating object the <code>absent</code> attribute (aliased as <code>non_floating</code>)
+suppresses its floating behavior - <code>MoveFloatingObjects</code> removes any object with
+<code>absent</code>, regardless of <code>found_in</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">before [;
+  Take:
+    <span class="tok-keyword">give</span> sky absent;
+    <span class="tok-str">"You reach up and... no, you really can't take the sky."</span>;
+];
+</code></pre>
+<h2 id="sec-17-14">17.14 State Tracking and Author-Use Flags<a class="heading-anchor" href="#sec-17-14" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Several attributes track world state automatically or provide free-use flags for
+the game author; the <code>number</code> property serves the same free-use role for numeric
+values.</p>
+<h3 id="sec-17-14-1">17.14.1 <code>general</code><a class="heading-anchor" href="#sec-17-14-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>general</code> attribute has no built-in meaning. It is reserved as a free-use
+boolean flag on any object. Each object has its own independent <code>general</code> flag:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  lever <span class="tok-str">"rusty lever"</span> engine_room
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'rusty'</span> <span class="tok-dict">'lever'</span>,
+        description [;
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> general) <span class="tok-str">"The lever is pulled down."</span>;
+            <span class="tok-str">"The lever is in the upright position."</span>;
+        ],
+        before [;
+          Pull:
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> general) <span class="tok-str">"It's already pulled down."</span>;
+            <span class="tok-keyword">give</span> <span class="tok-literal">self</span> general;
+            <span class="tok-str">"You pull the lever down with a grinding screech."</span>;
+          Push:
+            <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">hasnt</span> general) <span class="tok-str">"It's already upright."</span>;
+            <span class="tok-keyword">give</span> <span class="tok-literal">self</span> ~general;
+            <span class="tok-str">"You push the lever back into its upright position."</span>;
+        ],
+  <span class="tok-keyword">has</span>   static;
+</code></pre>
+<h3 id="sec-17-14-2">17.14.2 <code>moved</code><a class="heading-anchor" href="#sec-17-14-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>moved</code> attribute is set automatically by the library when the player picks
+up an object. <code>NoteObjectAcquisitions</code> (called at the end of each turn) gives
+<code>moved</code> to any newly held object. Additionally, when an object with both <code>moved</code>
+unset and <code>scored</code> set first enters the player's inventory, the library adds
+<code>OBJECT_SCORE</code> to the total score.</p>
+<p>The library uses <code>moved</code> to select description properties: an object <strong>without</strong>
+<code>moved</code> is described using its <code>initial</code> property (<a href="#sec-17-3-2" class="xref">§17.3.2</a>); one <strong>with</strong>
+<code>moved</code> is listed by the standard inventory lister instead:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  letter <span class="tok-str">"sealed letter"</span> desk
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'sealed'</span> <span class="tok-dict">'letter'</span>,
+        initial <span class="tok-str">"A sealed letter rests on the desk."</span>,
+        description <span class="tok-str">"A cream envelope with a wax seal."</span>,
+  <span class="tok-keyword">has</span>   ;
+</code></pre>
+<p>After the player takes and drops the letter, <code>Look</code> lists it as &quot;You can see a
+sealed letter here&quot; rather than using the <code>initial</code> text.</p>
+<h3 id="sec-17-14-3">17.14.3 <code>visited</code><a class="heading-anchor" href="#sec-17-14-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>visited</code> attribute is set on a room when the player first enters it.
+<code>ScoreArrival</code> (called from <code>PlayerTo</code>) checks:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (location <span class="tok-keyword">hasnt</span> visited) {
+    <span class="tok-keyword">give</span> location visited;
+    <span class="tok-keyword">if</span> (location <span class="tok-keyword">has</span> scored) {
+        score = score + ROOM_SCORE;
+        places_score = places_score + ROOM_SCORE;
+    }
+}
+</code></pre>
+<p>After the first visit, the room is marked <code>visited</code> and subsequent arrivals skip
+scoring. The <code>Look</code> action also uses <code>visited</code> to decide whether to print a
+verbose or brief room description.</p>
+<h3 id="sec-17-14-4">17.14.4 <code>scored</code><a class="heading-anchor" href="#sec-17-14-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>scored</code> attribute interacts with the library's automatic scoring system:</p>
+<ul>
+<li>On a <strong>room</strong>: when the player first visits a room with <code>scored</code>, the library
+adds <code>ROOM_SCORE</code> (default 5) to the total score.</li>
+<li>On an <strong>object</strong>: when the player first picks up an object with <code>scored</code>, the
+library adds <code>OBJECT_SCORE</code> (default 4) to the total score.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  treasure_room <span class="tok-str">"Treasure Room"</span>
+  <span class="tok-keyword">with</span>  description <span class="tok-str">"Gold glitters from every surface."</span>,
+  <span class="tok-keyword">has</span>   light scored;
+
+<span class="tok-directive">Object</span>  diamond <span class="tok-str">"diamond"</span> treasure_room
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'diamond'</span>,
+        description <span class="tok-str">"A flawless diamond, catching the light."</span>,
+  <span class="tok-keyword">has</span>   scored;
+</code></pre>
+<p>The score constants can be overridden before including the library:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> ROOM_SCORE   <span class="tok-num">10</span>;
+<span class="tok-directive">Constant</span> OBJECT_SCORE  <span class="tok-num">5</span>;
+</code></pre>
+<h3 id="sec-17-14-5">17.14.5 The <code>number</code> Property<a class="heading-anchor" href="#sec-17-14-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>number</code> property is the numeric counterpart of <code>general</code>: a general-purpose
+property with no predefined meaning. Default: <code>0</code>. Game code can use <code>number</code> to
+store any integer value - a locker number, a score, a counter, or an internal
+ID. The library does not inspect or modify <code>number</code> itself; it exists purely for
+the game author's use. For objects needing multiple states, use <code>number</code> or a
+custom property rather than overloading the single <code>general</code> flag.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch16.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 16: Library Architecture and Initialization</span></a><a class="pn pn-next" href="ch18.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 18: Actions and the Action Processing Pipeline</span></a></nav>
+</main>
+</div>
+</body>
+</html>

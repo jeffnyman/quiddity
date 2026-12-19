@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en" data-page="appendix-a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix A: Complete Grammar Reference - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html" class="active" aria-current="page">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-A">Appendix A: Complete Grammar Reference</h1>
+<p>This appendix lists all standard library grammar lines and actions. Each entry
+is taken verbatim from the library source. For a full explanation of grammar
+syntax, token types, and action processing, see <a href="ch18.html#sec-18" class="xref">§18</a> (Actions), <a href="ch19.html#sec-19" class="xref">§19</a> (Parser and
+Grammar), and <a href="ch20.html#sec-20" class="xref">§20</a> (Grammar Definition).</p>
+<p><strong>How to read a grammar entry:</strong></p>
+<ul>
+<li><code>Verb meta</code> - declares a meta-command (a game-control command rather than an
+in-game action). Meta-verbs do not consume a game turn.</li>
+<li><code>Verb 'word1' 'word2'</code> - declares synonyms: all listed words share the same
+set of grammar lines.</li>
+<li><code>* token1 token2 -&gt; Action</code> - a grammar line that maps an input pattern to an
+action. The <code>*</code> marks the start of a pattern; tokens are matched left to
+right.</li>
+<li><code>reverse</code> - after the <code>-&gt;</code> action, this keyword swaps the <code>noun</code> and <code>second</code>
+arguments before calling the action routine.</li>
+<li><code>noun=Routine</code> - applies a filter routine to the <code>noun</code> token. The parser
+calls the routine for each candidate object and only accepts those for which
+it returns true.</li>
+</ul>
+<h2 id="sec-A-1">§A.1 Grammar Token Types<a class="heading-anchor" href="#sec-A-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following tokens may appear in grammar lines. Each token constrains what the
+parser will accept in that position.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Description</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>noun</code></td>
+<td>Matches any single object in scope</td>
+<td>The most common token</td>
+</tr>
+<tr>
+<td><code>held</code></td>
+<td>Matches any object held by the player</td>
+<td>Triggers implicit take if possible</td>
+</tr>
+<tr>
+<td><code>multi</code></td>
+<td>Matches one or more objects in scope</td>
+<td>Used with &quot;all&quot; / &quot;everything&quot;</td>
+</tr>
+<tr>
+<td><code>multiheld</code></td>
+<td>Matches one or more objects held by the player</td>
+<td>Triggers implicit take</td>
+</tr>
+<tr>
+<td><code>multiexcept</code></td>
+<td>Matches one or more objects except the other noun</td>
+<td>Prevents &quot;put X in X&quot;</td>
+</tr>
+<tr>
+<td><code>multiinside</code></td>
+<td>Matches one or more objects inside another object</td>
+<td>For removing from containers</td>
+</tr>
+<tr>
+<td><code>creature</code></td>
+<td>Matches an animate or talkable object in scope</td>
+<td><code>animate</code> always satisfies it. <code>talkable</code> satisfies it only when the action being parsed is <code>##Ask</code>, <code>##Answer</code>, <code>##Tell</code>, <code>##AskFor</code>, or <code>##AskTo</code>. When the actor is not the player, all objects satisfy it. (See <code>CreatureTest</code>, <code>parser.h</code>:2585-2590.)</td>
+</tr>
+<tr>
+<td><code>topic</code></td>
+<td>Matches any sequence of words</td>
+<td>Used for free-text input (ASK ABOUT, etc.)</td>
+</tr>
+<tr>
+<td><code>special</code></td>
+<td>Matches a single word without parsing</td>
+<td>Returns raw dictionary word</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>Matches a number typed by the player</td>
+<td>Parsed into <code>parsed_number</code></td>
+</tr>
+<tr>
+<td><code>scope=R</code></td>
+<td>Matches objects accepted by scope routine <code>R</code></td>
+<td>Built-in; installs a custom scope routine for this token</td>
+</tr>
+<tr>
+<td><code>anynumber</code></td>
+<td>Matches a number or object number</td>
+<td><strong>Library GPR</strong> (the <code>AnyNumber</code> routine, defined in <code>parser.h</code>), not a compiler built-in token; used in debugging verbs</td>
+</tr>
+<tr>
+<td><code>worn</code></td>
+<td>Matches an object currently worn by the player</td>
+<td><strong>Attribute filter</strong> (the object must have the <code>worn</code> attribute), not a built-in token</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-A-2">§A.2 Filter Routines<a class="heading-anchor" href="#sec-A-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Three inline filter routines are defined at the top of the game verb section in
+<code>grammar.h</code>. These are used with the <code>noun=Routine</code> syntax to restrict which
+objects a <code>noun</code> token will accept.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ADirection; <span class="tok-keyword">if</span> (noun <span class="tok-keyword">in</span> Compass) <span class="tok-keyword">rtrue</span>; <span class="tok-keyword">rfalse</span>; ];
+[ NotPlayer; <span class="tok-keyword">if</span> (noun ~= player) <span class="tok-keyword">rtrue</span>; <span class="tok-keyword">rfalse</span>; ];
+[ IsPlayer; <span class="tok-keyword">if</span> (noun == player) <span class="tok-keyword">rtrue</span>; <span class="tok-keyword">rfalse</span>; ];
+</code></pre>
+<ul>
+<li><code>noun=ADirection</code> - accepts only compass direction objects (children of the
+<code>Compass</code> object). Used by <code>go</code>, <code>leave</code>, and <code>look</code> to distinguish
+directional movement from entering a named object.</li>
+<li><code>noun=NotPlayer</code> - accepts any object except the player. Used by <code>transfer</code> to
+route <code>TRANSFER X TO NPC</code> to the <code>Transfer</code> action.</li>
+<li><code>noun=IsPlayer</code> - accepts only the player object. Used by <code>transfer</code> to route
+<code>TRANSFER X TO ME</code> to the <code>Take</code> action instead.</li>
+</ul>
+<h2 id="sec-A-3">§A.3 Meta-Verb Grammar<a class="heading-anchor" href="#sec-A-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Meta-verbs are game-control commands rather than in-world actions. They do not
+consume a game turn and are declared with <code>Verb meta</code>. The parser sets the
+<code>meta</code> flag when one of these verbs is matched, which prevents <code>before</code> and
+<code>after</code> rules from intercepting the action.</p>
+<h3 id="sec-A-3-1">§A.3.1 Display Mode Verbs<a class="heading-anchor" href="#sec-A-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'brief'</span>
+    *                                           -&gt; LMode1;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'verbose'</span> <span class="tok-dict">'long'</span>
+    *                                           -&gt; LMode2;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'superbrief'</span> <span class="tok-dict">'short'</span>
+    *                                           -&gt; LMode3;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'normal'</span>
+    *                                           -&gt; LModeNormal;
+</code></pre>
+<h3 id="sec-A-3-2">§A.3.2 Notification and Score<a class="heading-anchor" href="#sec-A-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'notify'</span>
+    *                                           -&gt; NotifyOn
+    * <span class="tok-dict">'on'</span>                                      -&gt; NotifyOn
+    * <span class="tok-dict">'off'</span>                                     -&gt; NotifyOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'score'</span>
+    *                                           -&gt; Score;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'fullscore'</span> <span class="tok-dict">'full'</span>
+    *                                           -&gt; FullScore
+    * <span class="tok-dict">'score'</span>                                   -&gt; FullScore;
+</code></pre>
+<h3 id="sec-A-3-3">§A.3.3 Transcript and Recording<a class="heading-anchor" href="#sec-A-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'script'</span> <span class="tok-dict">'transcript'</span>
+    *                                           -&gt; ScriptOn
+    * <span class="tok-dict">'on'</span>                                      -&gt; ScriptOn
+    * <span class="tok-dict">'off'</span>                                     -&gt; ScriptOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'noscript'</span> <span class="tok-dict">'unscript'</span>
+    *                                           -&gt; ScriptOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'recording'</span>
+    *                                           -&gt; CommandsOn
+    * <span class="tok-dict">'on'</span>                                      -&gt; CommandsOn
+    * <span class="tok-dict">'off'</span>                                     -&gt; CommandsOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'replay'</span>
+    *                                           -&gt; CommandsRead;
+</code></pre>
+<h3 id="sec-A-3-4">§A.3.4 Game Control<a class="heading-anchor" href="#sec-A-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'quit'</span> <span class="tok-dict">'q//'</span> <span class="tok-dict">'die'</span>
+    *                                           -&gt; Quit;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'restart'</span>
+    *                                           -&gt; Restart;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'restore'</span>
+    *                                           -&gt; Restore;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'save'</span>
+    *                                           -&gt; Save;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'verify'</span>
+    *                                           -&gt; Verify;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'version'</span>
+    *                                           -&gt; <span class="tok-directive">Version</span>;
+</code></pre>
+<h3 id="sec-A-3-5">§A.3.5 Pronoun Tracking<a class="heading-anchor" href="#sec-A-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'pronouns'</span> <span class="tok-dict">'nouns'</span>
+    *                                           -&gt; Pronouns;
+</code></pre>
+<h3 id="sec-A-3-6">§A.3.6 Places and Objects [conditional on NO_PLACES]<a class="heading-anchor" href="#sec-A-3-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These verbs are included only when <code>NO_PLACES</code> is not defined (the default). If
+<code>NO_PLACES</code> is defined, <code>Places</code> and <code>Objects</code> become fake actions instead (see
+<a href="#sec-A-6" class="xref">§A.6</a>).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifndef</span> NO_PLACES;
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'objects'</span>
+    *                                           -&gt; Objects
+    * <span class="tok-dict">'tall'</span>                                    -&gt; ObjectsTall
+    * <span class="tok-dict">'wide'</span>                                    -&gt; ObjectsWide;
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'places'</span>
+    *                                           -&gt; Places
+    * <span class="tok-dict">'tall'</span>                                    -&gt; PlacesTall
+    * <span class="tok-dict">'wide'</span>                                    -&gt; PlacesWide;
+<span class="tok-meta">#Endif</span>; <span class="tok-comment">! NO_PLACES</span>
+</code></pre>
+<h3 id="sec-A-3-7">§A.3.7 Debugging Verbs [DEBUG only]<a class="heading-anchor" href="#sec-A-3-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These verbs are only available when the game is compiled with the <code>DEBUG</code> flag
+(compiler switch <code>-D</code>). They let you inspect and manipulate the game state
+during testing.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> DEBUG;
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'actions'</span>
+    *                                           -&gt; ActionsOn
+    * <span class="tok-dict">'on'</span>                                      -&gt; ActionsOn
+    * <span class="tok-dict">'off'</span>                                     -&gt; ActionsOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'changes'</span>
+    *                                           -&gt; ChangesOn
+    * <span class="tok-dict">'on'</span>                                      -&gt; ChangesOn
+    * <span class="tok-dict">'off'</span>                                     -&gt; ChangesOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'gonear'</span>
+    * anynumber                                 -&gt; GoNear
+    * noun                                      -&gt; GoNear;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'goto'</span>
+    * anynumber                                 -&gt; Goto;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'random'</span>
+    *                                           -&gt; Predictable;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'routines'</span> <span class="tok-dict">'messages'</span>
+    *                                           -&gt; RoutinesOn
+    * <span class="tok-dict">'on'</span>                                      -&gt; RoutinesOn
+    * <span class="tok-dict">'verbose'</span>                                 -&gt; RoutinesVerbose
+    * <span class="tok-dict">'off'</span>                                     -&gt; RoutinesOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'scope'</span>
+    *                                           -&gt; Scope
+    * anynumber                                 -&gt; Scope
+    * noun                                      -&gt; Scope;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'showdict'</span> <span class="tok-dict">'dict'</span>
+    *                                           -&gt; ShowDict
+    * topic                                     -&gt; ShowDict;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'showobj'</span>
+    *                                           -&gt; ShowObj
+    * anynumber                                 -&gt; ShowObj
+    * multi                                     -&gt; ShowObj;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'showverb'</span>
+    * special                                   -&gt; ShowVerb;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'timers'</span> <span class="tok-dict">'daemons'</span>
+    *                                           -&gt; TimersOn
+    * <span class="tok-dict">'on'</span>                                      -&gt; TimersOn
+    * <span class="tok-dict">'off'</span>                                     -&gt; TimersOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'trace'</span>
+    *                                           -&gt; TraceOn
+    * number                                    -&gt; TraceLevel
+    * <span class="tok-dict">'on'</span>                                      -&gt; TraceOn
+    * <span class="tok-dict">'off'</span>                                     -&gt; TraceOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'abstract'</span>
+    * anynumber <span class="tok-dict">'to'</span> anynumber                  -&gt; XAbstract
+    * noun <span class="tok-dict">'to'</span> noun                            -&gt; XAbstract;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'purloin'</span>
+    * anynumber                                 -&gt; XPurloin
+    * multi                                     -&gt; XPurloin;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'tree'</span>
+    *                                           -&gt; XTree
+    * anynumber                                 -&gt; XTree
+    * noun                                      -&gt; XTree;
+</code></pre>
+<p>The following debugging verb is available only on the Glulx platform:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> TARGET_GLULX;
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'glklist'</span>
+    *                                           -&gt; Glklist;
+<span class="tok-meta">#Endif</span>; <span class="tok-comment">! TARGET_</span>
+</code></pre>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Endif</span>; <span class="tok-comment">! DEBUG</span>
+</code></pre>
+<h2 id="sec-A-4">§A.4 Game Verb Grammar<a class="heading-anchor" href="#sec-A-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following are in-game verbs - actions performed by the player character
+within the game world. Each entry shows the <code>Verb</code> declaration exactly as it
+appears in the library (6.12.8), preserving synonym lists, grammar lines, and
+all tokens. Entries are listed in alphabetical order by primary verb word.</p>
+<p><strong>answer</strong> (synonyms: say, shout, speak):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'answer'</span> <span class="tok-dict">'say'</span> <span class="tok-dict">'shout'</span> <span class="tok-dict">'speak'</span>
+    * topic <span class="tok-dict">'to'</span> creature                       -&gt; Answer;
+</code></pre>
+<p><strong>ask</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'ask'</span>
+    * creature <span class="tok-dict">'about'</span> topic                    -&gt; Ask
+    * creature <span class="tok-dict">'for'</span> noun                       -&gt; AskFor
+    * creature <span class="tok-dict">'to'</span> topic                       -&gt; AskTo
+    * <span class="tok-dict">'that'</span> creature topic                     -&gt; AskTo;
+</code></pre>
+<p><strong>attack</strong> (synonyms: break, crack, destroy, fight, hit, kill, murder, punch,
+smash, thump, torture, wreck):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'attack'</span> <span class="tok-dict">'break'</span> <span class="tok-dict">'crack'</span> <span class="tok-dict">'destroy'</span>
+     <span class="tok-dict">'fight'</span> <span class="tok-dict">'hit'</span> <span class="tok-dict">'kill'</span> <span class="tok-dict">'murder'</span> <span class="tok-dict">'punch'</span>
+     <span class="tok-dict">'smash'</span> <span class="tok-dict">'thump'</span> <span class="tok-dict">'torture'</span> <span class="tok-dict">'wreck'</span>
+    * noun                                      -&gt; Attack;
+</code></pre>
+<p><strong>blow</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'blow'</span>
+    * held                                      -&gt; Blow;
+</code></pre>
+<p><strong>bother</strong> (synonyms: curses, darn, drat):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'bother'</span> <span class="tok-dict">'curses'</span> <span class="tok-dict">'darn'</span> <span class="tok-dict">'drat'</span>
+    *                                           -&gt; Mild
+    * topic                                     -&gt; Mild;
+</code></pre>
+<p><strong>burn</strong> (synonyms: light):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'burn'</span> <span class="tok-dict">'light'</span>
+    * noun                                      -&gt; Burn
+    * noun <span class="tok-dict">'with'</span> held                          -&gt; Burn;
+</code></pre>
+<p><strong>buy</strong> (synonyms: purchase):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'buy'</span> <span class="tok-dict">'purchase'</span>
+    * noun                                      -&gt; Buy;
+</code></pre>
+<p><strong>carry</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'carry'</span>
+    * multi                                     -&gt; Take
+    * multiinside <span class="tok-dict">'from'</span>/<span class="tok-dict">'off'</span> noun             -&gt; Remove
+    * <span class="tok-dict">'inventory'</span>                               -&gt; Inv;
+</code></pre>
+<p><strong>climb</strong> (synonyms: scale):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'climb'</span> <span class="tok-dict">'scale'</span>
+    * noun                                      -&gt; Climb
+    * <span class="tok-dict">'up'</span>/<span class="tok-dict">'over'</span> noun                          -&gt; Climb;
+</code></pre>
+<p><strong>close</strong> (synonyms: cover, shut):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'close'</span> <span class="tok-dict">'cover'</span> <span class="tok-dict">'shut'</span>
+    * noun                                      -&gt; Close
+    * <span class="tok-dict">'up'</span> noun                                 -&gt; Close
+    * <span class="tok-dict">'off'</span> noun                                -&gt; SwitchOff;
+</code></pre>
+<p><strong>consult</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'consult'</span>
+    * noun <span class="tok-dict">'about'</span> topic                        -&gt; Consult
+    * noun <span class="tok-dict">'on'</span> topic                           -&gt; Consult;
+</code></pre>
+<p><strong>cut</strong> (synonyms: chop, prune, slice):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'cut'</span> <span class="tok-dict">'chop'</span> <span class="tok-dict">'prune'</span> <span class="tok-dict">'slice'</span>
+    * noun                                      -&gt; Cut;
+</code></pre>
+<p><strong>dig</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'dig'</span>
+    * noun                                      -&gt; Dig
+    * noun <span class="tok-dict">'with'</span> held                          -&gt; Dig
+    * <span class="tok-dict">'in'</span> noun                                 -&gt; Dig
+    * <span class="tok-dict">'in'</span> noun <span class="tok-dict">'with'</span> held                     -&gt; Dig;
+</code></pre>
+<p><strong>disrobe</strong> (synonyms: doff, shed):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'disrobe'</span> <span class="tok-dict">'doff'</span> <span class="tok-dict">'shed'</span>
+    * multi                                     -&gt; Disrobe;
+</code></pre>
+<p><strong>drink</strong> (synonyms: sip, swallow):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'drink'</span> <span class="tok-dict">'sip'</span> <span class="tok-dict">'swallow'</span>
+    * noun                                      -&gt; Drink;
+</code></pre>
+<p><strong>drop</strong> (synonyms: discard):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'drop'</span> <span class="tok-dict">'discard'</span>
+    * multiheld                                 -&gt; Drop
+    * multiexcept <span class="tok-dict">'in'</span>/<span class="tok-dict">'into'</span>/<span class="tok-dict">'down'</span> noun       -&gt; Insert
+    * multiexcept <span class="tok-dict">'on'</span>/<span class="tok-dict">'onto'</span> noun              -&gt; PutOn;
+</code></pre>
+<p><strong>eat</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'eat'</span>
+    * held                                      -&gt; Eat;
+</code></pre>
+<p><strong>empty</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'empty'</span>
+    * noun                                      -&gt; Empty
+    * <span class="tok-dict">'out'</span> noun                                -&gt; Empty
+    * noun <span class="tok-dict">'out'</span>                                -&gt; Empty
+    * noun <span class="tok-dict">'to'</span>/<span class="tok-dict">'into'</span>/<span class="tok-dict">'on'</span>/<span class="tok-dict">'onto'</span> noun         -&gt; EmptyT;
+</code></pre>
+<p><strong>enter</strong> (synonyms: cross):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'enter'</span> <span class="tok-dict">'cross'</span>
+    *                                           -&gt; GoIn
+    * noun                                      -&gt; Enter;
+</code></pre>
+<p><strong>examine</strong> (synonyms: x, check, describe, watch):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'examine'</span> <span class="tok-dict">'x//'</span> <span class="tok-dict">'check'</span> <span class="tok-dict">'describe'</span> <span class="tok-dict">'watch'</span>
+    * noun                                      -&gt; Examine;
+</code></pre>
+<p><strong>exit</strong> (synonyms: out, outside):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'exit'</span> <span class="tok-dict">'out'</span> <span class="tok-dict">'outside'</span>
+    *                                           -&gt; Exit
+    * noun                                      -&gt; Exit;
+</code></pre>
+<p><strong>fill</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'fill'</span>
+    * noun                                      -&gt; Fill
+    * noun <span class="tok-dict">'from'</span> noun                          -&gt; Fill;
+</code></pre>
+<p><strong>get</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'get'</span>
+    * <span class="tok-dict">'out'</span>/<span class="tok-dict">'off'</span>/<span class="tok-dict">'up'</span> <span class="tok-dict">'of'</span>/<span class="tok-dict">'from'</span> noun         -&gt; Exit
+    * multi                                     -&gt; Take
+    * <span class="tok-dict">'in'</span>/<span class="tok-dict">'into'</span>/<span class="tok-dict">'on'</span>/<span class="tok-dict">'onto'</span> noun              -&gt; Enter
+    * <span class="tok-dict">'off'</span> noun                                -&gt; GetOff
+    * multiinside <span class="tok-dict">'from'</span>/<span class="tok-dict">'off'</span> noun             -&gt; Remove;
+</code></pre>
+<p><strong>give</strong> (synonyms: feed, offer, pay) - the first grammar line uses <code>reverse</code> to
+swap the noun and second so that <code>GIVE TROLL SWORD</code> is parsed as giving the
+sword to the troll:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'give'</span> <span class="tok-dict">'feed'</span> <span class="tok-dict">'offer'</span> <span class="tok-dict">'pay'</span>
+    * creature held                             -&gt; Give reverse
+    * held <span class="tok-dict">'to'</span> creature                        -&gt; Give
+    * <span class="tok-dict">'over'</span> held <span class="tok-dict">'to'</span> creature                 -&gt; Give;
+</code></pre>
+<p><strong>go</strong> (synonyms: run, walk) - uses <code>noun=ADirection</code> filter to distinguish
+compass directions from enterable objects:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'go'</span> <span class="tok-dict">'run'</span> <span class="tok-dict">'walk'</span>
+    *                                           -&gt; VagueGo
+    * noun=ADirection                           -&gt; Go
+    * noun                                      -&gt; Enter
+    * <span class="tok-dict">'out'</span>/<span class="tok-dict">'outside'</span>                           -&gt; Exit
+    * <span class="tok-dict">'in'</span>/<span class="tok-dict">'inside'</span>                             -&gt; GoIn
+    * <span class="tok-dict">'into'</span>/<span class="tok-dict">'in'</span>/<span class="tok-dict">'inside'</span>/<span class="tok-dict">'through'</span> noun       -&gt; Enter;
+</code></pre>
+<p><strong>hold</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'hold'</span>
+    * multi                                     -&gt; Take
+    * multiinside <span class="tok-dict">'from'</span>/<span class="tok-dict">'off'</span> noun             -&gt; Remove
+    * <span class="tok-dict">'inventory'</span>                               -&gt; Inv;
+</code></pre>
+<p><strong>in</strong> (synonyms: inside):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'in'</span> <span class="tok-dict">'inside'</span>
+    *                                           -&gt; GoIn;
+</code></pre>
+<p><strong>insert</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'insert'</span>
+    * multiexcept <span class="tok-dict">'in'</span>/<span class="tok-dict">'into'</span> noun              -&gt; Insert;
+</code></pre>
+<p><strong>inventory</strong> (synonyms: inv, i):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'inventory'</span> <span class="tok-dict">'inv'</span> <span class="tok-dict">'i//'</span>
+    *                                           -&gt; Inv
+    * <span class="tok-dict">'tall'</span>                                    -&gt; InvTall
+    * <span class="tok-dict">'wide'</span>                                    -&gt; InvWide;
+</code></pre>
+<p><strong>jump</strong> (synonyms: hop, skip):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'jump'</span> <span class="tok-dict">'hop'</span> <span class="tok-dict">'skip'</span>
+    *                                           -&gt; Jump
+    * <span class="tok-dict">'in'</span> noun                                 -&gt; JumpIn
+    * <span class="tok-dict">'into'</span> noun                               -&gt; JumpIn
+    * <span class="tok-dict">'on'</span> noun                                 -&gt; JumpOn
+    * <span class="tok-dict">'upon'</span> noun                               -&gt; JumpOn
+    * <span class="tok-dict">'over'</span> noun                               -&gt; JumpOver;
+</code></pre>
+<p><strong>kiss</strong> (synonyms: embrace, hug):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'kiss'</span> <span class="tok-dict">'embrace'</span> <span class="tok-dict">'hug'</span>
+    * creature                                  -&gt; Kiss;
+</code></pre>
+<p><strong>leave</strong> - uses <code>noun=ADirection</code> filter:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'leave'</span>
+    *                                           -&gt; VagueGo
+    * noun=ADirection                           -&gt; Go
+    * noun                                      -&gt; Exit
+    * <span class="tok-dict">'into'</span>/<span class="tok-dict">'in'</span>/<span class="tok-dict">'inside'</span>/<span class="tok-dict">'through'</span> noun       -&gt; Enter;
+</code></pre>
+<p><strong>listen</strong> (synonyms: hear):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'listen'</span> <span class="tok-dict">'hear'</span>
+    *                                           -&gt; Listen
+    * noun                                      -&gt; Listen
+    * <span class="tok-dict">'to'</span> noun                                 -&gt; Listen;
+</code></pre>
+<p><strong>lock</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'lock'</span>
+    * noun <span class="tok-dict">'with'</span> held                          -&gt; Lock;
+</code></pre>
+<p><strong>look</strong> (synonyms: l) - uses <code>noun=ADirection</code> filter for directional
+examining:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'look'</span> <span class="tok-dict">'l//'</span>
+    *                                           -&gt; Look
+    * <span class="tok-dict">'at'</span> noun                                 -&gt; Examine
+    * <span class="tok-dict">'inside'</span>/<span class="tok-dict">'in'</span>/<span class="tok-dict">'into'</span>/<span class="tok-dict">'through'</span>/<span class="tok-dict">'on'</span> noun  -&gt; Search
+    * <span class="tok-dict">'under'</span> noun                              -&gt; LookUnder
+    * <span class="tok-dict">'up'</span> topic <span class="tok-dict">'in'</span> noun                      -&gt; Consult
+    * noun=ADirection                           -&gt; Examine
+    * <span class="tok-dict">'to'</span> noun=ADirection                      -&gt; Examine;
+</code></pre>
+<p><strong>no</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'no'</span>
+    *                                           -&gt; No;
+</code></pre>
+<p><strong>open</strong> (synonyms: uncover, undo, unwrap):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'open'</span> <span class="tok-dict">'uncover'</span> <span class="tok-dict">'undo'</span> <span class="tok-dict">'unwrap'</span>
+    * noun                                      -&gt; Open
+    * noun <span class="tok-dict">'with'</span> held                          -&gt; Unlock;
+</code></pre>
+<p><strong>peel</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'peel'</span>
+    * noun                                      -&gt; Take
+    * <span class="tok-dict">'off'</span> noun                                -&gt; Take;
+</code></pre>
+<p><strong>pick</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'pick'</span>
+    * <span class="tok-dict">'up'</span> multi                                -&gt; Take
+    * multi <span class="tok-dict">'up'</span>                                -&gt; Take;
+</code></pre>
+<p><strong>pray</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'pray'</span>
+    *                                           -&gt; Pray;
+</code></pre>
+<p><strong>pry</strong> (synonyms: prise, prize, lever, jemmy, force):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'pry'</span> <span class="tok-dict">'prise'</span> <span class="tok-dict">'prize'</span> <span class="tok-dict">'lever'</span> <span class="tok-dict">'jemmy'</span> <span class="tok-dict">'force'</span>
+    * noun <span class="tok-dict">'with'</span> held                          -&gt; Unlock
+    * <span class="tok-dict">'apart'</span>/<span class="tok-dict">'open'</span> noun <span class="tok-dict">'with'</span> held           -&gt; Unlock
+    * noun <span class="tok-dict">'apart'</span>/<span class="tok-dict">'open'</span> <span class="tok-dict">'with'</span> held           -&gt; Unlock;
+</code></pre>
+<p><strong>pull</strong> (synonyms: drag):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'pull'</span> <span class="tok-dict">'drag'</span>
+    * noun                                      -&gt; Pull;
+</code></pre>
+<p><strong>push</strong> (synonyms: clear, move, press, shift):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'push'</span> <span class="tok-dict">'clear'</span> <span class="tok-dict">'move'</span> <span class="tok-dict">'press'</span> <span class="tok-dict">'shift'</span>
+    * noun                                      -&gt; Push
+    * noun noun                                 -&gt; PushDir
+    * noun <span class="tok-dict">'to'</span> noun                            -&gt; Transfer;
+</code></pre>
+<p><strong>put</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'put'</span>
+    * multiexcept <span class="tok-dict">'in'</span>/<span class="tok-dict">'inside'</span>/<span class="tok-dict">'into'</span> noun     -&gt; Insert
+    * multiexcept <span class="tok-dict">'on'</span>/<span class="tok-dict">'onto'</span> noun              -&gt; PutOn
+    * <span class="tok-dict">'on'</span> multiheld                            -&gt; Wear
+    * <span class="tok-dict">'down'</span> multiheld                          -&gt; Drop
+    * multiheld <span class="tok-dict">'down'</span>                          -&gt; Drop;
+</code></pre>
+<p><strong>read</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'read'</span>
+    * noun                                      -&gt; Examine
+    * <span class="tok-dict">'about'</span> topic <span class="tok-dict">'in'</span> noun                   -&gt; Consult
+    * topic <span class="tok-dict">'in'</span> noun                           -&gt; Consult;
+</code></pre>
+<p><strong>remove</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'remove'</span>
+    * worn                                      -&gt; Disrobe
+    * multi                                     -&gt; Remove
+    * multiinside <span class="tok-dict">'from'</span> noun                   -&gt; Remove;
+</code></pre>
+<p><strong>rub</strong> (synonyms: clean, dust, polish, scrub, shine, sweep, wipe):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'rub'</span> <span class="tok-dict">'clean'</span> <span class="tok-dict">'dust'</span> <span class="tok-dict">'polish'</span> <span class="tok-dict">'scrub'</span>
+     <span class="tok-dict">'shine'</span> <span class="tok-dict">'sweep'</span> <span class="tok-dict">'wipe'</span>
+    * noun                                      -&gt; Rub;
+</code></pre>
+<p><strong>search</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'search'</span>
+    * noun                                      -&gt; Search;
+</code></pre>
+<p><strong>set</strong> (synonyms: adjust):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'set'</span> <span class="tok-dict">'adjust'</span>
+    * noun                                      -&gt; Set
+    * noun <span class="tok-dict">'to'</span> special                         -&gt; SetTo;
+</code></pre>
+<p><strong>shit</strong> (synonyms: damn, fuck, sod):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'shit'</span> <span class="tok-dict">'damn'</span> <span class="tok-dict">'fuck'</span> <span class="tok-dict">'sod'</span>
+    *                                           -&gt; Strong
+    * topic                                     -&gt; Strong;
+</code></pre>
+<p><strong>show</strong> (synonyms: display, present) - the first grammar line uses <code>reverse</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'show'</span> <span class="tok-dict">'display'</span> <span class="tok-dict">'present'</span>
+    * creature held                             -&gt; Show reverse
+    * held <span class="tok-dict">'to'</span> creature                        -&gt; Show;
+</code></pre>
+<p><strong>sing</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'sing'</span>
+    *                                           -&gt; Sing;
+</code></pre>
+<p><strong>sit</strong> (synonyms: lie):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'sit'</span> <span class="tok-dict">'lie'</span>
+    * <span class="tok-dict">'on'</span> <span class="tok-dict">'top'</span> <span class="tok-dict">'of'</span> noun                      -&gt; Enter
+    * <span class="tok-dict">'on'</span>/<span class="tok-dict">'in'</span>/<span class="tok-dict">'inside'</span> noun                   -&gt; Enter;
+</code></pre>
+<p><strong>sleep</strong> (synonyms: nap):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'sleep'</span> <span class="tok-dict">'nap'</span>
+    *                                           -&gt; Sleep;
+</code></pre>
+<p><strong>smell</strong> (synonyms: sniff):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'smell'</span> <span class="tok-dict">'sniff'</span>
+    *                                           -&gt; Smell
+    * noun                                      -&gt; Smell;
+</code></pre>
+<p><strong>sorry</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'sorry'</span>
+    *                                           -&gt; Sorry;
+</code></pre>
+<p><strong>squeeze</strong> (synonyms: squash):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'squeeze'</span> <span class="tok-dict">'squash'</span>
+    * noun                                      -&gt; Squeeze;
+</code></pre>
+<p><strong>stand</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'stand'</span>
+    *                                           -&gt; Exit
+    * <span class="tok-dict">'up'</span>                                      -&gt; Exit
+    * <span class="tok-dict">'on'</span> noun                                 -&gt; Enter;
+</code></pre>
+<p><strong>swim</strong> (synonyms: dive):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'swim'</span> <span class="tok-dict">'dive'</span>
+    *                                           -&gt; Swim;
+</code></pre>
+<p><strong>swing</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'swing'</span>
+    * noun                                      -&gt; Swing
+    * <span class="tok-dict">'on'</span> noun                                 -&gt; Swing;
+</code></pre>
+<p><strong>switch</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'switch'</span>
+    * noun                                      -&gt; SwitchOn
+    * noun <span class="tok-dict">'on'</span>                                 -&gt; SwitchOn
+    * noun <span class="tok-dict">'off'</span>                                -&gt; SwitchOff
+    * <span class="tok-dict">'on'</span> noun                                 -&gt; SwitchOn
+    * <span class="tok-dict">'off'</span> noun                                -&gt; SwitchOff;
+</code></pre>
+<p><strong>take</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'take'</span>
+    * multi                                     -&gt; Take
+    * <span class="tok-dict">'off'</span> multiheld                           -&gt; Disrobe
+    * multiinside <span class="tok-dict">'from'</span>/<span class="tok-dict">'off'</span> noun             -&gt; Remove
+    * <span class="tok-dict">'inventory'</span>                               -&gt; Inv;
+</code></pre>
+<p><strong>taste</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'taste'</span>
+    * noun                                      -&gt; Taste;
+</code></pre>
+<p><strong>tell</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'tell'</span>
+    * creature <span class="tok-dict">'about'</span> topic                    -&gt; Tell
+    * creature <span class="tok-dict">'to'</span> topic                       -&gt; AskTo;
+</code></pre>
+<p><strong>think</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'think'</span>
+    *                                           -&gt; Think;
+</code></pre>
+<p><strong>throw</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'throw'</span>
+    * noun                                      -&gt; ThrowAt
+    * held <span class="tok-dict">'at'</span>/<span class="tok-dict">'against'</span>/<span class="tok-dict">'on'</span>/<span class="tok-dict">'onto'</span> noun      -&gt; ThrowAt;
+</code></pre>
+<p><strong>tie</strong> (synonyms: attach, connect, fasten, fix):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'tie'</span> <span class="tok-dict">'attach'</span> <span class="tok-dict">'connect'</span> <span class="tok-dict">'fasten'</span> <span class="tok-dict">'fix'</span>
+    * noun                                      -&gt; Tie
+    * noun <span class="tok-dict">'to'</span> noun                            -&gt; Tie;
+</code></pre>
+<p><strong>touch</strong> (synonyms: feel, fondle, grope):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'touch'</span> <span class="tok-dict">'feel'</span> <span class="tok-dict">'fondle'</span> <span class="tok-dict">'grope'</span>
+    * noun                                      -&gt; Touch;
+</code></pre>
+<p><strong>transfer</strong> - uses <code>noun=NotPlayer</code> and <code>noun=IsPlayer</code> filter routines to
+distinguish between transferring to an NPC and taking for yourself:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'transfer'</span>
+    * noun <span class="tok-dict">'to'</span> noun=NotPlayer                  -&gt; Transfer
+    * noun <span class="tok-dict">'to'</span> noun=IsPlayer                  -&gt; Take;
+</code></pre>
+<p><strong>turn</strong> (synonyms: rotate, screw, twist, unscrew):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'turn'</span> <span class="tok-dict">'rotate'</span> <span class="tok-dict">'screw'</span> <span class="tok-dict">'twist'</span> <span class="tok-dict">'unscrew'</span>
+    * noun                                      -&gt; Turn
+    * noun <span class="tok-dict">'on'</span>                                 -&gt; SwitchOn
+    * noun <span class="tok-dict">'off'</span>                                -&gt; SwitchOff
+    * <span class="tok-dict">'on'</span> noun                                 -&gt; SwitchOn
+    * <span class="tok-dict">'off'</span> noun                                -&gt; SwitchOff;
+</code></pre>
+<p><strong>unlock</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'unlock'</span>
+    * noun <span class="tok-dict">'with'</span> held                          -&gt; Unlock;
+</code></pre>
+<p><strong>wait</strong> (synonyms: z):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'wait'</span> <span class="tok-dict">'z//'</span>
+    *                                           -&gt; Wait;
+</code></pre>
+<p><strong>wake</strong> (synonyms: awake, awaken):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'wake'</span> <span class="tok-dict">'awake'</span> <span class="tok-dict">'awaken'</span>
+    *                                           -&gt; Wake
+    * <span class="tok-dict">'up'</span>                                      -&gt; Wake
+    * creature                                  -&gt; WakeOther
+    * creature <span class="tok-dict">'up'</span>                             -&gt; WakeOther
+    * <span class="tok-dict">'up'</span> creature                             -&gt; WakeOther;
+</code></pre>
+<p><strong>wave</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'wave'</span>
+    *                                           -&gt; WaveHands
+    * noun                                      -&gt; Wave
+    * noun <span class="tok-dict">'at'</span> noun                            -&gt; Wave
+    * <span class="tok-dict">'at'</span> noun                                 -&gt; WaveHands;
+</code></pre>
+<p><strong>wear</strong> (synonyms: don):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'wear'</span> <span class="tok-dict">'don'</span>
+    * multiheld                                 -&gt; Wear;
+</code></pre>
+<p><strong>yes</strong> (synonyms: y):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'yes'</span> <span class="tok-dict">'y//'</span>
+    *                                           -&gt; Yes;
+</code></pre>
+<h2 id="sec-A-5">§A.5 Complete Action Index<a class="heading-anchor" href="#sec-A-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following table lists every action that appears as a target (<code>-&gt; Action</code>) in
+<code>grammar.h</code>, sorted alphabetically. The <strong>Meta?</strong> column indicates whether the
+action is a meta-action (game control, not an in-world action). The <strong>Sub
+Routine</strong> column gives the name of the routine the library calls to handle the
+action. The <strong>Source</strong> column indicates which library file defines the sub
+routine.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Meta?</th>
+<th>Verb(s)</th>
+<th>Sub Routine</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ActionsOff</code></td>
+<td>Yes</td>
+<td>actions</td>
+<td><code>ActionsOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>ActionsOn</code></td>
+<td>Yes</td>
+<td>actions</td>
+<td><code>ActionsOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Answer</code></td>
+<td>No</td>
+<td>answer, say, shout, speak</td>
+<td><code>AnswerSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Ask</code></td>
+<td>No</td>
+<td>ask</td>
+<td><code>AskSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>AskFor</code></td>
+<td>No</td>
+<td>ask</td>
+<td><code>AskForSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>AskTo</code></td>
+<td>No</td>
+<td>ask, tell</td>
+<td><code>AskToSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Attack</code></td>
+<td>No</td>
+<td>attack, break, crack, destroy, fight, hit, kill, murder, punch, smash, thump, torture, wreck</td>
+<td><code>AttackSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Blow</code></td>
+<td>No</td>
+<td>blow</td>
+<td><code>BlowSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Burn</code></td>
+<td>No</td>
+<td>burn, light</td>
+<td><code>BurnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Buy</code></td>
+<td>No</td>
+<td>buy, purchase</td>
+<td><code>BuySub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>ChangesOff</code></td>
+<td>Yes</td>
+<td>changes</td>
+<td><code>ChangesOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>ChangesOn</code></td>
+<td>Yes</td>
+<td>changes</td>
+<td><code>ChangesOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Climb</code></td>
+<td>No</td>
+<td>climb, scale</td>
+<td><code>ClimbSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Close</code></td>
+<td>No</td>
+<td>close, cover, shut</td>
+<td><code>CloseSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>CommandsOff</code></td>
+<td>Yes</td>
+<td>recording</td>
+<td><code>CommandsOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>CommandsOn</code></td>
+<td>Yes</td>
+<td>recording</td>
+<td><code>CommandsOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>CommandsRead</code></td>
+<td>Yes</td>
+<td>replay</td>
+<td><code>CommandsReadSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Consult</code></td>
+<td>No</td>
+<td>consult, look, l//, read</td>
+<td><code>ConsultSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Cut</code></td>
+<td>No</td>
+<td>cut, chop, prune, slice</td>
+<td><code>CutSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Dig</code></td>
+<td>No</td>
+<td>dig</td>
+<td><code>DigSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Disrobe</code></td>
+<td>No</td>
+<td>disrobe, doff, shed, remove, take</td>
+<td><code>DisrobeSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Drink</code></td>
+<td>No</td>
+<td>drink, sip, swallow</td>
+<td><code>DrinkSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Drop</code></td>
+<td>No</td>
+<td>drop, discard, put</td>
+<td><code>DropSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Eat</code></td>
+<td>No</td>
+<td>eat</td>
+<td><code>EatSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Empty</code></td>
+<td>No</td>
+<td>empty</td>
+<td><code>EmptySub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>EmptyT</code></td>
+<td>No</td>
+<td>empty</td>
+<td><code>EmptyTSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>No</td>
+<td>enter, cross, get, go, run, walk, leave, sit, lie, stand</td>
+<td><code>EnterSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Examine</code></td>
+<td>No</td>
+<td>examine, x//, check, describe, watch, look, l//, read</td>
+<td><code>ExamineSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Exit</code></td>
+<td>No</td>
+<td>exit, out, outside, get, go, run, walk, leave, stand</td>
+<td><code>ExitSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Fill</code></td>
+<td>No</td>
+<td>fill</td>
+<td><code>FillSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>FullScore</code></td>
+<td>Yes</td>
+<td>fullscore, full</td>
+<td><code>FullScoreSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>GetOff</code></td>
+<td>No</td>
+<td>get</td>
+<td><code>GetOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Give</code></td>
+<td>No</td>
+<td>give, feed, offer, pay</td>
+<td><code>GiveSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Glklist</code></td>
+<td>Yes</td>
+<td>glklist</td>
+<td><code>GlkListSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Go</code></td>
+<td>No</td>
+<td>go, run, walk, leave</td>
+<td><code>GoSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>GoIn</code></td>
+<td>No</td>
+<td>enter, cross, go, run, walk, in, inside</td>
+<td><code>GoInSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>GoNear</code></td>
+<td>Yes</td>
+<td>gonear</td>
+<td><code>GoNearSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Goto</code></td>
+<td>Yes</td>
+<td>goto</td>
+<td><code>GotoSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Insert</code></td>
+<td>No</td>
+<td>insert, drop, discard, put</td>
+<td><code>InsertSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Inv</code></td>
+<td>No</td>
+<td>inventory, inv, i//, carry, hold, take</td>
+<td><code>InvSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>InvTall</code></td>
+<td>No</td>
+<td>inventory, inv, i//</td>
+<td><code>InvTallSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>InvWide</code></td>
+<td>No</td>
+<td>inventory, inv, i//</td>
+<td><code>InvWideSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Jump</code></td>
+<td>No</td>
+<td>jump, hop, skip</td>
+<td><code>JumpSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>JumpIn</code></td>
+<td>No</td>
+<td>jump, hop, skip</td>
+<td><code>JumpInSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>JumpOn</code></td>
+<td>No</td>
+<td>jump, hop, skip</td>
+<td><code>JumpOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>JumpOver</code></td>
+<td>No</td>
+<td>jump, hop, skip</td>
+<td><code>JumpOverSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Kiss</code></td>
+<td>No</td>
+<td>kiss, embrace, hug</td>
+<td><code>KissSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Listen</code></td>
+<td>No</td>
+<td>listen, hear</td>
+<td><code>ListenSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>LMode1</code></td>
+<td>Yes</td>
+<td>brief</td>
+<td><code>LMode1Sub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>LMode2</code></td>
+<td>Yes</td>
+<td>verbose, long</td>
+<td><code>LMode2Sub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>LMode3</code></td>
+<td>Yes</td>
+<td>superbrief, short</td>
+<td><code>LMode3Sub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>LModeNormal</code></td>
+<td>Yes</td>
+<td>normal</td>
+<td><code>LModeNormalSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Lock</code></td>
+<td>No</td>
+<td>lock</td>
+<td><code>LockSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Look</code></td>
+<td>No</td>
+<td>look, l//</td>
+<td><code>LookSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>LookUnder</code></td>
+<td>No</td>
+<td>look, l//</td>
+<td><code>LookUnderSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Mild</code></td>
+<td>No</td>
+<td>bother, curses, darn, drat</td>
+<td><code>MildSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>No</code></td>
+<td>No</td>
+<td>no</td>
+<td><code>NoSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>NotifyOff</code></td>
+<td>Yes</td>
+<td>notify</td>
+<td><code>NotifyOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>NotifyOn</code></td>
+<td>Yes</td>
+<td>notify</td>
+<td><code>NotifyOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Objects</code></td>
+<td>Yes</td>
+<td>objects</td>
+<td><code>ObjectsSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>ObjectsTall</code></td>
+<td>Yes</td>
+<td>objects</td>
+<td><code>ObjectsTallSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>ObjectsWide</code></td>
+<td>Yes</td>
+<td>objects</td>
+<td><code>ObjectsWideSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Open</code></td>
+<td>No</td>
+<td>open, uncover, undo, unwrap</td>
+<td><code>OpenSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Places</code></td>
+<td>Yes</td>
+<td>places</td>
+<td><code>PlacesSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>PlacesTall</code></td>
+<td>Yes</td>
+<td>places</td>
+<td><code>PlacesTallSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>PlacesWide</code></td>
+<td>Yes</td>
+<td>places</td>
+<td><code>PlacesWideSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Pray</code></td>
+<td>No</td>
+<td>pray</td>
+<td><code>PraySub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Predictable</code></td>
+<td>Yes</td>
+<td>random</td>
+<td><code>PredictableSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Pronouns</code></td>
+<td>Yes</td>
+<td>pronouns, nouns</td>
+<td><code>PronounsSub</code></td>
+<td><code>parser.h</code></td>
+</tr>
+<tr>
+<td><code>Pull</code></td>
+<td>No</td>
+<td>pull, drag</td>
+<td><code>PullSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Push</code></td>
+<td>No</td>
+<td>push, clear, move, press, shift</td>
+<td><code>PushSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>PushDir</code></td>
+<td>No</td>
+<td>push, clear, move, press, shift</td>
+<td><code>PushDirSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>PutOn</code></td>
+<td>No</td>
+<td>put, drop, discard</td>
+<td><code>PutOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Quit</code></td>
+<td>Yes</td>
+<td>quit, q//, die</td>
+<td><code>QuitSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Remove</code></td>
+<td>No</td>
+<td>remove, carry, get, hold, take</td>
+<td><code>RemoveSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Restart</code></td>
+<td>Yes</td>
+<td>restart</td>
+<td><code>RestartSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Restore</code></td>
+<td>Yes</td>
+<td>restore</td>
+<td><code>RestoreSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>RoutinesOff</code></td>
+<td>Yes</td>
+<td>routines, messages</td>
+<td><code>RoutinesOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>RoutinesOn</code></td>
+<td>Yes</td>
+<td>routines, messages</td>
+<td><code>RoutinesOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>RoutinesVerbose</code></td>
+<td>Yes</td>
+<td>routines, messages</td>
+<td><code>RoutinesVerboseSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Rub</code></td>
+<td>No</td>
+<td>rub, clean, dust, polish, scrub, shine, sweep, wipe</td>
+<td><code>RubSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Save</code></td>
+<td>Yes</td>
+<td>save</td>
+<td><code>SaveSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Scope</code></td>
+<td>Yes</td>
+<td>scope</td>
+<td><code>ScopeSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Score</code></td>
+<td>Yes</td>
+<td>score</td>
+<td><code>ScoreSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>ScriptOff</code></td>
+<td>Yes</td>
+<td>script, transcript, noscript, unscript</td>
+<td><code>ScriptOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>ScriptOn</code></td>
+<td>Yes</td>
+<td>script, transcript</td>
+<td><code>ScriptOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Search</code></td>
+<td>No</td>
+<td>search, look, l//</td>
+<td><code>SearchSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Set</code></td>
+<td>No</td>
+<td>set, adjust</td>
+<td><code>SetSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>SetTo</code></td>
+<td>No</td>
+<td>set, adjust</td>
+<td><code>SetToSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Show</code></td>
+<td>No</td>
+<td>show, display, present</td>
+<td><code>ShowSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>ShowDict</code></td>
+<td>Yes</td>
+<td>showdict, dict</td>
+<td><code>ShowDictSub</code></td>
+<td><code>parser.h</code></td>
+</tr>
+<tr>
+<td><code>ShowObj</code></td>
+<td>Yes</td>
+<td>showobj</td>
+<td><code>ShowObjSub</code></td>
+<td><code>parser.h</code></td>
+</tr>
+<tr>
+<td><code>ShowVerb</code></td>
+<td>Yes</td>
+<td>showverb</td>
+<td><code>ShowVerbSub</code></td>
+<td><code>parser.h</code></td>
+</tr>
+<tr>
+<td><code>Sing</code></td>
+<td>No</td>
+<td>sing</td>
+<td><code>SingSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Sleep</code></td>
+<td>No</td>
+<td>sleep, nap</td>
+<td><code>SleepSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Smell</code></td>
+<td>No</td>
+<td>smell, sniff</td>
+<td><code>SmellSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Sorry</code></td>
+<td>No</td>
+<td>sorry</td>
+<td><code>SorrySub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Squeeze</code></td>
+<td>No</td>
+<td>squeeze, squash</td>
+<td><code>SqueezeSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Strong</code></td>
+<td>No</td>
+<td>shit, damn, fuck, sod</td>
+<td><code>StrongSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Swim</code></td>
+<td>No</td>
+<td>swim, dive</td>
+<td><code>SwimSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Swing</code></td>
+<td>No</td>
+<td>swing</td>
+<td><code>SwingSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>SwitchOff</code></td>
+<td>No</td>
+<td>switch, close, cover, shut, turn, rotate, screw, twist, unscrew</td>
+<td><code>SwitchOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>SwitchOn</code></td>
+<td>No</td>
+<td>switch, turn, rotate, screw, twist, unscrew</td>
+<td><code>SwitchOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Take</code></td>
+<td>No</td>
+<td>take, carry, get, hold, peel, pick, transfer</td>
+<td><code>TakeSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Taste</code></td>
+<td>No</td>
+<td>taste</td>
+<td><code>TasteSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Tell</code></td>
+<td>No</td>
+<td>tell</td>
+<td><code>TellSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Think</code></td>
+<td>No</td>
+<td>think</td>
+<td><code>ThinkSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>ThrowAt</code></td>
+<td>No</td>
+<td>throw</td>
+<td><code>ThrowAtSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Tie</code></td>
+<td>No</td>
+<td>tie, attach, connect, fasten, fix</td>
+<td><code>TieSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>TimersOff</code></td>
+<td>Yes</td>
+<td>timers, daemons</td>
+<td><code>TimersOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>TimersOn</code></td>
+<td>Yes</td>
+<td>timers, daemons</td>
+<td><code>TimersOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Touch</code></td>
+<td>No</td>
+<td>touch, feel, fondle, grope</td>
+<td><code>TouchSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>TraceLevel</code></td>
+<td>Yes</td>
+<td>trace</td>
+<td><code>TraceLevelSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>TraceOff</code></td>
+<td>Yes</td>
+<td>trace</td>
+<td><code>TraceOffSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>TraceOn</code></td>
+<td>Yes</td>
+<td>trace</td>
+<td><code>TraceOnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Transfer</code></td>
+<td>No</td>
+<td>transfer, push, clear, move, press, shift</td>
+<td><code>TransferSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Turn</code></td>
+<td>No</td>
+<td>turn, rotate, screw, twist, unscrew</td>
+<td><code>TurnSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Unlock</code></td>
+<td>No</td>
+<td>unlock, open, uncover, undo, unwrap, pry, prise, prize, lever, jemmy, force</td>
+<td><code>UnlockSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>VagueGo</code></td>
+<td>No</td>
+<td>go, run, walk, leave</td>
+<td><code>VagueGoSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Verify</code></td>
+<td>Yes</td>
+<td>verify</td>
+<td><code>VerifySub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Version</code></td>
+<td>Yes</td>
+<td>version</td>
+<td><code>VersionSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Wait</code></td>
+<td>No</td>
+<td>wait, z//</td>
+<td><code>WaitSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Wake</code></td>
+<td>No</td>
+<td>wake, awake, awaken</td>
+<td><code>WakeSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>WakeOther</code></td>
+<td>No</td>
+<td>wake, awake, awaken</td>
+<td><code>WakeOtherSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Wave</code></td>
+<td>No</td>
+<td>wave</td>
+<td><code>WaveSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>WaveHands</code></td>
+<td>No</td>
+<td>wave</td>
+<td><code>WaveHandsSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Wear</code></td>
+<td>No</td>
+<td>wear, don, put</td>
+<td><code>WearSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>XAbstract</code></td>
+<td>Yes</td>
+<td>abstract</td>
+<td><code>XAbstractSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>XPurloin</code></td>
+<td>Yes</td>
+<td>purloin</td>
+<td><code>XPurloinSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>XTree</code></td>
+<td>Yes</td>
+<td>tree</td>
+<td><code>XTreeSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+<tr>
+<td><code>Yes</code></td>
+<td>No</td>
+<td>yes, y//</td>
+<td><code>YesSub</code></td>
+<td><code>verblib.h</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-A-6">§A.6 Fake Actions<a class="heading-anchor" href="#sec-A-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Fake actions are action constants that have no grammar lines and no <code>Verb</code>
+declarations. The parser and library use them internally to send messages to
+<code>life</code> routines, handle disambiguation, and print library messages. They are
+declared with <code>Fake_Action</code> in <code>parser.h</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Fake Action</th>
+<th>Defined In</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LetGo</code></td>
+<td><code>parser.h</code></td>
+<td>Sent to <code>life</code> when an NPC is asked to release an object</td>
+</tr>
+<tr>
+<td><code>Receive</code></td>
+<td><code>parser.h</code></td>
+<td>Sent to <code>life</code> when an object is given or shown to an NPC</td>
+</tr>
+<tr>
+<td><code>ThrownAt</code></td>
+<td><code>parser.h</code></td>
+<td>Sent to <code>life</code> when an object is thrown at an NPC</td>
+</tr>
+<tr>
+<td><code>Order</code></td>
+<td><code>parser.h</code></td>
+<td>Sent to <code>life</code> when the player issues a command to an NPC</td>
+</tr>
+<tr>
+<td><code>TheSame</code></td>
+<td><code>parser.h</code></td>
+<td>Used by the parser's disambiguation to test whether two objects are identical</td>
+</tr>
+<tr>
+<td><code>PluralFound</code></td>
+<td><code>parser.h</code></td>
+<td>Used internally by the parser when a plural word matches multiple objects</td>
+</tr>
+<tr>
+<td><code>ListMiscellany</code></td>
+<td><code>parser.h</code></td>
+<td>Used by <code>WriteListFrom</code> for list-printing messages</td>
+</tr>
+<tr>
+<td><code>Miscellany</code></td>
+<td><code>parser.h</code></td>
+<td>Used for general parser and library messages</td>
+</tr>
+<tr>
+<td><code>RunTimeError</code></td>
+<td><code>parser.h</code></td>
+<td>Used to print runtime error messages</td>
+</tr>
+<tr>
+<td><code>Prompt</code></td>
+<td><code>parser.h</code></td>
+<td>Used to print the command prompt</td>
+</tr>
+<tr>
+<td><code>NotUnderstood</code></td>
+<td><code>parser.h</code></td>
+<td>Generated when the parser cannot match input to any grammar</td>
+</tr>
+<tr>
+<td><code>Going</code></td>
+<td><code>parser.h</code></td>
+<td>Used in <code>before</code>/<code>after</code> rules during movement to provide direction information</td>
+</tr>
+<tr>
+<td><code>Places</code></td>
+<td><code>parser.h</code></td>
+<td>Defined as fake action only when <code>NO_PLACES</code> is defined</td>
+</tr>
+<tr>
+<td><code>Objects</code></td>
+<td><code>parser.h</code></td>
+<td>Defined as fake action only when <code>NO_PLACES</code> is defined</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> <code>Places</code> and <code>Objects</code> are conditionally fake. When <code>NO_PLACES</code> is
+<em>not</em> defined (the default), they are real actions with grammar lines and sub
+routines (see <a href="#sec-A-3-6" class="xref">§A.3.6</a>). When <code>NO_PLACES</code> <em>is</em> defined, they become fake actions
+so that <code>L__M</code> messages referencing them still compile without errors.</p>
+</blockquote>
+<h2 id="sec-A-7">§A.7 Library Stubs and Defaults<a class="heading-anchor" href="#sec-A-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>At the end of <code>grammar.h</code>, the library provides stub implementations for entry
+point routines and default values for constants. The <code>Stub</code> directive creates an
+empty routine (one that returns false) if the game has not already defined one.
+The <code>Default</code> directive creates a constant with the given value if the game has
+not already defined it.</p>
+<p><strong>Default constants:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Default</span> Story          <span class="tok-num">0</span>;
+<span class="tok-directive">Default</span> Headline       <span class="tok-num">0</span>;
+<span class="tok-directive">Default</span> d_obj          NULL;
+<span class="tok-directive">Default</span> u_obj          NULL;
+</code></pre>
+<p><code>Story</code> and <code>Headline</code> default to zero (which suppresses printing). <code>d_obj</code> and
+<code>u_obj</code> are the objects representing the &quot;down&quot; and &quot;up&quot; directions; they
+default to <code>NULL</code> because not all games define them.</p>
+<p><strong>Stub routines (always available):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Parameters</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AfterLife</code></td>
+<td>0</td>
+<td>Called after the player dies, before the end-game menu</td>
+</tr>
+<tr>
+<td><code>AfterPrompt</code></td>
+<td>0</td>
+<td>Called after the command prompt is printed</td>
+</tr>
+<tr>
+<td><code>Amusing</code></td>
+<td>0</td>
+<td>Called when the player wins and selects &quot;amusing&quot; from the menu</td>
+</tr>
+<tr>
+<td><code>BeforeParsing</code></td>
+<td>0</td>
+<td>Called before the parser processes each command</td>
+</tr>
+<tr>
+<td><code>ChooseObjects</code></td>
+<td>2</td>
+<td>Called to disambiguate or rank objects during parsing</td>
+</tr>
+<tr>
+<td><code>DarkToDark</code></td>
+<td>0</td>
+<td>Called when the player moves from one dark room to another</td>
+</tr>
+<tr>
+<td><code>DeathMessage</code></td>
+<td>0</td>
+<td>Called to print a custom death message</td>
+</tr>
+<tr>
+<td><code>Epilogue</code></td>
+<td>0</td>
+<td>Called after the game ends, before the final prompt</td>
+</tr>
+<tr>
+<td><code>GamePostRoutine</code></td>
+<td>0</td>
+<td>Called after each action's <code>after</code> processing</td>
+</tr>
+<tr>
+<td><code>GamePreRoutine</code></td>
+<td>0</td>
+<td>Called before each action's <code>before</code> processing</td>
+</tr>
+<tr>
+<td><code>InScope</code></td>
+<td>1</td>
+<td>Called to add extra objects to scope for a given actor</td>
+</tr>
+<tr>
+<td><code>LookRoutine</code></td>
+<td>0</td>
+<td>Called at the end of every <code>Look</code> action</td>
+</tr>
+<tr>
+<td><code>NewRoom</code></td>
+<td>0</td>
+<td>Called when the player enters a new room</td>
+</tr>
+<tr>
+<td><code>ObjectDoesNotFit</code></td>
+<td>2</td>
+<td>Called when an object is too large for a container</td>
+</tr>
+<tr>
+<td><code>ParseNumber</code></td>
+<td>2</td>
+<td>Called to parse non-standard number formats</td>
+</tr>
+<tr>
+<td><code>ParserError</code></td>
+<td>1</td>
+<td>Called when the parser encounters an error</td>
+</tr>
+<tr>
+<td><code>PrintTaskName</code></td>
+<td>1</td>
+<td>Called to print the name of a scored task</td>
+</tr>
+<tr>
+<td><code>PrintVerb</code></td>
+<td>1</td>
+<td>Called to print an unrecognized verb for disambiguation</td>
+</tr>
+<tr>
+<td><code>TimePasses</code></td>
+<td>0</td>
+<td>Called at the end of each turn</td>
+</tr>
+<tr>
+<td><code>UnknownVerb</code></td>
+<td>1</td>
+<td>Called when the parser encounters an unrecognized verb</td>
+</tr>
+<tr>
+<td><code>AfterSave</code></td>
+<td>1</td>
+<td>Called after a save operation (parameter: success flag)</td>
+</tr>
+<tr>
+<td><code>AfterRestore</code></td>
+<td>1</td>
+<td>Called after a restore operation (parameter: success flag)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stub routines (Glulx only)</strong> [Glulx only]:</p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Parameters</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HandleGlkEvent</code></td>
+<td>2</td>
+<td>Called to handle Glk events in the main event loop</td>
+</tr>
+<tr>
+<td><code>IdentifyGlkObject</code></td>
+<td>4</td>
+<td>Called during startup to identify Glk objects (windows, streams, etc.)</td>
+</tr>
+<tr>
+<td><code>InitGlkWindow</code></td>
+<td>1</td>
+<td>Called during startup to initialize Glk windows</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Non-trivial defaults:</strong></p>
+<p><code>PrintRank</code> and <code>ParseNoun</code> use <code>#Ifndef</code> instead of <code>Stub</code> because they have
+non-trivial default implementations:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifndef</span> PrintRank;
+[ PrintRank; <span class="tok-str">"."</span>; ];
+<span class="tok-meta">#Endif</span>;
+
+<span class="tok-meta">#Ifndef</span> ParseNoun;
+[ ParseNoun obj; obj = obj; <span class="tok-keyword">return</span> -<span class="tok-num">1</span>; ];
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p><code>PrintRank</code> prints a period by default (appended after the score rank text).
+<code>ParseNoun</code> returns -1 by default, indicating that the parser should use its
+standard name-matching algorithm rather than a custom one. The <code>obj = obj</code>
+assignment suppresses the compiler warning about an unused parameter.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch34.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 34: Debugging and Testing</span></a><a class="pn pn-next" href="appendix-b.html"><span class="pn-dir">Next</span><span class="pn-title">Appendix B: Attribute and Property Reference</span></a></nav>
+</main>
+</div>
+</body>
+</html>

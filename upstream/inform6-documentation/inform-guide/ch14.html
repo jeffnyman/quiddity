@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch14">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14: Error Messages and Diagnostics - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html" class="active" aria-current="page">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-14">Chapter 14: Error Messages and Diagnostics</h1>
+<p>The compiler provides a rich set of diagnostic messages to help programmers
+identify and fix problems in their source code. This chapter catalogs the three
+categories of compile-time diagnostic messages - fatal errors, errors, and
+warnings - and summarizes the runtime and debugging facilities that <a href="ch34.html#sec-34" class="xref">§34</a>
+(Debugging and Testing) covers in full.</p>
+<h2 id="sec-14-1">14.1 Overview<a class="heading-anchor" href="#sec-14-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler reports three categories of diagnostic messages during compilation:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Severity</th>
+<th>Compilation continues?</th>
+<th>Output produced?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fatal error</td>
+<td>Highest</td>
+<td>No - immediate halt</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Medium</td>
+<td>Yes - to find more</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>Lowest</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fatal errors</strong> represent unrecoverable conditions: the compiler cannot proceed
+and terminates immediately with a non-zero exit code.</p>
+<p><strong>Errors</strong> indicate definite problems in the source code - syntax violations,
+undefined symbols, type mismatches, and so on. When an error is encountered, the
+compiler attempts to recover and continue parsing so that it can report as many
+errors as possible in a single run. However, no output file is produced.</p>
+<p><strong>Warnings</strong> flag potential problems that may or may not be actual bugs. The
+source code is technically valid, and the compiler produces an output file, but
+you should review the flagged constructs. Warnings can be suppressed with the
+<code>-w</code> switch.</p>
+<p>All three categories include the source file name and line number (when
+available) so that you can locate the problem quickly.</p>
+<h2 id="sec-14-2">14.2 Fatal Errors<a class="heading-anchor" href="#sec-14-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Fatal errors represent conditions from which the compiler cannot recover. When
+one occurs, compilation stops immediately, and no story file is written.</p>
+<h3 id="sec-14-2-1">14.2.1 Format<a class="heading-anchor" href="#sec-14-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Fatal errors are printed in the form:</p>
+<pre><code>Fatal error: description
+</code></pre>
+<p>The compiler then exits with a non-zero exit code, which build scripts and
+Makefiles can test.</p>
+<h3 id="sec-14-2-2">14.2.2 Common Fatal Errors<a class="heading-anchor" href="#sec-14-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Couldn't open source file &quot;filename&quot;</code></td>
+<td>The named source file does not exist or is not readable.</td>
+</tr>
+<tr>
+<td><code>Run out of memory allocating ... bytes for ...</code></td>
+<td>The compiler has exhausted the host system's available memory while growing an internal table. The fix is to make more system memory available or reduce the program's size.</td>
+</tr>
+<tr>
+<td><code>Too many errors: giving up</code></td>
+<td>The error count has reached the hard-coded maximum of 100. This prevents runaway error cascading.</td>
+</tr>
+<tr>
+<td><code>I/O failure: couldn't write to story file</code></td>
+<td>The compiler cannot write the story file - typically a permissions or disk-space problem.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-14-2-3">14.2.3 Example<a class="heading-anchor" href="#sec-14-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>Fatal error: Couldn't open source file "story.inf"
+</code></pre>
+<p>This typically means the filename is misspelled, the file is in a different
+directory, or the include path (set with <code>+include_path=...</code>) does not point to
+the right location. See <a href="ch11.html#sec-11-3" class="xref">§11.3</a> for path configuration.</p>
+<h2 id="sec-14-3">14.3 Errors<a class="heading-anchor" href="#sec-14-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Errors indicate definite problems in the source code. The compiler reports the
+error but attempts to recover and continue parsing, allowing multiple errors to
+be found in a single compilation run.</p>
+<h3 id="sec-14-3-1">14.3.1 Format<a class="heading-anchor" href="#sec-14-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The default error format is:</p>
+<pre><code>"filename", line N: Error:  description
+</code></pre>
+<p>The format can be changed with the <code>-E</code> switch (see <a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>).</p>
+<h3 id="sec-14-3-2">14.3.2 Error Recovery<a class="heading-anchor" href="#sec-14-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>After encountering an error, the compiler skips tokens until it reaches a point
+where parsing can safely resume - typically the next semicolon, closing brace,
+or directive keyword. This recovery is imperfect: a single real mistake (such as
+a missing semicolon) can sometimes trigger a cascade of spurious follow-on
+errors. As a rule of thumb, fix the <em>first</em> reported error and recompile before
+tackling later ones.</p>
+<p>If the total number of errors reaches the hard-coded maximum of 100, the
+compiler issues the fatal error <code>Too many errors: giving up</code> and halts to
+prevent unbounded output.</p>
+<h3 id="sec-14-3-3">14.3.3 Common Errors<a class="heading-anchor" href="#sec-14-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="ch14--syntax-errors">Syntax errors<a class="heading-anchor" href="#ch14--syntax-errors" aria-hidden="true" tabindex="-1">#</a></h4>
+<pre><code>"game.inf", line 42: Error:  Expected ';' but found x
+</code></pre>
+<p>A semicolon is missing at the end of a statement or directive. This is by far
+the most common error.</p>
+<pre><code>"game.inf", line 18: Error:  Expected directive but found Obiect
+</code></pre>
+<p>A top-level directive is misspelled - here <code>Object</code> was typed as <code>Obiect</code>.</p>
+<h4 id="ch14--undefined-symbols">Undefined symbols<a class="heading-anchor" href="#ch14--undefined-symbols" aria-hidden="true" tabindex="-1">#</a></h4>
+<pre><code>"game.inf", line 57: Error:  No such constant as "lantern"
+</code></pre>
+<p>The identifier <code>lantern</code> has not been declared. Check spelling and ensure that
+the file defining the symbol is <code>Include</code>d before the point of use.</p>
+<h4 id="ch14--exceeding-vm-limits">Exceeding VM limits<a class="heading-anchor" href="#ch14--exceeding-vm-limits" aria-hidden="true" tabindex="-1">#</a></h4>
+<pre><code>"game.inf", line 200: Error:  All 48 attributes already declared
+</code></pre>
+<p>The Z-machine allows a maximum of 48 attributes in v4 and later (32 in v3)
+[Z-machine], while Glulx raises this to a configurable higher limit [Glulx]. If
+you hit this limit on the Z-machine, consider combining related attributes or
+switching to Glulx with the <code>-G</code> switch.</p>
+<pre><code>"game.inf", line 310: Error:  All 61 properties already declared
+</code></pre>
+<p>Similarly, the Z-machine limits user-declarable common properties to 61 in v4
+and later (29 in v3) [Z-machine]. Glulx permits many more [Glulx].</p>
+<h4 id="ch14--type-checking">Type checking<a class="heading-anchor" href="#ch14--type-checking" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>The compiler performs additional type checking during ordinary compilation,
+independent of strict mode. A type mismatch is reported via a warning of the
+form:</p>
+<pre><code>"game.inf", line 85: Warning:  In &lt;context&gt;, expected &lt;type&gt; but found &lt;type&gt; "name"
+</code></pre>
+<p>This indicates that a value is being used in a context that expects a different
+type - for example, using a string where a routine address is required.</p>
+<h4 id="ch14--other-common-errors">Other common errors<a class="heading-anchor" href="#ch14--other-common-errors" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Expected &lt;thing&gt; but found &lt;thing&gt;</code></td>
+<td>The parser expected a specific token (keyword, bracket, operator) that was not found.</td>
+</tr>
+<tr>
+<td><code>Property given twice in the same declaration: &quot;name&quot;</code></td>
+<td>An object definition provides the same property more than once.</td>
+</tr>
+<tr>
+<td><code>Too many local variables for a routine; max is N</code></td>
+<td>The Z-machine allows at most 15 locals per routine [Z-machine]; Glulx allows more [Glulx].</td>
+</tr>
+<tr>
+<td><code>&quot;name&quot; is a name already in use ...</code></td>
+<td>A symbol with this name already exists.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-14-4">14.4 Warnings<a class="heading-anchor" href="#sec-14-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Warnings indicate potential problems that do not prevent compilation. The output
+file is still produced, but you should review the flagged code.</p>
+<h3 id="sec-14-4-1">14.4.1 Format<a class="heading-anchor" href="#sec-14-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>"filename", line N: Warning:  description
+</code></pre>
+<h3 id="sec-14-4-2">14.4.2 Suppressing Warnings<a class="heading-anchor" href="#sec-14-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All warnings can be suppressed with the <code>-w</code> switch:</p>
+<pre><code>inform -w game.inf
+</code></pre>
+<p>This is useful when compiling legacy code that triggers many harmless warnings,
+but in general, it is better to fix the underlying causes.</p>
+<h3 id="sec-14-4-3">14.4.3 Common Warnings<a class="heading-anchor" href="#sec-14-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="ch14--unreachable-code">Unreachable code<a class="heading-anchor" href="#ch14--unreachable-code" aria-hidden="true" tabindex="-1">#</a></h4>
+<pre><code>"game.inf", line 90: Warning:  This statement can never be reached
+</code></pre>
+<p>Code appears after a <code>return</code>, <code>rtrue</code>, <code>rfalse</code>, <code>jump</code>, or <code>quit</code> statement,
+where it can never be executed:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ MyRoutine;
+    <span class="tok-keyword">return</span> <span class="tok-num">42</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"This line is never reached.<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! Warning here</span>
+];
+</code></pre>
+<h4 id="ch14--unused-variables">Unused variables<a class="heading-anchor" href="#ch14--unused-variables" aria-hidden="true" tabindex="-1">#</a></h4>
+<pre><code>"game.inf", line 12: Warning:  Local variable "temp" declared but not used
+</code></pre>
+<p>A local variable is declared but never referenced in the routine body. Either
+remove the declaration or use the variable:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ MyRoutine temp;
+    <span class="tok-comment">! 'temp' is declared, but the routine never mentions it</span>
+    <span class="tok-keyword">print</span> <span class="tok-str">"Hello!<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h4 id="ch14--obsolete-usage">Obsolete usage<a class="heading-anchor" href="#ch14--obsolete-usage" aria-hidden="true" tabindex="-1">#</a></h4>
+<pre><code>"game.inf", line 5: Warning:  Obsolete usage: description
+</code></pre>
+<p>The source uses a deprecated syntax that may be removed in future compiler
+versions. The warning message describes the preferred replacement.</p>
+<h4 id="ch14--value-overflow">Value overflow<a class="heading-anchor" href="#ch14--value-overflow" aria-hidden="true" tabindex="-1">#</a></h4>
+<pre><code>"game.inf", line 77: Warning:  Entry in '-&gt;', 'string' or 'buffer' array not in range 0 to 255
+</code></pre>
+<p>A byte array (<code>-&gt;</code>) or a <code>string</code>/<code>buffer</code> array - where each entry is a single
+byte - is declared with an initializer entry larger than 255. (The warning
+applies to array-declaration initializers; a run-time store such as
+<code>counts-&gt;0 = 300</code> is silently truncated to a byte and is not diagnosed.)</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> counts -&gt; <span class="tok-num">300</span> <span class="tok-num">200</span> <span class="tok-num">100</span>;   <span class="tok-comment">! Warning: entry 300 exceeds 255</span>
+</code></pre>
+<h4 id="ch14--other-common-warnings">Other common warnings<a class="heading-anchor" href="#ch14--other-common-warnings" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'=' used as condition: '==' intended?</code></td>
+<td>An <code>=</code> appears where <code>==</code> was probably intended inside an <code>if</code> test.</td>
+</tr>
+<tr>
+<td><code>Logical expression has no side-effects</code></td>
+<td>An expression statement evaluates a logical operator whose result is discarded.</td>
+</tr>
+<tr>
+<td><code>Using '-&gt;' to access a --&gt; or table array</code></td>
+<td>A byte-array operator is being used on a word-array, or vice versa.</td>
+</tr>
+<tr>
+<td><code>Bare property name found. &quot;self.prop&quot; intended?</code></td>
+<td>A property name appears in an expression without an object qualifier.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-14-5">14.5 Runtime and Debugging Diagnostics<a class="heading-anchor" href="#sec-14-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The diagnostics above are all produced at compile time. The compiler and
+standard library additionally provide facilities that operate at runtime or
+assist debugging; these are documented in <a href="ch34.html#sec-34" class="xref">§34</a> (Debugging and Testing) and
+summarised here.</p>
+<p><strong>Runtime error checking (strict mode).</strong> When strict mode is active - the <code>-S</code>
+switch, on by default (see <a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>) - the compiler inserts runtime checks for
+array-bounds violations, invalid object references, division by zero, illegal
+object-tree operations, and stack underflow. A failed check calls the veneer
+routine <code>RT__Err</code>, which prints a message of the form:</p>
+<pre><code>[** Programming error: description **]
+</code></pre>
+<p>The game usually continues afterward, though its state may be inconsistent. See
+<a href="ch34.html#sec-34-1-2" class="xref">§34.1.2</a> for what each check covers, <a href="ch34.html#sec-34-5-5" class="xref">§34.5.5</a> for the message format and worked
+examples, and Appendix F <a href="appendix-f.html#sec-F-6-2" class="xref">§F.6.2</a> for the complete list of numeric <code>RT__Err</code> error
+codes and their messages.</p>
+<p><strong>The Infix debugger</strong> (<code>-X</code>) compiles an interactive source-level debugger into
+the story file, letting you inspect and modify objects, properties, variables,
+and routines at runtime. See <a href="ch34.html#sec-34-2" class="xref">§34.2</a>.</p>
+<p><strong>The debug file</strong> (<code>-k</code>, written to <code>gameinfo.dbg</code>) records the mapping between
+compiled addresses and source locations so that source-level debuggers can step
+through the code. See <a href="ch34.html#sec-34-4" class="xref">§34.4</a>.</p>
+<p><strong>The <code>Trace</code> directive</strong> and the <code>$!</code> command-line trace options print the
+compiler's internal processing - assembly, expression trees, tokens, and the
+dictionary/object/symbol/verb tables - during compilation. See <a href="ch34.html#sec-34-6-1" class="xref">§34.6.1</a>-<a href="ch34.html#sec-34-6-2" class="xref">§34.6.2</a>
+(and <a href="ch12.html#sec-12-6" class="xref">§12.6</a> for the trace-option reference).</p>
+<h2 id="sec-14-6">14.6 Best Practices<a class="heading-anchor" href="#sec-14-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>
+<p><strong>Fix errors from the top.</strong> The first error is the most reliable; later
+errors may be cascading artifacts. Fix the first error and recompile before
+investigating subsequent messages.</p>
+</li>
+<li>
+<p><strong>Don't suppress warnings carelessly.</strong> The <code>-w</code> switch hides all warnings.
+Instead, fix the underlying code. Unused variables and unreachable code often
+indicate logic errors.</p>
+</li>
+<li>
+<p><strong>Use strict mode during development.</strong> The <code>-S</code> switch (on by default)
+catches many bugs that would otherwise manifest as bizarre in-game behavior.
+Only turn it off for final release builds after thorough testing.</p>
+</li>
+<li>
+<p><strong>Use the debug file for complex projects.</strong> The <code>-k</code> switch produces a debug
+information file that source-level debuggers can use to step through compiled
+code.</p>
+</li>
+<li>
+<p><strong>Set <code>-E1</code> for IDE integration.</strong> If your editor can parse compiler output
+and jump to error locations, the Microsoft-format <code>-E1</code> option provides the
+widest compatibility.</p>
+</li>
+<li>
+<p><strong>Understand which limits are real.</strong> Inform 6 no longer has adjustable
+<code>$MAX_*</code> table-size settings - internal tables grow dynamically, and those
+old settings were withdrawn (see <a href="ch12.html#sec-12-4-8" class="xref">§12.4.8</a> and <a href="ch15.html#sec-15-6" class="xref">§15.6</a>). A &quot;too many&quot; or
+&quot;exceeded limit&quot; error therefore signals a genuine architectural limit of the
+target virtual machine (for example, the Z-machine's caps on objects,
+attributes, or properties) rather than a tunable buffer. Address it by
+reducing usage or, for the Z-machine caps, by switching to Glulx (next
+point).</p>
+</li>
+<li>
+<p><strong>Consider Glulx for large projects.</strong> Many Z-machine limits on attributes,
+properties, objects, and code size are dramatically higher or absent in Glulx
+[Glulx]. Switching targets with <code>-G</code> can eliminate entire categories of limit
+errors.</p>
+</li>
+</ol>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch13.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 13: Compilation Model</span></a><a class="pn pn-next" href="ch15.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 15: Compiler Limits and Memory Settings</span></a></nav>
+</main>
+</div>
+</body>
+</html>

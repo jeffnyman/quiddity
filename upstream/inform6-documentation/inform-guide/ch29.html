@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch29">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 29: Glulx Instruction Set (Assembly) - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html" class="active" aria-current="page">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-29">Chapter 29: Glulx Instruction Set (Assembly)</h1>
+<p><strong>[Glulx]</strong> This chapter documents the Glulx instruction set as supported by the
+compiler. It covers instruction binary encoding, the complete set of opcodes
+organized by category, function call conventions, search opcodes, and the
+assembly language syntax for embedding Glulx instructions directly in source
+code.</p>
+<h2 id="sec-29-1">29.1 Encoding Format<a class="heading-anchor" href="#sec-29-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Every Glulx instruction has three parts: an opcode number, operand
+addressing-mode bytes, and operand data. Unlike the Z-machine, which uses
+several distinct encoding schemes (short form, long form, variable form,
+extended), Glulx uses a single uniform encoding for all instructions.</p>
+<h3 id="sec-29-1-1">29.1.1 Opcode Number Encoding<a class="heading-anchor" href="#sec-29-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The opcode number is encoded in 1, 2, or 4 bytes. The encoding is determined by
+the top two bits of the first byte:</p>
+<table>
+<thead>
+<tr>
+<th>First Byte Bits</th>
+<th>Size</th>
+<th>Encoding</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0xxxxxxx</code></td>
+<td>1 byte</td>
+<td>Value = byte</td>
+<td>0x00-0x7F</td>
+</tr>
+<tr>
+<td><code>10xxxxxx</code></td>
+<td>2 bytes</td>
+<td>Value = <code>(byte1 &amp; 0x3F) &lt;&lt; 8 | byte2</code></td>
+<td>0x0000-0x3FFF</td>
+</tr>
+<tr>
+<td><code>11xxxxxx</code></td>
+<td>4 bytes</td>
+<td>Value = <code>(byte1 &amp; 0x3F) &lt;&lt; 24 | byte2 &lt;&lt; 16 | byte3 &lt;&lt; 8 | byte4</code></td>
+<td>0x00000000-0x3FFFFFFF</td>
+</tr>
+</tbody>
+</table>
+<p>The compiler implements this encoding in <code>assembleg_instruction()</code>:</p>
+<ul>
+<li>Opcodes 0x00-0x7F are written as a single byte.</li>
+<li>Opcodes 0x80-0x3FFF are written as two bytes: <code>0x80 | (code &gt;&gt; 8)</code> followed by
+<code>code &amp; 0xFF</code>.</li>
+<li>Opcodes 0x4000 and above are written as four bytes: <code>0xC0 | (code &gt;&gt; 24)</code>
+followed by the remaining three bytes.</li>
+</ul>
+<p>In practice, most commonly used opcodes (arithmetic, branching, data movement)
+fall in the single-byte range. Extended opcodes such as <code>gestalt</code> (0x0100) and
+<code>glk</code> (0x0130) use the two-byte encoding. Floating-point and double-precision
+opcodes (0x190+) also use two-byte encoding.</p>
+<h3 id="sec-29-1-2">29.1.2 Feature Flag Auto-Detection<a class="heading-anchor" href="#sec-29-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the compiler assembles an instruction from a feature-gated opcode group, it
+automatically sets the corresponding feature flag. This ensures the output
+file's Glulx version number is high enough to support all opcodes used. The six
+feature groups and their flag constants are:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Constant</th>
+<th>Value</th>
+<th>Opcodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uses_unicode_features</code></td>
+<td><code>GOP_Unicode</code></td>
+<td>1</td>
+<td><code>streamunichar</code></td>
+</tr>
+<tr>
+<td><code>uses_memheap_features</code></td>
+<td><code>GOP_MemHeap</code></td>
+<td>2</td>
+<td><code>mzero</code>, <code>mcopy</code>, <code>malloc</code>, <code>mfree</code></td>
+</tr>
+<tr>
+<td><code>uses_acceleration_features</code></td>
+<td><code>GOP_Acceleration</code></td>
+<td>4</td>
+<td><code>accelfunc</code>, <code>accelparam</code></td>
+</tr>
+<tr>
+<td><code>uses_float_features</code></td>
+<td><code>GOP_Float</code></td>
+<td>8</td>
+<td>All single-precision float opcodes</td>
+</tr>
+<tr>
+<td><code>uses_extundo_features</code></td>
+<td><code>GOP_ExtUndo</code></td>
+<td>16</td>
+<td><code>hasundo</code>, <code>discardundo</code></td>
+</tr>
+<tr>
+<td><code>uses_double_features</code></td>
+<td><code>GOP_Double</code></td>
+<td>32</td>
+<td>All double-precision float opcodes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-29-2">29.2 Operand Addressing Modes<a class="heading-anchor" href="#sec-29-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>After the opcode, each instruction has one byte of addressing mode data for
+every two operands (rounded up). Each mode byte encodes two operand modes: the
+lower nibble (bits 0-3) for the first operand of the pair, and the upper nibble
+(bits 4-7) for the second. If an instruction has an odd number of operands, the
+upper nibble of the last mode byte is zero (unused).</p>
+<p>The compiler writes placeholder zero bytes for the mode bytes, then fills them
+in as it assembles each operand.</p>
+<h3 id="sec-29-2-1">29.2.1 Addressing Mode Table<a class="heading-anchor" href="#sec-29-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Sixteen addressing modes are defined. Modes 4 and 12 are reserved and unused.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Hex</th>
+<th>Data Bytes</th>
+<th>Load Semantics</th>
+<th>Store Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>0</code></td>
+<td>0</td>
+<td>Constant zero</td>
+<td>Discard result</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>1</code></td>
+<td>1</td>
+<td>8-bit signed constant (sign-extended to 32 bits)</td>
+<td><em>Illegal</em></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>2</code></td>
+<td>2</td>
+<td>16-bit signed constant (sign-extended to 32 bits)</td>
+<td><em>Illegal</em></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>3</code></td>
+<td>4</td>
+<td>32-bit constant</td>
+<td><em>Illegal</em></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>5</code></td>
+<td>1</td>
+<td>Contents of memory address 0x00-0xFF</td>
+<td>Store to memory address 0x00-0xFF</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>6</code></td>
+<td>2</td>
+<td>Contents of memory address 0x0000-0xFFFF</td>
+<td>Store to memory address 0x0000-0xFFFF</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>7</code></td>
+<td>4</td>
+<td>Contents of any memory address</td>
+<td>Store to any memory address</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>8</code></td>
+<td>0</td>
+<td>Pop value from stack</td>
+<td>Push value onto stack</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>9</code></td>
+<td>1</td>
+<td>Local variable (1-byte frame offset)</td>
+<td>Store to local (1-byte offset)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>A</code></td>
+<td>2</td>
+<td>Local variable (2-byte frame offset)</td>
+<td>Store to local (2-byte offset)</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>B</code></td>
+<td>4</td>
+<td>Local variable (4-byte frame offset)</td>
+<td>Store to local (4-byte offset)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>D</code></td>
+<td>1</td>
+<td>RAM-relative address (RAMSTART + byte offset)</td>
+<td>Store to RAM-relative (byte offset)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>E</code></td>
+<td>2</td>
+<td>RAM-relative address (RAMSTART + short offset)</td>
+<td>Store to RAM-relative (short offset)</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>F</code></td>
+<td>4</td>
+<td>RAM-relative address (RAMSTART + word offset)</td>
+<td>Store to RAM-relative (word offset)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Constant modes (0-3):</strong> When used as a load operand, these provide immediate
+values. Modes 1 and 2 sign-extend their data to 32 bits. When used as a store
+operand, mode 0 means &quot;discard the result&quot;; modes 1-3 are illegal (the compiler
+reports an error if an instruction attempts to store to a constant).</p>
+<p><strong>Memory modes (5-7):</strong> These read from or write to absolute memory addresses.
+The data bytes give the address directly.</p>
+<p><strong>Stack mode (8):</strong> When loading, this pops the top value from the stack. When
+storing, this pushes the value onto the stack.</p>
+<p><strong>Local variable modes (9-11):</strong> These access local variables in the current
+call frame. The data bytes give a byte offset from the frame's locals area.
+Local variables are always 32-bit aligned.</p>
+<p><strong>RAM-relative modes (13-15):</strong> These are like memory modes 5-7, but the data
+bytes give an offset from RAMSTART rather than an absolute address. This is
+useful for accessing global variables and other RAM data using shorter
+addressing.</p>
+<h3 id="sec-29-2-2">29.2.2 Compiler Encoding of Variables<a class="heading-anchor" href="#sec-29-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler uses several strategies to encode variable references efficiently:</p>
+<p><strong>Stack pointer (sp):</strong> Variable 0 in the compiler represents the stack pointer.
+It is always encoded as mode 8 (stack pop/push) with no data bytes.</p>
+<p><strong>Local variables:</strong> Variables 1 through <code>no_locals</code> are encoded as local frame
+offsets. Each local occupies 4 bytes, so variable <em>n</em> has frame offset
+<code>(n-1) × 4</code>. If the offset fits in one byte (variables 1 through 64), use mode
+9; otherwise, use mode 10.</p>
+<p><strong>Global variables:</strong> Global variable <em>n</em> is stored in RAM at offset
+<code>(n - MAX_LOCAL_VARIABLES) × 4</code> from RAMSTART. The compiler encodes this as a
+RAM-relative address using mode 13 (1-byte offset, up to offset 255), mode 14
+(2-byte offset, up to 65535), or mode 15 (4-byte offset) as needed.</p>
+<h3 id="sec-29-2-3">29.2.3 Operand Flags in the Opcode Table<a class="heading-anchor" href="#sec-29-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each opcode in the compiler's table has a <code>flags</code> field indicating special
+operand handling:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>St</code></td>
+<td>1</td>
+<td>The last operand (or second-to-last if <code>Br</code> is also set) is a store destination.</td>
+</tr>
+<tr>
+<td><code>Br</code></td>
+<td>2</td>
+<td>The last operand is a branch offset.</td>
+</tr>
+<tr>
+<td><code>Rf</code></td>
+<td>4</td>
+<td>Execution never continues past this instruction (return, jump, quit).</td>
+</tr>
+<tr>
+<td><code>St2</code></td>
+<td>8</td>
+<td>The second-to-last operand is also a store destination.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-29-3">29.3 Full Opcode Listing with Semantics<a class="heading-anchor" href="#sec-29-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section provides the complete listing of all Glulx opcodes as defined in
+the compiler's opcode table. For each opcode, the following information is
+given:</p>
+<ul>
+<li><strong>Code</strong>: The opcode number in hexadecimal.</li>
+<li><strong>Name</strong>: The assembly mnemonic.</li>
+<li><strong>Operands</strong>: The operand signature, using L for load operands, S for store
+operands, and Br for branch offsets.</li>
+<li><strong>Semantics</strong>: A description of the operation.</li>
+</ul>
+<h3 id="sec-29-3-1">29.3.1 Integer Arithmetic (0x10-0x1E)<a class="heading-anchor" href="#sec-29-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x10</td>
+<td><code>add</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 + L2 (32-bit, wrapping on overflow).</td>
+</tr>
+<tr>
+<td>0x11</td>
+<td><code>sub</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 - L2.</td>
+</tr>
+<tr>
+<td>0x12</td>
+<td><code>mul</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 × L2 (lower 32 bits of result).</td>
+</tr>
+<tr>
+<td>0x13</td>
+<td><code>div</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 ÷ L2 (signed, truncated toward zero). Division by zero is a fatal error.</td>
+</tr>
+<tr>
+<td>0x14</td>
+<td><code>mod</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 mod L2 (signed remainder; sign matches dividend). Division by zero is fatal.</td>
+</tr>
+<tr>
+<td>0x15</td>
+<td><code>neg</code></td>
+<td>L1 S1</td>
+<td>S1 = -L1 (two's complement negation).</td>
+</tr>
+<tr>
+<td>0x18</td>
+<td><code>bitand</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 AND L2 (bitwise).</td>
+</tr>
+<tr>
+<td>0x19</td>
+<td><code>bitor</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 OR L2 (bitwise).</td>
+</tr>
+<tr>
+<td>0x1A</td>
+<td><code>bitxor</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 XOR L2 (bitwise).</td>
+</tr>
+<tr>
+<td>0x1B</td>
+<td><code>bitnot</code></td>
+<td>L1 S1</td>
+<td>S1 = NOT L1 (bitwise complement).</td>
+</tr>
+<tr>
+<td>0x1C</td>
+<td><code>shiftl</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 &lt;&lt; L2. If L2 ≥ 32 or L2 &lt; 0, result is 0.</td>
+</tr>
+<tr>
+<td>0x1D</td>
+<td><code>sshiftr</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 &gt;&gt; L2 (arithmetic right shift; sign bit is replicated). If L2 ≥ 32 or L2 &lt; 0, result is 0 or -1 depending on sign.</td>
+</tr>
+<tr>
+<td>0x1E</td>
+<td><code>ushiftr</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 &gt;&gt;&gt; L2 (logical right shift; zero-filled). If L2 ≥ 32 or L2 &lt; 0, result is 0.</td>
+</tr>
+</tbody>
+</table>
+<p>All integer values are treated as unsigned unless explicitly noted. Signed
+operations (such as <code>div</code>, <code>mod</code>, and comparisons) use two's complement
+representation.</p>
+<h3 id="sec-29-3-2">29.3.2 Branching and Comparison (0x20-0x2D, 0x104)<a class="heading-anchor" href="#sec-29-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Branch instructions test a condition and, if true, transfer control to a target
+location. The branch offset is computed as:</p>
+<pre><code>destination = address_after_instruction + offset - 2
+</code></pre>
+<p>Two special offset values have predefined meanings:</p>
+<ul>
+<li><strong>Offset 0</strong>: Return 0 from the current function.</li>
+<li><strong>Offset 1</strong>: Return 1 from the current function.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x20</td>
+<td><code>jump</code></td>
+<td>Br1</td>
+<td>Unconditional branch to Br1.</td>
+</tr>
+<tr>
+<td>0x22</td>
+<td><code>jz</code></td>
+<td>L1 Br1</td>
+<td>Branch if L1 == 0.</td>
+</tr>
+<tr>
+<td>0x23</td>
+<td><code>jnz</code></td>
+<td>L1 Br1</td>
+<td>Branch if L1 ≠ 0.</td>
+</tr>
+<tr>
+<td>0x24</td>
+<td><code>jeq</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 == L2.</td>
+</tr>
+<tr>
+<td>0x25</td>
+<td><code>jne</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 ≠ L2.</td>
+</tr>
+<tr>
+<td>0x26</td>
+<td><code>jlt</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 &lt; L2 (signed).</td>
+</tr>
+<tr>
+<td>0x27</td>
+<td><code>jge</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 ≥ L2 (signed).</td>
+</tr>
+<tr>
+<td>0x28</td>
+<td><code>jgt</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 &gt; L2 (signed).</td>
+</tr>
+<tr>
+<td>0x29</td>
+<td><code>jle</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 ≤ L2 (signed).</td>
+</tr>
+<tr>
+<td>0x2A</td>
+<td><code>jltu</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 &lt; L2 (unsigned).</td>
+</tr>
+<tr>
+<td>0x2B</td>
+<td><code>jgeu</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 ≥ L2 (unsigned).</td>
+</tr>
+<tr>
+<td>0x2C</td>
+<td><code>jgtu</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 &gt; L2 (unsigned).</td>
+</tr>
+<tr>
+<td>0x2D</td>
+<td><code>jleu</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 ≤ L2 (unsigned).</td>
+</tr>
+<tr>
+<td>0x0104</td>
+<td><code>jumpabs</code></td>
+<td>L1</td>
+<td>Jump to absolute address L1 (not an offset).</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>jump</code> opcode has both the <code>Br</code> and <code>Rf</code> flags set: it is a branch
+instruction (the operand is a branch offset), and execution never continues to
+the next instruction. The <code>jumpabs</code> opcode has only <code>Rf</code></p>
+<ul>
+<li>its operand is an absolute address, not a relative offset, and the special
+values 0 and 1 are not treated as return-0/return-1.</li>
+</ul>
+<p>Note that the compiler can only generate branches to constant offsets (labels),
+even though the Glulx VM supports loading branch offsets from variables or the
+stack.</p>
+<h3 id="sec-29-3-3">29.3.3 Function Calls and Returns (0x30-0x34, 0x160-0x163)<a class="heading-anchor" href="#sec-29-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x30</td>
+<td><code>call</code></td>
+<td>L1 L2 S1</td>
+<td>Call function at address L1 with L2 arguments (taken from the stack). Store return value in S1.</td>
+</tr>
+<tr>
+<td>0x31</td>
+<td><code>return</code></td>
+<td>L1</td>
+<td>Return L1 from the current function.</td>
+</tr>
+<tr>
+<td>0x32</td>
+<td><code>catch</code></td>
+<td>S1 Br1</td>
+<td>Generate a catch token, store it in S1, and branch to Br1.</td>
+</tr>
+<tr>
+<td>0x33</td>
+<td><code>throw</code></td>
+<td>L1 L2</td>
+<td>Throw value L1 using catch token L2. Unwinds the stack to the catch point and stores L1 as the return value.</td>
+</tr>
+<tr>
+<td>0x34</td>
+<td><code>tailcall</code></td>
+<td>L1 L2</td>
+<td>Tail-call function at L1 with L2 arguments. The current frame is discarded and replaced by the new call.</td>
+</tr>
+<tr>
+<td>0x0160</td>
+<td><code>callf</code></td>
+<td>L1 S1</td>
+<td>Call function at L1 with 0 arguments. Store return value in S1.</td>
+</tr>
+<tr>
+<td>0x0161</td>
+<td><code>callfi</code></td>
+<td>L1 L2 S1</td>
+<td>Call function at L1 with 1 argument (L2). Store return value in S1.</td>
+</tr>
+<tr>
+<td>0x0162</td>
+<td><code>callfii</code></td>
+<td>L1 L2 L3 S1</td>
+<td>Call function at L1 with 2 arguments (L2, L3). Store return value in S1.</td>
+</tr>
+<tr>
+<td>0x0163</td>
+<td><code>callfiii</code></td>
+<td>L1 L2 L3 L4 S1</td>
+<td>Call function at L1 with 3 arguments (L2, L3, L4). Store return value in S1.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>call</code> opcode is the general-purpose calling mechanism: it pushes arguments
+onto the stack (last argument first, so the first argument is on top), and L2
+specifies how many to consume. The <code>callf</code> family provides more efficient
+encoding for calls with 0-3 inline arguments, avoiding the need to push
+arguments onto the stack.</p>
+<p>The <code>tailcall</code> opcode optimizes recursive and tail-position calls by reusing the
+current stack frame. It has the <code>Rf</code> flag set because execution never continues
+past it - the called function's return value is delivered directly to the caller
+of the current function.</p>
+<h3 id="sec-29-3-4">29.3.4 Data Movement (0x40-0x45)<a class="heading-anchor" href="#sec-29-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x40</td>
+<td><code>copy</code></td>
+<td>L1 S1</td>
+<td>Copy L1 to S1 (32-bit value).</td>
+</tr>
+<tr>
+<td>0x41</td>
+<td><code>copys</code></td>
+<td>L1 S1</td>
+<td>Copy L1 to S1 as a 16-bit value. When loading, zero-extends to 32 bits; when storing, truncates to 16 bits.</td>
+</tr>
+<tr>
+<td>0x42</td>
+<td><code>copyb</code></td>
+<td>L1 S1</td>
+<td>Copy L1 to S1 as an 8-bit value. When loading, zero-extends; when storing, truncates.</td>
+</tr>
+<tr>
+<td>0x44</td>
+<td><code>sexs</code></td>
+<td>L1 S1</td>
+<td>Sign-extend a 16-bit value to 32 bits.</td>
+</tr>
+<tr>
+<td>0x45</td>
+<td><code>sexb</code></td>
+<td>L1 S1</td>
+<td>Sign-extend an 8-bit value to 32 bits.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>copy</code> opcode moves values between any two locations (memory, locals, stack,
+or constants). It is the most frequently used instruction for variable
+assignment.</p>
+<p>Note that <code>copys</code> and <code>copyb</code> have special addressing rules: when used with
+memory modes (5-7 and 13-15), they access 16-bit or 8-bit quantities
+respectively, rather than 32-bit values. This is an exception to the normal rule
+that all memory accesses are 32-bit.</p>
+<h3 id="sec-29-3-5">29.3.5 Array Access (0x48-0x4F)<a class="heading-anchor" href="#sec-29-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x48</td>
+<td><code>aload</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = 32-bit value at address L1 + 4×L2.</td>
+</tr>
+<tr>
+<td>0x49</td>
+<td><code>aloads</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = 16-bit value at address L1 + 2×L2 (zero-extended).</td>
+</tr>
+<tr>
+<td>0x4A</td>
+<td><code>aloadb</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = 8-bit value at address L1 + L2 (zero-extended).</td>
+</tr>
+<tr>
+<td>0x4B</td>
+<td><code>aloadbit</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = single bit: bit (L2 mod 8) of byte at address L1 + (L2 / 8). Result is 0 or 1.</td>
+</tr>
+<tr>
+<td>0x4C</td>
+<td><code>astore</code></td>
+<td>L1 L2 L3</td>
+<td>Store 32-bit value L3 at address L1 + 4×L2.</td>
+</tr>
+<tr>
+<td>0x4D</td>
+<td><code>astores</code></td>
+<td>L1 L2 L3</td>
+<td>Store 16-bit value L3 at address L1 + 2×L2.</td>
+</tr>
+<tr>
+<td>0x4E</td>
+<td><code>astoreb</code></td>
+<td>L1 L2 L3</td>
+<td>Store 8-bit value L3 at address L1 + L2.</td>
+</tr>
+<tr>
+<td>0x4F</td>
+<td><code>astorebit</code></td>
+<td>L1 L2 L3</td>
+<td>Set or clear bit (L2 mod 8) of byte at address L1 + (L2 / 8). If L3 is 0, clear; if non-zero, set.</td>
+</tr>
+</tbody>
+</table>
+<p>These opcodes implement the <code>--&gt;</code> (word array) and <code>-&gt;</code> (byte array) access
+patterns. The <code>aload</code>/<code>astore</code> pair corresponds to <code>--&gt;</code>, while
+<code>aloadb</code>/<code>astoreb</code> corresponds to <code>-&gt;</code>. The <code>aloads</code>/<code>astores</code> pair accesses
+16-bit (short) values, useful for Unicode string tables and other 16-bit data.
+The bit-level access opcodes (<code>aloadbit</code>, <code>astorebit</code>) can access individual
+bits in memory.</p>
+<p>Note that the store opcodes (<code>astore</code>, <code>astores</code>, <code>astoreb</code>, <code>astorebit</code>) do not
+have the <code>St</code> flag - they take three load operands rather than two loads and a
+store, because the destination is computed from the first two operands rather
+than being a simple variable or stack location.</p>
+<h3 id="sec-29-3-6">29.3.6 Stack Operations (0x50-0x54)<a class="heading-anchor" href="#sec-29-3-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x50</td>
+<td><code>stkcount</code></td>
+<td>S1</td>
+<td>Store the number of 32-bit values on the stack above the current call frame into S1.</td>
+</tr>
+<tr>
+<td>0x51</td>
+<td><code>stkpeek</code></td>
+<td>L1 S1</td>
+<td>Read the L1-th value from the top of the stack (0 = topmost) without removing it.</td>
+</tr>
+<tr>
+<td>0x52</td>
+<td><code>stkswap</code></td>
+<td>(none)</td>
+<td>Swap the top two values on the stack. Equivalent to <code>stkroll 2 1</code>.</td>
+</tr>
+<tr>
+<td>0x53</td>
+<td><code>stkroll</code></td>
+<td>L1 L2</td>
+<td>Rotate the top L1 values on the stack by L2 positions. Positive L2 rolls upward (top value moves down); negative L2 rolls downward.</td>
+</tr>
+<tr>
+<td>0x54</td>
+<td><code>stkcopy</code></td>
+<td>L1</td>
+<td>Duplicate the top L1 values on the stack.</td>
+</tr>
+</tbody>
+</table>
+<p>These opcodes only affect values pushed above the current call frame boundary
+(<code>FramePtr + FrameLen</code>). They cannot access local variables or frame metadata.</p>
+<h3 id="sec-29-3-7">29.3.7 Output and I/O System (0x70-0x73, 0x0140-0x0149)<a class="heading-anchor" href="#sec-29-3-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x70</td>
+<td><code>streamchar</code></td>
+<td>L1</td>
+<td>Output L1 as a single 8-bit (Latin-1) character via the current I/O system.</td>
+</tr>
+<tr>
+<td>0x71</td>
+<td><code>streamnum</code></td>
+<td>L1</td>
+<td>Output L1 as a signed decimal integer via the current I/O system.</td>
+</tr>
+<tr>
+<td>0x72</td>
+<td><code>streamstr</code></td>
+<td>L1</td>
+<td>Output the string at address L1. Decodes E0, E1, or E2 format strings.</td>
+</tr>
+<tr>
+<td>0x73</td>
+<td><code>streamunichar</code></td>
+<td>L1</td>
+<td>Output L1 as a single 32-bit Unicode character. Requires Glulx 3.0+.</td>
+</tr>
+<tr>
+<td>0x0140</td>
+<td><code>getstringtbl</code></td>
+<td>S1</td>
+<td>Store the current string decoding table address into S1.</td>
+</tr>
+<tr>
+<td>0x0141</td>
+<td><code>setstringtbl</code></td>
+<td>L1</td>
+<td>Set the string decoding table to address L1. Set to 0 to turn off E1 decoding.</td>
+</tr>
+<tr>
+<td>0x0148</td>
+<td><code>getiosys</code></td>
+<td>S1 S2</td>
+<td>Store the current I/O system mode in S1 and its &quot;rock&quot; value in S2.</td>
+</tr>
+<tr>
+<td>0x0149</td>
+<td><code>setiosys</code></td>
+<td>L1 L2</td>
+<td>Set the I/O system to mode L1 with rock value L2. For filter mode (1), L2 is the function address.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>getiosys</code> opcode has both <code>St</code> and <code>St2</code> flags set, indicating that both
+operands are store destinations.</p>
+<h3 id="sec-29-3-8">29.3.8 Miscellaneous (0x00, 0x0100-0x0103, 0x0110-0x0111)<a class="heading-anchor" href="#sec-29-3-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td><code>nop</code></td>
+<td>(none)</td>
+<td>No operation.</td>
+</tr>
+<tr>
+<td>0x0100</td>
+<td><code>gestalt</code></td>
+<td>L1 L2 S1</td>
+<td>Query VM capability. L1 is the selector, L2 is an argument. Result stored in S1.</td>
+</tr>
+<tr>
+<td>0x0101</td>
+<td><code>debugtrap</code></td>
+<td>L1</td>
+<td>Trigger interpreter-specific debugging. Behavior is implementation-defined.</td>
+</tr>
+<tr>
+<td>0x0102</td>
+<td><code>getmemsize</code></td>
+<td>S1</td>
+<td>Store the current total memory size (ENDMEM) into S1.</td>
+</tr>
+<tr>
+<td>0x0103</td>
+<td><code>setmemsize</code></td>
+<td>L1 S1</td>
+<td>Request memory resize to L1 bytes. S1 receives 0 on success, 1 on failure. L1 must be a multiple of 256 and ≥ ENDMEM.</td>
+</tr>
+<tr>
+<td>0x0110</td>
+<td><code>random</code></td>
+<td>L1 S1</td>
+<td>Generate a random number. If L1 &gt; 0, result is in 0..(L1-1). If L1 &lt; 0, result is in (L1+1)..0. If L1 = 0, result is any 32-bit value.</td>
+</tr>
+<tr>
+<td>0x0111</td>
+<td><code>setrandom</code></td>
+<td>L1</td>
+<td>Seed the random number generator. L1 = 0 selects a non-deterministic seed.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>gestalt</code> opcode is the primary mechanism for capability detection.
+Important selectors include:</p>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Value</th>
+<th>Query</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GlulxVersion</td>
+<td>0</td>
+<td>Returns the VM version number.</td>
+</tr>
+<tr>
+<td>TerpVersion</td>
+<td>1</td>
+<td>Returns the interpreter version number.</td>
+</tr>
+<tr>
+<td>ResizeMem</td>
+<td>2</td>
+<td>Returns 1 if memory resizing is supported.</td>
+</tr>
+<tr>
+<td>Undo</td>
+<td>3</td>
+<td>Returns 1 if undo is supported.</td>
+</tr>
+<tr>
+<td>IOSystem</td>
+<td>4</td>
+<td>Returns 1 if I/O system L2 is supported.</td>
+</tr>
+<tr>
+<td>Unicode</td>
+<td>5</td>
+<td>Returns 1 if Unicode features are supported.</td>
+</tr>
+<tr>
+<td>MemCopy</td>
+<td>6</td>
+<td>Returns 1 if <code>mzero</code>/<code>mcopy</code> are supported.</td>
+</tr>
+<tr>
+<td>MAlloc</td>
+<td>7</td>
+<td>Returns 1 if <code>malloc</code>/<code>mfree</code> are supported.</td>
+</tr>
+<tr>
+<td>MAllocHeap</td>
+<td>8</td>
+<td>Returns heap start address or 0 if inactive.</td>
+</tr>
+<tr>
+<td>Acceleration</td>
+<td>9</td>
+<td>Returns 1 if acceleration is supported.</td>
+</tr>
+<tr>
+<td>AccelFunc</td>
+<td>10</td>
+<td>Returns 1 if accelerated function L2 is available.</td>
+</tr>
+<tr>
+<td>Float</td>
+<td>11</td>
+<td>Returns 1 if floating-point opcodes are supported.</td>
+</tr>
+<tr>
+<td>ExtUndo</td>
+<td>12</td>
+<td>Returns 1 if <code>hasundo</code>/<code>discardundo</code> are supported.</td>
+</tr>
+<tr>
+<td>Double</td>
+<td>13</td>
+<td>Returns 1 if double-precision opcodes are supported.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-29-3-9">29.3.9 Game State (0x0120-0x0129)<a class="heading-anchor" href="#sec-29-3-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0120</td>
+<td><code>quit</code></td>
+<td>(none)</td>
+<td>Terminate the interpreter.</td>
+</tr>
+<tr>
+<td>0x0121</td>
+<td><code>verify</code></td>
+<td>S1</td>
+<td>Verify the game file integrity. S1 receives 0 if valid.</td>
+</tr>
+<tr>
+<td>0x0122</td>
+<td><code>restart</code></td>
+<td>(none)</td>
+<td>Reset the VM to its initial state.</td>
+</tr>
+<tr>
+<td>0x0123</td>
+<td><code>save</code></td>
+<td>L1 S1</td>
+<td>Save the game state to Glk stream L1. S1 receives 0 on success, 1 on failure. On restore, S1 receives -1.</td>
+</tr>
+<tr>
+<td>0x0124</td>
+<td><code>restore</code></td>
+<td>L1 S1</td>
+<td>Restore game state from Glk stream L1. On success, execution resumes at the save point. S1 receives 1 on failure (success does not return here).</td>
+</tr>
+<tr>
+<td>0x0125</td>
+<td><code>saveundo</code></td>
+<td>S1</td>
+<td>Save the game state for undo. S1 receives 0 on success, 1 on failure. On undo-restore, S1 receives -1.</td>
+</tr>
+<tr>
+<td>0x0126</td>
+<td><code>restoreundo</code></td>
+<td>S1</td>
+<td>Restore the most recent undo state. S1 receives 1 on failure (success does not return here).</td>
+</tr>
+<tr>
+<td>0x0127</td>
+<td><code>protect</code></td>
+<td>L1 L2</td>
+<td>Protect the memory range [L1, L1+L2) from being affected by save/restore. Only one range can be protected at a time.</td>
+</tr>
+<tr>
+<td>0x0128</td>
+<td><code>hasundo</code></td>
+<td>S1</td>
+<td>Test whether an undo state is available. S1 receives 1 if yes, 0 if no. Requires Glulx 3.1.3+.</td>
+</tr>
+<tr>
+<td>0x0129</td>
+<td><code>discardundo</code></td>
+<td>(none)</td>
+<td>Discard the most recent undo state. Requires Glulx 3.1.3+.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-29-3-10">29.3.10 Glk Interface (0x0130)<a class="heading-anchor" href="#sec-29-3-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0130</td>
+<td><code>glk</code></td>
+<td>L1 L2 S1</td>
+<td>Call Glk function L1 with L2 arguments (taken from the stack). Store the return value in S1.</td>
+</tr>
+</tbody>
+</table>
+<p>This is the sole gateway between the Glulx program and the Glk I/O library. Push
+arguments onto the stack before the instruction executes (push the last argument
+first, so the first argument is on top). The compiler's internal opcode constant
+is <code>glk_gc</code> (value 68).</p>
+<p>See <a href="ch28.html#sec-28-8" class="xref">§28.8</a> for a detailed discussion of the Glk I/O layer.</p>
+<h3 id="sec-29-3-11">29.3.11 Search Opcodes (0x0150-0x0152)<a class="heading-anchor" href="#sec-29-3-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Three opcodes efficiently search structured data in memory. The compiler's
+veneer routines frequently use these for property table lookups.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0150</td>
+<td><code>linearsearch</code></td>
+<td>L1 L2 L3 L4 L5 L6 L7 S1</td>
+<td>Linear (sequential) search.</td>
+</tr>
+<tr>
+<td>0x0151</td>
+<td><code>binarysearch</code></td>
+<td>L1 L2 L3 L4 L5 L6 L7 S1</td>
+<td>Binary search on a sorted array.</td>
+</tr>
+<tr>
+<td>0x0152</td>
+<td><code>linkedsearch</code></td>
+<td>L1 L2 L3 L4 L5 L6 S1</td>
+<td>Linked list search.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="#sec-29-6" class="xref">§29.6</a> for the detailed parameter descriptions and semantics of each search
+opcode.</p>
+<h3 id="sec-29-3-12">29.3.12 Memory and Heap (0x170-0x179)<a class="heading-anchor" href="#sec-29-3-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0170</td>
+<td><code>mzero</code></td>
+<td>L1 L2</td>
+<td>Zero L1 bytes of memory starting at address L2.</td>
+</tr>
+<tr>
+<td>0x0171</td>
+<td><code>mcopy</code></td>
+<td>L1 L2 L3</td>
+<td>Copy L1 bytes from address L2 to address L3. Handles overlapping regions correctly.</td>
+</tr>
+<tr>
+<td>0x0178</td>
+<td><code>malloc</code></td>
+<td>L1 S1</td>
+<td>Allocate L1 bytes of heap memory. S1 receives the address of the allocated block, or 0 on failure.</td>
+</tr>
+<tr>
+<td>0x0179</td>
+<td><code>mfree</code></td>
+<td>L1</td>
+<td>Free the heap block at address L1 (must be the exact address returned by <code>malloc</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>These opcodes are gated behind <code>GOP_MemHeap</code> and require Glulx 3.1.0+. The
+<code>malloc</code> and <code>mfree</code> opcodes manage memory beyond the initial ENDMEM boundary.
+The <code>mzero</code> and <code>mcopy</code> opcodes operate on any writable memory region.</p>
+<h3 id="sec-29-3-13">29.3.13 Acceleration (0x180-0x181)<a class="heading-anchor" href="#sec-29-3-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0180</td>
+<td><code>accelfunc</code></td>
+<td>L1 L2</td>
+<td>Register accelerated function L1 at address L2. The interpreter may replace calls to L2 with a native implementation of function L1.</td>
+</tr>
+<tr>
+<td>0x0181</td>
+<td><code>accelparam</code></td>
+<td>L1 L2</td>
+<td>Set acceleration parameter L1 to value L2.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="ch28.html#sec-28-10" class="xref">§28.10</a> for the full acceleration parameter table and function numbers.</p>
+<h3 id="sec-29-3-14">29.3.14 Single-Precision Floating Point (0x190-0x1C9)<a class="heading-anchor" href="#sec-29-3-14" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All single-precision opcodes are gated behind <code>GOP_Float</code> and require Glulx
+3.1.2+. Float values use IEEE-754 32-bit representation stored in big-endian
+byte order within the same 32-bit word as integers.</p>
+<h4 id="ch29--conversion">Conversion<a class="heading-anchor" href="#ch29--conversion" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0190</td>
+<td><code>numtof</code></td>
+<td>L1 S1</td>
+<td>Convert signed integer L1 to float.</td>
+</tr>
+<tr>
+<td>0x0191</td>
+<td><code>ftonumz</code></td>
+<td>L1 S1</td>
+<td>Convert float L1 to signed integer (truncate toward zero).</td>
+</tr>
+<tr>
+<td>0x0192</td>
+<td><code>ftonumn</code></td>
+<td>L1 S1</td>
+<td>Convert float L1 to signed integer (round to nearest).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ch29--rounding">Rounding<a class="heading-anchor" href="#ch29--rounding" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0198</td>
+<td><code>ceil</code></td>
+<td>L1 S1</td>
+<td>Round float L1 up to the nearest integer (result is still in float format).</td>
+</tr>
+<tr>
+<td>0x0199</td>
+<td><code>floor</code></td>
+<td>L1 S1</td>
+<td>Round float L1 down to the nearest integer (result is still in float format).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ch29--arithmetic">Arithmetic<a class="heading-anchor" href="#ch29--arithmetic" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01A0</td>
+<td><code>fadd</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 + L2 (float addition).</td>
+</tr>
+<tr>
+<td>0x01A1</td>
+<td><code>fsub</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 - L2 (float subtraction).</td>
+</tr>
+<tr>
+<td>0x01A2</td>
+<td><code>fmul</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 × L2 (float multiplication).</td>
+</tr>
+<tr>
+<td>0x01A3</td>
+<td><code>fdiv</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1 ÷ L2 (float division). Division by zero produces ±Infinity or NaN.</td>
+</tr>
+<tr>
+<td>0x01A4</td>
+<td><code>fmod</code></td>
+<td>L1 L2 S1 S2</td>
+<td>S1 = remainder of L1 ÷ L2; S2 = quotient (truncated toward zero). Both in float format.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>fmod</code> opcode has both <code>St</code> and <code>St2</code> flags, indicating two store
+destinations.</p>
+<h4 id="ch29--transcendental-functions">Transcendental Functions<a class="heading-anchor" href="#ch29--transcendental-functions" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01A8</td>
+<td><code>sqrt</code></td>
+<td>L1 S1</td>
+<td>S1 = √L1.</td>
+</tr>
+<tr>
+<td>0x01A9</td>
+<td><code>exp</code></td>
+<td>L1 S1</td>
+<td>S1 = e^L1.</td>
+</tr>
+<tr>
+<td>0x01AA</td>
+<td><code>log</code></td>
+<td>L1 S1</td>
+<td>S1 = ln(L1) (natural logarithm).</td>
+</tr>
+<tr>
+<td>0x01AB</td>
+<td><code>pow</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = L1^L2 (L1 raised to the power L2).</td>
+</tr>
+<tr>
+<td>0x01B0</td>
+<td><code>sin</code></td>
+<td>L1 S1</td>
+<td>S1 = sin(L1) (L1 in radians).</td>
+</tr>
+<tr>
+<td>0x01B1</td>
+<td><code>cos</code></td>
+<td>L1 S1</td>
+<td>S1 = cos(L1).</td>
+</tr>
+<tr>
+<td>0x01B2</td>
+<td><code>tan</code></td>
+<td>L1 S1</td>
+<td>S1 = tan(L1).</td>
+</tr>
+<tr>
+<td>0x01B3</td>
+<td><code>asin</code></td>
+<td>L1 S1</td>
+<td>S1 = arcsin(L1).</td>
+</tr>
+<tr>
+<td>0x01B4</td>
+<td><code>acos</code></td>
+<td>L1 S1</td>
+<td>S1 = arccos(L1).</td>
+</tr>
+<tr>
+<td>0x01B5</td>
+<td><code>atan</code></td>
+<td>L1 S1</td>
+<td>S1 = arctan(L1).</td>
+</tr>
+<tr>
+<td>0x01B6</td>
+<td><code>atan2</code></td>
+<td>L1 L2 S1</td>
+<td>S1 = arctan(L1/L2) using the signs of both arguments to determine the quadrant.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ch29--float-comparison-and-special-value-tests">Float Comparison and Special Value Tests<a class="heading-anchor" href="#ch29--float-comparison-and-special-value-tests" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01C0</td>
+<td><code>jfeq</code></td>
+<td>L1 L2 L3 Br1</td>
+<td>Branch if |L1 - L2| ≤ L3 (approximate equality with tolerance).</td>
+</tr>
+<tr>
+<td>0x01C1</td>
+<td><code>jfne</code></td>
+<td>L1 L2 L3 Br1</td>
+<td>Branch if |L1 - L2| &gt; L3 (not approximately equal).</td>
+</tr>
+<tr>
+<td>0x01C2</td>
+<td><code>jflt</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 &lt; L2 (float comparison).</td>
+</tr>
+<tr>
+<td>0x01C3</td>
+<td><code>jfle</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 ≤ L2 (float comparison).</td>
+</tr>
+<tr>
+<td>0x01C4</td>
+<td><code>jfgt</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 &gt; L2 (float comparison).</td>
+</tr>
+<tr>
+<td>0x01C5</td>
+<td><code>jfge</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if L1 ≥ L2 (float comparison).</td>
+</tr>
+<tr>
+<td>0x01C8</td>
+<td><code>jisnan</code></td>
+<td>L1 Br1</td>
+<td>Branch if L1 is NaN (Not a Number).</td>
+</tr>
+<tr>
+<td>0x01C9</td>
+<td><code>jisinf</code></td>
+<td>L1 Br1</td>
+<td>Branch if L1 is ±Infinity.</td>
+</tr>
+</tbody>
+</table>
+<p>NaN comparisons follow IEEE-754 rules: NaN is not equal to anything, including
+itself. <code>jfeq</code> with a NaN operand never branches (unless the tolerance L3 is
+also NaN). <code>jfne</code> with a NaN operand always branches.</p>
+<h3 id="sec-29-3-15">29.3.15 Double-Precision Floating Point (0x200-0x239)<a class="heading-anchor" href="#sec-29-3-15" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All double-precision opcodes are gated behind <code>GOP_Double</code> and require Glulx
+3.1.3+. Double values are represented as pairs of 32-bit words (high word first,
+low word second). Most double opcodes have more operands than their
+single-precision counterparts to accommodate the paired representation.</p>
+<h4 id="ch29--conversion-1">Conversion<a class="heading-anchor" href="#ch29--conversion-1" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0200</td>
+<td><code>numtod</code></td>
+<td>L1 S1 S2</td>
+<td>Convert integer L1 to double (S1 = high word, S2 = low word).</td>
+</tr>
+<tr>
+<td>0x0201</td>
+<td><code>dtonumz</code></td>
+<td>L1 L2 S1</td>
+<td>Convert double (L1:L2) to integer (truncate toward zero).</td>
+</tr>
+<tr>
+<td>0x0202</td>
+<td><code>dtonumn</code></td>
+<td>L1 L2 S1</td>
+<td>Convert double (L1:L2) to integer (round to nearest).</td>
+</tr>
+<tr>
+<td>0x0203</td>
+<td><code>ftod</code></td>
+<td>L1 S1 S2</td>
+<td>Convert single-precision float L1 to double (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0204</td>
+<td><code>dtof</code></td>
+<td>L1 L2 S1</td>
+<td>Convert double (L1:L2) to single-precision float S1.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ch29--rounding-1">Rounding<a class="heading-anchor" href="#ch29--rounding-1" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0208</td>
+<td><code>dceil</code></td>
+<td>L1 L2 S1 S2</td>
+<td>Round double (L1:L2) up; result in double format (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0209</td>
+<td><code>dfloor</code></td>
+<td>L1 L2 S1 S2</td>
+<td>Round double (L1:L2) down; result in double format (S1:S2).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ch29--arithmetic-1">Arithmetic<a class="heading-anchor" href="#ch29--arithmetic-1" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0210</td>
+<td><code>dadd</code></td>
+<td>L1 L2 L3 L4 S1 S2</td>
+<td>(L1:L2) + (L3:L4) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0211</td>
+<td><code>dsub</code></td>
+<td>L1 L2 L3 L4 S1 S2</td>
+<td>(L1:L2) - (L3:L4) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0212</td>
+<td><code>dmul</code></td>
+<td>L1 L2 L3 L4 S1 S2</td>
+<td>(L1:L2) × (L3:L4) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0213</td>
+<td><code>ddiv</code></td>
+<td>L1 L2 L3 L4 S1 S2</td>
+<td>(L1:L2) ÷ (L3:L4) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0214</td>
+<td><code>dmodr</code></td>
+<td>L1 L2 L3 L4 S1 S2</td>
+<td>Remainder of (L1:L2) ÷ (L3:L4) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0215</td>
+<td><code>dmodq</code></td>
+<td>L1 L2 L3 L4 S1 S2</td>
+<td>Quotient of (L1:L2) ÷ (L3:L4) → (S1:S2), truncated toward zero.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ch29--transcendental-functions-1">Transcendental Functions<a class="heading-anchor" href="#ch29--transcendental-functions-1" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0218</td>
+<td><code>dsqrt</code></td>
+<td>L1 L2 S1 S2</td>
+<td>√(L1:L2) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0219</td>
+<td><code>dexp</code></td>
+<td>L1 L2 S1 S2</td>
+<td>e^(L1:L2) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x021A</td>
+<td><code>dlog</code></td>
+<td>L1 L2 S1 S2</td>
+<td>ln(L1:L2) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x021B</td>
+<td><code>dpow</code></td>
+<td>L1 L2 L3 L4 S1 S2</td>
+<td>(L1:L2)^(L3:L4) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0220</td>
+<td><code>dsin</code></td>
+<td>L1 L2 S1 S2</td>
+<td>sin(L1:L2) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0221</td>
+<td><code>dcos</code></td>
+<td>L1 L2 S1 S2</td>
+<td>cos(L1:L2) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0222</td>
+<td><code>dtan</code></td>
+<td>L1 L2 S1 S2</td>
+<td>tan(L1:L2) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0223</td>
+<td><code>dasin</code></td>
+<td>L1 L2 S1 S2</td>
+<td>arcsin(L1:L2) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0224</td>
+<td><code>dacos</code></td>
+<td>L1 L2 S1 S2</td>
+<td>arccos(L1:L2) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0225</td>
+<td><code>datan</code></td>
+<td>L1 L2 S1 S2</td>
+<td>arctan(L1:L2) → (S1:S2).</td>
+</tr>
+<tr>
+<td>0x0226</td>
+<td><code>datan2</code></td>
+<td>L1 L2 L3 L4 S1 S2</td>
+<td>arctan((L1:L2)/(L3:L4)) → (S1:S2).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ch29--double-comparison-and-special-value-tests">Double Comparison and Special Value Tests<a class="heading-anchor" href="#ch29--double-comparison-and-special-value-tests" aria-hidden="true" tabindex="-1">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Operands</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0230</td>
+<td><code>jdeq</code></td>
+<td>L1 L2 L3 L4 L5 L6 Br1</td>
+<td>Branch if |(L1:L2) - (L3:L4)| ≤ (L5:L6).</td>
+</tr>
+<tr>
+<td>0x0231</td>
+<td><code>jdne</code></td>
+<td>L1 L2 L3 L4 L5 L6 Br1</td>
+<td>Branch if |(L1:L2) - (L3:L4)| &gt; (L5:L6).</td>
+</tr>
+<tr>
+<td>0x0232</td>
+<td><code>jdlt</code></td>
+<td>L1 L2 L3 L4 Br1</td>
+<td>Branch if (L1:L2) &lt; (L3:L4).</td>
+</tr>
+<tr>
+<td>0x0233</td>
+<td><code>jdle</code></td>
+<td>L1 L2 L3 L4 Br1</td>
+<td>Branch if (L1:L2) ≤ (L3:L4).</td>
+</tr>
+<tr>
+<td>0x0234</td>
+<td><code>jdgt</code></td>
+<td>L1 L2 L3 L4 Br1</td>
+<td>Branch if (L1:L2) &gt; (L3:L4).</td>
+</tr>
+<tr>
+<td>0x0235</td>
+<td><code>jdge</code></td>
+<td>L1 L2 L3 L4 Br1</td>
+<td>Branch if (L1:L2) ≥ (L3:L4).</td>
+</tr>
+<tr>
+<td>0x0238</td>
+<td><code>jdisnan</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if (L1:L2) is NaN.</td>
+</tr>
+<tr>
+<td>0x0239</td>
+<td><code>jdisinf</code></td>
+<td>L1 L2 Br1</td>
+<td>Branch if (L1:L2) is ±Infinity.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-29-3-16">29.3.16 Synthetic Opcodes (Compiler Macros)<a class="heading-anchor" href="#sec-29-3-16" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler provides four synthetic opcodes that are not real Glulx
+instructions but are expanded into equivalent real instructions during assembly.
+They are defined in the <code>opmacros_table_g</code> table:</p>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Expands To</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pull</code> S1</td>
+<td><code>copy sp S1</code></td>
+<td>Pop the top stack value into S1.</td>
+</tr>
+<tr>
+<td><code>push</code> L1</td>
+<td><code>copy L1 sp</code></td>
+<td>Push L1 onto the stack.</td>
+</tr>
+<tr>
+<td><code>dload</code> L1 S1 S2</td>
+<td>Two <code>aload</code> instructions</td>
+<td>Load a double (8-byte) value from address L1.</td>
+</tr>
+<tr>
+<td><code>dstore</code> L1 L2 L3</td>
+<td>Two <code>astore</code> instructions</td>
+<td>Store a double (8-byte) value to address L1.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>pull</code> and <code>push</code> macros provide syntactic convenience for stack operations.
+The <code>dload</code> and <code>dstore</code> macros support double-precision floating-point values
+by loading or storing two consecutive 32-bit words.</p>
+<h2 id="sec-29-4">29.4 Function Call Conventions<a class="heading-anchor" href="#sec-29-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Glulx supports two function types, distinguished by a type byte at the beginning
+of the function's code in memory.</p>
+<h3 id="sec-29-4-1">29.4.1 Function Types<a class="heading-anchor" href="#sec-29-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Type C1 (0xC1) - Local-argument functions.</strong> This is the standard function
+type used by the compiler for most routines. The caller copies arguments into
+the function's local variables. If the caller passes more arguments than the
+function declares, it discards the extras. If fewer arguments are passed, the
+remaining locals are initialized to zero.</p>
+<p><strong>Type C0 (0xC0) - Stack-argument functions.</strong> Arguments remain on the stack
+rather than being copied into locals. The function accesses its arguments by
+popping them from the stack or using <code>stkpeek</code>. This type is used for functions
+whose first local is named <code>_vararg_count</code>. In the compiled output, the compiler
+emits a <code>@copy sp _vararg_count;</code> instruction at the start of the function body
+to move the argument count from the stack into the first local.</p>
+<p>The compiler writes the function type byte as follows:</p>
+<pre data-lang="c"><code class="language-c"><span class="tok-keyword">if</span> (stackargs)
+    byteout(<span class="tok-num">0xC0</span>, <span class="tok-num">0</span>); <span class="tok-comment">/* Stack-argument function */</span>
+<span class="tok-keyword">else</span>
+    byteout(<span class="tok-num">0xC1</span>, <span class="tok-num">0</span>); <span class="tok-comment">/* Local-argument function */</span>
+</code></pre>
+<h3 id="sec-29-4-2">29.4.2 Function Format in Memory<a class="heading-anchor" href="#sec-29-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A function in memory has the following layout:</p>
+<pre><code>Byte 0:       Type byte (0xC0 or 0xC1)
+Bytes 1+:     LocalType/LocalCount pairs (2 bytes each)
+                LocalType = 4 (always, for 32-bit locals)
+                LocalCount = 1-255
+                Multiple pairs if more than 255 locals
+              Terminated by a single 0/0 pair (no alignment padding)
+Thereafter:   Executable opcodes
+</code></pre>
+<p>The compiler always uses 4-byte locals. If a function has more than 255 locals,
+multiple LocalType/LocalCount pairs are emitted, each with LocalType = 4 and
+LocalCount ≤ 255.</p>
+<h3 id="sec-29-4-3">29.4.3 Calling Mechanisms<a class="heading-anchor" href="#sec-29-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Functions can be called using several opcodes:</p>
+<ul>
+<li>
+<p><strong><code>call</code> (0x30):</strong> The general calling opcode. Push arguments onto the stack
+before the call. The first operand is the function address, the second is the
+argument count, and the third is the store destination for the return value.</p>
+</li>
+<li>
+<p><strong><code>callf</code> (0x160), <code>callfi</code> (0x161), <code>callfii</code> (0x162), <code>callfiii</code> (0x163):</strong>
+Optimized calling opcodes for 0, 1, 2, or 3 arguments respectively. Arguments
+are passed as inline operands, avoiding the need to push them onto the stack.
+The compiler prefers these for efficiency when the argument count is small and
+known at compile time.</p>
+</li>
+<li>
+<p><strong><code>tailcall</code> (0x34):</strong> A tail call that reuses the current stack frame. The
+function's return value is delivered directly to the original caller, saving
+one stack frame.</p>
+</li>
+</ul>
+<h3 id="sec-29-4-4">29.4.4 Exception Handling with Catch/Throw<a class="heading-anchor" href="#sec-29-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>catch</code> and <code>throw</code> opcodes provide a non-local return mechanism:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Catch/throw example:</span>
+<span class="tok-asm">@catch</span> token ?label;
+<span class="tok-comment">! ... code that may throw ...</span>
+.label;
+<span class="tok-comment">! Execution continues here after catch or throw.</span>
+</code></pre>
+<p>The <code>catch</code> opcode generates a unique token (stored in S1) and branches to the
+label. If <code>throw</code> is later called with the same token, the stack is unwound to
+the catch point, and the thrown value is stored as if <code>catch</code> had returned it.</p>
+<h2 id="sec-29-5">29.5 Memory Operations<a class="heading-anchor" href="#sec-29-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-29-5-1">29.5.1 Array Access Patterns<a class="heading-anchor" href="#sec-29-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>aload</code>/<code>astore</code> family provides indexed access to arrays in memory. The
+computed address formula depends on the element size:</p>
+<table>
+<thead>
+<tr>
+<th>Opcode Pair</th>
+<th>Element Size</th>
+<th>Address Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aload</code> / <code>astore</code></td>
+<td>32-bit (4 bytes)</td>
+<td>base + 4 × index</td>
+</tr>
+<tr>
+<td><code>aloads</code> / <code>astores</code></td>
+<td>16-bit (2 bytes)</td>
+<td>base + 2 × index</td>
+</tr>
+<tr>
+<td><code>aloadb</code> / <code>astoreb</code></td>
+<td>8-bit (1 byte)</td>
+<td>base + index</td>
+</tr>
+<tr>
+<td><code>aloadbit</code> / <code>astorebit</code></td>
+<td>1 bit</td>
+<td>byte (base + index/8), bit (index mod 8)</td>
+</tr>
+</tbody>
+</table>
+<p>In source code, the <code>--&gt;</code> operator compiles to <code>aload</code>/<code>astore</code> and the <code>-&gt;</code>
+operator compiles to <code>aloadb</code>/<code>astoreb</code>.</p>
+<h3 id="sec-29-5-2">29.5.2 Block Memory Operations<a class="heading-anchor" href="#sec-29-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>mzero</code> and <code>mcopy</code> opcodes operate on contiguous blocks of memory:</p>
+<ul>
+<li><code>mzero</code> sets a region to all zeros. Useful for initializing arrays or clearing
+buffers.</li>
+<li><code>mcopy</code> copies a block of bytes from one address to another. The operation
+handles overlapping regions correctly (similar to C's <code>memmove</code> rather than
+<code>memcpy</code>).</li>
+</ul>
+<p>Both opcodes can only write to RAM (addresses ≥ RAMSTART).</p>
+<h3 id="sec-29-5-3">29.5.3 Heap Management<a class="heading-anchor" href="#sec-29-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>malloc</code> and <code>mfree</code> opcodes provide dynamic memory allocation. Memory is
+allocated from the extended memory region (above ENDMEM), and the interpreter
+may need to grow the memory map to accommodate allocations.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Allocate and free memory:</span>
+<span class="tok-asm">@malloc</span> <span class="tok-num">1024</span> ptr;      <span class="tok-comment">! Allocate 1024 bytes</span>
+<span class="tok-keyword">if</span> (ptr == <span class="tok-num">0</span>) {
+    <span class="tok-comment">! Allocation failed</span>
+}
+<span class="tok-comment">! ... use the memory ...</span>
+<span class="tok-asm">@mfree</span> ptr;            <span class="tok-comment">! Free the allocated block</span>
+</code></pre>
+<p>The address passed to <code>mfree</code> must be exactly the address returned by <code>malloc</code>.
+There is no realloc operation.</p>
+<h3 id="sec-29-5-4">29.5.4 Memory Protection<a class="heading-anchor" href="#sec-29-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>protect</code> opcode designates a memory range that should not be overwritten
+during save/restore operations. This is typically used to preserve the current
+screen state or other transient data:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@protect</span> address length;
+</code></pre>
+<p>Only one region can be protected at a time. Calling <code>protect</code> again replaces the
+previous protection. Calling <code>protect 0 0;</code> removes protection entirely.</p>
+<h3 id="sec-29-5-5">29.5.5 Memory Resizing<a class="heading-anchor" href="#sec-29-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>setmemsize</code> opcode requests that the interpreter grow (or shrink) the total
+memory map:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@setmemsize</span> new_size result;
+</code></pre>
+<p>The new size must be a multiple of 256 and≥ ENDMEM (the original memory size).
+The result is 0 on success and 1 on failure. The heap manager uses this
+primarily internally.</p>
+<h2 id="sec-29-6">29.6 Search Opcodes<a class="heading-anchor" href="#sec-29-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The three search opcodes provide efficient searching of structured data in
+memory. The compiler's veneer routines use them heavily for object property
+table lookups. The compiler defines internal constants for these opcodes:
+<code>linearsearch_gc</code> = 73, <code>binarysearch_gc</code> = 74, <code>linkedsearch_gc</code> = 75.</p>
+<h3 id="sec-29-6-1">29.6.1 Common Parameters<a class="heading-anchor" href="#sec-29-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All three search opcodes share a set of common parameter conventions:</p>
+<ul>
+<li><strong>Key</strong>: The value to search for, or (if <code>KeyIndirect</code> flag is set) the
+address of the key value in memory.</li>
+<li><strong>KeySize</strong>: Specifies the key's size in bytes, which is restricted to 1, 2,
+or 4.</li>
+<li><strong>Start</strong>: The base address of the data structure(s) to search.</li>
+<li><strong>StructSize</strong>: The size of each structure in bytes.</li>
+<li><strong>KeyOffset</strong>: The byte offset within each structure where the key field is
+located.</li>
+<li><strong>Options</strong>: A bitmask of option flags (see below).</li>
+<li><strong>Result</strong>: The store destination for the search result.</li>
+</ul>
+<h3 id="sec-29-6-2">29.6.2 Option Flags<a class="heading-anchor" href="#sec-29-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Value</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td>1</td>
+<td><code>KeyIndirect</code></td>
+<td>The Key operand is an address pointing to the key value, not the value itself.</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>2</td>
+<td><code>ZeroKeyTerminates</code></td>
+<td>Stop searching when a structure with an all-zero key field is found (before comparing).</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>4</td>
+<td><code>ReturnIndex</code></td>
+<td>Return the index of the matching structure (0-based) instead of its address. If no match, return -1 (0xFFFFFFFF).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-29-6-3">29.6.3 linearsearch (0x0150)<a class="heading-anchor" href="#sec-29-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>linearsearch Key KeySize Start StructSize NumStructs KeyOffset Options Result
+</code></pre>
+<p>Searches sequentially through an array of structures starting at <code>Start</code>. Each
+structure is <code>StructSize</code> bytes long. The search compares the key field at
+<code>KeyOffset</code> within each structure against <code>Key</code>. The search examines at most
+<code>NumStructs</code> structures. If <code>NumStructs</code> is -1 (0xFFFFFFFF), the search
+continues until a match is found or a zero-key terminator is encountered (the
+<code>ZeroKeyTerminates</code> flag should typically be set in this case).</p>
+<p><strong>Return value:</strong> The address of the matching structure, or 0 if no match is
+found. If <code>ReturnIndex</code> is set, returns the index or -1.</p>
+<p>All three option flags (<code>KeyIndirect</code>, <code>ZeroKeyTerminates</code>, <code>ReturnIndex</code>) are
+valid for <code>linearsearch</code>.</p>
+<h3 id="sec-29-6-4">29.6.4 binarysearch (0x0151)<a class="heading-anchor" href="#sec-29-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>binarysearch Key KeySize Start StructSize NumStructs KeyOffset Options Result
+</code></pre>
+<p>Carries out a binary search on an array of structures that has to be sorted by
+key in ascending sequence beforehand. Keys are compared as big-endian unsigned
+integers of the specified <code>KeySize</code>. The array must not contain duplicate keys,
+and <code>NumStructs</code> must be the exact number of structures (not -1).</p>
+<p><strong>Return value:</strong> The address of the matching structure, or 0 if no match. If
+<code>ReturnIndex</code> is set, returns the index or -1.</p>
+<p>Only <code>KeyIndirect</code> and <code>ReturnIndex</code> are valid for <code>binarysearch</code>. The
+<code>ZeroKeyTerminates</code> flag is not supported.</p>
+<p>The compiler's veneer uses <code>binarysearch</code> for property table lookups:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Example from the veneer (simplified):</span>
+<span class="tok-asm">@binarysearch</span> id <span class="tok-num">2</span> otab <span class="tok-num">10</span> max <span class="tok-num">0</span> <span class="tok-num">0</span> res;
+</code></pre>
+<h3 id="sec-29-6-5">29.6.5 linkedsearch (0x0152)<a class="heading-anchor" href="#sec-29-6-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>linkedsearch Key KeySize Start KeyOffset NextOffset Options Result
+</code></pre>
+<p>Searches a linked list of structures. Unlike the array-based search opcodes,
+<code>linkedsearch</code> does not take <code>StructSize</code> or <code>NumStructs</code> parameters. Instead,
+it takes <code>NextOffset</code>, the byte offset within each structure of a 4-byte pointer
+to the next structure. A pointer value of 0 marks the end of the list.</p>
+<p><strong>Return value:</strong> The address of the matching structure, or 0 if no match.</p>
+<p>Only <code>KeyIndirect</code> and <code>ZeroKeyTerminates</code> are valid for <code>linkedsearch</code>. The
+<code>ReturnIndex</code> flag is not supported (since linked lists have no natural index
+ordering).</p>
+<h3 id="sec-29-6-6">29.6.6 Search Opcode Summary<a class="heading-anchor" href="#sec-29-6-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th><code>linearsearch</code></th>
+<th><code>binarysearch</code></th>
+<th><code>linkedsearch</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data structure</td>
+<td>Array</td>
+<td>Sorted array</td>
+<td>Linked list</td>
+</tr>
+<tr>
+<td>Operand count</td>
+<td>8</td>
+<td>8</td>
+<td>7</td>
+</tr>
+<tr>
+<td>KeyIndirect</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>ZeroKeyTerminates</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>ReturnIndex</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Unlimited count</td>
+<td>✓ (NumStructs = -1)</td>
+<td>✗</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Key comparison</td>
+<td>Byte-level</td>
+<td>Big-endian unsigned</td>
+<td>Byte-level</td>
+</tr>
+<tr>
+<td>Requires sorted data</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-29-7">29.7 I/O Through Glk<a class="heading-anchor" href="#sec-29-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section describes how programs interact with the Glk I/O library at the
+assembly level. For the architectural overview of the Glk I/O layer, see <a href="ch28.html#sec-28-8" class="xref">§28.8</a>.</p>
+<h3 id="sec-29-7-1">29.7.1 The @glk Instruction<a class="heading-anchor" href="#sec-29-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>@glk</code> assembly instruction is the primary mechanism for calling Glk API
+functions:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@glk</span> selector argcount result;
+</code></pre>
+<p>The arguments to the Glk function must be pushed onto the stack before the
+<code>@glk</code> instruction is executed. Arguments are pushed in reverse order so that
+the first argument is on top of the stack:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Call glk_put_char('A'):</span>
+<span class="tok-asm">@push</span> <span class="tok-num">65</span>;              <span class="tok-comment">! Push the character 'A'</span>
+<span class="tok-asm">@glk</span> <span class="tok-num">$0080</span> <span class="tok-num">1</span> result;   <span class="tok-comment">! selector=$0080 (glk_put_char), 1 argument</span>
+</code></pre>
+<p>For Glk functions that take no arguments:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Call glk_gestalt(gestalt_Version, 0):</span>
+<span class="tok-asm">@push</span> <span class="tok-num">0</span>;               <span class="tok-comment">! Push second argument</span>
+<span class="tok-asm">@push</span> <span class="tok-num">0</span>;               <span class="tok-comment">! Push first argument (gestalt_Version = 0)</span>
+<span class="tok-asm">@glk</span> <span class="tok-num">$0004</span> <span class="tok-num">2</span> result;   <span class="tok-comment">! selector=$0004 (glk_gestalt), 2 arguments</span>
+</code></pre>
+<h3 id="sec-29-7-2">29.7.2 Glk Function Selectors<a class="heading-anchor" href="#sec-29-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The Glk function selector is a numeric identifier for each Glk API function.
+Common selectors include:</p>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Glk Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$0004</code></td>
+<td><code>glk_gestalt</code></td>
+<td>Query Glk capabilities.</td>
+</tr>
+<tr>
+<td><code>$0020</code></td>
+<td><code>glk_window_iterate</code></td>
+<td>Iterate over windows.</td>
+</tr>
+<tr>
+<td><code>$0023</code></td>
+<td><code>glk_window_open</code></td>
+<td>Open a new window.</td>
+</tr>
+<tr>
+<td><code>$0025</code></td>
+<td><code>glk_window_get_size</code></td>
+<td>Get window dimensions.</td>
+</tr>
+<tr>
+<td><code>$0080</code></td>
+<td><code>glk_put_char</code></td>
+<td>Output a single character.</td>
+</tr>
+<tr>
+<td><code>$0081</code></td>
+<td><code>glk_put_char_stream</code></td>
+<td>Output a character to a stream.</td>
+</tr>
+<tr>
+<td><code>$0084</code></td>
+<td><code>glk_put_buffer</code></td>
+<td>Output a buffer of characters.</td>
+</tr>
+<tr>
+<td><code>$00A0</code></td>
+<td><code>glk_char_to_lower</code></td>
+<td>Convert character to lowercase.</td>
+</tr>
+<tr>
+<td><code>$00D0</code></td>
+<td><code>glk_request_line_event</code></td>
+<td>Request line input.</td>
+</tr>
+<tr>
+<td><code>$00D2</code></td>
+<td><code>glk_request_char_event</code></td>
+<td>Request character input.</td>
+</tr>
+<tr>
+<td><code>$00C0</code></td>
+<td><code>glk_select</code></td>
+<td>Wait for and retrieve an event.</td>
+</tr>
+<tr>
+<td><code>$0062</code></td>
+<td><code>glk_fileref_create_by_prompt</code></td>
+<td>Prompt user for a file.</td>
+</tr>
+</tbody>
+</table>
+<p>These selectors are defined in the <code>infglk.h</code> header file. The Glk specification
+documents the complete set of selectors.</p>
+<h3 id="sec-29-7-3">29.7.3 The Glk__Wrap Veneer Routine<a class="heading-anchor" href="#sec-29-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When source code calls <code>glk()</code> as a system function, the compiler emits a call
+to the <code>Glk__Wrap</code> veneer routine rather than an inline <code>@glk</code> instruction. This
+is because the high-level <code>glk()</code> call uses the standard calling convention
+(push all arguments, including the selector, onto the stack). At the same time,
+the <code>@glk</code> opcode requires the selector as an inline operand.</p>
+<p>The <code>Glk__Wrap</code> veneer routine bridges these calling conventions:</p>
+<ol>
+<li>It receives all arguments on the stack (selector + Glk arguments).</li>
+<li>It pops the selector into a local variable.</li>
+<li>It adjusts the argument count.</li>
+<li>It calls <code>@glk</code> with the selector, count, and result.</li>
+<li>It returns the result.</li>
+</ol>
+<h3 id="sec-29-7-4">29.7.4 Setting the I/O System<a class="heading-anchor" href="#sec-29-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Before any output can occur, the program must select an I/O system. The standard
+library does this during initialization, but programs that bypass the library
+must do it manually:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Enable Glk I/O:</span>
+<span class="tok-asm">@setiosys</span> <span class="tok-num">2</span> <span class="tok-num">0</span>;
+
+<span class="tok-comment">! Check current I/O system:</span>
+<span class="tok-asm">@getiosys</span> mode rock;
+<span class="tok-comment">! mode = 2 (Glk), rock = 0</span>
+</code></pre>
+<p>The <code>setiosys</code> opcode takes two operands: the mode number and a &quot;rock&quot; value.
+For Glk mode, the rock is unused (conventionally 0). For filter mode, the rock
+is the address of the filter function.</p>
+<h3 id="sec-29-7-5">29.7.5 String Types<a class="heading-anchor" href="#sec-29-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>streamstr</code> opcode decodes and outputs strings from memory. Three string
+formats are supported, identified by the first byte:</p>
+<table>
+<thead>
+<tr>
+<th>Type Byte</th>
+<th>Format</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0xE0</td>
+<td>C-style</td>
+<td>Null-terminated sequence of 8-bit characters.</td>
+</tr>
+<tr>
+<td>0xE1</td>
+<td>Huffman</td>
+<td>Compressed string decoded using the string decoding table.</td>
+</tr>
+<tr>
+<td>0xE2</td>
+<td>Unicode</td>
+<td>Three bytes of padding, then null-terminated 32-bit characters.</td>
+</tr>
+</tbody>
+</table>
+<p>The compiler typically generates E1 (compressed) strings to reduce game file
+size, using the Huffman table whose address is stored in the header at offset
+0x1C.</p>
+<h2 id="sec-29-8">29.8 The <code>@</code> Assembly Notation<a class="heading-anchor" href="#sec-29-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>You can embed Glulx assembly instructions directly in source code using the <code>@</code>
+prefix. This section describes the syntax and conventions.</p>
+<h3 id="sec-29-8-1">29.8.1 Basic Syntax<a class="heading-anchor" href="#sec-29-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Assembly instructions follow the pattern:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@opcode</span> operand1 operand2 ... operandN;
+</code></pre>
+<p>Each operand can be:</p>
+<ul>
+<li>A <strong>constant</strong>: a decimal number, hex number (<code>$FF</code>), or binary number
+(<code>$$1010</code>).</li>
+<li>A <strong>variable</strong>: a local or global variable name.</li>
+<li>The <strong>stack pointer</strong>: <code>sp</code> (variable 0).</li>
+<li>A <strong>label</strong>: prefixed with <code>?</code> for branch targets.</li>
+</ul>
+<p>Store destinations (the operand where a result is written) are written as a
+variable name or <code>sp</code> - no special prefix is needed.</p>
+<h3 id="sec-29-8-2">29.8.2 Branch Targets<a class="heading-anchor" href="#sec-29-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For branch instructions, the last operand is a branch target, specified as
+<code>?label</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@jz</span> x ?is_zero;
+<span class="tok-comment">! ... code for non-zero case ...</span>
+.is_zero;
+<span class="tok-comment">! ... code for zero case ...</span>
+</code></pre>
+<p>Unlike Z-Machine assembly, Glulx <code>@</code>-assembly provides no <code>?rtrue</code> or <code>?rfalse</code>
+shorthands. Every <code>?label</code> branch target must name a label defined in the
+current routine; writing <code>?rtrue</code> or <code>?rfalse</code> is treated as a reference to an
+ordinary label, and - since no such label is defined - the routine fails to
+compile with the error &quot;Routine contains no such label as&quot; followed by the
+offending name. To return from a branch, jump to a label whose code performs the
+return:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@jeq</span> a b ?is_equal;    <span class="tok-comment">! Branch if a == b</span>
+<span class="tok-comment">! ... code for the a != b case ...</span>
+.is_equal;
+<span class="tok-asm">@return</span> <span class="tok-num">1</span>;             <span class="tok-comment">! Return 1 (true)</span>
+</code></pre>
+<p>The Glulx VM does reserve branch <em>offsets</em> 0 and 1 to mean &quot;return 0&quot; and
+&quot;return 1&quot; (see <a href="#sec-29-3-2" class="xref">§29.3.2</a>), but the compiler generates those internally; there is
+no <code>@</code>-assembly syntax for them.</p>
+<h3 id="sec-29-8-3">29.8.3 Common Assembly Patterns<a class="heading-anchor" href="#sec-29-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Copying values:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@copy</span> source destination;  <span class="tok-comment">! Copy a 32-bit value</span>
+<span class="tok-asm">@copy</span> sp temp;             <span class="tok-comment">! Pop stack into temp</span>
+<span class="tok-asm">@copy</span> value sp;            <span class="tok-comment">! Push value onto stack</span>
+</code></pre>
+<p><strong>Using the synthetic pull/push macros:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@pull</span> temp;                <span class="tok-comment">! Equivalent to @copy sp temp;</span>
+<span class="tok-asm">@push</span> value;               <span class="tok-comment">! Equivalent to @copy value sp;</span>
+</code></pre>
+<p><strong>Calling functions:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Call with inline arguments (preferred for 0-3 args):</span>
+<span class="tok-asm">@callfi</span> MyFunc <span class="tok-num">42</span> result;        <span class="tok-comment">! Call MyFunc(42), store result</span>
+<span class="tok-asm">@callfii</span> MyFunc <span class="tok-num">1</span> <span class="tok-num">2</span> result;      <span class="tok-comment">! Call MyFunc(1, 2)</span>
+<span class="tok-asm">@callfiii</span> MyFunc <span class="tok-num">1</span> <span class="tok-num">2</span> <span class="tok-num">3</span> result;   <span class="tok-comment">! Call MyFunc(1, 2, 3)</span>
+
+<span class="tok-comment">! General call with stack arguments:</span>
+<span class="tok-asm">@push</span> arg3;
+<span class="tok-asm">@push</span> arg2;
+<span class="tok-asm">@push</span> arg1;
+<span class="tok-asm">@call</span> func <span class="tok-num">3</span> result;             <span class="tok-comment">! Call func(arg1, arg2, arg3)</span>
+</code></pre>
+<p><strong>Array access:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@aload</span> base index result;       <span class="tok-comment">! result = base--&gt;index</span>
+<span class="tok-asm">@aloadb</span> base index result;      <span class="tok-comment">! result = base-&gt;index</span>
+<span class="tok-asm">@astore</span> base index value;       <span class="tok-comment">! base--&gt;index = value</span>
+<span class="tok-asm">@astoreb</span> base index value;      <span class="tok-comment">! base-&gt;index = value</span>
+</code></pre>
+<p><strong>Glk calls:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Put a character (push args in reverse order):</span>
+<span class="tok-asm">@push</span> <span class="tok-num">65</span>;                        <span class="tok-comment">! Character 'A'</span>
+<span class="tok-asm">@glk</span> <span class="tok-num">$0080</span> <span class="tok-num">1</span> result;            <span class="tok-comment">! glk_put_char('A')</span>
+
+<span class="tok-comment">! Open a window (5 arguments):</span>
+<span class="tok-asm">@push</span> <span class="tok-num">0</span>;                         <span class="tok-comment">! rock</span>
+<span class="tok-asm">@push</span> <span class="tok-num">0</span>;                         <span class="tok-comment">! wintype (pair)</span>
+<span class="tok-asm">@push</span> <span class="tok-num">0</span>;                         <span class="tok-comment">! method</span>
+<span class="tok-asm">@push</span> <span class="tok-num">0</span>;                         <span class="tok-comment">! size</span>
+<span class="tok-asm">@push</span> <span class="tok-num">0</span>;                         <span class="tok-comment">! split</span>
+<span class="tok-asm">@glk</span> <span class="tok-num">$0023</span> <span class="tok-num">5</span> win;               <span class="tok-comment">! glk_window_open(...)</span>
+</code></pre>
+<p><strong>I/O setup:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@setiosys</span> <span class="tok-num">2</span> <span class="tok-num">0</span>;                   <span class="tok-comment">! Enable Glk I/O</span>
+</code></pre>
+<p><strong>Gestalt queries:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@gestalt</span> <span class="tok-num">11</span> <span class="tok-num">0</span> result;            <span class="tok-comment">! Check float support</span>
+<span class="tok-keyword">if</span> (result) {
+    <span class="tok-comment">! Floating-point opcodes are available</span>
+}
+
+<span class="tok-asm">@gestalt</span> <span class="tok-num">0</span> <span class="tok-num">0</span> version;            <span class="tok-comment">! Get Glulx VM version</span>
+</code></pre>
+<p><strong>Float operations:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@numtof</span> <span class="tok-num">42</span> fval;                 <span class="tok-comment">! Convert integer 42 to float</span>
+<span class="tok-asm">@fadd</span> fval <span class="tok-num">$3F800000</span> fval;       <span class="tok-comment">! fval = fval + 1.0</span>
+<span class="tok-asm">@fmul</span> fval fval fsquared;        <span class="tok-comment">! fsquared = fval * fval</span>
+<span class="tok-asm">@ftonumz</span> fsquared ival;          <span class="tok-comment">! Convert float to integer</span>
+</code></pre>
+<p><strong>Stack manipulation:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@stkcount</span> n;                     <span class="tok-comment">! How many values on the stack?</span>
+<span class="tok-asm">@stkpeek</span> <span class="tok-num">0</span> top;                  <span class="tok-comment">! Read top value without popping</span>
+<span class="tok-asm">@stkswap</span>;                        <span class="tok-comment">! Swap top two values</span>
+<span class="tok-asm">@stkroll</span> <span class="tok-num">3</span> <span class="tok-num">1</span>;                    <span class="tok-comment">! Rotate top 3 values by 1 position</span>
+</code></pre>
+<h3 id="sec-29-8-4">29.8.4 Custom Opcode Syntax<a class="heading-anchor" href="#sec-29-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>If the compiler does not recognize an opcode name, it can still assemble the
+instruction using a numeric opcode specification. This allows programs to use
+opcodes that the compiler does not have built-in support for:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span><span class="tok-str">"S3:304"</span> L1 L2 result;   <span class="tok-comment">! Equivalent to @glk L1 L2 result; (304 = 0x130)</span>
+</code></pre>
+<p>The format is <code>@&quot;FlagsCount:Code&quot;</code> where:</p>
+<ul>
+<li><code>Flags</code> is an optional sequence of letter flags: <code>S</code> marks the last operand as
+a store, <code>SS</code> marks the last two operands as stores (equivalent to setting
+both <code>St</code> and <code>St2</code>), <code>B</code> marks the last operand as a branch target, and <code>R</code>
+indicates that execution never continues past this instruction.</li>
+<li><code>Count</code> is a single decimal digit (0-9) giving the number of operands.</li>
+<li><code>Code</code> is the opcode number written as a <strong>decimal</strong> integer.</li>
+</ul>
+<p>For example, <code>@&quot;S3:123&quot;</code> is a three-operand opcode (load, load, store) whose
+opcode number is 123 in decimal, and <code>@&quot;2:234&quot;</code> is a two-operand opcode (both
+loads) whose number is 234. This facility is primarily useful for experimenting
+with new or interpreter-specific opcodes.</p>
+<h3 id="sec-29-8-5">29.8.5 Differences from Z-Machine Assembly<a class="heading-anchor" href="#sec-29-8-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Programmers familiar with Z-machine assembly (<code>@</code> notation in Z-code mode)
+should note these key differences when writing Glulx assembly:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Z-Machine</th>
+<th>Glulx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opcode names</td>
+<td>Z-machine mnemonics (e.g., <code>add</code>, <code>je</code>)</td>
+<td>Glulx mnemonics (e.g., <code>add</code>, <code>jeq</code>)</td>
+</tr>
+<tr>
+<td>Variable encoding</td>
+<td>Variable number (0-255)</td>
+<td>Modes: stack, local offset, RAM offset</td>
+</tr>
+<tr>
+<td>Store operand</td>
+<td>Written as <code>-&gt; variable</code></td>
+<td>Written as just <code>variable</code> or <code>sp</code></td>
+</tr>
+<tr>
+<td>Branch operand</td>
+<td>Written as <code>?label</code> or <code>?~label</code></td>
+<td>Written as <code>?label</code> (no negation)</td>
+</tr>
+<tr>
+<td>Packed addresses</td>
+<td>Used for routines/strings</td>
+<td>Not used - direct byte addresses</td>
+</tr>
+<tr>
+<td>I/O opcodes</td>
+<td>Many (print, read, etc.)</td>
+<td>Few (<code>streamchar</code>, <code>streamnum</code>, <code>streamstr</code>) - rest via <code>@glk</code></td>
+</tr>
+<tr>
+<td>String operand</td>
+<td>In-line Z-encoded text</td>
+<td>Not supported - use <code>streamstr</code> with address</td>
+</tr>
+</tbody>
+</table>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch28.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 28: The Glulx Architecture</span></a><a class="pn pn-next" href="ch30.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 30: Replacing and Extending the Library</span></a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch30">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 30: Replacing and Extending the Library - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html" class="active" aria-current="page">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-30">Chapter 30: Replacing and Extending the Library</h1>
+<p>The library provides a comprehensive framework for interactive fiction, but
+nearly every game needs to customize it. This chapter covers the compiler
+directives and design patterns that allow a game to replace individual library
+routines, define new actions and verbs, extend the class hierarchy, intercept
+library messages, and write reusable library extensions.</p>
+<h2 id="sec-30-1">30.1 The Replace Directive<a class="heading-anchor" href="#sec-30-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>Replace</code> directive tells the compiler that a routine defined later in the
+source should take the place of a routine with the same name that would
+otherwise be defined in an included system file. It has two forms:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Replace</span> routine_name;
+<span class="tok-directive">Replace</span> routine_name preserved_name;
+</code></pre>
+<h3 id="sec-30-1-1">30.1.1 Basic Replacement<a class="heading-anchor" href="#sec-30-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The first form marks the symbol <code>routine_name</code> with the internal flag
+<code>REPLACE_SFLAG</code> (value 2 in the compiler's symbol table). When the compiler
+later encounters a routine definition for that name inside a <strong>system file</strong> (a
+file that begins with the <code>System_file</code> directive), it skips the entire
+definition - reading and discarding tokens until it reaches the closing <code>]</code> -
+and uses the game's own definition instead.</p>
+<p>The key mechanism works as follows:</p>
+<ol>
+<li>The <code>Replace</code> directive sets <code>symbols[token_value].flags |= REPLACE_SFLAG</code> on
+the named symbol.</li>
+<li>When the compiler begins parsing a routine definition, it checks whether the
+symbol has <code>REPLACE_SFLAG</code> set <strong>and</strong> the current file is a system file (via
+<code>is_systemfile()</code>).</li>
+<li>If both conditions are true and there is no rename mapping, the compiler sets
+<code>dont_enter_into_symbol_table = TRUE</code> and consumes tokens until <code>EOF_TT</code> or
+the closing <code>]</code>, effectively discarding the system file's version.</li>
+<li>The game's own definition of the same routine - which appears outside any
+system file - is compiled normally.</li>
+</ol>
+<p>The <code>Replace</code> directive must appear <strong>before</strong> the routine it replaces is
+defined. In practice this means it must appear before the relevant <code>Include</code>
+directive that pulls in the system file. Placing <code>Replace</code> after the routine has
+already been compiled is a compile-time error.</p>
+<h3 id="sec-30-1-2">30.1.2 Replacement with Preservation<a class="heading-anchor" href="#sec-30-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The two-argument form preserves the original routine under a new name:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Replace</span> Banner OriginalBanner;
+</code></pre>
+<p>This tells the compiler to do everything the one-argument form does, but
+additionally to compile the system file's definition under the name
+<code>preserved_name</code> rather than discarding it. The replacement mapping is stored in
+an array of <code>value_pair_t</code> structures:</p>
+<pre data-lang="c"><code class="language-c"><span class="tok-keyword">typedef</span> <span class="tok-keyword">struct</span> value_pair_struct {
+    <span class="tok-keyword">int</span> original_symbol;
+    <span class="tok-keyword">int</span> renamed_symbol;
+} value_pair_t;
+</code></pre>
+<p>When the compiler encounters the routine definition in the system file, it finds
+the rename mapping via <code>find_symbol_replacement()</code>. It compiles the routine body
+under the renamed symbol instead of skipping it entirely. The game can then call
+<code>preserved_name()</code> to invoke the original behavior.</p>
+<h3 id="sec-30-1-3">30.1.3 Constraints<a class="heading-anchor" href="#sec-30-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Several constraints apply to the <code>Replace</code> directive:</p>
+<ul>
+<li><strong>Ordering</strong>: <code>Replace</code> must appear before the routine is defined. The
+compiler does not replace routines retroactively.</li>
+<li><strong>No duplicate rename targets</strong>: With the two-argument form <code>Replace X Y</code>,
+giving the same original routine two different preserved names is an error: &quot;A
+routine cannot be 'Replace'd to more than one new name&quot; (<code>symbols.c:1051</code>).
+The single-argument form <code>Replace X</code> carries no such restriction - the same
+routine may be declared with a plain <code>Replace</code> more than once without error.</li>
+<li><strong>No self-replacement</strong>: The preserved name cannot be the same as the original
+name.</li>
+<li><strong>System files only</strong>: The skip-and-discard mechanism only activates inside
+system files. Replacing a routine defined in the game's own source has no
+effect through this mechanism - the compiler will report a duplicate
+definition.</li>
+</ul>
+<h3 id="sec-30-1-4">30.1.4 Example: Replacing Banner<a class="heading-anchor" href="#sec-30-1-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A common use of <code>Replace</code> is to provide a custom banner:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Replace</span> Banner;
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+
+[ Banner;
+    <span class="tok-keyword">print</span> <span class="tok-str">"The Mysterious Castle<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"An interactive fiction by J. Author<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Release 1 / Serial number 260115<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">new_line</span>;
+];
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;
+</code></pre>
+<p>The library's <code>Banner</code> routine (included via <code>VerbLib</code>) is skipped because
+<code>Replace Banner</code> was issued before the <code>Include</code>. The game's <code>Banner</code> routine is
+compiled instead.</p>
+<h2 id="sec-30-2">30.2 Replacing Library Routines<a class="heading-anchor" href="#sec-30-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Building on the mechanics described in <a href="#sec-30-1" class="xref">§30.1</a>, this section covers practical
+patterns for replacing library routines.</p>
+<h3 id="sec-30-2-1">30.2.1 The Standard Template<a class="heading-anchor" href="#sec-30-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The standard source file structure places <code>Replace</code> directives at the very top,
+before any library includes:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> Story <span class="tok-str">"My Game"</span>;
+<span class="tok-directive">Constant</span> Headline <span class="tok-str">"<span class="tok-esc">^</span>An Interactive Example<span class="tok-esc">^</span>"</span>;
+
+<span class="tok-directive">Replace</span> Banner;
+<span class="tok-directive">Replace</span> DrawStatusLine;
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+
+<span class="tok-comment">! ... game objects and routines ...</span>
+
+[ Banner;
+    <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) Story;
+    <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) Headline;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Release 1<span class="tok-esc">^</span>"</span>;
+];
+
+[ DrawStatusLine width x;
+    <span class="tok-asm">@set_cursor</span> <span class="tok-num">1</span> <span class="tok-num">1</span>;
+    <span class="tok-asm">@split_window</span> <span class="tok-num">1</span>;
+    <span class="tok-asm">@set_window</span> <span class="tok-num">1</span>;
+    <span class="tok-asm">@set_cursor</span> <span class="tok-num">1</span> <span class="tok-num">1</span>;
+    <span class="tok-keyword">style</span> reverse;
+    width = <span class="tok-num">0</span>-&gt;<span class="tok-num">33</span>;
+    <span class="tok-keyword">spaces</span> (width - <span class="tok-num">1</span>);
+    <span class="tok-asm">@set_cursor</span> <span class="tok-num">1</span> <span class="tok-num">2</span>;
+    <span class="tok-keyword">print</span> (name) location;
+    x = width - <span class="tok-num">14</span>;
+    <span class="tok-asm">@set_cursor</span> <span class="tok-num">1</span> x;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Score: "</span>, score;
+    <span class="tok-keyword">style</span> roman;
+    <span class="tok-asm">@set_window</span> <span class="tok-num">0</span>;
+];
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;
+</code></pre>
+<h3 id="sec-30-2-2">30.2.2 Using the Two-Argument Form<a class="heading-anchor" href="#sec-30-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The two-argument form of <code>Replace</code> is especially useful when you want to augment
+the original behavior rather than completely replacing it:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Replace</span> Banner OriginalBanner;
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+
+[ Banner;
+    OriginalBanner();
+    <span class="tok-keyword">new_line</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Visit our website at example.com<span class="tok-esc">^</span>"</span>;
+];
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;
+</code></pre>
+<p>Here <code>OriginalBanner</code> is the library's own <code>Banner</code> routine, compiled under a
+different name. The game's <code>Banner</code> calls it first, then appends additional
+output. This pattern avoids duplication and keeps the replacement compatible
+with future library updates.</p>
+<h3 id="sec-30-2-3">30.2.3 The System_file Directive<a class="heading-anchor" href="#sec-30-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>System_file</code> directive, placed at the top of a source file, marks that file
+as a system file. Only routines defined inside system files can be silently
+replaced by the <code>Replace</code> mechanism. The standard library files (<code>Parser.h</code>,
+<code>VerbLib.h</code>, <code>Grammar.h</code>, and the files they include) all begin with
+<code>System_file</code>.</p>
+<p>If you write your own library extension and want its routines to be replaceable
+by game authors, place <code>System_file</code> at the top of your extension file (see
+<a href="#sec-30-6" class="xref">§30.6</a>).</p>
+<h3 id="sec-30-2-4">30.2.4 Commonly Replaced Routines<a class="heading-anchor" href="#sec-30-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Games frequently replace the following library routines:</p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Defined In</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Banner</code></td>
+<td><code>verblib.h</code></td>
+<td>Prints the game banner at startup</td>
+</tr>
+<tr>
+<td><code>DrawStatusLine</code></td>
+<td><code>parser.h</code></td>
+<td>Draws the status line (Z-machine)</td>
+</tr>
+<tr>
+<td><code>PrintRank</code></td>
+<td><code>#Ifndef</code> default in <code>grammar.h</code></td>
+<td>Prints the player's rank based on score</td>
+</tr>
+<tr>
+<td><code>BeforeParsing</code></td>
+<td><code>Stub</code> in <code>grammar.h</code></td>
+<td>Hook called before each input is parsed</td>
+</tr>
+<tr>
+<td><code>Initialise</code></td>
+<td>Game-defined (not in library)</td>
+<td>Game setup (typically defined by the game)</td>
+</tr>
+</tbody>
+</table>
+<p>Note that routines declared via <code>Stub</code> in <code>grammar.h</code> (see <a href="#sec-30-3" class="xref">§30.3</a>) are intended
+to be defined by the game directly rather than replaced - since the <code>Stub</code> only
+creates a default if the game does not provide one.</p>
+<h2 id="sec-30-3">30.3 The Stub Directive<a class="heading-anchor" href="#sec-30-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>Stub</code> directive creates a minimal do-nothing routine if - and only if - no
+routine of that name has already been defined. Its syntax is:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Stub</span> routine_name N;
+</code></pre>
+<p>Here, N is an integer ranging from 0 to 4 that indicates how many local
+variables the stub routine needs to declare.</p>
+<h3 id="sec-30-3-1">30.3.1 Compiler Mechanics<a class="heading-anchor" href="#sec-30-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the compiler processes a <code>Stub</code> directive:</p>
+<ol>
+<li>It checks whether <code>routine_name</code> already exists in the symbol table as a
+defined routine.</li>
+<li>If the routine <strong>already exists</strong>, the <code>Stub</code> is silently ignored - the
+existing definition takes precedence.</li>
+<li>If the routine <strong>does not exist</strong>, the compiler:
+<ul>
+<li>Sets <code>STUB_SFLAG</code> (value 16) on the symbol.</li>
+<li>Generates a trivial routine body with <code>N</code> dummy local variables named
+<code>dummy1</code> through <code>dummy4</code> (as needed).</li>
+<li>Emits a <code>rfalse</code> instruction (Z-machine) or a <code>return 0</code> instruction
+(Glulx), so the stub always returns <code>false</code> (0).</li>
+<li>Marks the dummy variables as used to suppress &quot;unused variable&quot; compiler
+warnings.</li>
+</ul>
+</li>
+</ol>
+<p>The generated code is equivalent to:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! For Stub SomeRoutine 2;</span>
+[ SomeRoutine dummy1 dummy2;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h3 id="sec-30-3-2">30.3.2 Purpose in the Library<a class="heading-anchor" href="#sec-30-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The primary use of <code>Stub</code> is in the library's <code>grammar.h</code> file, where it
+declares default implementations for all the <strong>entry point routines</strong> that a
+game may optionally define. Because <code>grammar.h</code> is included last (after the
+game's own source), any routine the game defines will already exist in the
+symbol table, causing the corresponding <code>Stub</code> to be skipped. If the game does
+not define a particular entry point, the <code>Stub</code> provides a safe default that
+returns false.</p>
+<p>The complete list of stubs from <code>grammar.h</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Stub</span> AfterLife         <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> AfterPrompt       <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> Amusing           <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> BeforeParsing     <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> ChooseObjects     <span class="tok-num">2</span>;
+<span class="tok-directive">Stub</span> DarkToDark        <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> DeathMessage      <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> Epilogue          <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> GamePostRoutine   <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> GamePreRoutine    <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> InScope           <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> LookRoutine       <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> NewRoom           <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> ObjectDoesNotFit  <span class="tok-num">2</span>;
+<span class="tok-directive">Stub</span> ParseNumber       <span class="tok-num">2</span>;
+<span class="tok-directive">Stub</span> ParserError       <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> PrintTaskName     <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> PrintVerb         <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> TimePasses        <span class="tok-num">0</span>;
+<span class="tok-directive">Stub</span> UnknownVerb       <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> AfterSave         <span class="tok-num">1</span>;
+<span class="tok-directive">Stub</span> AfterRestore      <span class="tok-num">1</span>;
+</code></pre>
+<p><strong>[Glulx]</strong> Three additional stubs are defined when compiling for Glulx:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> TARGET_GLULX;
+<span class="tok-directive">Stub</span> HandleGlkEvent    <span class="tok-num">2</span>;
+<span class="tok-directive">Stub</span> IdentifyGlkObject <span class="tok-num">4</span>;
+<span class="tok-directive">Stub</span> InitGlkWindow     <span class="tok-num">1</span>;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>These Glulx-only entry points handle Glk event processing, object identification
+during save/restore, and window initialization respectively.</p>
+<h3 id="sec-30-3-3">30.3.3 Entry Point Summary<a class="heading-anchor" href="#sec-30-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each stubbed entry point is called at a specific moment during gameplay. The
+following table summarises their purpose and the number of arguments each
+receives:</p>
+<table>
+<thead>
+<tr>
+<th>Entry Point</th>
+<th>Args</th>
+<th>Called When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AfterLife</code></td>
+<td>0</td>
+<td>After the player dies, before &quot;restart/restore&quot; prompt</td>
+</tr>
+<tr>
+<td><code>AfterPrompt</code></td>
+<td>0</td>
+<td>After the command prompt is printed</td>
+</tr>
+<tr>
+<td><code>Amusing</code></td>
+<td>0</td>
+<td>When player wins and types <code>AMUSING</code></td>
+</tr>
+<tr>
+<td><code>BeforeParsing</code></td>
+<td>0</td>
+<td>Before each command is parsed</td>
+</tr>
+<tr>
+<td><code>ChooseObjects</code></td>
+<td>2</td>
+<td>During disambiguation to rank objects</td>
+</tr>
+<tr>
+<td><code>DarkToDark</code></td>
+<td>0</td>
+<td>When the player moves from one dark room to another</td>
+</tr>
+<tr>
+<td><code>DeathMessage</code></td>
+<td>0</td>
+<td>To print a custom death message</td>
+</tr>
+<tr>
+<td><code>Epilogue</code></td>
+<td>0</td>
+<td>After winning or dying, before &quot;restart/restore&quot; prompt</td>
+</tr>
+<tr>
+<td><code>GamePostRoutine</code></td>
+<td>0</td>
+<td>After each action, if not already handled</td>
+</tr>
+<tr>
+<td><code>GamePreRoutine</code></td>
+<td>0</td>
+<td>Before each action is processed</td>
+</tr>
+<tr>
+<td><code>InScope</code></td>
+<td>1</td>
+<td>To add objects to scope for a given actor</td>
+</tr>
+<tr>
+<td><code>LookRoutine</code></td>
+<td>0</td>
+<td>After each room description is printed</td>
+</tr>
+<tr>
+<td><code>NewRoom</code></td>
+<td>0</td>
+<td>When the player enters a new room</td>
+</tr>
+<tr>
+<td><code>ObjectDoesNotFit</code></td>
+<td>2</td>
+<td>When an object is too large for a container</td>
+</tr>
+<tr>
+<td><code>ParseNumber</code></td>
+<td>2</td>
+<td>To handle numeric input during parsing</td>
+</tr>
+<tr>
+<td><code>ParserError</code></td>
+<td>1</td>
+<td>To intercept or customize parser error messages</td>
+</tr>
+<tr>
+<td><code>PrintTaskName</code></td>
+<td>1</td>
+<td>To print the name of a scored task</td>
+</tr>
+<tr>
+<td><code>PrintVerb</code></td>
+<td>1</td>
+<td>To print a verb the library does not recognize</td>
+</tr>
+<tr>
+<td><code>TimePasses</code></td>
+<td>0</td>
+<td>At the end of each turn</td>
+</tr>
+<tr>
+<td><code>UnknownVerb</code></td>
+<td>1</td>
+<td>To handle a verb the parser does not recognize</td>
+</tr>
+<tr>
+<td><code>AfterSave</code></td>
+<td>1</td>
+<td>After a save operation (argument: success flag)</td>
+</tr>
+<tr>
+<td><code>AfterRestore</code></td>
+<td>1</td>
+<td>After a restore operation (argument: success flag)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-30-4">30.4 Adding New Actions and Verbs<a class="heading-anchor" href="#sec-30-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>Verb</code>, <code>Extend</code>, and <code>Fake_Action</code> directives allow a game to define new
+commands and actions beyond those provided by the standard library. For related
+discussion of how the parser processes grammar at runtime, see <a href="ch19.html#sec-19" class="xref">§19</a>.</p>
+<h3 id="sec-30-4-1">30.4.1 The Verb Directive<a class="heading-anchor" href="#sec-30-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Verb</code> directive defines a new verb and its associated grammar. Its general
+syntax is:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'word1'</span> <span class="tok-dict">'word2'</span> ...
+    * token token ... -&gt; ActionName
+    * token token ... -&gt; ActionName
+    ...;
+</code></pre>
+<p>Each quoted word is a dictionary entry that the player can type to invoke the
+verb. The grammar lines (beginning with <code>*</code>) describe the patterns of input that
+the parser will accept, and the <code>-&gt;</code> arrow specifies which action to generate
+when a pattern matches.</p>
+<p>A complete example:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ DanceSub;
+    <span class="tok-str">"You dance a little jig."</span>;
+];
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'dance'</span> <span class="tok-dict">'jig'</span> <span class="tok-dict">'boogie'</span>
+    *                           -&gt; Dance;
+</code></pre>
+<p>This defines a verb that the player can invoke by typing <code>DANCE</code>, <code>JIG</code>, or
+<code>BOOGIE</code>. The grammar line <code>*</code> (with no tokens) matches the verb word alone with
+no further input. When it matches, the parser generates the <code>Dance</code> action,
+which the <code>DanceSub</code> routine handles.</p>
+<p>The action routine must be named with the suffix <code>Sub</code> appended to the action
+name. You can refer to the action value in code as <code>##Dance</code>.</p>
+<h3 id="sec-30-4-2">30.4.2 The meta Keyword<a class="heading-anchor" href="#sec-30-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A verb can be declared as <strong>meta</strong> by placing the <code>meta</code> keyword before the
+first dictionary word:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'version'</span>
+    *                           -&gt; <span class="tok-directive">Version</span>;
+</code></pre>
+<p>Meta actions are &quot;out-of-world&quot; actions that do not consume a game turn. They
+are typically used for commands like <code>SAVE</code>, <code>RESTORE</code>, <code>SCORE</code>, and <code>QUIT</code>. A
+meta action does not trigger <code>GamePreRoutine</code>, <code>GamePostRoutine</code>, <code>TimePasses</code>,
+or the <code>each_turn</code> daemon cycle.</p>
+<h3 id="sec-30-4-3">30.4.3 Grammar Tokens<a class="heading-anchor" href="#sec-30-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each grammar line consists of zero or more <strong>tokens</strong> that describe what the
+parser should expect after the verb word. The most commonly used tokens are:</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>noun</code></td>
+<td>Any object in scope</td>
+</tr>
+<tr>
+<td><code>held</code></td>
+<td>An object held by the player</td>
+</tr>
+<tr>
+<td><code>multi</code></td>
+<td>One or more objects in scope</td>
+</tr>
+<tr>
+<td><code>multiheld</code></td>
+<td>One or more held objects</td>
+</tr>
+<tr>
+<td><code>multiexcept</code></td>
+<td>Multiple objects except the second noun</td>
+</tr>
+<tr>
+<td><code>multiinside</code></td>
+<td>Multiple objects inside the second noun</td>
+</tr>
+<tr>
+<td><code>creature</code></td>
+<td>An animate object in scope</td>
+</tr>
+<tr>
+<td><code>topic</code></td>
+<td>Any sequence of words (for <code>ASK</code>/<code>TELL</code>)</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>A numeric value</td>
+</tr>
+<tr>
+<td><code>scope=Routine</code></td>
+<td>Objects returned by a custom scope routine</td>
+</tr>
+<tr>
+<td><code>noun=Routine</code></td>
+<td>Objects filtered by a custom routine</td>
+</tr>
+<tr>
+<td><code>'word'</code></td>
+<td>A literal dictionary word</td>
+</tr>
+<tr>
+<td><code>attribute</code></td>
+<td>An object attribute (for debugging verbs)</td>
+</tr>
+</tbody>
+</table>
+<p>Tokens can be combined to form complex grammar patterns:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'give'</span> <span class="tok-dict">'pay'</span> <span class="tok-dict">'offer'</span> <span class="tok-dict">'feed'</span>
+    * held <span class="tok-dict">'to'</span> creature       -&gt; Give
+    * creature held             -&gt; Give reverse
+    * <span class="tok-dict">'up'</span>                      -&gt; Quit;
+</code></pre>
+<p>The <code>reverse</code> keyword after the action name swaps the values of <code>noun</code> and
+<code>second</code> when the action is generated, allowing alternative word orders without
+separate action routines.</p>
+<h3 id="sec-30-4-4">30.4.4 The Extend Directive<a class="heading-anchor" href="#sec-30-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Extend</code> directive adds grammar lines to an existing verb without replacing
+its entire grammar. It has several modes:</p>
+<p><strong>Default (append last):</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'take'</span>
+    * <span class="tok-dict">'a'</span> <span class="tok-dict">'bath'</span>                -&gt; Bathe
+    * <span class="tok-dict">'a'</span> <span class="tok-dict">'nap'</span>                 -&gt; Sleep;
+</code></pre>
+<p>New grammar lines are appended after the verb's existing lines. Since the parser
+tries lines in order, existing patterns take priority.</p>
+<p><strong>Explicit modes:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'look'</span> first
+    * <span class="tok-dict">'through'</span> noun            -&gt; Search;
+</code></pre>
+<p>The <code>first</code> keyword inserts the new lines before the existing grammar, so they
+are tried first during parsing.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'look'</span> last
+    * <span class="tok-dict">'behind'</span> noun             -&gt; LookBehind;
+</code></pre>
+<p>The <code>last</code> keyword is the default - new lines are appended after existing
+grammar.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'get'</span> replace
+    * multi                     -&gt; Take
+    * <span class="tok-dict">'out'</span>/<span class="tok-dict">'off'</span>               -&gt; Exit
+    * multiinside <span class="tok-dict">'from'</span> noun   -&gt; Remove;
+</code></pre>
+<p>The <code>replace</code> keyword discards <strong>all</strong> existing grammar for the verb and
+substitutes the new lines. Use this with care, as it removes all standard
+behavior for that verb word.</p>
+<p><strong>The <code>only</code> keyword:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> only <span class="tok-dict">'give'</span> replace
+    * held <span class="tok-dict">'to'</span> creature        -&gt; Give
+    * creature held             -&gt; Give reverse;
+</code></pre>
+<p>The <code>only</code> keyword detaches a single dictionary word from its verb group before
+extending it. In the standard library, <code>'give'</code>, <code>'feed'</code>, <code>'offer'</code>, and
+<code>'pay'</code> share a single verb entry; <code>Extend only 'give'</code> separates <code>'give'</code> so it
+can have its own independent grammar while <code>'feed'</code>, <code>'offer'</code>, and <code>'pay'</code>
+retain the original.</p>
+<p>The <code>/</code> character between quoted words (e.g., <code>'out'/'off'</code>) means &quot;either
+word&quot; - the parser accepts either <code>OUT</code> or <code>OFF</code> in that position.</p>
+<h3 id="sec-30-4-5">30.4.5 The Fake_Action Directive<a class="heading-anchor" href="#sec-30-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Fake_Action</code> directive creates an action constant without any associated
+grammar:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Fake_Action</span> Sneeze;
+</code></pre>
+<p>This allocates an action number for <code>Sneeze</code> (accessible as <code>##Sneeze</code>) but does
+not create a verb or grammar for it. Fake actions are used for internal
+signaling between objects - for example, a <code>before</code> handler might respond to
+<code>##Sneeze</code> even though the player can never type a command that generates it
+directly. Game code can trigger it with:</p>
+<pre data-lang="inform6"><code class="language-inform6">&lt;Sneeze&gt;;
+</code></pre>
+<p>or the longer form:</p>
+<pre data-lang="inform6"><code class="language-inform6">action = <span class="tok-meta">#</span><span class="tok-meta">#Sneeze</span>;
+noun = <span class="tok-num">0</span>; second = <span class="tok-num">0</span>;
+ActionPrimitive();
+</code></pre>
+<p>The library also uses fake actions for internal actions like <code>##Receive</code>,
+<code>##ThrownAt</code>, <code>##Order</code>, and others that the parser never generates directly
+(see <a href="ch18.html#sec-18-6" class="xref">§18.6</a>).</p>
+<h3 id="sec-30-4-6">30.4.6 VM Limits on Verbs and Actions<a class="heading-anchor" href="#sec-30-4-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>It is important to distinguish between <strong>verbs</strong> (dictionary words that drive
+grammar, like &quot;take&quot; or &quot;drop&quot;) and <strong>actions</strong> (the resulting subroutine
+triggered by the parser, like <code>##Take</code>).</p>
+<p><strong>[Z-machine]</strong> The Z-machine format limits the game to 255 verb entries. Each
+<code>Verb</code> directive or <code>Extend only</code> operation that creates a new verb entry counts
+against this limit. (This is because the Z-machine's dictionary format relies on
+a single byte to track verb references.) In practice, the standard library uses
+approximately 95 verb entries, leaving ample room for game-defined verbs.</p>
+<p>However, the limit on <em>actions</em> is much higher. Under Grammar Version 2 (GV2)
+and Version 3 (GV3), the Z-machine supports up to <strong>1024 distinct actions</strong>.
+(Under the older Grammar Version 1, actions are limited to 256).</p>
+<p><strong>[Glulx]</strong> Although the VM itself has no architectural limitation on the number
+of verbs, the Inform 6 compiler enforces a fixed maximum of 65,535 verbs for
+Glulx programs. In practice, this is effectively unlimited. Under GV2 (the only
+grammar version used on Glulx), actions are capped at <strong>4096</strong> - higher than the
+Z-machine's tighter 1024-action limit for GV2/GV3 builds (<code>verbs.c:604</code> enforces
+the 4096 ceiling; the Z-machine's 1024 cap is enforced separately at
+<code>verbs.c:611</code>, because Z grammar tokens store the action number in a 10-bit
+field).</p>
+<h2 id="sec-30-5">30.5 Extending Classes<a class="heading-anchor" href="#sec-30-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The language supports single and multiple inheritance through its class system.
+Games can define new classes, inherit from library classes, and combine
+behaviors from multiple parent classes.</p>
+<h3 id="sec-30-5-1">30.5.1 Defining Classes<a class="heading-anchor" href="#sec-30-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A class is defined with the <code>Class</code> directive:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Treasure
+    <span class="tok-keyword">with</span>  value <span class="tok-num">0</span>,
+          description <span class="tok-str">"It looks valuable."</span>,
+    <span class="tok-keyword">has</span>   scored;
+</code></pre>
+<p>Classes serve as templates: any object (or further class) that inherits from
+<code>Treasure</code> will receive the <code>value</code> property, the default <code>description</code>, and the
+<code>scored</code> attribute.</p>
+<p>Objects inherit from a class by naming it in a <code>class</code> segment:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> -&gt; ruby_ring <span class="tok-str">"ruby ring"</span>
+    <span class="tok-keyword">class</span> Treasure
+    <span class="tok-keyword">with</span>  name <span class="tok-dict">'ruby'</span> <span class="tok-dict">'ring'</span>,
+          value <span class="tok-num">50</span>,
+          description <span class="tok-str">"A ring set with a large ruby."</span>;
+</code></pre>
+<p>The <code>ruby_ring</code> inherits the <code>scored</code> attribute from <code>Treasure</code>. It overrides
+the class defaults with its own <code>value</code> and <code>description</code>.</p>
+<h3 id="sec-30-5-2">30.5.2 Multiple Inheritance<a class="heading-anchor" href="#sec-30-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object or class can inherit from more than one class:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> StorageBox
+    <span class="tok-keyword">has</span>   container open,
+    <span class="tok-keyword">with</span>  capacity <span class="tok-num">10</span>;
+
+<span class="tok-directive">Class</span> Securable
+    <span class="tok-keyword">has</span>   lockable,
+    <span class="tok-keyword">with</span>  with_key <span class="tok-num">0</span>;
+
+<span class="tok-directive">Object</span> -&gt; strongbox <span class="tok-str">"strongbox"</span>
+    <span class="tok-keyword">class</span> StorageBox Securable
+    <span class="tok-keyword">with</span>  description <span class="tok-str">"A heavy iron strongbox."</span>,
+         with_key brass_key;
+</code></pre>
+<p>When you list multiple classes, inheritance proceeds left to right. For
+<strong>non-additive</strong> properties, if two classes define the same property, the value
+from the earlier (leftmost) class takes precedence. Once a property is set, a
+later class's definition of it is skipped. For <strong>additive</strong> properties (see
+<a href="ch07.html#sec-7-4-5" class="xref">§7.4.5</a>), values from all classes and the object's own definition are
+accumulated.</p>
+<p>Attributes are inherited from all listed classes via a union - if any class
+provides an attribute, the inheriting object receives it.</p>
+<p>The compiler tracks class information through an internal <code>classinfo</code> structure:</p>
+<pre data-lang="c"><code class="language-c"><span class="tok-keyword">static</span> <span class="tok-keyword">int</span>   *classes_to_inherit_from;
+classinfo    *class_info;
+</code></pre>
+<p>Each class entry records the class's prototype object, its property block
+offset, and its symbol table index. During object construction, the compiler
+walks the class list, copying properties and attributes in order.</p>
+<h3 id="sec-30-5-3">30.5.3 Constraints on Inheritance<a class="heading-anchor" href="#sec-30-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>A class cannot inherit from itself. The compiler checks for this and reports
+an error: &quot;A class cannot inherit from itself&quot;.</li>
+<li>Circular inheritance (A inherits from B, B inherits from A) is prevented by
+the requirement that a class must be defined before it can be used as a
+parent.</li>
+<li>The number of classes is limited by a fixed compiler constant in Inform 6.44
+(<code>VENEER_CONSTRAINT_ON_CLASSES_Z</code> caps it at 256 for Z-Machine,
+<code>VENEER_CONSTRAINT_ON_CLASSES_G</code> caps it at 32,768 for Glulx).</li>
+</ul>
+<h3 id="sec-30-5-4">30.5.4 Runtime Class Testing<a class="heading-anchor" href="#sec-30-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>At runtime, two operators test class membership:</p>
+<p><strong><code>ofclass</code></strong> tests whether an object is a member of a given class:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (obj <span class="tok-keyword">ofclass</span> StorageBox) <span class="tok-keyword">print</span> <span class="tok-str">"It's a container.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>This returns <code>true</code> if <code>obj</code> inherits from <code>StorageBox</code>, whether directly or
+through a chain of intermediate classes.</p>
+<p><strong><code>metaclass</code></strong> returns the metaclass of a value:</p>
+<pre data-lang="inform6"><code class="language-inform6">x = metaclass(obj);
+</code></pre>
+<p>The possible return values are:</p>
+<table>
+<thead>
+<tr>
+<th>Return Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Object</code></td>
+<td>A regular object</td>
+</tr>
+<tr>
+<td><code>Class</code></td>
+<td>A class object</td>
+</tr>
+<tr>
+<td><code>Routine</code></td>
+<td>A routine</td>
+</tr>
+<tr>
+<td><code>String</code></td>
+<td>A string</td>
+</tr>
+<tr>
+<td><code>nothing</code> (0)</td>
+<td>Not a valid object/routine/string</td>
+</tr>
+</tbody>
+</table>
+<p>Rather than mapping to a single VM instruction, these operators compile, on both
+the Z-machine and Glulx, into a call to a small veneer routine that the compiler
+links in automatically: <code>OC__Cl</code> for <code>ofclass</code> and <code>Meta__class</code> for <code>metaclass</code>
+(see Appendix F).</p>
+<h3 id="sec-30-5-5">30.5.5 Overriding Inherited Properties<a class="heading-anchor" href="#sec-30-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When an object provides its own value for an inherited property, the object's
+value completely replaces the class's value (for non-additive properties). For
+routine-valued properties, this means the object's routine is called instead of
+the class's routine:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Furniture
+    <span class="tok-keyword">with</span>  description [; <span class="tok-str">"A piece of furniture."</span>; ],
+          before [;
+              Take: <span class="tok-str">"It's fixed in place."</span>;
+          ],
+    <span class="tok-keyword">has</span>   static scenery;
+
+<span class="tok-directive">Object</span> -&gt; chair <span class="tok-str">"wooden chair"</span>
+    <span class="tok-keyword">class</span> Furniture
+    <span class="tok-keyword">with</span>  description <span class="tok-str">"A rickety wooden chair."</span>,
+          name <span class="tok-dict">'wooden'</span> <span class="tok-dict">'chair'</span>;
+</code></pre>
+<p>The <code>chair</code> inherits <code>before</code> and the attributes <code>static</code> and <code>scenery</code> from
+<code>Furniture</code>, but its own <code>description</code> (a string) overrides the class's
+<code>description</code> (a routine).</p>
+<h2 id="sec-30-6">30.6 Library Contributions and Extensions<a class="heading-anchor" href="#sec-30-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A library extension is a reusable source file that provides additional
+functionality to games that include it. Well-written extensions follow several
+conventions.</p>
+<h3 id="sec-30-6-1">30.6.1 The System_file Directive<a class="heading-anchor" href="#sec-30-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An extension that wants its routines to be replaceable by game authors should
+place the <code>System_file</code> directive at the top of the file:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">System_file</span>;
+</code></pre>
+<p>This marks all routine definitions in the file as belonging to a system file.
+Game authors can then use <code>Replace</code> to override individual routines, exactly as
+they would with standard library routines (see <a href="#sec-30-1" class="xref">§30.1</a>).</p>
+<h3 id="sec-30-6-2">30.6.2 Include Guard Pattern<a class="heading-anchor" href="#sec-30-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To prevent double-inclusion (which would cause duplicate symbol errors),
+extensions should wrap their contents in a conditional compilation guard:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifndef</span> MY_EXTENSION;
+<span class="tok-directive">Constant</span> MY_EXTENSION;
+
+<span class="tok-directive">System_file</span>;
+
+<span class="tok-comment">! ... extension code ...</span>
+
+<span class="tok-meta">#Endif</span>; <span class="tok-comment">! MY_EXTENSION</span>
+</code></pre>
+<p>If the file is included a second time, the constant <code>MY_EXTENSION</code> already
+exists and the body is skipped.</p>
+<h3 id="sec-30-6-3">30.6.3 Include Paths<a class="heading-anchor" href="#sec-30-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>How the <code>Include</code> directive resolves a filename depends on whether any search
+directories have been set with the <code>+include_path</code> compiler switch:</p>
+<ol>
+<li>If no <code>+include_path</code> directory is given, the file is looked for in the
+current directory only.</li>
+<li>If one or more directories are given with <code>+include_path</code>, they are searched
+in the order listed on the command line. The current directory is <strong>not</strong>
+searched as a fallback unless it is named explicitly: an empty entry in the
+list (for example, a trailing comma) stands for the current directory and is
+searched in its listed position.</li>
+</ol>
+<p>Multiple include paths can be specified:</p>
+<pre><code>inform6 +include_path=./lib,./extensions MyGame.inf
+</code></pre>
+<p>Within source code, <code>Include</code> takes a string filename:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Include</span> <span class="tok-str">"MyExtension"</span>;
+</code></pre>
+<p>The compiler appends the appropriate file extension (<code>.h</code> or <code>.inf</code>) depending
+on the platform and settings.</p>
+<h3 id="sec-30-6-4">30.6.4 Version Checking<a class="heading-anchor" href="#sec-30-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Extensions can check which version of the library is present using predefined
+constants:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Type</th>
+<th>Example Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LIBRARY_VERSION</code></td>
+<td>Numeric</td>
+<td>612</td>
+<td>Library version number (6.12 = 612)</td>
+</tr>
+<tr>
+<td><code>LibRelease</code></td>
+<td>String</td>
+<td><code>&quot;6.12.8&quot;</code></td>
+<td>Human-readable version string</td>
+</tr>
+<tr>
+<td><code>LibSerial</code></td>
+<td>String</td>
+<td><code>&quot;251226&quot;</code></td>
+<td>Serial number (date-based: YYMMDD)</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> LIBRARY_VERSION;
+<span class="tok-meta">#Iftrue</span> LIBRARY_VERSION &gt;= <span class="tok-num">612</span>;
+    <span class="tok-comment">! Code that requires library 6.12 or later</span>
+<span class="tok-meta">#Endif</span>;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>The outer <code>#Ifdef</code> check ensures the code compiles even outside the library
+context. The <code>#Iftrue</code> directive performs a numeric comparison.</p>
+<h3 id="sec-30-6-5">30.6.5 Extension Best Practices<a class="heading-anchor" href="#sec-30-6-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Document dependencies</strong>: state which library version is required.</li>
+<li><strong>Namespace your symbols</strong>: use a prefix derived from the extension name for
+constants, globals, and routines to avoid collisions with other extensions or
+the game itself.</li>
+<li><strong>Use <code>System_file</code></strong>: so game authors can replace individual routines.</li>
+<li><strong>Use include guards</strong>: to prevent double-inclusion (see <a href="#sec-30-6-2" class="xref">§30.6.2</a>).</li>
+<li><strong>Avoid modifying globals at load time</strong>: defer initialization to a routine
+that the game can call from <code>Initialise</code>.</li>
+<li><strong>Provide <code>Replace</code>-friendly routines</strong>: keep routines small and focused so
+they can be individually replaced without copying large amounts of code.</li>
+</ul>
+<h3 id="sec-30-6-6">30.6.6 Extension Structure Example<a class="heading-anchor" href="#sec-30-6-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A typical extension file:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! myextension.h - Provides the Gizmo class.</span>
+<span class="tok-comment">! Requires library 6.12 or later.</span>
+
+<span class="tok-meta">#Ifndef</span> MYEXTENSION_H;
+<span class="tok-directive">Constant</span> MYEXTENSION_H;
+
+<span class="tok-directive">System_file</span>;
+
+<span class="tok-meta">#Ifdef</span> LIBRARY_VERSION;
+<span class="tok-meta">#Iftrue</span> LIBRARY_VERSION &lt; <span class="tok-num">612</span>;
+<span class="tok-directive">Message</span> error <span class="tok-str">"myextension.h requires Inform library 6.12 or later."</span>;
+<span class="tok-meta">#Endif</span>;
+<span class="tok-meta">#Endif</span>;
+
+<span class="tok-directive">Class</span> Gizmo
+    <span class="tok-keyword">with</span>  name <span class="tok-dict">'gizmo'</span>,
+          description <span class="tok-str">"A mysterious gizmo."</span>,
+          activate [;
+              <span class="tok-keyword">give</span> <span class="tok-literal">self</span> on;
+              <span class="tok-str">"You activate "</span>, (the) <span class="tok-literal">self</span>, <span class="tok-str">"."</span>;
+          ],
+          deactivate [;
+              <span class="tok-keyword">give</span> <span class="tok-literal">self</span> ~on;
+              <span class="tok-str">"You deactivate "</span>, (the) <span class="tok-literal">self</span>, <span class="tok-str">"."</span>;
+          ],
+    <span class="tok-keyword">has</span>   switchable;
+
+[ GizmoActivateSub;
+    <span class="tok-keyword">if</span> (noun <span class="tok-keyword">ofclass</span> Gizmo)
+        noun.activate();
+    <span class="tok-keyword">else</span>
+        <span class="tok-str">"That's not a gizmo."</span>;
+];
+
+[ GizmoDeactivateSub;
+    <span class="tok-keyword">if</span> (noun <span class="tok-keyword">ofclass</span> Gizmo)
+        noun.deactivate();
+    <span class="tok-keyword">else</span>
+        <span class="tok-str">"That's not a gizmo."</span>;
+];
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'activate'</span>
+    * noun                      -&gt; GizmoActivate;
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'deactivate'</span>
+    * noun                      -&gt; GizmoDeactivate;
+
+<span class="tok-meta">#Endif</span>; <span class="tok-comment">! MYEXTENSION_H</span>
+</code></pre>
+<p>The game includes it with:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+
+<span class="tok-directive">Include</span> <span class="tok-str">"myextension"</span>;
+
+<span class="tok-comment">! ... game code ...</span>
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;
+</code></pre>
+<h2 id="sec-30-7">30.7 Customizing LibraryMessages<a class="heading-anchor" href="#sec-30-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The standard library generates many messages during gameplay - responses to
+actions, parser errors, status reports, and so on. The <code>LibraryMessages</code>
+mechanism provides a clean way to customize these messages without replacing
+entire library routines.</p>
+<h3 id="sec-30-7-1">30.7.1 The LibraryMessages Object<a class="heading-anchor" href="#sec-30-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A game can define an object named <code>LibraryMessages</code> to intercept library
+messages before they reach the default message handler:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> LibraryMessages
+    <span class="tok-keyword">with</span> before [;
+        Take:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">1</span>)
+                <span class="tok-keyword">print_ret</span> <span class="tok-str">"You grab "</span>, (the) noun, <span class="tok-str">"."</span>;
+        Drop:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">3</span>)
+                <span class="tok-keyword">print_ret</span> <span class="tok-str">"You toss "</span>, (the) noun, <span class="tok-str">" aside."</span>;
+        Look:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">5</span> <span class="tok-keyword">or</span> <span class="tok-num">6</span>)
+                <span class="tok-keyword">print_ret</span> <span class="tok-str">""</span>; <span class="tok-comment">! suppress "You can see..." preamble</span>
+    ];
+</code></pre>
+<p>The <code>LibraryMessages</code> object must be defined in the game source (not inside a
+class or contained within another object). It has no parent, no name, and no
+attributes - only the <code>before</code> property matters.</p>
+<h3 id="sec-30-7-2">30.7.2 Dispatch Mechanism<a class="heading-anchor" href="#sec-30-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the library needs to print a message, the following sequence occurs:</p>
+<ol>
+<li>The library sets the action variable to the relevant action (e.g., <code>##Take</code>)
+and the global <code>lm_n</code> to a sub-message number.</li>
+<li>If the game has defined a <code>LibraryMessages</code> object, the library calls
+<code>LibraryMessages.before()</code>.</li>
+<li>If <code>before</code> returns <code>true</code> (i.e., it printed a message and used <code>print_ret</code>,
+<code>rtrue</code>, or returned a non-zero value), the library considers the message
+handled and skips its default.</li>
+<li>If <code>before</code> returns <code>false</code> (the entry point was not intercepted, or there is
+no <code>LibraryMessages</code> object), the library calls <code>LanguageLM(n, x1, x2)</code> in
+<code>english.h</code>, which prints the default English-language message.</li>
+</ol>
+<h3 id="sec-30-7-3">30.7.3 The lm_n Variable<a class="heading-anchor" href="#sec-30-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The global variable <code>lm_n</code> (declared in <code>parser.h</code>) identifies which specific
+message within an action is being printed. Each action can have multiple
+messages corresponding to different situations. For example, the <code>Take</code> action
+defines several <code>lm_n</code> values:</p>
+<table>
+<thead>
+<tr>
+<th><code>lm_n</code></th>
+<th>Situation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Successfully taken (&quot;Taken.&quot;)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Taking yourself (&quot;always self-possessed&quot;)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Taking an unsuitable object (&quot;I don't suppose ... would care for that&quot;)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Must get off/out of the object first</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Already has the object (&quot;already have it&quot;)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Object seems to belong to someone</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Object is part of another object</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Object is not available</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Object (a container) is not open</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Object is hardly portable</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Object is fixed in place</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Carrying too many things already</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Putting an object away to make room</td>
+</tr>
+</tbody>
+</table>
+<p>Not every action uses all 13 or more sub-messages; some actions have only one or
+two. The exact set of <code>lm_n</code> values for each action is defined by the
+corresponding case in <code>LanguageLM</code> in <code>english.h</code>.</p>
+<h3 id="sec-30-7-4">30.7.4 Additional Context Variables<a class="heading-anchor" href="#sec-30-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>LanguageLM</code> function receives two additional parameters, <code>x1</code> and <code>x2</code>,
+that carry context-specific information. The library also uses the companion
+globals <code>lm_o</code> and <code>lm_s</code> (both declared in <code>parser.h</code> alongside <code>lm_n</code>) to pass
+additional context in some messages. The exact meaning of these parameters
+varies by action and <code>lm_n</code> value; consult the <code>LanguageLM</code> source in
+<code>english.h</code> for the specific action.</p>
+<p>For example, in some messages <code>x1</code> may be the object that caused the action to
+fail, while in others it may be an item count.</p>
+<h3 id="sec-30-7-5">30.7.5 LanguageLM and Internationalization<a class="heading-anchor" href="#sec-30-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The default message handler, <code>LanguageLM</code>, is defined in <code>english.h</code> and
+contains a large switch statement covering every action that the library can
+generate. Each case handles the various <code>lm_n</code> sub-messages for that action:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LanguageLM n x1 x2;
+    Answer, Ask:
+        <span class="tok-keyword">print_ret</span> <span class="tok-str">"There is no reply."</span>;
+    Attack:
+        <span class="tok-keyword">print_ret</span> <span class="tok-str">"Violence isn't the answer to this one."</span>;
+    <span class="tok-comment">! ... many more cases ...</span>
+];
+</code></pre>
+<p>The relationship between <code>LibraryMessages</code> and <code>LanguageLM</code> is straightforward:</p>
+<ul>
+<li><strong><code>LibraryMessages</code></strong> provides <strong>game-level</strong> customization. A game author
+uses it to adjust specific messages for their particular game.</li>
+<li><strong><code>LanguageLM</code></strong> provides <strong>language-level</strong> defaults. A translator replacing
+<code>english.h</code> with (for example) <code>french.h</code> would rewrite <code>LanguageLM</code> to
+produce French-language messages.</li>
+</ul>
+<h3 id="sec-30-7-6">30.7.6 Comprehensive Example<a class="heading-anchor" href="#sec-30-7-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following example customizes messages for several common actions:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> LibraryMessages
+    <span class="tok-keyword">with</span> before [;
+        Take:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">1</span>)
+                <span class="tok-keyword">print_ret</span> <span class="tok-str">"Taken.  ("</span>, (the) noun, <span class="tok-str">")"</span>;
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">12</span>) {
+                <span class="tok-keyword">print</span> <span class="tok-str">"Your hands are full"</span>;
+                <span class="tok-keyword">if</span> (noun <span class="tok-keyword">has</span> pluralname)
+                    <span class="tok-keyword">print</span> <span class="tok-str">" and you can't carry them all.<span class="tok-esc">^</span>"</span>;
+                <span class="tok-keyword">else</span>
+                    <span class="tok-keyword">print</span> <span class="tok-str">" and you can't carry it too.<span class="tok-esc">^</span>"</span>;
+                <span class="tok-keyword">rtrue</span>;
+            }
+        Drop:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">3</span>)
+                <span class="tok-keyword">print_ret</span> (The) noun, <span class="tok-str">" tumbles to the ground."</span>;
+        Examine:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">2</span>) {
+                <span class="tok-keyword">print</span> <span class="tok-str">"You see nothing special about "</span>;
+                <span class="tok-keyword">print</span> (the) noun, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+                <span class="tok-keyword">rtrue</span>;
+            }
+        Search:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">4</span>)
+                <span class="tok-keyword">print_ret</span> <span class="tok-str">"You find nothing of interest."</span>;
+        Eat:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">2</span>)
+                <span class="tok-keyword">print_ret</span> <span class="tok-str">"You devour "</span>, (the) noun, <span class="tok-str">". Not bad."</span>;
+        Inv:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">1</span>)
+                <span class="tok-keyword">print_ret</span> <span class="tok-str">"You are empty-handed."</span>;
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">2</span>)
+                <span class="tok-keyword">print</span> <span class="tok-str">"You are carrying"</span>;
+    ];
+</code></pre>
+<p>This object intercepts specific messages while allowing all unhandled messages
+to fall through to the library defaults. The game author only needs to handle
+the <code>lm_n</code> values they want to change.</p>
+<h3 id="sec-30-7-7">30.7.7 Replacing vs. LibraryMessages<a class="heading-anchor" href="#sec-30-7-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>There are two approaches to customizing library output:</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LibraryMessages</code></td>
+<td>Changing the text of specific messages while keeping the library's action-processing logic intact</td>
+</tr>
+<tr>
+<td><code>Replace</code></td>
+<td>Changing the logic of how an action is processed, not just its textual output</td>
+</tr>
+</tbody>
+</table>
+<p>In general, prefer <code>LibraryMessages</code> for text changes. It is less invasive, does
+not require understanding the internal structure of library routines, and is
+more resilient to library version changes. Use <code>Replace</code> when you need to alter
+control flow, add new conditions, or completely restructure how a routine works.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch29.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 29: Glulx Instruction Set (Assembly)</span></a><a class="pn pn-next" href="ch31.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 31: Internationalization and Localization</span></a></nav>
+</main>
+</div>
+</body>
+</html>

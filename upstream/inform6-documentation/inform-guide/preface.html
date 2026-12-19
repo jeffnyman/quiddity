@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-page="preface">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preface - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html" class="active" aria-current="page">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="preface--preface">Preface</h1>
+<h2 id="preface--why-this-guide-exists">Why This Guide Exists<a class="heading-anchor" href="#preface--why-this-guide-exists" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Inform 6 is a mature, powerful programming language purpose-built for creating
+interactive fiction. Since its introduction in the 1990s, the language has been
+used to produce many works of interactive fiction.</p>
+<p>The Inform 6 language, compiler, and standard library continue to be actively
+developed, extended, and relied upon by a worldwide community of authors and
+developers. New compiler versions have introduced Glulx support, expanded memory
+models, additional language features, and numerous bug fixes and quality-of-life
+improvements. The standard library has likewise grown, with new entry points,
+refined parsing behavior, improved support for both target virtual machines, and
+corrections to long-standing issues. These ongoing changes mean that both
+developers and users need reference documentation that accurately reflects the
+current state of the tools they're using.</p>
+<p>However, the existing reference literature for Inform 6 has not kept pace with
+these developments. The primary reference work was written to cover much earlier
+versions of the language, compiler, and library, and is published under
+proprietary terms that prevent the community from updating, correcting, or
+extending it. As a result, developers and users must supplement the outdated
+reference material with scattered release notes, errata documents, community
+forum posts, and direct source code review. This situation is particularly
+difficult for newcomers, who have no single authoritative source documenting the
+language, compiler, and library as they exist today.</p>
+<p>The Inform 6 Programmer's Guide was created to fill this gap. It is a
+comprehensive, up-to-date reference for the Inform 6 language, compiler, and
+standard library, published under the GNU General Public License so that it can
+be freely redistributed, corrected, and improved by anyone. This guide is
+intended to be the definitive reference that the Inform 6 community can maintain
+and evolve alongside the tools it documents.</p>
+<h2 id="preface--scope">Scope<a class="heading-anchor" href="#preface--scope" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This guide provides comprehensive coverage of four major areas:</p>
+<ol>
+<li>
+<p><strong>The Inform 6 Language.</strong> The full syntax and semantics of the Inform 6
+programming language, including lexical structure, data types, expressions,
+statements, objects and classes, routines, strings, the grammar definition
+system, and all other language constructs. The language is documented as
+implemented by version 6.44 of the compiler.</p>
+</li>
+<li>
+<p><strong>The Inform 6 Compiler.</strong> The operation and configuration of the Inform 6
+compiler, version 6.44. This includes command-line invocation, compilation
+switches and settings, memory configuration, ICL (Inform Command Language)
+commands, source file organization, conditional compilation, error and
+warning messages, and the overall compilation model.</p>
+</li>
+<li>
+<p><strong>The Inform Standard Library.</strong> The standard library, version 6.12.8, which
+provides the world model, parser, action-processing framework, and runtime
+infrastructure used by most Inform 6 programs. This includes the object
+hierarchy, parsing and grammar, actions and action processing, rooms and the
+map, the player object, non-player characters, light and darkness, scope,
+timers and daemons, menus and other UI elements, and the complete set of
+library routines, entry points, properties, attributes, global variables, and
+defined constants.</p>
+</li>
+<li>
+<p><strong>The Target Virtual Machines.</strong> The two virtual machines that the Inform 6
+compiler targets are the Z-machine and Glulx. This includes the capabilities
+and constraints of each platform, memory architecture, how Inform 6
+constructs map onto each VM, and practical guidance on choosing between them
+and writing portable code.</p>
+</li>
+</ol>
+<p>In addition, an advanced topics section addresses techniques for extending and
+customizing the library, working at a low level with VM memory, performance
+tuning, and other subjects relevant to experienced Inform 6 developers.</p>
+<h2 id="preface--audience">Audience<a class="heading-anchor" href="#preface--audience" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This guide is written for anyone who programs in Inform 6 or needs to understand
+Inform 6 source code:</p>
+<ul>
+<li>
+<p><strong>Newcomers to Inform 6</strong> will find that the guide introduces the language
+systematically, building from fundamental concepts to advanced features. No
+prior knowledge of Inform 6 is assumed, though familiarity with general
+programming concepts is expected.</p>
+</li>
+<li>
+<p><strong>Experienced Inform 6 developers</strong> will find this guide useful as a reference
+for the precise behavior of language features, compiler switches, library
+routines, and VM capabilities. The guide aims to be thorough enough to serve
+as a definitive reference when questions arise about exactly how some feature
+works.</p>
+</li>
+<li>
+<p><strong>Library and extension authors</strong> will benefit from the detailed coverage of
+the standard library's architecture, its extension and replacement mechanisms,
+and the advanced topics section.</p>
+</li>
+<li>
+<p><strong>Tool developers and platform maintainers</strong> will find the compiler and
+virtual machine sections useful for understanding the compilation model and
+target platform constraints.</p>
+</li>
+</ul>
+<h2 id="preface--what-this-guide-is-not">What This Guide Is Not<a class="heading-anchor" href="#preface--what-this-guide-is-not" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This guide is a <strong>language and tools reference</strong>. It documents the Inform 6
+programming language, the compiler, the standard library, and the target virtual
+machines.</p>
+<p>This guide is <strong>not a game design manual</strong>. It doesn't teach the craft of
+interactive fiction: Narrative structure, puzzle design, pacing, player
+psychology, and the many other considerations that go into creating a compelling
+work of interactive fiction. While the examples in this guide often involve
+typical interactive fiction scenarios (rooms, objects, characters, and actions),
+the focus is always on how to express these things in Inform 6 rather than on
+whether they make for good game design.</p>
+<p>This guide is also <strong>not a tutorial for absolute beginners to programming</strong>.
+Readers are expected to understand basic programming concepts such as variables,
+control flow, data types, and functions. The guide does not teach these concepts
+from scratch, though it explains how they're realized in Inform 6.</p>
+<h2 id="preface--organization">Organization<a class="heading-anchor" href="#preface--organization" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This guide is organized into five parts, plus front matter and appendices:</p>
+<p><strong>Part 1: The Inform 6 Language</strong> introduces the programming language itself. It
+covers lexical conventions, data types, constants and variables, operators and
+expressions, statements and control flow, routines, objects and classes, strings
+and text, the grammar definition system, and message passing. By the end of Part
+1, the reader should have a thorough understanding of every construct available
+in the Inform 6 language.</p>
+<p><strong>Part 2: The Inform 6 Compiler</strong> documents the compiler toolchain. It covers
+command-line usage and switches, memory and table settings, ICL commands, source
+file inclusion and organization, conditional compilation, compiler directives,
+linking, and the compilation model. It also documents the compiler's error and
+warning messages.</p>
+<p><strong>Part 3: The Inform Standard Library</strong> describes the standard library that
+provides the runtime framework for most Inform 6 programs. It covers the world
+model (the object tree, containment, supporters, doors, and other spatial
+concepts), the parser and grammar system at a practical level, actions and
+action processing, the player object, non-player characters, light and darkness,
+scope rules, timers and daemons, scoring, the status line, and all
+library-provided routines, entry points, properties, attributes, and constants.</p>
+<p><strong>Part 4: Target Virtual Machines</strong> covers the Z-machine and Glulx, the two
+platforms for which the compiler can produce executables. It documents the
+capabilities, limitations, and memory architecture of each platform, explains
+how Inform 6 language constructs map onto VM operations, and provides guidance
+for writing code that works on both platforms or that takes advantage of
+platform-specific features.</p>
+<p><strong>Part 5: Advanced Topics</strong> addresses subjects relevant to experienced Inform 6
+developers. This includes techniques for extending and replacing library
+routines, writing reusable library extensions, working directly with VM memory,
+manipulating the dictionary and grammar tables at runtime, performance
+considerations, and interfacing with external systems where the target VM
+supports it.</p>
+<p><strong>Appendices</strong> provide quick-reference material including grammar token tables,
+action reference charts, attribute and property listings, character set tables,
+compiler memory setting reference, and other supplementary data.</p>
+<h2 id="preface--acknowledgments">Acknowledgments<a class="heading-anchor" href="#preface--acknowledgments" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This guide was made possible by the long history of the Inform 6 community: the
+compiler and library authors and maintainers, the writers of extensions and
+tools, the authors of interactive fiction works in Inform 6, and the many
+community members who have answered questions, reported bugs, written tutorials,
+and kept the ecosystem alive and growing for decades. Their collective work
+forms the foundation on which this guide is built.</p>
+<h2 id="preface--copyright-and-license">Copyright and License<a class="heading-anchor" href="#preface--copyright-and-license" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Copyright © 2026 Software Freedom Conservancy, Inc.</p>
+<p>The Inform 6 Programmer's Guide gives you freedom: you can redistribute it
+and/or modify it under the terms of the GNU General Public License as published
+by the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version.</p>
+<p>The Inform 6 Programmer's Guide is distributed in the hope that it will be
+useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with The
+Inform 6 Programmer's Guide. If not, see <a href="https://www.gnu.org/licenses/" target="_blank" rel="noopener noreferrer">https://www.gnu.org/licenses/</a>.</p>
+<h2 id="preface--source-code">Source Code<a class="heading-anchor" href="#preface--source-code" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The full source of this guide is maintained in a public Git repository at
+<a href="https://jxself.org/git/?p=inform-guide.git" target="_blank" rel="noopener noreferrer">https://jxself.org/git/?p=inform-guide.git</a>. Because the Inform 6 Programmer's
+Guide is published under the GNU General Public License, you're free to clone
+this repository, study, change and share it.</p>
+<p>This edition was built from commit <code title="ec698251f4bd9127fa4dc8f05ae0cade8af4fa5c">ec698251f4bd</code> (2026-12-19).</p>
+<h2 id="preface--contributing-and-feedback">Contributing and Feedback<a class="heading-anchor" href="#preface--contributing-and-feedback" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Contributions, feedback, and problem reports are welcome. Please email them to
+<a href="mailto:j@jxself.org">j@jxself.org</a>.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="index.html"><span class="pn-dir">Previous</span><span class="pn-title">Home</span></a><a class="pn pn-next" href="conventions.html"><span class="pn-dir">Next</span><span class="pn-title">Conventions Used in This Guide</span></a></nav>
+</main>
+</div>
+</body>
+</html>

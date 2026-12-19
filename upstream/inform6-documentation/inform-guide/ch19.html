@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch19">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19: The Parser and Grammar - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html" class="active" aria-current="page">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-19">Chapter 19: The Parser and Grammar</h1>
+<p>The parser is the largest and most complex component of the standard library. It
+reads the player's typed input, matches it against grammar definitions, resolves
+noun phrases to objects, and produces an action with its arguments. This chapter
+explains how the parser works, how to define grammar, and how game authors can
+customize parsing behavior.</p>
+<h2 id="sec-19-1">19.1 How the Parser Works<a class="heading-anchor" href="#sec-19-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When the player types a command and presses Enter, the parser performs four
+major phases:</p>
+<h3 id="ch19--phase-1-tokenization">Phase 1: Tokenization<a class="heading-anchor" href="#ch19--phase-1-tokenization" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library calls <code>Keyboard()</code> to read a line of input into the <strong>buffer</strong>
+array. The Z-machine performs the main tokenization <code>read</code> opcode inside
+<code>KeyboardPrimitive</code> (or the Glulx equivalent, which additionally calls
+<code>Tokenise__()</code>). The results are stored in the <strong>parse</strong> table, which records
+the number of words and, for each word, its dictionary address (or zero if not
+found), its length, and its position in the buffer. <code>Tokenise__()</code> is also
+called in the OOPS-repair path and when <code>LanguageToInformese</code> is defined.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Key global variables set during tokenization:</span>
+<span class="tok-comment">!   num_words    - total number of words typed</span>
+<span class="tok-comment">!   wn           - current word number (1-based index into parse)</span>
+<span class="tok-comment">!   verb_word    - dictionary address of the verb word</span>
+<span class="tok-comment">!   verb_wordnum - position of the verb in the input (1-based)</span>
+</code></pre>
+<p>Before grammar matching begins, the library calls the <code>BeforeParsing()</code> entry
+point (if the game defines one), giving the game a chance to manipulate the
+input buffer or parse table before the parser examines it.</p>
+<h3 id="ch19--phase-2-grammar-matching">Phase 2: Grammar Matching<a class="heading-anchor" href="#ch19--phase-2-grammar-matching" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The parser identifies the verb word and looks up its grammar table - the set of
+grammar lines defined by <code>Verb</code> and <code>Extend</code> directives. It tries each grammar
+line in order, attempting to match the remaining input words against the line's
+token pattern.</p>
+<p>For each token in a grammar line, the parser calls internal matching routines
+that consume words from the input. If a token fails to match, the parser
+backtracks and tries the next grammar line. If all lines fail, the parser
+generates a parser error.</p>
+<p>When a grammar line matches completely, the parser records the action and the
+matched objects in the results it returns to its caller.</p>
+<h3 id="ch19--phase-3-noun-resolution">Phase 3: Noun Resolution<a class="heading-anchor" href="#ch19--phase-3-noun-resolution" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the parser encounters a noun-type token (<code>noun</code>, <code>held</code>, <code>multi</code>, etc.), it
+searches the current <strong>scope</strong> for objects whose names match the input words.
+This involves:</p>
+<ol>
+<li>Calling <code>parse_name</code> on each object in scope (if defined).</li>
+<li>Matching individual <code>name</code> property words against input words.</li>
+<li>Building a list of candidate objects in <code>match_list</code>.</li>
+<li>If multiple candidates remain, running <strong>disambiguation</strong> (<a href="#sec-19-7" class="xref">§19.7</a>).</li>
+</ol>
+<h3 id="ch19--phase-4-action-dispatch">Phase 4: Action Dispatch<a class="heading-anchor" href="#ch19--phase-4-action-dispatch" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Once parsing succeeds, the parser returns the action number and its parameters
+to the main game loop, which fills the global variables <code>action</code>, <code>inp1</code>,
+<code>inp2</code>, <code>noun</code>, and <code>second</code> from them; <code>actor</code> is the one of these the parser
+sets itself. The action processing pipeline (<a href="ch18.html#sec-18" class="xref">§18</a>) takes over from here.</p>
+<h3 id="ch19--special-input-handling">Special Input Handling<a class="heading-anchor" href="#ch19--special-input-handling" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Before grammar matching, the parser handles several special cases:</p>
+<ul>
+<li><strong>&quot;oops&quot;</strong> - replaces a word in the previous command.</li>
+<li><strong>&quot;again&quot;</strong> (or <strong>&quot;g&quot;</strong>) - re-executes the previous command.</li>
+<li><strong>Implicit &quot;go&quot;</strong> - a bare direction word like <code>NORTH</code> is treated as
+<code>GO NORTH</code>.</li>
+<li><strong>Actor commands</strong> - input of the form <code>NPC, COMMAND</code> sets <code>actor</code> to the NPC
+and parses <code>COMMAND</code> as an order.</li>
+</ul>
+<h2 id="sec-19-2">19.2 The <code>Verb</code> Directive<a class="heading-anchor" href="#sec-19-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>Verb</code> directive defines grammar for one or more verb words. It appears in
+<code>grammar.h</code> (or in game source after <code>Include &quot;Grammar&quot;</code>).</p>
+<h3 id="ch19--basic-syntax">Basic Syntax<a class="heading-anchor" href="#ch19--basic-syntax" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'word'</span> <span class="tok-dict">'synonym1'</span> <span class="tok-dict">'synonym2'</span> ...
+    * token1 token2 ...    -&gt; ActionName
+    * token1 token2 ...    -&gt; OtherAction;
+</code></pre>
+<p>Each <code>Verb</code> directive begins with one or more dictionary words that the player
+can type as the verb. The body contains one or more <strong>grammar lines</strong>, each
+starting with <code>*</code> and ending with <code>-&gt; ActionName</code>. The directive ends with a
+semicolon after the last grammar line.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'take'</span>
+    * multi                             -&gt; Take
+    * <span class="tok-dict">'off'</span> multiheld                   -&gt; Disrobe
+    * multiinside <span class="tok-dict">'from'</span>/<span class="tok-dict">'off'</span> noun     -&gt; Remove
+    * <span class="tok-dict">'inventory'</span>                       -&gt; Inv;
+</code></pre>
+<p>All synonym words in a single <code>Verb</code> directive share the same grammar lines. In
+the example above, <code>TAKE</code> and any synonyms listed all use the same four grammar
+lines.</p>
+<h3 id="ch19--single-letter-abbreviations">Single-Letter Abbreviations<a class="heading-anchor" href="#ch19--single-letter-abbreviations" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Inside a <code>Verb</code> directive, every single-quoted token is added to the dictionary
+as a word, whatever its length, so <code>'x'</code> and <code>'x//'</code> compile to the same entry.
+The <code>//</code> suffix marks the end of the word and introduces its optional dictionary
+flag characters (<code>p</code>, <code>s</code>, <code>n</code>, and the negating <code>~</code>); with nothing after it,
+the flag list is empty. The library nevertheless writes single-letter verb
+synonyms with <code>//</code>, because in an <em>expression</em> a single character in single
+quotes is a character literal rather than a dictionary word:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'examine'</span> <span class="tok-dict">'x//'</span> <span class="tok-dict">'check'</span> <span class="tok-dict">'describe'</span> <span class="tok-dict">'watch'</span>
+    * noun                              -&gt; Examine;
+</code></pre>
+<p>Here <code>x</code> is a single-letter synonym for <code>examine</code>.</p>
+<h3 id="ch19--meta-verbs">Meta Verbs<a class="heading-anchor" href="#ch19--meta-verbs" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Adding <code>meta</code> after <code>Verb</code> declares all grammar lines as meta actions:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'score'</span>
+    *                                   -&gt; Score;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'quit'</span> <span class="tok-dict">'q//'</span> <span class="tok-dict">'die'</span>
+    *                                   -&gt; Quit;
+</code></pre>
+<p>Meta actions do not consume a game turn and bypass before/after processing (see
+<a href="ch18.html#sec-18-5" class="xref">§18.5</a>).</p>
+<h3 id="ch19--the-reverse-modifier">The <code>reverse</code> Modifier<a class="heading-anchor" href="#ch19--the-reverse-modifier" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Adding <code>reverse</code> after the action name swaps <code>noun</code> and <code>second</code> before the
+action fires:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'give'</span> <span class="tok-dict">'feed'</span> <span class="tok-dict">'offer'</span> <span class="tok-dict">'pay'</span>
+    * creature held                     -&gt; Give reverse
+    * held <span class="tok-dict">'to'</span> creature               -&gt; Give;
+</code></pre>
+<p>The first line matches <code>GIVE TROLL SWORD</code> - the creature comes first in the
+input, but <code>reverse</code> swaps them so <code>noun</code> = sword and <code>second</code> = troll, matching
+the <code>Give</code> action's expected argument order.</p>
+<h2 id="sec-19-3">19.3 Grammar Lines and Tokens<a class="heading-anchor" href="#sec-19-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Each grammar line is a pattern of <strong>tokens</strong> that the parser matches against the
+player's input. Tokens are listed between <code>*</code> and <code>-&gt;</code>.</p>
+<h3 id="ch19--token-types">Token Types<a class="heading-anchor" href="#ch19--token-types" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Matches</th>
+<th><code>noun</code>/<code>second</code> receives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>noun</code></td>
+<td>Any single object in scope</td>
+<td>The object</td>
+</tr>
+<tr>
+<td><code>held</code></td>
+<td>An object held by the actor</td>
+<td>The object</td>
+</tr>
+<tr>
+<td><code>multi</code></td>
+<td>One or more objects in scope</td>
+<td>Each object (action runs per object)</td>
+</tr>
+<tr>
+<td><code>multiheld</code></td>
+<td>One or more held objects</td>
+<td>Each object</td>
+</tr>
+<tr>
+<td><code>multiexcept</code></td>
+<td>Multiple objects, excluding the other noun</td>
+<td>Each object</td>
+</tr>
+<tr>
+<td><code>multiinside</code></td>
+<td>Multiple objects inside a container</td>
+<td>Each object</td>
+</tr>
+<tr>
+<td><code>creature</code></td>
+<td>An <code>animate</code> object in scope, or a <code>talkable</code> one for the conversation actions</td>
+<td>The object</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>A numeric value</td>
+<td>The number (as integer)</td>
+</tr>
+<tr>
+<td><code>topic</code></td>
+<td>Free-form text (any words)</td>
+<td>Nothing - the range is left in <code>consult_from</code>/<code>consult_words</code>; for <code>##Ask</code>, <code>##Answer</code> and <code>##Tell</code> a single topic word is passed instead</td>
+</tr>
+<tr>
+<td><code>special</code></td>
+<td>A single word or number</td>
+<td>The parsed value</td>
+</tr>
+<tr>
+<td><code>'word'</code></td>
+<td>A specific dictionary word (literal)</td>
+<td>(consumed, not stored)</td>
+</tr>
+<tr>
+<td><code>noun=Routine</code></td>
+<td>An object filtered by Routine</td>
+<td>The object</td>
+</tr>
+<tr>
+<td><code>scope=Routine</code></td>
+<td>An object from a custom scope</td>
+<td>The object</td>
+</tr>
+<tr>
+<td><code>attribute</code></td>
+<td>An object with a given attribute</td>
+<td>The object</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>creature</code> token is accepted by the library's <code>CreatureTest</code> routine: an
+<code>animate</code> object always matches; a <code>talkable</code> object matches when the action
+being parsed is <code>##Ask</code>, <code>##Answer</code>, <code>##Tell</code>, <code>##AskFor</code> or <code>##AskTo</code>; and when
+the actor is not the player, every object matches.</p>
+<h3 id="ch19--literal-words">Literal Words<a class="heading-anchor" href="#ch19--literal-words" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Literal words are enclosed in single quotes and must appear exactly in the
+input:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'look'</span>
+    *                                   -&gt; Look
+    * <span class="tok-dict">'at'</span> noun                         -&gt; Examine
+    * <span class="tok-dict">'under'</span> noun                      -&gt; LookUnder
+    * <span class="tok-dict">'inside'</span>/<span class="tok-dict">'in'</span>/<span class="tok-dict">'into'</span> noun         -&gt; Search;
+</code></pre>
+<p>The <code>/</code> operator provides alternatives - <code>'inside'/'in'/'into'</code> matches any one
+of those three words.</p>
+<h3 id="ch19--the-multi-family">The <code>multi</code> Family<a class="heading-anchor" href="#ch19--the-multi-family" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>multi</code> tokens cause the action to fire <strong>once per matched object</strong>. If the
+player types <code>TAKE ALL</code>, the parser matches every takeable object in scope, and
+<code>TakeSub</code> runs separately for each one.</p>
+<ul>
+<li><code>multi</code> - any objects in scope.</li>
+<li><code>multiheld</code> - only objects carried by the actor.</li>
+<li><code>multiexcept</code> - objects in scope except the other noun argument. Used in
+patterns like <code>PUT ALL IN BOX</code> where the box is excluded.</li>
+<li><code>multiinside</code> - objects inside a specified container. Used in patterns like
+<code>TAKE ALL FROM BOX</code>.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'drop'</span> <span class="tok-dict">'discard'</span>
+    * multiheld                          -&gt; Drop
+    * multiexcept <span class="tok-dict">'in'</span>/<span class="tok-dict">'into'</span> noun      -&gt; Insert
+    * multiexcept <span class="tok-dict">'on'</span>/<span class="tok-dict">'onto'</span> noun      -&gt; PutOn;
+</code></pre>
+<h3 id="ch19--filter-tokens-nounroutine">Filter Tokens: <code>noun=Routine</code><a class="heading-anchor" href="#ch19--filter-tokens-nounroutine" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <code>noun=Routine</code> token restricts matches to objects for which <code>Routine</code> returns
+true. The library uses this for direction filtering:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'go'</span> <span class="tok-dict">'run'</span> <span class="tok-dict">'walk'</span>
+    * noun=ADirection                   -&gt; Go
+    * noun                              -&gt; Enter;
+</code></pre>
+<p>The <code>ADirection</code> routine returns true only for direction objects, so <code>GO NORTH</code>
+matches the first line, while <code>GO CAVE</code> matches the second.</p>
+<h3 id="ch19--scope-tokens-scoperoutine">Scope Tokens: <code>scope=Routine</code><a class="heading-anchor" href="#ch19--scope-tokens-scoperoutine" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <code>scope=Routine</code> token replaces the normal scope with objects provided by a
+custom routine. The routine is called with <code>scope_stage</code> set to indicate what
+phase of scoping is occurring:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ SearchDeadScope x;
+    <span class="tok-keyword">switch</span> (scope_stage) {
+        <span class="tok-num">1</span>: <span class="tok-keyword">rfalse</span>;         <span class="tok-comment">! Single-object token (return 1 for a multiple-object token)</span>
+        <span class="tok-num">2</span>: <span class="tok-keyword">objectloop</span> (x <span class="tok-keyword">ofclass</span> Thing)
+               <span class="tok-keyword">if</span> (x <span class="tok-keyword">has</span> dead) PlaceInScope(x);
+           <span class="tok-keyword">rtrue</span>;          <span class="tok-comment">! Scope provided</span>
+        <span class="tok-num">3</span>: <span class="tok-str">"You think of the dead."</span>;  <span class="tok-comment">! Error message</span>
+    }
+];
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'remember'</span>
+    * scope=SearchDeadScope             -&gt; Remember;
+</code></pre>
+<h3 id="ch19--the-topic-token">The <code>topic</code> Token<a class="heading-anchor" href="#ch19--the-topic-token" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>topic</code> token matches free-form text - any sequence of words. It is used for
+conversational actions and consulting:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'ask'</span>
+    * creature <span class="tok-dict">'about'</span> topic           -&gt; Ask;
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'consult'</span>
+    * noun <span class="tok-dict">'about'</span> topic              -&gt; Consult;
+</code></pre>
+<p>When <code>topic</code> matches, the library sets <code>consult_from</code> and <code>consult_words</code> to
+indicate which words were matched:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ConsultSub;
+    <span class="tok-comment">! consult_from = word number of first topic word</span>
+    <span class="tok-comment">! consult_words = number of topic words</span>
+    ...
+];
+</code></pre>
+<h2 id="sec-19-4">19.4 The <code>Extend</code> Directive<a class="heading-anchor" href="#sec-19-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>Extend</code> directive adds grammar lines to an existing verb, by default
+without replacing its original grammar. This is the primary mechanism for
+customizing the parser from game source.</p>
+<h3 id="ch19--basic-syntax-1">Basic Syntax<a class="heading-anchor" href="#ch19--basic-syntax-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'verb'</span> * tokens -&gt; ActionName;
+</code></pre>
+<p>By default, new grammar lines are appended <strong>after</strong> the existing lines. The
+parser tries original lines first, then extended ones.</p>
+<h3 id="ch19--placement-modifiers">Placement Modifiers<a class="heading-anchor" href="#ch19--placement-modifiers" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>first</code></td>
+<td>New lines are inserted <strong>before</strong> existing lines.</td>
+</tr>
+<tr>
+<td><code>last</code></td>
+<td>New lines are appended <strong>after</strong> existing lines (default).</td>
+</tr>
+<tr>
+<td><code>replace</code></td>
+<td>All existing lines are removed; only the new lines remain.</td>
+</tr>
+<tr>
+<td><code>only</code></td>
+<td>Extends only the named synonym, not all words sharing the verb's grammar.</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Add a new grammar line tried before existing ones:</span>
+<span class="tok-directive">Extend</span> <span class="tok-dict">'look'</span> first
+    * <span class="tok-dict">'through'</span> noun                   -&gt; Search;
+
+<span class="tok-comment">! Replace all grammar for 'listen':</span>
+<span class="tok-directive">Extend</span> <span class="tok-dict">'listen'</span> replace
+    * <span class="tok-dict">'to'</span> noun                        -&gt; Listen
+    * <span class="tok-dict">'carefully'</span>                      -&gt; Listen;
+
+<span class="tok-comment">! Extend only 'x', not 'examine':</span>
+<span class="tok-directive">Extend</span> only <span class="tok-dict">'x//'</span>
+    * <span class="tok-dict">'me'</span>                             -&gt; Inv;
+</code></pre>
+<h3 id="ch19--practical-example">Practical Example<a class="heading-anchor" href="#ch19--practical-example" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Adding a new <code>SEARCH UNDER</code> command:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'search'</span>
+    * <span class="tok-dict">'under'</span> noun                     -&gt; LookUnder
+    * noun <span class="tok-dict">'for'</span> topic                 -&gt; Consult;
+</code></pre>
+<p>Now <code>SEARCH UNDER TABLE</code> works alongside the original <code>SEARCH TABLE</code>.</p>
+<h2 id="sec-19-5">19.5 Object Names and the <code>parse_name</code> Property<a class="heading-anchor" href="#sec-19-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="ch19--the-name-property">The <code>name</code> Property<a class="heading-anchor" href="#ch19--the-name-property" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>name</code> property holds the list of dictionary words that the parser
+recognizes as referring to an object. The compiler defines it rather than
+<code>linklpa.h</code>, and it is <strong>additive</strong>: when a class provides name words, instances
+inherit them and can add more. See <a href="ch07.html#sec-7" class="xref">§7</a> for the object-definition syntax.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  brass_lamp <span class="tok-str">"brass lamp"</span> cave
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'brass'</span> <span class="tok-dict">'lamp'</span> <span class="tok-dict">'lantern'</span>,
+        description <span class="tok-str">"A well-polished brass lamp."</span>;
+</code></pre>
+<p>The player can refer to this object as &quot;brass lamp&quot;, &quot;lantern&quot;, or any
+combination of the listed words.</p>
+<h3 id="ch19--custom-matching-with-parse_name">Custom Matching with <code>parse_name</code><a class="heading-anchor" href="#ch19--custom-matching-with-parse_name" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>parse_name</code> property provides custom parsing logic for an object. When the
+parser tries to match input words against an object, it calls <code>parse_name</code> (if
+defined) before falling back to matching individual <code>name</code> words.</p>
+<h3 id="ch19--how-it-works">How It Works<a class="heading-anchor" href="#ch19--how-it-works" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>parse_name</code> routine is called with <code>wn</code> set to the current word position.
+It should examine words starting at <code>wn</code> (using <code>NextWord()</code> or <code>WordAddress()</code>)
+and return the number of consecutive words that match the object.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  <span class="tok-str">"red brick wall"</span> room
+  <span class="tok-keyword">with</span>  parse_name [ w n;
+            <span class="tok-keyword">while</span> (<span class="tok-literal">true</span>) {
+                w = NextWord();
+                <span class="tok-keyword">if</span> (w == <span class="tok-dict">'red'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'brick'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'wall'</span>) n++;
+                <span class="tok-keyword">else</span> <span class="tok-keyword">break</span>;
+            }
+            <span class="tok-keyword">return</span> n;  <span class="tok-comment">! Number of words consumed</span>
+        ],
+        name <span class="tok-dict">'red'</span> <span class="tok-dict">'brick'</span> <span class="tok-dict">'wall'</span>;
+</code></pre>
+<h3 id="ch19--return-values">Return Values<a class="heading-anchor" href="#ch19--return-values" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Return value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n &gt; 0</code></td>
+<td>Matched <code>n</code> words.</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>No match - the object is rejected outright; its <code>name</code> words are <strong>not</strong> consulted.</td>
+</tr>
+<tr>
+<td><code>-1</code></td>
+<td>Used during <code>##TheSame</code> disambiguation: the two objects are identical.</td>
+</tr>
+<tr>
+<td><code>-2</code></td>
+<td>Used during <code>##TheSame</code> disambiguation: the two objects are different.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ch19--disambiguation-with-parse_name">Disambiguation with <code>parse_name</code><a class="heading-anchor" href="#ch19--disambiguation-with-parse_name" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the parser needs to determine whether two objects are identical (for
+purposes like <code>TAKE A BALL</code> vs <code>TAKE THE BALL</code>), it calls <code>parse_name</code> with
+<code>parser_action</code> set to <code>##TheSame</code>, <code>parser_one</code> set to the first object, and
+<code>parser_two</code> set to the second. The routine should return <code>-1</code> (identical) or
+<code>-2</code> (different).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  <span class="tok-str">"red ball"</span> room
+  <span class="tok-keyword">with</span>  parse_name [ w n;
+            <span class="tok-keyword">if</span> (parser_action == <span class="tok-meta">#</span><span class="tok-meta">#TheSame</span>) {
+                <span class="tok-keyword">if</span> (parser_two <span class="tok-keyword">ofclass</span> RedBall) <span class="tok-keyword">return</span> -<span class="tok-num">1</span>;
+                <span class="tok-keyword">return</span> -<span class="tok-num">2</span>;
+            }
+            <span class="tok-keyword">while</span> (<span class="tok-literal">true</span>) {
+                w = NextWord();
+                <span class="tok-keyword">if</span> (w == <span class="tok-dict">'red'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'ball'</span>) n++;
+                <span class="tok-keyword">else</span> <span class="tok-keyword">return</span> n;
+            }
+        ];
+</code></pre>
+<h3 id="ch19--signaling-plurals">Signaling Plurals<a class="heading-anchor" href="#ch19--signaling-plurals" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>If <code>parse_name</code> matches a plural word, it should set <code>parser_action</code> to
+<code>##PluralFound</code> so the parser knows to consider multiple objects:</p>
+<pre data-lang="inform6"><code class="language-inform6">parse_name [ w n;
+    <span class="tok-keyword">while</span> (<span class="tok-literal">true</span>) {
+        w = NextWord();
+        <span class="tok-keyword">if</span> (w == <span class="tok-dict">'coin'</span>) { n++; <span class="tok-keyword">continue</span>; }
+        <span class="tok-keyword">if</span> (w == <span class="tok-dict">'coins'</span>) {
+            n++;
+            parser_action = <span class="tok-meta">#</span><span class="tok-meta">#PluralFound</span>;
+            <span class="tok-keyword">continue</span>;
+        }
+        <span class="tok-keyword">return</span> n;
+    }
+],
+</code></pre>
+<h3 id="ch19--the-grammar-property">The <code>grammar</code> Property<a class="heading-anchor" href="#ch19--the-grammar-property" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>grammar</code> property provides custom grammar lines for an <code>animate</code> or
+<code>talkable</code> object. When the player gives a command to this NPC, the library
+checks <code>grammar</code> before the standard grammar tables, the routine can return
+<code>true</code> to indicate the command has been parsed, or <code>false</code> to fall through to
+standard grammar.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  computer <span class="tok-str">"computer terminal"</span> lab
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'computer'</span> <span class="tok-dict">'terminal'</span>,
+        grammar [;
+            <span class="tok-keyword">if</span> (verb_word == <span class="tok-dict">'run'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'execute'</span>) {
+                action = <span class="tok-meta">#</span><span class="tok-meta">#SwitchOn</span>;
+                <span class="tok-keyword">rtrue</span>;
+            }
+        ],
+  <span class="tok-keyword">has</span>   talkable switchable;
+</code></pre>
+<h2 id="sec-19-6">19.6 The <code>ParseNoun</code> Entry Point<a class="heading-anchor" href="#sec-19-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The game can define a <code>ParseNoun</code> entry-point routine that the parser calls
+while resolving a noun phrase against an object, once that object's own
+<code>parse_name</code> (if it has one) has declined by returning a negative value. It
+receives the object being tested and should return the number of words matched,
+or <code>-1</code> to decline (letting the parser use its own matching).</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ParseNoun obj  w;
+    <span class="tok-comment">! Allow "shiny" as an adjective for any object with the general attribute</span>
+    w = NextWord();
+    <span class="tok-keyword">if</span> (w == <span class="tok-dict">'shiny'</span> &amp;&amp; obj <span class="tok-keyword">has</span> general) <span class="tok-keyword">return</span> <span class="tok-num">1</span>;
+    wn--;       <span class="tok-comment">! put the peeked word back</span>
+    <span class="tok-keyword">return</span> -<span class="tok-num">1</span>;  <span class="tok-comment">! Don't interfere: let the parser match names itself</span>
+];
+</code></pre>
+<p><code>ParseNoun</code> is called <strong>after</strong> <code>parse_name</code> but before the standard <code>name</code> word
+matching. If it returns a positive value, it consumes that many words as a
+match. If it returns <code>0</code>, the object is treated as not matching (zero words
+matched). If it returns <code>-1</code>, the routine is declining to handle this object,
+and the parser falls through to the standard name-word matching instead.</p>
+<h2 id="sec-19-7">19.7 Disambiguation<a class="heading-anchor" href="#sec-19-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When multiple objects match a noun phrase, the parser must determine which
+object the player intended. This process is called <strong>disambiguation</strong>.</p>
+<h3 id="ch19--the-disambiguation-process">The Disambiguation Process<a class="heading-anchor" href="#ch19--the-disambiguation-process" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>The parser builds <code>match_list</code>, an array of candidate objects.</li>
+<li>Objects are grouped into <strong>equivalence classes</strong> - groups of identical
+objects (same name words, same <code>parse_name</code> behavior).</li>
+<li>If one candidate outscores every other, the parser takes it without asking;
+if the best score is shared but all the tied objects belong to the same
+class, it picks one of them.</li>
+<li>If objects from more than one class share the best score, the parser asks the
+player: <code>&quot;Which do you mean, the red ball or the blue ball?&quot;</code> The one
+exception is a noun phrase of a single word that exactly matches a
+candidate's printed short name: that candidate is taken silently.</li>
+<li>The player's response is parsed to narrow the selection.</li>
+</ol>
+<h3 id="ch19--the-chooseobjects-entry-point">The <code>ChooseObjects</code> Entry Point<a class="heading-anchor" href="#ch19--the-chooseobjects-entry-point" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The game can define <code>ChooseObjects</code> to influence which objects the parser
+prefers. It is called for each candidate object during noun resolution.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ChooseObjects obj flag;
+    <span class="tok-comment">! flag == 2: disambiguating among candidates - return a score 0-9</span>
+    <span class="tok-comment">! flag == 0 or 1: take-all / multiple-object selection - return:</span>
+    <span class="tok-comment">!   0 = let parser decide</span>
+    <span class="tok-comment">!   1 = force acceptance</span>
+    <span class="tok-comment">!   2 = force rejection</span>
+
+    <span class="tok-keyword">if</span> (flag == <span class="tok-num">2</span>) {
+        <span class="tok-comment">! Prefer lit objects for "examine"</span>
+        <span class="tok-keyword">if</span> (action_to_be == <span class="tok-meta">#</span><span class="tok-meta">#Examine</span> &amp;&amp; obj <span class="tok-keyword">has</span> light)
+            <span class="tok-keyword">return</span> <span class="tok-num">5</span>;
+        <span class="tok-keyword">return</span> <span class="tok-num">3</span>;  <span class="tok-comment">! neutral</span>
+    }
+    <span class="tok-keyword">return</span> <span class="tok-num">0</span>;  <span class="tok-comment">! let parser decide</span>
+];
+</code></pre>
+<p>When <code>flag</code> is <code>2</code> (disambiguation), the routine returns a score from 0 to 9;
+the parser prefers higher-scoring objects. When <code>flag</code> is <code>0</code> or <code>1</code> (the
+take-all / multiple-object path), the routine returns <code>0</code> (parser decides), <code>1</code>
+(accept), or <code>2</code> (reject).</p>
+<h3 id="ch19--practical-example-1">Practical Example<a class="heading-anchor" href="#ch19--practical-example-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Preferring the brass key whenever an <code>##Unlock</code> is being parsed. The objects the
+current command has already matched are not yet available to <code>ChooseObjects</code>:
+the parser does not fill <code>noun</code> and <code>second</code> with them until action dispatch
+(<a href="#sec-19-1" class="xref">§19.1</a>, Phase 4), so the test can consult only <code>action_to_be</code> and the candidate
+object itself.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ChooseObjects obj flag;
+    <span class="tok-keyword">if</span> (flag &lt; <span class="tok-num">2</span>) <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+    <span class="tok-keyword">if</span> (action_to_be == <span class="tok-meta">#</span><span class="tok-meta">#Unlock</span> &amp;&amp; obj == brass_key)
+        <span class="tok-keyword">return</span> <span class="tok-num">9</span>;  <span class="tok-comment">! Strongly prefer</span>
+    <span class="tok-keyword">return</span> <span class="tok-num">3</span>;
+];
+</code></pre>
+<h2 id="sec-19-8">19.8 Parser Error Handling<a class="heading-anchor" href="#sec-19-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When the parser cannot understand the player's input, it generates a parser
+error. The library defines 18 standard error types as constants (<code>STUCK_PE</code> ...
+<code>ASKSCOPE_PE</code>); Appendix C <a href="appendix-c.html#sec-C" class="xref">§ C</a>. 10 tabulates their values and default messages.</p>
+<h3 id="ch19--the-parsererror-entry-point">The <code>ParserError</code> Entry Point<a class="heading-anchor" href="#ch19--the-parsererror-entry-point" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The game can define a <code>ParserError</code> routine to customize error messages. It
+receives the error type as its argument. Return <code>true</code> to suppress the default
+message, or <code>false</code> to let the library print its standard error.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ParserError etype;
+    <span class="tok-keyword">switch</span> (etype) {
+        CANTSEE_PE:
+            <span class="tok-str">"You don't see anything like that here."</span>;
+        NOTHELD_PE:
+            <span class="tok-str">"You're not carrying that!"</span>;
+        VERB_PE:
+            <span class="tok-str">"I beg your pardon?"</span>;
+    }
+    <span class="tok-keyword">rfalse</span>;  <span class="tok-comment">! Use library default for other errors</span>
+];
+</code></pre>
+<h3 id="ch19--the-unknownverb-entry-point">The <code>UnknownVerb</code> Entry Point<a class="heading-anchor" href="#ch19--the-unknownverb-entry-point" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the parser encounters a word in verb position that has no grammar
+definition, it calls <code>UnknownVerb</code> (if defined). The routine receives the
+dictionary address of the unknown word and can return a replacement dictionary
+word (redirecting to a known verb) or <code>false</code> to let the standard error occur.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ UnknownVerb word;
+    <span class="tok-keyword">if</span> (word == <span class="tok-dict">'xyzzy'</span>) <span class="tok-keyword">return</span> <span class="tok-dict">'cast'</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h3 id="ch19--the-printverb-entry-point">The <code>PrintVerb</code> Entry Point<a class="heading-anchor" href="#ch19--the-printverb-entry-point" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the library needs to print a verb word (e.g., in error messages), it calls
+<code>PrintVerb</code> after trying <code>LanguageVerb</code>. Return <code>true</code> if the routine handled
+the printing, or <code>false</code> for the default.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ PrintVerb verb;
+    <span class="tok-keyword">if</span> (verb == <span class="tok-dict">'swim'</span>) { <span class="tok-keyword">print</span> <span class="tok-str">"swim"</span>; <span class="tok-keyword">rtrue</span>; }
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h2 id="sec-19-9">19.9 The Input Buffer and Parse Table<a class="heading-anchor" href="#sec-19-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The parser uses two main data structures to hold input: the <strong>buffer</strong> (raw
+character input) and the <strong>parse</strong> table (tokenized word list).</p>
+<h3 id="ch19--z-machine-layout">Z-Machine Layout<a class="heading-anchor" href="#ch19--z-machine-layout" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>On the Z-machine, <code>buffer</code> is sized to hold 120 characters of input
+(<code>INPUT_BUFFER_LEN</code> is <code>WORDSIZE + 120</code>), preceded by two header bytes: the
+maximum length and the count of characters actually typed. The <code>parse</code> table
+holds up to 15 words, each recorded as a 4-byte entry:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Byte access (-&gt;) reads one byte; word access (--&gt;) reads two bytes.</span>
+<span class="tok-comment">!</span>
+<span class="tok-comment">! buffer-&gt;0  : maximum characters allowed</span>
+<span class="tok-comment">! buffer-&gt;1  : number of characters typed (filled by VM)</span>
+<span class="tok-comment">! buffer-&gt;2+ : the typed characters</span>
+<span class="tok-comment">!</span>
+<span class="tok-comment">! parse-&gt;0   : maximum words allowed (15)</span>
+<span class="tok-comment">! parse-&gt;1   : number of words found</span>
+<span class="tok-comment">!</span>
+<span class="tok-comment">! After the two header bytes, each word occupies 4 bytes. For word k</span>
+<span class="tok-comment">! (1-based), those 4 bytes begin at byte offset 4k-2 inside parse:</span>
+<span class="tok-comment">!   bytes 4k-2 .. 4k-1 : dictionary address      (parse--&gt;(2k-1) == 0 if not found)</span>
+<span class="tok-comment">!   byte  4k           : length of word          (parse-&gt;(4k))</span>
+<span class="tok-comment">!   byte  4k+1         : position in buffer      (parse-&gt;(4k+1))</span>
+</code></pre>
+<h3 id="ch19--glulx-layout">Glulx Layout<a class="heading-anchor" href="#ch19--glulx-layout" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>On Glulx, <code>buffer</code> is 260 bytes and the parse table holds up to 20 words. Each
+parse entry occupies three machine words (12 bytes): the 32-bit dictionary
+address, the word length, and the buffer position. <code>parse--&gt;0</code> holds the number
+of words found.</p>
+<h3 id="ch19--key-variables">Key Variables<a class="heading-anchor" href="#ch19--key-variables" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wn</code></td>
+<td>Current word index into the parse table (1-based). The parser advances this as it consumes words.</td>
+</tr>
+<tr>
+<td><code>num_words</code></td>
+<td>Total number of words in the current input.</td>
+</tr>
+<tr>
+<td><code>verb_word</code></td>
+<td>Dictionary address of the recognized verb word.</td>
+</tr>
+<tr>
+<td><code>verb_wordnum</code></td>
+<td>Position of the verb word in the input (1-based).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ch19--word-access-routines">Word Access Routines<a class="heading-anchor" href="#ch19--word-access-routines" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library provides routines for accessing words in the parse table:</p>
+<pre data-lang="inform6"><code class="language-inform6">NextWord()          <span class="tok-comment">! Returns dictionary address of word at wn,</span>
+                    <span class="tok-comment">! then advances wn. Returns 0 if not in dictionary.</span>
+
+NextWordStopped()   <span class="tok-comment">! Like NextWord() but returns -1 past end of input.</span>
+
+WordAddress(n)      <span class="tok-comment">! Returns the buffer address of word n.</span>
+
+WordLength(n)       <span class="tok-comment">! Returns the length of word n.</span>
+
+NumberWord(w)       <span class="tok-comment">! Takes a dictionary word w; if it is a spelled-out</span>
+                    <span class="tok-comment">! number word (in the LanguageNumbers table, e.g.</span>
+                    <span class="tok-comment">! 'one', 'two', ...) returns its value, else 0.</span>
+                    <span class="tok-comment">! To parse an input word as a number, use TryNumber(n).</span>
+</code></pre>
+<h3 id="ch19--manipulating-input">Manipulating input<a class="heading-anchor" href="#ch19--manipulating-input" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Games can modify the buffer and re-tokenize to alter what the parser sees. This
+is typically done in <code>BeforeParsing()</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ BeforeParsing  i;
+    <span class="tok-comment">! Replace "please" at start of input with nothing</span>
+    <span class="tok-keyword">if</span> (parse--&gt;<span class="tok-num">1</span> == <span class="tok-dict">'please'</span>) {
+        <span class="tok-keyword">for</span> (i = <span class="tok-num">1</span> : i &lt;= parse-&gt;<span class="tok-num">1</span> - <span class="tok-num">1</span> : i++)
+            parse--&gt;(i) = parse--&gt;(i + <span class="tok-num">1</span>);
+        parse-&gt;<span class="tok-num">1</span> = parse-&gt;<span class="tok-num">1</span> - <span class="tok-num">1</span>;
+        num_words = num_words - <span class="tok-num">1</span>;
+    }
+];
+</code></pre>
+<blockquote>
+<p><strong>Caution:</strong> The <code>parse--&gt;(i) = parse--&gt;(i+1)</code> shift above is illustrative
+only. On the Z-machine, each parse entry is four bytes (a 2-byte dictionary
+address plus a length byte and a position byte), so shifting in 2-byte <code>--&gt;</code>
+units moves half-entries: each dictionary-address slot receives its own
+entry's length and position bytes, and each length/position slot receives the
+next entry's dictionary address, corrupting every field of every entry. A
+correct in-place shift must operate on whole 4-byte entries, or the simplest
+safe approach is to call <code>Tokenise__(buffer, parse)</code> after editing the raw
+<code>buffer</code> string instead.</p>
+</blockquote>
+<p>The <code>Tokenise__()</code> function can be called to re-tokenize the buffer after
+modifications:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Z-machine:</span>
+Tokenise__(buffer, parse);
+
+<span class="tok-comment">! After modifying buffer contents, re-tokenize to update the</span>
+<span class="tok-comment">! parse table with new word boundaries and dictionary lookups.</span>
+</code></pre>
+<h3 id="ch19--the-keyboard-function">The <code>Keyboard()</code> Function<a class="heading-anchor" href="#ch19--the-keyboard-function" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>Keyboard()</code> is the top-level input routine. It:</p>
+<ol>
+<li>Prints the command prompt (after sending <code>##Prompt</code>).</li>
+<li>Reads a line of input from the player into <code>buffer</code> via <code>KeyboardPrimitive</code>,
+which uses the Z-machine <code>read</code> opcode (or the Glulx equivalent) to perform
+tokenization; on Glulx <code>KeyboardPrimitive</code> also calls <code>Tokenise__()</code> itself.</li>
+<li>Handles <code>OOPS</code> if the first word is <code>oops</code> - repairs the previous buffer and
+calls <code>Tokenise__()</code> to re-tokenize.</li>
+<li>Handles <code>UNDO</code> if the input is the single word <code>undo</code>.</li>
+</ol>
+<p>Game code rarely needs to call <code>Keyboard()</code> directly, but understanding its role
+helps when debugging parser issues or writing advanced input manipulation.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch18.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 18: Actions and the Action Processing Pipeline</span></a><a class="pn pn-next" href="ch20.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 20: Grammar Definition</span></a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch34">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 34: Debugging and Testing - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html" class="active" aria-current="page">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-34">Chapter 34: Debugging and Testing</h1>
+<p>The language provides a layered set of debugging and testing facilities that
+span compile time, link time, and runtime. At the compiler level, switches
+control which debugging infrastructure the compiler includes in the story file:
+the <code>DEBUG</code> constant, strict runtime error checking, and the Infix source-level
+debugger. At runtime, the library provides a suite of debug verbs for inspecting
+parser state, object properties, scope, and the object tree. The compiler can
+also emit an XML debug information file for use by external debugger tools, and
+a variety of trace directives and switches allow fine-grained inspection of the
+compilation process itself.</p>
+<p>This chapter documents each facility, the trade-offs they impose on story file
+size and performance, and practical strategies for using them together during
+development.</p>
+<h2 id="sec-34-1">34.1 Compile-Time Debugging Switches<a class="heading-anchor" href="#sec-34-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler provides three principal switches - <code>-D</code>, <code>-S</code>, and <code>-X</code> - that
+control the inclusion of debugging infrastructure in the compiled story file.
+This section covers their role in a debugging workflow; see <a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a> for the
+switch reference (levels, defaults, and negated forms).</p>
+<h3 id="sec-34-1-1">34.1.1 <code>-D</code> (Define <code>DEBUG</code>)<a class="heading-anchor" href="#sec-34-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-D</code> switch defines the <code>DEBUG</code> constant before compilation begins (see
+<a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>).</p>
+<p>The primary effect is to enable conditional compilation blocks throughout the
+library that are guarded by <code>#Ifdef DEBUG</code>. Most importantly, the library's
+<code>grammar.h</code> file uses this guard to include all debug verb definitions
+conditionally:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> DEBUG;
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'trace'</span>
+    *                               -&gt; TraceOn
+    * number                        -&gt; TraceLevel
+    * <span class="tok-dict">'on'</span>                          -&gt; TraceOn
+    * <span class="tok-dict">'off'</span>                         -&gt; TraceOff;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'actions'</span>
+    *                               -&gt; ActionsOn
+    * <span class="tok-dict">'on'</span>                          -&gt; ActionsOn
+    * <span class="tok-dict">'off'</span>                         -&gt; ActionsOff;
+
+<span class="tok-comment">! ... showobj, showverb, scope, tree, gonear, purloin, abstract, etc.</span>
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>When compiling without <code>-D</code>, none of the debug verbs (<code>trace</code>, <code>showobj</code>,
+<code>showverb</code>, <code>scope</code>, <code>tree</code>, <code>gonear</code>, <code>goto</code>, <code>random</code>, <code>purloin</code>, <code>abstract</code>,
+<code>actions</code>, <code>routines</code>, <code>timers</code>, <code>changes</code>, <code>showdict</code>, and the Glulx-only
+<code>glklist</code>) exist in the compiled game. This saves significant space - both the
+grammar table entries and the implementing routines are omitted entirely.</p>
+<p>To enable debug verbs from within source code rather than the command line:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% -D</span>
+</code></pre>
+<p>This directive must appear before any library inclusion.</p>
+<blockquote>
+<p><strong>Note:</strong> The <code>-D</code> switch only defines the <code>DEBUG</code> constant. It does not by
+itself enable strict runtime checking (see <a href="#sec-34-1-2" class="xref">§34.1.2</a>) or the Infix debugger (see
+<a href="#sec-34-1-3" class="xref">§34.1.3</a>). These are independent switches.</p>
+</blockquote>
+<h3 id="sec-34-1-2">34.1.2 <code>-S</code> (Runtime Error Checking - STRICT Mode)<a class="heading-anchor" href="#sec-34-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-S</code> switch enables strict runtime checking, which is <strong>on by default</strong> (see
+<a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a> for the switch, including how to disable it with <code>-~S</code>).</p>
+<p>When strict mode is active, the compiler defines the constant <code>STRICT_MODE</code>
+(<code>symbols.c:879</code>), so source code can detect a strict build with
+<code>#Ifdef STRICT_MODE</code>. That constant is only a marker set by the switch; defining
+it yourself does not enable the checks. Strict mode is also all-or-nothing -
+there is no mechanism to turn individual runtime checks on or off.</p>
+<p>When enabled, the compiler inserts runtime bounds-checking and type-checking
+code at various points during code generation. The checks cover several
+categories:</p>
+<p><strong>Array bounds checking.</strong> Every array access is preceded by a check that the
+index is within the valid range (0 to length-1 for <code>-&gt;</code> and <code>--&gt;</code> arrays, 1 to
+length for table arrays). Out-of-bounds accesses generate a runtime error
+message rather than silently corrupting memory.</p>
+<p><strong>Property access validation.</strong> When reading or writing an individual property
+of an object, the compiler inserts code to verify that the property actually
+exists on that object. Accessing a nonexistent individual property produces a
+runtime error rather than returning an undefined value.</p>
+<p><strong>Object validity checking.</strong> Operations that take an object as an argument
+(such as <code>move</code>, <code>remove</code>, <code>parent</code>, <code>child</code>, <code>sibling</code>, <code>objectloop</code>, and
+property/attribute access) verify that the object number is valid - not zero and
+within the range of defined objects.</p>
+<p>When a runtime error is detected, the library prints a diagnostic message
+describing the nature of the error:</p>
+<pre><code>[** Programming error: nothing (object number 0) has no property length to read **]
+[** Programming error: tried to read outside memory using -&gt; **]
+</code></pre>
+<p>The trade-off is straightforward: strict mode adds code-size overhead (typically
+5-15% depending on the program) but catches many common bugs that would
+otherwise show up as mysterious behavior. The recommended practice is to leave
+<code>-S</code> enabled (the default) during development and turn it off with <code>-~S</code> only
+for final release builds where code size is critical.</p>
+<pre><code>inform6 -~S game.inf    ! Turn off strict checking for release
+</code></pre>
+<h3 id="sec-34-1-3">34.1.3 <code>-X</code> (Infix Debugger)<a class="heading-anchor" href="#sec-34-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-X</code> switch defines the <code>INFIX</code> constant and enables the Infix interactive
+debugger (see <a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>). It is off by default.</p>
+<p>The Infix debugger is a substantially more powerful debugging facility than the
+standard debug verbs; <a href="#sec-34-2" class="xref">§ 34.2</a> describes it in detail.</p>
+<p>The <code>-X</code> switch does not require <code>-D</code>. Although <code>infix.h</code> is itself wrapped in
+<code>#Ifdef DEBUG</code> (<code>infix.h:20</code>), <code>parser.h</code> issues <code>Default DEBUG 0</code> whenever
+<code>INFIX</code> is defined (<code>parser.h:77-78</code>) - so enabling Infix with <code>-X</code> also causes
+<code>DEBUG</code> to become defined (as <code>0</code>), which satisfies that guard. <strong><code>-X</code> alone is
+therefore enough to activate the Infix debugger</strong>; because it defines <code>DEBUG</code>,
+the standard debug verbs (<a href="#sec-34-3" class="xref">§34.3</a>) come with it. You may still pass <code>-D</code>
+explicitly alongside <code>-X</code> to make the intent clear:</p>
+<pre><code>inform6 -D -X game.inf    ! Enable Infix debugger and standard debug verbs
+</code></pre>
+<blockquote>
+<p><strong>[Glulx]</strong> The Infix debugger is not available when targeting Glulx. If <code>-X</code>
+is passed in Glulx mode, the compiler prints an informational message (&quot;Infix
+(-X) facilities are not available in Glulx: disabling -X switch&quot;) and turns
+off the switch; this is a plain notice, not a counted warning. Use the
+standard debug verbs (<a href="#sec-34-3" class="xref">§34.3</a>) instead.</p>
+</blockquote>
+<h2 id="sec-34-2">34.2 The Infix Debugger<a class="heading-anchor" href="#sec-34-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The Infix debugger is an interactive, source-level debugger built into the
+compiled story file. Unlike the standard debug verbs (<a href="#sec-34-3" class="xref">§34.3</a>), which provide
+discrete inspection commands, Infix provides a unified debugging environment
+that lets you inspect and modify any object, property, attribute, global
+variable, array, or routine at runtime.</p>
+<p>Infix is enabled by the <code>-X</code> compiler switch (see <a href="#sec-34-1-3" class="xref">§34.1.3</a>), which defines the
+<code>INFIX</code> constant. The debugger has both a compiler-side component (code
+generated by the compiler to support runtime inspection) and a library-side
+component (the <code>infix.h</code> header file that implements the interactive interface).</p>
+<h3 id="sec-34-2-1">34.2.1 Compiler-Side Effects<a class="heading-anchor" href="#sec-34-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When <code>define_INFIX_switch</code> is <code>TRUE</code>, the compiler makes several modifications
+to the generated code:</p>
+<p><strong>The <code>infix__watching</code> attribute.</strong> The compiler creates a special attribute
+named <code>infix__watching</code> that can be set on any object to enable change tracking
+for that object. This attribute is allocated at attribute slot 0, which means it
+is reserved and unavailable for normal use.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> With <code>infix__watching</code> occupying slot 0, only 47 attributes
+remain available for the program (down from the normal 48).</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> Infix is not supported on Glulx; the compiler disables <code>-X</code>
+automatically when targeting Glulx (see <a href="#sec-34-1-3" class="xref">§34.1.3</a>). The compiler-side effects
+described in this section therefore apply only to Z-machine builds.</p>
+</blockquote>
+<p><strong>Property modification tracing.</strong> When Infix is enabled, the compiler modifies
+the veneer routines to include property-change tracing. The <code>RT__TrPS</code> (trace
+property set) veneer function is called whenever a property is modified on a
+watched object. This function reports the object name, property name, and new
+value, printing <code>[Setting &lt;obj&gt;.&lt;prop&gt; to &lt;val&gt;]</code>.</p>
+<p><strong>Routine-entry tracing.</strong> When Infix is enabled, the compiler inserts tracing
+code at the start of each routine. This lets Infix report which watched routines
+are being called, printing each routine's name and the values of its arguments
+on entry.</p>
+<p><strong>Symbol table preservation.</strong> The Infix debugger requires access to the names
+of objects, properties, attributes, global variables, arrays, and routines at
+runtime. The compiler includes additional symbol table data in the story file to
+make this possible.</p>
+<h3 id="sec-34-2-2">34.2.2 Library-Side Support (infix.h)<a class="heading-anchor" href="#sec-34-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library file <code>infix.h</code> implements the interactive debugging interface -
+approximately 1200 lines of library code, compiled in only when <code>INFIX</code> is
+defined. It is included conditionally:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> INFIX;
+<span class="tok-directive">Include</span> <span class="tok-str">"infix"</span>;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>The <code>infix.h</code> file defines routines for:</p>
+<ul>
+<li><strong>Object inspection:</strong> displaying all properties, attributes, and the object
+tree position of any object by name or number</li>
+<li><strong>Property modification:</strong> changing property values at runtime</li>
+<li><strong>Attribute manipulation:</strong> setting and clearing attributes on any object</li>
+<li><strong>Global variable inspection and modification:</strong> reading and changing the
+value of any global variable by name</li>
+<li><strong>Routine invocation:</strong> calling any routine with specified arguments</li>
+<li><strong>Watchpoint management:</strong> setting and clearing watchpoints on objects (via
+the <code>infix__watching</code> attribute) to monitor property changes</li>
+</ul>
+<p>The Infix debugger integrates with the parser to add its own set of debugging
+verbs, which supplement the standard debug verbs described in <a href="#sec-34-3" class="xref">§34.3</a>.</p>
+<h3 id="sec-34-2-3">34.2.3 The <code>debug_flag</code> Variable<a class="heading-anchor" href="#sec-34-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>debug_flag</code> global variable controls runtime debugging behavior. Individual
+bits turn different categories of tracing on or off (see <a href="#sec-34-3-1" class="xref">§34.3.1</a> for the bit
+definitions). The Infix system can manipulate <code>debug_flag</code> programmatically to
+turn on or off tracing features during a debugging session.</p>
+<h3 id="sec-34-2-4">34.2.4 Trade-Offs<a class="heading-anchor" href="#sec-34-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Enabling Infix has a significant impact on the compiled story file:</p>
+<ul>
+<li><strong>Code size increase:</strong> the additional tracing code, symbol tables, and Infix
+library routines add substantial bulk to the story file. This can be
+especially problematic on the Z-machine, where story file size limits are
+tight (see <a href="#sec-34-5-4" class="xref">§34.5.4</a>).</li>
+<li><strong>Attribute slot consumption:</strong> reserving slot 0 for <code>infix__watching</code> reduces
+the available attribute space.</li>
+<li><strong>Performance overhead:</strong> the routine-entry tracing code runs even when not
+actively debugging, adding a constant performance cost.</li>
+</ul>
+<p>Use infix only during active debugging sessions. Never enable it in release
+builds. For most debugging tasks, the standard debug verbs (<a href="#sec-34-3" class="xref">§34.3</a>) combined with
+strict mode (<a href="#sec-34-1-2" class="xref">§34.1.2</a>) are sufficient.</p>
+<h3 id="sec-34-2-5">34.2.5 Infix Commands<a class="heading-anchor" href="#sec-34-2-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>At runtime, Infix commands are entered at the game prompt, prefixed with <code>;</code>
+(semicolon, with no space before the verb). The library defines the following
+meta verbs:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>;</code> <em>expr</em></td>
+<td>Evaluate <em>expr</em> and print its value (shown as <code>; == value</code>); a bare <code>;</code> prints a welcome banner. The verb is defined in the library as <code>;//</code>, but the <code>//</code> is a dictionary-word separator, so the word actually entered at the prompt is a bare <code>;</code>.</td>
+</tr>
+<tr>
+<td><code>;i</code>, <code>;inv</code>, <code>;inventory</code></td>
+<td>Describe the contents of the compiled story file (object count, classes, arrays, routines, constants, properties, attributes).</td>
+</tr>
+<tr>
+<td><code>;x</code> <em>value</em>, <code>;examine</code> <em>value</em></td>
+<td>Examine an object or routine: print its attributes, properties, address, etc.</td>
+</tr>
+<tr>
+<td><code>;xo</code> <em>value</em>, <code>;exo</code> <em>value</em></td>
+<td>Examine an object form (slightly different presentation).</td>
+</tr>
+<tr>
+<td><code>;xs</code> <em>value</em>, <code>;exs</code> <em>value</em></td>
+<td>Examine a string or short-name form.</td>
+</tr>
+<tr>
+<td><code>;&lt;</code> <em>action</em> [<em>noun</em> [<em>second</em>]]</td>
+<td>Invoke an action directly, as in <code>;&lt; Take lamp</code>.</td>
+</tr>
+<tr>
+<td><code>;give</code> <em>obj</em> <em>attr</em></td>
+<td>Give an attribute to <em>obj</em>.</td>
+</tr>
+<tr>
+<td><code>;move</code> <em>obj</em> <code>to</code> <em>dest</em></td>
+<td>Move <em>obj</em> to <em>dest</em> in the object tree.</td>
+</tr>
+<tr>
+<td><code>;remove</code> <em>obj</em></td>
+<td>Remove <em>obj</em> from the object tree.</td>
+</tr>
+<tr>
+<td><code>;watch</code> [<code>timers</code>/<code>daemons</code>/<code>actions</code>/<code>messages</code>/<code>objects</code>/<em>obj</em>/<em>routine</em>] [<code>off</code>] / <code>;w</code> ...</td>
+<td>Turn watching on or off for the given category, object, or routine.</td>
+</tr>
+</tbody>
+</table>
+<p>To stop watching a particular target, use <code>;watch</code> with the same target followed
+by <code>off</code> (for example, <code>;watch silver_bars off</code>); there is no separate
+<code>;unwatch</code> verb.</p>
+<h3 id="sec-34-2-6">34.2.6 Example Session<a class="heading-anchor" href="#sec-34-2-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>West of House
+You are standing in an open field west of a white house.
+
+&gt;;x white_house
+Object "white house" (27) in "West of House" (26)
+  has container open static
+  with name 'white' 'house' 'building',
+       ...
+
+&gt;;give white_house locked
+; give (the white house) locked
+
+&gt;; 2 + 3
+; == 5
+</code></pre>
+<h2 id="sec-34-3">34.3 Debug Verbs<a class="heading-anchor" href="#sec-34-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library defines a comprehensive set of debug verbs that are available at
+runtime when the game is compiled with <code>-D</code>. All debug verb definitions are
+guarded by <code>#Ifdef DEBUG</code> in <code>grammar.h</code> and their implementing routines appear
+in <code>verblib.h</code> and <code>parser.h</code>.</p>
+<p>All debug verbs are declared as <code>meta</code> verbs, which means they do not consume a
+game turn - the turn counter is not incremented, and daemons/timers are not run
+when a debug verb is executed.</p>
+<h3 id="sec-34-3-1">34.3.1 Debug Flag Constants<a class="heading-anchor" href="#sec-34-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library defines a set of bit constants for the <code>debug_flag</code> global variable.
+Each constant corresponds to a category of runtime tracing that can be
+independently turned on or off:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> DEBUG_MESSAGES  <span class="tok-num">$0001</span>;   <span class="tok-comment">! Message-send tracing</span>
+<span class="tok-directive">Constant</span> DEBUG_ACTIONS   <span class="tok-num">$0002</span>;   <span class="tok-comment">! Action processing tracing</span>
+<span class="tok-directive">Constant</span> DEBUG_TIMERS    <span class="tok-num">$0004</span>;   <span class="tok-comment">! Timer/daemon firing tracing</span>
+<span class="tok-directive">Constant</span> DEBUG_CHANGES   <span class="tok-num">$0008</span>;   <span class="tok-comment">! Property change tracing</span>
+<span class="tok-directive">Constant</span> DEBUG_VERBOSE   <span class="tok-num">$0080</span>;   <span class="tok-comment">! Verbose mode flag</span>
+
+<span class="tok-directive">Global</span> debug_flag;
+</code></pre>
+<p>These constants are defined in <code>parser.h</code>. The <code>debug_flag</code> variable is a
+bitmask: multiple categories can be active simultaneously by setting multiple
+bits.</p>
+<h3 id="sec-34-3-2">34.3.2 Parser Tracing<a class="heading-anchor" href="#sec-34-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>trace</code>, <code>trace on</code>, <code>trace off</code>, <code>trace N</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'trace'</span>
+    *                               -&gt; TraceOn
+    * number                        -&gt; TraceLevel
+    * <span class="tok-dict">'on'</span>                          -&gt; TraceOn
+    * <span class="tok-dict">'off'</span>                         -&gt; TraceOff;
+</code></pre>
+<p><strong>Implementation:</strong></p>
+<ul>
+<li><code>TraceOnSub</code> sets <code>parser_trace = 1</code>, enabling parser tracing at level 1.</li>
+<li><code>TraceLevelSub</code> sets <code>parser_trace = noun</code>, where <code>noun</code> is the numeric
+argument. The parser documents levels 0-7 (<code>parser.h:27-37</code>), with higher
+levels producing increasingly detailed output; <code>TraceLevelSub</code> imposes no
+upper cap on the value. In practice, levels above 7 have no additional effect.</li>
+<li><code>TraceOffSub</code> sets <code>parser_trace = 0</code>, disabling parser tracing.</li>
+</ul>
+<p><strong>Effect:</strong> When parser tracing is active, the parser prints its decision-making
+process for each line of player input. This includes:</p>
+<ul>
+<li>Tokenization of the input line into dictionary words</li>
+<li>Grammar line matching attempts and their results</li>
+<li>Object disambiguation decisions and scoring</li>
+<li>Scope queries and their results</li>
+<li>The final parsed action, noun, and second noun</li>
+</ul>
+<p>Parser tracing is invaluable for diagnosing &quot;I don't understand that sentence&quot;
+errors and disambiguation problems. Level 1 provides a high-level overview;
+levels 2-5 add progressively more internal detail.</p>
+<p>Example output at level 1:</p>
+<pre><code>&gt; take key
+[Parsing for the verb 'take' (4 lines)]
+[line 0 * multi -&gt; Take]
+[Line successfully parsed]
+</code></pre>
+<h3 id="sec-34-3-3">34.3.3 Action Listing<a class="heading-anchor" href="#sec-34-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>actions</code>, <code>actions on</code>, <code>actions off</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'actions'</span>
+    *                               -&gt; ActionsOn
+    * <span class="tok-dict">'on'</span>                          -&gt; ActionsOn
+    * <span class="tok-dict">'off'</span>                         -&gt; ActionsOff;
+</code></pre>
+<p><strong>Implementation:</strong> <code>ActionsOnSub</code> sets the <code>DEBUG_ACTIONS</code> bit (<code>$0002</code>) in
+<code>debug_flag</code>; <code>ActionsOffSub</code> clears it.</p>
+<p><strong>Effect:</strong> When active, the library prints the action name, noun, and second
+noun for every action processed through the action-handling pipeline. This
+includes actions generated by the parser, <code>&lt;action&gt;</code> statements in source code,
+and actions generated by <code>react_before</code> and <code>react_after</code> processing.</p>
+<p>Example output:</p>
+<pre><code>[ Action Take with noun 27 (brass key) ]
+[ Action Insert with noun 27 (brass key) and second 31 (wooden box) ]
+</code></pre>
+<p>Action tracing helps verify that the correct action is generated and track
+action processing through <code>before</code>, <code>after</code>, and <code>react_before</code> rules. See <a href="ch18.html#sec-18" class="xref">§18</a>
+for the full action-processing pipeline.</p>
+<h3 id="sec-34-3-4">34.3.4 Routine/Message Listing<a class="heading-anchor" href="#sec-34-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>routines</code>, <code>messages</code>, <code>routines on</code>, <code>routines off</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'routines'</span> <span class="tok-dict">'messages'</span>
+    *                               -&gt; RoutinesOn
+    * <span class="tok-dict">'on'</span>                          -&gt; RoutinesOn
+    * <span class="tok-dict">'verbose'</span>                     -&gt; RoutinesVerbose
+    * <span class="tok-dict">'off'</span>                         -&gt; RoutinesOff;
+</code></pre>
+<p><strong>Implementation:</strong> <code>RoutinesOnSub</code> sets the <code>DEBUG_MESSAGES</code> bit (<code>$0001</code>) in
+<code>debug_flag</code>; <code>RoutinesOffSub</code> clears it. <code>RoutinesVerboseSub</code> additionally sets
+<code>DEBUG_VERBOSE</code> (<code>$0080</code>), but no library or veneer code reads that bit, so its
+output is identical to plain <code>routines</code>.</p>
+<p><strong>Effect:</strong> When active, the library traces each message sent to an object - a
+call to a property routine of the form <code>obj.prop(...)</code> - printing the receiving
+object, the property, and any arguments:</p>
+<pre><code>[ "brass key".before() ]
+[ "wooden box".after() ]
+</code></pre>
+<p>This is useful for understanding the call sequence during action processing,
+parser execution, or any complex multi-routine interaction. The output can be
+very verbose - a single turn may involve dozens of routine calls - so this
+tracing is best used in targeted sessions.</p>
+<blockquote>
+<p><strong>Note:</strong> The <code>routines</code> and <code>messages</code> verbs are synonyms; they both toggle
+the same <code>DEBUG_MESSAGES</code> flag.</p>
+</blockquote>
+<h3 id="sec-34-3-5">34.3.5 Timer/Daemon Listing<a class="heading-anchor" href="#sec-34-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>timers</code>, <code>daemons</code>, <code>timers on</code>, <code>timers off</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'timers'</span> <span class="tok-dict">'daemons'</span>
+    *                               -&gt; TimersOn
+    * <span class="tok-dict">'on'</span>                          -&gt; TimersOn
+    * <span class="tok-dict">'off'</span>                         -&gt; TimersOff;
+</code></pre>
+<p><strong>Implementation:</strong> <code>TimersOnSub</code> sets the <code>DEBUG_TIMERS</code> bit (<code>$0004</code>) in
+<code>debug_flag</code>; <code>TimersOffSub</code> clears it.</p>
+<p><strong>Effect:</strong> When active, the library prints each timer and daemon as it fires
+during the end-of-turn processing:</p>
+<pre><code>clock: timer with 3 turns to go
+guardian: daemon
+</code></pre>
+<p>This helps verify that timers count down correctly and that daemons run when
+expected. See <a href="ch22.html#sec-22" class="xref">§22</a> for the timer/daemon system.</p>
+<h3 id="sec-34-3-6">34.3.6 Change Tracking<a class="heading-anchor" href="#sec-34-3-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>changes</code>, <code>changes on</code>, <code>changes off</code></p>
+<p><strong>Implementation:</strong> <code>ChangesOnSub</code> sets the <code>DEBUG_CHANGES</code> bit (<code>$0008</code>) in
+<code>debug_flag</code>; <code>ChangesOffSub</code> clears it.</p>
+<p><strong>Effect:</strong> When active, the library reports whenever a property of an object is
+changed (via the same <code>RT__TrPS</code> trace as Infix; see <a href="#sec-34-2-1" class="xref">§34.2.1</a>):</p>
+<pre><code>[Setting wooden box.number_of_items to 3]
+</code></pre>
+<p>Change tracking is useful for detecting unintended state modifications,
+especially in complex games with many interacting objects and rules.</p>
+<h3 id="sec-34-3-7">34.3.7 Object Inspector: <code>showobj</code><a class="heading-anchor" href="#sec-34-3-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>showobj</code>, <code>showobj N</code>, <code>showobj &lt;object&gt;</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'showobj'</span>
+    *                               -&gt; ShowObj
+    * anynumber                     -&gt; ShowObj
+    * multi                         -&gt; ShowObj;
+</code></pre>
+<p><strong>Implementation:</strong> <code>ShowObjSub</code> displays a comprehensive dump of the specified
+object (or the current location if no argument is given). The output includes:</p>
+<ul>
+<li>The object's class, internal name, object number, and parent object</li>
+<li>All attributes that are currently set on the object</li>
+<li>All properties with their current values, including inherited defaults and
+individual properties</li>
+</ul>
+<p>Example output:</p>
+<pre><code>&gt; showobj brass key
+Object "brass key" (27) in "Dusty Room" (12)
+  has light moved
+  with name 'brass' 'key',
+       ...
+</code></pre>
+<p><code>showobj</code> without an argument displays the current room. <code>showobj N</code> displays
+the object with internal number N, which is useful when you know the object
+number from other debugging output.</p>
+<h3 id="sec-34-3-8">34.3.8 Verb Inspector: <code>showverb</code><a class="heading-anchor" href="#sec-34-3-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>showverb &lt;word&gt;</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'showverb'</span>
+    * special                       -&gt; ShowVerb;
+</code></pre>
+<p><strong>Implementation:</strong> <code>ShowVerbSub</code> displays the complete grammar definition for
+the specified verb word. The output includes:</p>
+<ul>
+<li>Whether the verb is <code>meta</code> (does not consume a turn)</li>
+<li>All dictionary words that map to the same verb number (synonyms)</li>
+<li>All grammar lines associated with the verb, showing each token and the target
+action for each line</li>
+</ul>
+<p>Example output:</p>
+<pre><code>&gt; showverb close
+Verb 'close' 'cover' 'shut'
+    * noun                          -&gt; Close
+    * 'up' noun                     -&gt; Close
+    * 'off' noun                    -&gt; SwitchOff
+</code></pre>
+<p><code>showverb</code> is invaluable for diagnosing grammar conflicts and for verifying that
+custom verb definitions have been correctly installed. See <a href="ch19.html#sec-19" class="xref">§19</a> for the grammar
+system.</p>
+<h3 id="sec-34-3-9">34.3.9 Dictionary Inspector: <code>showdict</code><a class="heading-anchor" href="#sec-34-3-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>showdict</code>, <code>showdict &lt;word&gt;</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'showdict'</span> <span class="tok-dict">'dict'</span>
+    *                               -&gt; ShowDict
+    * topic                         -&gt; ShowDict;
+</code></pre>
+<p><strong>Implementation:</strong> <code>ShowDictSub</code> displays dictionary entries. Without an
+argument, it lists all words in the dictionary. With a word argument, it
+displays the flags set on that specific dictionary entry.</p>
+<p>Dictionary word flags include:</p>
+<ul>
+<li><strong>verb</strong> - the word heads a verb grammar definition</li>
+<li><strong>noun</strong> - the word appears in an object's <code>name</code> property</li>
+<li><strong>plural</strong> - the word is a plural synonym (from <code>plural</code> in <code>name</code>)</li>
+<li><strong>meta</strong> - the word heads a meta verb</li>
+<li><strong>preposition</strong> - the word is used as a grammar token (e.g., <code>'from'</code>,
+<code>'with'</code>)</li>
+</ul>
+<blockquote>
+<p><strong>[Z-machine]</strong> Dictionary words are truncated to 6 characters in Z-machine
+versions 1-3 and 9 characters in versions 4-8. The <code>showdict</code> output reflects
+the truncated forms stored in the dictionary.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> Glulx dictionary words are stored at their full length (or a
+configurable maximum set by <code>$DICT_WORD_SIZE</code>).</p>
+</blockquote>
+<h3 id="sec-34-3-10">34.3.10 Scope Inspector: <code>scope</code><a class="heading-anchor" href="#sec-34-3-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>scope</code>, <code>scope N</code>, <code>scope &lt;object&gt;</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'scope'</span>
+    *                               -&gt; Scope
+    * anynumber                     -&gt; Scope
+    * noun                          -&gt; Scope;
+</code></pre>
+<p><strong>Implementation:</strong> <code>ScopeSub</code> lists all objects currently in scope. Without an
+argument, it lists objects in the player's scope. With an object argument, it
+lists objects in scope from that object's perspective.</p>
+<p>Scope determines which objects the parser considers as potential referents for
+nouns in the player's input. An object is in scope if it is visible and
+reachable according to the rules described in <a href="ch23.html#sec-23" class="xref">§23</a>.</p>
+<p>Example output:</p>
+<pre><code>&gt; scope
+1: Dusty Room (12)
+2: a brass key (27)
+3: a wooden box (31)
+4: an old lamp (33)
+</code></pre>
+<p>The <code>scope</code> verb is essential for diagnosing &quot;You can't see any such thing&quot;
+errors. If an object that should be accessible is not listed by <code>scope</code>, the
+problem lies in the scope calculation - check <code>found_in</code>, <code>add_to_scope</code>,
+container transparency, and the <code>light</code> attribute.</p>
+<h3 id="sec-34-3-11">34.3.11 Object Tree: <code>tree</code><a class="heading-anchor" href="#sec-34-3-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>tree</code>, <code>tree N</code>, <code>tree &lt;object&gt;</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'tree'</span>
+    *                               -&gt; XTree
+    * anynumber                     -&gt; XTree
+    * noun                          -&gt; XTree;
+</code></pre>
+<p><strong>Implementation:</strong> <code>XTreeSub</code> displays the object containment hierarchy.
+Without arguments, it shows all top-level objects (objects with no parent). With
+an argument, it shows that object and all its descendants, indented to reflect
+containment depth.</p>
+<p>Example output:</p>
+<pre><code>&gt; tree
+Dusty Room (12)
+  a brass key (27)
+  a wooden box (31)
+    an old map (34)
+  player (1)
+    an old lamp (33)
+Dark Cellar (15)
+  a rusty sword (40)
+</code></pre>
+<p>The <code>tree</code> verb helps verify object placement after complex move operations and
+gives an overview of the game world structure.</p>
+<h3 id="sec-34-3-12">34.3.12 Teleportation: <code>gonear</code><a class="heading-anchor" href="#sec-34-3-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>gonear N</code>, <code>gonear &lt;object&gt;</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'gonear'</span>
+    * anynumber                     -&gt; GoNear
+    * noun                          -&gt; GoNear;
+</code></pre>
+<p><strong>Implementation:</strong> <code>GoNearSub</code> moves the player to the room that contains the
+specified object. The routine walks up the object tree from the target object to
+its topmost ancestor (the object with no parent), then calls <code>PlayerTo</code> to move
+the player there.</p>
+<p><code>gonear</code> is useful for quickly navigating to distant parts of the game world
+during testing, without typing a sequence of movement commands.</p>
+<pre><code>&gt; gonear rusty sword
+
+Dark Cellar
+A damp underground room...
+</code></pre>
+<h3 id="sec-34-3-13">34.3.13 Object Theft: <code>purloin</code><a class="heading-anchor" href="#sec-34-3-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>purloin N</code>, <code>purloin &lt;object&gt;</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'purloin'</span>
+    * anynumber                     -&gt; XPurloin
+    * multi                         -&gt; XPurloin;
+</code></pre>
+<p><strong>Implementation:</strong> <code>XPurloinSub</code> moves the specified object directly into the
+player's inventory, bypassing all <code>before</code> and <code>after</code> rules, capacity checks,
+and any other restrictions.</p>
+<p>The routine:</p>
+<ol>
+<li>Validates the move with <code>XTestMove</code>: the target must be a real object, must
+not be a system object (<code>obj &lt;= InformLibrary</code>, <code>obj == LibraryMessages</code>, or
+<code>obj in 1</code> - i.e. a direct child of the root object; <code>verblib.h:2996</code>), and
+the move must not make the object contain itself</li>
+<li>Moves it to the player</li>
+<li>Sets the <code>moved</code> attribute on the object</li>
+<li>Clears the <code>concealed</code> attribute</li>
+<li>Prints a confirmation message</li>
+</ol>
+<p><code>purloin</code> is useful for acquiring objects that are otherwise inaccessible -
+locked behind puzzles, in unreachable rooms, or guarded by NPCs. Unlike the
+normal <code>Take</code> action, <code>purloin</code> bypasses all <code>before</code>/<code>after</code> rules and capacity
+checks; it fails only when <code>XTestMove</code> rejects the target.</p>
+<pre><code>&gt; purloin golden idol
+[Purloined.]
+</code></pre>
+<h3 id="sec-34-3-14">34.3.14 Object Transfer: <code>abstract</code><a class="heading-anchor" href="#sec-34-3-14" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Verbs:</strong> <code>abstract N to N</code>, <code>abstract &lt;object&gt; to &lt;object&gt;</code></p>
+<p><strong>Grammar</strong> (<code>grammar.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'abstract'</span>
+    * anynumber <span class="tok-dict">'to'</span> anynumber      -&gt; XAbstract
+    * noun <span class="tok-dict">'to'</span> noun                -&gt; XAbstract;
+</code></pre>
+<p><strong>Implementation:</strong> <code>XAbstractSub</code> moves the first object into the second
+object, bypassing all <code>before</code> and <code>after</code> rules. This is a more general version
+of <code>purloin</code> - it allows moving any object to any other object, not just to the
+player.</p>
+<pre><code>&gt; abstract golden idol to wooden box
+[Abstracted.]
+</code></pre>
+<p><code>abstract</code> is useful for setting up specific test scenarios: placing objects in
+containers, moving NPCs to particular rooms, or constructing game states that
+would be difficult to reach through normal play.</p>
+<h2 id="sec-34-4">34.4 Debug File Format (gameinfo.dbg)<a class="heading-anchor" href="#sec-34-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler can generate an external debug information file that records the
+mapping between compiled story file addresses and source-level constructs
+(routine names, object names, source file locations, etc.). External debugger
+tools consume this file to provide graphical, source-level debugging.</p>
+<h3 id="sec-34-4-1">34.4.1 Enabling Debug File Generation<a class="heading-anchor" href="#sec-34-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The debug file is generated when the <code>-k</code> switch is used on the command line
+(see <a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>); the output file is named <code>gameinfo.dbg</code>.</p>
+<pre><code>inform6 -k game.inf
+</code></pre>
+<p>This produces two output files: the story file (<code>game.z5</code> or <code>game.ulx</code>) and the
+debug information file (<code>gameinfo.dbg</code>).</p>
+<h3 id="sec-34-4-2">34.4.2 XML Format<a class="heading-anchor" href="#sec-34-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The debug file is an XML document. The file begins with an XML declaration and a
+root element that identifies the compiler version:</p>
+<pre data-lang="xml"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;inform-story-file version="1.0"
+    content-creator="Inform"
+    content-creator-version="6.44"&gt;
+    &lt;source index="0"&gt;
+        &lt;given-path&gt;game.inf&lt;/given-path&gt;
+        &lt;resolved-path&gt;/path/to/game.inf&lt;/resolved-path&gt;
+        &lt;language&gt;Inform 6&lt;/language&gt;
+    &lt;/source&gt;
+    &lt;!-- ... symbol, routine, object, and line data ... --&gt;
+&lt;/inform-story-file&gt;
+</code></pre>
+<p>The compiler opens the file and writes the XML declaration and root element.
+Subsequent compiler passes add child elements as compilation proceeds.</p>
+<h3 id="sec-34-4-3">34.4.3 Writing Functions<a class="heading-anchor" href="#sec-34-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler uses several internal functions to write the debug file:</p>
+<ul>
+<li>
+<p>A <code>printf</code>-style function writes formatted text to the debug file, used for
+most debug file output.</p>
+</li>
+<li>
+<p>An entity-escaping function writes strings to the debug file, replacing XML
+special characters with their entity references:</p>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Entity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;</code></td>
+<td><code>&amp;quot;</code></td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td><code>&amp;amp;</code></td>
+</tr>
+<tr>
+<td><code>'</code></td>
+<td><code>&amp;apos;</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td><code>&amp;lt;</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td><code>&amp;gt;</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Base64 encoding functions encode the first 64 bytes of the story file (its
+header) as a <code>&lt;story-file-prefix&gt;</code> element in the XML file.</p>
+</li>
+</ul>
+<h3 id="sec-34-4-4">34.4.4 Source File Tracking<a class="heading-anchor" href="#sec-34-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each source file included during compilation receives a <code>&lt;source&gt;</code> element in
+the debug file. The element includes both the path as given in the <code>Include</code>
+directive (<code>&lt;given-path&gt;</code>) and the resolved absolute path (<code>&lt;resolved-path&gt;</code>).
+Source files are indexed sequentially, starting from 0 for the main source file.</p>
+<pre data-lang="xml"><code class="language-xml">&lt;source index="0"&gt;
+    &lt;given-path&gt;game.inf&lt;/given-path&gt;
+    &lt;resolved-path&gt;/home/user/game/game.inf&lt;/resolved-path&gt;
+    &lt;language&gt;Inform 6&lt;/language&gt;
+&lt;/source&gt;
+&lt;source index="1"&gt;
+    &lt;given-path&gt;Parser&lt;/given-path&gt;
+    &lt;resolved-path&gt;/usr/share/inform6/lib/parser.h&lt;/resolved-path&gt;
+    &lt;language&gt;Inform 6&lt;/language&gt;
+&lt;/source&gt;
+</code></pre>
+<p>Line number records in subsequent elements reference source files by their index
+number.</p>
+<h3 id="sec-34-4-5">34.4.5 Symbol and Address Data<a class="heading-anchor" href="#sec-34-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The debug file contains elements that map between compiled addresses and
+source-level constructs:</p>
+<ul>
+<li><strong>Routine records:</strong> map each compiled routine to its source file, line
+number, and name</li>
+<li><strong>Object records:</strong> map each object to its number, name, and source location</li>
+<li><strong>Global variable records:</strong> map each global variable to its storage address
+and name</li>
+<li><strong>Array records:</strong> map each array to its address, element count, and name</li>
+<li><strong>Line number records:</strong> map compiled instruction addresses to source file
+line numbers, enabling source-level single-stepping</li>
+</ul>
+<h3 id="sec-34-4-6">34.4.6 External Debugger Support<a class="heading-anchor" href="#sec-34-4-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Several interactive fiction interpreters and development tools can consume the
+<code>gameinfo.dbg</code> file to provide source-level debugging - notably the Inform 7
+IDE, which uses it to map generated I6 code back to I7 source text. Such tools
+support:</p>
+<ul>
+<li>Setting breakpoints at specific source lines or routine entry points</li>
+<li>Single-stepping through source code</li>
+<li>Inspecting and modifying variables, object properties, and attributes</li>
+<li>Viewing the call stack with source locations</li>
+</ul>
+<p>The debug file provides a complete, self-contained description of the mapping
+between source and compiled code. The debugger does not need access to the
+source files to display routine and object names (though it needs source files
+for line-by-line display). The compiler source documents the format.</p>
+<h2 id="sec-34-5">34.5 Common Bugs and Troubleshooting<a class="heading-anchor" href="#sec-34-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section documents common programming mistakes and the techniques for
+diagnosing them. Strict mode (<a href="#sec-34-1-2" class="xref">§34.1.2</a>) catches many of these issues
+automatically; others require manual investigation using the debug verbs
+(<a href="#sec-34-3" class="xref">§34.3</a>).</p>
+<h3 id="sec-34-5-1">34.5.1 Syntax Errors<a class="heading-anchor" href="#sec-34-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Missing semicolons.</strong> The single most common syntax error. Because the
+compiler uses semicolons as statement terminators, a missing semicolon causes
+the compiler to attempt to parse the next statement as a continuation of the
+current one. The error is therefore reported at the location of the <em>next</em>
+statement, not where the semicolon should have been. When investigating a syntax
+error, always check the line <em>above</em> the reported location.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Bug: missing semicolon after print</span>
+[ MyRoutine;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Hello"</span>        <span class="tok-comment">! &lt;- Missing semicolon here</span>
+    <span class="tok-keyword">return</span> <span class="tok-literal">true</span>;         <span class="tok-comment">! Error reported on this line</span>
+];
+</code></pre>
+<p><strong>Mismatched brackets.</strong> Mismatched <code>[</code> <code>]</code> (routine delimiters) or <code>{</code> <code>}</code>
+(block delimiters) cause the compiler to lose track of nesting. A mismatched <code>[</code>
+can cause the compiler to treat the rest of the file as part of a routine,
+producing cascading errors. When you see a large number of errors after a point
+in the file, look for a missing closing bracket near the first error.</p>
+<p><strong>Assignment in conditions.</strong> Using <code>=</code> (assignment) instead of <code>==</code> (equality
+test) in a condition is a common mistake. Here, <code>=</code> in a condition is
+syntactically valid but performs an assignment:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Bug: assigns 5 to x, always true</span>
+<span class="tok-keyword">if</span> (x = <span class="tok-num">5</span>) <span class="tok-keyword">print</span> <span class="tok-str">"x is five"</span>;
+
+<span class="tok-comment">! Correct: tests equality</span>
+<span class="tok-keyword">if</span> (x == <span class="tok-num">5</span>) <span class="tok-keyword">print</span> <span class="tok-str">"x is five"</span>;
+</code></pre>
+<p>The compiler warns about this pattern whenever <code>=</code> appears where a condition is
+expected (<code>'=' used as condition: '==' intended?</code>), regardless of strict mode;
+the warning is silenced only by <code>-w</code>.</p>
+<h3 id="sec-34-5-2">34.5.2 Object and Property Errors<a class="heading-anchor" href="#sec-34-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Confusing attributes and properties.</strong> Attributes are Boolean flags tested
+with <code>has</code>/<code>hasnt</code> and modified with <code>give</code>. Properties are named values
+accessed with the <code>.</code> operator. A common mistake is using <code>has</code> when you mean to
+test a property, or vice versa:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Bug: light is an attribute, not a property</span>
+<span class="tok-keyword">if</span> (lamp.light) ...
+
+<span class="tok-comment">! Correct</span>
+<span class="tok-keyword">if</span> (lamp <span class="tok-keyword">has</span> light) ...
+</code></pre>
+<p><strong>Property access on the wrong object.</strong> Accessing an individual property (one
+not defined in a class or with a default) on an object that does not provide it
+will produce a runtime error under strict mode:</p>
+<pre><code>[** Programming error: brass key (object number 27) has no property special_action to read **]
+</code></pre>
+<p>Use <code>provides</code> to test before accessing (see <a href="ch05.html#sec-5" class="xref">§5</a>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (obj <span class="tok-keyword">provides</span> special_action)
+    obj.special_action();
+</code></pre>
+<p><strong>Common property count limits.</strong> The Z-machine allows a maximum of 63 common
+properties (numbered 1-63). Glulx has an effectively unlimited number. If you
+exceed the Z-machine limit, the compiler will report an error. Consider
+migrating to Glulx (see <a href="ch28.html#sec-28" class="xref">§28</a>) or converting some common properties to individual
+properties.</p>
+<p><strong>Object tree modification during <code>objectloop</code>.</strong> The <code>objectloop</code> construct
+iterates over the object tree using <code>child</code>/<code>sibling</code> links. If the loop body
+modifies the tree (by <code>move</code> or <code>remove</code> operations on objects in the iteration
+set), the loop can skip objects or visit them twice. Reassigning the loop
+variable does not help, because <code>objectloop (obj in container)</code> already advances
+<code>obj</code> to <code>sibling(obj)</code> automatically at the end of each iteration (see
+<a href="ch05.html#sec-5-8-9" class="xref">§5.8.9</a>) - the two advances would compound and skip objects. Instead, walk the
+children with an explicit loop that saves the next sibling before modifying the
+tree:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Safe pattern for tree-modifying loops</span>
+obj = child(container);
+<span class="tok-keyword">while</span> (obj) {
+    next_obj = sibling(obj);
+    <span class="tok-keyword">if</span> (should_remove(obj))
+        <span class="tok-keyword">remove</span> obj;
+    obj = next_obj;
+}
+</code></pre>
+<p>Or collect objects into an array first, then process the array.</p>
+<h3 id="sec-34-5-3">34.5.3 Scope and Visibility Issues<a class="heading-anchor" href="#sec-34-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Objects not in scope.</strong> When the parser responds with &quot;You can't see any such
+thing&quot; for an object that should be accessible, use the <code>scope</code> debug verb
+(<a href="#sec-34-3-10" class="xref">§34.3.10</a>) to see what is actually in scope. Common causes of scope problems
+include:</p>
+<ul>
+<li>The object is in a closed, non-transparent container (the <code>open</code> and
+<code>transparent</code> attributes control this)</li>
+<li>The object is in a dark room without a light source (the <code>light</code> attribute
+must be set on either the room or a visible object)</li>
+<li>The object's <code>found_in</code> property does not include the current room</li>
+<li>An <code>add_to_scope</code> routine is not adding the expected objects</li>
+<li>The object is a component (child of another non-container object) and is not
+explicitly added to scope</li>
+</ul>
+<p><strong>Light calculation problems.</strong> The library's light model is straightforward but
+can produce unexpected results. A room is lit if it <code>has light</code>, or if any
+object in scope <code>has light</code>. A container or supporter provides light to its
+parent only if it is <code>open</code> or <code>transparent</code>. Use <code>showobj</code> to verify which
+objects have <code>light</code> set, and <code>scope</code> to verify which objects are visible.</p>
+<p>See <a href="ch23.html#sec-23-1" class="xref">§23.1</a> for the complete scope rules and <a href="ch23.html#sec-23-2" class="xref">§23.2</a> for the light model.</p>
+<h3 id="sec-34-5-4">34.5.4 Z-machine Limits<a class="heading-anchor" href="#sec-34-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The Z-machine imposes hard limits on several resources. Exceeding any of these
+limits produces a compiler error. The limits vary by Z-machine version:</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>V3</th>
+<th>V5</th>
+<th>V8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Story file size</td>
+<td>128KB</td>
+<td>256KB</td>
+<td>512KB</td>
+</tr>
+<tr>
+<td>Maximum objects</td>
+<td>255</td>
+<td>65535</td>
+<td>65535</td>
+</tr>
+<tr>
+<td>Global variables</td>
+<td>240</td>
+<td>240</td>
+<td>240</td>
+</tr>
+<tr>
+<td>Attributes</td>
+<td>32</td>
+<td>48</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Common properties</td>
+<td>31</td>
+<td>63</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Dictionary word length</td>
+<td>6</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Maximum verb count</td>
+<td>255</td>
+<td>255</td>
+<td>255</td>
+</tr>
+<tr>
+<td>Maximum action count</td>
+<td>256/1024*</td>
+<td>256/1024*</td>
+<td>256/1024*</td>
+</tr>
+</tbody>
+</table>
+<p><em>* Action limits depend on the grammar version used: GV1 allows 256 actions,
+while GV2/GV3 allow 1024 actions.</em></p>
+<blockquote>
+<p><strong>[Glulx]</strong> Glulx removes or greatly relaxes all of these limits. Story file
+size is limited only by available memory. Objects, attributes, properties, and
+dictionary words have effectively no practical upper bound. If you are hitting
+Z-machine limits, consider targeting Glulx instead (see <a href="ch28.html#sec-28" class="xref">§28</a>).</p>
+</blockquote>
+<p>When approaching the story file size limit, use the optimization techniques
+described in <a href="ch33.html#sec-33" class="xref">§33</a> (abbreviations, economy mode, unused routine omission, symbol
+table stripping) to reduce code size. Use the <code>-s</code> statistics switch to monitor
+resource usage during development.</p>
+<h3 id="sec-34-5-5">34.5.5 Runtime Error Messages<a class="heading-anchor" href="#sec-34-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>With strict mode enabled (the default; see <a href="#sec-34-1-2" class="xref">§34.1.2</a>), the library generates
+runtime error messages when it detects programming errors. These messages always
+begin with <code>[** Programming error:</code> and describe the nature of the error:</p>
+<pre><code>[** Programming error: nothing (object number 0) has no property length to read **]
+</code></pre>
+<p>The object number 0 (&quot;nothing&quot;) indicates a null object reference - typically
+caused by using an uninitialized variable or the result of a failed
+<code>objectloop</code>.</p>
+<pre><code>[** Programming error: tried to read outside memory using -&gt; **]
+</code></pre>
+<p>An array or memory access that falls outside a valid data structure - often a
+corrupted pointer or an uninitialized variable used as an address. The <code>-&gt;</code> (or
+<code>--&gt;</code>) shows whether a byte or word access was attempted; for an out-of-range
+access to a named array, a fuller form additionally reports the array's name and
+its valid entry range.</p>
+<pre><code>[** Programming error: wooden box (object number 31) has no property xyz to read **]
+</code></pre>
+<p>An attempt to read an individual property that does not exist on the specified
+object. Use <code>provides</code> to test before accessing.</p>
+<p>Such an error can be reproduced deliberately - for example, dividing by a
+zero-valued variable:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ TestBug x;
+    x = <span class="tok-num">0</span>;
+    <span class="tok-keyword">print</span> <span class="tok-num">10</span> / x;    <span class="tok-comment">! Runtime error: division by zero</span>
+];
+</code></pre>
+<p>produces <code>[** Programming error: tried to divide by zero **]</code>.</p>
+<p>All runtime error messages indicate bugs that should be investigated and fixed
+before release. Even if the game appears to work correctly despite the error,
+the underlying cause may produce more serious problems in other situations or on
+other interpreters.</p>
+<h2 id="sec-34-6">34.6 Testing Strategies<a class="heading-anchor" href="#sec-34-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section covers compile-time diagnostic tools and practical methodologies
+for testing programs.</p>
+<h3 id="sec-34-6-1">34.6.1 The Trace Directive<a class="heading-anchor" href="#sec-34-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Trace</code> directive controls compile-time diagnostic output from within source
+code. Unlike the runtime <code>trace</code> verb (<a href="#sec-34-3-2" class="xref">§34.3.2</a>), the <code>Trace</code> directive operates
+during compilation and reveals the compiler's internal processing.</p>
+<p>The directive supports the following keywords:</p>
+<p><strong>Assembly tracing:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Trace</span> assembly;       <span class="tok-comment">! Enable assembly output at level 1</span>
+<span class="tok-directive">Trace</span> assembly <span class="tok-num">2</span>;     <span class="tok-comment">! Full assembly tracing with hex dumps</span>
+<span class="tok-directive">Trace</span> assembly <span class="tok-num">3</span>;     <span class="tok-comment">! Branch-shortening info</span>
+<span class="tok-directive">Trace</span> assembly <span class="tok-num">4</span>;     <span class="tok-comment">! Verbose branch info</span>
+</code></pre>
+<p>When assembly tracing is active, the compiler prints the generated Z-machine or
+Glulx instructions for each statement. This helps you see how high-level
+constructs map to virtual machine instructions and diagnose code-generation
+issues.</p>
+<p><strong>Expression tracing:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Trace</span> expressions;    <span class="tok-comment">! Enable expression parsing output at level 1</span>
+<span class="tok-directive">Trace</span> expressions <span class="tok-num">2</span>;  <span class="tok-comment">! Level 2</span>
+<span class="tok-directive">Trace</span> expressions <span class="tok-num">3</span>;  <span class="tok-comment">! Maximum detail</span>
+</code></pre>
+<p>Shows the compiler's expression parser at work: operator precedence decisions,
+type checking, and the expression tree structure.</p>
+<p><strong>Token tracing:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Trace</span> tokens;         <span class="tok-comment">! Enable lexer token output at level 1</span>
+<span class="tok-directive">Trace</span> tokens <span class="tok-num">2</span>;       <span class="tok-comment">! Level 2</span>
+<span class="tok-directive">Trace</span> tokens <span class="tok-num">3</span>;       <span class="tok-comment">! Maximum detail</span>
+</code></pre>
+<p>Shows the lexer's tokenization of the source file: each token's type, value, and
+source location.</p>
+<p><strong>Data structure inspection:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Trace</span> dictionary;     <span class="tok-comment">! Display the dictionary at this point</span>
+<span class="tok-directive">Trace</span> objects;        <span class="tok-comment">! Display the object tree at this point</span>
+<span class="tok-directive">Trace</span> symbols;        <span class="tok-comment">! Display the symbol table</span>
+<span class="tok-directive">Trace</span> symbols <span class="tok-num">2</span>;      <span class="tok-comment">! Symbol table with more detail</span>
+<span class="tok-directive">Trace</span> verbs;          <span class="tok-comment">! Display the verb/grammar table</span>
+</code></pre>
+<p>These forms print a snapshot of the compiler's internal data structures at the
+point in the source where the directive appears. This helps verify that objects,
+dictionary words, symbols, and grammar have been defined as expected up to that
+point in compilation.</p>
+<p><strong>Assembly shorthand toggle:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Trace</span> on;             <span class="tok-comment">! Enable assembly tracing (level 1)</span>
+<span class="tok-directive">Trace</span> off;            <span class="tok-comment">! Disable assembly tracing</span>
+</code></pre>
+<p><code>Trace on</code> and <code>Trace off</code> are shorthands for <code>Trace assembly on</code> and
+<code>Trace assembly off</code> respectively: the <code>default:</code> case in the compiler's
+directive handler sets <code>trace_level = &amp;asm_trace_level</code> (<code>directs.c:1016-1019</code>).
+A bare <code>Trace N;</code> (a number with no keyword) likewise sets the assembly trace
+level to <code>N</code>, but by a separate branch: the compiler tests for a numeric operand
+before the keyword switch and points <code>trace_level</code> at <code>asm_trace_level</code> directly
+(<code>directs.c:972-978</code>). So <code>Trace 1;</code> equals <code>Trace assembly 1;</code> and <code>Trace 0;</code>
+turns assembly tracing off. None of these forms affect expression tracing, token
+tracing, or any other trace level.</p>
+<p>The keywords <code>lines</code> and <code>linker</code> are recognized but not supported; using either
+produces the warning <code>Trace option is not supported: &quot;lines&quot;</code> (or <code>&quot;linker&quot;</code>)
+and has no other effect.</p>
+<p>You can place the <code>Trace</code> directive anywhere in the source file. A common
+technique is to bracket a problematic section with <code>Trace assembly;</code> and
+<code>Trace off;</code> to inspect only the generated code for that section:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Trace</span> assembly;
+[ ProblematicRoutine x y;
+    <span class="tok-comment">! ... code to inspect ...</span>
+];
+<span class="tok-directive">Trace</span> off;
+</code></pre>
+<h3 id="sec-34-6-2">34.6.2 Trace Settings ($! Options)<a class="heading-anchor" href="#sec-34-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler supports trace settings that you can specify on the command line
+using the <code>$!</code> prefix. These correspond to the same tracing categories available
+through the <code>Trace</code> directive, but are set externally rather than embedded in
+source code.</p>
+<p>The available settings are:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Switch</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$!ASM</code></td>
+<td><code>-a</code></td>
+<td>Assembly trace level (0-4)</td>
+</tr>
+<tr>
+<td><code>$!EXPR</code></td>
+<td></td>
+<td>Expression trace level (0-3)</td>
+</tr>
+<tr>
+<td><code>$!TOKENS</code></td>
+<td></td>
+<td>Token trace level (0-3)</td>
+</tr>
+<tr>
+<td><code>$!BPATCH</code></td>
+<td></td>
+<td>Backpatching trace</td>
+</tr>
+<tr>
+<td><code>$!SYMDEF</code></td>
+<td></td>
+<td>Symbol definition trace</td>
+</tr>
+<tr>
+<td><code>$!FINDABBREVS</code></td>
+<td></td>
+<td>Abbreviation search trace</td>
+</tr>
+<tr>
+<td><code>$!RUNTIME</code></td>
+<td><code>-g</code></td>
+<td>Runtime function call tracing (0-3)</td>
+</tr>
+<tr>
+<td><code>$!FILES</code></td>
+<td></td>
+<td>File inclusion trace</td>
+</tr>
+<tr>
+<td><code>$!VERBS</code></td>
+<td></td>
+<td>Verb table output</td>
+</tr>
+<tr>
+<td><code>$!DICT</code></td>
+<td></td>
+<td>Dictionary output</td>
+</tr>
+<tr>
+<td><code>$!OBJECTS</code></td>
+<td></td>
+<td>Object tree output</td>
+</tr>
+<tr>
+<td><code>$!SYMBOLS</code></td>
+<td></td>
+<td>Symbol table output</td>
+</tr>
+</tbody>
+</table>
+<p>Settings are specified as <code>$!NAME=N</code> on the command line, where <code>N</code> is the trace
+level:</p>
+<pre><code>inform6 $!ASM=2 $!EXPR=1 game.inf
+</code></pre>
+<p>This compiles <code>game.inf</code> with assembly tracing at level 2 and expression tracing
+at level 1. The output goes to standard output (or standard error, depending on
+the setting) and can be redirected to a file for analysis.</p>
+<p>For settings that have a corresponding single-letter switch (like <code>$!ASM</code> and
+<code>-a</code>), either form may be used; they are equivalent.</p>
+<h3 id="sec-34-6-3">34.6.3 The <code>-a</code> Switch (Assembly Tracing)<a class="heading-anchor" href="#sec-34-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-a</code> switch enables assembly tracing from the command line, as an
+alternative to using <code>Trace assembly;</code> in source code or <code>$!ASM</code> on the command
+line. The switch accepts an optional numeric level:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Level</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-a</code></td>
+<td>1</td>
+<td>Generated assembly instructions</td>
+</tr>
+<tr>
+<td><code>-a2</code></td>
+<td>2</td>
+<td>Full assembly tracing with hex dumps of bytecode</td>
+</tr>
+<tr>
+<td><code>-a3</code></td>
+<td>3</td>
+<td>Branch-shortening info</td>
+</tr>
+<tr>
+<td><code>-a4</code></td>
+<td>4</td>
+<td>Verbose branch info</td>
+</tr>
+</tbody>
+</table>
+<p>Assembly tracing is useful for:</p>
+<ul>
+<li>Understanding how source code maps to Z-machine or Glulx instructions (see <a href="ch27.html#sec-27" class="xref">§27</a>
+and <a href="ch29.html#sec-29" class="xref">§29</a> for the instruction sets)</li>
+<li>Diagnosing unexpected behavior caused by code generation issues</li>
+<li>Verifying that compiler optimizations are working correctly</li>
+<li>Comparing code generation between different compiler versions</li>
+</ul>
+<p>The <code>-a</code> switch applies globally to the entire compilation. To trace only a
+specific section, use the <code>Trace assembly;</code> directive in source code instead.</p>
+<h3 id="sec-34-6-4">34.6.4 Testing Methodology<a class="heading-anchor" href="#sec-34-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Effective program testing combines compile-time checking, runtime debug verbs,
+and systematic play-testing. The following methodology covers the recommended
+practices:</p>
+<p><strong>Development compilation.</strong> During development, always compile with both <code>-D</code>
+and <code>-S</code> (strict mode is on by default):</p>
+<pre><code>inform6 -D game.inf
+</code></pre>
+<p>This enables the full set of debug verbs and runtime error checking. Any runtime
+error messages that appear during testing indicate bugs that should be fixed.</p>
+<p><strong>Parser debugging.</strong> When the parser misinterprets player input or reports &quot;I
+don't understand,&quot; use the <code>trace</code> verb at runtime:</p>
+<pre><code>&gt; trace 2
+[Parser tracing set to level 2.]
+&gt; get the brass key from the box
+[Parsing for the verb 'get' (5 lines)]
+...
+</code></pre>
+<p>The trace output shows exactly how the parser tokenizes the input, which grammar
+lines it tries, and where matching fails. See <a href="#sec-34-3-2" class="xref">§34.3.2</a>.</p>
+<p><strong>Object state inspection.</strong> Use <code>showobj</code> (<a href="#sec-34-3-7" class="xref">§34.3.7</a>) to verify that objects have
+the expected attributes and property values at any point during gameplay. This
+is especially useful after complex state changes:</p>
+<pre><code>&gt; showobj lamp
+</code></pre>
+<p><strong>Scope verification.</strong> When objects are unexpectedly inaccessible, use <code>scope</code>
+(<a href="#sec-34-3-10" class="xref">§34.3.10</a>) to list what the parser can currently see:</p>
+<pre><code>&gt; scope
+</code></pre>
+<p>Compare the scope list against your expectations. If an object is missing, check
+the scope rules described in <a href="ch23.html#sec-23" class="xref">§23</a>.</p>
+<p><strong>Action pipeline tracking.</strong> Use <code>actions</code> (<a href="#sec-34-3-3" class="xref">§34.3.3</a>) to verify that the correct
+actions are being generated and to trace the flow through <code>before</code> and <code>after</code>
+rules:</p>
+<pre><code>&gt; actions on
+&gt; put key in box
+[ Action Insert with noun 27 (brass key) and second 31 (wooden box) ]
+</code></pre>
+<p><strong>Rapid traversal.</strong> Use <code>purloin</code> (<a href="#sec-34-3-13" class="xref">§34.3.13</a>) and <code>gonear</code> (<a href="#sec-34-3-12" class="xref">§34.3.12</a>) to quickly
+acquire objects and move to distant locations during testing. Use <code>abstract</code>
+(<a href="#sec-34-3-14" class="xref">§34.3.14</a>) to set up specific test scenarios without playing through
+prerequisites.</p>
+<p><strong>Debug file generation.</strong> For complex debugging sessions, use <code>-k</code> to generate
+the <code>gameinfo.dbg</code> file (<a href="#sec-34-4" class="xref">§34.4</a>), which can be loaded by external debugger tools
+for source-level debugging with breakpoints and variable inspection.</p>
+<p><strong>Source text dump.</strong> Use the <code>-r</code> switch to write all the static in-game text
+from the source code to <code>gametext.txt</code> at compile time. This file dumps the
+strings the compiler embedded in the story file (it is not a recording of a play
+session). It is useful for:</p>
+<ul>
+<li>Reviewing the prose of the game without playing through it</li>
+<li>Comparing string output between compiler or library versions</li>
+<li>Generating word counts and proofreading copy</li>
+</ul>
+<p>(For runtime transcripts of an actual play session, use the interpreter's own
+scripting facility - typically the <code>script</code> / <code>unscript</code> verbs provided by the
+library, which drive the Z-machine <code>@output_stream</code> opcode.)</p>
+<p><strong>Automated test scripts.</strong> Write a text file containing a sequence of game
+commands (one per line) and pipe it to the interpreter for automated regression
+testing:</p>
+<pre><code>echo "take key
+unlock door with key
+open door
+north
+look" | dumb-frotz game.z5
+</code></pre>
+<p>This technique can be combined with <code>diff</code> to detect output changes between
+versions:</p>
+<pre><code>echo "take key
+look" | dumb-frotz game.z5 &gt; output-new.txt
+diff output-old.txt output-new.txt
+</code></pre>
+<p><strong>Release compilation.</strong> For the final release build, compile without <code>-D</code> and
+optionally without strict mode to minimize story file size:</p>
+<pre><code>inform6 -~D -~S game.inf
+</code></pre>
+<p>Or combine with optimization switches (see <a href="ch33.html#sec-33" class="xref">§33</a>):</p>
+<pre><code>inform6 -~D -~S -esu $OMIT_UNUSED_ROUTINES=1 game.inf
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Always perform a final round of play-testing on the release build.
+Some bugs may only manifest when debug infrastructure is absent (for example,
+code that inadvertently depends on the <code>DEBUG</code> constant being defined, or
+timing-sensitive behavior affected by removing tracing code).</p>
+</blockquote>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch33.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 33: Optimization and Performance</span></a><a class="pn pn-next" href="appendix-a.html"><span class="pn-dir">Next</span><span class="pn-title">Appendix A: Complete Grammar Reference</span></a></nav>
+</main>
+</div>
+</body>
+</html>

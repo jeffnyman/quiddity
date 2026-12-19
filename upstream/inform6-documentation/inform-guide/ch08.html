@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8: Arrays - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html" class="active" aria-current="page">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-8">Chapter 8: Arrays</h1>
+<p>This chapter describes arrays: how they are declared, the five array types and
+their distinct memory layouts, how entries are read and written, and the idioms
+used to work with arrays in practice.</p>
+<h2 id="sec-8-1">8.1 Array Declarations<a class="heading-anchor" href="#sec-8-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>An array is declared at the top level of a source file using the <code>Array</code>
+directive. The general syntax is:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> name [static] type initializer ;
+</code></pre>
+<p>where <em>name</em> is a new identifier, <em>type</em> is one of the five array type
+specifiers (<code>-&gt;</code>, <code>--&gt;</code>, <code>string</code>, <code>table</code>, or <code>buffer</code>), and <em>initializer</em>
+provides the array's size or initial values (see <a href="#sec-8-3" class="xref">§8.3</a>).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> inventory_flags -&gt; <span class="tok-num">20</span>;
+<span class="tok-directive">Array</span> room_exits --&gt; <span class="tok-num">50</span>;
+<span class="tok-directive">Array</span> title <span class="tok-keyword">string</span> <span class="tok-str">"Zork"</span>;
+<span class="tok-directive">Array</span> scores table <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">0</span>;
+<span class="tok-directive">Array</span> input_buffer buffer <span class="tok-num">120</span>;
+</code></pre>
+<p>The <code>Array</code> directive creates a global constant whose value is the byte address
+of the start of the array's data area in memory. This address can be stored in
+variables, passed to routines, and used with the <code>-&gt;</code> and <code>--&gt;</code> operators to
+access individual entries.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ PrintArrayAddress arr;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Array starts at byte address "</span>, arr, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+];
+
+[ Main;
+    PrintArrayAddress(inventory_flags);
+];
+</code></pre>
+<p>Array names occupy the same namespace as other global identifiers. An array name
+must not duplicate the name of any global variable, constant, routine, object,
+or other array. The compiler reports an error if the name is already defined.</p>
+<h2 id="sec-8-2">8.2 Array Types<a class="heading-anchor" href="#sec-8-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>There are five array types, differing in entry size and whether an automatic
+length field is stored at the front of the array.</p>
+<h3 id="sec-8-2-1">8.2.1 Byte Arrays (<code>-&gt;</code>)<a class="heading-anchor" href="#sec-8-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <strong>byte array</strong> stores one byte (0-255) per entry. Entries are accessed with
+the <code>-&gt;</code> operator:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> flags -&gt; <span class="tok-num">10</span>;            <span class="tok-comment">! 10 bytes, all initialised to 0</span>
+
+[ Main;
+    flags-&gt;<span class="tok-num">0</span> = <span class="tok-num">1</span>;              <span class="tok-comment">! set first entry</span>
+    flags-&gt;<span class="tok-num">9</span> = <span class="tok-num">255</span>;            <span class="tok-comment">! set last entry</span>
+    <span class="tok-keyword">print</span> flags-&gt;<span class="tok-num">0</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;      <span class="tok-comment">! prints 1</span>
+];
+</code></pre>
+<p>Byte arrays have no overhead - the array identifier points directly to the first
+data byte, and <code>N</code> entries occupy exactly <code>N</code> bytes.</p>
+<h3 id="sec-8-2-2">8.2.2 Word Arrays (<code>--&gt;</code>)<a class="heading-anchor" href="#sec-8-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <strong>word array</strong> stores one machine word per entry. The <code>--&gt;</code> operator accesses
+entries by word index:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> high_scores --&gt; <span class="tok-num">5</span>;       <span class="tok-comment">! 5 words, all initialised to 0</span>
+
+[ Main;
+    high_scores--&gt;<span class="tok-num">0</span> = <span class="tok-num">1000</span>;
+    high_scores--&gt;<span class="tok-num">4</span> = <span class="tok-num">500</span>;
+    <span class="tok-keyword">print</span> high_scores--&gt;<span class="tok-num">0</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;  <span class="tok-comment">! prints 1000</span>
+];
+</code></pre>
+<blockquote>
+<p><strong>[Z-machine]</strong> Each word is 2 bytes. A word array of <code>N</code> entries occupies
+<code>N * 2</code> bytes. Words are stored in big-endian order (most significant byte
+first).</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> Each word is 4 bytes. A word array of <code>N</code> entries occupies <code>N * 4</code>
+bytes. Words are likewise stored in big-endian order.</p>
+</blockquote>
+<h3 id="sec-8-2-3">8.2.3 String Arrays<a class="heading-anchor" href="#sec-8-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <strong>string array</strong> stores byte-sized entries with an automatic length byte at
+position 0. The length byte records the number of data entries (not including
+itself). Data entries begin at index 1:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> greeting <span class="tok-keyword">string</span> <span class="tok-str">"Hello"</span>;
+
+[ Main;
+    <span class="tok-keyword">print</span> greeting-&gt;<span class="tok-num">0</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;     <span class="tok-comment">! prints 5 (the length)</span>
+    <span class="tok-keyword">print</span> (char) greeting-&gt;<span class="tok-num">1</span>;   <span class="tok-comment">! prints 'H'</span>
+    <span class="tok-keyword">print</span> (char) greeting-&gt;<span class="tok-num">5</span>;   <span class="tok-comment">! prints 'o'</span>
+];
+</code></pre>
+<p>Because the length is stored in a single byte (0-255), a string array can hold
+at most 255 data entries (indices 1-255). The compiler reports an error if a
+string array would exceed this limit. Total memory consumed is <code>1 + N</code> bytes,
+where <code>N</code> is the number of entries.</p>
+<h3 id="sec-8-2-4">8.2.4 Table Arrays<a class="heading-anchor" href="#sec-8-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <strong>table array</strong> stores word-sized entries with an automatic word-length count
+at position 0. The count records the number of data entries. Data entries begin
+at index 1:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> primes table <span class="tok-num">2</span> <span class="tok-num">3</span> <span class="tok-num">5</span> <span class="tok-num">7</span> <span class="tok-num">11</span> <span class="tok-num">13</span>;
+
+[ Main  i;
+    <span class="tok-keyword">print</span> primes--&gt;<span class="tok-num">0</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;      <span class="tok-comment">! prints 6 (the count)</span>
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">1</span> : i &lt;= primes--&gt;<span class="tok-num">0</span> : i++)
+        <span class="tok-keyword">print</span> primes--&gt;i, <span class="tok-str">" "</span>;  <span class="tok-comment">! prints 2 3 5 7 11 13</span>
+];
+</code></pre>
+<p>Table arrays have no practical limit on entry count (beyond available memory).
+Total memory consumed is <code>(1 + N) * WORDSIZE</code> bytes.</p>
+<h3 id="sec-8-2-5">8.2.5 Buffer Arrays<a class="heading-anchor" href="#sec-8-2-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <strong>buffer array</strong> is a hybrid type: it stores a word-sized length count
+followed by byte-sized data entries. The length word occupies the first
+<code>WORDSIZE</code> bytes (2 on the Z-machine, 4 on Glulx). Data bytes begin at byte
+offset <code>WORDSIZE</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> input_buffer buffer <span class="tok-num">120</span>;
+
+[ Main;
+    <span class="tok-keyword">print</span> input_buffer--&gt;<span class="tok-num">0</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;             <span class="tok-comment">! prints 120 (the count)</span>
+    <span class="tok-keyword">print</span> input_buffer-&gt;(WORDSIZE), <span class="tok-str">"<span class="tok-esc">^</span>"</span>;     <span class="tok-comment">! first data byte</span>
+];
+</code></pre>
+<p>Buffer arrays combine word and byte access in a single structure. On Glulx, the
+standard library uses this layout for text input buffers (see <a href="#sec-8-8" class="xref">§8.8</a>), where
+<code>buffer--&gt;0</code> stores a character count and the data bytes begin at offset
+<code>WORDSIZE</code>.</p>
+<p>Total memory consumed is <code>WORDSIZE + N</code> bytes, where <code>N</code> is the number of data
+entries.</p>
+<h3 id="sec-8-2-6">8.2.6 Summary of Array Types<a class="heading-anchor" href="#sec-8-2-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Entry size</th>
+<th>Length field</th>
+<th>Data starts at</th>
+<th>Access operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;</code> (byte)</td>
+<td>1 byte</td>
+<td>None</td>
+<td>index 0</td>
+<td><code>arr-&gt;i</code></td>
+</tr>
+<tr>
+<td><code>--&gt;</code> (word)</td>
+<td>1 word</td>
+<td>None</td>
+<td>index 0</td>
+<td><code>arr--&gt;i</code></td>
+</tr>
+<tr>
+<td><code>string</code></td>
+<td>1 byte</td>
+<td>1 byte at <code>arr-&gt;0</code></td>
+<td>index 1</td>
+<td><code>arr-&gt;i</code></td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td>1 word</td>
+<td>1 word at <code>arr--&gt;0</code></td>
+<td>index 1</td>
+<td><code>arr--&gt;i</code></td>
+</tr>
+<tr>
+<td><code>buffer</code></td>
+<td>1 byte</td>
+<td>1 word at <code>arr--&gt;0</code></td>
+<td>byte offset <code>WORDSIZE</code></td>
+<td><code>arr-&gt;i</code> (for data)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-8-3">8.3 Initializers and Sizing<a class="heading-anchor" href="#sec-8-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Every array declaration must specify either a size (number of entries) or a list
+of initial values. The compiler supports four forms of initializer.</p>
+<h3 id="sec-8-3-1">8.3.1 Numeric Size (Zero-Filled)<a class="heading-anchor" href="#sec-8-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A single numeric expression after the type keyword creates an array of that many
+entries, all initialized to zero:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> buffer -&gt; <span class="tok-num">100</span>;           <span class="tok-comment">! 100 zero-initialised bytes</span>
+<span class="tok-directive">Array</span> rooms --&gt; <span class="tok-num">20</span>;            <span class="tok-comment">! 20 zero-initialised words</span>
+<span class="tok-directive">Array</span> text_buf buffer <span class="tok-num">80</span>;      <span class="tok-comment">! 80-byte buffer with length word</span>
+</code></pre>
+<p>The size expression must be a compile-time constant. The compiler reports an
+error if the value is zero or negative.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> The maximum array size is 32767 entries.</p>
+</blockquote>
+<h3 id="sec-8-3-2">8.3.2 Value List<a class="heading-anchor" href="#sec-8-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A sequence of two or more expressions after the type keyword creates an array
+with one entry per expression, initialized to the given values:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> directions --&gt; <span class="tok-num">1</span> <span class="tok-num">2</span> <span class="tok-num">3</span> <span class="tok-num">4</span> <span class="tok-num">5</span> <span class="tok-num">6</span> <span class="tok-num">7</span> <span class="tok-num">8</span>;
+<span class="tok-directive">Array</span> vowels -&gt; <span class="tok-dict">'a'</span> <span class="tok-dict">'e'</span> <span class="tok-dict">'i'</span> <span class="tok-dict">'o'</span> <span class="tok-dict">'u'</span>;
+</code></pre>
+<p>Each expression is evaluated as a compile-time constant. Constants, literal
+values, previously defined symbols, and expressions involving these are all
+permitted:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> BASE = <span class="tok-num">100</span>;
+<span class="tok-directive">Array</span> thresholds --&gt; BASE BASE*<span class="tok-num">2</span> BASE*<span class="tok-num">3</span> BASE+<span class="tok-num">50</span>;
+</code></pre>
+<p>For byte arrays (<code>-&gt;</code>, <code>string</code>, <code>buffer</code>), each value must fit in the range
+0-255. If a value of 256 or greater is given, the compiler issues a warning and
+truncates the value to its low byte. Negative values are likewise reduced to
+their low byte (so <code>-1</code> becomes 255). On the Z-machine - the default target - a
+negative initializer is treated as its unsigned 16-bit value (<code>-1</code> becomes
+65535), which exceeds 255, so the same out-of-range warning <strong>is</strong> emitted
+(under Glulx it is not); supply the unsigned equivalent (255) explicitly to
+avoid it.</p>
+<h3 id="sec-8-3-3">8.3.3 String Initializer<a class="heading-anchor" href="#sec-8-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A double-quoted string after the type keyword initialises the array from the
+character codes of the string:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> greeting -&gt; <span class="tok-str">"Hello, world!"</span>;
+<span class="tok-directive">Array</span> encoded <span class="tok-keyword">string</span> <span class="tok-str">"xyzzy"</span>;
+</code></pre>
+<p>Each character in the string becomes one array entry. On the Z-machine,
+characters are converted to ZSCII values; characters that have no ZSCII
+representation (or that map to ZSCII 5, which is reserved) produce a compiler
+error and are replaced with <code>?</code> in the stored data. On Glulx, characters are
+stored as Unicode code points: in a <strong>byte</strong> array (<code>-&gt;</code>, <code>string</code>, <code>buffer</code>)
+any character with code point 256 or higher produces a compiler error (&quot;Unicode
+characters beyond Latin-1 cannot be used in a byte array&quot;); in a <strong>word</strong> array
+(<code>--&gt;</code>, <code>table</code>) the full 32-bit code point is stored verbatim and no range
+check is performed.</p>
+<p>String initialisers are valid for all five array types, though they are most
+natural with byte arrays and string arrays.</p>
+<blockquote>
+<p><strong>Note - two distinct uses of strings in array declarations.</strong> The form above
+(a single quoted string immediately after the type keyword) stores the
+<strong>character codes</strong> of the string as successive array entries - one byte (or
+word) per character. By contrast, a value list made up of multiple string
+literals - e.g. <code>Array names table &quot;red&quot; &quot;green&quot; &quot;blue&quot;;</code> - does <em>not</em> store
+characters: each element is the <strong>packed address</strong> of a separate compiled
+string, so the array holds three printable-string values. See <a href="#sec-8-8-2" class="xref">§8.8.2</a> for that
+pattern.</p>
+</blockquote>
+<h3 id="sec-8-3-4">8.3.4 Bracketed Value List<a class="heading-anchor" href="#sec-8-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A list of expressions enclosed in square brackets provides the same semantics as
+an unbracketed value list, but allows the values to span multiple source lines.
+Semicolons between entries are optional:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> colour_table --&gt;
+    [   <span class="tok-num">$FF0000</span>     <span class="tok-comment">! red</span>
+        <span class="tok-num">$00FF00</span>     <span class="tok-comment">! green</span>
+        <span class="tok-num">$0000FF</span>     <span class="tok-comment">! blue</span>
+        <span class="tok-num">$FFFF00</span>     <span class="tok-comment">! yellow</span>
+    ];
+</code></pre>
+<p>The bracket form is also the only way to declare a one-entry array with an
+initial value, since a single expression without brackets is interpreted as a
+size:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> single --&gt; [ <span class="tok-num">42</span> ];       <span class="tok-comment">! one-entry array holding 42</span>
+<span class="tok-directive">Array</span> forty_two --&gt; <span class="tok-num">42</span>;        <span class="tok-comment">! 42-entry array of zeroes (NOT the same)</span>
+</code></pre>
+<p>Zero-entry arrays are never permitted; the compiler requires at least one entry
+regardless of the initializer form.</p>
+<h2 id="sec-8-4">8.4 Static Arrays<a class="heading-anchor" href="#sec-8-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>By default, arrays are placed in writable (dynamic) memory and can be modified
+at runtime. The <code>static</code> keyword places an array in read-only memory instead:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> sine_table static --&gt; <span class="tok-num">0</span> <span class="tok-num">174</span> <span class="tok-num">342</span> <span class="tok-num">500</span> <span class="tok-num">643</span> <span class="tok-num">766</span> <span class="tok-num">866</span> <span class="tok-num">940</span> <span class="tok-num">985</span> <span class="tok-num">1000</span>;
+<span class="tok-directive">Array</span> help_text static <span class="tok-keyword">string</span> <span class="tok-str">"Type HELP for instructions."</span>;
+</code></pre>
+<p>The <code>static</code> keyword must appear between the array name and the type keyword. A
+static array should always provide initial values, since its contents cannot be
+changed after compilation.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> lookup static -&gt; <span class="tok-num">10</span>;     <span class="tok-comment">! legal but pointless: 10 zeroes, read-only</span>
+</code></pre>
+<blockquote>
+<p><strong>[Z-machine]</strong> Static arrays are placed in readable memory above the static
+memory boundary (after the dictionary, before code storage). They can be read
+at runtime but writes are undefined - the virtual machine may silently ignore
+the write or may halt with an error, depending on the interpreter.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> Static arrays are placed in the ROM area (after string storage).
+Attempting to write to ROM is a memory access violation and will produce a
+runtime error in conforming interpreters.</p>
+</blockquote>
+<p>The compiler additionally rejects, at compile time, any assignment whose
+left-hand side is a direct reference to a static array's name:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> sine_table static --&gt; <span class="tok-num">0</span> <span class="tok-num">174</span> <span class="tok-num">342</span> <span class="tok-num">500</span> <span class="tok-num">643</span> <span class="tok-num">766</span> <span class="tok-num">866</span> <span class="tok-num">940</span> <span class="tok-num">985</span> <span class="tok-num">1000</span>;
+
+[ Main;
+    sine_table--&gt;<span class="tok-num">0</span> = <span class="tok-num">99</span>;       <span class="tok-comment">! compile-time error: "Cannot write to a static array"</span>
+];
+</code></pre>
+<p>This static check applies whenever the compiler can recognise the array through
+its identifier. Writes that arrive indirectly (for example, via a variable that
+has been assigned the array's address) cannot be detected at compile time and
+fall under the platform-specific runtime behaviour described above.</p>
+<p>Static arrays are useful for lookup tables, constant data, and any array whose
+values are known at compile time and should not be altered during play. Using
+static arrays where possible reduces the amount of writable memory consumed,
+which can be important on the Z-machine where dynamic memory is limited.</p>
+<h2 id="sec-8-5">8.5 Reading and Writing Array Elements<a class="heading-anchor" href="#sec-8-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-8-5-1">8.5.1 Byte Access (<code>-&gt;</code>)<a class="heading-anchor" href="#sec-8-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-&gt;</code> operator reads or writes a single byte at a given byte offset from the
+array's base address:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> data -&gt; <span class="tok-num">5</span>;
+
+[ Main;
+    data-&gt;<span class="tok-num">0</span> = <span class="tok-num">10</span>;              <span class="tok-comment">! write byte at offset 0</span>
+    data-&gt;<span class="tok-num">4</span> = <span class="tok-num">20</span>;              <span class="tok-comment">! write byte at offset 4</span>
+    <span class="tok-keyword">print</span> data-&gt;<span class="tok-num">0</span>;             <span class="tok-comment">! read byte at offset 0 → prints 10</span>
+];
+</code></pre>
+<p>The expression <code>arr-&gt;index</code> computes the byte address <code>arr + index</code> and loads or
+stores one byte at that address. The index is zero-based.</p>
+<h3 id="sec-8-5-2">8.5.2 Word Access (<code>--&gt;</code>)<a class="heading-anchor" href="#sec-8-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>--&gt;</code> operator reads or writes a machine word at a given word offset from
+the array's base address:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> data --&gt; <span class="tok-num">5</span>;
+
+[ Main;
+    data--&gt;<span class="tok-num">0</span> = <span class="tok-num">1000</span>;           <span class="tok-comment">! write word at index 0</span>
+    data--&gt;<span class="tok-num">4</span> = <span class="tok-num">2000</span>;           <span class="tok-comment">! write word at index 4</span>
+    <span class="tok-keyword">print</span> data--&gt;<span class="tok-num">0</span>;            <span class="tok-comment">! read word at index 0 → prints 1000</span>
+];
+</code></pre>
+<p>The expression <code>arr--&gt;index</code> computes the byte address <code>arr + index * WORDSIZE</code>
+and loads or stores one word at that address.</p>
+<h3 id="sec-8-5-3">8.5.3 Accessing String, Table, and Buffer Arrays<a class="heading-anchor" href="#sec-8-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For <strong>string</strong> and <strong>table</strong> arrays, index 0 holds the count of data entries.
+Data entries begin at index 1:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> names table <span class="tok-dict">'a'</span> <span class="tok-dict">'b'</span> <span class="tok-dict">'c'</span>;
+
+[ Main  i;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">1</span> : i &lt;= names--&gt;<span class="tok-num">0</span> : i++)
+        <span class="tok-keyword">print</span> (char) names--&gt;i, <span class="tok-str">" "</span>;
+    <span class="tok-comment">! prints: a b c</span>
+];
+</code></pre>
+<p>For <strong>buffer</strong> arrays, the count is a word at byte offset 0 (accessed as
+<code>arr--&gt;0</code>), and data bytes begin at byte offset <code>WORDSIZE</code> (accessed as
+<code>arr-&gt;WORDSIZE</code>, <code>arr-&gt;(WORDSIZE+1)</code>, etc.):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> buf buffer <span class="tok-num">10</span>;
+
+[ Main  i;
+    <span class="tok-comment">! Manually fill buffer data</span>
+    buf-&gt;WORDSIZE     = <span class="tok-dict">'X'</span>;
+    buf-&gt;(WORDSIZE+<span class="tok-num">1</span>) = <span class="tok-dict">'Y'</span>;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : i &lt; <span class="tok-num">2</span> : i++)
+        <span class="tok-keyword">print</span> (char) buf-&gt;(WORDSIZE + i);
+    <span class="tok-comment">! prints: XY</span>
+];
+</code></pre>
+<h3 id="sec-8-5-4">8.5.4 Assignment Forms<a class="heading-anchor" href="#sec-8-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Array element references are valid on the left-hand side of any assignment
+operator:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> counters --&gt; <span class="tok-num">4</span>;
+
+[ Main;
+    counters--&gt;<span class="tok-num">0</span> = <span class="tok-num">100</span>;        <span class="tok-comment">! simple assignment</span>
+    counters--&gt;<span class="tok-num">0</span>++;             <span class="tok-comment">! post-increment</span>
+    ++counters--&gt;<span class="tok-num">1</span>;             <span class="tok-comment">! pre-increment</span>
+    counters--&gt;<span class="tok-num">2</span> = counters--&gt;<span class="tok-num">2</span> + <span class="tok-num">5</span>;   <span class="tok-comment">! compound update</span>
+];
+</code></pre>
+<h3 id="sec-8-5-5">8.5.5 Bounds Checking<a class="heading-anchor" href="#sec-8-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>By default, the compiler emits <strong>runtime bounds checks</strong> on array accesses when
+compiling for Z-machine version 5 or later, or for Glulx. When the compiler can
+identify the array statically (the left-hand side of <code>-&gt;</code> or <code>--&gt;</code> is the
+array's own name), it inserts an explicit comparison of the index against the
+declared size, calling the runtime error veneer if the index is negative or
+beyond the last valid entry. When the array reference is indirect (for example,
+an address held in a variable), the compiler instead routes the access through
+the veneer routines <code>RT__ChLDB</code>, <code>RT__ChLDW</code>, <code>RT__ChSTB</code>, and <code>RT__ChSTW</code>,
+which verify that the proposed read or write falls within the legal memory
+region.</p>
+<p>This behaviour is controlled by the <code>-S</code> (&quot;Strict mode&quot;) compiler switch:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Z-machine v3 / v4</th>
+<th>Z-machine v5+ / Glulx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default</td>
+<td>off</td>
+<td>on</td>
+</tr>
+<tr>
+<td><code>-S</code></td>
+<td>on</td>
+<td>on</td>
+</tr>
+<tr>
+<td><code>-~S</code></td>
+<td>off</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<p>When strict checking is <strong>disabled</strong> - either explicitly with <code>-~S</code>, or by
+default in Z-machine v3/v4 - the compiler performs no bounds checking at all.
+Reading or writing beyond the declared extent of an array accesses whatever
+bytes happen to lie at that memory address - potentially other arrays, global
+variables, or object data. The behavior is undefined and can cause subtle,
+hard-to-diagnose bugs:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> small -&gt; <span class="tok-num">3</span>;
+
+[ Main;
+    small-&gt;<span class="tok-num">3</span> = <span class="tok-num">99</span>;             <span class="tok-comment">! out of bounds - undefined behaviour</span>
+                               <span class="tok-comment">!   without -S; runtime error with -S</span>
+    small-&gt;<span class="tok-num">100</span> = <span class="tok-num">1</span>;            <span class="tok-comment">! far out of bounds - may corrupt anything</span>
+];
+</code></pre>
+<p>Even with strict checking enabled, it is the programmer's responsibility to
+ensure that all array indices are within the valid range: a runtime error halts
+the story, which is rarely what the player wants. Keeping the array size in a
+separate constant (or using a table/string/buffer array whose length field
+tracks the count) is strongly recommended.</p>
+<h2 id="sec-8-6">8.6 Array Memory Layout<a class="heading-anchor" href="#sec-8-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Understanding how arrays are laid out in memory is important for
+interoperability with assembly code, for debugging, and for writing
+platform-portable programs.</p>
+<h3 id="sec-8-6-1">8.6.1 Byte Arrays (<code>-&gt;</code>)<a class="heading-anchor" href="#sec-8-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A byte array of <code>N</code> entries occupies <code>N</code> contiguous bytes. The array identifier
+holds the address of the first byte. No header or padding is added.</p>
+<pre><code>Offset:   0     1     2         N-1
+        +-----+-----+-----+...+-----+
+        | b0  | b1  | b2  |   |bN-1 |
+        +-----+-----+-----+...+-----+
+</code></pre>
+<h3 id="sec-8-6-2">8.6.2 Word Arrays (<code>--&gt;</code>)<a class="heading-anchor" href="#sec-8-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A word array of <code>N</code> entries occupies <code>N * WORDSIZE</code> contiguous bytes. Each word
+is stored in big-endian order.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> <code>WORDSIZE</code> is 2. A word array of 4 entries occupies 8 bytes.
+Each entry is a 2-byte big-endian value.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> <code>WORDSIZE</code> is 4. A word array of 4 entries occupies 16 bytes. Each
+entry is a 4-byte big-endian value.</p>
+</blockquote>
+<pre><code>                  Z-machine (WORDSIZE = 2)
+Offset:    0     1     2     3     4     5     6     7
+        +-----+-----+-----+-----+-----+-----+-----+-----+
+        |w0_hi|w0_lo|w1_hi|w1_lo|w2_hi|w2_lo|w3_hi|w3_lo|
+        +-----+-----+-----+-----+-----+-----+-----+-----+
+
+                  Glulx (WORDSIZE = 4)
+Offset:    0     1     2     3     4     5     6     7
+        +-----+-----+-----+-----+-----+-----+-----+-----+
+        |        word 0         |        word 1         |
+        +-----+-----+-----+-----+-----+-----+-----+-----+
+</code></pre>
+<h3 id="sec-8-6-3">8.6.3 String Arrays<a class="heading-anchor" href="#sec-8-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A string array has a one-byte length prefix at offset 0, followed by <code>N</code> data
+bytes at offsets 1 through <code>N</code>. The length byte holds <code>N</code> (the count of data
+entries, not the total allocation). Because the length byte is one byte, <code>N</code> may
+not exceed 255.</p>
+<pre><code>Offset:   0     1     2         N
+        +-----+-----+-----+...+-----+
+        | len | d1  | d2  |   | dN  |
+        +-----+-----+-----+...+-----+
+</code></pre>
+<p>Total size: <code>1 + N</code> bytes.</p>
+<h3 id="sec-8-6-4">8.6.4 Table Arrays<a class="heading-anchor" href="#sec-8-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A table array has a one-word length prefix at word index 0, followed by <code>N</code> data
+words at word indices 1 through <code>N</code>:</p>
+<pre><code>Word index:   0       1       2           N
+            +-------+-------+-------+...+-------+
+            | count | d1    | d2    |   | dN    |
+            +-------+-------+-------+...+-------+
+</code></pre>
+<p>Total size: <code>(1 + N) * WORDSIZE</code> bytes.</p>
+<h3 id="sec-8-6-5">8.6.5 Buffer Arrays<a class="heading-anchor" href="#sec-8-6-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A buffer array has a one-word length prefix (occupying <code>WORDSIZE</code> bytes)
+followed by <code>N</code> data bytes:</p>
+<pre><code>Byte offset:  0 .. WORDSIZE-1   WORDSIZE   WORDSIZE+1       WORDSIZE+N-1
+            +-----------------+----------+----------+...+----------+
+            |    count (word) |    d1    |    d2    |   |    dN    |
+            +-----------------+----------+----------+...+----------+
+</code></pre>
+<p>The count word is accessed as <code>arr--&gt;0</code>. Data bytes are accessed as
+<code>arr-&gt;WORDSIZE</code>, <code>arr-&gt;(WORDSIZE+1)</code>, and so on.</p>
+<p>Total size: <code>WORDSIZE + N</code> bytes.</p>
+<h2 id="sec-8-7">8.7 Multi-Dimensional Arrays<a class="heading-anchor" href="#sec-8-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>There is no built-in syntax for multi-dimensional arrays. All arrays are
+one-dimensional sequences of bytes or words. However, two-dimensional (and
+higher) arrays can be simulated with index arithmetic.</p>
+<h3 id="sec-8-7-1">8.7.1 Simulating a 2D Array<a class="heading-anchor" href="#sec-8-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The standard convention is to store a two-dimensional grid in row-major order in
+a word array, and compute the linear index as <code>row * COLS + col</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> ROWS = <span class="tok-num">4</span>;
+<span class="tok-directive">Constant</span> COLS = <span class="tok-num">5</span>;
+<span class="tok-directive">Array</span> grid --&gt; ROWS * COLS;    <span class="tok-comment">! 20-entry word array</span>
+
+[ GridGet row col;
+    <span class="tok-keyword">return</span> grid--&gt;(row * COLS + col);
+];
+
+[ GridSet row col value;
+    grid--&gt;(row * COLS + col) = value;
+];
+
+[ Main  r c;
+    <span class="tok-comment">! Fill the grid with r*10 + c</span>
+    <span class="tok-keyword">for</span> (r = <span class="tok-num">0</span> : r &lt; ROWS : r++)
+        <span class="tok-keyword">for</span> (c = <span class="tok-num">0</span> : c &lt; COLS : c++)
+            GridSet(r, c, r * <span class="tok-num">10</span> + c);
+
+    <span class="tok-comment">! Read back a value</span>
+    <span class="tok-keyword">print</span> GridGet(<span class="tok-num">2</span>, <span class="tok-num">3</span>), <span class="tok-str">"<span class="tok-esc">^</span>"</span>;  <span class="tok-comment">! prints 23</span>
+];
+</code></pre>
+<h3 id="sec-8-7-2">8.7.2 Array of Arrays<a class="heading-anchor" href="#sec-8-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An alternative approach uses a word array of pointers to other arrays:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> row0 --&gt; <span class="tok-num">10</span> <span class="tok-num">20</span> <span class="tok-num">30</span>;
+<span class="tok-directive">Array</span> row1 --&gt; <span class="tok-num">40</span> <span class="tok-num">50</span> <span class="tok-num">60</span>;
+<span class="tok-directive">Array</span> row2 --&gt; <span class="tok-num">70</span> <span class="tok-num">80</span> <span class="tok-num">90</span>;
+
+<span class="tok-directive">Array</span> matrix --&gt; row0 row1 row2;
+
+[ MatrixGet row col;
+    <span class="tok-keyword">return</span> (matrix--&gt;row)--&gt;col;
+];
+
+[ Main;
+    <span class="tok-keyword">print</span> MatrixGet(<span class="tok-num">1</span>, <span class="tok-num">2</span>), <span class="tok-str">"<span class="tok-esc">^</span>"</span>;  <span class="tok-comment">! prints 60</span>
+];
+</code></pre>
+<p>This approach uses more memory (one pointer per row plus the row arrays
+themselves) but allows rows of different lengths.</p>
+<h2 id="sec-8-8">8.8 Common Patterns<a class="heading-anchor" href="#sec-8-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-8-8-1">8.8.1 Text Input with Buffer Arrays<a class="heading-anchor" href="#sec-8-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The text-input mechanism differs between platforms. On the Z-machine, the <code>read</code>
+statement handles keyboard input. On Glulx, input is performed through Glk calls
+(typically wrapped by the standard library). Both platforms expect a text buffer
+and a parse buffer, but the required array layouts differ.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> The Z-machine <code>read</code> opcode expects a <strong>byte</strong> array for text
+input: byte 0 holds the maximum number of characters allowed, and after
+reading, byte 1 holds the number of characters typed, with characters stored
+from byte 2 onwards. The standard library declares this as a simple byte
+array:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> INPUT_BUFFER_LEN = WORDSIZE + <span class="tok-num">120</span>;
+<span class="tok-directive">Array</span>  buffer  -&gt; INPUT_BUFFER_LEN + <span class="tok-num">1</span>;
+</code></pre>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> The Glulx standard library uses a <strong>buffer</strong> array for text input:
+<code>buffer--&gt;0</code> holds the character count (written back after input), and the
+data bytes begin at offset <code>WORDSIZE</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> INPUT_BUFFER_LEN = WORDSIZE + <span class="tok-num">256</span>;
+<span class="tok-directive">Array</span>  buffer  buffer (INPUT_BUFFER_LEN - WORDSIZE);
+</code></pre>
+</blockquote>
+<p>Here is a minimal Z-machine example using the <code>read</code> statement with the correct
+byte-array layout:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> text_buffer -&gt; <span class="tok-num">123</span>;          <span class="tok-comment">! byte 0 = max chars (120)</span>
+<span class="tok-directive">Array</span> parse_buffer -&gt; <span class="tok-num">65</span>;          <span class="tok-comment">! parse buffer</span>
+
+[ Main;
+    text_buffer-&gt;<span class="tok-num">0</span> = <span class="tok-num">120</span>;          <span class="tok-comment">! set max characters allowed</span>
+    <span class="tok-keyword">print</span> <span class="tok-str">"What now? "</span>;
+    <span class="tok-keyword">read</span> text_buffer parse_buffer;
+    <span class="tok-comment">! text_buffer-&gt;1 now holds the number of characters typed.</span>
+    <span class="tok-comment">! Characters are in text_buffer-&gt;2 onwards.</span>
+];
+</code></pre>
+<h3 id="sec-8-8-2">8.8.2 Lookup Tables<a class="heading-anchor" href="#sec-8-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Table arrays are natural for lookup tables where the code iterates over a known
+set of entries:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> colour_names table
+    <span class="tok-str">"red"</span> <span class="tok-str">"green"</span> <span class="tok-str">"blue"</span> <span class="tok-str">"yellow"</span> <span class="tok-str">"white"</span> <span class="tok-str">"black"</span>;
+
+[ PrintColour n;
+    <span class="tok-keyword">if</span> (n &gt;= <span class="tok-num">1</span> &amp;&amp; n &lt;= colour_names--&gt;<span class="tok-num">0</span>)
+        <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) colour_names--&gt;n;
+    <span class="tok-keyword">else</span>
+        <span class="tok-keyword">print</span> <span class="tok-str">"unknown"</span>;
+];
+</code></pre>
+<p>Because <code>colour_names--&gt;0</code> holds the entry count, adding or removing entries
+from the source declaration automatically updates the loop bound - no separate
+constant is needed.</p>
+<blockquote>
+<p><strong>Note.</strong> Although the entries are written as quoted strings, this is a
+<strong>value list of string constants</strong>, not a string initialiser. Each array
+element holds a packed string address, which is why the loop body uses
+<code>(string) colour_names--&gt;n</code> to print the referenced string. Contrast with
+<code>Array msg -&gt; &quot;red&quot;</code> (see <a href="#sec-8-3-3" class="xref">§8.3.3</a>), where the three character codes <code>'r'</code>,
+<code>'e'</code>, <code>'d'</code> are stored as bytes directly in the array.</p>
+</blockquote>
+<h3 id="sec-8-8-3">8.8.3 Parallel Arrays<a class="heading-anchor" href="#sec-8-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When multiple pieces of data are associated with each logical record, parallel
+arrays provide a simple solution:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> MAX_ENEMIES = <span class="tok-num">10</span>;
+<span class="tok-directive">Array</span> enemy_health -&gt; MAX_ENEMIES;
+<span class="tok-directive">Array</span> enemy_damage -&gt; MAX_ENEMIES;
+<span class="tok-directive">Array</span> enemy_x --&gt; MAX_ENEMIES;
+<span class="tok-directive">Array</span> enemy_y --&gt; MAX_ENEMIES;
+
+[ HurtEnemy i amount;
+    <span class="tok-keyword">if</span> (enemy_health-&gt;i &lt;= amount)
+        enemy_health-&gt;i = <span class="tok-num">0</span>;
+    <span class="tok-keyword">else</span>
+        enemy_health-&gt;i = enemy_health-&gt;i - amount;
+];
+</code></pre>
+<h3 id="sec-8-8-4">8.8.4 Tracking Array Bounds<a class="heading-anchor" href="#sec-8-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Disciplined size tracking is essential to avoid out-of-bounds errors. The three
+main strategies are:</p>
+<ol>
+<li>
+<p><strong>Use a constant</strong> for byte and word arrays:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> BUF_SIZE = <span class="tok-num">64</span>;
+<span class="tok-directive">Array</span> buf -&gt; BUF_SIZE;
+
+[ SafeWrite index value;
+    <span class="tok-keyword">if</span> (index &gt;= <span class="tok-num">0</span> &amp;&amp; index &lt; BUF_SIZE)
+        buf-&gt;index = value;
+];
+</code></pre>
+</li>
+<li>
+<p><strong>Use the built-in length field</strong> for table, string, and buffer arrays:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> items table <span class="tok-dict">'a'</span> <span class="tok-dict">'b'</span> <span class="tok-dict">'c'</span>;
+
+[ PrintAll  i;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">1</span> : i &lt;= items--&gt;<span class="tok-num">0</span> : i++)
+        <span class="tok-keyword">print</span> (char) items--&gt;i, <span class="tok-str">" "</span>;
+];
+</code></pre>
+</li>
+<li>
+<p><strong>Use a sentinel value</strong> to mark the end of data:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> names --&gt; <span class="tok-str">"alpha"</span> <span class="tok-str">"beta"</span> <span class="tok-str">"gamma"</span> <span class="tok-num">0</span>;
+
+[ CountNames  i;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : names--&gt;i ~= <span class="tok-num">0</span> : i++) ;
+    <span class="tok-keyword">return</span> i;
+];
+</code></pre>
+</li>
+</ol>
+<h3 id="sec-8-8-5">8.8.5 Static Lookup Tables<a class="heading-anchor" href="#sec-8-8-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Constant data that never changes at runtime should use the <code>static</code> keyword to
+conserve writable memory:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> directions static table
+    <span class="tok-str">"north"</span> <span class="tok-str">"south"</span> <span class="tok-str">"east"</span> <span class="tok-str">"west"</span>
+    <span class="tok-str">"northeast"</span> <span class="tok-str">"northwest"</span> <span class="tok-str">"southeast"</span> <span class="tok-str">"southwest"</span>
+    <span class="tok-str">"up"</span> <span class="tok-str">"down"</span> <span class="tok-str">"in"</span> <span class="tok-str">"out"</span>;
+
+[ DirectionName n;
+    <span class="tok-keyword">if</span> (n &gt;= <span class="tok-num">1</span> &amp;&amp; n &lt;= directions--&gt;<span class="tok-num">0</span>)
+        <span class="tok-keyword">return</span> directions--&gt;n;
+    <span class="tok-keyword">return</span> <span class="tok-str">"nowhere"</span>;
+];
+</code></pre>
+<h3 id="sec-8-8-6">8.8.6 String Arrays for Character Data<a class="heading-anchor" href="#sec-8-8-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>String arrays provide a compact way to store short, fixed character sequences
+where the length is needed at runtime:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> vowels static <span class="tok-keyword">string</span> <span class="tok-str">"aeiou"</span>;
+
+[ IsVowel ch  i;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">1</span> : i &lt;= vowels-&gt;<span class="tok-num">0</span> : i++)
+        <span class="tok-keyword">if</span> (vowels-&gt;i == ch) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h3 id="sec-8-8-7">8.8.7 Copying Arrays<a class="heading-anchor" href="#sec-8-8-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>There is no built-in array copy operation. Copying must be done element by
+element:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> SIZE = <span class="tok-num">10</span>;
+<span class="tok-directive">Array</span> source --&gt; SIZE;
+<span class="tok-directive">Array</span> dest --&gt; SIZE;
+
+[ CopyWordArray src dst n  i;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : i &lt; n : i++)
+        dst--&gt;i = src--&gt;i;
+];
+
+[ Main;
+    source--&gt;<span class="tok-num">0</span> = <span class="tok-num">42</span>;
+    source--&gt;<span class="tok-num">1</span> = <span class="tok-num">99</span>;
+    CopyWordArray(source, dest, SIZE);
+    <span class="tok-keyword">print</span> dest--&gt;<span class="tok-num">0</span>, <span class="tok-str">" "</span>, dest--&gt;<span class="tok-num">1</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! prints 42 99</span>
+];
+</code></pre>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch07.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 7: Objects, Classes, and Inheritance</span></a><a class="pn pn-next" href="ch09.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 9: The Dictionary</span></a></nav>
+</main>
+</div>
+</body>
+</html>

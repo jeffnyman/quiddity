@@ -57,6 +57,26 @@
           DestinationFiles="@(QuiddityImagery->'$(OutDir)Resources/Imagery/%(RecursiveDir)%(Filename)%(Extension)')" />
   </Target>
 
+  <!--
+    Cosm (which sets QuiddityInstallsInform6Documentation) is installed with the Inform 6
+    documentation it shows for Inform 6 programs beside it, as Inform6Documentation: the
+    Inform 6 Programmer's Guide and the DM4 remix, from upstream/inform6-documentation.
+  -->
+  <ItemGroup Condition="'$(QuiddityInstallsInform6Documentation)' == 'true'">
+    <QuiddityInform6Documentation Include="$(MSBuildThisFileDirectory)upstream/inform6-documentation/**/*"
+                                  Exclude="$(MSBuildThisFileDirectory)upstream/inform6-documentation/documentation.json" />
+  </ItemGroup>
+
+  <Target Name="QuiddityInstallInform6Documentation" AfterTargets="Build" Condition="'$(QuiddityInstallsInform6Documentation)' == 'true'">
+    <Copy SourceFiles="@(QuiddityInform6Documentation)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityInform6Documentation->'$(OutDir)Inform6Documentation/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <Target Name="QuiddityPublishInform6Documentation" AfterTargets="Publish" Condition="'$(QuiddityInstallsInform6Documentation)' == 'true'">
+    <Copy SourceFiles="@(QuiddityInform6Documentation)" SkipUnchangedFiles="true"
+          DestinationFiles="@(QuiddityInform6Documentation->'$(PublishDir)Inform6Documentation/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
   <Target Name="QuiddityPublishDocumentation" AfterTargets="Publish" Condition="'$(QuiddityInstallsDocumentation)' == 'true'">
     <Copy SourceFiles="@(QuiddityDocumentation)" SkipUnchangedFiles="true"
           DestinationFiles="@(QuiddityDocumentation->'$(PublishDir)Resources/Documentation/%(RecursiveDir)%(Filename)%(Extension)')" />

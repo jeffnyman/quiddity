@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-page="conventions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conventions Used in This Guide - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html" class="active" aria-current="page">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="conventions--conventions-used-in-this-guide">Conventions Used in This Guide</h1>
+<p>This chapter describes the typographic, notational, and organizational
+conventions used throughout the guide. Familiarizing yourself with these
+conventions will help you read the guide efficiently and interpret code
+examples, syntax descriptions, and cross-references correctly.</p>
+<h2 id="conventions--typographic-conventions">Typographic Conventions<a class="heading-anchor" href="#conventions--typographic-conventions" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following typographic conventions are used in the text:</p>
+<ul>
+<li>
+<p><strong><code>Monospaced text</code></strong> is used for Inform 6 source code, identifiers (variable
+names, routine names, property names, attribute names, class names, and action
+names), compiler switches, file names, and literal values. Examples:
+<code>MyRoutine</code>, <code>has light</code>, <code>-v5</code>, <code>GamePreRoutine</code>.</p>
+</li>
+<li>
+<p><strong>Bold text</strong> is used for terms being defined for the first time, for
+emphasis, and for the names of concepts when they are introduced. Example: &quot;An
+<strong>attribute</strong> is a boolean flag that can be set or cleared on any object.&quot;</p>
+</li>
+<li>
+<p><em>Italic text</em> is used for book titles, document titles, placeholder names in
+syntax descriptions (see &quot;Syntax Notation&quot; below), and occasional emphasis.
+Example: &quot;The <em>player object</em> is the object representing the human player in
+the game world.&quot;</p>
+</li>
+<li>
+<p>&quot;Quoted text&quot; is used when referring to specific input or output strings, or
+when mentioning a word as a word rather than using it. Example: The verb
+&quot;take&quot; is defined by the grammar line for <code>##Take</code>.</p>
+</li>
+</ul>
+<h2 id="conventions--code-examples">Code Examples<a class="heading-anchor" href="#conventions--code-examples" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Code examples appear in fenced code blocks:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Hello, world!<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="conventions--complete-vs-partial-examples">Complete vs. Partial Examples<a class="heading-anchor" href="#conventions--complete-vs-partial-examples" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Some examples are <strong>complete programs</strong> that can be compiled and run as shown.
+These are identified by the presence of a <code>Main</code> routine or an <code>Initialise</code>
+entry point, or by an explicit note that the example is a complete program.</p>
+<p>Most examples, however, are <strong>code fragments</strong> that illustrate a particular
+feature or technique. These fragments are meant to be read in context and may
+need to be placed inside a routine, an object definition, or a complete source
+file before they can be compiled.</p>
+<h3 id="conventions--example-output">Example Output<a class="heading-anchor" href="#conventions--example-output" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the output produced by a code example is shown, it appears in a separate
+block immediately following the code, prefixed by &quot;Output:&quot;:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"The answer is "</span>, <span class="tok-num">6</span> * <span class="tok-num">7</span>, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>Output:</p>
+<pre><code>The answer is 42.
+</code></pre>
+<h3 id="conventions--line-numbers">Line Numbers<a class="heading-anchor" href="#conventions--line-numbers" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Code examples in this guide do not include line numbers unless a specific line
+is being discussed. When a specific line must be referenced, it is identified by
+its content or by an inline comment.</p>
+<h3 id="conventions--ellipses-in-code">Ellipses in Code<a class="heading-anchor" href="#conventions--ellipses-in-code" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An ellipsis (<code>...</code>) within a code example indicates that code has been omitted
+for brevity. The omitted code is not relevant to the point being illustrated:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> cave <span class="tok-str">"Dark Cave"</span>
+    <span class="tok-keyword">with</span> description <span class="tok-str">"A damp, echoing cavern."</span>,
+         ...
+    <span class="tok-keyword">has</span>  light;
+</code></pre>
+<h2 id="conventions--cross-references">Cross-References<a class="heading-anchor" href="#conventions--cross-references" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Cross-references to other sections of this guide use the format
+<strong>§<em>Chapter.Section</em></strong> or simply <strong>§<em>Chapter</em></strong> when referring to an entire
+chapter. For example:</p>
+<blockquote>
+<p>See <a href="ch03.html#sec-3-2" class="xref">§3.2</a> for a complete discussion of local variables.</p>
+</blockquote>
+<blockquote>
+<p>See <a href="ch12.html#sec-12" class="xref">§12</a> for the full list of compiler memory settings.</p>
+</blockquote>
+<p>When a cross-reference points to a different part of the guide, the part name
+may be included for clarity:</p>
+<blockquote>
+<p>See Part 3, <a href="ch23.html#sec-23-1" class="xref">§23.1</a> for the library's scope rules.</p>
+</blockquote>
+<h2 id="conventions--z-machine-and-glulx-notation">Z-machine and Glulx Notation<a class="heading-anchor" href="#conventions--z-machine-and-glulx-notation" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The Inform 6 compiler can produce code for two target virtual machines: the
+<strong>Z-machine</strong> and <strong>Glulx</strong>. Most of the Inform 6 language and standard library
+work identically on both platforms. When a feature, behavior, or limitation is
+specific to one VM, the paragraph or section describing it is introduced by a
+<strong>bold</strong> indicator placed at its start. A short note may set the indicator off
+in a blockquote; a longer passage - one that continues into lists, tables, code,
+or diagrams - simply begins with the bold indicator, since those block elements
+cannot sit inside a blockquote. The indicators are:</p>
+<ul>
+<li><strong>[Z-machine]</strong> - behavior specific to the Z-machine; it does not apply when
+compiling for Glulx.</li>
+<li><strong>[Glulx]</strong> - behavior specific to Glulx; it does not apply when compiling for
+the Z-machine.</li>
+<li><strong>[Z-machine/Glulx difference]</strong> - a feature that exists on both platforms but
+behaves differently on each; the difference is explained in the text.</li>
+</ul>
+<p>For a short note, the indicator leads a set-off blockquote:</p>
+<blockquote>
+<p><strong>[Glulx]</strong> The Infix debugger is not available when targeting Glulx.</p>
+</blockquote>
+<p>For a longer passage, the bold indicator simply begins the paragraph:</p>
+<p><strong>[Z-machine]</strong> Addresses in the code and string areas are packed by dividing by
+a scale factor, and the backpatcher applies the scaling automatically.</p>
+<p>(A bracketed VM name used <em>inline</em> - as a compact tag after a symbol, e.g.
+&quot;<code>Z__Region</code> [Glulx]&quot;, or mid-sentence - is an annotation, not a section
+indicator, and is not bolded.) Material that is not marked with any VM indicator
+applies to both platforms.</p>
+<h3 id="conventions--compiler-version-notation">Compiler Version Notation<a class="heading-anchor" href="#conventions--compiler-version-notation" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Where a feature was introduced or changed in a specific compiler or library
+version, this is noted in the text:</p>
+<blockquote>
+<p><strong>[Compiler 6.40+]</strong> This feature requires Inform compiler version 6.40 or
+later.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Library 6.12+]</strong> This feature requires the Inform standard library version
+6.12 or later.</p>
+</blockquote>
+<h2 id="conventions--syntax-notation">Syntax Notation<a class="heading-anchor" href="#conventions--syntax-notation" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Formal syntax descriptions in this guide use a BNF-like (Backus-Naur Form)
+notation. The following conventions apply:</p>
+<h3 id="conventions--terminal-and-non-terminal-symbols">Terminal and Non-Terminal Symbols<a class="heading-anchor" href="#conventions--terminal-and-non-terminal-symbols" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>
+<p><strong><code>monospaced bold</code></strong> text represents literal keywords and punctuation that
+must appear exactly as shown. Example: <strong><code>if</code></strong>, <strong><code>(</code></strong>, <strong><code>;</code></strong></p>
+</li>
+<li>
+<p><em>italic</em> text represents non-terminal symbols-placeholders for syntactic
+categories that are defined elsewhere. Example: <em>expression</em>, <em>statement</em>,
+<em>identifier</em></p>
+</li>
+</ul>
+<h3 id="conventions--repetition-and-optionality">Repetition and Optionality<a class="heading-anchor" href="#conventions--repetition-and-optionality" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>item</em>?</td>
+<td>Zero or one occurrence of <em>item</em> (optional)</td>
+</tr>
+<tr>
+<td><em>item</em>*</td>
+<td>Zero or more occurrences of <em>item</em></td>
+</tr>
+<tr>
+<td><em>item</em>+</td>
+<td>One or more occurrences of <em>item</em></td>
+</tr>
+<tr>
+<td><em>item</em><sub>list</sub></td>
+<td>A comma-separated list of one or more <em>item</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="conventions--grouping-and-alternation">Grouping and Alternation<a class="heading-anchor" href="#conventions--grouping-and-alternation" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>
+<p>Parentheses <strong>( )</strong> group elements together.</p>
+</li>
+<li>
+<p>A vertical bar <strong>|</strong> separates alternatives. Example:</p>
+<p><em>access-level</em> → <strong><code>private</code></strong> | <strong><code>public</code></strong></p>
+</li>
+</ul>
+<h3 id="conventions--syntax-description-format">Syntax Description Format<a class="heading-anchor" href="#conventions--syntax-description-format" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A complete syntax rule is written as:</p>
+<blockquote>
+<p><em>non-terminal</em> → <em>definition</em></p>
+</blockquote>
+<p>For example:</p>
+<blockquote>
+<p><em>if-statement</em> → <strong><code>if</code></strong> <strong><code>(</code></strong> <em>expression</em> <strong><code>)</code></strong> <em>statement</em> (
+<strong><code>else</code></strong> <em>statement</em> )?</p>
+</blockquote>
+<p>This reads: &quot;An <em>if-statement</em> consists of the keyword <code>if</code>, a left parenthesis,
+an <em>expression</em>, a right parenthesis, a <em>statement</em>, and optionally the keyword
+<code>else</code> followed by another <em>statement</em>.&quot;</p>
+<p>When a syntax rule is too long for a single line, continuation lines are
+indented:</p>
+<blockquote>
+<p><em>object-definition</em> → <strong><code>Object</code></strong> <em>arrow</em>? <em>identifier</em>? <em>string</em>?
+<em>parent-expression</em>? <em>body</em>? <strong><code>;</code></strong></p>
+</blockquote>
+<h3 id="conventions--syntax-diagrams-vs-prose">Syntax Diagrams vs. Prose<a class="heading-anchor" href="#conventions--syntax-diagrams-vs-prose" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Not every feature is described with formal syntax notation. In many cases,
+especially for commonly used constructs, the syntax is described in prose and
+illustrated with examples. Formal syntax descriptions are provided for the
+complete language grammar in the reference appendices and are used in the body
+of the guide when precision is important.</p>
+<h2 id="conventions--terminology">Terminology<a class="heading-anchor" href="#conventions--terminology" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following terms have specific meanings in this guide:</p>
+<ul>
+<li><strong>Program</strong> or <strong>source file</strong>: The Inform 6 source code being compiled, which
+may consist of one or more <code>.inf</code> or <code>.h</code> files.</li>
+<li><strong>Story file</strong>: The compiled binary output produced by the Inform 6 compiler,
+in either Z-machine (<code>.z5</code>, <code>.z8</code>, etc.) or Glulx (<code>.ulx</code>) format.</li>
+<li><strong>Interpreter</strong> or <strong>terp</strong>: A program that executes a compiled story file.</li>
+<li><strong>VM</strong>: Virtual machine-either the Z-machine or Glulx.</li>
+<li><strong>Object</strong>: An Inform 6 object, as defined by an <code>Object</code> or <code>Class</code>
+declaration. Not to be confused with the general programming concept of an
+object in object-oriented programming, though Inform 6 objects do support
+inheritance, properties, and message passing.</li>
+<li><strong>Routine</strong>: A callable unit of code in Inform 6, defined with the
+<code>[ RoutineName; ... ];</code> syntax. Routines are called &quot;functions&quot; in most other
+programming languages.</li>
+<li><strong>Entry point</strong>: A routine that the library calls at a defined point during
+execution, allowing the author to customize behavior. Examples include
+<code>Initialise</code>, <code>GamePreRoutine</code>, and <code>DeathMessage</code>.</li>
+<li><strong>Directive</strong>: A top-level compiler instruction such as <code>Object</code>, <code>Class</code>,
+<code>Global</code>, <code>Constant</code>, <code>Include</code>, or <code>Ifdef</code>. Directives are processed at
+compile time.</li>
+<li><strong>Statement</strong>: An executable instruction within a routine, such as an
+assignment, a <code>print</code> statement, a conditional, or a loop.</li>
+<li><strong>Action</strong>: A unit of game-world activity triggered by player input and
+processed by the library's action-handling framework. Examples: <code>##Take</code>,
+<code>##Go</code>, <code>##Examine</code>.</li>
+</ul>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="preface.html"><span class="pn-dir">Previous</span><span class="pn-title">Preface</span></a><a class="pn pn-next" href="ch01.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 1: Lexical Structure</span></a></nav>
+</main>
+</div>
+</body>
+</html>
