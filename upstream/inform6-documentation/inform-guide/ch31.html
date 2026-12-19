@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch31">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 31: Internationalization and Localization - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html" class="active" aria-current="page">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-31">Chapter 31: Internationalization and Localization</h1>
+<p>The library separates language-dependent text and grammar from the core parser
+and world model. All English-specific behavior is isolated in a single file,
+<code>english.h</code>, which defines arrays, constants, and functions that the parser and
+verb library call through a well-defined interface. To translate a game into
+another language, one replaces <code>english.h</code> with a new language definition file
+that implements the same interface. This chapter documents that interface in
+full, covers the character-set directives available on each virtual machine, and
+describes the narrative voice and tense system introduced in library 6.12.</p>
+<h2 id="sec-31-1">31.1 The english.h Language Definition File<a class="heading-anchor" href="#sec-31-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The file <code>english.h</code> (1583 lines in library 6.12.8) is automatically included by
+<code>parser.h</code> and provides every piece of English-specific behavior that the
+library requires. It is organized into several parts: pronoun and descriptor
+tables, printing routines, text constants, pronoun helper functions, narrative
+voice conjugation helpers, and the main library message handler. This section
+provides a complete inventory.</p>
+<h3 id="sec-31-1-1">31.1.1 Pronoun and Descriptor Arrays<a class="heading-anchor" href="#sec-31-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>LanguagePronouns</code> table array (line 125) maps English pronouns to
+Gender/Number/Animacy (GNA) bit patterns. Each entry consists of a dictionary
+word, a 12-bit GNA pattern, and the object the pronoun is initially connected to
+(<code>NULL</code> means unset):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> LanguagePronouns table
+
+  <span class="tok-comment">! word        possible GNAs                   connected</span>
+  <span class="tok-comment">!             to follow:                      to:</span>
+  <span class="tok-comment">!             a     i</span>
+  <span class="tok-comment">!             s  p  s  p</span>
+  <span class="tok-comment">!             mfnmfnmfnmfn</span>
+
+    <span class="tok-dict">'it'</span>      <span class="tok-num">$$001000111000</span>                    NULL
+    <span class="tok-dict">'him'</span>     <span class="tok-num">$$100000100000</span>                    NULL
+    <span class="tok-dict">'her'</span>     <span class="tok-num">$$010000010000</span>                    NULL
+    <span class="tok-dict">'them'</span>    <span class="tok-num">$$000111000111</span>                    NULL;
+</code></pre>
+<p>The 12-bit GNA pattern encodes which combinations of gender, number, and animacy
+each pronoun can refer to. Reading left to right, the bits correspond to:
+animate singular (male, female, neuter), animate plural (male, female, neuter),
+inanimate singular (male, female, neuter), inanimate plural (male, female,
+neuter). For example, <code>'it'</code> has pattern <code>$$001000111000</code> - it can refer to
+animate singular neuter, inanimate singular (all genders), matching objects like
+a dog or a table.</p>
+<p>The <code>LanguageDescriptors</code> table array (line 138) maps words that can precede a
+noun - possessives, demonstratives, and articles - to GNA patterns, descriptor
+types, and connected objects:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> LanguageDescriptors table
+
+  <span class="tok-comment">! word        possible GNAs   descriptor      connected</span>
+  <span class="tok-comment">!             to follow:      type:           to:</span>
+  <span class="tok-comment">!             a     i</span>
+  <span class="tok-comment">!             s  p  s  p</span>
+  <span class="tok-comment">!             mfnmfnmfnmfn</span>
+
+    <span class="tok-dict">'my'</span>      <span class="tok-num">$$111111111111</span>    POSSESS_PK      <span class="tok-num">0</span>
+    <span class="tok-dict">'this'</span>    <span class="tok-num">$$111111111111</span>    POSSESS_PK      <span class="tok-num">0</span>
+    <span class="tok-dict">'these'</span>   <span class="tok-num">$$000111000111</span>    POSSESS_PK      <span class="tok-num">0</span>
+    <span class="tok-dict">'that'</span>    <span class="tok-num">$$111111111111</span>    POSSESS_PK      <span class="tok-num">1</span>
+    <span class="tok-dict">'those'</span>   <span class="tok-num">$$000111000111</span>    POSSESS_PK      <span class="tok-num">1</span>
+    <span class="tok-dict">'his'</span>     <span class="tok-num">$$111111111111</span>    POSSESS_PK      <span class="tok-dict">'him'</span>
+    <span class="tok-dict">'her'</span>     <span class="tok-num">$$111111111111</span>    POSSESS_PK      <span class="tok-dict">'her'</span>
+    <span class="tok-dict">'their'</span>   <span class="tok-num">$$111111111111</span>    POSSESS_PK      <span class="tok-dict">'them'</span>
+    <span class="tok-dict">'its'</span>     <span class="tok-num">$$111111111111</span>    POSSESS_PK      <span class="tok-dict">'it'</span>
+    <span class="tok-dict">'the'</span>     <span class="tok-num">$$111111111111</span>    DEFART_PK       NULL
+    <span class="tok-dict">'a//'</span>     <span class="tok-num">$$111000111000</span>    INDEFART_PK     NULL
+    <span class="tok-dict">'an'</span>      <span class="tok-num">$$111000111000</span>    INDEFART_PK     NULL
+    <span class="tok-dict">'some'</span>    <span class="tok-num">$$000111000111</span>    INDEFART_PK     NULL
+    <span class="tok-dict">'lit'</span>     <span class="tok-num">$$111111111111</span>    light           NULL
+    <span class="tok-dict">'lighted'</span> <span class="tok-num">$$111111111111</span>    light           NULL
+    <span class="tok-dict">'unlit'</span>   <span class="tok-num">$$111111111111</span>    (-light)        NULL;
+</code></pre>
+<p>The descriptor types <code>POSSESS_PK</code>, <code>DEFART_PK</code>, and <code>INDEFART_PK</code> are constants
+defined in the parser. The <code>light</code> and <code>(-light)</code> entries allow the parser to
+understand &quot;lit lamp&quot; and &quot;unlit torch&quot; as attribute tests.</p>
+<p>The <code>LanguageNumbers</code> table array (line 163) maps number words to their numeric
+values:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> LanguageNumbers table
+    <span class="tok-dict">'one'</span> <span class="tok-num">1</span> <span class="tok-dict">'two'</span> <span class="tok-num">2</span> <span class="tok-dict">'three'</span> <span class="tok-num">3</span> <span class="tok-dict">'four'</span> <span class="tok-num">4</span> <span class="tok-dict">'five'</span> <span class="tok-num">5</span>
+    <span class="tok-dict">'six'</span> <span class="tok-num">6</span> <span class="tok-dict">'seven'</span> <span class="tok-num">7</span> <span class="tok-dict">'eight'</span> <span class="tok-num">8</span> <span class="tok-dict">'nine'</span> <span class="tok-num">9</span> <span class="tok-dict">'ten'</span> <span class="tok-num">10</span>
+    <span class="tok-dict">'eleven'</span> <span class="tok-num">11</span> <span class="tok-dict">'twelve'</span> <span class="tok-num">12</span> <span class="tok-dict">'thirteen'</span> <span class="tok-num">13</span> <span class="tok-dict">'fourteen'</span> <span class="tok-num">14</span> <span class="tok-dict">'fifteen'</span> <span class="tok-num">15</span>
+    <span class="tok-dict">'sixteen'</span> <span class="tok-num">16</span> <span class="tok-dict">'seventeen'</span> <span class="tok-num">17</span> <span class="tok-dict">'eighteen'</span> <span class="tok-num">18</span> <span class="tok-dict">'nineteen'</span> <span class="tok-num">19</span> <span class="tok-dict">'twenty'</span> <span class="tok-num">20</span>;
+</code></pre>
+<p>The parser uses this table when it encounters a word that might be a number in
+the player's input, converting it to the corresponding integer.</p>
+<h3 id="sec-31-1-2">31.1.2 Gender, Contraction, and Article Constants<a class="heading-anchor" href="#sec-31-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Three constants (lines 180-183) define fundamental gender and article properties
+of the language:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> LanguageAnimateGender   = male;
+<span class="tok-directive">Constant</span> LanguageInanimateGender = neuter;
+
+<span class="tok-directive">Constant</span> LanguageContractionForms = <span class="tok-num">2</span>;     <span class="tok-comment">! English has two:</span>
+                                           <span class="tok-comment">! 0 = starting with a consonant</span>
+                                           <span class="tok-comment">! 1 = starting with a vowel</span>
+</code></pre>
+<p><code>LanguageAnimateGender</code> tells the library what gender to assume for animate
+objects that lack explicit <code>male</code> or <code>female</code> attributes. In English, this
+defaults to <code>male</code> (historically, the library defaults to &quot;he&quot; for unspecified
+animate objects). <code>LanguageInanimateGender</code> defaults to <code>neuter</code>.</p>
+<p><code>LanguageContractionForms</code> specifies how many variant forms of articles exist.
+English has two: one for words beginning with a consonant (&quot;a dog&quot;) and one for
+words beginning with a vowel (&quot;an egg&quot;). Languages without contraction (e.g.,
+those with a single indefinite article form) set this to 1.</p>
+<h3 id="sec-31-1-3">31.1.3 Contraction and Article Functions<a class="heading-anchor" href="#sec-31-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>LanguageContraction</code> function (line 187) determines which contraction form
+applies to a given text:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LanguageContraction text;
+    <span class="tok-keyword">if</span> (text-&gt;<span class="tok-num">0</span> == <span class="tok-dict">'a'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'e'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'i'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'o'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'u'</span>
+                <span class="tok-keyword">or</span> <span class="tok-dict">'A'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'E'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'I'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'O'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'U'</span>) <span class="tok-keyword">return</span> <span class="tok-num">1</span>;
+    <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+];
+</code></pre>
+<p>It examines the first character of the object's short name. Returning 0 selects
+the consonant column of the article table; returning 1 selects the vowel column.</p>
+<p>The <code>LanguageArticles</code> array (line 193) is a two-dimensional word array indexed
+by article row and contraction form. Each row contains six entries - capitalized
+definite, lowercase definite, and indefinite, for each contraction form:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> LanguageArticles --&gt;
+
+ <span class="tok-comment">!   Contraction form 0:     Contraction form 1:</span>
+ <span class="tok-comment">!   Cdef   Def    Indef     Cdef   Def    Indef</span>
+
+     <span class="tok-str">"The "</span> <span class="tok-str">"the "</span> <span class="tok-str">"a "</span>      <span class="tok-str">"The "</span> <span class="tok-str">"the "</span> <span class="tok-str">"an "</span>          <span class="tok-comment">! Articles 0</span>
+     <span class="tok-str">"The "</span> <span class="tok-str">"the "</span> <span class="tok-str">"some "</span>   <span class="tok-str">"The "</span> <span class="tok-str">"the "</span> <span class="tok-str">"some "</span>;       <span class="tok-comment">! Articles 1</span>
+</code></pre>
+<p>Row 0 is used for singular objects (&quot;a&quot;/&quot;an&quot;), and row 1 for plural objects
+(&quot;some&quot;). The <code>LanguageGNAsToArticles</code> array (line 205) maps each of the 12 GNA
+values to an article row:</p>
+<pre data-lang="inform6"><code class="language-inform6">                   <span class="tok-comment">!             a           i</span>
+                   <span class="tok-comment">!             s     p     s     p</span>
+                   <span class="tok-comment">!             m f n m f n m f n m f n</span>
+
+<span class="tok-directive">Array</span> LanguageGNAsToArticles --&gt; <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">1</span> <span class="tok-num">1</span> <span class="tok-num">1</span> <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-num">1</span> <span class="tok-num">1</span> <span class="tok-num">1</span>;
+</code></pre>
+<p>All singular GNA values (positions 0-2 and 6-8) map to row 0; all plural values
+(positions 3-5 and 9-11) map to row 1. The library computes the article to print
+by looking up an object's GNA, mapping it to an article row via
+<code>LanguageGNAsToArticles</code>, and then selecting the correct column based on the
+contraction form returned by <code>LanguageContraction</code>.</p>
+<h3 id="sec-31-1-4">31.1.4 Direction and Number Printing<a class="heading-anchor" href="#sec-31-1-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>LanguageDirection</code> function (line 207) prints the English name of a compass
+direction given a direction property:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LanguageDirection d;
+    <span class="tok-keyword">switch</span> (d) {
+      n_to:    <span class="tok-keyword">print</span> <span class="tok-str">"north"</span>;
+      s_to:    <span class="tok-keyword">print</span> <span class="tok-str">"south"</span>;
+      ...
+    }
+];
+</code></pre>
+<p>The <code>LanguageNumber</code> function (line 225) prints an integer as English words. It
+handles zero, negative numbers, thousands, hundreds, teens, and compound forms
+with hyphens:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LanguageNumber n f;
+    <span class="tok-keyword">if</span> (n == <span class="tok-num">0</span>)    { <span class="tok-keyword">print</span> <span class="tok-str">"zero"</span>; <span class="tok-keyword">rfalse</span>; }
+    <span class="tok-keyword">if</span> (n &lt; <span class="tok-num">0</span>)     { <span class="tok-keyword">print</span> <span class="tok-str">"minus "</span>; n = -n; }
+    <span class="tok-keyword">if</span> (n &gt;= <span class="tok-num">1000</span>) { <span class="tok-keyword">print</span> (LanguageNumber) n/<span class="tok-num">1000</span>, <span class="tok-str">" thousand"</span>;
+                     n = n%<span class="tok-num">1000</span>; f = <span class="tok-num">1</span>; }
+    <span class="tok-keyword">if</span> (n &gt;= <span class="tok-num">100</span>)  {
+        <span class="tok-keyword">if</span> (f == <span class="tok-num">1</span>) <span class="tok-keyword">print</span> <span class="tok-str">", "</span>;
+        <span class="tok-keyword">print</span> (LanguageNumber) n/<span class="tok-num">100</span>, <span class="tok-str">" hundred"</span>; n = n%<span class="tok-num">100</span>; f = <span class="tok-num">1</span>;
+    }
+    <span class="tok-keyword">if</span> (n == <span class="tok-num">0</span>) <span class="tok-keyword">rfalse</span>;
+    <span class="tok-meta">#Ifdef</span> DIALECT_US;
+    <span class="tok-keyword">if</span> (f == <span class="tok-num">1</span>) <span class="tok-keyword">print</span> <span class="tok-str">" "</span>;
+    <span class="tok-meta">#Ifnot</span>;
+    <span class="tok-keyword">if</span> (f == <span class="tok-num">1</span>) <span class="tok-keyword">print</span> <span class="tok-str">" and "</span>;
+    <span class="tok-meta">#Endif</span>;
+    <span class="tok-keyword">switch</span> (n) {
+      <span class="tok-num">1</span>:    <span class="tok-keyword">print</span> <span class="tok-str">"one"</span>;
+      ...
+      <span class="tok-num">20</span> <span class="tok-keyword">to</span> <span class="tok-num">99</span>: <span class="tok-keyword">switch</span> (n/<span class="tok-num">10</span>) {
+        <span class="tok-num">2</span>:  <span class="tok-keyword">print</span> <span class="tok-str">"twenty"</span>;
+        ...
+        }
+        <span class="tok-keyword">if</span> (n%<span class="tok-num">10</span> ~= <span class="tok-num">0</span>) <span class="tok-keyword">print</span> <span class="tok-str">"-"</span>, (LanguageNumber) n%<span class="tok-num">10</span>;
+    }
+];
+</code></pre>
+<p>Note the <code>DIALECT_US</code> conditional: British English uses &quot;and&quot; between hundreds
+and tens (&quot;one hundred and twelve&quot;), while American English omits it (&quot;one
+hundred twelve&quot;). Define <code>Constant DIALECT_US;</code> before including the library to
+select American conventions.</p>
+<h3 id="sec-31-1-5">31.1.5 Time of Day<a class="heading-anchor" href="#sec-31-1-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>LanguageTimeOfDay</code> function (line 273) prints a time value in 12-hour AM/PM
+format:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LanguageTimeOfDay hours mins i;
+    i = hours%<span class="tok-num">12</span>;
+    <span class="tok-keyword">if</span> (i == <span class="tok-num">0</span>) i = <span class="tok-num">12</span>;
+    <span class="tok-keyword">if</span> (i &lt; <span class="tok-num">10</span>) <span class="tok-keyword">print</span> <span class="tok-str">" "</span>;
+    <span class="tok-keyword">print</span> i, <span class="tok-str">":"</span>, mins/<span class="tok-num">10</span>, mins%<span class="tok-num">10</span>;
+    <span class="tok-keyword">if</span> ((hours/<span class="tok-num">12</span>) &gt; <span class="tok-num">0</span>) <span class="tok-keyword">print</span> <span class="tok-str">" pm"</span>; <span class="tok-keyword">else</span> <span class="tok-keyword">print</span> <span class="tok-str">" am"</span>;
+];
+</code></pre>
+<p>The status line printing code calls this function when the game uses
+<code>Statusline time;</code>.</p>
+<h3 id="sec-31-1-6">31.1.6 Verb Printing and Debugging<a class="heading-anchor" href="#sec-31-1-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>LanguageVerb</code> function (line 281) maps abbreviated verb dictionary words to
+their full English names for use in parser messages:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LanguageVerb i;
+    <span class="tok-keyword">switch</span> (i) {
+      <span class="tok-dict">'i//'</span>,<span class="tok-dict">'inv'</span>,<span class="tok-dict">'inventory'</span>:
+               <span class="tok-keyword">print</span> <span class="tok-str">"take inventory"</span>;
+      <span class="tok-dict">'l//'</span>:   <span class="tok-keyword">print</span> <span class="tok-str">"look"</span>;
+      <span class="tok-dict">'x//'</span>:   <span class="tok-keyword">print</span> <span class="tok-str">"examine"</span>;
+      <span class="tok-dict">'z//'</span>:   <span class="tok-keyword">print</span> <span class="tok-str">"wait"</span>;
+      <span class="tok-dict">'n//'</span>:   <span class="tok-keyword">print</span> <span class="tok-str">"north"</span>;
+      <span class="tok-dict">'s//'</span>:   <span class="tok-keyword">print</span> <span class="tok-str">"south"</span>;
+      <span class="tok-dict">'e//'</span>:   <span class="tok-keyword">print</span> <span class="tok-str">"east"</span>;
+      <span class="tok-dict">'w//'</span>:   <span class="tok-keyword">print</span> <span class="tok-str">"west"</span>;
+      <span class="tok-dict">'ne//'</span>:  <span class="tok-keyword">print</span> <span class="tok-str">"northeast"</span>;
+      <span class="tok-dict">'nw//'</span>:  <span class="tok-keyword">print</span> <span class="tok-str">"northwest"</span>;
+      <span class="tok-dict">'se//'</span>:  <span class="tok-keyword">print</span> <span class="tok-str">"southeast"</span>;
+      <span class="tok-dict">'sw//'</span>:  <span class="tok-keyword">print</span> <span class="tok-str">"southwest"</span>;
+      default: <span class="tok-keyword">rfalse</span>;
+    }
+    <span class="tok-keyword">rtrue</span>;
+];
+</code></pre>
+<p>The <code>LanguageVerbIsDebugging</code> function (line 308) identifies debugging verbs so
+the parser can give them full scope. It is wrapped in <code>#Ifdef DEBUG</code> so it only
+exists in debug builds:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> DEBUG;
+[ LanguageVerbIsDebugging w;
+    <span class="tok-keyword">if</span> (w == <span class="tok-dict">'purloin'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'tree'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'abstract'</span>
+                       <span class="tok-keyword">or</span> <span class="tok-dict">'gonear'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'scope'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'showobj'</span>)
+        <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>Two additional functions in <code>english.h</code> assist the parser with verb handling:</p>
+<ul>
+<li><code>LanguageVerbLikesAdverb(w)</code> (line 324): Returns true if the verb word <code>w</code> is
+intransitive and takes a direction adverb rather than a noun object (e.g., &quot;go
+north&quot; rather than &quot;take lamp&quot;).</li>
+<li><code>LanguageVerbMayBeName(w)</code> (line 339): Returns true if the verb word <code>w</code> could
+also be an object name (e.g., &quot;long&quot; in &quot;long sword&quot; vs. &quot;long&quot; as a <code>VERBOSE</code>
+synonym).</li>
+</ul>
+<h3 id="sec-31-1-7">31.1.7 Text Constants<a class="heading-anchor" href="#sec-31-1-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Lines 346-407 define string constants used throughout the library for user
+interface text. These are separated into several groups:</p>
+<p><strong>Menu navigation keys</strong> (lines 346-357):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> NKEY__TX       = <span class="tok-str">"N = next subject"</span>;
+<span class="tok-directive">Constant</span> PKEY__TX       = <span class="tok-str">"P = previous"</span>;
+<span class="tok-directive">Constant</span> QKEY1__TX      = <span class="tok-str">"  Q = resume game"</span>;
+<span class="tok-directive">Constant</span> QKEY2__TX      = <span class="tok-str">"Q = previous menu"</span>;
+<span class="tok-directive">Constant</span> RKEY__TX       = <span class="tok-str">"RETURN = read subject"</span>;
+
+<span class="tok-directive">Constant</span> NKEY1__KY      = <span class="tok-dict">'N'</span>;
+<span class="tok-directive">Constant</span> NKEY2__KY      = <span class="tok-dict">'n'</span>;
+...
+</code></pre>
+<p><strong>Status line labels</strong> (lines 359-364):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> SCORE__TX      = <span class="tok-str">"Score: "</span>;
+<span class="tok-directive">Constant</span> MOVES__TX      = <span class="tok-str">"Moves: "</span>;
+<span class="tok-directive">Constant</span> TIME__TX       = <span class="tok-str">"Time: "</span>;
+<span class="tok-directive">Constant</span> SCORE_S__TX    = <span class="tok-str">"S: "</span>;    <span class="tok-comment">! Short forms for narrow displays</span>
+<span class="tok-directive">Constant</span> MOVES_S__TX    = <span class="tok-str">"M: "</span>;
+<span class="tok-directive">Constant</span> TIME_S__TX     = <span class="tok-str">"T: "</span>;
+</code></pre>
+<p><strong>Core prose fragments</strong> (lines 365-391):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> CANTGO__TX     = <span class="tok-str">"You can't go that way."</span>;
+<span class="tok-directive">Constant</span> FORMER__TX     = <span class="tok-str">"your former self"</span>;
+<span class="tok-directive">Constant</span> MYFORMER__TX   = <span class="tok-str">"my former self"</span>;
+<span class="tok-directive">Constant</span> YOURSELF__TX   = <span class="tok-str">"yourself"</span>;
+<span class="tok-directive">Constant</span> MYSELF__TX     = <span class="tok-str">"myself"</span>;
+<span class="tok-directive">Constant</span> YOU__TX        = <span class="tok-str">"You"</span>;
+<span class="tok-directive">Constant</span> DARKNESS__TX   = <span class="tok-str">"Darkness"</span>;
+<span class="tok-directive">Constant</span> THOSET__TX     = <span class="tok-str">"those things"</span>;
+<span class="tok-directive">Constant</span> THAT__TX       = <span class="tok-str">"that"</span>;
+<span class="tok-directive">Constant</span> THE__TX        = <span class="tok-str">"the"</span>;
+<span class="tok-directive">Constant</span> OR__TX         = <span class="tok-str">" or "</span>;
+<span class="tok-directive">Constant</span> NOTHING__TX    = <span class="tok-str">"nothing"</span>;
+<span class="tok-directive">Constant</span> IS__TX         = <span class="tok-str">" is"</span>;
+<span class="tok-directive">Constant</span> ARE__TX        = <span class="tok-str">" are"</span>;
+<span class="tok-directive">Constant</span> WAS__TX        = <span class="tok-str">" was"</span>;
+<span class="tok-directive">Constant</span> WERE__TX       = <span class="tok-str">" were"</span>;
+<span class="tok-directive">Constant</span> AND__TX        = <span class="tok-str">" and "</span>;
+<span class="tok-directive">Constant</span> WHOM__TX       = <span class="tok-str">"whom "</span>;
+<span class="tok-directive">Constant</span> WHICH__TX      = <span class="tok-str">"which "</span>;
+</code></pre>
+<p><strong>Version and error reporting</strong> (lines 397-407):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> LIBERROR__TX   = <span class="tok-str">"Library error "</span>;
+<span class="tok-directive">Constant</span> TERP__TX       = <span class="tok-str">"Interpreter "</span>;
+<span class="tok-directive">Constant</span> VER__TX        = <span class="tok-str">"Version "</span>;
+<span class="tok-directive">Constant</span> RELEASE__TX    = <span class="tok-str">"Release "</span>;
+</code></pre>
+<p>A language definition file must define all of these constants with appropriate
+translations, as the library references them by name.</p>
+<h3 id="sec-31-1-8">31.1.8 The LanguageLM Function<a class="heading-anchor" href="#sec-31-1-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>LanguageLM</code> function (line 797) is the largest component of <code>english.h</code>. It
+handles all library messages - the text printed in response to player actions
+and parser errors. It receives three arguments:</p>
+<ul>
+<li><code>n</code> - the message number, typically a <code>switch</code> label corresponding to an
+action name and sub-message index</li>
+<li><code>x1</code> - the primary object involved (e.g., the noun)</li>
+<li><code>x2</code> - the secondary object (e.g., the second noun), or other context</li>
+</ul>
+<p>The function is structured as a large <code>switch</code> on action names, with nested
+<code>switch</code> statements on <code>n</code> for actions that produce multiple messages:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LanguageLM n x1 x2;
+  Answer,Ask:
+            <span class="tok-keyword">print</span> <span class="tok-str">"There "</span>;
+            Tense(<span class="tok-str">"is"</span>, <span class="tok-str">"was"</span>);
+            <span class="tok-str">" no reply."</span>;
+  Attack:   <span class="tok-keyword">print</span> <span class="tok-str">"Violence "</span>;
+            Tense(<span class="tok-str">"isn't"</span>, <span class="tok-str">"wasn't"</span>);
+            <span class="tok-str">" the answer to this one."</span>;
+  ...
+  Close: <span class="tok-keyword">switch</span> (n) {
+        <span class="tok-num">1</span>:  CSubjectIs(x1,<span class="tok-literal">true</span>);
+            <span class="tok-keyword">print</span> <span class="tok-str">" not something "</span>, (theActor) actor;
+            Tense(<span class="tok-str">" can close"</span>, <span class="tok-str">" could have closed"</span>);
+            <span class="tok-str">"."</span>;
+        <span class="tok-num">2</span>:  CSubjectIs(x1,<span class="tok-literal">true</span>); <span class="tok-str">" already closed."</span>;
+        <span class="tok-num">3</span>:  CSubjectVerb(actor,<span class="tok-literal">false</span>,<span class="tok-literal">false</span>,<span class="tok-str">"close"</span>,<span class="tok-num">0</span>,<span class="tok-str">"closes"</span>,<span class="tok-str">"closed"</span>);
+            <span class="tok-str">" "</span>, (the) x1, <span class="tok-str">"."</span>;
+    }
+  ...
+];
+</code></pre>
+<p><code>LanguageLM</code> handles over 70 action types with approximately 200 individual
+messages. It makes extensive use of the conjugation helper functions described
+in <a href="#sec-31-5" class="xref">§31.5</a> to support narrative voice and tense variations. Every message uses
+<code>Tense()</code>, <code>CSubjectVerb()</code>, and related helpers rather than hard-coded strings,
+allowing all messages to adapt to first-person, second-person, or third-person
+narration in either present or past tense.</p>
+<p>The library calls <code>LanguageLM</code> through the <code>L__M</code> wrapper function (see <a href="ch30.html#sec-30" class="xref">§30</a>),
+which first checks for a <code>LibraryMessages</code> object that the game can use to
+intercept and replace individual messages.</p>
+<h2 id="sec-31-2">31.2 Writing a New Language Definition File<a class="heading-anchor" href="#sec-31-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>To translate the standard library into a new natural language, one creates a
+replacement for <code>english.h</code> that implements the same interface. The parser
+(<code>parser.h</code>) and verb library (<code>verblib.h</code>) call Language* functions and
+reference Language* arrays and constants by name. This section documents the
+complete interface contract.</p>
+<h3 id="sec-31-2-1">31.2.1 Required Arrays<a class="heading-anchor" href="#sec-31-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A language definition file must define the following arrays:</p>
+<p><strong><code>LanguagePronouns</code></strong> - A <code>table</code> array where each entry consists of a
+dictionary word, a 12-bit GNA pattern, and a connected-object value. The parser
+uses this to resolve pronouns in player input.</p>
+<p><strong><code>LanguageDescriptors</code></strong> - A <code>table</code> array where each entry consists of a
+dictionary word, a 12-bit GNA pattern, a descriptor type constant (<code>POSSESS_PK</code>,
+<code>DEFART_PK</code>, or <code>INDEFART_PK</code>), and a connected-object value. The parser uses
+this to handle articles, possessives, and other pre-noun descriptors.</p>
+<p><strong><code>LanguageNumbers</code></strong> - A <code>table</code> array of alternating dictionary words and
+integer values. The parser uses this to convert number words in the player's
+input to numeric values.</p>
+<p><strong><code>LanguageArticles</code></strong> - A <code>--&gt;</code> (word) array containing article strings. The
+array has dimensions
+<code>(number of article rows) × (LanguageContractionForms × 3)</code>. Each group of three
+strings per contraction form contains the capitalized definite article,
+lowercase definite article, and indefinite article.</p>
+<p><strong><code>LanguageGNAsToArticles</code></strong> - A <code>--&gt;</code> (word) array of 12 entries, one per GNA
+value, mapping each GNA to an article row index in <code>LanguageArticles</code>.</p>
+<h3 id="sec-31-2-2">31.2.2 Required Constants<a class="heading-anchor" href="#sec-31-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>LanguageAnimateGender</code></strong> - The default attribute to assume for animate
+objects without explicit gender attributes. Must be <code>male</code>, <code>female</code>, or
+<code>neuter</code>.</p>
+<p><strong><code>LanguageInanimateGender</code></strong> - The default attribute to assume for inanimate
+objects. Typically <code>neuter</code>.</p>
+<p><strong><code>LanguageContractionForms</code></strong> - An integer specifying how many contraction
+forms the language uses. English uses 2 (consonant vs. vowel). A language with
+no article contraction uses 1. A language with three forms (e.g., based on the
+following consonant type) uses 3.</p>
+<h3 id="sec-31-2-3">31.2.3 Required Functions<a class="heading-anchor" href="#sec-31-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following functions are called unconditionally by the library and must be
+defined:</p>
+<p><strong><code>LanguageContraction(text)</code></strong> - Receives the printed text of an object's short
+name (as a byte array). Returns an integer from 0 to
+<code>LanguageContractionForms - 1</code> identifying which contraction form to use. The
+library uses this return value to select the correct column in
+<code>LanguageArticles</code>.</p>
+<p><strong><code>LanguageDirection(d)</code></strong> - Receives a direction property value (e.g., <code>n_to</code>,
+<code>s_to</code>) and prints the corresponding direction name in the target language.</p>
+<p><strong><code>LanguageNumber(n)</code></strong> - Receives an integer and prints it as words in the
+target language. Called by the library when printing numbers in prose (e.g.,
+&quot;There are three coins here&quot;).</p>
+<p><strong><code>LanguageTimeOfDay(hours, mins)</code></strong> - Receives hours (0-23) and minutes (0-59)
+and prints a formatted time string. Called by the status line code when the game
+uses <code>Statusline time;</code>.</p>
+<p><strong><code>LanguageVerb(i)</code></strong> - Receives a dictionary word and prints its full-form verb
+name. Returns true if the word was recognized, false otherwise. Used in parser
+messages like &quot;I only understood you as far as wanting to [verb]&quot;.</p>
+<p><strong><code>LanguageVerbIsDebugging(w)</code></strong> - Receives a dictionary word and returns true
+if it is a debugging verb that needs all objects in scope. This is the one
+exception to the &quot;called unconditionally&quot; rule above: the library calls it only
+from <code>SearchScope</code> inside <code>#Ifdef DEBUG</code> (parser.h), so it is required only in
+<code>DEBUG</code> builds. Wrap the definition in <code>#Ifdef DEBUG; ... #Endif;</code> accordingly.</p>
+<p><strong><code>LanguageLM(n, x1, x2)</code></strong> - The main library message handler. Must handle all
+action messages and parser error messages. This is the largest and most complex
+function in the language definition file.</p>
+<h3 id="sec-31-2-4">31.2.4 Optional Functions<a class="heading-anchor" href="#sec-31-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following functions are checked with <code>#Ifdef</code> before being called. If they
+are absent, the library uses default behavior:</p>
+<p><strong><code>LanguageInitialise</code></strong> - Called once at game startup during <code>Initialise()</code>.
+Use it to set up language-specific global state.</p>
+<p><strong><code>LanguageToInformese</code></strong> - Called during input tokenization to preprocess the
+raw input buffer before the parser analyses it. Useful for normalizing accented
+characters, expanding contractions, or handling language-specific input
+transformations. The <code>english.h</code> file defines this as an empty function.</p>
+<p><strong><code>LanguageIsVerb(buffer, parse, wordnum)</code></strong> - Called during verb
+identification. If defined, it gives the language file a chance to identify a
+word as a verb before the standard grammar tables are checked. It receives the
+input buffer, the parse table, and the word number being examined.</p>
+<p><strong><code>LanguageRefers(obj, wordnum)</code></strong> - Called during pronoun reference resolution.
+The second argument is a word number (an index into the parse buffer), not the
+word itself. If defined, allows the language file to provide custom logic for
+determining whether a given word can refer to a given object.</p>
+<p><strong><code>LanguageCommand(v)</code></strong> - Called when printing a command back to the player. If
+defined, lets the language file customize how commands are displayed.</p>
+<p><strong><code>LanguagePrintShortName(obj)</code></strong> - Called when printing an object's short name.
+If defined, allows the language file to override the default short-name
+printing. Return true to suppress the default print, false to let it proceed.</p>
+<p><strong><code>LanguageBanner</code></strong> - Called during the game banner display. If defined,
+replaces the default banner printing.</p>
+<p><strong><code>LanguageVersion</code></strong> - A string constant, not a routine. If defined, the
+library prints it (via <code>print (string) LanguageVersion</code>) as additional version
+information about the language definition file during the <code>VERSION</code> verb output.</p>
+<p><strong><code>LanguageVersionSub</code></strong> - Called during the <code>VERSION</code> verb handler. If defined,
+replaces the entire version display.</p>
+<p><strong><code>LanguageError</code></strong> - Called on library errors. If defined, allows the language
+file to provide custom error formatting.</p>
+<h3 id="sec-31-2-5">31.2.5 The GNA System<a class="heading-anchor" href="#sec-31-2-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The Gender/Number/Animacy (GNA) system encodes grammatical properties of objects
+and words using a 12-bit pattern. The 12 positions correspond to:</p>
+<table>
+<thead>
+<tr>
+<th>GNA</th>
+<th>Animacy</th>
+<th>Number</th>
+<th>Gender</th>
+<th>Index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Animate</td>
+<td>Singular</td>
+<td>Male</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Animate</td>
+<td>Singular</td>
+<td>Female</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Animate</td>
+<td>Singular</td>
+<td>Neuter</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Animate</td>
+<td>Plural</td>
+<td>Male</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Animate</td>
+<td>Plural</td>
+<td>Female</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Animate</td>
+<td>Plural</td>
+<td>Neuter</td>
+<td>5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Inanimate</td>
+<td>Singular</td>
+<td>Male</td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Inanimate</td>
+<td>Singular</td>
+<td>Female</td>
+<td>7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Inanimate</td>
+<td>Singular</td>
+<td>Neuter</td>
+<td>8</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Inanimate</td>
+<td>Plural</td>
+<td>Male</td>
+<td>9</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Inanimate</td>
+<td>Plural</td>
+<td>Female</td>
+<td>10</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Inanimate</td>
+<td>Plural</td>
+<td>Neuter</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p>A GNA pattern like <code>$$001000111000</code> has bit 2 (animate singular neuter), bits
+6-8 (inanimate singular all genders) set. This matches the pronoun &quot;it&quot;, which
+can refer to a neuter animate creature or any singular inanimate object.</p>
+<p>The parser computes an object's GNA from its attributes: <code>animate</code> sets the
+animate flag; <code>male</code>, <code>female</code>, and <code>neuter</code> set gender; <code>pluralname</code> sets
+plural. It then compares the object's GNA against the pronoun or descriptor
+pattern to determine compatibility.</p>
+<h3 id="sec-31-2-6">31.2.6 The Article/Contraction System<a class="heading-anchor" href="#sec-31-2-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The article selection mechanism works as follows:</p>
+<ol>
+<li>The library determines the object's GNA value (0-11).</li>
+<li>It looks up <code>LanguageGNAsToArticles--&gt;gna</code> to get the article row.</li>
+<li>It calls <code>LanguageContraction(obj.short_name_text)</code> to get a contraction form
+(0 to <code>LanguageContractionForms - 1</code>).</li>
+<li>It computes the index into <code>LanguageArticles</code>:
+<code>row * LanguageContractionForms * 3 + contraction_form * 3 + column</code>, where
+column is 0 for capitalized definite, 1 for lowercase definite, or 2 for
+indefinite.</li>
+<li>It prints the string at that index.</li>
+</ol>
+<p>For a language with three genders and two numbers but no contraction (French,
+for example), one would set <code>LanguageContractionForms = 1</code> and provide article
+rows for each gender/number combination (le/la/les/un/une/ des), with
+<code>LanguageGNAsToArticles</code> mapping GNA values to the correct rows.</p>
+<h3 id="sec-31-2-7">31.2.7 Required Text Constants<a class="heading-anchor" href="#sec-31-2-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The language definition file must define all of the text constants listed in
+<a href="#sec-31-1-7" class="xref">§31.1.7</a>. The library references these constants by name throughout the parser
+and verb library code. The most critical ones are:</p>
+<ul>
+<li><code>YOU__TX</code>, <code>YOURSELF__TX</code>, <code>MYSELF__TX</code> - player reference text</li>
+<li><code>DARKNESS__TX</code> - the name shown in the status line in dark rooms</li>
+<li><code>CANTGO__TX</code> - the message printed for blocked exits</li>
+<li><code>IS__TX</code>, <code>ARE__TX</code>, <code>WAS__TX</code>, <code>WERE__TX</code> - verb forms</li>
+<li><code>THE__TX</code>, <code>THAT__TX</code>, <code>OR__TX</code>, <code>AND__TX</code> - articles and conjunctions</li>
+<li><code>SCORE__TX</code>, <code>MOVES__TX</code>, <code>TIME__TX</code> - status line labels</li>
+</ul>
+<h2 id="sec-31-3">31.3 Character Sets: The Zcharacter Directive<a class="heading-anchor" href="#sec-31-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>[Z-machine]</strong> The <code>Zcharacter</code> directive controls the character encoding
+tables used by the Z-machine. It is available only when compiling for the
+Z-machine; the compiler errors if you use it in Glulx mode.</p>
+<p>The Z-machine encodes text using three alphabets:</p>
+<ul>
+<li><strong>A0</strong> (lowercase): 26 letters, initially <code>a</code>-<code>z</code></li>
+<li><strong>A1</strong> (uppercase): 26 letters, initially <code>A</code>-<code>Z</code></li>
+<li><strong>A2</strong> (punctuation/special): the number of usable or replaceable positions
+depends on which form of <code>Zcharacter</code> is used. Indices 0 and 1 are never
+printable (the Z-machine reserves them for the ZSCII-escape signal and
+newline, respectively). In the <strong>full-replacement</strong> (three-string) form
+(<a href="#sec-31-3-1" class="xref">§31.3.1</a> Form 1), all of indices 3-25 are supplied by the author's string (23
+characters), and the compiler forces index 2 to the tilde <code>~</code>. In the
+<strong>per-character</strong> single-argument form (<a href="#sec-31-3-1" class="xref">§31.3.1</a> Form 2), the compiler scans
+from index 2 upward but skips indices 12, 13, and 19 (<code>.</code>, <code>,</code>, and <code>~</code>),
+leaving <strong>21 replaceable positions</strong> (<code>chars.c:221-242</code>). Initially, A2
+contains digits and common punctuation.</li>
+</ul>
+<p>Characters in A0 are the most compact (one Z-character each). Characters in A1
+or A2 require a shift character prefix (two Z-characters). Any character outside
+these alphabets must be encoded as a four-Z-character ZSCII escape sequence,
+which is expensive.</p>
+<h3 id="sec-31-3-1">31.3.1 Directive Forms<a class="heading-anchor" href="#sec-31-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Zcharacter</code> directive has four forms:</p>
+<p><strong>Form 1: Replace all three alphabets</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> <span class="tok-str">"abcdefghijklmnopqrstuvwxyz"</span>
+           <span class="tok-str">"ABCDEFGHIJKLMNOPQRSTUVWXYZ"</span>
+           <span class="tok-str">"0123456789.,!?_#'/-:()+"</span>;
+</code></pre>
+<p>Each string replaces one alphabet: A0 (26 characters), A1 (26 characters), A2
+(23 characters: the compiler fills indices 3-25 from this string and forces
+index 2 to <code>~</code>; indices 0 and 1 are not part of the printable alphabet - they
+are the Z-machine's ZSCII-escape and newline slots). The compiler replaces the
+entire alphabet array for each position.</p>
+<p><strong>Form 2: Add a single character to alphabet A2</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00E9}'</span>;
+</code></pre>
+<p>This attempts to place the given Unicode character into an unused position in
+alphabet A2. The compiler scans A2 positions left to right, skipping positions
+12, 13, and 19 (which correspond to <code>.</code>, <code>,</code>, and <code>~</code> - characters considered
+essential). It replaces the first position whose character hasn't been used in
+any compiled text. If no positions are available, the operation fails silently.</p>
+<p><strong>Form 3: Define or extend a custom ZSCII table</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> table
+    <span class="tok-num">$00E9</span>   <span class="tok-comment">! é (e-acute)</span>
+    <span class="tok-num">$00E8</span>   <span class="tok-comment">! è (e-grave)</span>
+    <span class="tok-num">$00EA</span>   <span class="tok-comment">! ê (e-circumflex)</span>
+    <span class="tok-num">$00EB</span>   <span class="tok-comment">! ë (e-diaeresis)</span>
+    ;
+</code></pre>
+<p>This replaces the default ZSCII extension table entirely. Each number is a
+Unicode code point to be mapped into the ZSCII range 155-251. The first entry
+(without the <code>+</code> flag) resets the high-water mark to 0, clearing any previous
+mappings. You can define up to 97 custom characters (ZSCII codes 155 through
+251).</p>
+<p>A leading <code>+</code> after <code>table</code> instead preserves the existing entries and appends
+to them:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> table + <span class="tok-num">$0100</span> <span class="tok-num">$0101</span> <span class="tok-num">$010C</span> <span class="tok-num">$010D</span>;
+</code></pre>
+<p>The <code>+</code> sign preserves existing entries and appends new ones. The <code>plus_flag</code> is
+passed to <code>new_zscii_character()</code>, which skips the <code>zscii_high_water_mark</code>
+reset.</p>
+<p><strong>Form 4: Set word-terminating characters</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Zcharacter</span> terminating <span class="tok-num">129</span> <span class="tok-num">130</span> <span class="tok-num">131</span>;
+</code></pre>
+<p>The <code>terminating</code> keyword takes a list of ZSCII code numbers (not strings or
+character constants). The compiler writes them into a dedicated
+terminating-characters table in the story file, separate from the dictionary.
+Unlike the other forms, it does not alter the character-encoding alphabets or
+the ZSCII extension table.</p>
+<h3 id="sec-31-3-2">31.3.2 Practical Example<a class="heading-anchor" href="#sec-31-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A game using French accented characters might include:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Add frequently-used accented characters to alphabet A2</span>
+<span class="tok-comment">! so they encode compactly (2 Z-characters instead of 4)</span>
+<span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00E9}'</span>;  <span class="tok-comment">! é</span>
+<span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00E8}'</span>;  <span class="tok-comment">! è</span>
+<span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00EA}'</span>;  <span class="tok-comment">! ê</span>
+<span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00E0}'</span>;  <span class="tok-comment">! à</span>
+<span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00E7}'</span>;  <span class="tok-comment">! ç</span>
+<span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00EE}'</span>;  <span class="tok-comment">! î</span>
+<span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00F4}'</span>;  <span class="tok-comment">! ô</span>
+<span class="tok-directive">Zcharacter</span> <span class="tok-dict">'@{00FB}'</span>;  <span class="tok-comment">! û</span>
+
+<span class="tok-comment">! Define ZSCII table for all accented characters needed</span>
+<span class="tok-directive">Zcharacter</span> table
+    <span class="tok-num">$00E9</span> <span class="tok-num">$00E8</span> <span class="tok-num">$00EA</span> <span class="tok-num">$00EB</span>   <span class="tok-comment">! é è ê ë</span>
+    <span class="tok-num">$00E0</span> <span class="tok-num">$00E2</span>               <span class="tok-comment">! à â</span>
+    <span class="tok-num">$00E7</span>                     <span class="tok-comment">! ç</span>
+    <span class="tok-num">$00EE</span> <span class="tok-num">$00EF</span>               <span class="tok-comment">! î ï</span>
+    <span class="tok-num">$00F4</span>                     <span class="tok-comment">! ô</span>
+    <span class="tok-num">$00F9</span> <span class="tok-num">$00FB</span>               <span class="tok-comment">! ù û</span>
+    ;
+</code></pre>
+<p>Characters placed in alphabet A2 via <code>Zcharacter 'x'</code> encode in two Z-characters
+instead of four, so frequently-used accented letters should be added to A2 when
+possible. Characters that only need to be representable (but not necessarily
+compact) should be in the ZSCII extension table.</p>
+<h3 id="sec-31-3-3">31.3.3 Limitations<a class="heading-anchor" href="#sec-31-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>The Z-machine can support at most 97 extra characters (ZSCII 155-251) beyond
+the base Latin-1 set.</li>
+<li>Unicode characters beyond U+FFFF cannot be placed in the ZSCII table.</li>
+<li>When using the <strong>per-character</strong> single-argument form (<code>Zcharacter 'x'</code>),
+alphabet A2 has 21 replaceable positions. Indices 0 and 1 are not printable
+slots (the Z-machine uses them for the ZSCII-escape signal and newline,
+respectively), and three positions (<code>.</code>, <code>,</code>, and <code>~</code> at indices 12, 13,
+and 19) are skipped as essential punctuation, leaving the remaining 21
+positions (digits 0-9 and miscellaneous punctuation) available for replacement
+(<code>chars.c:221-242</code>). When using the <strong>full-replacement</strong> three-string form, 23
+positions are provided by the author (indices 3-25), and the compiler forces
+index 2 to <code>~</code>.</li>
+<li>The <code>Zcharacter</code> directive is rejected with an error in Glulx mode.</li>
+</ul>
+<h2 id="sec-31-4">31.4 Unicode Support in Glulx<a class="heading-anchor" href="#sec-31-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>[Glulx]</strong> Glulx provides full Unicode support without the character-set
+limitations of the Z-machine. There is no need for <code>Zcharacter</code> directives or
+custom alphabet tables; any Unicode character can be used directly.</p>
+<h3 id="sec-31-4-1">31.4.1 Unicode in Strings<a class="heading-anchor" href="#sec-31-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>@{NNNN}</code> escape notation allows arbitrary Unicode code points in strings
+and character constants:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Unicode characters can be used directly in Glulx strings</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"Caf<span class="tok-esc">@{00E9}</span> <span class="tok-esc">@{2014}</span> a nice caf<span class="tok-esc">@{00E9}</span>.<span class="tok-esc">^</span>"</span>;
+<span class="tok-comment">! Prints: Café - a nice café.</span>
+
+<span class="tok-comment">! Em dash (U+2014) and curly quotes</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">@{201C}</span>Hello,<span class="tok-esc">@{201D}</span> she said.<span class="tok-esc">^</span>"</span>;
+<span class="tok-comment">! Prints: "Hello," she said.</span>
+</code></pre>
+<p>The <code>@{...}</code> syntax accepts 1 to 6 hexadecimal digits specifying a Unicode code
+point. The compiler converts these to the target encoding during compilation.</p>
+<h3 id="sec-31-4-2">31.4.2 Character Mapping<a class="heading-anchor" href="#sec-31-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler maintains a chain of character mappings between different encoding
+systems:</p>
+<ul>
+<li><strong>Source text</strong> is read as ISO 8859-1 by default, or as UTF-8 if the
+<code>character_set_unicode</code> flag is set (via the <code>-Cu</code> compiler switch).</li>
+<li><strong>ISO 8859-1 ↔ Unicode</strong>: The compiler maintains an internal mapping from ISO
+8859-1 byte values to Unicode code points.</li>
+<li><strong>Unicode ↔ ZSCII</strong>: Internal conversion functions map Unicode to ZSCII codes
+and vice versa. For Glulx, these are used during compilation, but the runtime
+operates directly on Unicode.</li>
+</ul>
+<p>The conversion functions:</p>
+<pre data-lang="c"><code class="language-c"><span class="tok-keyword">extern</span> <span class="tok-keyword">int</span> unicode_to_zscii(int32 u)
+{   <span class="tok-keyword">int</span> i;
+    <span class="tok-keyword">if</span> (u &lt; <span class="tok-num">0x7f</span>) <span class="tok-keyword">return</span> u;
+    <span class="tok-keyword">for</span> (i=<span class="tok-num">0</span>; i&lt;zscii_high_water_mark; i++)
+        <span class="tok-keyword">if</span> (zscii_to_unicode_grid[i] == u) <span class="tok-keyword">return</span> i+<span class="tok-num">155</span>;
+    <span class="tok-keyword">return</span> <span class="tok-num">5</span>;
+}
+
+<span class="tok-keyword">extern</span> int32 zscii_to_unicode(<span class="tok-keyword">int</span> z)
+{   <span class="tok-keyword">if</span> (z &lt; <span class="tok-num">0x80</span>) <span class="tok-keyword">return</span> z;
+    <span class="tok-keyword">if</span> ((z &gt;= <span class="tok-num">155</span>) &amp;&amp; (z &lt;= <span class="tok-num">251</span>))
+        <span class="tok-keyword">return</span> zscii_to_unicode_grid[z-<span class="tok-num">155</span>];
+    <span class="tok-keyword">return</span> <span class="tok-str">'?'</span>;
+}
+</code></pre>
+<h3 id="sec-31-4-3">31.4.3 Huffman Compression and Unicode<a class="heading-anchor" href="#sec-31-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Glulx uses Huffman compression for strings. The compiler tracks distinct Unicode
+characters beyond U+00FF. The compiler records the position in the Huffman
+entity table where Unicode character entries begin, allowing the decompression
+code to distinguish Unicode entries from ASCII entries and abbreviation
+references.</p>
+<p>When a Unicode character beyond the Latin-1 range appears in a string, the
+compiler:</p>
+<ol>
+<li>Records it in the Unicode character table.</li>
+<li>Assigns it a Huffman entity for compression.</li>
+<li>In the output file, encodes it as a multi-byte Huffman sequence.</li>
+</ol>
+<p>At runtime, the Glulx interpreter's string-decoding code handles these
+transparently, printing the correct Unicode character to the output stream.</p>
+<h3 id="sec-31-4-4">31.4.4 UTF-8 Source Files<a class="heading-anchor" href="#sec-31-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler's <code>-Cu</code> switch sets the <code>character_set_unicode</code> flag, enabling
+UTF-8 decoding of source files. When active, the compiler performs UTF-8
+multi-byte decoding when it encounters high-bit characters (bytes with bit 7
+set). This allows source files to contain accented characters and non-Latin
+scripts directly, without <code>@{...}</code> escapes:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! With -Cu, UTF-8 source files can contain characters directly</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"Hélas, c'est la vie.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h3 id="sec-31-4-5">31.4.5 Glulx Unicode Output and Detection<a class="heading-anchor" href="#sec-31-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Glulx supports Unicode output through a dedicated opcode, while interpreters
+advertise Unicode support through a Glk gestalt selector:</p>
+<ul>
+<li>
+<p><strong><code>@streamunichar</code> (opcode 0x73)</strong> - Outputs a single Unicode character to the
+current output stream. The compiler uses this to print individual Unicode
+characters outside the Latin-1 range.</p>
+</li>
+<li>
+<p><strong><code>glk_gestalt(gestalt_Unicode, 0)</code></strong> - The <code>gestalt_Unicode</code> selector
+(value 15) is a Glk gestalt selector passed to the <code>glk_gestalt</code> function, not
+to the Glulx <code>@gestalt</code> opcode (which has its own separate selector
+namespace), to test whether the interpreter supports Unicode I/O. Games that
+need to verify Unicode support at runtime can check this gestalt value.</p>
+</li>
+</ul>
+<p>For further details on Glulx I/O and string handling, see <a href="ch29.html#sec-29" class="xref">§29</a>.</p>
+<h2 id="sec-31-5">31.5 Narrative Voice and Tense Control<a class="heading-anchor" href="#sec-31-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Library 6.12 introduced a system for varying the narrative voice and tense of
+library messages. By default, the library uses second-person present tense (&quot;You
+take the lamp&quot;), but it can be configured for first-person (&quot;I take the lamp&quot;),
+third-person (&quot;George takes the lamp&quot;), and past tense (&quot;You took the lamp&quot;)
+narration. This system is documented in <code>voices_and_tenses.txt</code> in the library
+distribution.</p>
+<p>Using these settings from game code - the <code>narrative_voice</code>/<code>narrative_tense</code>
+reference tables and the <code>CSubject</code> routine reference - is covered in
+<a href="ch21.html#sec-21-8" class="xref">§21.8</a>-<a href="ch21.html#sec-21-9" class="xref">§21.9</a>. This section focuses on the <code>english.h</code> implementation and on
+writing voice-aware messages for a new language.</p>
+<h3 id="sec-31-5-1">31.5.1 Configuration Properties and Constants<a class="heading-anchor" href="#sec-31-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Two constants control this:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> PRESENT_TENSE <span class="tok-num">0</span>;
+<span class="tok-directive">Constant</span> PAST_TENSE    <span class="tok-num">1</span>;
+</code></pre>
+<p>The <code>SelfClass</code> class, from which the default <code>selfobj</code> player object is
+derived, defines two properties that control narration:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span>  SelfClass
+  <span class="tok-keyword">with</span> ...
+        narrative_voice <span class="tok-num">2</span>,
+        narrative_tense PRESENT_TENSE,
+        ...
+  <span class="tok-keyword">has</span>   concealed animate proper transparent;
+</code></pre>
+<ul>
+<li><strong><code>narrative_voice</code></strong> - Controls grammatical person:
+<ul>
+<li><code>1</code> = first person (&quot;I&quot;)</li>
+<li><code>2</code> = second person (&quot;You&quot;) - the default</li>
+<li><code>3</code> = third person (&quot;He/She/George&quot;)</li>
+</ul>
+</li>
+<li><strong><code>narrative_tense</code></strong> - Controls grammatical tense:
+<ul>
+<li><code>PRESENT_TENSE</code> (0) - the default</li>
+<li><code>PAST_TENSE</code> (1)</li>
+</ul>
+</li>
+</ul>
+<p>These properties belong to the player object. Changing them at runtime
+immediately affects all subsequent library messages.</p>
+<h3 id="sec-31-5-2">31.5.2 Switching Voice at Runtime<a class="heading-anchor" href="#sec-31-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To switch the narrative voice, set the properties on the player object:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Switch to third-person past tense</span>
+player.narrative_voice = <span class="tok-num">3</span>;
+player.short_name = <span class="tok-str">"George"</span>;
+player.narrative_tense = PAST_TENSE;
+</code></pre>
+<p>When <code>narrative_voice</code> is 3, the library uses the player object's <code>short_name</code>
+property as the character name. The object should have the <code>proper</code> attribute to
+prevent the library from printing &quot;the George&quot;. Set <code>male</code> or <code>female</code> as
+appropriate for pronoun selection.</p>
+<p>For body-switching (changing which object the player controls), the
+<code>ChangePlayer</code> routine reassigns the <code>player</code> global to the new object; it does
+not copy <code>narrative_voice</code> or <code>narrative_tense</code>. Because the narration helpers
+read these properties from whichever object is currently <code>player</code>, the new
+player object must carry its own settings. Setting up a flashback in past tense
+is straightforward:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ BeginFlashback;
+    player.narrative_tense = PAST_TENSE;
+    <span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">^</span>[You remember...]<span class="tok-esc">^</span>"</span>;
+];
+
+[ EndFlashback;
+    player.narrative_tense = PRESENT_TENSE;
+    <span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">^</span>[The memory fades.]<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="sec-31-5-3">31.5.3 The CSubjectVerb Function<a class="heading-anchor" href="#sec-31-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The core conjugation function is <code>CSubjectVerb</code> (in <code>english.h</code>). All library
+messages that print a subject-verb combination call this function or one of its
+specialized wrappers:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ CSubjectVerb obj reportage nocaps v1 v2 v3 past;
+    <span class="tok-keyword">if</span> (past &amp;&amp; player <span class="tok-keyword">provides</span> narrative_tense
+             &amp;&amp; player.narrative_tense == PAST_TENSE) {
+        v1 = past;
+        v2 = past;
+        v3 = past;
+    } <span class="tok-keyword">else</span> {
+        <span class="tok-keyword">if</span> (v2 == <span class="tok-num">0</span>) v2 = v1;
+        <span class="tok-keyword">if</span> (v3 == <span class="tok-num">0</span>) v3 = v1;
+    }
+    <span class="tok-keyword">if</span> (obj == player) {
+        <span class="tok-keyword">if</span> (player <span class="tok-keyword">provides</span> narrative_voice)
+          <span class="tok-keyword">switch</span> (player.narrative_voice) {
+          <span class="tok-num">1</span>:  <span class="tok-keyword">print</span> <span class="tok-str">"I "</span>, (<span class="tok-keyword">string</span>) v1; <span class="tok-keyword">return</span>;
+          <span class="tok-num">2</span>:  <span class="tok-comment">! Do nothing (fall through to default).</span>
+          <span class="tok-num">3</span>:  CDefart(player);
+              <span class="tok-keyword">print</span> <span class="tok-str">" "</span>, (<span class="tok-keyword">string</span>) v3; <span class="tok-keyword">return</span>;
+          default: RunTimeError(<span class="tok-num">16</span>, player.narrative_voice);
+        }
+        <span class="tok-keyword">if</span> (nocaps) { <span class="tok-keyword">print</span> <span class="tok-str">"you "</span>, (<span class="tok-keyword">string</span>) v2; <span class="tok-keyword">return</span>; }
+        <span class="tok-keyword">print</span> <span class="tok-str">"You "</span>, (<span class="tok-keyword">string</span>) v2; <span class="tok-keyword">return</span>;
+    }
+    SubjectNotPlayer(obj, reportage, nocaps, v2, v3);
+];
+</code></pre>
+<p>The full parameter reference (<code>obj</code>, <code>reportage</code>, <code>nocaps</code>, the present-tense
+forms <code>v1</code>/<code>v2</code>/<code>v3</code>, and <code>past</code>) and a worked example showing the output for
+each voice and tense are in <a href="ch21.html#sec-21-9" class="xref">§21.9</a>. One <code>english.h</code>-specific detail: when
+<code>reportage</code> is true and the subject is not the player, the function prepends a
+reporting preamble via <code>L__M(##Miscellany, 60, actor)</code>.</p>
+<h3 id="sec-31-5-4">31.5.4 Specialized Conjugation Helpers<a class="heading-anchor" href="#sec-31-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>english.h</code> provides wrapper functions for common English verbs. Each follows
+the same pattern as <code>CSubjectVerb</code> but with the verb forms built in:</p>
+<p><strong><code>CSubjectIs(obj, reportage, nocaps)</code></strong>: Prints the subject with the
+appropriate form of &quot;to be&quot;:</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Present</th>
+<th>Past</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&quot;I'm&quot;</td>
+<td>&quot;I was&quot;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;You're&quot;</td>
+<td>&quot;You were&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&quot;George is&quot;</td>
+<td>&quot;George was&quot;</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>CSubjectIsnt(obj, reportage, nocaps)</code></strong> (line 593): Negative form of &quot;to be&quot;:</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Present</th>
+<th>Past</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&quot;I'm not&quot;</td>
+<td>&quot;I wasn't&quot;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;You aren't&quot;</td>
+<td>&quot;You weren't&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&quot;George isn't&quot;</td>
+<td>&quot;George wasn't&quot;</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>CSubjectHas(obj, reportage, nocaps)</code></strong> (line 609):</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Present</th>
+<th>Past</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&quot;I've&quot;</td>
+<td>&quot;I had&quot;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;You've&quot;</td>
+<td>&quot;You'd&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&quot;George has&quot;</td>
+<td>&quot;George had&quot;</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>CSubjectWill(obj, reportage, nocaps)</code></strong> (line 625):</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Present</th>
+<th>Past</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&quot;I'll&quot;</td>
+<td>&quot;I would&quot;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;You'll&quot;</td>
+<td>&quot;You'd&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&quot;George will&quot;</td>
+<td>&quot;George would&quot;</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>CSubjectCan(obj, reportage, nocaps)</code></strong> (line 641): Delegates to
+<code>CSubjectVerb</code> with <code>&quot;can&quot;</code> / <code>&quot;could&quot;</code>.</p>
+<p><strong><code>CSubjectCant(obj, reportage, nocaps)</code></strong> (line 645): Delegates to
+<code>CSubjectVerb</code> with <code>&quot;can't&quot;</code> / <code>&quot;couldn't&quot;</code>.</p>
+<p><strong><code>CSubjectDont(obj, reportage, nocaps)</code></strong> (line 649): Delegates to
+<code>CSubjectVerb</code> with <code>&quot;don't&quot;</code> / <code>&quot;doesn't&quot;</code> / <code>&quot;didn't&quot;</code>.</p>
+<h3 id="sec-31-5-5">31.5.5 The Tense Helper<a class="heading-anchor" href="#sec-31-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Tense</code> function is a low-level helper that prints one of two strings
+depending on the current tense:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Tense present past;
+    <span class="tok-keyword">if</span> (player <span class="tok-keyword">provides</span> narrative_tense
+        &amp;&amp; player.narrative_tense == PAST_TENSE) {
+        <span class="tok-keyword">if</span> (past == <span class="tok-literal">false</span>) <span class="tok-keyword">return</span>;
+        <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) past;
+    }
+    <span class="tok-keyword">else</span>
+        <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) present;
+];
+</code></pre>
+<p>If <code>past</code> is 0 (false), the function prints nothing in past tense. This is
+useful for verb suffixes that exist in present tense but not in past tense.
+Library messages use <code>Tense</code> extensively:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! From LanguageLM, the Answer/Ask action:</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"There "</span>;
+Tense(<span class="tok-str">"is"</span>, <span class="tok-str">"was"</span>);
+<span class="tok-str">" no reply."</span>;
+<span class="tok-comment">! Present: "There is no reply."</span>
+<span class="tok-comment">! Past:    "There was no reply."</span>
+</code></pre>
+<h3 id="sec-31-5-6">31.5.6 Pronoun and Demonstrative Functions<a class="heading-anchor" href="#sec-31-5-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Several functions handle pronoun selection based on narrative voice, gender, and
+number:</p>
+<p><strong><code>CThatOrThose(obj)</code></strong> (line 451) - Prints the nominative subject pronoun. For
+the player object, respects <code>narrative_voice</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&quot;I&quot;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;You&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(player name)</td>
+</tr>
+</tbody>
+</table>
+<p>For non-player objects, prints &quot;He&quot;, &quot;She&quot;, &quot;Those&quot;, or &quot;That&quot; based on
+attributes.</p>
+<p><strong><code>CTheyreOrThats(obj)</code></strong> (line 469) - Prints the subject with a contracted form
+of &quot;to be&quot;, aware of both voice and tense:</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Present</th>
+<th>Past</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&quot;I'm&quot;</td>
+<td>&quot;I was&quot;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;You're&quot;</td>
+<td>&quot;You were&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&quot;George's&quot;</td>
+<td>&quot;George was&quot;</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>ThatOrThose(obj)</code></strong> (line 417) - Accusative (object) pronoun. For the player:
+&quot;me&quot; (voice 1), &quot;you&quot; (voice 2), or the definite article name (voice 3). For
+non-player objects: &quot;him&quot;, &quot;her&quot;, &quot;those&quot;, or &quot;that&quot;.</p>
+<p><strong><code>ItOrThem(obj)</code></strong> (line 434) - Accusative reflexive pronoun. For the player:
+&quot;myself&quot; (voice 1), &quot;yourself&quot; (voice 2), or the definite article name (voice
+3). For non-player objects: &quot;him&quot;, &quot;her&quot;, &quot;them&quot;, or &quot;it&quot;.</p>
+<p><strong><code>IsOrAre(obj)</code></strong> (line 486) - Prints &quot;is&quot; or &quot;are&quot; (present) / &quot;was&quot; or &quot;were&quot;
+(past) based on whether <code>obj</code> has <code>pluralname</code> or is the player.</p>
+<p><strong><code>OnesSelf(obj)</code></strong> (line 654) - Reflexive pronoun: &quot;myself&quot; (voice 1),
+&quot;yourself&quot; (voice 2), &quot;himself&quot;/&quot;herself&quot; (voice 3), or appropriate third-person
+form for non-player objects.</p>
+<h3 id="sec-31-5-7">31.5.7 Actor Reference Functions<a class="heading-anchor" href="#sec-31-5-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>theActor(obj)</code></strong> (line 705) - Prints a lowercase nominative pronoun for the
+subject. For the player object:</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&quot;I&quot;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;you&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&quot;he&quot;/&quot;she&quot;/&quot;it&quot; (based on attributes)</td>
+</tr>
+</tbody>
+</table>
+<p>For non-player objects: &quot;he&quot;, &quot;she&quot;, &quot;they&quot;, or &quot;that&quot;.</p>
+<p><strong><code>Possessive(obj, caps)</code></strong> (line 671) - Prints the possessive pronoun for
+<code>obj</code>, with optional capitalization:</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Output (caps=false)</th>
+<th>Output (caps=true)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&quot;my&quot;</td>
+<td>&quot;My&quot;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;your&quot;</td>
+<td>&quot;Your&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&quot;George's&quot;</td>
+<td>&quot;George's&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>For non-player objects: &quot;his&quot;, &quot;her&quot;, &quot;their&quot;, or &quot;its&quot;.</p>
+<p><strong><code>PossessiveCaps(obj)</code></strong> (line 701) - Convenience wrapper that calls
+<code>Possessive(obj, true)</code>.</p>
+<h3 id="sec-31-5-8">31.5.8 Additional Helper Functions<a class="heading-anchor" href="#sec-31-5-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>SubjectNotPlayer(obj, reportage, nocaps, v2, v3, past)</code></strong> (line 497)</p>
+<ul>
+<li>Internal helper used by <code>CSubjectVerb</code> and its wrappers when <code>obj</code> is not the
+player. Handles reportage mode, plural/singular verb agreement, and tense
+selection for third-party NPCs.</li>
+</ul>
+<p><strong><code>CSubjectVoice(obj, v1, v2, v3, past)</code></strong> (line 533) - Prints only the verb
+form (without the subject name) selected by narrative voice and tense. Useful
+when the subject has already been printed separately.</p>
+<p><strong><code>SupportObj(obj, s1, s2)</code></strong> (line 726) - Prints <code>s1</code> if <code>obj</code> has the
+<code>supporter</code> attribute, <code>s2</code> otherwise. Used in messages about containers vs.
+supporters.</p>
+<p><strong><code>PluralObj(obj, s1, s2, past)</code></strong> (line 731) - Prints <code>s1</code> if <code>obj</code> has
+<code>pluralname</code>, <code>s2</code> otherwise, but overrides with <code>past</code> if narrative tense is
+past. Used for singular/plural verb agreement in action messages.</p>
+<p><strong><code>DecideAgainst()</code></strong> (line 755) - Prints a complete sentence indicating the
+actor decided against an action, using <code>CSubjectVerb</code> to handle voice and tense:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ DecideAgainst;
+    CSubjectVerb(actor, <span class="tok-literal">false</span>, <span class="tok-literal">false</span>, <span class="tok-str">"decide"</span>,<span class="tok-num">0</span>,<span class="tok-str">"decides"</span>,<span class="tok-str">"decided"</span>);
+    <span class="tok-keyword">print</span> <span class="tok-str">" that"</span>;
+    Tense(<span class="tok-str">"'s not"</span>, <span class="tok-str">" wasn't"</span>);
+    <span class="tok-str">" such a good idea."</span>;
+];
+</code></pre>
+<h3 id="sec-31-5-9">31.5.9 Writing Voice-Aware Library Messages<a class="heading-anchor" href="#sec-31-5-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When writing custom library messages (via <code>LibraryMessages</code> or a replacement
+<code>LanguageLM</code>), always use the conjugation helpers rather than hard-coded
+strings. This ensures messages adapt correctly to voice and tense changes:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! WRONG: hard-coded second-person present</span>
+Eat: <span class="tok-str">"You eat "</span>, (the) x1, <span class="tok-str">". Delicious!"</span>;
+
+<span class="tok-comment">! RIGHT: voice and tense aware</span>
+Eat:
+    CSubjectVerb(actor, <span class="tok-literal">false</span>, <span class="tok-literal">false</span>, <span class="tok-str">"eat"</span>, <span class="tok-num">0</span>, <span class="tok-str">"eats"</span>, <span class="tok-str">"ate"</span>);
+    <span class="tok-keyword">print</span> <span class="tok-str">" "</span>, (the) x1, <span class="tok-str">". Delicious!"</span>;
+</code></pre>
+<p>For messages that include auxiliary verbs, use the specialized helpers:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! "You can't eat that." / "I couldn't eat that." / etc.</span>
+CSubjectCant(actor, <span class="tok-literal">true</span>);
+<span class="tok-str">" eat "</span>, (ThatOrThose) x1, <span class="tok-str">"."</span>;
+</code></pre>
+<p>For conditional text that varies by tense alone, use <code>Tense</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"Nothing "</span>;
+Tense(<span class="tok-str">"happens"</span>, <span class="tok-str">"happened"</span>);
+<span class="tok-str">"."</span>;
+</code></pre>
+<p>For further information on replacing and intercepting library messages, see <a href="ch30.html#sec-30" class="xref">§30</a>.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch30.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 30: Replacing and Extending the Library</span></a><a class="pn pn-next" href="ch32.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 32: Menus, Multimedia, and Extended Features</span></a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16: Library Architecture and Initialization - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html" class="active" aria-current="page">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-16">Chapter 16: Library Architecture and Initialization</h1>
+<p>This chapter covers how the standard library is organized and how it works.
+We'll look at how the library files fit together, how the game loop operates,
+and how programs configure and initialize the library.</p>
+<h2 id="sec-16-1">16.1 Overview<a class="heading-anchor" href="#sec-16-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The standard library provides the complete runtime framework for interactive
+fiction. It supplies:</p>
+<ul>
+<li><strong>Parsing</strong> - reading and interpreting player commands.</li>
+<li><strong>The world model</strong> - rooms, objects, containment, light, and scope.</li>
+<li><strong>Actions</strong> - dispatching player commands to action routines.</li>
+<li><strong>Printing</strong> - object names, room descriptions, inventory lists, and library
+messages.</li>
+<li><strong>Timekeeping</strong> - turn counting, timers, daemons, and each-turn processing.</li>
+</ul>
+<p>Most programs are built on top of this library. A game author writes objects,
+rooms, and a handful of entry-point routines; the library handles everything
+else. Understanding the library's architecture makes it easier to customize
+behavior and debug problems.</p>
+<h2 id="sec-16-2">16.2 The Three-File Include Pattern<a class="heading-anchor" href="#sec-16-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A standard program includes the library in three pieces, in a fixed order:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;     <span class="tok-comment">! First: parser and core infrastructure</span>
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;    <span class="tok-comment">! Second: action routines and utilities</span>
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;    <span class="tok-comment">! Third: grammar tables (must be last)</span>
+</code></pre>
+<p>Each <code>Include</code> directive pulls in one of the library's main header files:</p>
+<ul>
+<li><strong>Parser</strong> (<code>parser.h</code>) - the parser engine, the main game loop, scope
+handling, and the <code>InformLibrary</code> and <code>InformParser</code> objects. This is the
+largest library file and forms the runtime backbone. It also pulls in
+<code>linklpa.h</code> (the common-property and -attribute declarations) and the active
+language definition file (such as <code>english.h</code>).</li>
+<li><strong>VerbLib</strong> (<code>verblib.h</code>) - all standard action routines (such as <code>TakeSub</code>,
+<code>DropSub</code>, <code>LookSub</code>), as well as utility routines like <code>PlayerTo</code>,
+<code>WriteListFrom</code>, and <code>YesOrNo</code>.</li>
+<li><strong>Grammar</strong> (<code>grammar.h</code>) - all <code>Verb</code> and <code>Extend</code> directives that define the
+player's vocabulary. When the game is compiled with Infix debugging support,
+<code>grammar.h</code> also includes <code>infix.h</code> to add the Infix debugger commands.</li>
+</ul>
+<p>The game's own source code is placed <strong>between</strong> these includes:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+
+<span class="tok-comment">! --- Game-specific constants, attributes, properties ---</span>
+<span class="tok-directive">Constant</span> Story <span class="tok-str">"Ruins"</span>;
+<span class="tok-directive">Constant</span> Headline <span class="tok-str">"<span class="tok-esc">^</span>An Interactive Catastrophe<span class="tok-esc">^</span>"</span>;
+
+<span class="tok-comment">! --- Game objects, classes, and routines ---</span>
+<span class="tok-directive">Object</span>  startroom <span class="tok-str">"Jungle Clearing"</span>
+  <span class="tok-keyword">with</span>  description <span class="tok-str">"Dense vegetation surrounds a clearing."</span>,
+  <span class="tok-keyword">has</span>   light;
+
+[ Initialise;
+    location = startroom;
+];
+
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+
+<span class="tok-comment">! --- Additional routines, if needed ---</span>
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;
+
+<span class="tok-comment">! --- Custom Verb/Extend directives, if needed ---</span>
+</code></pre>
+<h3 id="sec-16-2-1">16.2.1 Why the Order Matters<a class="heading-anchor" href="#sec-16-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The three-file order is not arbitrary. <code>parser.h</code> defines global variables,
+constants, and core objects that the rest of the library and the game source
+depend on. <code>verblib.h</code> relies on those definitions and also on the game's object
+tree being already declared (so that <code>Default</code> constants like <code>MAX_CARRIED</code> can
+be overridden beforehand). <code>grammar.h</code> must come last because <code>Verb</code> and
+<code>Extend</code> directives reference action routines defined in <code>verblib.h</code> and the
+game source.</p>
+<h3 id="sec-16-2-2">16.2.2 Library Stages<a class="heading-anchor" href="#sec-16-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library defines stage constants that track compilation progress:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Set after including</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BEFORE_PARSER</code></td>
+<td>10</td>
+<td><em>(initial state)</em></td>
+</tr>
+<tr>
+<td><code>AFTER_PARSER</code></td>
+<td>20</td>
+<td><code>Parser</code></td>
+</tr>
+<tr>
+<td><code>AFTER_VERBLIB</code></td>
+<td>30</td>
+<td><code>VerbLib</code></td>
+</tr>
+<tr>
+<td><code>AFTER_GRAMMAR</code></td>
+<td>40</td>
+<td><code>Grammar</code></td>
+</tr>
+</tbody>
+</table>
+<p>The library uses these primarily to guard conditional compilation blocks.</p>
+<h2 id="sec-16-3">16.3 The <code>Initialise</code> Entry Point<a class="heading-anchor" href="#sec-16-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>Initialise</code> is the only <strong>mandatory</strong> entry point a game must define. The
+library calls it once at startup, from <code>GamePrologue</code>, before it prints the
+first room description.</p>
+<h3 id="sec-16-3-1">16.3.1 Requirements<a class="heading-anchor" href="#sec-16-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>At minimum, <code>Initialise</code> must set the global variable <code>location</code> to the player's
+starting room:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Initialise;
+    location = startroom;
+];
+</code></pre>
+<p>If <code>location</code> is not set, the player begins in darkness with no valid room.</p>
+<h3 id="sec-16-3-2">16.3.2 Return Values<a class="heading-anchor" href="#sec-16-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The return value of <code>Initialise</code> controls banner printing:</p>
+<table>
+<thead>
+<tr>
+<th>Return value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (or false)</td>
+<td>Print the banner and perform the initial <code>&lt;Look&gt;</code></td>
+</tr>
+<tr>
+<td>1 (or true)</td>
+<td>Print the banner, perform the initial <code>&lt;Look&gt;</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Skip the banner entirely (initial <code>&lt;Look&gt;</code> still occurs unless <code>NOINITIAL_LOOK</code> is defined)</td>
+</tr>
+</tbody>
+</table>
+<p>Returning 2 is useful when the game prints its own custom title screen before
+play begins.</p>
+<h3 id="sec-16-3-3">16.3.3 A Typical <code>Initialise</code> Routine<a class="heading-anchor" href="#sec-16-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">[ Initialise;
+    location = study;
+    <span class="tok-str">"<span class="tok-esc">^</span><span class="tok-esc">^</span><span class="tok-esc">^</span>Welcome to the mystery.
+     You awaken in your study, the lamp burning low.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>The printed string appears before the first room description. A bare
+double-quoted string used as a statement is syntactic sugar for <code>print_ret</code> (see
+<a href="ch05.html#sec-5-12" class="xref">§5.12</a>): it prints the text, adds a newline, and returns <code>true</code> (1). The routine
+therefore returns 1 rather than falling off the end; as <a href="#sec-16-3-2" class="xref">§16.3.2</a> shows, returning
+1 still prints the banner and performs the initial <code>&lt;Look&gt;</code>, so the banner
+prints normally.</p>
+<h3 id="sec-16-3-4">16.3.4 Advanced Initialization<a class="heading-anchor" href="#sec-16-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>Initialise</code> may also:</p>
+<ul>
+<li>Set <code>player</code> to a different object (replacing the default <code>selfobj</code>).</li>
+<li>Start timers and daemons with <code>StartTimer</code> and <code>StartDaemon</code>.</li>
+<li>Move objects into position.</li>
+<li>Set <code>score</code>, <code>the_time</code>, or other global state.</li>
+<li>Seed the random number generator with <code>random(-seed)</code> for testing.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6">[ Initialise;
+    location = bridge;
+    player = captain;            <span class="tok-comment">! play as a custom PC object</span>
+    StartDaemon(reactor);        <span class="tok-comment">! begin reactor monitoring</span>
+    the_time = <span class="tok-num">8</span> * <span class="tok-num">60</span> + <span class="tok-num">30</span>;      <span class="tok-comment">! start at 08:30</span>
+];
+</code></pre>
+<h2 id="sec-16-4">16.4 The Main Game Loop<a class="heading-anchor" href="#sec-16-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library's heart is the <code>InformLibrary.play</code> method. The library provides a
+<code>Main</code> routine that calls this method (the compiler in turn generates a separate
+<code>Main__</code> initial routine that calls <code>Main</code>; see Appendix F <a href="appendix-f.html#sec-F-12" class="xref">§F.12</a>):</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main; InformLibrary.play(); ];
+</code></pre>
+<p>The <code>play</code> method divides execution into three phases.</p>
+<h3 id="sec-16-4-1">16.4.1 Phase 1: Prologue<a class="heading-anchor" href="#sec-16-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Before the main loop begins, <code>play</code> performs virtual machine initialization and
+then calls <code>GamePrologue</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifdef</span> TARGET_ZCODE;
+ZZInitialise();
+<span class="tok-meta">#Ifnot</span>; <span class="tok-comment">! TARGET_GLULX</span>
+GGInitialise();
+<span class="tok-meta">#Endif</span>;
+GamePrologue();
+</code></pre>
+<blockquote>
+<p><strong>[Z-machine]</strong> <code>ZZInitialise</code> sets up Z-machine-specific state such as the
+transcript and header flags.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> <code>GGInitialise</code> opens Glk windows and initializes Glulx I/O
+channels.</p>
+</blockquote>
+<p><code>GamePrologue</code> performs the following steps:</p>
+<ol>
+<li>Seeds the random number generator.</li>
+<li>Sets <code>player</code> to <code>selfobj</code> and <code>selfobj.capacity</code> to <code>MAX_CARRIED</code>.</li>
+<li>Calls <code>LanguageInitialise</code> (if defined by the language module).</li>
+<li>Runs <code>LibraryExtensions.RunAll(ext_initialise)</code>.</li>
+<li>Calls the game's <code>Initialise</code> entry point.</li>
+<li>Moves the player into <code>location</code> and sets up <code>real_location</code>.</li>
+<li>Computes initial lighting.</li>
+<li>Prints the banner (unless <code>Initialise</code> returned 2).</li>
+<li>Performs an initial <code>&lt;Look&gt;</code> action (unless <code>NOINITIAL_LOOK</code> is defined).</li>
+</ol>
+<h3 id="sec-16-4-2">16.4.2 Phase 2: The Main Loop<a class="heading-anchor" href="#sec-16-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The main loop runs while <code>deadflag</code> is false (zero):</p>
+<pre><code>while (~~deadflag) {
+    1. Score notification
+    2. Parse player input
+    3. Action transformations
+    4. Action processing (or NPC orders)
+    5. Multiple-object handling
+    6. End-of-turn sequence
+}
+</code></pre>
+<p>Each iteration represents one turn. The steps are:</p>
+<p><strong>Step 1 - Score notification.</strong> If <code>score</code> has changed since the last turn and
+<code>notify_mode</code> is on, the library prints a score notification.</p>
+<p><strong>Step 2 - Parse player input.</strong> The parser (<code>InformParser.parse_input</code>) reads a
+line of input, tokenizes it, matches it against the grammar, and writes the
+results into the <code>inputobjs</code> array:</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inputobjs--&gt;0</code></td>
+<td>The action number</td>
+</tr>
+<tr>
+<td><code>inputobjs--&gt;1</code></td>
+<td>Number of parameters (0, 1, or 2)</td>
+</tr>
+<tr>
+<td><code>inputobjs--&gt;2</code></td>
+<td>First noun (or 0, or 1 for a number)</td>
+</tr>
+<tr>
+<td><code>inputobjs--&gt;3</code></td>
+<td>Second noun (or 0, or 1 for a number)</td>
+</tr>
+</tbody>
+</table>
+<p>The parser also sets the <code>meta</code> flag for meta-verbs (such as <code>save</code> and
+<code>score</code>).</p>
+<p><strong>Step 3 - Action transformations.</strong> Before dispatching the action, the library
+normalizes several reversed or compound grammar forms:</p>
+<ul>
+<li><strong><code>##GiveR</code> → <code>##Give</code></strong> and <strong><code>##ShowR</code> → <code>##Show</code></strong>: The grammar &quot;give fred
+biscuit&quot; parses with reversed objects; the library swaps <code>noun</code> and <code>second</code>
+so action routines always see &quot;give biscuit to fred&quot;.</li>
+<li><strong><code>##Tell</code> → <code>##Ask</code></strong> (with role swap): when an NPC is addressed with &quot;P,
+tell me about X&quot; - that is, the actor is an NPC and the noun is the player -
+the library swaps roles and rewrites it as the player asking the NPC: &quot;ask P
+about X&quot;.</li>
+<li><strong><code>##AskFor</code> → <code>##Give</code></strong>: &quot;ask P for X&quot; becomes an order &quot;P, give X to me&quot;.</li>
+</ul>
+<p><strong>Step 4 - Action processing.</strong> If <code>actor</code> is the player, the library calls
+<code>begin_action</code>, which runs the full action pipeline (see <a href="#sec-16-5" class="xref">§16.5</a>). If <code>actor</code> is
+an NPC (a command like &quot;fred, take lamp&quot;), the library calls <code>actor_act</code>, which
+invokes the NPC's <code>orders</code> and <code>life</code> properties.</p>
+<p><strong>Step 5 - Multiple-object handling.</strong> When the parser matched &quot;all&quot; or a
+multi-noun token, the library iterates through the <code>multiple_object</code> list,
+running the action once for each object with a printed name prefix.</p>
+<p><strong>Step 6 - End-of-turn sequence.</strong> After the action is resolved and provided the
+verb was not meta, <code>end_turn_sequence</code> is called (see <a href="#sec-16-4-3" class="xref">§16.4.3</a>).</p>
+<h3 id="sec-16-4-3">16.4.3 The End-of-Turn Sequence<a class="heading-anchor" href="#sec-16-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>end_turn_sequence</code> method advances the world state. Each step checks
+<code>deadflag</code> and returns immediately if the player has died:</p>
+<pre data-lang="inform6"><code class="language-inform6">end_turn_sequence [;
+    AdvanceWorldClock();        <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    RunTimersAndDaemons();      <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    RunEachTurnProperties();    <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">if</span> (TimePasses() == <span class="tok-num">0</span>)  LibraryExtensions.RunAll(ext_timepasses);
+                                <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    AdjustLight();              <span class="tok-keyword">if</span> (deadflag) <span class="tok-keyword">return</span>;
+    NoteObjectAcquisitions();
+];
+</code></pre>
+<p>The individual steps are:</p>
+<ul>
+<li><strong><code>AdvanceWorldClock</code></strong> - increments the <code>turns</code> counter. If real-time mode is
+active (<code>the_time</code> is set), it advances the clock by <code>time_rate</code> minutes per
+turn, wrapping at 1440 (midnight).</li>
+<li><strong><code>RunTimersAndDaemons</code></strong> - iterates through the active timers array. Daemons
+call <code>RunRoutines(obj, daemon)</code> each turn. Timers decrement a countdown and
+call <code>RunRoutines(obj, time_out)</code> when they reach zero.</li>
+<li><strong><code>RunEachTurnProperties</code></strong> - calls the <code>each_turn</code> property on the current
+location, then on every object in scope.</li>
+<li><strong><code>TimePasses</code></strong> - the game's optional entry point, called once per turn. If
+undefined or returning false, <code>LibraryExtensions</code> gets a chance via
+<code>ext_timepasses</code>.</li>
+<li><strong><code>AdjustLight</code></strong> - recalculates whether the player can see. If light has
+changed, sets <code>location</code> to <code>thedark</code> or <code>real_location</code>, as appropriate, and
+prints a message.</li>
+<li><strong><code>NoteObjectAcquisitions</code></strong> - gives the <code>moved</code> attribute to any object newly
+acquired by the player.</li>
+</ul>
+<h3 id="sec-16-4-4">16.4.4 Phase 3: Death and Epilogue<a class="heading-anchor" href="#sec-16-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When <code>deadflag</code> becomes nonzero, the main loop exits. The library then:</p>
+<ol>
+<li>If <code>deadflag ~= 2</code> (not a victory), calls <code>AfterLife</code>. This optional game
+entry point can clear <code>deadflag</code> to resurrect the player.</li>
+<li>If <code>AfterLife</code> returns false, runs LibraryExtensions.RunAll(ext_afterlife)`.</li>
+<li>If <code>deadflag</code> was cleared, the loop resumes.</li>
+<li>Otherwise, it calls <code>GameEpilogue</code>, which prints the death/victory message
+and offers RESTART, RESTORE, UNDO, or (on victory) AMUSING if
+<code>AMUSING_PROVIDED</code> is 0 (see <a href="#sec-16-7-4" class="xref">§16.7.4</a>).</li>
+</ol>
+<h2 id="sec-16-5">16.5 The Action Processing Pipeline<a class="heading-anchor" href="#sec-16-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When the player issues a command, <code>begin_action</code> processes it through a
+three-stage pipeline. (The full details of action handling are covered in <a href="ch18.html#sec-18" class="xref">§18</a>;
+this section provides a structural overview.)</p>
+<h3 id="sec-16-5-1">16.5.1 Before Routines<a class="heading-anchor" href="#sec-16-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>BeforeRoutines</code> gives the game and the world model a chance to intercept the
+action before the default behavior runs. The checks proceed in this order,
+stopping if any return true:</p>
+<ol>
+<li><code>GamePreRoutine()</code> - a global game entry point.</li>
+<li><code>LibraryExtensions.RunWhile(ext_gamepreroutine, 0)</code> - extension hooks.</li>
+<li><code>player.orders</code> - the player object's <code>orders</code> property.</li>
+<li><code>react_before</code> - the <code>react_before</code> property on every object in scope.</li>
+<li><code>location.before</code> - the current room's <code>before</code> property.</li>
+<li><code>noun.before</code> - the first noun's <code>before</code> property.</li>
+</ol>
+<p>If any routine returns true, the action is intercepted, and the action primitive
+does not run.</p>
+<h3 id="sec-16-5-2">16.5.2 The Action Primitive<a class="heading-anchor" href="#sec-16-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>If no before routine intercepted the action, the library dispatches to the
+appropriate action routine via a table lookup:</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> <code>(#actions_table--&gt;action)()</code> - a direct call through the
+actions table.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> <code>(#actions_table--&gt;(action+1))()</code> - Glulx uses a slightly
+different table layout with an offset.</p>
+</blockquote>
+<p>The action routine (e.g., <code>TakeSub</code>, <code>DropSub</code>, <code>ExamineSub</code>) performs the
+verb's default behavior.</p>
+<h3 id="sec-16-5-3">16.5.3 After Routines<a class="heading-anchor" href="#sec-16-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>After the action primitive runs, <code>AfterRoutines</code> gives the game a chance to
+react. The checks proceed in order:</p>
+<ol>
+<li><code>react_after</code> - the <code>react_after</code> property on every object in scope.</li>
+<li><code>location.after</code> - the current room's <code>after</code> property.</li>
+<li><code>noun.after</code> - the first noun's <code>after</code> property.</li>
+<li><code>GamePostRoutine()</code> - a global game entry point.</li>
+<li><code>LibraryExtensions.RunWhile(ext_gamepostroutine, false)</code> - extension hooks.</li>
+</ol>
+<h2 id="sec-16-6">16.6 Library Version Constants<a class="heading-anchor" href="#sec-16-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The file <code>version.h</code> defines four constants that identify the library release:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> LibSerial       <span class="tok-str">"251226"</span>;    <span class="tok-comment">! Date-based serial number</span>
+<span class="tok-directive">Constant</span> LibRelease      <span class="tok-str">"6.12.8"</span>;    <span class="tok-comment">! Human-readable version string</span>
+<span class="tok-directive">Constant</span> LIBRARY_VERSION  <span class="tok-num">612</span>;        <span class="tok-comment">! Numeric version (6.12 = 612)</span>
+<span class="tok-directive">Constant</span> Grammar__Version <span class="tok-num">2</span>;          <span class="tok-comment">! Grammar table format version</span>
+</code></pre>
+<p><code>LIBRARY_VERSION</code> is the constant most commonly tested for feature detection in
+library extensions:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifndef</span> LIBRARY_VERSION;
+<span class="tok-directive">Message</span> error <span class="tok-str">"This extension requires the Inform 6 standard library."</span>;
+<span class="tok-meta">#Endif</span>;
+<span class="tok-meta">#Iftrue</span> (LIBRARY_VERSION &lt; <span class="tok-num">612</span>);
+<span class="tok-directive">Message</span> error <span class="tok-str">"This extension requires library 6.12 or later."</span>;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p><code>Grammar__Version</code> is used internally to select between grammar table formats.
+Version 2 is standard in all modern programs.</p>
+<h2 id="sec-16-7">16.7 Compilation Constants<a class="heading-anchor" href="#sec-16-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The game can define constants <strong>before</strong> <code>Include &quot;Parser&quot;</code> (or before
+<code>Include &quot;VerbLib&quot;</code> where noted) to configure library behavior. If the game does
+not define a constant, the library provides a default value using the <code>Default</code>
+directive.</p>
+<h3 id="sec-16-7-1">16.7.1 Debugging and Diagnostics<a class="heading-anchor" href="#sec-16-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEBUG</code></td>
+<td>Enables trace commands (<code>actions</code>, <code>timers</code>, <code>scope</code>, etc.) at runtime</td>
+</tr>
+<tr>
+<td><code>INFIX</code></td>
+<td>Enables the Infix debugger for inspecting and modifying game state interactively</td>
+</tr>
+</tbody>
+</table>
+<p>You typically set these with compiler switches (<code>-D</code> or <code>$DEFINE</code>) rather than
+in source code.</p>
+<h3 id="sec-16-7-2">16.7.2 Scoring and Tasks<a class="heading-anchor" href="#sec-16-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_SCORE</code></td>
+<td>0</td>
+<td>Maximum possible score, shown as the &quot;out of&quot; total in the score and full-score reports (the status-line score is turned off by <code>NO_SCORE</code>, not by this constant)</td>
+</tr>
+<tr>
+<td><code>NUMBER_TASKS</code></td>
+<td>1</td>
+<td>Number of scored tasks</td>
+</tr>
+<tr>
+<td><code>TASKS_PROVIDED</code></td>
+<td>1</td>
+<td>The default 1 turns off the per-task score breakdown (the FULLSCORE listing); defining the constant (value 0) enables it</td>
+</tr>
+<tr>
+<td><code>ROOM_SCORE</code></td>
+<td>5</td>
+<td>Points awarded for visiting a scored room</td>
+</tr>
+<tr>
+<td><code>OBJECT_SCORE</code></td>
+<td>4</td>
+<td>Points awarded for acquiring a scored object</td>
+</tr>
+<tr>
+<td><code>NO_SCORE</code></td>
+<td>-</td>
+<td>If defined, disables scoring entirely</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-16-7-3">16.7.3 Inventory and Carrying<a class="heading-anchor" href="#sec-16-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_CARRIED</code></td>
+<td>100</td>
+<td>Maximum objects the player can carry (sets <code>selfobj.capacity</code>)</td>
+</tr>
+<tr>
+<td><code>SACK_OBJECT</code></td>
+<td>0</td>
+<td>Object number of an implicit container; if nonzero, the library automatically puts objects into this container when the player's hands are full (0 turns off)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-16-7-4">16.7.4 Game Features<a class="heading-anchor" href="#sec-16-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AMUSING_PROVIDED</code></td>
+<td>If defined (typically as <code>Constant AMUSING_PROVIDED;</code>, giving it the value 0), it offers the &quot;AMUSING&quot; option at victory and calls the game's <code>Amusing</code> routine. The library's default value is 1, which <strong>turns off</strong> the option; defining the constant (value 0) enables it.</td>
+</tr>
+<tr>
+<td><code>NO_PLACES</code></td>
+<td>If defined, turns off the <code>PLACES</code> and <code>OBJECTS</code> meta-verbs</td>
+</tr>
+<tr>
+<td><code>MANUAL_PRONOUNS</code></td>
+<td>If defined, prevents the library from automatically updating pronoun references (<code>it</code>, <code>him</code>, <code>her</code>)</td>
+</tr>
+<tr>
+<td><code>NOINITIAL_LOOK</code></td>
+<td>If defined, suppresses the initial room description at game start</td>
+</tr>
+<tr>
+<td><code>DEATH_MENTION_UNDO</code></td>
+<td>If defined, mentions UNDO in the death message</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-16-7-5">16.7.5 Timers and World Clock<a class="heading-anchor" href="#sec-16-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_TIMERS</code></td>
+<td>32</td>
+<td>Maximum number of simultaneously active timers and daemons</td>
+</tr>
+<tr>
+<td><code>START_MOVE</code></td>
+<td>0</td>
+<td>Starting value for the <code>turns</code> counter (0 = Infocom convention; 1 = Inform convention)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-16-7-6">16.7.6 Target Platform<a class="heading-anchor" href="#sec-16-7-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler predefines one of these constants to indicate the target virtual
+machine:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TARGET_ZCODE</code></td>
+<td>Compiling for the Z-machine</td>
+</tr>
+<tr>
+<td><code>TARGET_GLULX</code></td>
+<td>Compiling for Glulx</td>
+</tr>
+</tbody>
+</table>
+<p>The compiler sets these, not the game source. The library uses them extensively
+in <code>#Ifdef</code> blocks to handle platform differences.</p>
+<h2 id="sec-16-8">16.8 Library Objects<a class="heading-anchor" href="#sec-16-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library defines several built-in objects that form the core of the runtime
+infrastructure.</p>
+<h3 id="sec-16-8-1">16.8.1 <code>InformLibrary</code><a class="heading-anchor" href="#sec-16-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The main loop controller. ' Main' calls its <code>play</code> method (<a href="#sec-16-4" class="xref">§16.4</a>), which drives
+the entire game. It also provides <code>begin_action</code>, <code>actor_act</code>, and
+<code>end_turn_sequence</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  InformLibrary <span class="tok-str">"(Inform Library)"</span>
+  <span class="tok-keyword">with</span>  play [ ... ],
+        end_turn_sequence [ ... ],
+        actor_act [ ... ],
+        begin_action [ ... ],
+  <span class="tok-keyword">has</span>   proper;
+</code></pre>
+<h3 id="sec-16-8-2">16.8.2 <code>InformParser</code><a class="heading-anchor" href="#sec-16-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The parser engine. Its <code>parse_input</code> method reads a line of player input,
+tokenizes it, matches it against the grammar, resolves ambiguity, and writes the
+results into the <code>inputobjs</code> array. <a href="ch19.html#sec-19" class="xref">§ 19</a> covers the parser in detail.</p>
+<h3 id="sec-16-8-3">16.8.3 <code>Compass</code><a class="heading-anchor" href="#sec-16-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The parent object for all direction objects (<code>n_obj</code>, <code>s_obj</code>, <code>e_obj</code>, etc.).
+The parser checks <code>Compass</code> children when resolving direction words. The
+<code>Compass</code> object and the individual direction objects are defined by the
+language definition file (<code>english.h</code>).</p>
+<h3 id="sec-16-8-4">16.8.4 <code>thedark</code><a class="heading-anchor" href="#sec-16-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A pseudo-room representing darkness. When the player is in an unlit location,
+the library sets <code>location</code> to <code>thedark</code>, so the status line displays
+&quot;Darkness,&quot; and the room contents are hidden. The real room is always available
+in the global <code>real_location</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  thedark <span class="tok-str">"(darkness object)"</span>
+  <span class="tok-keyword">with</span>  initial <span class="tok-num">0</span>,
+        short_name DARKNESS__TX,
+        description [; <span class="tok-keyword">return</span> L__M(<span class="tok-meta">#</span><span class="tok-meta">#Miscellany</span>, <span class="tok-num">17</span>); ];
+</code></pre>
+<h3 id="sec-16-8-5">16.8.5 <code>selfobj</code> (the Player)<a class="heading-anchor" href="#sec-16-8-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The default player character, an instance of <code>SelfClass</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span>  SelfClass
+  <span class="tok-keyword">with</span>  short_name YOURSELF__TX,
+        description [; <span class="tok-keyword">return</span> L__M(<span class="tok-meta">#</span><span class="tok-meta">#Miscellany</span>, <span class="tok-num">19</span>); ],
+        before NULL, after NULL, life NULL,
+        each_turn NULL, time_out NULL, describe NULL,
+        article THE__TX,
+        add_to_scope <span class="tok-num">0</span>,
+        capacity <span class="tok-num">100</span>,
+        parse_name <span class="tok-num">0</span>,
+        orders <span class="tok-num">0</span>,
+        number <span class="tok-num">0</span>,
+        narrative_voice <span class="tok-num">2</span>,
+        narrative_tense PRESENT_TENSE,
+        nameless <span class="tok-literal">true</span>,
+        posture <span class="tok-num">0</span>,
+        before_implicit [; Take: <span class="tok-keyword">return</span> <span class="tok-num">2</span>; ],
+  <span class="tok-keyword">has</span>   concealed animate proper transparent;
+
+SelfClass selfobj <span class="tok-str">"(self object)"</span>;
+</code></pre>
+<p>The <code>player</code> global initially points to <code>selfobj</code>. A game can replace the player
+character by setting <code>player</code> to a different <code>animate</code> object in <code>Initialise</code>.
+The library sets <code>selfobj.capacity</code> to <code>MAX_CARRIED</code> during <code>GamePrologue</code>.</p>
+<h2 id="sec-16-9">16.9 Library Extensions<a class="heading-anchor" href="#sec-16-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>LibraryExtensions</code> object provides a hook-based mechanism to extend library
+behavior without modifying the library's source. An extension object is placed
+inside <code>LibraryExtensions</code> and provides properties that match named extension
+points:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  MyExtension <span class="tok-str">"(my extension)"</span> LibraryExtensions
+  <span class="tok-keyword">with</span>  ext_initialise [;
+            <span class="tok-comment">! Code to run during game initialization</span>
+        ],
+        ext_afterlife [;
+            <span class="tok-comment">! Code to run when the player dies</span>
+        ];
+</code></pre>
+<h3 id="sec-16-9-1">16.9.1 Execution Methods<a class="heading-anchor" href="#sec-16-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>LibraryExtensions</code> provides three methods for invoking hooks:</p>
+<ul>
+<li><strong><code>RunAll(prop)</code></strong> - calls <code>prop</code> on every child object that provides it. All
+extensions run regardless of return values.</li>
+<li><strong><code>RunUntil(prop, exitval)</code></strong> - calls <code>prop</code> on children until one returns
+<code>exitval</code>, then stops.</li>
+<li><strong><code>RunWhile(prop, exitval)</code></strong> - calls <code>prop</code> on children as long as they
+return <code>exitval</code>, stopping when one returns something different.</li>
+</ul>
+<h3 id="sec-16-9-2">16.9.2 Available Extension Points<a class="heading-anchor" href="#sec-16-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library defines extension points across the full range of library
+operations. Each hook has a calling convention indicated by two codes:</p>
+<ul>
+<li><strong>C1</strong> = called in all cases; <strong>C2</strong> = called if the corresponding entry point
+is undefined or returns false; <strong>C3</strong> = called if undefined or returns -1.</li>
+<li><strong>R1</strong> = all extensions run; <strong>R2</strong> = extensions run while returning false;
+<strong>R3</strong> = extensions run while returning -1.</li>
+</ul>
+<p>Selected extension points include:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Convention</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ext_initialise</code></td>
+<td>C1/R1</td>
+<td>Runs before <code>Initialise</code></td>
+</tr>
+<tr>
+<td><code>ext_gamepreroutine</code></td>
+<td>C2/R2</td>
+<td>Alternative to <code>GamePreRoutine</code></td>
+</tr>
+<tr>
+<td><code>ext_gamepostroutine</code></td>
+<td>C2/R2</td>
+<td>Alternative to <code>GamePostRoutine</code></td>
+</tr>
+<tr>
+<td><code>ext_timepasses</code></td>
+<td>C2/R1</td>
+<td>Runs if <code>TimePasses</code> returns 0</td>
+</tr>
+<tr>
+<td><code>ext_afterlife</code></td>
+<td>C2/R1</td>
+<td>Runs after <code>AfterLife</code></td>
+</tr>
+<tr>
+<td><code>ext_beforeparsing</code></td>
+<td>C2/R2</td>
+<td>Runs before each parse attempt</td>
+</tr>
+<tr>
+<td><code>ext_newroom</code></td>
+<td>C2/R1</td>
+<td>Runs when entering a new room</td>
+</tr>
+<tr>
+<td><code>ext_deathmessage</code></td>
+<td>C2/R1</td>
+<td>Custom death messages</td>
+</tr>
+<tr>
+<td><code>ext_amusing</code></td>
+<td>C2/R1</td>
+<td>Custom amusing text at victory</td>
+</tr>
+<tr>
+<td><code>ext_parsererror</code></td>
+<td>C2/R2</td>
+<td>Custom parser error handling</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>[Glulx]</strong> Additional Glulx-specific extension points are available:
+<code>ext_handleglkevent</code>, <code>ext_identifyglkobject</code>, and <code>ext_initglkwindow</code>. These
+allow extensions to participate in Glk event handling and window management.</p>
+</blockquote>
+<p>The <code>LibraryExtensions</code> mechanism allows multiple independent extensions to
+coexist without conflicting, since each extension object can provide its own set
+of hooks. The <code>BetweenCalls</code> property can be set to a routine (such as the
+built-in <code>RestoreWN</code>) that is called between successive extension invocations to
+reset shared state.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch15.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 15: Compiler Limits and Memory Settings</span></a><a class="pn pn-next" href="ch17.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 17: The World Model</span></a></nav>
+</main>
+</div>
+</body>
+</html>

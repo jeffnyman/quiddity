@@ -12,6 +12,8 @@ upstream/src/** -text diff linguist-vendored
 upstream/Internal/** -text diff linguist-vendored
 upstream/resources/** -text diff linguist-vendored
 upstream/inform6-libraries/** -text diff linguist-vendored
+upstream/inform6-documentation/** -text diff linguist-vendored
+upstream/inform6-documentation/**/*.woff2 binary
 upstream/PROVENANCE -text
 
 # Modular C split from the snapshot by oracle/split.cs: stored byte for byte,

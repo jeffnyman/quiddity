@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch04">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Expressions and Operators - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html" class="active" aria-current="page">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-4">Chapter 4: Expressions and Operators</h1>
+<p>This chapter explains every operator, how expressions are evaluated, and how
+expression syntax is interpreted in different contexts.</p>
+<h2 id="sec-4-1">4.1 Expression Evaluation<a class="heading-anchor" href="#sec-4-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-4-1-1">4.1.1 Left-to-Right Evaluation<a class="heading-anchor" href="#sec-4-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The language evaluates most binary operators <strong>left-to-right</strong>, consistent with
+the left-associative grouping rules for each precedence level. In an expression
+like <code>a + b + c</code>, the compiler first evaluates <code>a + b</code> and then adds <code>c</code> to the
+result.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main  x;
+    x = <span class="tok-num">10</span> - <span class="tok-num">3</span> - <span class="tok-num">2</span>;
+    <span class="tok-keyword">print</span> x;          <span class="tok-comment">! prints 5: (10 - 3) - 2, not 10 - (3 - 2)</span>
+];
+</code></pre>
+<p>The one syntactic exception is the assignment operator <code>=</code>, which is
+<strong>right-associative</strong>. The expression <code>a = b = 0</code> assigns 0 to <code>b</code> first, then
+assigns the result (0) to <code>a</code>.</p>
+<h3 id="sec-4-1-2">4.1.2 Short-Circuit Evaluation<a class="heading-anchor" href="#sec-4-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The logical operators <code>&amp;&amp;</code> (and) and <code>||</code> (or) use <strong>short-circuit evaluation</strong>:
+the right-hand operand is not evaluated if the left-hand operand already
+determines the result.</p>
+<ul>
+<li>For <code>&amp;&amp;</code>: if the left operand is <strong>false</strong> (zero), the entire expression is
+false, and the right operand is skipped.</li>
+<li>For <code>||</code>: if the left operand is <strong>true</strong> (non-zero), the entire expression is
+true and the right operand is skipped.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6">[ SafeDivide a b;
+    <span class="tok-keyword">if</span> (b ~= <span class="tok-num">0</span> &amp;&amp; a/b &gt; <span class="tok-num">10</span>)
+        <span class="tok-keyword">print</span> <span class="tok-str">"Ratio exceeds 10.<span class="tok-esc">^</span>"</span>;
+    <span class="tok-comment">! If b is 0, the division a/b never executes.</span>
+];
+</code></pre>
+<p>Short-circuit evaluation is essential for guarding against operations that would
+cause runtime errors. The compiler implements this by generating conditional
+branch instructions: for <code>&amp;&amp;</code>, if the left operand is false, a branch jumps past
+the right operand; for <code>||</code>, if the left operand is true, a branch jumps past
+the right operand.</p>
+<p>At the constant-folding level, the compiler also applies short-circuit rules:
+<code>0 &amp;&amp; &lt;anything&gt;</code> folds to 0, and any non-zero constant <code>|| &lt;anything&gt;</code> folds to
+1, without evaluating the right-hand expression.</p>
+<h2 id="sec-4-2">4.2 Arithmetic Operators<a class="heading-anchor" href="#sec-4-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The language provides the standard five arithmetic operators. All operate on
+<strong>signed</strong> machine words (16-bit on the Z-machine, 32-bit on Glulx).</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Precedence</th>
+<th>Associativity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Addition</td>
+<td>5</td>
+<td>Left</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Subtraction</td>
+<td>5</td>
+<td>Left</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Multiplication</td>
+<td>6</td>
+<td>Left</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Division (truncated toward zero)</td>
+<td>6</td>
+<td>Left</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Remainder</td>
+<td>6</td>
+<td>Left</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-2-1">4.2.1 Addition and Subtraction<a class="heading-anchor" href="#sec-4-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">[ Arithmetic  a b;
+    a = <span class="tok-num">100</span> + <span class="tok-num">23</span>;       <span class="tok-comment">! a is 123</span>
+    b = a - <span class="tok-num">50</span>;         <span class="tok-comment">! b is 73</span>
+    <span class="tok-keyword">print</span> a + b;        <span class="tok-comment">! prints 196</span>
+];
+</code></pre>
+<p>Addition and subtraction have precedence level 5 and associate left-to-right.
+Arithmetic on machine words wraps on overflow at run time: on the Z-machine,
+adding 1 to a variable holding <code>32767</code> yields <code>-32768</code>. A <em>constant</em> expression
+that overflows is caught earlier, at compile time - the folder does not wrap it
+silently. Still, it rejects <code>32767 + 1</code> written literally with the error &quot;Signed
+arithmetic on compile-time constants overflowed the range -32768 to +32767&quot;.</p>
+<h3 id="sec-4-2-2">4.2.2 Multiplication<a class="heading-anchor" href="#sec-4-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">[ Area w h;
+    <span class="tok-keyword">return</span> w * h;
+];
+
+[ Main;
+    <span class="tok-keyword">print</span> Area(<span class="tok-num">7</span>, <span class="tok-num">8</span>);   <span class="tok-comment">! prints 56</span>
+];
+</code></pre>
+<h3 id="sec-4-2-3">4.2.3 Division and Remainder<a class="heading-anchor" href="#sec-4-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Division truncates toward zero (not toward negative infinity), following the
+Z-machine and Glulx specifications:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main;
+    <span class="tok-keyword">print</span> <span class="tok-num">7</span> / <span class="tok-num">2</span>;        <span class="tok-comment">! prints 3</span>
+    <span class="tok-keyword">print</span> -<span class="tok-num">7</span> / <span class="tok-num">2</span>;       <span class="tok-comment">! prints -3 (truncation toward zero)</span>
+    <span class="tok-keyword">print</span> <span class="tok-num">7</span> % <span class="tok-num">2</span>;        <span class="tok-comment">! prints 1</span>
+    <span class="tok-keyword">print</span> -<span class="tok-num">7</span> % <span class="tok-num">2</span>;       <span class="tok-comment">! prints -1</span>
+];
+</code></pre>
+<p>Division by zero is a runtime error handled by the virtual machine. On the
+Z-machine, it is typically fatal. On Glulx, behavior depends on the interpreter.</p>
+<h3 id="sec-4-2-4">4.2.4 Unary Minus<a class="heading-anchor" href="#sec-4-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The unary minus operator <code>-</code> negates its operand. It has precedence 8 (higher
+than binary arithmetic) and associates right to left.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Negate n;
+    <span class="tok-keyword">return</span> -n;           <span class="tok-comment">! returns the negation of n</span>
+];
+</code></pre>
+<p>The compiler distinguishes unary minus from binary subtraction by context: if
+<code>-</code> appears at the start of an expression, after an operator, or after an
+opening parenthesis, it is parsed as unary.</p>
+<h2 id="sec-4-3">4.3 Comparison Operators<a class="heading-anchor" href="#sec-4-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Comparison operators test the relationship between two values and yield a result
+that can be used in a condition. All comparisons are <strong>non-associative</strong>: the
+expression <code>a &lt; b &lt; c</code> is a compile-time error, not a chained comparison.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Precedence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>Equal to</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>~=</code></td>
+<td>Not equal to</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Greater than</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Less than</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>Greater than or equal to</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>Less than or equal to</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6">[ Compare a b;
+    <span class="tok-keyword">if</span> (a == b) <span class="tok-keyword">print</span> <span class="tok-str">"equal"</span>;
+    <span class="tok-keyword">if</span> (a ~= b) <span class="tok-keyword">print</span> <span class="tok-str">"not equal"</span>;
+    <span class="tok-keyword">if</span> (a &gt; b)  <span class="tok-keyword">print</span> <span class="tok-str">"greater"</span>;
+    <span class="tok-keyword">if</span> (a &lt; b)  <span class="tok-keyword">print</span> <span class="tok-str">"less"</span>;
+    <span class="tok-keyword">if</span> (a &gt;= b) <span class="tok-keyword">print</span> <span class="tok-str">"greater or equal"</span>;
+    <span class="tok-keyword">if</span> (a &lt;= b) <span class="tok-keyword">print</span> <span class="tok-str">"less or equal"</span>;
+];
+</code></pre>
+<p>All comparisons use <strong>signed</strong> arithmetic at run time. On the Z-machine, a word
+holding <code>$FFFF</code> compares as -1, not 65535, so a variable <code>x</code> set to <code>$FFFF</code>
+satisfies <code>x &lt; 0</code>. Written as a constant expression, though, <code>$FFFF &lt; 0</code> is
+folded at compile time using the raw unsigned stored value 65535, so the literal
+folds to false - use a variable to exercise the signed comparison.</p>
+<p>Each comparison operator has a <strong>negation partner</strong> in the compiler's operator
+table: <code>==</code> and <code>~=</code> are negations of each other, <code>&gt;</code> and <code>&lt;=</code> are negations of
+each other, and <code>&lt;</code> and <code>&gt;=</code> are negations of each other. The compiler uses this
+pairing to efficiently invert branch conditions.</p>
+<blockquote>
+<p><strong>Note:</strong> The language uses <code>==</code> for equality testing (not <code>=</code>, which is
+assignment). Using <code>=</code> in a condition is a common mistake that assigns rather
+than compares.</p>
+</blockquote>
+<h2 id="sec-4-4">4.4 Logical Operators<a class="heading-anchor" href="#sec-4-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The logical operators combine Boolean conditions. Any non-zero value is <strong>true</strong>
+and zero is <strong>false</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Precedence</th>
+<th>Associativity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>Logical AND</td>
+<td>2</td>
+<td>Left</td>
+</tr>
+<tr>
+<td>`</td>
+<td></td>
+<td>`</td>
+<td>Logical OR</td>
+</tr>
+<tr>
+<td><code>~~</code></td>
+<td>Logical NOT</td>
+<td>2</td>
+<td>Right (prefix)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> Unlike C, where <code>&amp;&amp;</code> binds more tightly than <code>||</code>, in this language
+<code>&amp;&amp;</code> and <code>||</code> share <strong>the same</strong> precedence level (2). The expression
+<code>a || b &amp;&amp; c</code> is therefore parsed as <code>(a || b) &amp;&amp; c</code>, not <code>a || (b &amp;&amp; c)</code>. Use
+parentheses to make the intended grouping explicit whenever <code>&amp;&amp;</code> and <code>||</code>
+appear together.</p>
+</blockquote>
+<h3 id="sec-4-4-1">4.4.1 Logical AND (<code>&amp;&amp;</code>)<a class="heading-anchor" href="#sec-4-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>True when both operands are non-zero. Uses short-circuit evaluation: if the left
+operand is false, the right is never evaluated.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ CanPickUp obj;
+    <span class="tok-keyword">if</span> (obj <span class="tok-keyword">has</span> takeable &amp;&amp; obj <span class="tok-keyword">notin</span> player)
+        <span class="tok-keyword">print</span> (The) obj, <span class="tok-str">" is available.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="sec-4-4-2">4.4.2 Logical OR (<code>||</code>)<a class="heading-anchor" href="#sec-4-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>True when at least one operand is non-zero. Uses short-circuit evaluation: if
+the left operand is true, the right is never evaluated.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ IsExit dir;
+    <span class="tok-keyword">if</span> (dir == n_to || dir == s_to || dir == e_to || dir == w_to)
+        <span class="tok-keyword">rtrue</span>;
+];
+</code></pre>
+<h3 id="sec-4-4-3">4.4.3 Logical NOT (<code>~~</code>)<a class="heading-anchor" href="#sec-4-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Yields true (1) when its operand is false (zero), and false (0) when its operand
+is non-zero. This is a prefix operator.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main;
+    <span class="tok-keyword">if</span> (~~(score &gt; <span class="tok-num">100</span>))
+        <span class="tok-keyword">print</span> <span class="tok-str">"Score is still 100 or below.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="sec-4-4-4">4.4.4 Precedence of <code>~~</code><a class="heading-anchor" href="#sec-4-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Although <code>~~</code>, <code>&amp;&amp;</code>, and <code>||</code> all sit at precedence level 2, <code>~~</code> ends up
+enclosing its entire right-hand subexpression. The expression <code>~~X &amp;&amp; Y</code> is
+parsed as <code>~~(X &amp;&amp; Y)</code>, not <code>(~~X) &amp;&amp; Y</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! These two statements are equivalent:</span>
+val = ~~X &amp;&amp; Y;
+val = ~~(X &amp;&amp; Y);
+
+<span class="tok-comment">! To negate only X, use explicit parentheses:</span>
+val = (~~X) &amp;&amp; Y;
+</code></pre>
+<p>The mechanism is the shift-reduce rule for equal-precedence operators. When the
+parser holds a prefix <code>~~</code> on the operator stack and encounters an incoming
+binary operator at the same level, the prefix's right-associative (<code>R_A</code>)
+handling causes a <strong>shift</strong> (the incoming operator binds more tightly), so <code>&amp;&amp;</code>
+or <code>||</code> is reduced first and <code>~~</code> is applied to the whole result. The practical
+effect is that <code>~~</code> wraps everything to its right at the same precedence tier.</p>
+<h2 id="sec-4-5">4.5 Bitwise Operators<a class="heading-anchor" href="#sec-4-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Bitwise operators manipulate individual bits of machine words. They share
+precedence level 6 with the multiplicative arithmetic operators.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Precedence</th>
+<th>Associativity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>Bitwise AND</td>
+<td>6</td>
+<td>Left</td>
+</tr>
+<tr>
+<td>`</td>
+<td>`</td>
+<td>Bitwise OR</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Bitwise NOT</td>
+<td>6</td>
+<td>Right (prefix)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-5-1">4.5.1 Bitwise AND (<code>&amp;</code>)<a class="heading-anchor" href="#sec-4-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Sets each bit of the result to 1 only if both corresponding input bits are 1.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ HasBit value mask;
+    <span class="tok-keyword">if</span> (value &amp; mask)
+        <span class="tok-keyword">print</span> <span class="tok-str">"Bit is set.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h3 id="sec-4-5-2">4.5.2 Bitwise OR (<code>|</code>)<a class="heading-anchor" href="#sec-4-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Sets each bit of the result to 1 if either corresponding input bit is 1.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ SetFlags flags new_flag;
+    <span class="tok-keyword">return</span> flags | new_flag;
+];
+</code></pre>
+<h3 id="sec-4-5-3">4.5.3 Bitwise NOT (<code>~</code>)<a class="heading-anchor" href="#sec-4-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Inverts every bit of its operand. This is a prefix unary operator.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ClearBit value mask;
+    <span class="tok-keyword">return</span> value &amp; (~mask);    <span class="tok-comment">! clear the bits specified by mask</span>
+];
+</code></pre>
+<p>As with logical <code>~~</code>, the bitwise <code>~</code> binds less tightly than the binary bitwise
+operators at the same precedence level. The expression <code>~X &amp; Y</code> is parsed as
+<code>~(X &amp; Y)</code>. Use parentheses to negate only <code>X</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">result = (~X) &amp; Y;     <span class="tok-comment">! negate X, then AND with Y</span>
+result = ~X &amp; Y;       <span class="tok-comment">! equivalent to ~(X &amp; Y)</span>
+</code></pre>
+<h3 id="sec-4-5-4">4.5.4 Distinguishing Logical and Bitwise Operators<a class="heading-anchor" href="#sec-4-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The logical and bitwise operators use distinct but visually similar symbols:</p>
+<table>
+<thead>
+<tr>
+<th>Logical</th>
+<th>Bitwise</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td><code>&amp;</code></td>
+<td>AND</td>
+</tr>
+<tr>
+<td>`</td>
+<td></td>
+<td>`</td>
+</tr>
+<tr>
+<td><code>~~</code></td>
+<td><code>~</code></td>
+<td>NOT</td>
+</tr>
+</tbody>
+</table>
+<p>The two families have <strong>different</strong> precedence levels: the logical operators sit
+at precedence 2 (low), while the bitwise operators sit at precedence 6 (high,
+alongside <code>*</code>, <code>/</code>, and <code>%</code>). Because the symbols look so similar, it is easy to
+type one when the other was intended, and the resulting expression may parse
+surprisingly. When mixing either family with comparisons or with each other, use
+parentheses to make intent explicit.</p>
+<h2 id="sec-4-6">4.6 The <code>or</code> Operator<a class="heading-anchor" href="#sec-4-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>or</code> operator has unique semantics. It is <strong>not</strong> a general boolean
+connective; it may only appear on the <strong>right-hand side</strong> of a comparison or
+condition operator, providing a list of alternative values to test against.</p>
+<h3 id="sec-4-6-1">4.6.1 Basic Semantics<a class="heading-anchor" href="#sec-4-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (x == <span class="tok-num">1</span> <span class="tok-keyword">or</span> <span class="tok-num">2</span> <span class="tok-keyword">or</span> <span class="tok-num">3</span>)      <span class="tok-comment">! true if x equals 1, 2, or 3</span>
+<span class="tok-keyword">if</span> (obj <span class="tok-keyword">has</span> light <span class="tok-keyword">or</span> open) <span class="tok-comment">! true if obj has light or open</span>
+<span class="tok-keyword">if</span> (obj <span class="tok-keyword">in</span> <span class="tok-keyword">box</span> <span class="tok-keyword">or</span> chest)   <span class="tok-comment">! true if obj is in box or in chest</span>
+</code></pre>
+<p>The compiler expands <code>x == 1 or 2 or 3</code> into the equivalent of
+<code>(x == 1) || (x == 2) || (x == 3)</code>, but more efficiently: it generates a
+sequence of branch instructions testing the left operand against each right
+value in turn, jumping to the &quot;true&quot; target as soon as any match succeeds.</p>
+<h3 id="sec-4-6-2">4.6.2 Negative-Sense Operators with <code>or</code><a class="heading-anchor" href="#sec-4-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For operators with negative sense (<code>~=</code>, <code>hasnt</code>, <code>notin</code>), <code>or</code> tests that the
+left operand matches <strong>none</strong> of the right values:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (x ~= <span class="tok-num">1</span> <span class="tok-keyword">or</span> <span class="tok-num">2</span> <span class="tok-keyword">or</span> <span class="tok-num">3</span>)        <span class="tok-comment">! true if x is not 1, 2, or 3</span>
+<span class="tok-keyword">if</span> (obj <span class="tok-keyword">hasnt</span> light <span class="tok-keyword">or</span> open) <span class="tok-comment">! true if obj lacks both light and open</span>
+<span class="tok-keyword">if</span> (obj <span class="tok-keyword">notin</span> <span class="tok-keyword">box</span> <span class="tok-keyword">or</span> chest)  <span class="tok-comment">! true if obj is in neither box nor chest</span>
+</code></pre>
+<p>This follows natural English phrasing rather than strict Boolean logic.
+Logically, <code>x ~= 1 or 2 or 3</code> means <code>(x ~= 1) &amp;&amp; (x ~= 2) &amp;&amp; (x ~= 3)</code>.</p>
+<h3 id="sec-4-6-3">4.6.3 Ordering Comparisons with <code>or</code><a class="heading-anchor" href="#sec-4-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>or</code> operator works with the comparison operators <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, and <code>&lt;=</code>,
+though the results can be unintuitive:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (x &gt; <span class="tok-num">100</span> <span class="tok-keyword">or</span> y)     <span class="tok-comment">! true if (x &gt; 100) or (x &gt; y)</span>
+<span class="tok-keyword">if</span> (x &lt; <span class="tok-num">100</span> <span class="tok-keyword">or</span> y)     <span class="tok-comment">! true if (x &lt; 100) or (x &lt; y)</span>
+</code></pre>
+<p>The <code>&gt;=</code> and <code>&lt;=</code> operators are implemented internally as the negations of <code>&lt;</code>
+and <code>&gt;</code> respectively. This means they interact with <code>or</code> using
+<strong>negative-sense</strong> semantics:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (x &lt;= <span class="tok-num">100</span> <span class="tok-keyword">or</span> y)    <span class="tok-comment">! true if (x &lt;= 100) AND (x &lt;= y)</span>
+<span class="tok-keyword">if</span> (x &gt;= <span class="tok-num">100</span> <span class="tok-keyword">or</span> y)    <span class="tok-comment">! true if (x &gt;= 100) AND (x &gt;= y)</span>
+</code></pre>
+<p>This is counterintuitive. The compiler issues a warning (&quot;The behavior of (&gt;=
+or) may be unexpected.&quot; or the <code>&lt;=</code> equivalent) when <code>or</code> is used with <code>&gt;=</code> or
+<code>&lt;=</code>. The clearest approach is to avoid <code>or</code> with ordering comparisons and write
+the conditions out explicitly.</p>
+<h3 id="sec-4-6-4">4.6.4 Restrictions on <code>or</code><a class="heading-anchor" href="#sec-4-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>or</code> operator has precedence 4, placing it between the comparison and
+condition operators (precedence 3) and the arithmetic operators (precedence 5).
+It may only appear as the right operand of a comparison or condition operator.
+Using <code>or</code> in any other position is a compile-time error:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! INVALID - or cannot be used as a standalone boolean connective:</span>
+<span class="tok-comment">! if (x or y) ...           ! compile-time error</span>
+
+<span class="tok-comment">! VALID - or as part of a comparison:</span>
+<span class="tok-keyword">if</span> (x == <span class="tok-num">1</span> <span class="tok-keyword">or</span> <span class="tok-num">2</span>) ...
+</code></pre>
+<h2 id="sec-4-7">4.7 Condition Operators<a class="heading-anchor" href="#sec-4-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Condition operators test object relationships and class membership. Each has a
+positive and a negated form. All are <strong>infix</strong>, <strong>non-associative</strong>, and share
+precedence level 3 with the comparison operators.</p>
+<h3 id="sec-4-7-1">4.7.1 <code>has</code> and <code>hasnt</code><a class="heading-anchor" href="#sec-4-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Test whether an object possesses (or lacks) a given attribute.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span> <span class="tok-keyword">has</span> light switchable;
+
+[ Main;
+    <span class="tok-keyword">if</span> (lamp <span class="tok-keyword">has</span> light)    <span class="tok-keyword">print</span> <span class="tok-str">"The lamp shines.<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (lamp <span class="tok-keyword">hasnt</span> open)   <span class="tok-keyword">print</span> <span class="tok-str">"The lamp is not open.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>On the Z-machine, <code>has</code> compiles to the <code>test_attr</code> instruction. <code>hasnt</code>
+compiles to the negated form of the same instruction.</p>
+<h3 id="sec-4-7-2">4.7.2 <code>in</code> and <code>notin</code><a class="heading-anchor" href="#sec-4-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Test whether an object is (or is not) a direct child of another object in the
+object tree.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> bag <span class="tok-str">"leather bag"</span>;
+<span class="tok-directive">Object</span> coin <span class="tok-str">"gold coin"</span>;
+
+[ Main;
+    <span class="tok-keyword">move</span> coin <span class="tok-keyword">to</span> bag;
+    <span class="tok-keyword">if</span> (coin <span class="tok-keyword">in</span> bag)       <span class="tok-keyword">print</span> <span class="tok-str">"The coin is in the bag.<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (coin <span class="tok-keyword">notin</span> player) <span class="tok-keyword">print</span> <span class="tok-str">"You don't have the coin.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>On the Z-machine, <code>in</code> compiles to the <code>jin</code> (jump-if-in) instruction.</p>
+<h3 id="sec-4-7-3">4.7.3 <code>ofclass</code> and <code>not ofclass</code><a class="heading-anchor" href="#sec-4-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Test whether an object is (or is not) a member of a given class. The negated
+form uses <code>~~</code> with <code>ofclass</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Treasure;
+Treasure diamond <span class="tok-str">"diamond"</span>;
+<span class="tok-directive">Object</span> rock <span class="tok-str">"ordinary rock"</span>;
+
+[ Main;
+    <span class="tok-keyword">if</span> (diamond <span class="tok-keyword">ofclass</span> Treasure)
+        <span class="tok-keyword">print</span> <span class="tok-str">"The diamond is a treasure.<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (~~(rock <span class="tok-keyword">ofclass</span> Treasure))
+        <span class="tok-keyword">print</span> <span class="tok-str">"The rock is not a treasure.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>There is no <code>notofclass</code> keyword. The negated form is represented internally but
+must be expressed with <code>~~</code> or by inverting the logic in source.</p>
+<h3 id="sec-4-7-4">4.7.4 <code>provides</code> and <code>not provides</code><a class="heading-anchor" href="#sec-4-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Test whether an object defines (or does not define) a given property.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span>
+  <span class="tok-keyword">with</span> brightness <span class="tok-num">3</span>;
+
+<span class="tok-directive">Object</span> rock <span class="tok-str">"ordinary rock"</span>;
+
+[ Main;
+    <span class="tok-keyword">if</span> (lamp <span class="tok-keyword">provides</span> brightness)
+        <span class="tok-keyword">print</span> <span class="tok-str">"Lamp has brightness property.<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (~~(rock <span class="tok-keyword">provides</span> brightness))
+        <span class="tok-keyword">print</span> <span class="tok-str">"Rock has no brightness property.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>Like <code>ofclass</code>, the negated form of <code>provides</code> exists internally but has no
+dedicated keyword. Use <code>~~</code> to negate.</p>
+<h3 id="sec-4-7-5">4.7.5 Using <code>or</code> with Condition Operators<a class="heading-anchor" href="#sec-4-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All condition operators work with <code>or</code> to test multiple values:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (obj <span class="tok-keyword">has</span> light <span class="tok-keyword">or</span> open)      <span class="tok-comment">! has light, or has open</span>
+<span class="tok-keyword">if</span> (obj <span class="tok-keyword">in</span> <span class="tok-keyword">box</span> <span class="tok-keyword">or</span> bag <span class="tok-keyword">or</span> chest) <span class="tok-comment">! in any of the three containers</span>
+</code></pre>
+<h2 id="sec-4-8">4.8 Property Access Operators<a class="heading-anchor" href="#sec-4-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Property operators read and inspect the properties of objects. They allow
+programs to access property values, property data addresses, and property data
+lengths.</p>
+<h3 id="sec-4-8-1">4.8.1 Property Read (<code>.</code>)<a class="heading-anchor" href="#sec-4-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>.</code> operator reads the current value of a common property from an object. If
+the object does not provide the property, the property's default value is
+returned.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> door <span class="tok-str">"oak door"</span>
+  <span class="tok-keyword">with</span> description <span class="tok-str">"A heavy oak door."</span>,
+       strength <span class="tok-num">5</span>;
+
+[ Main;
+    <span class="tok-keyword">print</span> door.strength;    <span class="tok-comment">! prints 5</span>
+];
+</code></pre>
+<p>On the Z-machine, <code>.</code> compiles to the <code>get_prop</code> instruction.</p>
+<p>Property read is also the basis for <strong>message sending</strong>: when a property holds a
+routine address, calling <code>object.property()</code> invokes that routine with <code>self</code>
+set to the object (see <a href="#sec-4-12-2" class="xref">§4.12.2</a>).</p>
+<h3 id="sec-4-8-2">4.8.2 Property Data Address (<code>.&amp;</code>)<a class="heading-anchor" href="#sec-4-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>.&amp;</code> operator returns the <strong>byte address</strong> of the raw data stored for a
+property on a specific object. If the object does not provide the property, the
+result is 0 (false).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> <span class="tok-keyword">box</span> <span class="tok-str">"box"</span>
+  <span class="tok-keyword">with</span> contents <span class="tok-num">10</span> <span class="tok-num">20</span> <span class="tok-num">30</span>;
+
+[ Main  addr;
+    addr = <span class="tok-keyword">box</span>.&amp;contents;
+    <span class="tok-keyword">if</span> (addr) <span class="tok-keyword">print</span> <span class="tok-str">"Property exists at address "</span>, addr, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>On the Z-machine, <code>.&amp;</code> compiles to the <code>get_prop_addr</code> instruction. The address
+points into the object's property table in dynamic memory.</p>
+<h3 id="sec-4-8-3">4.8.3 Property Data Length (<code>.#</code>)<a class="heading-anchor" href="#sec-4-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>.#</code> operator returns the <strong>length in bytes</strong> of the data stored for a
+property on a specific object. Combined with <code>.&amp;</code>, it allows iteration over
+multi-word property values.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> <span class="tok-keyword">box</span> <span class="tok-str">"box"</span>
+  <span class="tok-keyword">with</span> contents <span class="tok-num">10</span> <span class="tok-num">20</span> <span class="tok-num">30</span>;
+
+[ ShowContents obj  addr len i;
+    addr = obj.&amp;contents;
+    len  = obj.<span class="tok-meta">#contents</span>;
+    <span class="tok-keyword">if</span> (addr == <span class="tok-num">0</span>) <span class="tok-keyword">return</span>;
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : i &lt; len / WORDSIZE : i++)
+        <span class="tok-keyword">print</span> (addr--&gt;i), <span class="tok-str">" "</span>;
+];
+
+[ Main;
+    ShowContents(<span class="tok-keyword">box</span>);     <span class="tok-comment">! prints "10 20 30 "</span>
+];
+</code></pre>
+<p>On the Z-machine, <code>.#</code> compiles to a sequence of <code>get_prop_addr</code> followed by
+<code>get_prop_len</code>. If the property address is 0 (property not provided), the result
+is 0.</p>
+<h2 id="sec-4-9">4.9 Array Access Operators<a class="heading-anchor" href="#sec-4-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Two array-access operators read from and write to memory at computed addresses.</p>
+<h3 id="sec-4-9-1">4.9.1 Byte Access (<code>-&gt;</code>)<a class="heading-anchor" href="#sec-4-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-&gt;</code> operator reads a single <strong>byte</strong> from memory. The left operand is a
+base address, and the right operand is a byte offset.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> flags -&gt; <span class="tok-num">10</span>;       <span class="tok-comment">! 10-byte array</span>
+
+[ Main;
+    flags-&gt;<span class="tok-num">0</span> = <span class="tok-num">1</span>;        <span class="tok-comment">! set first byte to 1</span>
+    flags-&gt;<span class="tok-num">9</span> = <span class="tok-num">255</span>;      <span class="tok-comment">! set last byte to 255</span>
+    <span class="tok-keyword">print</span> flags-&gt;<span class="tok-num">0</span>;      <span class="tok-comment">! prints 1</span>
+];
+</code></pre>
+<p>On the Z-machine, <code>-&gt;</code> compiles to the <code>loadb</code> (load byte) instruction. Values
+read with <code>-&gt;</code> are always in the range 0-255.</p>
+<h3 id="sec-4-9-2">4.9.2 Word Access (<code>--&gt;</code>)<a class="heading-anchor" href="#sec-4-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>--&gt;</code> operator reads a full <strong>machine word</strong> from memory. The left operand
+is a base address and the right operand is a word index (not a byte offset).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> scores --&gt; <span class="tok-num">5</span>;       <span class="tok-comment">! 5-word array</span>
+
+[ Main;
+    scores--&gt;<span class="tok-num">0</span> = <span class="tok-num">100</span>;
+    scores--&gt;<span class="tok-num">4</span> = <span class="tok-num">999</span>;
+    <span class="tok-keyword">print</span> scores--&gt;<span class="tok-num">0</span>;     <span class="tok-comment">! prints 100</span>
+];
+</code></pre>
+<p>On the Z-machine, <code>--&gt;</code> compiles to the <code>loadw</code> (load word) instruction. Each
+element occupies <code>WORDSIZE</code> bytes (2 on Z-machine, 4 on Glulx), and the index is
+scaled accordingly.</p>
+<h3 id="sec-4-9-3">4.9.3 Array Operators as L-values<a class="heading-anchor" href="#sec-4-9-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Both <code>-&gt;</code> and <code>--&gt;</code> can appear on the left side of assignments, and with
+increment/decrement operators:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> data --&gt; <span class="tok-num">10</span>;
+
+[ Main;
+    data--&gt;<span class="tok-num">3</span> = <span class="tok-num">42</span>;         <span class="tok-comment">! word assignment</span>
+    data--&gt;<span class="tok-num">3</span>++;            <span class="tok-comment">! post-increment</span>
+    ++data--&gt;<span class="tok-num">3</span>;            <span class="tok-comment">! pre-increment</span>
+    data--&gt;<span class="tok-num">3</span>--;            <span class="tok-comment">! post-decrement</span>
+    --data--&gt;<span class="tok-num">3</span>;            <span class="tok-comment">! pre-decrement</span>
+    <span class="tok-keyword">print</span> data--&gt;<span class="tok-num">3</span>;        <span class="tok-comment">! prints 42 (net zero change after inc/dec)</span>
+];
+</code></pre>
+<p>The compiler translates these into combined load/store sequences using the
+appropriate byte (<code>storeb</code>) or word (<code>storew</code>) store instructions.</p>
+<h2 id="sec-4-10">4.10 The Superclass Operator (<code>::</code>)<a class="heading-anchor" href="#sec-4-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>::</code> operator accesses a <strong>property value as defined by a specific class</strong>,
+bypassing the object's own definition. Among user-accessible operators it has
+the highest precedence (level 13); a single internal level 14 exists for a
+compiler-generated stack-push operation used when lowering function-call
+arguments on Glulx, but that level is not accessible to ordinary user
+expressions (see <a href="#sec-4-13" class="xref">§4.13</a>).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Vehicle
+  <span class="tok-keyword">with</span> max_speed <span class="tok-num">60</span>;
+
+<span class="tok-directive">Class</span> SportsCar
+  <span class="tok-keyword">class</span> Vehicle
+  <span class="tok-keyword">with</span> max_speed <span class="tok-num">200</span>;
+
+SportsCar ferrari <span class="tok-str">"Ferrari"</span>;
+
+[ Main;
+    <span class="tok-keyword">print</span> ferrari.max_speed;              <span class="tok-comment">! prints 200 (own value)</span>
+    <span class="tok-keyword">print</span> ferrari.Vehicle::max_speed;     <span class="tok-comment">! prints 60  (inherited value)</span>
+];
+</code></pre>
+<p>The syntax is <code>object.Class::property</code>, which reads the value of <code>property</code> from
+<code>Class</code> rather than from the object or a derived class. This is particularly
+useful when a derived class wants to invoke the superclass's version of a
+method:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Animal
+  <span class="tok-keyword">with</span> speak [; <span class="tok-keyword">print</span> <span class="tok-str">"...<span class="tok-esc">^</span>"</span>; ];
+
+<span class="tok-directive">Class</span> Dog
+  <span class="tok-keyword">class</span> Animal
+  <span class="tok-keyword">with</span> speak [;
+      <span class="tok-keyword">print</span> <span class="tok-str">"Woof! "</span>;
+      <span class="tok-literal">self</span>.Animal::speak();    <span class="tok-comment">! call the superclass method</span>
+  ];
+</code></pre>
+<p>The compiler implements <code>::</code> using the <code>RA__Sc</code> veneer routine, which searches
+the class hierarchy for the property value belonging to the specified
+superclass.</p>
+<h2 id="sec-4-11">4.11 Assignment Operators<a class="heading-anchor" href="#sec-4-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-4-11-1">4.11.1 Simple Assignment (<code>=</code>)<a class="heading-anchor" href="#sec-4-11-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>=</code> operator stores a value into a variable, property, or array element. It
+has precedence 1 (the lowest of any operator except the comma) and is
+<strong>right-associative</strong>, allowing chained assignments:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main  a b c;
+    a = b = c = <span class="tok-num">0</span>;       <span class="tok-comment">! assigns 0 to c, then b, then a</span>
+];
+</code></pre>
+<p>The result of an assignment expression is the assigned value, which is why
+chaining works.</p>
+<h3 id="sec-4-11-2">4.11.2 Increment and Decrement (<code>++</code>, <code>--</code>)<a class="heading-anchor" href="#sec-4-11-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>You can use both prefix and postfix forms of the increment and decrement
+operators. In every case, the operand must be an <strong>l-value</strong>, such as a
+variable, array element, or property.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Form</th>
+<th>Returns</th>
+<th>Precedence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>++x</code></td>
+<td>Prefix increment</td>
+<td>New value (after increment)</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>x++</code></td>
+<td>Postfix increment</td>
+<td>Old value (before increment)</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>--x</code></td>
+<td>Prefix decrement</td>
+<td>New value (after decrement)</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>x--</code></td>
+<td>Postfix decrement</td>
+<td>Old value (before decrement)</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6">[ Main  x y;
+    x = <span class="tok-num">5</span>;
+    y = ++x;     <span class="tok-comment">! x becomes 6, y is 6</span>
+    y = x++;     <span class="tok-comment">! y is 6 (old value), x becomes 7</span>
+    y = --x;     <span class="tok-comment">! x becomes 6, y is 6</span>
+    y = x--;     <span class="tok-comment">! y is 6 (old value), x becomes 5</span>
+];
+</code></pre>
+<p>Increment and decrement work on array elements and properties as well as simple
+variables:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> counters --&gt; <span class="tok-num">5</span>;
+
+[ Main;
+    counters--&gt;<span class="tok-num">2</span> = <span class="tok-num">10</span>;
+    counters--&gt;<span class="tok-num">2</span>++;        <span class="tok-comment">! now 11</span>
+    ++counters--&gt;<span class="tok-num">2</span>;        <span class="tok-comment">! now 12</span>
+];
+</code></pre>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"lamp"</span>
+  <span class="tok-keyword">with</span> brightness <span class="tok-num">3</span>;
+
+[ Main;
+    lamp.brightness++;     <span class="tok-comment">! now 4</span>
+    --lamp.brightness;     <span class="tok-comment">! back to 3</span>
+];
+</code></pre>
+<p>For common properties on the Z-machine, the compiler emits an inline
+load-modify-store sequence using <code>get_prop</code>, the appropriate increment or
+decrement opcode, and <code>put_prop</code>. For individual properties on the Z-machine,
+and for property increments and decrements of either kind on Glulx, the compiler
+instead calls a veneer routine that performs the load-modify-store on the
+caller's behalf.</p>
+<h3 id="sec-4-11-3">4.11.3 Compound Assignment Through Properties and Arrays<a class="heading-anchor" href="#sec-4-11-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>There are no C-style compound assignment operators like <code>+=</code>, <code>-=</code>, <code>*=</code>, etc.
+To achieve the equivalent effect, write the operation explicitly:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> score;
+
+[ AddScore points;
+    score = score + points;        <span class="tok-comment">! no += operator</span>
+];
+</code></pre>
+<p>The <code>++</code> and <code>--</code> operators are the only compound modification operators
+available.</p>
+<h2 id="sec-4-12">4.12 Function Calls<a class="heading-anchor" href="#sec-4-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-4-12-1">4.12.1 Direct Function Calls<a class="heading-anchor" href="#sec-4-12-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A function call is written as a routine name (or expression evaluating to a
+routine address) followed by parenthesized arguments:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Square n;
+    <span class="tok-keyword">return</span> n * n;
+];
+
+[ Main;
+    <span class="tok-keyword">print</span> Square(<span class="tok-num">7</span>);       <span class="tok-comment">! prints 49</span>
+];
+</code></pre>
+<p>Function calls have precedence 11, placing them higher than most operators but
+lower than property selection (precedence 12) and the superclass operator (which
+is the highest user-accessible precedence at level 13).</p>
+<p>Arguments are passed by value. Extra arguments beyond the routine's declared
+locals are silently discarded. Missing arguments cause the corresponding locals
+to receive a value of 0.</p>
+<h3 id="sec-4-12-2">4.12.2 Message Sends<a class="heading-anchor" href="#sec-4-12-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The expression <code>object.property(args)</code> is a <strong>message send</strong>: it reads the
+property value from the object, treats it as a routine address, sets <code>self</code> to
+the object, and calls the routine with the given arguments.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span>
+  <span class="tok-keyword">with</span> describe [;
+      <span class="tok-keyword">print</span> <span class="tok-str">"The "</span>, (name) <span class="tok-literal">self</span>, <span class="tok-str">" glows softly.<span class="tok-esc">^</span>"</span>;
+  ];
+
+[ Main;
+    lamp.describe();       <span class="tok-comment">! self is lamp during the call</span>
+];
+</code></pre>
+<p>Message sends compile to the <code>CA__Pr</code> veneer routine, which handles property
+lookup, <code>self</code>/<code>sender</code> management, and the actual call.</p>
+<p>The <code>.()</code> syntax (call through common property) and <code>..()</code> syntax (call through
+individual property) are both supported. The <code>.()</code> form is the standard one;
+<code>..()</code> is used when working directly with individual properties (a rare,
+advanced technique).</p>
+<h3 id="sec-4-12-3">4.12.3 Indirect Function Calls<a class="heading-anchor" href="#sec-4-12-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A function can also be called indirectly through a variable holding a routine
+address:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Greet;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Hello!<span class="tok-esc">^</span>"</span>;
+];
+
+[ Main  fn;
+    fn = Greet;
+    indirect(fn);          <span class="tok-comment">! calls Greet</span>
+];
+</code></pre>
+<p>The <code>indirect()</code> built-in handles indirect calls with zero arguments. For calls
+with arguments, <code>indirect(fn, arg1, arg2, ...)</code> passes them through. On Glulx,
+the number of arguments that <code>indirect()</code> can accept is essentially unlimited.
+On the Z-machine (version 4 and later), the compiler rejects <code>indirect()</code> calls
+that pass more than seven items in total (the routine address plus six call
+arguments), so <code>indirect()</code> is limited to passing at most <strong>six</strong> arguments to
+the called function. A direct call such as <code>Foo(a1, ..., a7)</code> may carry one
+more, since the direct-call path accepts up to seven call arguments. On version
+3 story files, the underlying call opcode supports far fewer operands, and the
+limit drops to at most three arguments for both direct calls and <code>indirect()</code>.</p>
+<h2 id="sec-4-13">4.13 Operator Precedence Table<a class="heading-anchor" href="#sec-4-13" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following table lists all operators in order of precedence, from <strong>lowest</strong>
+to <strong>highest</strong>. Operators at the same precedence level are evaluated according
+to their stated associativity. The precedence numbers correspond to the internal
+levels defined in the compiler's operator table.</p>
+<table>
+<thead>
+<tr>
+<th>Prec.</th>
+<th>Operators</th>
+<th>Type</th>
+<th>Assoc.</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>,</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Comma (sequence)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>=</code></td>
+<td>Infix</td>
+<td>Right</td>
+<td>Assignment</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>&amp;&amp;</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Logical AND (short-circuit)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>`</td>
+<td></td>
+<td>`</td>
+<td>Infix</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>~~</code></td>
+<td>Prefix</td>
+<td>Right</td>
+<td>Logical NOT (see note below)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>==</code> <code>~=</code></td>
+<td>Infix</td>
+<td>None</td>
+<td>Equality / inequality</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td>Infix</td>
+<td>None</td>
+<td>Ordering comparisons</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>has</code> <code>hasnt</code></td>
+<td>Infix</td>
+<td>None</td>
+<td>Attribute testing</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>in</code> <code>notin</code></td>
+<td>Infix</td>
+<td>None</td>
+<td>Containment testing</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>ofclass</code></td>
+<td>Infix</td>
+<td>None</td>
+<td>Class membership testing</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>provides</code></td>
+<td>Infix</td>
+<td>None</td>
+<td>Property existence testing</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>or</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Multi-value condition (see <a href="#sec-4-6" class="xref">§4.6</a>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>+</code> <code>-</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Addition, subtraction</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>*</code> <code>/</code> <code>%</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Multiplication, division, remainder</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>&amp;</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Bitwise AND</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>|</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Bitwise OR</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>~</code></td>
+<td>Prefix</td>
+<td>Right</td>
+<td>Bitwise NOT (see note below)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>-&gt;</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Byte array access</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>--&gt;</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Word array access</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>-</code> (unary)</td>
+<td>Prefix</td>
+<td>Right</td>
+<td>Unary negation</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>++</code> <code>--</code> (prefix)</td>
+<td>Prefix</td>
+<td>Right</td>
+<td>Pre-increment, pre-decrement</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>++</code> <code>--</code> (postfix)</td>
+<td>Postfix</td>
+<td>Right</td>
+<td>Post-increment, post-decrement</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>.&amp;</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Property data address</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>.#</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Property data length (bytes)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>..&amp;</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Individual property data address</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>..#</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Individual property data length (bytes)</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>()</code></td>
+<td>-</td>
+<td>Left</td>
+<td>Function call</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>.</code> <code>..</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Property access / message send (<code>.</code> common, <code>..</code> individual)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>::</code></td>
+<td>Infix</td>
+<td>Left</td>
+<td>Superclass property access (highest user-accessible level)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><em>(internal)</em></td>
+<td>-</td>
+<td>-</td>
+<td>Compiler-generated stack-push used when lowering function-call arguments on Glulx (not for ordinary user code; see note)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-13-1">4.13.1 Precedence Notes<a class="heading-anchor" href="#sec-4-13-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Logical NOT (<code>~~</code>) and bitwise NOT (<code>~</code>):</strong> Although the table assigns <code>~~</code>
+precedence 2 (equal to <code>&amp;&amp;</code> and <code>||</code>) and <code>~</code> precedence 6 (equal to <code>&amp;</code> and
+<code>|</code>), both NOT operators are <strong>prefix</strong> unary operators. The compiler's
+shift-reduce parser treats them as binding to their entire right-hand
+subexpression at their own precedence level. The practical effect is:</p>
+<ul>
+<li><code>~~A &amp;&amp; B</code> is parsed as <code>~~(A &amp;&amp; B)</code>, as if <code>~~</code> had precedence 1.5.</li>
+<li><code>~A &amp; B</code> is parsed as <code>~(A &amp; B)</code>, as if <code>~</code> had precedence 5.5.</li>
+</ul>
+<p>To negate only the first operand, use parentheses: <code>(~~A) &amp;&amp; B</code> or <code>(~A) &amp; B</code>.</p>
+<p><strong>Non-associative operators:</strong> The comparison and condition operators
+(precedence 3) have <strong>no</strong> associativity. Writing <code>a == b == c</code> or <code>a &lt; b &lt; c</code>
+is a compile-time error. Each comparison must be joined with an explicit logical
+operator:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (a == b &amp;&amp; b == c) ...     <span class="tok-comment">! correct</span>
+<span class="tok-comment">! if (a == b == c) ...        ! compile-time error</span>
+</code></pre>
+<p><strong>Function call precedence anomaly:</strong> Function calls (precedence 11) interact
+specially with property selection (precedence 12). In the expression
+<code>alpha.beta(gamma)</code>, the <code>.</code> binds first (reading <code>alpha</code>'s <code>beta</code> property),
+and the result is called with <code>gamma</code> as the argument. In <code>beta(gamma).alpha</code>,
+the function call binds first, and <code>.alpha</code> is then applied to the return value.
+The compiler handles this through a special rule in the precedence comparison.
+When the left operator is a function call (precedence 11), and the right
+operator has precedence greater than 11, the function call is evaluated first.</p>
+<p><strong>The comma operator:</strong> The comma at precedence 0 is used primarily in <code>for</code>
+loop headers to separate multiple initializers or update expressions. It
+evaluates both operands and yields the value of the right operand.</p>
+<p><strong>Level 14 (compiler-internal stack push):</strong> The compiler's operator table
+includes one further level beyond the ones listed above, used internally when
+lowering function-call arguments on Glulx so that they are pushed onto the
+stack. It is not exposed to user code as a separate operator and never appears
+in source expressions; level 13 (<code>::</code>) remains the highest precedence accessible
+in normal programs.</p>
+<h2 id="sec-4-14">4.14 Expression Contexts<a class="heading-anchor" href="#sec-4-14" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler evaluates expressions differently depending on the <strong>context</strong> in
+which they appear. The compiler defines nine expression contexts, each with its
+own rules about what expressions are valid and how their values are used.</p>
+<h3 id="sec-4-14-1">4.14.1 Void Context (<code>VOID_CONTEXT</code>)<a class="heading-anchor" href="#sec-4-14-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An expression whose value is <strong>discarded</strong>. This is the context for standalone
+expression statements.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main  x;
+    x++;                   <span class="tok-comment">! increment is the side effect; value is discarded</span>
+    MyFunction();          <span class="tok-comment">! return value is discarded</span>
+    <span class="tok-keyword">print</span> <span class="tok-str">"hello<span class="tok-esc">^</span>"</span>;        <span class="tok-comment">! print is in void context</span>
+];
+</code></pre>
+<p>In void context, the compiler generates code for any side effects but does not
+store the expression's result. If the top-level operator produces a value but
+has no side effect (for example, an arithmetic operator used as a statement),
+the compiler raises the error &quot;Evaluating this has no effect:&quot; naming the
+offending operator. A purely logical expression used in void context (for
+example, <code>x == 5;</code> written instead of <code>x = 5;</code>) triggers the warning &quot;Logical
+expression has no side-effects.&quot;</p>
+<h3 id="sec-4-14-2">4.14.2 Condition Context (<code>CONDITION_CONTEXT</code>)<a class="heading-anchor" href="#sec-4-14-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An expression used to determine the direction of a conditional branch: the
+condition in an <code>if</code> statement, <code>while</code> loop, or <code>for</code> test.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (x &gt; <span class="tok-num">0</span>) ...             <span class="tok-comment">! x &gt; 0 is in condition context</span>
+<span class="tok-keyword">while</span> (count--) ...        <span class="tok-comment">! count-- is in condition context</span>
+</code></pre>
+<p>In a conditional context, the compiler generates branch instructions rather than
+computing a value. Comparison and condition operators compile directly to their
+corresponding branch opcodes, which is more efficient than computing a boolean
+value and then branching on it.</p>
+<h3 id="sec-4-14-3">4.14.3 Constant Context (<code>CONSTANT_CONTEXT</code>)<a class="heading-anchor" href="#sec-4-14-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An expression that must be <strong>fully evaluable at compile time</strong>. Used in
+<code>Constant</code> directives, array size specifications, and <code>#if</code> / <code>Iftrue</code>
+conditions.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> SIZE = <span class="tok-num">10</span> + <span class="tok-num">5</span>;    <span class="tok-comment">! 10 + 5 is in constant context</span>
+<span class="tok-directive">Array</span> table --&gt; SIZE;      <span class="tok-comment">! SIZE is in constant context</span>
+</code></pre>
+<p>In constant context, the compiler performs constant folding and rejects any
+expression containing variables, function calls, or other runtime constructs.
+Only literals, previously defined constants, and arithmetic on constants are
+permitted.</p>
+<h3 id="sec-4-14-4">4.14.4 Quantity Context (<code>QUANTITY_CONTEXT</code>)<a class="heading-anchor" href="#sec-4-14-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An expression whose <strong>value is needed</strong> as a data quantity. This is the most
+general context for subexpressions: the right-hand side of an assignment, a
+function argument, a <code>print</code> argument, or the operand of an arithmetic operator.</p>
+<pre data-lang="inform6"><code class="language-inform6">x = a + b;                 <span class="tok-comment">! a + b is in quantity context</span>
+MyFunc(x * <span class="tok-num">2</span>);             <span class="tok-comment">! x * 2 is in quantity context</span>
+<span class="tok-keyword">print</span> score;               <span class="tok-comment">! score is in quantity context</span>
+</code></pre>
+<p>In quantity context, the compiler generates code to compute the value and leave
+it in a specified result location (a variable or the stack).</p>
+<h3 id="sec-4-14-5">4.14.5 Action Context (<code>ACTION_Q_CONTEXT</code>)<a class="heading-anchor" href="#sec-4-14-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An expression appearing as an <strong>argument to an angle-bracket action statement</strong>,
+or as the parenthesized form of the action itself:</p>
+<pre data-lang="inform6"><code class="language-inform6">&lt;Take lamp&gt;;
+&lt;Insert button (random(pocket1, pocket2))&gt;;
+</code></pre>
+<p>Action context behaves like quantity context, except that postfixed brackets at
+the top level are <strong>not</strong> treated as a function call. That distinction is what
+allows the second example above to parse <code>button</code> and
+<code>(random(pocket1, pocket2))</code> as two separate arguments rather than as a single
+expression <code>button(random(pocket1, pocket2))</code>.</p>
+<h3 id="sec-4-14-6">4.14.6 Assembly Context (<code>ASSEMBLY_CONTEXT</code>)<a class="heading-anchor" href="#sec-4-14-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An expression appearing as an operand of an <strong>assembly language</strong> instruction
+(following <code>@</code>). Assembly context behaves like quantity context with two
+differences: the byte-array operator <code>-&gt;</code> is forbidden (because <code>-&gt;</code> is reserved
+at the assembly-statement level to mark the store destination), and unbracketed
+minus signs and parenthesized sub-expressions are treated the same way as in
+array context.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@add</span> x <span class="tok-num">1</span> -&gt; y;             <span class="tok-comment">! x, 1, and y are in assembly context;</span>
+                           <span class="tok-comment">! the -&gt; here is the store marker, not an</span>
+                           <span class="tok-comment">! operand operator</span>
+</code></pre>
+<h3 id="sec-4-14-7">4.14.7 Array Context (<code>ARRAY_CONTEXT</code>)<a class="heading-anchor" href="#sec-4-14-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An expression appearing in an <strong>array initializer</strong> list. Array context behaves
+like constant context with two additional rules: parenthesised groupings are
+always parsed as sub-expressions rather than as function calls (so
+<code>Array a --&gt; (1+2) (3+4);</code> cleanly yields two entries), and an unbracketed minus
+sign that could attach to either the previous entry or the next entry triggers
+the warning &quot;Without bracketing, the minus sign '-' is ambiguous.&quot;</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> rooms --&gt; Kitchen Hallway Garden;   <span class="tok-comment">! each name is in an array context</span>
+</code></pre>
+<h3 id="sec-4-14-8">4.14.8 For-Loop Initialization Context (<code>FORINIT_CONTEXT</code>)<a class="heading-anchor" href="#sec-4-14-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The initialization clause of a <code>for</code> loop. (The condition clause is parsed in
+condition context and the update clause in void context.) For-init context
+behaves like void context, except that the superclass operator <code>::</code> is forbidden
+at the top level: an unbracketed <code>::</code> ends the expression so that the
+surrounding <code>for</code> parser can recognize it as a marker for an omitted clause. To
+use <code>::</code> inside the initializer itself, wrap it in parentheses.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : i &lt; <span class="tok-num">10</span> : i++) ...   <span class="tok-comment">! i = 0 is in for-init context</span>
+</code></pre>
+<h3 id="sec-4-14-9">4.14.9 Return Context (<code>RETURN_Q_CONTEXT</code>)<a class="heading-anchor" href="#sec-4-14-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An expression appearing in a <code>return</code> statement. Return context behaves like
+quantity context, with one relaxation: a bare property name as the returned
+expression does <strong>not</strong> trigger the warning that quantity context would
+otherwise issue, because returning a property name (so that the caller can read
+or call it on <code>self</code>) is a legitimate idiom.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Double n;
+    <span class="tok-keyword">return</span> n * <span class="tok-num">2</span>;           <span class="tok-comment">! n * 2 is in the return context</span>
+];
+</code></pre>
+<h3 id="sec-4-14-10">4.14.10 Context Effects on Compilation<a class="heading-anchor" href="#sec-4-14-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The distinction between contexts has practical consequences:</p>
+<ol>
+<li>
+<p><strong>Condition vs. quantity:</strong> In the condition context, comparisons compile
+directly to branch instructions. In the quantity context, the same comparison
+must produce a value (0 or 1), which requires additional instruction-writing.
+<code>x = (a &gt; b)</code> forces the compiler to generate a less efficient sequence than
+<code>if (a &gt; b) x = 1; else x = 0;</code>.</p>
+</li>
+<li>
+<p><strong>Void context warnings:</strong> The compiler can detect useless expressions in
+void context-those with no side effects-and warn about them. This catches
+common mistakes like writing <code>x == 5;</code> (comparison, no effect) when <code>x = 5;</code>
+(assignment) was intended.</p>
+</li>
+<li>
+<p><strong>Constant context restrictions:</strong> Constant context prohibits runtime
+constructs entirely, and array context does too, since the compiler compiles
+it as constant context. The remaining contexts permit any valid expression,
+though the generated code differs.</p>
+</li>
+</ol>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch03.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 3: Variables and Scope</span></a><a class="pn pn-next" href="ch05.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 5: Statements and Control Flow</span></a></nav>
+</main>
+</div>
+</body>
+</html>

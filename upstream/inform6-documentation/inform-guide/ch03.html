@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch03">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3: Variables and Scope - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html" class="active" aria-current="page">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-3">Chapter 3: Variables and Scope</h1>
+<p>This chapter describes how named data is stored and retrieved: how variables are
+declared, what limits each target platform imposes, how names resolve when
+locals and globals share the same identifier, and how compile-time constants
+differ from runtime storage. Understanding these rules is essential for writing
+correct programs, particularly when moving code between the Z-machine and Glulx
+or when debugging name-shadowing problems.</p>
+<h2 id="sec-3-1">3.1 Global Variables<a class="heading-anchor" href="#sec-3-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A <strong>global variable</strong> is a named storage location accessible from every routine
+in a program. Globals are declared at the top level of the source with the
+<code>Global</code> directive, outside any routine or object definition.</p>
+<h3 id="sec-3-1-1">3.1.1 The <code>Global</code> Directive<a class="heading-anchor" href="#sec-3-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The basic syntax is:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> score;
+<span class="tok-directive">Global</span> turns;
+<span class="tok-directive">Global</span> max_carried = <span class="tok-num">100</span>;
+</code></pre>
+<p>Each <code>Global</code> directive introduces one variable name. An optional initializer,
+preceded by <code>=</code> or simply a space, sets the value the variable will hold when
+the program starts. If no initializer is given, the variable starts at zero.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> location = Kitchen;      <span class="tok-comment">! initialized to the object Kitchen</span>
+<span class="tok-directive">Global</span> darkness_flag = <span class="tok-num">1</span>;       <span class="tok-comment">! initialized to integer 1</span>
+<span class="tok-directive">Global</span> saved_score;             <span class="tok-comment">! initialized to 0</span>
+</code></pre>
+<p>The <code>=</code> sign is optional when giving an initial value. The following two
+declarations are equivalent:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> foo = <span class="tok-num">12</span>;
+<span class="tok-directive">Global</span> foo <span class="tok-num">12</span>;
+</code></pre>
+<p>This brings <code>Global</code> into harmony with <code>Constant</code>, for which <code>=</code> is optional as
+well.</p>
+<p>It is safe to declare a global variable multiple times. If a global is declared
+more than once, at most one declaration should give an initial value. It is also
+safe to give each declaration the <em>same</em> initial value, as long as the value is
+a compile-time constant.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> shared_flag;             <span class="tok-comment">! first declaration, no initial value</span>
+<span class="tok-directive">Global</span> shared_flag;             <span class="tok-comment">! redeclaration permitted</span>
+</code></pre>
+<h3 id="sec-3-1-2">3.1.2 Z-Machine Limits<a class="heading-anchor" href="#sec-3-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Z-machine]</strong> The Z-machine provides exactly <strong>240</strong> global variable slots.
+Seven of these are reserved by the compiler for internal use (four
+temporaries, <code>self</code>, <code>sender</code>, and <code>sw__var</code>), leaving exactly <strong>233</strong> slots
+for user-declared globals. Attempting to declare more produces a compile-time
+error.</p>
+</blockquote>
+<p>The hard limit of 240 is defined by the Z-machine specification: global
+variables occupy entries 16-255 of the variable space (entry 0 is the stack
+pointer <code>sp</code> and entries 1-15 are local variables). The compiler constant
+<code>MAX_ZCODE_GLOBAL_VARS</code> records this limit. In the <strong>traditional</strong> Z-code layout
+(the default), the seven reserved built-ins occupy slots 249-255 and the 233
+user globals run from slot 16 to slot 248.</p>
+<blockquote>
+<p>Note: the slot numbers given in this chapter describe that traditional layout.
+The compiler also supports an alternate &quot;compact&quot; layout, selected by the
+<code>$ZCODE_COMPACT_GLOBALS</code> setting, which packs the built-ins at the bottom of
+the global area (slots 16-22 in v4+, or 19-25 in v3 because the first three
+slots are hard-wired to the status line). When <code>$ZCODE_COMPACT_GLOBALS=1</code> is
+in effect, the specific slot numbers below differ; the <em>number</em> of reserved
+slots stays at seven.</p>
+</blockquote>
+<h3 id="sec-3-1-3">3.1.3 Glulx Limits<a class="heading-anchor" href="#sec-3-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Glulx]</strong> Glulx places no fixed upper bound on the number of global
+variables. The compiler allocates them dynamically, so a program may declare
+as many globals as memory permits.</p>
+</blockquote>
+<p>In practice, programs rarely approach even the Z-machine limit. The absence of a
+ceiling on Glulx simplifies ports of large Z-machine programs that previously
+needed to pack data into arrays to conserve global slots.</p>
+<h3 id="sec-3-1-4">3.1.4 Global Variable Storage<a class="heading-anchor" href="#sec-3-1-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Internally, the compiler indexes every variable-local and global-with a single
+numbering scheme. The stack pointer (<code>sp</code>) occupies index 0, local variables
+occupy indices 1 through <code>MAX_LOCAL_VARIABLES - 1</code>, and globals occupy indices
+starting at <code>MAX_LOCAL_VARIABLES</code>. On the Z-machine, <code>MAX_LOCAL_VARIABLES</code> is
+16, and because the seven compiler-reserved globals sit at the top of the global
+area in the traditional layout, the first user global is at index 16. On Glulx,
+<code>MAX_LOCAL_VARIABLES</code> is 119. The compiler reserves eleven built-in globals (the
+four temporaries, <code>self</code>, <code>sender</code>, <code>sw__var</code>, and four further internal slots:
+<code>sys__glob0</code>, <code>sys__glob1</code>, <code>sys__glob2</code>, and <code>sys_statusline_flag</code>) at indices
+119 through 129, so the first user global is index 130.</p>
+<p>In the Z-machine default layout, the values of all global variables are stored
+in a contiguous 480-byte table (240 words of 2 bytes each) within the game
+file's header-specified globals area. Under <code>$ZCODE_COMPACT_GLOBALS=1</code>, the
+table holds only as many words as there are declared globals (two bytes per
+global), with arrays packed immediately afterward. In Glulx, global variables
+are stored in a RAM segment whose size adjusts to the number of globals actually
+declared.</p>
+<h3 id="sec-3-1-5">3.1.5 Obsolete <code>Global</code> Array Syntax<a class="heading-anchor" href="#sec-3-1-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>In early versions of the compiler, the <code>Global</code> directive could also define
+arrays using forms like <code>Global array --&gt; 8;</code>. These obsolete forms are no
+longer supported. Use <code>Global</code> for variables and <code>Array</code> for arrays.</p>
+<h2 id="sec-3-2">3.2 Local Variables<a class="heading-anchor" href="#sec-3-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Local variables</strong> exist only within the routine in which they are declared.
+They are introduced as the parameter list of a routine header and cease to exist
+when the routine returns.</p>
+<h3 id="sec-3-2-1">3.2.1 Declaration Syntax<a class="heading-anchor" href="#sec-3-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Local variables are declared in the header of a routine definition, between the
+opening bracket <code>[</code> and the semicolon <code>;</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ MyRoutine x y z;
+    <span class="tok-comment">! x, y, z are local variables</span>
+    x = <span class="tok-num">10</span>;
+    y = x + <span class="tok-num">1</span>;
+    z = x * y;
+    <span class="tok-keyword">return</span> z;
+];
+</code></pre>
+<p>Every name listed before the semicolon is a local variable. When the routine is
+called, the first local receives the first argument, the second local receives
+the second argument, and so on. Locals for which no argument was passed are
+initialized to zero.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ AddThree a b c;
+    <span class="tok-keyword">return</span> a + b + c;
+];
+
+[ Main;
+    <span class="tok-keyword">print</span> AddThree(<span class="tok-num">10</span>, <span class="tok-num">20</span>, <span class="tok-num">30</span>);    <span class="tok-comment">! prints 60</span>
+    <span class="tok-keyword">print</span> AddThree(<span class="tok-num">10</span>, <span class="tok-num">20</span>);        <span class="tok-comment">! prints 30 (c is 0)</span>
+    <span class="tok-keyword">print</span> AddThree(<span class="tok-num">10</span>);            <span class="tok-comment">! prints 10 (b and c are 0)</span>
+    <span class="tok-keyword">print</span> AddThree();              <span class="tok-comment">! prints 0  (all are 0)</span>
+];
+</code></pre>
+<h3 id="sec-3-2-2">3.2.2 Default Values for Locals<a class="heading-anchor" href="#sec-3-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The language does not provide a syntax for assigning default values to local
+variables in their declarations. Every local variable begins life as zero unless
+the caller passes a corresponding argument. If you need a local initialized to a
+non-zero value, assign it at the start of the routine body:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ SearchRadius dist;
+    <span class="tok-keyword">if</span> (dist == <span class="tok-num">0</span>) dist = <span class="tok-num">5</span>;      <span class="tok-comment">! "default" of 5 when no arg passed</span>
+    <span class="tok-comment">! ... use dist ...</span>
+];
+</code></pre>
+<p>A common idiom uses extra local variables that are never intended to receive
+arguments, treating them as scratch storage:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Process  arg   i len tmp;
+    <span class="tok-comment">! 'arg' is an actual parameter; 'i', 'len', 'tmp' are scratch locals</span>
+    <span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : i &lt; <span class="tok-num">10</span> : i++) {
+        tmp = arg + i;
+        <span class="tok-comment">! ...</span>
+    }
+];
+</code></pre>
+<p>There is no syntactic distinction between a parameter and a scratch local; the
+division is purely a matter of convention and documentation.</p>
+<h3 id="sec-3-2-3">3.2.3 Z-Machine Limits<a class="heading-anchor" href="#sec-3-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Z-machine]</strong> Each routine may declare at most <strong>15</strong> local variables. The
+Z-machine architecture allocates local variable slots 1-15 (slot 0 is reserved
+for the stack pointer pseudo-variable <code>sp</code>). The compiler constant
+<code>MAX_LOCAL_VARIABLES</code> is 16, which includes <code>sp</code>.</p>
+</blockquote>
+<p>Any attempt to declare more than 15 locals in a Z-machine build produces a
+compile-time error. Programs approaching this limit can refactor by moving
+scratch variables into globals or by splitting the routine.</p>
+<h3 id="sec-3-2-4">3.2.4 Glulx Limits<a class="heading-anchor" href="#sec-3-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Glulx]</strong> Each routine may declare at most <strong>118</strong> local variables. Glulx
+sets <code>MAX_LOCAL_VARIABLES</code> to 119 (including the <code>sp</code> slot), giving 118 usable
+locals.</p>
+</blockquote>
+<p>In practice, 118 locals are far more than any routine will use. The higher limit
+is a natural consequence of Glulx's 4-byte local frame rather than the
+Z-machine's 1-byte slot indices.</p>
+<h2 id="sec-3-3">3.3 The Stack Pointer (<code>sp</code>)<a class="heading-anchor" href="#sec-3-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Both the Z-machine and Glulx reserve local variable slot 0 to represent the top
+of the evaluation stack. In assembly language, this slot is named <code>sp</code>. It is a
+pseudo-variable: reading <code>sp</code> pops the top value from the stack, and writing to
+<code>sp</code> pushes a value onto it.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ StackDemo;
+    <span class="tok-asm">@push</span> <span class="tok-num">42</span>;           <span class="tok-comment">! push 42 onto the stack</span>
+    <span class="tok-asm">@push</span> <span class="tok-num">58</span>;           <span class="tok-comment">! push 58 onto the stack</span>
+    <span class="tok-asm">@add</span> sp sp -&gt; sp;   <span class="tok-comment">! pop 58 and 42, push 100</span>
+    <span class="tok-asm">@print_num</span> sp;      <span class="tok-comment">! pop 100 and print it</span>
+];
+</code></pre>
+<p>The identifier <code>sp</code> is recognized <strong>only in assembly-language context</strong>- that
+is, within <code>@</code>-prefixed instructions. In ordinary expressions, the compiler
+manages the stack implicitly, and the name <code>sp</code> has no special meaning unless
+you have defined a local or global variable with that name (which is strongly
+discouraged).</p>
+<p>Because <code>sp</code> occupies slot 0, user local variables begin at slot 1. This is why
+the maximum number of user-declared locals is one fewer than
+<code>MAX_LOCAL_VARIABLES</code>.</p>
+<h2 id="sec-3-4">3.4 Scope Rules<a class="heading-anchor" href="#sec-3-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The language uses a simple, two-level scoping model: names are either <strong>local</strong>
+(visible only within one routine) or <strong>global</strong> (visible everywhere). There is
+no block-level scoping; a local variable declared in a routine header is visible
+throughout the entire body of that routine, including nested blocks.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Example x;
+    <span class="tok-keyword">if</span> (<span class="tok-num">1</span>) {
+        x = <span class="tok-num">42</span>;
+    }
+    <span class="tok-keyword">print</span> x;    <span class="tok-comment">! prints 42; x is in scope here</span>
+];
+</code></pre>
+<p>All locals share the same flat scope: the entire routine.</p>
+<h3 id="sec-3-4-1">3.4.1 Local Variables Shadow Globals<a class="heading-anchor" href="#sec-3-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When a local variable has the same name as a global variable, the local takes
+precedence within its routine. The global is completely hidden-there is no
+syntax for accessing it-for the duration of that routine's execution.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> count = <span class="tok-num">100</span>;
+
+[ ShowCount;
+    <span class="tok-keyword">print</span> count;             <span class="tok-comment">! prints 100-the global</span>
+];
+
+[ ResetCount count;
+    <span class="tok-comment">! 'count' here is a local, shadowing the global</span>
+    count = <span class="tok-num">0</span>;
+    <span class="tok-keyword">print</span> count;             <span class="tok-comment">! prints 0-the local</span>
+    ShowCount();             <span class="tok-comment">! prints 100-the global is unchanged</span>
+];
+</code></pre>
+<p>The compiler does not issue a warning about shadowing. This can lead to subtle
+bugs: a routine that intends to modify a global may inadvertently declare a
+local with the same name and leave the global untouched.</p>
+<h3 id="sec-3-4-2">3.4.2 Scope of Constants and Other Identifiers<a class="heading-anchor" href="#sec-3-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Constants, object names, class names, routine names, and property names are all
+<strong>global in scope</strong>. They are visible from the point of declaration onward
+through the rest of the source (and, for forward references resolved by
+back-patching, sometimes from earlier points as well). There is no mechanism for
+restricting a constant or object to a particular module or file.</p>
+<h2 id="sec-3-5">3.5 Variable Initialization<a class="heading-anchor" href="#sec-3-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-3-5-1">3.5.1 Global Initialization<a class="heading-anchor" href="#sec-3-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Every global variable is initialized at compile time. If the <code>Global</code> directive
+specifies an explicit value, that value is used; otherwise, the default is
+<strong>0</strong>.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> flags = <span class="tok-num">0</span>;          <span class="tok-comment">! explicitly zero (same as omitting the value)</span>
+<span class="tok-directive">Global</span> lamp_brightness = <span class="tok-num">3</span>; <span class="tok-comment">! explicitly 3</span>
+<span class="tok-directive">Global</span> turn_count;          <span class="tok-comment">! implicitly 0</span>
+</code></pre>
+<p>The initializer is evaluated in a constant context: it must be a compile-time
+constant expression. Object names, routine addresses, string addresses, and
+literal integers are all valid. Expressions involving runtime computation are
+not.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span>;
+
+<span class="tok-directive">Global</span> starting_lamp = lamp;          <span class="tok-comment">! valid: object number is constant</span>
+<span class="tok-directive">Global</span> greeting = <span class="tok-str">"Hello, world!"</span>;    <span class="tok-comment">! valid: string address is constant</span>
+</code></pre>
+<p>At runtime, global variable values are mutable. The initial values are stored in
+the game file and loaded into memory when the program starts. Restarting the
+game resets all globals to their initial values.</p>
+<h3 id="sec-3-5-2">3.5.2 Local Initialization<a class="heading-anchor" href="#sec-3-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Local variables are initialized at <strong>call time</strong>, not at compile time. When a
+routine is entered:</p>
+<ol>
+<li>Each local that corresponds to a passed argument receives the value of that
+argument.</li>
+<li>All remaining locals are set to <strong>0</strong>.</li>
+</ol>
+<p>This happens automatically on every call. There is no way to give a local a
+compile-time default other than zero.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Triple n;
+    <span class="tok-keyword">return</span> n * <span class="tok-num">3</span>;       <span class="tok-comment">! n holds whatever the caller passed</span>
+];
+
+[ Main;
+    <span class="tok-keyword">print</span> Triple(<span class="tok-num">7</span>);    <span class="tok-comment">! n starts as 7, result is 21</span>
+    <span class="tok-keyword">print</span> Triple();     <span class="tok-comment">! n starts as 0, result is 0</span>
+];
+</code></pre>
+<h2 id="sec-3-6">3.6 Special Variables<a class="heading-anchor" href="#sec-3-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler predefines two global variables that carry information about the
+current message-sending context.</p>
+<h3 id="sec-3-6-1">3.6.1 <code>self</code><a class="heading-anchor" href="#sec-3-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The variable <code>self</code> refers to the <strong>object currently receiving a message</strong>-that
+is, the object whose property routine is executing. When a property routine is
+called via the <code>.</code> (property) or <code>..</code> (individual property) operators, the
+compiled code (in particular, the small set of internal &quot;veneer&quot; routines that
+the compiler emits to implement these operators) saves the previous value of
+<code>self</code>, sets <code>self</code> to the object on the left side of the operator, calls the
+routine, and then restores the previous <code>self</code> on return. The Z-machine and
+Glulx interpreters themselves do not know of <code>self</code>; it is an ordinary global
+variable, and its save-set-restore behavior is part of the code the compiler
+stitches in around the call.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span>
+  <span class="tok-keyword">with</span> brightness <span class="tok-num">3</span>,
+       describe [;
+           <span class="tok-keyword">print</span> <span class="tok-str">"The "</span>, (name) <span class="tok-literal">self</span>, <span class="tok-str">" glows softly.<span class="tok-esc">^</span>"</span>;
+           <span class="tok-comment">! 'self' is 'lamp' here</span>
+       ];
+</code></pre>
+<p>Outside a property routine, <code>self</code> retains whatever value it had from the most
+recent message send. It is not automatically cleared.</p>
+<p>The compiler stores <code>self</code> in a reserved global variable slot. In Z-machine
+builds using the traditional global layout, <code>self</code> occupies global slot <strong>251</strong>
+(with slots 252-255 holding the four temporary globals, slot 250 holding
+<code>sender</code>, and slot 249 holding <code>sw__var</code>). In Glulx builds, it occupies the
+global index <code>MAX_LOCAL_VARIABLES + 4</code> (index 123 with the default
+configuration).</p>
+<h3 id="sec-3-6-2">3.6.2 <code>sender</code><a class="heading-anchor" href="#sec-3-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The variable <code>sender</code> records the <strong>object that initiated the current message</strong>.
+When an object's property routine calls another object's property, <code>sender</code> in
+the callee is set to the calling object.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> guard <span class="tok-str">"burly guard"</span>
+  <span class="tok-keyword">with</span> react_before [;
+      <span class="tok-keyword">if</span> (<span class="tok-literal">sender</span> == player) <span class="tok-str">"The guard eyes you suspiciously."</span>;
+  ];
+</code></pre>
+<p>Like <code>self</code>, <code>sender</code> is a compiler-reserved global. In the traditional
+Z-machine layout, it occupies global slot <strong>250</strong>, and on Glulx it occupies
+global index <code>MAX_LOCAL_VARIABLES + 5</code> (index 124).</p>
+<p>In practice, <code>sender</code> is used much less frequently than <code>self</code>. Most programs
+interact with <code>self</code> constantly and with <code>sender</code> only in advanced
+message-routing patterns.</p>
+<h3 id="sec-3-6-3">3.6.3 Internal Temporary Variables<a class="heading-anchor" href="#sec-3-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler also reserves several global variables for internal expression
+evaluation. These are named <code>temp_global</code>, <code>temp__global2</code>, <code>temp__global3</code>, and
+<code>temp__global4</code>. A further reserved variable, <code>sw__var</code>, is used internally by
+the compiler, principally to hold the current action during property-message
+dispatch (such as <code>react_before</code> and <code>react_after</code> handling) and as the implicit
+switch variable for case clauses inside property-value routines. These variables
+should never be accessed directly by user code; their values are ephemeral and
+may change between any two statements.</p>
+<h2 id="sec-3-7">3.7 System-Defined Globals<a class="heading-anchor" href="#sec-3-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The standard library declares several global variables that form the backbone of
+the interactive-fiction world model. These include:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>location</code></td>
+<td>The room the player currently occupies</td>
+</tr>
+<tr>
+<td><code>player</code></td>
+<td>The object representing the player character</td>
+</tr>
+<tr>
+<td><code>actor</code></td>
+<td>The actor performing the current action</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>The action currently being processed</td>
+</tr>
+<tr>
+<td><code>noun</code></td>
+<td>The primary object of the current action</td>
+</tr>
+<tr>
+<td><code>second</code></td>
+<td>The secondary object (e.g., &quot;put X <strong>in</strong> Y&quot;)</td>
+</tr>
+<tr>
+<td><code>inp1</code>, <code>inp2</code></td>
+<td>Raw parsed inputs (before noun resolution)</td>
+</tr>
+<tr>
+<td><code>the_time</code></td>
+<td>Current game time (in minutes since midnight)</td>
+</tr>
+<tr>
+<td><code>score</code></td>
+<td>The player's current score</td>
+</tr>
+<tr>
+<td><code>turns</code></td>
+<td>The number of turns elapsed</td>
+</tr>
+<tr>
+<td><code>deadflag</code></td>
+<td>Non-zero when the game is over</td>
+</tr>
+<tr>
+<td><code>notify_mode</code></td>
+<td>Whether to print score-change notifications</td>
+</tr>
+<tr>
+<td><code>inventory_stage</code></td>
+<td>Controls two-stage inventory listing</td>
+</tr>
+<tr>
+<td><code>real_location</code></td>
+<td>The player's actual room (may differ from <code>location</code> in darkness)</td>
+</tr>
+</tbody>
+</table>
+<p>These variables are ordinary globals declared with <code>Global</code> in the library
+source files. They have no special status in the compiler; their meaning comes
+entirely from the library code that reads and writes them. A full treatment of
+library globals appears in Part 3.</p>
+<p>When writing library-independent code (for example, using an alternative library
+such as PunyInform), some of these names may differ or be absent. The core
+compiler recognizes only <code>self</code>, <code>sender</code>, <code>sw__var</code>, its internal temporaries,
+and a handful of further reserved slots (<code>sys__glob0</code>, <code>sys__glob1</code>,
+<code>sys__glob2</code>, and, on Glulx, <code>sys_statusline_flag</code>)-everything else is
+library-defined.</p>
+<h2 id="sec-3-8">3.8 Constants<a class="heading-anchor" href="#sec-3-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A <strong>constant</strong> is a named value fixed at compile time. Constants cannot be
+assigned at runtime; they exist only in the compiler's symbol table and are
+substituted directly into the generated code wherever they appear.</p>
+<h3 id="sec-3-8-1">3.8.1 The <code>Constant</code> Directive<a class="heading-anchor" href="#sec-3-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Constants are declared with the <code>Constant</code> directive:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> MAX_SCORE = <span class="tok-num">350</span>;
+<span class="tok-directive">Constant</span> STARTING_ROOM = Kitchen;
+<span class="tok-directive">Constant</span> BANNER_TEXT = <span class="tok-str">"Welcome to Adventure!"</span>;
+</code></pre>
+<p>The <code>=</code> sign is optional:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> MAX_SCORE <span class="tok-num">350</span>;           <span class="tok-comment">! equivalent to the above</span>
+</code></pre>
+<p>Multiple constants may be declared in a single directive, separated by commas:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> NORTH = <span class="tok-num">1</span>, SOUTH = <span class="tok-num">2</span>, EAST = <span class="tok-num">3</span>, WEST = <span class="tok-num">4</span>;
+</code></pre>
+<p>A constant declared with no value receives the value <strong>0</strong>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> DEBUG_MODE;              <span class="tok-comment">! value is 0</span>
+</code></pre>
+<h3 id="sec-3-8-2">3.8.2 Constant Expressions<a class="heading-anchor" href="#sec-3-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The value of a constant must be a <strong>compile-time constant expression</strong>-an
+expression that the compiler can evaluate fully without running the program.
+Valid constant expressions include:</p>
+<ul>
+<li>Integer literals: <code>42</code>, <code>$FF</code>, <code>$$10101010</code></li>
+<li>Character literals: <code>'a'</code></li>
+<li>String literals: <code>&quot;hello&quot;</code></li>
+<li>Other constant names: <code>MAX_SCORE</code></li>
+<li>Object names: <code>Kitchen</code></li>
+<li>Routine addresses: <code>MyFunc</code></li>
+<li>Arithmetic on constants: <code>MAX_SCORE + 1</code></li>
+<li>The <code>#</code> notation for system constants: <code>#largest_object</code></li>
+</ul>
+<p>Invalid constant expressions include anything that depends on runtime state,
+such as global or local variable values, function calls, or property lookups.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> DOUBLE_MAX = MAX_SCORE * <span class="tok-num">2</span>;     <span class="tok-comment">! valid: both operands are constants</span>
+<span class="tok-directive">Constant</span> TABLE_SIZE = <span class="tok-num">10</span> + HEADER_WORDS; <span class="tok-comment">! valid if HEADER_WORDS is a constant</span>
+</code></pre>
+<h3 id="sec-3-8-3">3.8.3 Predefined Constants<a class="heading-anchor" href="#sec-3-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler automatically defines several constants that describe the
+compilation environment:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TARGET_ZCODE</code></td>
+<td>Defined when compiling for the Z-machine</td>
+</tr>
+<tr>
+<td><code>TARGET_GLULX</code></td>
+<td>Defined when compiling for Glulx</td>
+</tr>
+<tr>
+<td><code>WORDSIZE</code></td>
+<td>2 on Z-machine, 4 on Glulx</td>
+</tr>
+<tr>
+<td><code>DICT_WORD_SIZE</code></td>
+<td>Bytes of encoded text per dictionary word: <strong>4</strong> in Z-machine v3, <strong>6</strong> in Z-machine v4+. In Glulx, equals the <code>$DICT_WORD_SIZE</code> setting (number of characters; multiplied by <code>$DICT_CHAR_SIZE</code> to get bytes)</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>nothing</code></td>
+<td>0 (the null object)</td>
+</tr>
+</tbody>
+</table>
+<p>Additional system constants are accessible through the <code>#</code> prefix notation, such
+as <code>#largest_object</code>, <code>#dictionary_table</code>, and <code>#grammar_table</code>. For a complete
+reference, see Appendix G (System Constants Reference).</p>
+<h3 id="sec-3-8-4">3.8.4 Constants vs. Global Variables<a class="heading-anchor" href="#sec-3-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>It is important to distinguish constants from globals:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th><code>Constant</code></th>
+<th><code>Global</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutable at runtime?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Occupies memory at runtime?</td>
+<td>No (inlined)</td>
+<td>Yes (one word)</td>
+</tr>
+<tr>
+<td>Valid in constant contexts?</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Can be used in <code>Iftrue</code> / <code>Iffalse</code>?</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Counted toward global limit?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Because constants are inlined, they incur no runtime memory cost and no
+variable-slot cost. Prefer <code>Constant</code> over <code>Global</code> for any value that does not
+change during execution.</p>
+<h3 id="sec-3-8-5">3.8.5 Redefining Constants<a class="heading-anchor" href="#sec-3-8-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>By default, redefining a constant that already has a value produces a
+compile-time error. However, the compiler allows redefinition in specific cases:</p>
+<ul>
+<li>A constant declared with the <code>Default</code> directive is a <strong>weak</strong> definition: it
+takes effect only if no prior <code>Constant</code> with that name exists. This is the
+standard mechanism for library defaults.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Default</span> MAX_SCORE <span class="tok-num">100</span>;            <span class="tok-comment">! used if MAX_SCORE is not already defined</span>
+</code></pre>
+<ul>
+<li>
+<p>Conditional compilation (<code>Ifdef</code>, <code>Ifndef</code>) can guard constant declarations to
+prevent redefinition.</p>
+</li>
+<li>
+<p>The <code>Undef</code> directive removes a constant's definition, allowing it to be
+redefined:</p>
+</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> GAME_VERSION = <span class="tok-num">1</span>;
+<span class="tok-directive">Undef</span> GAME_VERSION;
+<span class="tok-directive">Constant</span> GAME_VERSION = <span class="tok-num">2</span>;             <span class="tok-comment">! now GAME_VERSION is 2</span>
+</code></pre>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch02.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 2: Types and Values</span></a><a class="pn pn-next" href="ch04.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 4: Expressions and Operators</span></a></nav>
+</main>
+</div>
+</body>
+</html>

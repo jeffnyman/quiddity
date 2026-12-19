@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9: The Dictionary - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html" class="active" aria-current="page">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-9">Chapter 9: The Dictionary</h1>
+<p>This chapter describes the dictionary: a compile-time data structure that maps
+textual words to compact binary entries used by the parser at runtime. Every
+single-quoted word that appears in source code creates or references an entry in
+the dictionary, and the parser consults this table to recognize words typed by
+the player.</p>
+<h2 id="sec-9-1">9.1 Overview<a class="heading-anchor" href="#sec-9-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The dictionary is a sorted table of word entries built by the compiler and
+embedded in the output story file. Its primary purpose is to allow the runtime
+parser to look up words from the player's input and determine what they mean -
+whether a word is a verb, a noun, a preposition, or some combination of these.</p>
+<p>Every single-quoted word of two or more characters in source code (such as
+<code>'lamp'</code> or <code>'take'</code>) causes the compiler to create or locate an entry in the
+dictionary. (A single-character single-quoted literal such as <code>'a'</code> is instead a
+character constant - the character's ZSCII value, or its Unicode code point on
+Glulx - not a dictionary word; see <a href="ch01.html#sec-1-7" class="xref">§1.7</a>.) The compiler assigns flag bits to each
+entry based on how the word is used: words appearing in <code>Verb</code> directives
+receive verb and preposition flags, words in <code>name</code> properties receive noun
+flags, and so on. At runtime, the parser tokenizes the player's input, looks up
+each token in the dictionary, and uses the flags and associated data to
+interpret the command.</p>
+<p>Dictionary entries are stored in alphabetical order and encoded in a compact
+binary format that differs between the Z-machine and Glulx virtual machines. The
+compiler handles all encoding automatically; the programmer interacts with the
+dictionary through single-quoted word literals, the <code>Dictionary</code> directive, and
+a small set of compiler constants for low-level access.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span>
+  <span class="tok-keyword">with</span> name <span class="tok-dict">'brass'</span> <span class="tok-dict">'lamp'</span> <span class="tok-dict">'lantern'</span>,
+       description <span class="tok-str">"A well-polished brass lamp."</span>;
+
+[ Main;
+    <span class="tok-comment">! Each word in 'name' creates a dictionary entry.</span>
+    <span class="tok-keyword">print</span> <span class="tok-str">"'lamp' is at address "</span>, <span class="tok-dict">'lamp'</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<h2 id="sec-9-2">9.2 Dictionary Word Literals<a class="heading-anchor" href="#sec-9-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A <strong>dictionary word literal</strong> is a word enclosed in single quotes. It evaluates
+at runtime to the address of the corresponding entry in the dictionary table. If
+the word does not yet exist in the dictionary, the compiler creates a new entry
+for it.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (w == <span class="tok-dict">'take'</span>) <span class="tok-keyword">print</span> <span class="tok-str">"You said take!<span class="tok-esc">^</span>"</span>;
+<span class="tok-keyword">if</span> (w == <span class="tok-dict">'get'</span>)  <span class="tok-keyword">print</span> <span class="tok-str">"You said get!<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>Dictionary words appear most commonly in three contexts:</p>
+<ol>
+<li>
+<p><strong><code>name</code> properties</strong> - listing the words that the parser should recognize as
+referring to an object:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> -&gt; sword <span class="tok-str">"rusty sword"</span>
+  <span class="tok-keyword">with</span> name <span class="tok-dict">'rusty'</span> <span class="tok-dict">'sword'</span> <span class="tok-dict">'blade'</span> <span class="tok-dict">'weapon'</span>;
+</code></pre>
+</li>
+<li>
+<p><strong><code>Verb</code> directives</strong> - defining the grammar that the parser uses to
+interpret player commands:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'take'</span> <span class="tok-dict">'get'</span> <span class="tok-dict">'grab'</span>
+    * noun -&gt; Take
+    * <span class="tok-dict">'up'</span> noun -&gt; Take;
+</code></pre>
+</li>
+<li>
+<p><strong>Explicit comparisons</strong> - testing a parsed word against a known dictionary
+entry in game code:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ TryDirection w;
+    <span class="tok-keyword">if</span> (w == <span class="tok-dict">'north'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'south'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'east'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'west'</span>)
+        <span class="tok-keyword">print</span> <span class="tok-str">"That's a compass direction.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+</li>
+</ol>
+<h3 id="sec-9-2-1">9.2.1 Case Insensitivity<a class="heading-anchor" href="#sec-9-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Dictionary lookups are case-insensitive. The words <code>'Take'</code>, <code>'take'</code>, and
+<code>'TAKE'</code> all refer to the same dictionary entry. This matches the behavior of
+the runtime parser, which converts player input to lowercase before performing
+dictionary lookups.</p>
+<h3 id="sec-9-2-2">9.2.2 Double-Quoted Dictionary Words<a class="heading-anchor" href="#sec-9-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>In most contexts, dictionary words are written with single quotes. However, a
+few directives also accept a double-quoted string in a position that would
+otherwise hold a dictionary word literal, and treat the entire string as a
+single dictionary entry. These are the <code>Dictionary</code> directive (<a href="#sec-9-6" class="xref">§9.6</a>), the verb
+synonyms and grammar-line prepositions of the <code>Verb</code> and <code>Extend</code> directives,
+and double-quoted values inside the built-in <code>name</code> property.</p>
+<h2 id="sec-9-3">9.3 Word Length Limits<a class="heading-anchor" href="#sec-9-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Dictionary words have a maximum number of significant characters. Any characters
+beyond this limit are silently truncated, which means that two words differing
+only after the cutoff point will map to the same dictionary entry.</p>
+<h3 id="sec-9-3-1">9.3.1 Z-Machine Limits<a class="heading-anchor" href="#sec-9-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Z-machine]</strong> In Z-machine version 3, only the first <strong>6 characters</strong> of a
+dictionary word are significant (though internally only 4 bytes of Z-encoded
+text are stored). In versions 4 and above, the first <strong>9 characters</strong> are
+significant (6 bytes of Z-encoded text).</p>
+</blockquote>
+<p>This means that in a version 5 game (the most common Z-machine target), the
+words <code>'pineapple'</code> (9 characters) and <code>'pineapples'</code> (10 characters) are
+encoded identically - the trailing <code>'s'</code> is lost:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! In Z-machine v5, these refer to the SAME dictionary entry:</span>
+<span class="tok-directive">Object</span> -&gt; pineapple <span class="tok-str">"pineapple"</span>
+  <span class="tok-keyword">with</span> name <span class="tok-dict">'pineapple'</span> <span class="tok-dict">'pineapples'</span>;
+  <span class="tok-comment">! Truncation is silent; no warning is issued. The two</span>
+  <span class="tok-comment">! literals produce the same dictionary entry.</span>
+</code></pre>
+<p>The virtual machine specification fixes the Z-machine word size: the compiler
+automatically limits each dictionary entry's encoded text to 4 bytes (v3) or 6
+bytes (v4+), and the memory setting <code>$DICT_WORD_SIZE</code> is ignored when targeting
+Z-code.</p>
+<blockquote>
+<p><strong>Note:</strong> Due to a current compiler quirk, explicitly attempting to set
+<code>$DICT_WORD_SIZE</code> to any value other than 6 on the command line (or in an <code>!%</code>
+header comment) for a Z-code game will produce a fatal error, <em>even if the
+value matches the version's natural byte size</em> (for example,
+<code>$DICT_WORD_SIZE=4</code> for v3). To compile cleanly, omit the setting and let the
+compiler choose the correct size for the target version.</p>
+</blockquote>
+<h3 id="sec-9-3-2">9.3.2 Glulx Limits<a class="heading-anchor" href="#sec-9-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Glulx]</strong> On Glulx, the number of significant characters is controlled by
+the <code>$DICT_WORD_SIZE</code> setting (default: <strong>9</strong>). The byte size of each
+character is controlled by <code>$DICT_CHAR_SIZE</code> (default: <strong>1</strong>; set to <strong>4</strong> for
+full Unicode support).</p>
+</blockquote>
+<p>Because Glulx supports configuration, the programmer can increase the dictionary
+word size to avoid truncation. Setting <code>$DICT_CHAR_SIZE</code> to 4 enables full
+Unicode dictionary words:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $DICT_WORD_SIZE=12</span>
+<span class="tok-comment">!% $DICT_CHAR_SIZE=4</span>
+<span class="tok-comment">! First 12 characters are significant, 4 bytes per character (Unicode).</span>
+</code></pre>
+<p>The total byte size of the encoded word portion of each dictionary entry is
+<code>DICT_WORD_SIZE × DICT_CHAR_SIZE</code>.</p>
+<h3 id="sec-9-3-3">9.3.3 The Truncation Flag<a class="heading-anchor" href="#sec-9-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When a dictionary word is longer than the significant character limit, the
+compiler can optionally set the <code>TRUNC_DFLAG</code> (bit 6) on the entry to indicate
+that truncation occurred. The <code>$DICT_TRUNCATE_FLAG</code> setting controls this
+behavior:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $DICT_TRUNCATE_FLAG=1</span>
+<span class="tok-comment">! Truncated dictionary entries will now have bit 6 set in their flags.</span>
+</code></pre>
+<p>When <code>$DICT_TRUNCATE_FLAG</code> is 0 (the default), bit 6 is instead set on all verb
+words - a legacy behavior where <code>TRUNC_DFLAG</code> acts as an additional verb marker.
+When <code>$DICT_TRUNCATE_FLAG</code> is 1, bit 6 is used exclusively to mark truncated
+words (verbs or otherwise), and verbs no longer automatically receive this bit.
+Enabling the truncation flag can be useful for games that want to warn players
+when their input is truncated.</p>
+<h2 id="sec-9-4">9.4 Dictionary Flags<a class="heading-anchor" href="#sec-9-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Each dictionary entry has a set of associated flag bits stored in the first data
+field (<code>#dict_par1</code>). These flags describe how the word is used in the game's
+grammar and object definitions. The compiler sets most flags automatically based
+on where the word appears in source code.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VERB_DFLAG</code></td>
+<td>1</td>
+<td>Word is used as a verb in grammar</td>
+</tr>
+<tr>
+<td><code>META_DFLAG</code></td>
+<td>2</td>
+<td>Word is a meta-verb (always paired with <code>VERB_DFLAG</code>)</td>
+</tr>
+<tr>
+<td><code>PLURAL_DFLAG</code></td>
+<td>4</td>
+<td>Word is a plural form (set by <code>//p</code> suffix)</td>
+</tr>
+<tr>
+<td><code>PREP_DFLAG</code></td>
+<td>8</td>
+<td>Word is used as a preposition in grammar</td>
+</tr>
+<tr>
+<td><code>SING_DFLAG</code></td>
+<td>16</td>
+<td>Word is a singular form (set by <code>//s</code> suffix)</td>
+</tr>
+<tr>
+<td><code>TRUNC_DFLAG</code></td>
+<td>64</td>
+<td>Word was truncated (if <code>$DICT_TRUNCATE_FLAG</code> enabled)</td>
+</tr>
+<tr>
+<td><code>NOUN_DFLAG</code></td>
+<td>128</td>
+<td>Word is used as a noun (set by <code>//n</code> suffix)</td>
+</tr>
+</tbody>
+</table>
+<p>The flags are bit values and can be combined. When the same word appears in
+multiple contexts, the flags are combined with bitwise OR. For example, a word
+that is both a verb and a preposition will have both <code>VERB_DFLAG</code> and
+<code>PREP_DFLAG</code> set, for a combined flag value of 1 | 8 = 9.</p>
+<h3 id="sec-9-4-1">9.4.1 The Second and Third Data Fields<a class="heading-anchor" href="#sec-9-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>In addition to the flag field (<code>#dict_par1</code>), each dictionary entry has two more
+data fields:</p>
+<ul>
+<li>
+<p><strong><code>#dict_par2</code></strong> - reserved for the verb number. When a word has <code>VERB_DFLAG</code>
+set, this field contains the index into the grammar table for the verb's
+grammar. You should not modify this field directly.</p>
+</li>
+<li>
+<p><strong><code>#dict_par3</code></strong> - used for preposition (adjective) numbers in grammar
+version 1. In grammar versions 2 and 3, this field is unused and set to zero.
+It may be omitted entirely in Z-code when the <code>$ZCODE_LESS_DICT_DATA</code> option
+is set.</p>
+</li>
+</ul>
+<h2 id="sec-9-5">9.5 Source Suffix Flags<a class="heading-anchor" href="#sec-9-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Dictionary word literals can carry <strong>suffix flags</strong> that explicitly set or clear
+specific dictionary flags on the entry. Suffixes are written after the closing
+single quote, separated by <code>//</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> -&gt; dogs <span class="tok-str">"pack of dogs"</span>
+  <span class="tok-keyword">with</span> name <span class="tok-dict">'dogs'</span>//p <span class="tok-dict">'pack'</span>;
+  <span class="tok-comment">! 'dogs' has PLURAL_DFLAG set</span>
+</code></pre>
+<h3 id="sec-9-5-1">9.5.1 Available Suffixes<a class="heading-anchor" href="#sec-9-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following suffixes are recognized:</p>
+<table>
+<thead>
+<tr>
+<th>Suffix</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>//p</code></td>
+<td>Set <code>PLURAL_DFLAG</code> (4) - marks word as plural</td>
+</tr>
+<tr>
+<td><code>//s</code></td>
+<td>Set <code>SING_DFLAG</code> (16) - marks word as singular</td>
+</tr>
+<tr>
+<td><code>//n</code></td>
+<td>Set <code>NOUN_DFLAG</code> (128) - marks word as a noun</td>
+</tr>
+<tr>
+<td><code>//~p</code></td>
+<td>Clear <code>PLURAL_DFLAG</code></td>
+</tr>
+<tr>
+<td><code>//~s</code></td>
+<td>Clear <code>SING_DFLAG</code></td>
+</tr>
+<tr>
+<td><code>//~n</code></td>
+<td>Clear <code>NOUN_DFLAG</code></td>
+</tr>
+</tbody>
+</table>
+<p>The tilde (<code>~</code>) prefix negates the flag, explicitly clearing it even if it would
+otherwise be set by context.</p>
+<h3 id="sec-9-5-2">9.5.2 Combining Suffixes<a class="heading-anchor" href="#sec-9-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Multiple suffix flags can be chained on a single word by writing one <code>//</code>
+followed by the concatenated flag letters. The <code>~</code> character toggles the
+negation state for the <em>next</em> flag letter, so it can be repeated to mix set and
+clear operations within one suffix group:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> -&gt; sheep <span class="tok-str">"sheep"</span>
+  <span class="tok-keyword">with</span> name <span class="tok-dict">'sheep'</span>//pn;
+  <span class="tok-comment">! 'sheep' has both PLURAL_DFLAG and NOUN_DFLAG set</span>
+</code></pre>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> -&gt; geese <span class="tok-str">"flock of geese"</span>
+  <span class="tok-keyword">with</span> name <span class="tok-dict">'geese'</span>//p <span class="tok-dict">'goose'</span>//s <span class="tok-dict">'flock'</span>;
+  <span class="tok-comment">! 'geese' is plural, 'goose' is singular</span>
+</code></pre>
+<p>A second <code>//</code> is <em>not</em> allowed inside a single-word literal - the compiler
+reports an error if any character other than <code>~</code>, <code>p</code>, <code>s</code>, or <code>n</code> appears after
+the opening <code>//</code>.</p>
+<h3 id="sec-9-5-3">9.5.3 Implicit Singular (<code>$DICT_IMPLICIT_SINGULAR</code>)<a class="heading-anchor" href="#sec-9-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the <code>$DICT_IMPLICIT_SINGULAR</code> setting is enabled (set to 1), the compiler
+automatically adds <code>SING_DFLAG</code> to any word that has <code>NOUN_DFLAG</code> set but does
+<em>not</em> have <code>PLURAL_DFLAG</code> set, and where <code>//~s</code> has not been used to clear the
+singular flag explicitly.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $DICT_IMPLICIT_SINGULAR=1</span>
+
+<span class="tok-directive">Object</span> -&gt; lamp <span class="tok-str">"lamp"</span>
+  <span class="tok-keyword">with</span> name <span class="tok-dict">'lamp'</span>;
+  <span class="tok-comment">! 'lamp' gets NOUN_DFLAG from the name property.</span>
+  <span class="tok-comment">! Because NOUN_DFLAG is set and PLURAL_DFLAG is not,</span>
+  <span class="tok-comment">! the compiler also sets SING_DFLAG automatically.</span>
+</code></pre>
+<p>This feature is turned off by default (<code>$DICT_IMPLICIT_SINGULAR=0</code>). When
+enabled, it provides the parser with more information about noun number, which
+can be useful for games that distinguish singular and plural nouns in their
+responses.</p>
+<h2 id="sec-9-6">9.6 The <code>Dictionary</code> Directive<a class="heading-anchor" href="#sec-9-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>Dictionary</code> directive forces a word into the dictionary and optionally sets
+flag values on it. It has three forms:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Dictionary</span> <span class="tok-dict">'word'</span>;
+<span class="tok-directive">Dictionary</span> <span class="tok-dict">'word'</span> val1;
+<span class="tok-directive">Dictionary</span> <span class="tok-dict">'word'</span> val1 val3;
+</code></pre>
+<h3 id="sec-9-6-1">9.6.1 Basic Usage<a class="heading-anchor" href="#sec-9-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The simplest form ensures a word exists in the dictionary without associating it
+with any grammar or object:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Dictionary</span> <span class="tok-dict">'xyzzy'</span>;
+<span class="tok-comment">! The word 'xyzzy' is now in the dictionary, even though</span>
+<span class="tok-comment">! it does not appear in any verb or name property.</span>
+</code></pre>
+<h3 id="sec-9-6-2">9.6.2 Setting Flag Values<a class="heading-anchor" href="#sec-9-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The second form sets the first data field (<code>#dict_par1</code>) of the entry:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Dictionary</span> <span class="tok-dict">'magic'</span> <span class="tok-num">128</span>;
+<span class="tok-comment">! Creates (or updates) the entry for 'magic' with</span>
+<span class="tok-comment">! NOUN_DFLAG (128) set in #dict_par1.</span>
+</code></pre>
+<p>The third form sets both the first and third data fields:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Dictionary</span> <span class="tok-dict">'spell'</span> <span class="tok-num">128</span> <span class="tok-num">42</span>;
+<span class="tok-comment">! Sets #dict_par1 to 128 and #dict_par3 to 42.</span>
+</code></pre>
+<p>If the word already exists in the dictionary, the flag values are combined with
+the existing values using bitwise OR. There is no way to set <code>#dict_par2</code> via
+the <code>Dictionary</code> directive, because that field is reserved for verb numbers and
+modifying it directly would corrupt the grammar table.</p>
+<h3 id="sec-9-6-3">9.6.3 Value Limits<a class="heading-anchor" href="#sec-9-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Z-machine]</strong> In Z-code, each flag value must fit in a single byte (0-255,
+i.e., <code>$00</code>-<code>$FF</code>). The compiler issues a warning if a value exceeds this
+range.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> In Glulx, each flag value must fit in two bytes (0-65535, i.e.,
+<code>$0000</code>-<code>$FFFF</code>). The compiler issues a warning if a value exceeds this range.</p>
+</blockquote>
+<h2 id="sec-9-7">9.7 Dictionary Entry Format<a class="heading-anchor" href="#sec-9-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The internal format of a dictionary entry differs between the Z-machine and
+Glulx. In both cases, each entry consists of an encoded word followed by data
+fields. All entries have the same fixed size, and the dictionary table stores
+them in sorted order for binary search at runtime.</p>
+<h3 id="sec-9-7-1">9.7.1 Z-Machine Entry Format<a class="heading-anchor" href="#sec-9-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Z-machine]</strong> Each dictionary entry on the Z-machine contains:</p>
+<ul>
+<li><strong>Encoded word</strong>: 4 bytes (version 3) or 6 bytes (version 4+) of Z-character
+encoded text.</li>
+<li><strong>Data fields</strong>: The flag/data bytes that follow. In the default
+configuration, there are 3 data bytes:
+<ul>
+<li><code>#dict_par1</code> (1 byte) - dictionary flags (<a href="#sec-9-4" class="xref">§9.4</a>)</li>
+<li><code>#dict_par2</code> (1 byte) - verb number</li>
+<li><code>#dict_par3</code> (1 byte) - preposition/adjective data</li>
+</ul>
+</li>
+</ul>
+<p>In version 3, the total entry size is 7 bytes (4 + 3). In versions 4+, the
+total is 9 bytes (6 + 3). When <code>$ZCODE_LESS_DICT_DATA</code> is set, the third data
+byte is omitted, reducing the entry size by 1 byte.</p>
+</blockquote>
+<p>The Z-character encoding compresses words using a 5-bit-per-character scheme
+defined by the Z-machine specification. The compiler handles encoding
+transparently.</p>
+<h3 id="sec-9-7-2">9.7.2 Glulx Entry Format<a class="heading-anchor" href="#sec-9-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Glulx]</strong> Each dictionary entry on Glulx contains:</p>
+<ul>
+<li><strong>Type tag</strong>: <code>DICT_CHAR_SIZE</code> bytes (1 byte with the default char size).
+The first byte is <code>$60</code>, which identifies this as a dictionary word.</li>
+<li><strong>Encoded word</strong>: <code>DICT_WORD_SIZE × DICT_CHAR_SIZE</code> bytes. With the defaults
+(word size 9, char size 1), this is 9 bytes. With Unicode support (char size
+4), it is 36 bytes.</li>
+<li><strong>Data fields</strong>: 3 fields of 2 bytes (total 6 bytes):
+<ul>
+<li><code>#dict_par1</code> (2 bytes) - dictionary flags (<a href="#sec-9-4" class="xref">§9.4</a>)</li>
+<li><code>#dict_par2</code> (2 bytes) - verb number</li>
+<li><code>#dict_par3</code> (2 bytes) - preposition/adjective data</li>
+</ul>
+</li>
+</ul>
+<p>With defaults, the total entry size is 16 bytes (1 + 9 + 6).</p>
+</blockquote>
+<p>Glulx stores dictionary characters without compression: each character occupies
+either 1 byte (Latin) or 4 bytes (Unicode), depending on <code>$DICT_CHAR_SIZE</code>.</p>
+<h3 id="sec-9-7-3">9.7.3 Dictionary Table Header<a class="heading-anchor" href="#sec-9-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The dictionary table begins with a short header describing its structure:</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> The header contains: a count of word-separator characters, the
+separator characters themselves, the byte length of each entry, and the number
+of entries.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> The header contains the number of entries (4 bytes). The entries
+follow immediately after the header, each with the same fixed byte length.</p>
+</blockquote>
+<p>The <code>#dictionary_table</code> compiler constant (<a href="#sec-9-8" class="xref">§9.8</a>) gives the address of this
+header.</p>
+<h2 id="sec-9-8">9.8 Runtime Dictionary Access<a class="heading-anchor" href="#sec-9-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler provides several special constants for accessing the dictionary at
+runtime. These constants are written with a <code>#</code> prefix and are resolved at
+compile time.</p>
+<h3 id="sec-9-8-1">9.8.1 Dictionary Address of a Word<a class="heading-anchor" href="#sec-9-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The simplest way to reference a dictionary entry is through a word literal. At
+runtime, <code>'word'</code> evaluates to the byte address of that word's entry in the
+dictionary table:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ShowAddress;
+    <span class="tok-keyword">print</span> <span class="tok-str">"The entry for 'lamp' is at address "</span>, <span class="tok-dict">'lamp'</span>, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"The entry for 'take' is at address "</span>, <span class="tok-dict">'take'</span>, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>If a parsed word does not match any dictionary entry, the parser stores 0 (not a
+valid dictionary address) as the result.</p>
+<h3 id="sec-9-8-2">9.8.2 The <code>#dictionary_table</code> Constant<a class="heading-anchor" href="#sec-9-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>#dictionary_table</code> constant gives the byte address of the start of the
+dictionary table in memory. This is useful for low-level code that needs to
+iterate over all dictionary entries or inspect the table structure directly.</p>
+<h3 id="sec-9-8-3">9.8.3 The <code>#dict_par1</code>, <code>#dict_par2</code>, <code>#dict_par3</code> Constants<a class="heading-anchor" href="#sec-9-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These constants give the byte offset from the start of a dictionary entry to
+each of the three data fields. They allow runtime code to read or inspect
+dictionary flags and data:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ IsVerb w;
+    <span class="tok-comment">! Check whether a dictionary word has VERB_DFLAG set.</span>
+    <span class="tok-comment">! #dict_par1 gives the offset to the flags field.</span>
+    <span class="tok-keyword">if</span> (w &amp;&amp; (w-&gt;<span class="tok-meta">#dict_par1</span>) &amp; <span class="tok-num">1</span>)
+        <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<blockquote>
+<p><strong>[Z-machine]</strong> In version 3, the offsets are <code>#dict_par1</code> = 4, <code>#dict_par2</code> =
+5, <code>#dict_par3</code> = 6. In versions 4+, the offsets are <code>#dict_par1</code> = 6,
+<code>#dict_par2</code> = 7, <code>#dict_par3</code> = 8.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> The offsets depend on <code>DICT_WORD_SIZE</code> and <code>DICT_CHAR_SIZE</code>. The
+<code>#dict_par1</code>, <code>#dict_par2</code>, and <code>#dict_par3</code> constants refer to the low bytes
+of the two-byte fields. For example, with defaults (word size 9, char size 1):
+<code>#dict_par1</code> = 11, <code>#dict_par2</code> = 13, <code>#dict_par3</code> = 15. The high bytes are at
+offsets one less than these values.</p>
+</blockquote>
+<h3 id="sec-9-8-4">9.8.4 Reading Dictionary Flags at Runtime<a class="heading-anchor" href="#sec-9-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Using the constants above, game code can inspect dictionary flags at runtime.
+This is occasionally useful for debugging or for special parser extensions:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ PrintWordInfo w  flags;
+    <span class="tok-keyword">if</span> (w == <span class="tok-num">0</span>) { <span class="tok-keyword">print</span> <span class="tok-str">"Unknown word.<span class="tok-esc">^</span>"</span>; <span class="tok-keyword">return</span>; }
+    flags = w-&gt;<span class="tok-meta">#dict_par1</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Dictionary flags for word at "</span>, w, <span class="tok-str">": "</span>, flags, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (flags &amp; <span class="tok-num">1</span>)   <span class="tok-keyword">print</span> <span class="tok-str">"  VERB<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (flags &amp; <span class="tok-num">2</span>)   <span class="tok-keyword">print</span> <span class="tok-str">"  META<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (flags &amp; <span class="tok-num">4</span>)   <span class="tok-keyword">print</span> <span class="tok-str">"  PLURAL<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (flags &amp; <span class="tok-num">8</span>)   <span class="tok-keyword">print</span> <span class="tok-str">"  PREPOSITION<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (flags &amp; <span class="tok-num">16</span>)  <span class="tok-keyword">print</span> <span class="tok-str">"  SINGULAR<span class="tok-esc">^</span>"</span>;
+    <span class="tok-keyword">if</span> (flags &amp; <span class="tok-num">128</span>) <span class="tok-keyword">print</span> <span class="tok-str">"  NOUN<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<blockquote>
+<p><strong>[Glulx]</strong> On Glulx, the data fields are two bytes wide. Because
+<code>#dict_par1</code>, <code>#dict_par2</code>, and <code>#dict_par3</code> point at the <em>low</em> byte of each
+field, a single-byte read (<code>w-&gt;#dict_par1</code>) returns the low 8 bits - which is
+sufficient for every flag described in <a href="#sec-9-4" class="xref">§9.4</a>, since all standard <code>*_DFLAG</code>
+values fit in one byte. To read the full 16-bit value (only relevant when
+custom values larger than 255 have been stored via the <code>Dictionary</code>
+directive), use the Glulx assembly opcode <code>@aloads</code>, which loads a 16-bit
+short. Because <code>@aloads</code> computes its source address as <code>array + 2 * index</code>,
+the usual idiom is to point the array operand at the high byte of the field
+and pass an index of zero:</p>
+<pre data-lang="inform6"><code class="language-inform6">addr = w + <span class="tok-meta">#dict_par1</span> - <span class="tok-num">1</span>;     <span class="tok-comment">! point to high byte of par1</span>
+<span class="tok-asm">@aloads</span> addr <span class="tok-num">0</span> flags;          <span class="tok-comment">! load 16-bit big-endian short</span>
+</code></pre>
+<p>Note that the <code>--&gt;</code> operator is <em>not</em> suitable here, because on Glulx it reads
+a 4-byte word rather than a 2-byte field.</p>
+</blockquote>
+<h2 id="sec-9-9">9.9 The Dictionary and the Parser<a class="heading-anchor" href="#sec-9-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The dictionary exists primarily to serve the parser. Understanding the
+relationship between them helps explain why dictionary entries are structured
+the way they are.</p>
+<h3 id="sec-9-9-1">9.9.1 Input Tokenization<a class="heading-anchor" href="#sec-9-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the player types a command, the parser breaks the input into tokens (words)
+and looks up each token in the dictionary using a binary search. If a token
+matches a dictionary entry, the parser stores the address of that entry. If no
+match is found, the parser stores 0 for that token.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! In a game, if the player types: "take the lamp"</span>
+<span class="tok-comment">! The parser tokenizes this into: "take", "the", "lamp"</span>
+<span class="tok-comment">! and looks up each word in the dictionary.</span>
+<span class="tok-comment">! 'take' -&gt; address of 'take' entry (has VERB_DFLAG)</span>
+<span class="tok-comment">! 'the'  -&gt; address of 'the' entry (a noise word)</span>
+<span class="tok-comment">! 'lamp' -&gt; address of 'lamp' entry (has NOUN_DFLAG)</span>
+</code></pre>
+<h3 id="sec-9-9-2">9.9.2 Object Name Matching<a class="heading-anchor" href="#sec-9-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>name</code> property of an object contains a list of dictionary word addresses.
+When the parser is trying to identify which object the player is referring to,
+it compares the dictionary addresses of the player's input words against the
+<code>name</code> lists of objects in scope.</p>
+<h3 id="sec-9-9-3">9.9.3 Grammar and Prepositions<a class="heading-anchor" href="#sec-9-9-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>Verb</code> directives define grammar patterns that the parser uses to interpret
+commands. Dictionary words within grammar lines (as opposed to the verb synonyms
+at the start) are treated as prepositions and receive <code>PREP_DFLAG</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'put'</span>
+    * noun <span class="tok-dict">'in'</span> noun    -&gt; Insert
+    * noun <span class="tok-dict">'on'</span> noun    -&gt; PutOn
+    * <span class="tok-dict">'down'</span> noun       -&gt; Drop;
+
+<span class="tok-comment">! 'put' gets VERB_DFLAG (it's the verb itself)</span>
+<span class="tok-comment">! 'in', 'on', 'down' get PREP_DFLAG (prepositions)</span>
+</code></pre>
+<p>The parser uses these flags during command interpretation: it first identifies
+the verb (checking <code>VERB_DFLAG</code>), then matches the remaining input against the
+grammar patterns, recognizing prepositions by their <code>PREP_DFLAG</code>.</p>
+<h3 id="sec-9-9-4">9.9.4 Unrecognized Words<a class="heading-anchor" href="#sec-9-9-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When a word typed by the player does not appear in the dictionary, the parser
+assigns it a dictionary address of 0. The standard library handles this with
+messages like &quot;I don't understand that word.&quot;</p>
+<h2 id="sec-9-10">9.10 Practical Considerations<a class="heading-anchor" href="#sec-9-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-9-10-1">9.10.1 Dictionary Size<a class="heading-anchor" href="#sec-9-10-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>There is no hard-coded limit on the number of dictionary entries in typical
+configurations, but each entry consumes space in the story file. In Z-machine
+games, the story file size limits can become a constraint. Glulx games have much
+larger address spaces and are rarely limited by dictionary size. The compiler
+reports the number of dictionary entries in its compilation statistics.</p>
+<h3 id="sec-9-10-2">9.10.2 Avoiding Truncation Pitfalls<a class="heading-anchor" href="#sec-9-10-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Because dictionary words are silently truncated, it is good practice to keep
+important vocabulary within the significant character limit. When two distinct
+game concepts have names that differ only beyond the truncation point, the
+parser cannot distinguish them:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! In Z-machine v5 (9 significant characters), these are</span>
+<span class="tok-comment">! the same dictionary entry:</span>
+<span class="tok-directive">Object</span> -&gt; container1 <span class="tok-str">"container"</span>
+  <span class="tok-keyword">with</span> name <span class="tok-dict">'container'</span>;
+<span class="tok-directive">Object</span> -&gt; containers <span class="tok-str">"containers"</span>
+  <span class="tok-keyword">with</span> name <span class="tok-dict">'containers'</span>;
+<span class="tok-comment">! Both truncate to 'container' (9 chars).</span>
+<span class="tok-comment">! Solutions: use shorter synonyms, target Glulx with</span>
+<span class="tok-comment">! larger $DICT_WORD_SIZE, or use parse_name.</span>
+</code></pre>
+<h3 id="sec-9-10-3">9.10.3 Dictionary Words vs. Strings<a class="heading-anchor" href="#sec-9-10-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Dictionary words (single-quoted) and strings (double-quoted) are fundamentally
+different things:</p>
+<ul>
+<li><code>'lamp'</code> is a dictionary word literal - it evaluates to a dictionary entry
+address and is used for parser matching.</li>
+<li><code>&quot;lamp&quot;</code> is a string literal - it evaluates to a packed string address and is
+used for printing text.</li>
+</ul>
+<p>These two values are <em>not</em> interchangeable. Comparing a dictionary address to a
+string address will never match, even if the text content is identical:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Main;
+    <span class="tok-comment">! These are completely different values:</span>
+    <span class="tok-keyword">print</span> <span class="tok-dict">'lamp'</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;    <span class="tok-comment">! prints the numeric dictionary address</span>
+    <span class="tok-keyword">print</span> <span class="tok-str">"lamp"</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;    <span class="tok-comment">! prints the text "lamp"</span>
+
+    <span class="tok-comment">! This comparison is always false:</span>
+    <span class="tok-keyword">if</span> (<span class="tok-dict">'lamp'</span> == <span class="tok-str">"lamp"</span>) <span class="tok-keyword">print</span> <span class="tok-str">"match<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! never prints</span>
+];
+</code></pre>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch08.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 8: Arrays</span></a><a class="pn pn-next" href="ch10.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 10: Compiler Directives</span></a></nav>
+</main>
+</div>
+</body>
+</html>

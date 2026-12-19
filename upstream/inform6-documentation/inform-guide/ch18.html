@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch18">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 18: Actions and the Action Processing Pipeline - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html" class="active" aria-current="page">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-18">Chapter 18: Actions and the Action Processing Pipeline</h1>
+<p>Every command the player types - and every command issued by game code -
+ultimately becomes an <strong>action</strong>. Actions are the central mechanism by which the
+game world changes. This chapter describes how actions are defined, how the
+library processes them from raw parser output to final result, and how game
+authors can intercept, modify, or initiate actions at every stage of the
+pipeline.</p>
+<h2 id="sec-18-1">18.1 What Is an Action?<a class="heading-anchor" href="#sec-18-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>An action is a named game-world event. When the player types <code>TAKE LAMP</code>, the
+parser identifies the verb and the object, then triggers the <code>Take</code> action with
+<code>lamp</code> as the noun. The library dispatches the action to a routine called
+<code>TakeSub</code>, which carries out the effect.</p>
+<p>Every action has three components:</p>
+<ol>
+<li><strong>An action number</strong> - a compile-time constant written <code>##ActionName</code>. The
+compiler assigns these automatically.</li>
+<li><strong>An action routine</strong> - a function named <code>ActionNameSub</code> that implements the
+default behavior.</li>
+<li><strong>A grammar pattern</strong> (optional) - one or more grammar lines in a <code>Verb</code>
+directive that tell the parser how to recognize the action from player input.</li>
+</ol>
+<p>When an action fires, the library sets several global variables that describe
+it:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>action</code></td>
+<td>The action number (e.g. <code>##Take</code>).</td>
+</tr>
+<tr>
+<td><code>noun</code></td>
+<td>The first object, or a numeric value, or <code>0</code>.</td>
+</tr>
+<tr>
+<td><code>second</code></td>
+<td>The second object, or a numeric value, or <code>0</code>.</td>
+</tr>
+<tr>
+<td><code>inp1</code></td>
+<td>Like <code>noun</code>, but <code>1</code> when the value is a number.</td>
+</tr>
+<tr>
+<td><code>inp2</code></td>
+<td>Like <code>second</code>, but <code>1</code> when the value is a number.</td>
+</tr>
+<tr>
+<td><code>actor</code></td>
+<td>The person performing the action (usually <code>player</code>).</td>
+</tr>
+<tr>
+<td><code>meta</code></td>
+<td>True if the action is a meta-action (see <a href="#sec-18-5" class="xref">§18.5</a>).</td>
+</tr>
+</tbody>
+</table>
+<p>The distinction between <code>noun</code>/<code>second</code> and <code>inp1</code>/<code>inp2</code> matters when the
+parser reads a numeric value: <code>noun</code> holds the number itself, while <code>inp1</code> is
+set to <code>1</code> to indicate &quot;this is a number, not an object.&quot; For object references,
+<code>noun</code> and <code>inp1</code> hold the same value.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Testing what action is being performed:</span>
+before [;
+    Take:
+        <span class="tok-keyword">if</span> (noun == golden_idol)
+            <span class="tok-str">"You hesitate - the idol looks trapped."</span>;
+    Lock, Unlock:
+        <span class="tok-str">"This object has no keyhole."</span>;
+],
+</code></pre>
+<h2 id="sec-18-2">18.2 The Full Processing Sequence<a class="heading-anchor" href="#sec-18-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When the player types a command and presses Enter, a precisely ordered sequence
+of events occurs. Understanding this sequence is essential for writing correct
+<code>before</code> and <code>after</code> handlers.</p>
+<h3 id="ch18--step-1-parsing">Step 1: Parsing<a class="heading-anchor" href="#ch18--step-1-parsing" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The parser reads the input, matches it against grammar lines, and resolves noun
+phrases to objects. On success, it sets <code>action</code>, <code>noun</code>, <code>second</code>, and related
+variables. (<a href="ch19.html#sec-19" class="xref">§19</a> covers parsing in detail.)</p>
+<h3 id="ch18--step-2-action-transformations">Step 2: Action Transformations<a class="heading-anchor" href="#ch18--step-2-action-transformations" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Before dispatching, the library applies several transformations to normalize
+reversed and redirected actions:</p>
+<ul>
+<li><strong><code>GiveR</code> → <code>Give</code></strong> and <strong><code>ShowR</code> → <code>Show</code></strong>: <code>GiveR</code> and <code>ShowR</code> are actions
+in their own right, with <code>GiveRSub</code> and <code>ShowRSub</code> routines, that a grammar
+line can name directly. The library swaps <code>noun</code> and <code>second</code> and changes the
+action to <code>Give</code> or <code>Show</code>. (The standard library's own grammar takes a
+different route: <code>* creature held -&gt; Give reverse</code> keeps the action <code>Give</code>
+and sets a flag that makes the parser swap the two parameters as it builds
+them - see <a href="ch20.html#sec-20-6" class="xref">§20.6</a>.)</li>
+<li><strong><code>Tell</code> redirect</strong>: <code>NPC, TELL ME ABOUT X</code> (an order to the NPC) becomes
+<code>ASK NPC ABOUT X</code>, with the player as the actor.</li>
+<li><strong><code>AskFor</code> redirect</strong>: <code>ASK NPC FOR X</code> becomes an order to the NPC to
+<code>GIVE X TO ME</code>.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! In parser.h, the transformation looks like this (simplified):</span>
+<span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#GiveR</span> <span class="tok-keyword">or</span> <span class="tok-meta">#</span><span class="tok-meta">#ShowR</span>) {
+    <span class="tok-comment">! Swap noun and second</span>
+    i = inputobjs--&gt;<span class="tok-num">2</span>; inputobjs--&gt;<span class="tok-num">2</span> = inputobjs--&gt;<span class="tok-num">3</span>;
+    inputobjs--&gt;<span class="tok-num">3</span> = i;
+    <span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#GiveR</span>) action = <span class="tok-meta">#</span><span class="tok-meta">#Give</span>;
+    <span class="tok-keyword">else</span>                   action = <span class="tok-meta">#</span><span class="tok-meta">#Show</span>;
+}
+</code></pre>
+<h3 id="ch18--step-3-npc-orders">Step 3: NPC Orders<a class="heading-anchor" href="#ch18--step-3-npc-orders" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>If <code>actor</code> is not the player (e.g. the command was <code>TROLL, TAKE SWORD</code>), the
+library routes the action through <code>actor_act()</code> instead of the normal pipeline.
+This routine:</p>
+<ol>
+<li>Calls <code>player.orders</code> - if it returns true, the order is handled.</li>
+<li>Calls <code>actor.orders</code> - if it returns true, the NPC handles it.</li>
+<li>Falls back to <code>RunLife(actor, ##Order)</code> for old-style <code>life</code> property
+handling.</li>
+</ol>
+<p>If none of these handle the order, the library prints a refusal message.</p>
+<h3 id="ch18--step-4-begin_action">Step 4: <code>begin_action()</code><a class="heading-anchor" href="#ch18--step-4-begin_action" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For player actions (or actions invoked from code), the library calls
+<code>begin_action()</code>. This is the heart of the pipeline. <code>begin_action()</code> itself
+performs just two of the three sub-steps below - <code>BeforeRoutines()</code> (4a) and
+then, if the action was not blocked, <code>ActionPrimitive()</code> (4b). The third
+sub-step, <code>AfterRoutines()</code> (4c), is <strong>not</strong> called by <code>begin_action()</code>;
+instead, those action routines (<code>ActionNameSub</code>) that offer an <code>after</code> stage
+call it for themselves, typically just before printing their default success
+message, as explained in 4c.</p>
+<h4 id="ch18--4a-beforeroutines">4a. <code>BeforeRoutines()</code><a class="heading-anchor" href="#ch18--4a-beforeroutines" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>The library calls the following handlers <strong>in order</strong>. If any handler returns
+<code>true</code>, the action is <strong>blocked</strong> - <code>ActionPrimitive()</code> is never called, and no
+<code>after</code> processing occurs.</p>
+<ol>
+<li><strong><code>GamePreRoutine()</code></strong> - a game-wide hook. If the game defines this
+entry-point routine and it returns <code>true</code>, it blocks the action.</li>
+<li><strong><code>LibraryExtensions.RunWhile(ext_gamepreroutine)</code></strong> - extensions get a
+chance to intercept the action.</li>
+<li><strong><code>player.orders</code></strong> - the player object's <code>orders</code> property is checked (this
+handles some special cases).</li>
+<li><strong>Scope search for <code>react_before</code></strong> - every object in scope that has a
+<code>react_before</code> property gets a chance to react. If any returns <code>true</code>, the
+action is blocked.</li>
+<li><strong><code>location.before</code></strong> - the current room's <code>before</code> property is called.
+Return <code>true</code> to block the action.</li>
+<li><strong><code>inp1.before</code></strong> (i.e. <code>noun.before</code>) - the first object's <code>before</code> property
+is called. Return <code>true</code> to block the action.</li>
+</ol>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Simplified from parser.h:</span>
+[ BeforeRoutines rv;
+    <span class="tok-keyword">if</span> (GamePreRoutine()) <span class="tok-keyword">rtrue</span>;
+    rv = LibraryExtensions.RunWhile(ext_gamepreroutine, <span class="tok-num">0</span>);
+    <span class="tok-keyword">if</span> (rv) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">if</span> (RunRoutines(player, orders)) <span class="tok-keyword">rtrue</span>;
+    scope_reason = REACT_BEFORE_REASON;
+    parser_one = <span class="tok-num">0</span>;
+    SearchScope(ScopeCeiling(player), player, <span class="tok-num">0</span>);
+    scope_reason = PARSING_REASON;
+    <span class="tok-keyword">if</span> (parser_one) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">if</span> (location &amp;&amp; RunRoutines(location, before)) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">if</span> (inp1 &gt; <span class="tok-num">1</span> &amp;&amp; RunRoutines(inp1, before)) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">rfalse</span>;
+];
+</code></pre>
+<h4 id="ch18--4b-actionprimitive">4b. <code>ActionPrimitive()</code><a class="heading-anchor" href="#ch18--4b-actionprimitive" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>If no <code>before</code> handler blocked the action, the library dispatches to the action
+routine (<code>ActionNameSub</code>) via a lookup in the actions table. <code>ActionPrimitive()</code>
+has one definition per VM:</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> <code>[ ActionPrimitive; (#actions_table--&gt;action)(); ];</code></p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> <code>[ ActionPrimitive; (#actions_table--&gt;(action+1))(); ];</code> - Glulx
+indexes the table with an offset of one.</p>
+</blockquote>
+<p>The action routine carries out the default behavior - printing messages, moving
+objects, changing attributes, and so on.</p>
+<h4 id="ch18--4c-afterroutines">4c. <code>AfterRoutines()</code><a class="heading-anchor" href="#ch18--4c-afterroutines" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>Unlike the previous two sub-steps, <code>AfterRoutines()</code> is invoked from <strong>inside
+the action routine itself</strong>, not from <code>begin_action()</code>. A typical
+<code>ActionNameSub</code> carries out its effect, then calls <code>AfterRoutines()</code> before
+printing its default success message; if <code>AfterRoutines()</code> returns <code>true</code>, the
+routine suppresses that message (the action has already occurred). The handlers
+run in this order:</p>
+<ol>
+<li><strong>Scope search for <code>react_after</code></strong> - every object in scope with a
+<code>react_after</code> property is checked.</li>
+<li><strong><code>location.after</code></strong> - the current room's <code>after</code> property.</li>
+<li><strong><code>inp1.after</code></strong> (i.e. <code>noun.after</code>) - the first object's <code>after</code> property.</li>
+<li><strong><code>GamePostRoutine()</code></strong> - a game-wide post-hook.</li>
+<li><strong><code>LibraryExtensions.RunWhile(ext_gamepostroutine)</code></strong> - extensions get a
+final chance to react.</li>
+</ol>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Simplified from parser.h:</span>
+[ AfterRoutines rv;
+    scope_reason = REACT_AFTER_REASON;
+    parser_one = <span class="tok-num">0</span>;
+    SearchScope(ScopeCeiling(player), player, <span class="tok-num">0</span>);
+    scope_reason = PARSING_REASON;
+    <span class="tok-keyword">if</span> (parser_one) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">if</span> (location &amp;&amp; RunRoutines(location, after)) <span class="tok-keyword">rtrue</span>;
+    <span class="tok-keyword">if</span> (inp1 &gt; <span class="tok-num">1</span> &amp;&amp; RunRoutines(inp1, after)) <span class="tok-keyword">rtrue</span>;
+    rv = GamePostRoutine();
+    <span class="tok-keyword">if</span> (rv == <span class="tok-literal">false</span>)
+        rv = LibraryExtensions.RunWhile(ext_gamepostroutine, <span class="tok-literal">false</span>);
+    <span class="tok-keyword">return</span> rv;
+];
+</code></pre>
+<h3 id="ch18--step-5-end-of-turn-sequence">Step 5: End-of-Turn Sequence<a class="heading-anchor" href="#ch18--step-5-end-of-turn-sequence" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For non-meta actions only, the library runs the end-of-turn sequence after
+action processing completes. At each stage, if <code>deadflag</code> becomes non-zero (the
+player has died or won), the sequence halts.</p>
+<ol>
+<li><strong><code>AdvanceWorldClock()</code></strong> - increment <code>turns</code> and advance the clock.</li>
+<li><strong><code>RunTimersAndDaemons()</code></strong> - fire all active timers and daemons.</li>
+<li><strong><code>RunEachTurnProperties()</code></strong> - call <code>each_turn</code> on relevant objects.</li>
+<li><strong><code>TimePasses()</code></strong> - game entry point for end-of-turn processing. If it
+returns <code>false</code> (or is undefined),
+<strong><code>LibraryExtensions.RunAll(ext_timepasses)</code></strong> runs as part of the same step;
+<code>deadflag</code> is tested only once both have run.</li>
+<li><strong><code>AdjustLight()</code></strong> - recalculate light and darkness.</li>
+<li><strong><code>NoteObjectAcquisitions()</code></strong> - track newly acquired objects for scoring.</li>
+</ol>
+<h2 id="sec-18-3">18.3 Before and After Processing<a class="heading-anchor" href="#sec-18-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>before</code> and <code>after</code> properties are the primary way game authors customize
+action behavior. Both are <strong>additive</strong> properties (default <code>NULL</code>), meaning
+inherited values from class definitions are combined rather than replaced - a
+class hierarchy can layer multiple handlers, and an instance inherits all of
+them and can add its own.</p>
+<h3 id="ch18--blocking-with-before">Blocking with <code>before</code><a class="heading-anchor" href="#ch18--blocking-with-before" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A <code>before</code> handler receives the action in the global variable <code>action</code> and can
+test it with a <code>switch</code> statement or action-name labels. Returning <code>true</code> blocks
+the action entirely - the action routine is never called.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  rusty_gate <span class="tok-str">"rusty gate"</span> garden
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'rusty'</span> <span class="tok-dict">'gate'</span> <span class="tok-dict">'iron'</span>,
+        before [;
+            Open:
+                <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">hasnt</span> general) {
+                    <span class="tok-keyword">give</span> <span class="tok-literal">self</span> general;
+                    <span class="tok-str">"The gate screeches as you force it open
+                     for the first time."</span>;
+                }
+            Push, Pull:
+                <span class="tok-str">"The gate won't budge that way."</span>;
+        ],
+  <span class="tok-keyword">has</span>   door openable locked;
+</code></pre>
+<p>When the handler prints a string (which implicitly returns <code>true</code>), the action
+is blocked, and no default message is printed.</p>
+<h3 id="ch18--suppressing-messages-with-after">Suppressing messages with <code>after</code><a class="heading-anchor" href="#ch18--suppressing-messages-with-after" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An <code>after</code> handler runs <strong>after</strong> the action has taken effect. Returning <code>true</code>
+tells the library to suppress its default success message, allowing the game to
+substitute a custom one.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  diamond <span class="tok-str">"diamond"</span> cave
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'diamond'</span> <span class="tok-dict">'gem'</span> <span class="tok-dict">'stone'</span>,
+        after [;
+            Take:
+                <span class="tok-str">"You carefully pocket the diamond,
+                 your hands trembling."</span>;
+            Drop:
+                <span class="tok-str">"The diamond clatters on the stone floor."</span>;
+        ],
+  <span class="tok-keyword">has</span>   scored;
+</code></pre>
+<h3 id="ch18--room-level-handling">Room-Level Handling<a class="heading-anchor" href="#ch18--room-level-handling" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The room's <code>before</code> and <code>after</code> properties handle actions that occur within the
+room, regardless of which object is involved:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  library <span class="tok-str">"Library"</span> 
+  <span class="tok-keyword">with</span>  description <span class="tok-str">"Walls of books surround you."</span>,
+        before [;
+            Take:
+                <span class="tok-keyword">if</span> (noun == rare_book)
+                    <span class="tok-str">"The librarian glares at you warningly."</span>;
+        ],
+        after [;
+            Drop:
+                <span class="tok-str">"It thuds onto the library carpet."</span>;
+        ],
+  <span class="tok-keyword">has</span>   light;
+</code></pre>
+<h3 id="ch18--scope-wide-reactions">Scope-Wide Reactions<a class="heading-anchor" href="#ch18--scope-wide-reactions" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>react_before</code> and <code>react_after</code> properties let an object react to any
+action that occurs while it is in scope - even actions directed at other
+objects. Unlike <code>before</code> and <code>after</code> they are not additive (default <code>0</code>). A
+<code>react_before</code> handler returning <code>true</code> blocks the action; a <code>react_after</code>
+handler returning <code>true</code> suppresses the default success message:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  guard <span class="tok-str">"burly guard"</span> throne_room
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'burly'</span> <span class="tok-dict">'guard'</span>,
+        react_before [;
+            Take:
+                <span class="tok-keyword">if</span> (noun == crown)
+                    <span class="tok-str">"<span class="tok-esc">~</span>Hands off the crown!<span class="tok-esc">~</span> bellows the guard."</span>;
+        ],
+  <span class="tok-keyword">has</span>   animate;
+</code></pre>
+<h2 id="sec-18-4">18.4 The <code>life</code> and <code>orders</code> Properties<a class="heading-anchor" href="#sec-18-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>life</code> property is called on <strong>animate</strong> objects when certain actions target
+them directly. It works like <code>before</code> - it too is <strong>additive</strong> (default
+<code>NULL</code>) - but is specific to person-oriented actions. The library calls
+<code>RunLife(object, ##Action)</code> from inside the relevant action routines. (For
+conversation actions, <code>talkable</code> objects also qualify; see <a href="ch17.html#sec-17-12-5" class="xref">§17.12.5</a>.)</p>
+<p>Actions that trigger <code>life</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Called on</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>##Give</code></td>
+<td><code>second</code></td>
+<td>NPC receives an object</td>
+</tr>
+<tr>
+<td><code>##Show</code></td>
+<td><code>second</code></td>
+<td>NPC is shown an object</td>
+</tr>
+<tr>
+<td><code>##Ask</code></td>
+<td><code>noun</code></td>
+<td>NPC is asked about a topic</td>
+</tr>
+<tr>
+<td><code>##Tell</code></td>
+<td><code>noun</code></td>
+<td>NPC is told about a topic</td>
+</tr>
+<tr>
+<td><code>##Answer</code></td>
+<td><code>second</code></td>
+<td>NPC hears speech</td>
+</tr>
+<tr>
+<td><code>##Attack</code></td>
+<td><code>noun</code></td>
+<td>NPC is attacked</td>
+</tr>
+<tr>
+<td><code>##Kiss</code></td>
+<td><code>noun</code></td>
+<td>NPC is kissed</td>
+</tr>
+<tr>
+<td><code>##WakeOther</code></td>
+<td><code>noun</code></td>
+<td>NPC is woken up</td>
+</tr>
+<tr>
+<td><code>##ThrowAt</code></td>
+<td><code>second</code></td>
+<td>Something is thrown at NPC</td>
+</tr>
+<tr>
+<td><code>##Order</code></td>
+<td><code>actor</code></td>
+<td>NPC receives a command</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  wizard <span class="tok-str">"old wizard"</span> tower
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'old'</span> <span class="tok-dict">'wizard'</span> <span class="tok-dict">'mage'</span>,
+        life [;
+            Give:
+                <span class="tok-keyword">if</span> (noun == spellbook) {
+                    <span class="tok-keyword">remove</span> spellbook;
+                    <span class="tok-str">"<span class="tok-esc">~</span>Ah, my spellbook! Thank you!<span class="tok-esc">~</span>
+                     The wizard smiles warmly."</span>;
+                }
+                <span class="tok-str">"<span class="tok-esc">~</span>I have no use for that,<span class="tok-esc">~</span> he says."</span>;
+            Ask:
+                <span class="tok-keyword">if</span> (second == <span class="tok-dict">'dragon'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'beast'</span>)
+                    <span class="tok-str">"<span class="tok-esc">~</span>The dragon? It lurks in the eastern caves.<span class="tok-esc">~</span>"</span>;
+                <span class="tok-str">"The wizard shrugs."</span>;
+            Attack:
+                <span class="tok-str">"The wizard vanishes in a puff of smoke!"</span>;
+            default:
+                <span class="tok-keyword">rfalse</span>;  <span class="tok-comment">! Let the library handle it</span>
+        ],
+  <span class="tok-keyword">has</span>   animate;
+</code></pre>
+<p>If <code>life</code> returns <code>true</code>, the action is considered handled. If it returns
+<code>false</code>, the library falls through to its default response.</p>
+<h3 id="ch18--the-orders-property">The <code>orders</code> Property<a class="heading-anchor" href="#ch18--the-orders-property" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>orders</code> property handles commands given <strong>to</strong> this object as an NPC (for
+example, &quot;robot, take the spanner&quot;). <strong>Additive.</strong> It receives the player's
+command with <code>action</code> set to the requested action and <code>noun</code>/<code>second</code> set
+appropriately; if it returns <code>true</code>, the command is considered handled. Orders
+are routed through the pipeline's NPC-orders step (<a href="#sec-18-2" class="xref">§18.2</a>, Step 3), which
+consults <code>player.orders</code>, then <code>actor.orders</code>, then falls back to <code>life</code> with
+<code>##Order</code>. See <a href="ch17.html#sec-17-12-4" class="xref">§17.12.4</a> for a worked example.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span>  butler <span class="tok-str">"butler"</span> dining_room
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'butler'</span>,
+        orders [;
+          Give:   <span class="tok-str">"<span class="tok-esc">~</span>Very good, sir.<span class="tok-esc">~</span> The butler accepts "</span>, (the) noun, <span class="tok-str">"."</span>;
+          default: <span class="tok-str">"<span class="tok-esc">~</span>I'm afraid I can't do that, sir.<span class="tok-esc">~</span>"</span>;
+        ],
+        description <span class="tok-str">"An impeccably dressed butler."</span>,
+  <span class="tok-keyword">has</span>   animate male proper;
+</code></pre>
+<h2 id="sec-18-5">18.5 Meta vs Non-Meta Actions<a class="heading-anchor" href="#sec-18-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Meta actions</strong> are out-of-world commands that do not consume a game turn. They
+do not trigger <code>before</code>/<code>after</code> processing or the end-of-turn sequence (no
+timers, daemons, or <code>each_turn</code> routines fire).</p>
+<p>Meta actions are defined with the <code>Verb meta</code> directive:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> meta <span class="tok-dict">'score'</span>
+    *                       -&gt; Score;
+
+<span class="tok-directive">Verb</span> meta <span class="tok-dict">'save'</span>
+    *                       -&gt; Save;
+</code></pre>
+<p>Inside <code>begin_action()</code>, the library checks the <code>meta</code> flag. When it is set,
+<code>BeforeRoutines()</code> is skipped entirely and the action routine is called
+directly. After the routine returns, the library skips <code>AfterRoutines()</code> and
+end-of-turn processing.</p>
+<p>The standard library defines these meta actions:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Verb words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LMode1</code></td>
+<td><code>brief</code></td>
+</tr>
+<tr>
+<td><code>LMode2</code></td>
+<td><code>verbose</code>, <code>long</code></td>
+</tr>
+<tr>
+<td><code>LMode3</code></td>
+<td><code>superbrief</code>, <code>short</code></td>
+</tr>
+<tr>
+<td><code>LModeNormal</code></td>
+<td><code>normal</code></td>
+</tr>
+<tr>
+<td><code>NotifyOn</code> / <code>NotifyOff</code></td>
+<td><code>notify</code></td>
+</tr>
+<tr>
+<td><code>Pronouns</code></td>
+<td><code>pronouns</code>, <code>nouns</code></td>
+</tr>
+<tr>
+<td><code>Quit</code></td>
+<td><code>quit</code>, <code>q</code>, <code>die</code></td>
+</tr>
+<tr>
+<td><code>Restart</code></td>
+<td><code>restart</code></td>
+</tr>
+<tr>
+<td><code>Restore</code></td>
+<td><code>restore</code></td>
+</tr>
+<tr>
+<td><code>Save</code></td>
+<td><code>save</code></td>
+</tr>
+<tr>
+<td><code>Score</code></td>
+<td><code>score</code></td>
+</tr>
+<tr>
+<td><code>FullScore</code></td>
+<td><code>fullscore</code>, <code>full</code></td>
+</tr>
+<tr>
+<td><code>ScriptOn</code> / <code>ScriptOff</code></td>
+<td><code>script</code>, <code>transcript</code>, <code>noscript</code>, <code>unscript</code></td>
+</tr>
+<tr>
+<td><code>CommandsOn</code> / <code>CommandsOff</code> / <code>CommandsRead</code></td>
+<td><code>recording</code>, <code>replay</code></td>
+</tr>
+<tr>
+<td><code>Verify</code></td>
+<td><code>verify</code></td>
+</tr>
+<tr>
+<td><code>Version</code></td>
+<td><code>version</code></td>
+</tr>
+<tr>
+<td><code>Places</code> / <code>PlacesTall</code> / <code>PlacesWide</code></td>
+<td><code>places</code>, <code>places tall</code>, <code>places wide</code> (real meta actions by default; see note)</td>
+</tr>
+<tr>
+<td><code>Objects</code> / <code>ObjectsTall</code> / <code>ObjectsWide</code></td>
+<td><code>objects</code>, <code>objects tall</code>, <code>objects wide</code> (real meta actions by default; see note)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note - <code>Places</code>/<code>Objects</code>:</strong> By default, these (together with their
+<code>tall</code>/<code>wide</code> variants <code>PlacesTall</code>/<code>PlacesWide</code> and
+<code>ObjectsTall</code>/<code>ObjectsWide</code>) are real meta actions with
+<code>PlacesSub</code>/<code>ObjectsSub</code> routines and <code>places</code>/<code>objects</code> grammar. Only when
+the game defines the <code>NO_PLACES</code> constant are the grammar and <code>Sub</code> routines
+omitted and <code>Places</code>/<code>Objects</code> instead declared as <em>fake</em> actions (see <a href="#sec-18-6" class="xref">§18.6</a>).
+The two configurations are mutually exclusive: an action is either the real
+meta verb or the fake action, never both.</p>
+</blockquote>
+<p>Debug-mode meta actions (compiled only with <code>DEBUG</code>) include <code>trace</code>, <code>actions</code>,
+<code>routines</code>, <code>timers</code>, <code>changes</code>, <code>showobj</code>, <code>showverb</code>, <code>showdict</code>, <code>scope</code>,
+<code>goto</code>, <code>gonear</code>, <code>abstract</code>, <code>purloin</code>, <code>tree</code>, and <code>glklist</code> (Glulx only).</p>
+<h2 id="sec-18-6">18.6 Fake Actions<a class="heading-anchor" href="#sec-18-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A <strong>fake action</strong> has an action number but no grammar and no <code>Sub</code> routine. Fake
+actions are declared with <code>Fake_Action</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Fake_Action</span> LetGo;
+<span class="tok-directive">Fake_Action</span> Receive;
+<span class="tok-directive">Fake_Action</span> ThrownAt;
+</code></pre>
+<p>The library uses fake actions internally to signal special situations via
+<code>before</code> and <code>after</code> handlers. The game author can test for them exactly like
+real actions:</p>
+<pre data-lang="inform6"><code class="language-inform6">before [;
+    Receive:
+        <span class="tok-keyword">if</span> (noun == something_heavy)
+            <span class="tok-str">"The shelf can't support that much weight."</span>;
+    LetGo:
+        <span class="tok-str">"You can't remove items from the display case."</span>;
+],
+</code></pre>
+<p>The standard library declares these fake actions in <code>parser.h</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Fake action</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LetGo</code></td>
+<td>An object is being removed from a container or a supporter. Sent to the container/supporter's <code>before</code>.</td>
+</tr>
+<tr>
+<td><code>Receive</code></td>
+<td>An object is being placed in a container or on a supporter. Sent to the container/supporter's <code>before</code>.</td>
+</tr>
+<tr>
+<td><code>ThrownAt</code></td>
+<td>An object has been thrown at this object.</td>
+</tr>
+<tr>
+<td><code>Order</code></td>
+<td>An NPC is being given an order. Sent to <code>life</code>.</td>
+</tr>
+<tr>
+<td><code>TheSame</code></td>
+<td>Disambiguation: the parser is comparing two objects. Sent to <code>parse_name</code>.</td>
+</tr>
+<tr>
+<td><code>PluralFound</code></td>
+<td>Signals that <code>parse_name</code> matched a plural word.</td>
+</tr>
+<tr>
+<td><code>ListMiscellany</code></td>
+<td>Internal: library message selection for object lists.</td>
+</tr>
+<tr>
+<td><code>Miscellany</code></td>
+<td>Internal: general library messages.</td>
+</tr>
+<tr>
+<td><code>RunTimeError</code></td>
+<td>Internal: run-time error messages.</td>
+</tr>
+<tr>
+<td><code>Prompt</code></td>
+<td>The library is about to print the command prompt.</td>
+</tr>
+<tr>
+<td><code>NotUnderstood</code></td>
+<td>The parser could not understand the command (sent to NPC <code>orders</code>).</td>
+</tr>
+<tr>
+<td><code>Going</code></td>
+<td>Sent to the <strong>destination</strong> room's <code>before</code> (via <code>GoSub</code>) just before the move; sent to the <strong>previous</strong> room's <code>after</code> once the player has arrived. The departure room itself receives the ordinary <code>##Go</code> action.</td>
+</tr>
+<tr>
+<td><code>Places</code></td>
+<td>Fake action <strong>only</strong> when <code>NO_PLACES</code> is defined; otherwise <code>places</code> is a real meta action (see <a href="#sec-18-5" class="xref">§18.5</a>).</td>
+</tr>
+<tr>
+<td><code>Objects</code></td>
+<td>Fake action <strong>only</strong> when <code>NO_PLACES</code> is defined; otherwise <code>objects</code> is a real meta action (see <a href="#sec-18-5" class="xref">§18.5</a>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-18-7">18.7 Calling Actions from Code<a class="heading-anchor" href="#sec-18-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Game code can trigger actions directly using angle-bracket notation. This is
+essential for redirecting actions, implementing complex behaviors, and creating
+cause-and-effect chains.</p>
+<h3 id="ch18--basic-forms">Basic Forms<a class="heading-anchor" href="#ch18--basic-forms" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">&lt;Look&gt;;                    <span class="tok-comment">! Perform Look with no objects</span>
+&lt;Examine mirror&gt;;          <span class="tok-comment">! Perform Examine on the mirror</span>
+&lt;PutOn ball table&gt;;        <span class="tok-comment">! Perform PutOn with ball and table</span>
+</code></pre>
+<p>Each of these calls <code>begin_action()</code>, running the full pipeline including
+<code>before</code> and <code>after</code> handlers.</p>
+<h3 id="ch18--return-true-form">Return-True Form<a class="heading-anchor" href="#ch18--return-true-form" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Double angle brackets perform the action <strong>and</strong> return <code>true</code>. This is commonly
+used inside <code>before</code> handlers to redirect one action to another:</p>
+<pre data-lang="inform6"><code class="language-inform6">before [;
+    Push:
+        &lt;&lt;Pull <span class="tok-literal">self</span>&gt;&gt;;     <span class="tok-comment">! Redirect Push to Pull and block</span>
+];
+</code></pre>
+<p>The <code>&lt;&lt;...&gt;&gt;</code> form is equivalent to <code>&lt;...&gt;; rtrue;</code>.</p>
+<h3 id="ch18--directed-actions">Directed Actions<a class="heading-anchor" href="#ch18--directed-actions" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An action can be directed at a specific actor by adding the actor after a comma:</p>
+<pre data-lang="inform6"><code class="language-inform6">&lt;Give sword player, troll&gt;; <span class="tok-comment">! The troll gives the sword to the player</span>
+&lt;Take lamp, servant&gt;;      <span class="tok-comment">! Order the servant to take the lamp</span>
+</code></pre>
+<h3 id="ch18--summary-of-syntax">Summary of Syntax<a class="heading-anchor" href="#ch18--summary-of-syntax" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Action&gt;</code></td>
+<td>Perform action, no objects</td>
+</tr>
+<tr>
+<td><code>&lt;Action noun&gt;</code></td>
+<td>Perform action with first object</td>
+</tr>
+<tr>
+<td><code>&lt;Action noun second&gt;</code></td>
+<td>Perform action with both objects</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;Action&gt;&gt;</code></td>
+<td>Perform action and return <code>true</code></td>
+</tr>
+<tr>
+<td><code>&lt;&lt;Action noun&gt;&gt;</code></td>
+<td>Perform with noun and return <code>true</code></td>
+</tr>
+<tr>
+<td><code>&lt;&lt;Action noun second&gt;&gt;</code></td>
+<td>Perform with both and return <code>true</code></td>
+</tr>
+<tr>
+<td><code>&lt;Action noun, actor&gt;</code></td>
+<td>Directed at actor</td>
+</tr>
+<tr>
+<td><code>&lt;Action noun second, actor&gt;</code></td>
+<td>Both objects, directed at actor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ch18--practical-examples">Practical Examples<a class="heading-anchor" href="#ch18--practical-examples" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! A button that triggers a Look when pushed:</span>
+<span class="tok-directive">Object</span>  red_button <span class="tok-str">"red button"</span> control_room
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'red'</span> <span class="tok-dict">'button'</span>,
+        before [;
+            Push:
+                <span class="tok-keyword">print</span> <span class="tok-str">"Click! The lights flicker.<span class="tok-esc">^</span>"</span>;
+                &lt;Look&gt;;    <span class="tok-comment">! Re-describe the room</span>
+                <span class="tok-keyword">rtrue</span>;     <span class="tok-comment">! Block the default Push message</span>
+        ],
+  <span class="tok-keyword">has</span>   scenery;
+
+<span class="tok-comment">! A magic mirror that redirects Examine to Search:</span>
+<span class="tok-directive">Object</span>  magic_mirror <span class="tok-str">"mirror"</span> hallway
+  <span class="tok-keyword">with</span>  name <span class="tok-dict">'magic'</span> <span class="tok-dict">'mirror'</span>,
+        before [;
+            Examine:
+                &lt;&lt;Search <span class="tok-literal">self</span>&gt;&gt;;
+        ];
+</code></pre>
+<h2 id="sec-18-8">18.8 Action Groups<a class="heading-anchor" href="#sec-18-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library organizes actions into three groups by nature. The grouping depends
+on how the action is declared in <code>grammar.h</code>.</p>
+<h3 id="ch18--group-1-standard-actions">Group 1: Standard Actions<a class="heading-anchor" href="#ch18--group-1-standard-actions" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These are the regular, in-world actions that advance the game clock. They go
+through the full processing pipeline including <code>before</code>/<code>after</code> handlers and
+end-of-turn processing. Examples: <code>Take</code>, <code>Drop</code>, <code>Look</code>, <code>Go</code>, <code>Open</code>,
+<code>Examine</code>.</p>
+<h3 id="ch18--group-2-meta-actions">Group 2: Meta Actions<a class="heading-anchor" href="#ch18--group-2-meta-actions" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Out-of-world commands declared with <code>Verb meta</code>. They do not consume a game turn
+and bypass <code>before</code>/<code>after</code> processing. Examples: <code>Score</code>, <code>Save</code>, <code>Quit</code>,
+<code>Version</code>.</p>
+<h3 id="ch18--group-3-debug-actions">Group 3: Debug Actions<a class="heading-anchor" href="#ch18--group-3-debug-actions" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Available only when the game is compiled with the <code>DEBUG</code> flag. These are always
+meta actions. Examples: <code>XPurloin</code>, <code>XAbstract</code>, <code>XTree</code>, <code>Goto</code>, <code>GoNear</code>,
+<code>Scope</code>, <code>TraceOn</code>.</p>
+<h2 id="sec-18-9">18.9 Complete Action Listing<a class="heading-anchor" href="#sec-18-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><a href="#sec-18-2" class="xref">§ 18.2</a>- <a href="#sec-18-8" class="xref">§ 18.8</a> describe the action-processing model, the standard/meta/fake
+distinctions, and the action groups. The complete catalog of every action - with
+its verb words, noun patterns, <code>Sub</code> routine, and meta/fake classification - is
+in <strong>Appendix A</strong> (the full grammar, <a href="appendix-a.html#sec-A-3" class="xref">§A.3</a>-<a href="appendix-a.html#sec-A-5" class="xref">§A.5</a>) and <strong>Appendix H</strong> (the
+standard-actions reference).</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch17.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 17: The World Model</span></a><a class="pn pn-next" href="ch19.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 19: The Parser and Grammar</span></a></nav>
+</main>
+</div>
+</body>
+</html>

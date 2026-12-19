@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch33">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 33: Optimization and Performance - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html" class="active" aria-current="page">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-33">Chapter 33: Optimization and Performance</h1>
+<p>The compiler provides several facilities to reduce story file size, improve text
+compression, and eliminate unused code. These range from text abbreviation
+systems and economy switches to dead code elimination and memory layout tuning.
+This chapter documents each optimization mechanism, the compiler switches, and
+settings that control it, and practical guidance for producing compact release
+builds.</p>
+<p>Most of these optimizations are off by default. During development, the
+unoptimized output is easier to debug; for release builds, combining several of
+the techniques described here can yield significant size reductions.</p>
+<h2 id="sec-33-1">33.1 Abbreviation Optimization<a class="heading-anchor" href="#sec-33-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>Abbreviate</code> directive declares text abbreviations that the compiler can
+substitute into compiled strings to reduce their encoded size. When economy mode
+is enabled (see <a href="#sec-33-2" class="xref">§33.2</a>), the compiler replaces occurrences of each abbreviation's
+text with a compact two-Z-character reference, saving space whenever the
+original text would have cost more than two Z-characters to encode.</p>
+<h3 id="sec-33-1-1">33.1.1 Declaring Abbreviations<a class="heading-anchor" href="#sec-33-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Abbreviations are declared at the top level of the source file using the
+<code>Abbreviate</code> directive. Each argument is a string literal:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Abbreviate</span> <span class="tok-str">". "</span> <span class="tok-str">", "</span> <span class="tok-str">"the "</span> <span class="tok-str">"The "</span> <span class="tok-str">"you "</span> <span class="tok-str">"and "</span>;
+</code></pre>
+<p>Multiple strings may appear on a single <code>Abbreviate</code> line, or across multiple
+directives. Declaration order does not, however, determine which abbreviation is
+chosen when two of them could apply to the same text span: the compiler sorts
+the abbreviation table internally and, in economy mode, selects the combination
+of substitutions that minimizes each string's encoded size (see <a href="#sec-33-2-2" class="xref">§33.2.2</a>).</p>
+<h3 id="sec-33-1-2">33.1.2 The Abbreviation Structure<a class="heading-anchor" href="#sec-33-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Internally, the compiler maintains an array of abbreviation records. Each entry
+has the following fields:</p>
+<pre data-lang="c"><code class="language-c"><span class="tok-keyword">typedef</span> <span class="tok-keyword">struct</span> abbreviation_s {
+    <span class="tok-keyword">int</span> value;      <span class="tok-comment">/* compiled string value */</span>
+    <span class="tok-keyword">int</span> quality;    <span class="tok-comment">/* Z-chars saved (original length - 2) */</span>
+    <span class="tok-keyword">int</span> freq;       <span class="tok-comment">/* frequency of use */</span>
+    <span class="tok-keyword">int</span> textpos;    <span class="tok-comment">/* position in abbreviations_text */</span>
+    <span class="tok-keyword">int</span> textlen;    <span class="tok-comment">/* length of abbreviation text */</span>
+} abbreviation;
+</code></pre>
+<p>The <code>quality</code> field is the key metric: it represents the number of Z-characters
+saved each time the abbreviation is used, calculated as the Z-character cost of
+the original text minus 2 (the fixed cost of an abbreviation reference). If
+quality is zero or negative, the abbreviation provides no benefit, and the
+compiler issues a warning.</p>
+<h3 id="sec-33-1-3">33.1.3 Creating Abbreviations: <code>make_abbreviation()</code><a class="heading-anchor" href="#sec-33-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>make_abbreviation()</code> function processes each <code>Abbreviate</code> argument. It
+performs the following steps:</p>
+<ol>
+<li>If <code>economy_switch</code> is false (i.e. <code>-e</code> was not given), returns immediately -
+no abbreviation entry is created. (The <code>$MAX_ABBREVS</code> ceiling is enforced
+earlier, by the <code>Abbreviate</code> directive handler, before <code>make_abbreviation</code> is
+ever called.)</li>
+<li>Stores the abbreviation text and compiles it, recording its text position,
+length, and an initial frequency of zero.</li>
+<li>Calculates quality as <code>(Z-char cost of the text) - 2</code> (it takes two Z-chars
+to invoke the abbreviation).</li>
+<li>If quality is less than or equal to zero, issues the warning &quot;Abbreviation
+does not save any characters:&quot;.</li>
+</ol>
+<h3 id="sec-33-1-4">33.1.4 Automatic Abbreviation Computation (<code>-u</code>)<a class="heading-anchor" href="#sec-33-1-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-u</code> switch (see <a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>) instructs the compiler to compute an optimal set
+of abbreviations automatically, rather than relying on manually declared ones.
+This process is thorough but computationally expensive - it analyses every
+string in the game to find substrings that would yield the greatest total
+compression.</p>
+<p>The optimization algorithm works as follows:</p>
+<ol>
+<li>
+<p><strong>Candidate generation</strong>: the compiler examines all game text to identify
+frequently occurring substrings. The compiler uses three-letter blocks as
+seeds to find longer candidate strings.</p>
+</li>
+<li>
+<p><strong>Scoring</strong>: each candidate is scored using the formula:</p>
+<pre><code>score = (matches - 1) * (scrabble - 2)
+</code></pre>
+<p>where <code>matches</code> is the number of times the substring appears across all game
+text, and <code>scrabble</code> is the Z-character encoding cost of the substring. The
+<code>- 1</code> is a standard net-savings adjustment (a substring that appears only
+once saves <code>scrabble - 2</code> Z-chars in that occurrence, but the formula scores
+zero - meaning it only becomes worthwhile from two or more occurrences), and
+the <code>- 2</code> accounts for the two-Z-char cost of an abbreviation reference.</p>
+</li>
+<li>
+<p><strong>Forced first abbreviations</strong>: the substrings <code>&quot;. &quot;</code> and <code>&quot;, &quot;</code> are always
+included in the abbreviation set because they appear frequently in nearly all
+English-language interactive fiction and reliably save space.</p>
+</li>
+<li>
+<p><strong>Selection</strong>: candidates are ranked by score. The top-scoring candidates are
+selected up to the <code>$MAX_ABBREVS</code> limit.</p>
+</li>
+<li>
+<p><strong>Overlap avoidance</strong>: the <code>any_overlap()</code> function checks whether a newly
+selected abbreviation would conflict with one already chosen - for example,
+if <code>&quot;the &quot;</code> and <code>&quot;there&quot;</code> both appear as candidates, the compiler ensures
+that selecting one does not invalidate occurrences of the other. It skips
+overlapping candidates in favor of higher-scoring alternatives.</p>
+</li>
+</ol>
+<p>The algorithm produces good results but can be very slow on large games, as it
+must examine every possible substring of every string in the source. For large
+projects, it may be practical to run <code>-u</code> once, capture the computed
+abbreviations from the compiler output, and then declare them explicitly with
+<code>Abbreviate</code> in subsequent compilations.</p>
+<p>Compiler invocation:</p>
+<pre><code>inform6 -eu game.inf    ! Economy mode + compute abbreviations
+</code></pre>
+<h3 id="sec-33-1-5">33.1.5 <code>$MAX_ABBREVS</code><a class="heading-anchor" href="#sec-33-1-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>$MAX_ABBREVS</code> setting controls the maximum number of abbreviations the
+compiler will use. The default is 64.</p>
+<p><strong>[Z-machine]</strong> The Z-machine architecture supports exactly 96 abbreviations,
+arranged in three groups of 32. This hard limit comes from the virtual machine:
+the two-Z-character abbreviation reference encodes a group number (0-2) and an
+index within the group (0-31), yielding 96 possible values. Setting
+<code>$MAX_ABBREVS</code> higher than 96 for Z-code targets has no effect.</p>
+<p><strong>[Glulx]</strong> Glulx does not use Z-character abbreviation encoding. Glulx handles
+string compression with Huffman encoding (see <a href="#sec-33-2" class="xref">§33.2</a>), so the abbreviation system
+matters mainly for Z-code compilation.</p>
+<h3 id="sec-33-1-6">33.1.6 Abbreviation Frequency Statistics (<code>-f</code>)<a class="heading-anchor" href="#sec-33-1-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-f</code> switch (see <a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>) causes the compiler to display frequency
+statistics for each abbreviation after compilation. The output shows, for each
+declared abbreviation:</p>
+<ul>
+<li>The abbreviation text</li>
+<li>The number of times it was substituted</li>
+<li>The total number of bytes saved</li>
+</ul>
+<p>This helps evaluate the effectiveness of manually chosen abbreviations and prune
+abbreviations that provide little benefit.</p>
+<pre><code>inform6 -f game.inf     ! Show abbreviation frequency statistics
+</code></pre>
+<p>When combined with <code>-u</code>, the <code>-f</code> output shows the performance of the
+automatically computed abbreviation set:</p>
+<pre><code>inform6 -efu game.inf   ! Compute abbreviations, show frequencies
+</code></pre>
+<h2 id="sec-33-2">33.2 Economy Mode (<code>-e</code>)<a class="heading-anchor" href="#sec-33-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>-e</code> switch (see <a href="ch12.html#sec-12-1-3" class="xref">§12.1.3</a>) enables <strong>economy mode</strong>: the compiler actively
+uses declared abbreviations during text compilation, substituting abbreviation
+references for matching substrings in all compiled strings.</p>
+<p>Without <code>-e</code>, <code>Abbreviate</code> directives are parsed and validated (so that syntax
+errors are still caught), but no text substitution occurs. No abbreviation
+entries are even recorded: <code>make_abbreviation()</code> returns immediately when
+economy mode is off (see <a href="#sec-33-2-1" class="xref">§33.2.1</a>), so there is no abbreviation table to consult
+during string encoding.</p>
+<h3 id="sec-33-2-1">33.2.1 The <code>economy_switch</code> Variable<a class="heading-anchor" href="#sec-33-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>economy_switch</code> variable controls whether abbreviation substitution is
+active:</p>
+<ul>
+<li>Initialized to <code>FALSE</code>.</li>
+<li>Set to <code>TRUE</code> when the <code>-e</code> switch is provided on the command line.</li>
+<li>Checked in <code>make_abbreviation()</code>: if <code>!economy_switch</code>, the function returns
+immediately without recording the abbreviation.</li>
+<li>Checked during text translation: when true, the compiler scans each text
+segment against the abbreviation table for potential substitution.</li>
+</ul>
+<h3 id="sec-33-2-2">33.2.2 Text Compression Process<a class="heading-anchor" href="#sec-33-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When economy mode is active, the compiler does not substitute greedily. Before
+encoding a string, it computes a space-optimal parse of the entire string - a
+backward dynamic-programming pass that records, for each position, which
+abbreviation (if any) yields the smallest total encoded size. It then walks the
+string and applies that schedule:</p>
+<ol>
+<li>At each position, the compiler consults the precomputed optimal-parse
+schedule. Because the schedule is chosen to minimize the whole string's
+encoded length, it does not simply take the longest match at each point -
+abbreviating at one position can make a better abbreviation available at
+another.</li>
+<li>Where the schedule calls for an abbreviation, the compiler emits a
+two-Z-character abbreviation reference in place of the full text.</li>
+<li>The abbreviation's frequency counter is incremented.</li>
+<li>The scan position advances past the substituted text.</li>
+</ol>
+<p>The quality metric ensures that only beneficial substitutions are made: an
+abbreviation whose text encodes to two or fewer Z-characters would cost the same
+or more as a reference, so it is skipped.</p>
+<h3 id="sec-33-2-3">33.2.3 Switch Interactions<a class="heading-anchor" href="#sec-33-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Several switches interact with economy mode:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-e</code></td>
+<td>Use manually declared abbreviations</td>
+</tr>
+<tr>
+<td><code>-u</code></td>
+<td>Compute optimal abbreviations automatically</td>
+</tr>
+<tr>
+<td><code>-e -u</code></td>
+<td>Compute and then use the computed abbreviations</td>
+</tr>
+<tr>
+<td><code>-f</code></td>
+<td>Display abbreviation frequency statistics</td>
+</tr>
+<tr>
+<td><code>-H</code></td>
+<td><strong>[Glulx]</strong> Enable Huffman string compression (see <a href="#sec-33-2-4" class="xref">§33.2.4</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Without <code>-e</code>, the <code>-u</code> switch will still compute and display the optimal
+abbreviation set, but they will not be applied to the compiled output. Combining
+<code>-e</code> and <code>-u</code> is the recommended approach for maximum text compression in Z-code
+builds.</p>
+<h3 id="sec-33-2-4">33.2.4 Huffman Compression (<code>-H</code>)<a class="heading-anchor" href="#sec-33-2-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Glulx]</strong> Glulx uses a fundamentally different string compression mechanism
+from the Z-machine. Instead of an abbreviation table, Glulx strings are
+compressed using Huffman encoding, which assigns shorter bit sequences to more
+frequently occurring characters and substrings.</p>
+<p>The <code>-H</code> switch controls Huffman compression for Glulx targets. It is enabled by
+default, so plain <code>-H</code> turns it on (a no-op); to <em>turn off</em> compression, negate
+the switch with a tilde: <code>-~H</code>. With Huffman compression enabled, the compiler:</p>
+<ol>
+<li>Analyses the frequency of all characters and common substrings across all
+game text.</li>
+<li>Builds a Huffman tree that assigns variable-length bit codes to each symbol.</li>
+<li>Encodes all strings using the Huffman tree, and embeds the tree in the story
+file header so that the interpreter can decode strings at runtime.</li>
+</ol>
+<p>Huffman compression is generally more effective than the Z-machine abbreviation
+system, as it can exploit character-level frequency patterns across the entire
+text corpus rather than relying on a fixed set of 96 substring abbreviations.
+For Glulx targets, Huffman compression is normally sufficient, and the Z-machine
+abbreviation system is not used.</p>
+<h3 id="sec-33-2-5">33.2.5 Double-Space Contraction (<code>-d</code> and <code>-d2</code>)<a class="heading-anchor" href="#sec-33-2-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-d</code> switch enables double-space contraction: wherever two consecutive space
+characters immediately follow a full stop in compiled text, the compiler
+contracts them to a single space. A double space in any other position is left
+untouched. This minor space-saving measure can affect many strings in text-heavy
+games.</p>
+<p>The <code>-d2</code> variant extends the contraction to also apply after exclamation marks
+and question marks, not just full stops.</p>
+<p>These switches affect only the compiled output; the source text remains
+unchanged. Note that double-space contraction changes the visual formatting of
+the game's output, so test it before use.</p>
+<h2 id="sec-33-3">33.3 Dead Code Elimination<a class="heading-anchor" href="#sec-33-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler performs basic dead code elimination by tracking each statement's
+reachability during assembly. When a statement is determined to be unreachable -
+because it follows an unconditional return, jump, or other flow-terminating
+opcode - the compiler can skip it entirely, reducing the size of the compiled
+output.</p>
+<h3 id="sec-33-3-1">33.3.1 Execution State Tracking<a class="heading-anchor" href="#sec-33-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler maintains an execution state for the current point in the code
+being assembled. This state is stored in the <code>execution_never_reaches_here</code>
+variable and uses a set of flag constants:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXECSTATE_REACHABLE</code></td>
+<td>0</td>
+<td>Normal execution; code is compiled</td>
+</tr>
+<tr>
+<td><code>EXECSTATE_UNREACHABLE</code></td>
+<td>1</td>
+<td>Execution cannot reach this line</td>
+</tr>
+<tr>
+<td><code>EXECSTATE_ENTIRE</code></td>
+<td>2</td>
+<td>The entire statement block is unreachable</td>
+</tr>
+<tr>
+<td><code>EXECSTATE_NOWARN</code></td>
+<td>4</td>
+<td>Suppress unreachability warnings (bit flag)</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>EXECSTATE_NOWARN</code> flag is a bit flag that can be combined with the other
+states using bitwise OR. This allows the compiler to mark code as unreachable
+without generating a warning - useful for code patterns where unreachable code
+is intentional, such as after a <code>switch</code> statement with a <code>default</code> case that
+returns.</p>
+<h3 id="sec-33-3-2">33.3.2 How Dead Code Detection Works<a class="heading-anchor" href="#sec-33-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The assembler updates the execution state as it processes opcodes:</p>
+<ol>
+<li>
+<p>When the assembler encounters an opcode marked with the <code>Rf</code> (returns/final)
+flag - such as <code>return</code>, <code>rtrue</code>, <code>rfalse</code>, <code>quit</code>, or an unconditional
+<code>jump</code> - it sets <code>execution_never_reaches_here</code> to <code>EXECSTATE_UNREACHABLE</code>.</p>
+</li>
+<li>
+<p>Subsequent statements are checked against this flag. If the execution state
+is unreachable, the compiler either skips the code or issues a warning
+(depending on the <code>EXECSTATE_NOWARN</code> flag).</p>
+</li>
+<li>
+<p>When a label or branch target is encountered, the execution state is reset to
+<code>EXECSTATE_REACHABLE</code>, since a jump or branch from elsewhere in the code
+could transfer control to that point.</p>
+</li>
+<li>
+<p>Certain control structures - such as <code>if</code>/<code>else</code> blocks where both branches
+return - propagate unreachability to the code that follows them.</p>
+</li>
+</ol>
+<h3 id="sec-33-3-3">33.3.3 <code>$STRIP_UNREACHABLE_LABELS</code><a class="heading-anchor" href="#sec-33-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>$STRIP_UNREACHABLE_LABELS</code> setting controls whether labels in unreachable
+code are themselves stripped:</p>
+<ul>
+<li>
+<p><strong>Default: 1 (on)</strong>. When enabled, the compiler skips labels that appear in
+unreachable code. If code elsewhere jumps to a stripped label, the compiler
+reports a compilation error because the target no longer exists.</p>
+</li>
+<li>
+<p><strong>Value 0 (off)</strong>. All labels are compiled into the output even if they appear
+in unreachable code. This ensures that jumps to those labels remain valid, at
+the cost of retaining some dead code.</p>
+</li>
+</ul>
+<p>The stripping logic checks three conditions before removing a label:</p>
+<ol>
+<li>Any reachable jump or branch does not reference the label.</li>
+<li>The current execution state includes <code>EXECSTATE_ENTIRE</code> (the entire block is
+unreachable, not just a single statement).</li>
+<li><code>$STRIP_UNREACHABLE_LABELS</code> is set to 1.</li>
+</ol>
+<p>If all three conditions hold, it skips the label. This is generally safe for
+well-structured code, but it can cause errors in code that uses computed jumps
+or other unusual control-flow patterns. In such cases, setting
+<code>$STRIP_UNREACHABLE_LABELS=0</code> preserves all labels.</p>
+<h3 id="sec-33-3-4">33.3.4 Unused Routine Detection<a class="heading-anchor" href="#sec-33-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler can detect and optionally remove routines that are never called.
+Two settings control this behavior:</p>
+<p><strong><code>$WARN_UNUSED_ROUTINES</code></strong> controls warning generation:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>No warnings about unused routines (default)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Warn about unused routines in game code only</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Warn about all unused routines, including library routines</td>
+</tr>
+</tbody>
+</table>
+<p>Setting this to 1 helps identify dead code in the game source during
+development. Setting it to 2 is more aggressive and also flags library routines
+that are included but never called; this can be noisy for standard library
+builds, since the library defines many routines that are used only in specific
+configurations.</p>
+<p><strong><code>$OMIT_UNUSED_ROUTINES</code></strong> controls code generation:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Compile all routines regardless of usage (default)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Omit routines that are never called from the compiled output</td>
+</tr>
+</tbody>
+</table>
+<p>When set to 1, the compiler performs a reachability analysis after parsing all
+source code. Any routine that is not reachable from the program's entry points
+(the <code>Main</code> routine, action routines, property routines, timers, daemons, and
+other entry points) is excluded from the compiled story file. This can
+significantly reduce story file size, particularly in games that include the
+full standard library but use only a subset of its features.</p>
+<p>These settings can be specified on the command line or in source file headers:</p>
+<pre><code>$WARN_UNUSED_ROUTINES=2
+$OMIT_UNUSED_ROUTINES=1
+</code></pre>
+<p>Or in the source file:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $WARN_UNUSED_ROUTINES=2</span>
+<span class="tok-comment">!% $OMIT_UNUSED_ROUTINES=1</span>
+</code></pre>
+<p>It is common to use <code>$WARN_UNUSED_ROUTINES=1</code> during development (to identify
+dead code) and <code>$OMIT_UNUSED_ROUTINES=1</code> in release builds (to remove it).</p>
+<p>Note that the unused routine analysis is conservative: if a routine's address is
+taken (e.g. stored in a variable or property), it is considered reachable even
+if it is never explicitly called. This prevents the compiler from incorrectly
+removing routines that are invoked indirectly.</p>
+<h2 id="sec-33-4">33.4 Memory Setting Tuning<a class="heading-anchor" href="#sec-33-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler uses configurable memory settings that control the sizes of
+internal tables, buffers, and limits. You can adjust these settings to
+accommodate larger or more complex games, or to fine-tune the compiler's
+resource usage.</p>
+<h3 id="sec-33-4-1">33.4.1 Specifying Memory Settings<a class="heading-anchor" href="#sec-33-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Memory settings are specified using the <code>$SETTING=value</code> syntax, either on the
+command line or in source file headers:</p>
+<p>On the command line:</p>
+<pre><code>inform6 $MAX_DYNAMIC_STRINGS=200 $MAX_STACK_SIZE=8192 game.inf
+</code></pre>
+<p>In source file headers (must appear before any directives):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $MAX_DYNAMIC_STRINGS=200</span>
+<span class="tok-comment">!% $MAX_STACK_SIZE=8192</span>
+</code></pre>
+<p>Command-line settings override those in source file headers. See <a href="ch12.html#sec-12-1" class="xref">§12.1</a> for the
+full syntax of compiler switches and ICL commands.</p>
+<h3 id="sec-33-4-2">33.4.2 Key Memory Settings<a class="heading-anchor" href="#sec-33-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following table lists the most commonly tuned memory settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default (Z-code)</th>
+<th>Default (Glulx)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_ABBREVS</code></td>
+<td>64</td>
+<td>n/a</td>
+<td>Maximum number of text abbreviations (Z-code only)</td>
+</tr>
+<tr>
+<td><code>HASH_TAB_SIZE</code></td>
+<td>512</td>
+<td>512</td>
+<td>Size of the symbol hash table</td>
+</tr>
+<tr>
+<td><code>MAX_DYNAMIC_STRINGS</code></td>
+<td>32</td>
+<td>100</td>
+<td>Maximum number of <code>@NN</code> dynamic strings</td>
+</tr>
+<tr>
+<td><code>MAX_STACK_SIZE</code></td>
+<td>N/A</td>
+<td>4096</td>
+<td>Glulx interpreter stack size (in bytes)</td>
+</tr>
+<tr>
+<td><code>MEMORY_MAP_EXTENSION</code></td>
+<td>N/A</td>
+<td>0</td>
+<td>Extra zero-bytes appended to Glulx story file</td>
+</tr>
+<tr>
+<td><code>DICT_WORD_SIZE</code></td>
+<td>6 (fixed)</td>
+<td>9</td>
+<td>Characters matched per dictionary word. Fixed at 6 in Z-code - setting it to any other value is a fatal error (the encoded dictionary entry text is separately sized at 4 bytes for v3, 6 bytes for v4+); freely adjustable in Glulx.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-33-4-3">33.4.3 Local Variable Limits<a class="heading-anchor" href="#sec-33-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Z-machine]</strong> The Z-machine architecture imposes a hard limit of 15 local
+variables per routine. This is encoded in the routine header as a single byte
+whose value must lie in the range 0-15. The Z-machine specification fixes this
+limit, and no compiler setting can raise it.</p>
+<p><strong>[Glulx]</strong> Glulx supports a much larger number of local variables per routine -
+the compiler currently caps this at 118. Each local variable occupies 4 bytes in
+the routine's stack frame, so routines with many locals use more stack. The
+<code>$MAX_STACK_SIZE</code> setting may need to be increased correspondingly.</p>
+<h3 id="sec-33-4-4">33.4.4 When to Adjust Settings<a class="heading-anchor" href="#sec-33-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A setting that is too small for the game being compiled shows up as a specific
+failure. Common situations include:</p>
+<ul>
+<li><strong>&quot;Too many abbreviations&quot;</strong>: increase <code>$MAX_ABBREVS</code> (or reduce the number of
+<code>Abbreviate</code> directives). Note the Z-machine limit of 96.</li>
+<li><strong>&quot;Too many dynamic strings&quot;</strong>: increase <code>$MAX_DYNAMIC_STRINGS</code> when the game
+uses many <code>@NN</code> print variable references.</li>
+<li><strong>Run-time stack overflow</strong>: <strong>[Glulx]</strong> increase <code>$MAX_STACK_SIZE</code> for games
+with deep recursion or many simultaneous local variables. Unlike the other
+settings here, the compiler does not detect this at compile time;
+<code>$MAX_STACK_SIZE</code> only sets the stack-size field written into the Glulx
+story-file header, so an undersized stack surfaces as an interpreter error at
+run time.</li>
+<li><strong>&quot;Too many local variables&quot;</strong>: refactor the routine to use fewer locals. The
+specification fixes the Z-machine limit (15).</li>
+</ul>
+<p>In general, the defaults are adequate for most games. Large or complex
+projects - particularly those with extensive use of library extensions, deep
+object hierarchies, or procedural text generation - may need to increase several
+settings.</p>
+<h3 id="sec-33-4-5">33.4.5 Hash Table Size<a class="heading-anchor" href="#sec-33-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>$HASH_TAB_SIZE</code> setting controls the size of the hash table used for symbol
+lookup during compilation. A larger table reduces the likelihood of hash
+collisions, which can speed up compilation for games with very large numbers of
+symbols (objects, routines, constants, variables, etc.).</p>
+<p>The default of 512 is sufficient for most games. For games with thousands of
+symbols, increasing this to 1024 or 2048 can reduce compilation time by
+improving symbol lookup performance. Use a power of 2 for optimal hash
+distribution.</p>
+<h2 id="sec-33-5">33.5 Story File Size Reduction Techniques<a class="heading-anchor" href="#sec-33-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section provides a practical overview of all available optimization
+techniques, summarizing the mechanisms described in this chapter and elsewhere
+in the guide. The goal is to help authors produce the smallest possible story
+file for release builds.</p>
+<h3 id="sec-33-5-1">33.5.1 Optimization Checklist<a class="heading-anchor" href="#sec-33-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>You can combine the following techniques for maximum size reduction. They are
+listed roughly in order of impact:</p>
+<ol>
+<li>
+<p><strong>Abbreviations</strong> (<a href="#sec-33-1" class="xref">§33.1</a>): Use the <code>-u</code> switch to compute an optimal
+abbreviation set, and <code>-e</code> to enable abbreviation substitution.
+Alternatively, declare abbreviations manually based on <code>-f</code> frequency
+analysis. On Z-code targets, you can use up to 96 abbreviations.</p>
+</li>
+<li>
+<p><strong>Economy mode</strong> (<a href="#sec-33-2" class="xref">§33.2</a>): Always enable <code>-e</code> for release builds. Without it,
+no abbreviation substitution occurs, and you waste one of the most effective
+compression mechanisms.</p>
+</li>
+<li>
+<p><strong>Unused routine omission</strong> (<a href="#sec-33-3-4" class="xref">§33.3.4</a>): Set <code>$OMIT_UNUSED_ROUTINES=1</code> to
+exclude routines that are never called. This is especially effective when
+using the full standard library, which defines many routines a specific game
+may not need.</p>
+</li>
+<li>
+<p><strong>Symbol table omission</strong> (<a href="#sec-33-6-1" class="xref">§33.6.1</a>): Set <code>$OMIT_SYMBOL_TABLE=1</code> to remove
+debug symbol names from the compiled output. This can save 5-15% of total
+story file size, depending on the number and length of symbol names.</p>
+</li>
+<li>
+<p><strong>Dictionary data reduction</strong> (<a href="#sec-33-6-2" class="xref">§33.6.2</a>): <strong>[Z-machine]</strong> Set
+<code>$ZCODE_LESS_DICT_DATA=1</code> to save one byte per dictionary entry.</p>
+</li>
+<li>
+<p><strong>Compact globals</strong> (<a href="#sec-33-7" class="xref">§33.7</a>): <strong>[Z-machine]</strong> Set <code>$ZCODE_COMPACT_GLOBALS=1</code>
+to reclaim unused global variable slots for array storage.</p>
+</li>
+<li>
+<p><strong>Double-space contraction</strong> (<a href="#sec-33-2-5" class="xref">§33.2.5</a>): Use <code>-d</code> (or <code>-d2</code>) to contract
+consecutive spaces after full stops (and optionally after exclamation and
+question marks).</p>
+</li>
+<li>
+<p><strong>Huffman compression</strong> (<a href="#sec-33-2-4" class="xref">§33.2.4</a>): <strong>[Glulx]</strong> Enabled by default. Compresses
+all strings using Huffman encoding for efficient storage.</p>
+</li>
+</ol>
+<h3 id="sec-33-5-2">33.5.2 Release Build Example<a class="heading-anchor" href="#sec-33-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A release build command incorporating multiple optimizations:</p>
+<pre><code>inform6 -esu $OMIT_UNUSED_ROUTINES=1 $OMIT_SYMBOL_TABLE=1 game.inf
+</code></pre>
+<p>This command:</p>
+<ul>
+<li><code>-e</code> - enables economy mode (abbreviation substitution)</li>
+<li>`-s' - displays compilation statistics (useful for verifying size)</li>
+<li><code>-u</code> - computes optimal abbreviations automatically</li>
+<li><code>$OMIT_UNUSED_ROUTINES=1</code> - removes unreachable routines</li>
+<li><code>$OMIT_SYMBOL_TABLE=1</code> - strips debug symbol names</li>
+</ul>
+<p>For Z-code targets with additional size pressure, add dictionary optimizations:</p>
+<pre><code>inform6 -esu $OMIT_UNUSED_ROUTINES=1 $OMIT_SYMBOL_TABLE=1 \
+    $ZCODE_LESS_DICT_DATA=1 $ZCODE_COMPACT_GLOBALS=1 game.inf
+</code></pre>
+<h3 id="sec-33-5-3">33.5.3 Measuring the Impact<a class="heading-anchor" href="#sec-33-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Use the <code>-s</code> switch to display compilation statistics, which include the total
+story file size and the sizes of major sections (strings, code, dictionary,
+objects, etc.). Comparing the output of <code>-s</code> between optimized and unoptimized
+builds shows the impact of each technique.</p>
+<p>Use the <code>-f</code> switch (see <a href="#sec-33-1-6" class="xref">§33.1.6</a>) to evaluate abbreviation effectiveness and
+identify abbreviations that contribute little to compression.</p>
+<p>The <code>$WARN_UNUSED_ROUTINES=1</code> setting (see <a href="#sec-33-3-4" class="xref">§33.3.4</a>) identifies routines that
+would be removed by <code>$OMIT_UNUSED_ROUTINES=1</code>, allowing the author to assess the
+impact before enabling routine omission.</p>
+<h2 id="sec-33-6">33.6 <code>$OMIT_SYMBOL_TABLE</code> and <code>$ZCODE_LESS_DICT_DATA</code><a class="heading-anchor" href="#sec-33-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These two compiler settings remove optional data from the compiled story file,
+reducing its size at the cost of some debugging capability or dictionary
+flexibility.</p>
+<h3 id="sec-33-6-1">33.6.1 <code>$OMIT_SYMBOL_TABLE</code><a class="heading-anchor" href="#sec-33-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>$OMIT_SYMBOL_TABLE</code> setting controls whether the compiler includes symbolic
+debugging information in the story file.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Include all debug symbol names in the story file (default)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Omit all debug symbol names from the story file</td>
+</tr>
+</tbody>
+</table>
+<p>When set to 1, the compiler strips the names of all functions, global variables,
+constants, arrays, and other symbols from the compiled output. The resulting
+story file is smaller but contains no symbolic information for runtime debugging
+tools.</p>
+<p><strong>What is removed:</strong></p>
+<ul>
+<li>Routine names (used by debug verbs like <code>showobj</code> and <code>showverb</code>)</li>
+<li>Global variable names</li>
+<li>Constant names</li>
+<li>Array names</li>
+<li>Class and object internal names (where stored symbolically)</li>
+</ul>
+<p><strong>What is not affected:</strong></p>
+<ul>
+<li>Object short names (the printed names of in-game objects) - these are game
+content, not debug symbols</li>
+<li>Dictionary words - these are part of the parser vocabulary</li>
+<li>All game logic and behavior - stripping symbols does not affect gameplay</li>
+</ul>
+<p><strong>Typical size savings:</strong> 5-15% of total story file size, depending on the
+number and average length of symbols in the game. Games with many long routines
+and constant names see larger savings.</p>
+<p><strong>Trade-off:</strong> with <code>$OMIT_SYMBOL_TABLE=1</code>, runtime debugging is effectively
+impossible. Debug verbs that display routine names or variable names will show
+numeric addresses instead. Use this setting only for final release builds.</p>
+<p>Usage:</p>
+<pre><code>inform6 $OMIT_SYMBOL_TABLE=1 game.inf
+</code></pre>
+<p>Or in source:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $OMIT_SYMBOL_TABLE=1</span>
+</code></pre>
+<h3 id="sec-33-6-2">33.6.2 <code>$ZCODE_LESS_DICT_DATA</code><a class="heading-anchor" href="#sec-33-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Z-machine]</strong> only.</p>
+<p>The <code>$ZCODE_LESS_DICT_DATA</code> setting reduces the size of each dictionary entry by
+one byte.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Standard dictionary entry format (default)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Reduced dictionary entry format (one fewer data byte)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dictionary entry format:</strong> each dictionary entry consists of encoded text
+followed by data bytes that store flags and grammatical information
+(noun/verb/preposition status, verb number, etc.):</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Encoded text</th>
+<th>Data bytes (normal)</th>
+<th>Data bytes (reduced)</th>
+<th>Total (normal)</th>
+<th>Total (reduced)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V3</td>
+<td>4 bytes</td>
+<td>3 bytes</td>
+<td>2 bytes</td>
+<td>7 bytes</td>
+<td>6 bytes</td>
+</tr>
+<tr>
+<td>V4+</td>
+<td>6 bytes</td>
+<td>3 bytes</td>
+<td>2 bytes</td>
+<td>9 bytes</td>
+<td>8 bytes</td>
+</tr>
+</tbody>
+</table>
+<p>The byte length formula is:</p>
+<pre><code>entry_length = ((version == 3) ? 4 : 6) + (ZCODE_LESS_DICT_DATA ? 2 : 3)
+</code></pre>
+<p>The omitted byte is the third data/flags byte in each dictionary entry. This
+byte provides additional grammatical information; games that don't rely on it
+can safely enable this setting.</p>
+<p><strong>Size savings:</strong> for a game with 1000 dictionary entries, enabling
+<code>$ZCODE_LESS_DICT_DATA</code> saves approximately 1000 bytes (one byte per entry). For
+games with large vocabularies (2000+ words), the savings are proportionally
+larger.</p>
+<p><strong>Compatibility note:</strong> this setting changes the dictionary entry format, which
+may affect library code or extensions that access dictionary entry data bytes
+directly. The standard library is compatible with this setting, but custom code
+that reads the third data byte of dictionary entries will need updating.</p>
+<p>Usage:</p>
+<pre><code>inform6 $ZCODE_LESS_DICT_DATA=1 game.inf
+</code></pre>
+<p>Or in source:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $ZCODE_LESS_DICT_DATA=1</span>
+</code></pre>
+<h2 id="sec-33-7">33.7 Compact Globals<a class="heading-anchor" href="#sec-33-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>[Z-machine]</strong> only.</p>
+<p>The <code>$ZCODE_COMPACT_GLOBALS</code> setting enables a more efficient memory layout for
+the global variable area in Z-code story files.</p>
+<h3 id="sec-33-7-1">33.7.1 Standard Global Variable Layout<a class="heading-anchor" href="#sec-33-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The Z-machine reserves a contiguous block of memory for global variables,
+starting at the address stored in the story file header. The architecture
+supports up to 240 global variables (numbered 0x10 through 0xFF in the variable
+encoding scheme), each occupying 2 bytes. This means the global variable block
+is always 480 bytes long, regardless of how many globals the game actually uses.</p>
+<p>Following the global variable block, the compiler places arrays and other
+dynamic data. In the standard layout, arrays start at offset 0x1E0 (decimal 480)
+from the beginning of the global variable area.</p>
+<h3 id="sec-33-7-2">33.7.2 Compact Layout<a class="heading-anchor" href="#sec-33-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When <code>$ZCODE_COMPACT_GLOBALS</code> is set to 1, the compiler changes this layout:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Standard layout: 480-byte global block, arrays follow (default)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Compact layout: arrays begin immediately after the last used global</td>
+</tr>
+</tbody>
+</table>
+<p>Instead of reserving the full 480 bytes for globals, the compiler counts the
+actual number of global variables the game uses and places arrays immediately
+after the last one. The compiler reclaims the unused global variable slots for
+array storage.</p>
+<p>For example, if a game uses 50 global variables (100 bytes), arrays begin at
+offset 100 instead of offset 480, saving 380 bytes in the dynamic memory area.</p>
+<h3 id="sec-33-7-3">33.7.3 Implementation Details<a class="heading-anchor" href="#sec-33-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compact layout requires adjustments in several parts of the compiler:</p>
+<ul>
+<li><strong>Array allocation</strong>: the starting offset for arrays is calculated based on
+the actual number of globals rather than the fixed maximum of 240.</li>
+<li><strong>Backpatching</strong>: references to array addresses are adjusted to account for
+the compact layout. The backpatcher must use the correct base offset when
+resolving symbolic references to array elements.</li>
+<li><strong>Table generation</strong>: the final story file tables are assembled using the
+compact offsets.</li>
+</ul>
+<p>The Z-machine itself is unaware of the compact layout; it accesses globals by
+index (0x10-0xFF) and the interpreter translates these to memory addresses using
+the header's global variable table pointer. The compact layout works because the
+interpreter only accesses the global slots that exist - unused slots beyond the
+last defined global are never read or written. The space they would have
+occupied is now used for arrays, which are accessed by absolute address rather
+than by global variable index.</p>
+<h3 id="sec-33-7-4">33.7.4 When to Use Compact Globals<a class="heading-anchor" href="#sec-33-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>This optimization is most effective for games that use relatively few global
+variables. The standard library defines a substantial number of globals, so the
+savings are typically modest (50-200 bytes) for games that include the library.
+Games that use a custom minimal library or no library at all see larger
+benefits.</p>
+<p>The setting has no effect if the game uses all 240 global variable slots (which
+is rare). It also does not affect Glulx targets, which use a different memory
+layout for global variables (see <a href="ch28.html#sec-28-3" class="xref">§28.3</a>).</p>
+<p>Usage:</p>
+<pre><code>inform6 $ZCODE_COMPACT_GLOBALS=1 game.inf
+</code></pre>
+<p>Or in source:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $ZCODE_COMPACT_GLOBALS=1</span>
+</code></pre>
+<h3 id="sec-33-7-5">33.7.5 Combining Compact Globals with Other Optimizations<a class="heading-anchor" href="#sec-33-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>You can combine compact globals with all other Z-code optimization settings. A
+fully optimized Z-code build might use:</p>
+<pre><code>inform6 -esu $OMIT_UNUSED_ROUTINES=1 $OMIT_SYMBOL_TABLE=1 \
+    $ZCODE_LESS_DICT_DATA=1 $ZCODE_COMPACT_GLOBALS=1 game.inf
+</code></pre>
+<p>This combines abbreviation optimization (<code>-eu</code>), unused routine omission, symbol
+table stripping, dictionary data reduction, and compact globals for the smallest
+possible Z-code story file. The <code>-s</code> switch displays statistics that can be used
+to verify the cumulative impact.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch32.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 32: Menus, Multimedia, and Extended Features</span></a><a class="pn pn-next" href="ch34.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 34: Debugging and Testing</span></a></nav>
+</main>
+</div>
+</body>
+</html>

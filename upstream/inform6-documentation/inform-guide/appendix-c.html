@@ -1,0 +1,4889 @@
+<!DOCTYPE html>
+<html lang="en" data-page="appendix-c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix C: Library Messages Reference - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html" class="active" aria-current="page">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-C">Appendix C: Library Messages Reference</h1>
+<p>This appendix lists every customizable library message in the standard library.
+For a full explanation of the action processing pipeline, see <a href="ch18.html#sec-18" class="xref">§18</a> (Actions). For
+details on customizing messages, see <a href="ch30.html#sec-30" class="xref">§30</a> (Replacing and Extending the Library).</p>
+<p>Game code can intercept and replace every message listed here using the
+<code>LibraryMessages</code> object or the <code>LibraryExtensions</code> mechanism. The <strong>Default
+Text</strong> column shows the English-language default. Messages marked
+<strong>Tense-aware</strong> adapt their wording based on whether the game uses present- or
+past-tense narration.</p>
+<h2 id="sec-C-1">§C.1 How Library Messages Work<a class="heading-anchor" href="#sec-C-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The standard library produces all of its player-visible text through a
+centralized message dispatch system. Rather than printing text directly, action
+handler routines call <code>L__M</code> (Library Message), which routes the request through
+a chain of message handlers before falling back to the default text in the
+<code>LanguageLM</code> routine.</p>
+<h3 id="sec-C-1-1">§C.1.1 The L__M Dispatch Mechanism<a class="heading-anchor" href="#sec-C-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>L__M</code> routine dispatches library messages:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ L__M act n x1 x2 s;
+    <span class="tok-keyword">if</span> (keep_silent == <span class="tok-num">2</span>) <span class="tok-keyword">return</span>;
+    s = sw__var;
+    sw__var = act;
+    <span class="tok-keyword">if</span> (n == <span class="tok-num">0</span>) n = <span class="tok-num">1</span>;
+    L___M(n, x1, x2);
+    sw__var = s;
+];
+</code></pre>
+<p>Parameters:</p>
+<ul>
+<li><strong><code>act</code></strong> - The action identifier (e.g., <code>##Take</code>, <code>##Miscellany</code>)</li>
+<li><strong><code>n</code></strong> - The message number within that action (defaults to 1 if 0)</li>
+<li><strong><code>x1</code></strong> - First parameter (typically the primary object involved)</li>
+<li><strong><code>x2</code></strong> - Second parameter (typically a secondary object)</li>
+</ul>
+<p>Key behaviors:</p>
+<ul>
+<li>If <code>keep_silent == 2</code>, the message is suppressed entirely. This is used during
+implicit actions to prevent unwanted output.</li>
+<li>The <code>sw__var</code> global is temporarily set to the action value so that the
+message handler chain can inspect it via <code>action</code>.</li>
+<li>If <code>n</code> is 0, it defaults to 1. This means <code>L__M(##Pray)</code> is equivalent to
+<code>L__M(##Pray, 1)</code>.</li>
+</ul>
+<p>The inner <code>L___M</code> routine handles the actual dispatch chain:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ L___M n x1 x2 s;
+    s = action;
+    lm_n = n;
+    lm_o = x1;
+    lm_s = x2;
+    action = sw__var;
+    <span class="tok-keyword">if</span> (RunRoutines(LibraryMessages, before))             { action = s; <span class="tok-keyword">rfalse</span>; }
+    <span class="tok-keyword">if</span> (LibraryExtensions.RunWhile(ext_messages, <span class="tok-literal">false</span> )) { action = s; <span class="tok-keyword">rfalse</span>; }
+    action = s;
+    LanguageLM(n, x1, x2);
+];
+</code></pre>
+<p>The dispatch chain tries three handlers in order:</p>
+<ol>
+<li><strong><code>LibraryMessages.before()</code></strong> - The game's custom message object</li>
+<li><strong><code>LibraryExtensions.RunWhile(ext_messages)</code></strong> - Extension message handlers</li>
+<li><strong><code>LanguageLM(n, x1, x2)</code></strong> - The default language-specific messages</li>
+</ol>
+<p>If either of the first two handlers returns <code>true</code>, the default message is
+suppressed. The <code>action</code> global is temporarily set to the reported action, then
+restored afterward.</p>
+<h3 id="sec-C-1-2">§C.1.2 The LibraryMessages Object<a class="heading-anchor" href="#sec-C-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>LibraryMessages</code> object provides the primary customization point. It is
+declared in <code>verblib.h</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-meta">#Ifndef</span> LibraryMessages;
+<span class="tok-directive">Object</span> LibraryMessages;
+<span class="tok-meta">#Endif</span>;
+</code></pre>
+<p>The <code>#Ifndef</code> guard means that if the game defines its own <code>LibraryMessages</code>
+object <em>before</em> including <code>VerbLib</code>, the library's empty default is skipped. The
+game's version is used instead.</p>
+<h3 id="sec-C-1-3">§C.1.3 The LibraryExtensions Hook<a class="heading-anchor" href="#sec-C-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>LibraryExtensions</code> mechanism provides an alternative customization point,
+primarily intended for library extensions that need to modify messages without
+conflicting with the game's <code>LibraryMessages</code> object. Extensions register
+themselves with <code>LibraryExtensions</code> and provide an <code>ext_messages</code> property that
+works like <code>LibraryMessages.before()</code>.</p>
+<h3 id="sec-C-1-4">§C.1.4 Message Parameters (lm_n, lm_o, lm_s)<a class="heading-anchor" href="#sec-C-1-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When <code>L___M</code> is called, it copies the message parameters into three global
+variables before invoking the handler chain (defined in <code>parser.h</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> lm_n;    <span class="tok-comment">! Message number (n)</span>
+<span class="tok-directive">Global</span> lm_o;    <span class="tok-comment">! First parameter (x1) - typically noun</span>
+<span class="tok-directive">Global</span> lm_s;    <span class="tok-comment">! Second parameter (x2) - typically second</span>
+</code></pre>
+<p>Inside a <code>LibraryMessages.before()</code> routine, the game can inspect:</p>
+<ul>
+<li><strong><code>action</code></strong> - Which action's message is being produced</li>
+<li><strong><code>lm_n</code></strong> - The message number within that action</li>
+<li><strong><code>lm_o</code></strong> - The first object parameter</li>
+<li><strong><code>lm_s</code></strong> - The second object parameter</li>
+</ul>
+<h2 id="sec-C-2">§C.2 Customizing Library Messages<a class="heading-anchor" href="#sec-C-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-C-2-1">§C.2.1 Basic Customization Pattern<a class="heading-anchor" href="#sec-C-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To customize library messages, define a <code>LibraryMessages</code> object with a <code>before</code>
+property <em>before</em> including <code>VerbLib</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> LibraryMessages
+  <span class="tok-keyword">with</span> before [;
+    Take:
+      <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">1</span>) { <span class="tok-str">"Snagged!"</span>; }
+    Drop:
+      <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">3</span>) { <span class="tok-str">"Tossed aside."</span>; }
+    Miscellany:
+      <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">38</span>) { <span class="tok-str">"I have no idea what you mean."</span>; }
+  ];
+
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+</code></pre>
+<p>The <code>before</code> routine is called with <code>action</code> set to the reported action. Use
+<code>lm_n</code> to check the specific message number. Return <code>true</code> (by printing a string
+with <code>;</code> or using <code>rtrue</code>) to suppress the default message. Return <code>false</code> (or
+fall through) to allow the default.</p>
+<h3 id="sec-C-2-2">§C.2.2 Using LibraryExtensions<a class="heading-anchor" href="#sec-C-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Library extensions can provide message overrides without conflicting with the
+game's <code>LibraryMessages</code> object:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> MyExtMessages
+  <span class="tok-keyword">with</span> ext_messages [;
+    Look:
+      <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">7</span>) { <span class="tok-str">"Nothing catches your eye."</span>; }
+  ];
+</code></pre>
+<p>The extension object is registered with <code>LibraryExtensions</code> during
+initialization. Its <code>ext_messages</code> property works identically to
+<code>LibraryMessages.before()</code>.</p>
+<h2 id="sec-C-3">§C.3 Action Messages (A-D)<a class="heading-anchor" href="#sec-C-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section documents all library messages for actions whose names begin with A
+through D, in alphabetical order.</p>
+<h3 id="sec-C-3-1">§C.3.1 Answer / Ask (<code>##Answer</code>, <code>##Ask</code>)<a class="heading-anchor" href="#sec-C-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<p>These two actions share a single message handler via the <code>Answer,Ask:</code> case
+label.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;There is no reply.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-2">§C.3.2 Attack (<code>##Attack</code>)<a class="heading-anchor" href="#sec-C-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Violence isn't the answer to this one.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-3">§C.3.3 Blow (<code>##Blow</code>)<a class="heading-anchor" href="#sec-C-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] can't usefully blow [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-4">§C.3.4 Burn (<code>##Burn</code>)<a class="heading-anchor" href="#sec-C-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;This dangerous act would achieve little.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-5">§C.3.5 Buy (<code>##Buy</code>)<a class="heading-anchor" href="#sec-C-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Nothing is on sale.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-6">§C.3.6 Climb (<code>##Climb</code>)<a class="heading-anchor" href="#sec-C-3-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Climbing [x1] would achieve little.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-7">§C.3.7 Close (<code>##Close</code>)<a class="heading-anchor" href="#sec-C-3-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] is not something [actor] can close.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] is already closed.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] close[s] [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success message; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;(first closing [x1])&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Implicit action</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-8">§C.3.8 CommandsOff (<code>##CommandsOff</code>)<a class="heading-anchor" href="#sec-C-3-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Command recording off.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Command recording already off.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Glulx only]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-9">§C.3.9 CommandsOn (<code>##CommandsOn</code>)<a class="heading-anchor" href="#sec-C-3-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Command recording on.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Commands are currently replaying.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Glulx only]</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Command recording already on.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Glulx only]</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Command recording failed.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Glulx only]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-10">§C.3.10 CommandsRead (<code>##CommandsRead</code>)<a class="heading-anchor" href="#sec-C-3-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 5</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Replaying commands.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Commands are already replaying.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Glulx only]</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Command replay failed. Command recording is on.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Glulx only]</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Command replay failed.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Glulx only]</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Command replay complete.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Glulx only]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-11">§C.3.11 Consult (<code>##Consult</code>)<a class="heading-anchor" href="#sec-C-3-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] discover[s] nothing of interest in [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-12">§C.3.12 Cut (<code>##Cut</code>)<a class="heading-anchor" href="#sec-C-3-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Cutting [x1] up would achieve little.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-13">§C.3.13 Dig (<code>##Dig</code>)<a class="heading-anchor" href="#sec-C-3-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Digging would achieve nothing here.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-14">§C.3.14 Disrobe (<code>##Disrobe</code>)<a class="heading-anchor" href="#sec-C-3-14" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] isn't wearing [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] take[s] off [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success message; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;(first taking [x1] off)&quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Implicit action</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] will need to remove [noun] first.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>When <code>no_implicit_actions</code> is set; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-15">§C.3.15 Drink (<code>##Drink</code>)<a class="heading-anchor" href="#sec-C-3-15" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;There's nothing suitable to drink here.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-3-16">§C.3.16 Drop (<code>##Drop</code>)<a class="heading-anchor" href="#sec-C-3-16" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] is already here.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] haven't/hasn't got [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;Dropped.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Success message</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] need[s] to take [x1] off/out of [x2] before dropping it.&quot;</td>
+<td><code>x1</code> = noun, <code>x2</code> = parent</td>
+<td>-</td>
+<td>When <code>no_implicit_actions</code> is set; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-C-4">§C.4 Action Messages (E-L)<a class="heading-anchor" href="#sec-C-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-C-4-1">§C.4.1 Eat (<code>##Eat</code>)<a class="heading-anchor" href="#sec-C-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] is plainly inedible.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] eat[s] [x1]. Not bad.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success; &quot;Not bad&quot; only for player actor; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-2">§C.4.2 EmptyT (<code>##EmptyT</code>)<a class="heading-anchor" href="#sec-C-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] can't contain things.&quot;</td>
+<td><code>x1</code> = noun or second</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] is closed.&quot;</td>
+<td><code>x1</code> = noun or second</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[x1] is empty already.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;That wouldn't empty anything.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-3">§C.4.3 Enter (<code>##Enter</code>)<a class="heading-anchor" href="#sec-C-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 7</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;But [actor] is already on/in [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] is not something [actor] can stand on/sit down on/lie down on/enter.&quot;</td>
+<td><code>x1</code> = noun, <code>x2</code> = verb_word</td>
+<td>-</td>
+<td><code>x2</code> selects phrasing</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] can't get into the closed [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] can only get into something free-standing.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Actor] get[s] onto/into [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;(getting off/out of [x1])&quot;</td>
+<td><code>x1</code> = intermediate object</td>
+<td>-</td>
+<td>Implicit action</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;(getting onto/into [x1])&quot; or &quot;(entering [x1])&quot;</td>
+<td><code>x1</code> = intermediate object</td>
+<td>-</td>
+<td>Implicit action; &quot;(entering [x1])&quot; when [x1] is neither supporter nor container</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-4">§C.4.4 Examine (<code>##Examine</code>)<a class="heading-anchor" href="#sec-C-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Darkness, noun. An absence of light to see by.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>In darkness</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] see[s] nothing special about [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>When no description; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[x1] is currently switched on/off.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>For switchable objects; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-5">§C.4.5 Exit (<code>##Exit</code>)<a class="heading-anchor" href="#sec-C-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 6</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;But [actor] isn't in anything at the moment.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] can't get out of the closed [x1].&quot;</td>
+<td><code>x1</code> = parent</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] get[s] off/out of [x1].&quot;</td>
+<td><code>x1</code> = parent</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] isn't on/in [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;(first getting off/out of [x1])&quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Implicit action</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;[Actor] stand[s] up.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-6">§C.4.6 Fill (<code>##Fill</code>)<a class="heading-anchor" href="#sec-C-4-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;There isn't anything obvious with which to fill [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;Filling [x1] from [x2] wouldn't make sense.&quot;</td>
+<td><code>x1</code> = noun, <code>x2</code> = second</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-7">§C.4.7 FullScore (<code>##FullScore</code>)<a class="heading-anchor" href="#sec-C-4-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;The score is/was made up as follows:&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Adapts to <code>deadflag</code></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;finding sundry items&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Task score line</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;visiting various places&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Places score line</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;total (out of [MAX_SCORE])&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Final score line</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-8">§C.4.8 GetOff (<code>##GetOff</code>)<a class="heading-anchor" href="#sec-C-4-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;But [actor] isn't on [x1] at the moment.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-9">§C.4.9 Give (<code>##Give</code>)<a class="heading-anchor" href="#sec-C-4-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] isn't holding [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] juggle[s] [x1] for a while, but don't achieve much.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>When giving to self; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[x1] don't seem interested.&quot;</td>
+<td><code>x1</code> = second</td>
+<td>-</td>
+<td>Default NPC refusal</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] hand[s] over [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-10">§C.4.10 Go (<code>##Go</code>)<a class="heading-anchor" href="#sec-C-4-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 7</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] will have to get off/out of [x1] first.&quot;</td>
+<td><code>x1</code> = container/supporter</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] can't go that way.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] is unable to climb [x1].&quot;</td>
+<td><code>x1</code> = door object</td>
+<td>-</td>
+<td>Going up through a door</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] is unable to descend by [x1].&quot;</td>
+<td><code>x1</code> = door object</td>
+<td>-</td>
+<td>Going down through a door</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Actor] can't, since [x1] is in the way.&quot;</td>
+<td><code>x1</code> = door object</td>
+<td>-</td>
+<td>Door blocking other direction</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;[Actor] can't, since [x1] lead[s] nowhere.&quot;</td>
+<td><code>x1</code> = door object</td>
+<td>-</td>
+<td>Door with no destination; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;[Actor] depart[s].&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>NPC going; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-11">§C.4.11 Insert (<code>##Insert</code>)<a class="heading-anchor" href="#sec-C-4-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 9</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] need[s] to be holding [x1] before [actor] can put it into something else.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] can't contain things.&quot;</td>
+<td><code>x1</code> = second (or noun in parser)</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[x1] is closed.&quot;</td>
+<td><code>x1</code> = second</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] will need to take [x1] off first.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>For worn items; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Actor] can't put something inside itself.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;(first taking [x1] off)&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Implicit action</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;There is no more room in [x1].&quot;</td>
+<td><code>x1</code> = second</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>&quot;Done.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Multi-object success</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>&quot;[Actor] put[s] [x1] into [x2].&quot;</td>
+<td><code>x1</code> = noun, <code>x2</code> = second</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-12">§C.4.12 Inv (<code>##Inv</code>)<a class="heading-anchor" href="#sec-C-4-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] is carrying nothing.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] is carrying&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Inventory header (no newline)</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;:&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>After header when <code>NEWLINE_BIT</code> set</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>After inventory list when <code>ENGLISH_BIT</code> set</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-13">§C.4.13 Jump (<code>##Jump</code>)<a class="heading-anchor" href="#sec-C-4-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] jump[s] on the spot, fruitlessly.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-14">§C.4.14 JumpIn (<code>##JumpIn</code>)<a class="heading-anchor" href="#sec-C-4-14" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Jumping in [x1] would achieve nothing here.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-15">§C.4.15 JumpOn (<code>##JumpOn</code>)<a class="heading-anchor" href="#sec-C-4-15" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Jumping upon [x1] would achieve nothing here.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-16">§C.4.16 JumpOver (<code>##JumpOver</code>)<a class="heading-anchor" href="#sec-C-4-16" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Jumping over [x1] would achieve nothing here.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-17">§C.4.17 Kiss (<code>##Kiss</code>)<a class="heading-anchor" href="#sec-C-4-17" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Keep your mind on the game.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-18">§C.4.18 Listen (<code>##Listen</code>)<a class="heading-anchor" href="#sec-C-4-18" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] hear[s] nothing unexpected.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-19">§C.4.19 ListMiscellany (<code>##ListMiscellany</code>)<a class="heading-anchor" href="#sec-C-4-19" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 22</p>
+<p>These messages are used internally by the object listing system (<code>WriteListFrom</code>
+and related routines in <code>verblib.h</code>) to format parenthetical annotations and
+container/supporter contents in room descriptions and inventory listings.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot; (providing light)&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Light source annotation</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot; (which is/are closed)&quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Closed container</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot; (closed and providing light)&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Combined state</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot; (which is/are empty)&quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Empty container</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot; (empty and providing light)&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Combined state</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot; (which is/are closed and empty)&quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Combined state</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot; (closed, empty and providing light)&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Combined state</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>&quot; (providing light and being worn&quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Light + worn</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>&quot; (providing light&quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Light only</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>&quot; (being worn&quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Worn only</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>&quot; (which is/are &quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Open container prefix</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>&quot;open&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Open + has children</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>&quot;open but empty&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Open + no children</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>&quot;closed&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Closed, not locked</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>&quot;closed and locked&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Closed + locked</td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td>&quot; and empty&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Appended when empty with parenth</td>
+</tr>
+<tr>
+<td style="text-align:right">17</td>
+<td>&quot; (which is/are empty)&quot;</td>
+<td><code>x1</code> = obj</td>
+<td>-</td>
+<td>Empty without parenth</td>
+</tr>
+<tr>
+<td style="text-align:right">18</td>
+<td>&quot; containing &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Before listing contents</td>
+</tr>
+<tr>
+<td style="text-align:right">19</td>
+<td>&quot; (on &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Terse supporter prefix</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td>&quot;, on top of &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Verbose supporter prefix</td>
+</tr>
+<tr>
+<td style="text-align:right">21</td>
+<td>&quot; (in &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Terse container prefix</td>
+</tr>
+<tr>
+<td style="text-align:right">22</td>
+<td>&quot;, inside &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Verbose container prefix</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-20">§C.4.20 LMode1 (<code>##LMode1</code>)<a class="heading-anchor" href="#sec-C-4-20" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Story] is now in its <s>brief</s> printing mode...&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Brief mode</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-21">§C.4.21 LMode2 (<code>##LMode2</code>)<a class="heading-anchor" href="#sec-C-4-21" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Story] is now in its <s>verbose</s> mode...&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Verbose mode</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-22">§C.4.22 LMode3 (<code>##LMode3</code>)<a class="heading-anchor" href="#sec-C-4-22" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Story] is now in its <s>superbrief</s> mode...&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Superbrief mode</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-23">§C.4.23 Lock (<code>##Lock</code>)<a class="heading-anchor" href="#sec-C-4-23" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 5</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] doesn't seem to be something [actor] can lock.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] is locked at the moment.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] will first have to close [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[x1] doesn't seem to fit the lock.&quot;</td>
+<td><code>x1</code> = second</td>
+<td>-</td>
+<td>Wrong key</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Actor] lock[s] [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-24">§C.4.24 Look (<code>##Look</code>)<a class="heading-anchor" href="#sec-C-4-24" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 7</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot; (on [x1])&quot;</td>
+<td><code>x1</code> = supporter</td>
+<td>-</td>
+<td>Room header annotation</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot; (in [x1])&quot;</td>
+<td><code>x1</code> = container</td>
+<td>-</td>
+<td>Room header annotation</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot; (as [x1])&quot;</td>
+<td><code>x1</code> = player</td>
+<td>-</td>
+<td>When <code>print_player_flag</code> is 1</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;On [x1] [list of items].&quot;</td>
+<td><code>x1</code> = supporter</td>
+<td>-</td>
+<td>Objects on supporter in room</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Actor] can also see [list].&quot;</td>
+<td><code>x1</code> = location/container</td>
+<td>-</td>
+<td>&quot;also see&quot; variant</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;[Actor] can see [list].&quot;</td>
+<td><code>x1</code> = location/container</td>
+<td>-</td>
+<td>&quot;can see&quot; variant</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;[Actor] see[s] nothing unexpected in that direction.&quot;</td>
+<td><code>x1</code> = compass direction</td>
+<td>-</td>
+<td>Tense-aware; also used by <code>CompassDirection.description</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-4-25">§C.4.25 LookUnder (<code>##LookUnder</code>)<a class="heading-anchor" href="#sec-C-4-25" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;But it's dark.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>In darkness; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] find[s] nothing of interest.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-C-5">§C.5 Action Messages (M-R)<a class="heading-anchor" href="#sec-C-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-C-5-1">§C.5.1 Mild (<code>##Mild</code>)<a class="heading-anchor" href="#sec-C-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Quite.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Response to mild language</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-2">§C.5.2 Miscellany (<code>##Miscellany</code>)<a class="heading-anchor" href="#sec-C-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 60</p>
+<p>The <code>##Miscellany</code> pseudo-action is a catch-all for parser messages, system
+messages, and other text that does not belong to any specific game action. These
+messages are called from throughout <code>parser.h</code> and <code>verblib.h</code>. For a thematic
+breakdown, see <a href="#sec-C-7" class="xref">§C.7</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;(considering the first sixteen objects only)^&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Multi-object limit; trailing <code>^</code> is a newline</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;Nothing to do.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Empty &quot;all&quot; list</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot; [Player] have/has died &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Death message fragment</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot; [Player] have/has won &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Victory message fragment</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td><em>(dynamic)</em> Beginning <code>&quot;^Would you like to RESTART, RESTORE a saved game&quot;</code>, then conditionally appending <code>&quot;, UNDO your last move&quot;</code> (if <code>DEATH_MENTION_UNDO</code> and <code>undo_flag ~= 0</code>), <code>&quot;, give the FULL score for that game&quot;</code> (unless <code>TASKS_PROVIDED</code>), <code>&quot;, see some suggestions for AMUSING things to do&quot;</code> (if win + <code>AMUSING_PROVIDED == 0</code>), then <code>SerialComma(3)</code> and <code>&quot; or QUIT?&quot;</code></td>
+<td>-</td>
+<td>-</td>
+<td>End-of-game menu; assembled dynamically (english.h:1120-1128)</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;[Your interpreter does not provide <s>undo</s>. Sorry!]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Double space after period</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;<s>Undo</s> failed. [Not all interpreters provide it.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Z-machine]; double space after period</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;[You cannot <s>undo</s> any further.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Glulx] - same number, platform-split text</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>&quot;Please give one of the answers above.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Invalid end-of-game input</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>&quot;It is now pitch dark in here.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Darkness notification; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>&quot;I beg your pardon?&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Empty input</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>&quot;[You can't <s>undo</s> what hasn't been done!]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Undo at start of game</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>&quot;[Can't <s>undo</s> twice in succession. Sorry!]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Defined but effectively unreachable: the undo logic in this library version dispatches only Miscellany 11, 6, 7, and 13; msg 12 is never called</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>&quot;[Previous turn undone.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Successful undo</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>&quot;Sorry, that can't be corrected.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Failed OOPS</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>&quot;Think nothing of it.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>OOPS with nothing to correct</td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td>&quot;<s>Oops</s> can only correct a single word.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Multiple-word OOPS</td>
+</tr>
+<tr>
+<td style="text-align:right">17</td>
+<td>&quot;It is pitch dark, and [actor] can't see a thing.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Darkness room description; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">18</td>
+<td>&quot;yourself&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Pronoun text for self-reference</td>
+</tr>
+<tr>
+<td style="text-align:right">19</td>
+<td>&quot;As good-looking as ever.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Examining self</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td>&quot;To repeat a command like <s>frog, jump</s>, just say <s>again</s>...&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>AGAIN misuse</td>
+</tr>
+<tr>
+<td style="text-align:right">21</td>
+<td>&quot;[Actor] can hardly repeat that.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Can't repeat; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">22</td>
+<td>&quot;[Actor] can't begin with a comma.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Leading comma; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">23</td>
+<td>&quot;[Actor] seem[s] to want to talk to someone, but I can't see whom.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">24</td>
+<td>&quot;[Actor] can't talk to [x1].&quot;</td>
+<td><code>x1</code> = inanimate object</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">25</td>
+<td>&quot;To talk to someone, try <s>someone, hello</s> or some such.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">26</td>
+<td>&quot;(first taking [x1])&quot;</td>
+<td><code>x1</code> = object</td>
+<td>-</td>
+<td>Implicit take</td>
+</tr>
+<tr>
+<td style="text-align:right">27</td>
+<td>&quot;I didn't understand that sentence.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>STUCK_PE</code> parser error</td>
+</tr>
+<tr>
+<td style="text-align:right">28</td>
+<td>&quot;I only understood you as far as wanting to &quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>UPTO_PE</code> - partial parse; followed by msg 56</td>
+</tr>
+<tr>
+<td style="text-align:right">29</td>
+<td>&quot;I didn't understand that number.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>NUMBER_PE</code></td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td>&quot;[Actor] can't see any such thing.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>CANTSEE_PE</code>; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">31</td>
+<td>&quot;[Actor] seem[s] to have said too little.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>TOOLIT_PE</code>; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td>&quot;[Actor] isn't holding that.&quot;</td>
+<td><code>x1</code> = not_holding</td>
+<td>-</td>
+<td><code>NOTHELD_PE</code></td>
+</tr>
+<tr>
+<td style="text-align:right">33</td>
+<td>&quot;You can't use multiple objects with that verb.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>MULTI_PE</code></td>
+</tr>
+<tr>
+<td style="text-align:right">34</td>
+<td>&quot;You can only use multiple objects once on a line.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>MMULTI_PE</code></td>
+</tr>
+<tr>
+<td style="text-align:right">35</td>
+<td>&quot;I'm not sure what <s>[x1]</s> refers to.&quot;</td>
+<td><code>x1</code> = pronoun_word (address)</td>
+<td>-</td>
+<td><code>VAGUE_PE</code></td>
+</tr>
+<tr>
+<td style="text-align:right">36</td>
+<td>&quot;You excepted something not included anyway.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>EXCEPT_PE</code></td>
+</tr>
+<tr>
+<td style="text-align:right">37</td>
+<td>&quot;[Actor] can only do that to something animate.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>ANIMA_PE</code>; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">38</td>
+<td>&quot;That's not a verb I recognize.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>VERB_PE</code>; US variant: &quot;recognize&quot; (<code>DIALECT_US</code>)</td>
+</tr>
+<tr>
+<td style="text-align:right">39</td>
+<td>&quot;That's not something you need to refer to in the course of this game.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>SCENERY_PE</code></td>
+</tr>
+<tr>
+<td style="text-align:right">40</td>
+<td>&quot;[Actor] can't see <s>[x1]</s> ([x2]) at the moment.&quot;</td>
+<td><code>x1</code> = pronoun_word (address), <code>x2</code> = pronoun_obj</td>
+<td>-</td>
+<td><code>ITGONE_PE</code>; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">41</td>
+<td>&quot;I didn't understand the way that finished.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>JUNKAFTER_PE</code></td>
+</tr>
+<tr>
+<td style="text-align:right">42</td>
+<td>&quot;None/Only [x1] of those is/are available.&quot;</td>
+<td><code>x1</code> = multi_had (count)</td>
+<td>-</td>
+<td><code>TOOFEW_PE</code></td>
+</tr>
+<tr>
+<td style="text-align:right">43</td>
+<td>&quot;Nothing to do.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td><code>NOTHING_PE</code> with <code>multi_wanted == 100</code></td>
+</tr>
+<tr>
+<td style="text-align:right">44</td>
+<td>&quot;There is nothing to [x1].&quot;</td>
+<td><code>x1</code> = verb_word (address)</td>
+<td>-</td>
+<td><code>NOTHING_PE</code>; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">45</td>
+<td>&quot;Who do you mean, &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Disambiguation (creature)</td>
+</tr>
+<tr>
+<td style="text-align:right">46</td>
+<td>&quot;Which do you mean, &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Disambiguation (thing)</td>
+</tr>
+<tr>
+<td style="text-align:right">47</td>
+<td>&quot;Sorry, you can only have one item here. Which exactly?&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Single-object disambiguation</td>
+</tr>
+<tr>
+<td style="text-align:right">48</td>
+<td>&quot;Whom do you want [x1] to [command]?&quot;</td>
+<td><code>x1</code> = actor</td>
+<td>-</td>
+<td>Incomplete creature token</td>
+</tr>
+<tr>
+<td style="text-align:right">49</td>
+<td>&quot;What do you want [x1] to [command]?&quot;</td>
+<td><code>x1</code> = actor</td>
+<td>-</td>
+<td>Incomplete object token</td>
+</tr>
+<tr>
+<td style="text-align:right">50</td>
+<td>&quot;The score has just gone up/down by [x1] point[s].&quot;</td>
+<td><code>x1</code> = score change</td>
+<td>-</td>
+<td>Score notification</td>
+</tr>
+<tr>
+<td style="text-align:right">51</td>
+<td>&quot;(Since something dramatic has happened, your list of commands has been cut short.)&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Multi-action interruption</td>
+</tr>
+<tr>
+<td style="text-align:right">52</td>
+<td>&quot;^Type a number from 1 to [x1], 0 to redisplay or press ENTER.&quot;</td>
+<td><code>x1</code> = line count</td>
+<td>-</td>
+<td>Menu prompt; leading <code>^</code> is a newline</td>
+</tr>
+<tr>
+<td style="text-align:right">53</td>
+<td>&quot;^[Please press SPACE.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Menu/page pause; leading <code>^</code> is a newline</td>
+</tr>
+<tr>
+<td style="text-align:right">54</td>
+<td>&quot;[Comment recorded.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>When transcript/commands active</td>
+</tr>
+<tr>
+<td style="text-align:right">55</td>
+<td>&quot;[Comment NOT recorded.]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>When no transcript active</td>
+</tr>
+<tr>
+<td style="text-align:right">56</td>
+<td>&quot;.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Sentence terminator after msg 28</td>
+</tr>
+<tr>
+<td style="text-align:right">57</td>
+<td>&quot;?&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Question mark for disambiguation</td>
+</tr>
+<tr>
+<td style="text-align:right">58</td>
+<td>&quot;(first taking [x1] off/out of [x2])&quot;</td>
+<td><code>x1</code> = object, <code>x2</code> = container/supporter</td>
+<td>-</td>
+<td>Implicit take from container/supporter</td>
+</tr>
+<tr>
+<td style="text-align:right">59</td>
+<td>&quot;You'll have to be more specific.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Ambiguous &quot;take all&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">60</td>
+<td>&quot;[x1] observes that &quot;</td>
+<td><code>x1</code> = NPC</td>
+<td>-</td>
+<td>NPC speech prefix</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-3">§C.5.3 No / Yes (<code>##No</code>, <code>##Yes</code>)<a class="heading-anchor" href="#sec-C-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<p>These two actions share a single message handler via the <code>No,Yes:</code> case label.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;That was a rhetorical question.&quot;</td>
+<td>-</td>
+<td>(No), (Yes)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-4">§C.5.4 NotifyOff (<code>##NotifyOff</code>)<a class="heading-anchor" href="#sec-C-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Score notification off.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-5">§C.5.5 NotifyOn (<code>##NotifyOn</code>)<a class="heading-anchor" href="#sec-C-5-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Score notification on.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-6">§C.5.6 Objects (<code>##Objects</code>)<a class="heading-anchor" href="#sec-C-5-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 10</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] have/has handled&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>List header</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] have/has handled nothing.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Empty list</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot; (worn)&quot;</td>
+<td><code>x1</code> = location, <code>x2</code> = object</td>
+<td>-</td>
+<td>Object is worn</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot; (held)&quot;</td>
+<td><code>x1</code> = location, <code>x2</code> = object</td>
+<td>-</td>
+<td>Object is held</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot; (given away)&quot;</td>
+<td><code>x1</code> = location, <code>x2</code> = object</td>
+<td>-</td>
+<td>Object is with an animate</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot; (in [x1])&quot;</td>
+<td><code>x1</code> = location (name), <code>x2</code> = object</td>
+<td>-</td>
+<td>Object is in a visited room</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot; (in [x1])&quot;</td>
+<td><code>x1</code> = location (the), <code>x2</code> = object</td>
+<td>-</td>
+<td>Object is in an enterable</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>&quot; (inside [x1])&quot;</td>
+<td><code>x1</code> = location (the), <code>x2</code> = object</td>
+<td>-</td>
+<td>Object is in a container</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>&quot; (on [x1])&quot;</td>
+<td><code>x1</code> = location (the), <code>x2</code> = object</td>
+<td>-</td>
+<td>Object is on a supporter</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>&quot; (lost)&quot;</td>
+<td><code>x1</code> = location, <code>x2</code> = object</td>
+<td>-</td>
+<td>Object location unknown</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-7">§C.5.7 Open (<code>##Open</code>)<a class="heading-anchor" href="#sec-C-5-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 6</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] is not something [actor] can open.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Not openable; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] seem[s] to be locked.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[x1] is already open.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] open[s] [x1], revealing [contents/nothing].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success with contents; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Actor] open[s] [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success without contents; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;(first opening [x1])&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Implicit action</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-8">§C.5.8 Order (<code>##Order</code>)<a class="heading-anchor" href="#sec-C-5-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] has better things to do.&quot;</td>
+<td><code>x1</code> = noun (NPC)</td>
+<td>-</td>
+<td>Default NPC refusal</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-9">§C.5.9 Places (<code>##Places</code>)<a class="heading-anchor" href="#sec-C-5-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] have/has visited&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>List header</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>List terminator</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] have/has visited nothing.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Empty list</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-10">§C.5.10 Pray (<code>##Pray</code>)<a class="heading-anchor" href="#sec-C-5-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Nothing practical results from [actor's] prayer.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-11">§C.5.11 Prompt (<code>##Prompt</code>)<a class="heading-anchor" href="#sec-C-5-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;^&gt;&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Command prompt; <code>^</code> is a newline</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-12">§C.5.12 Pronouns (<code>##Pronouns</code>)<a class="heading-anchor" href="#sec-C-5-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 5</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;At the moment, &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Pronoun list header</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;means &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>After pronoun word</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;is unset&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Unassigned pronoun</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;no pronouns are known to the game.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>No pronouns defined</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Pronoun list terminator</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-13">§C.5.13 Pull / Push / Turn (<code>##Pull</code>, <code>##Push</code>, <code>##Turn</code>)<a class="heading-anchor" href="#sec-C-5-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 6</p>
+<p>These three actions share a single message handler via the <code>Pull,Push,Turn:</code>
+case label.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Punishing [oneself] that way isn't likely to help matters.&quot;</td>
+<td>-</td>
+<td>(Pull), (Push), (Turn)</td>
+<td>When noun is player; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] is fixed in place.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>(Pull), (Push), (Turn)</td>
+<td>Static object</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] is unable to.&quot;</td>
+<td>-</td>
+<td>(Pull), (Push), (Turn)</td>
+<td>Scenery object</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;Nothing obvious happens.&quot;</td>
+<td>-</td>
+<td>(Pull), (Push), (Turn)</td>
+<td>Default success; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;That would be less than courteous.&quot;</td>
+<td>-</td>
+<td>(Pull), (Push), (Turn)</td>
+<td>Animate object; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>(Pull)</td>
+<td>When noun is actor (not player)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-14">§C.5.14 PushDir (<code>##PushDir</code>)<a class="heading-anchor" href="#sec-C-5-14" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;That really wouldn't serve any purpose.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;That's not a direction.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Not a compass direction; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;Not that way [actor] can't.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Up/down not allowed; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-15">§C.5.15 PutOn (<code>##PutOn</code>)<a class="heading-anchor" href="#sec-C-5-15" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 8</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] need[s] to be holding [x1] before [actor] can put it on top of something else.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] can't put something on top of itself.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;Putting things on [x1] would achieve nothing.&quot;</td>
+<td><code>x1</code> = second</td>
+<td>-</td>
+<td>Not a supporter; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] lack[s] the dexterity.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>When noun is actor; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;(first taking [x1] off)&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Implicit action</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;There is no more room on [x1].&quot;</td>
+<td><code>x1</code> = second</td>
+<td>-</td>
+<td>Full supporter; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;Done.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Multi-object success</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>&quot;[Actor] put[s] [x1] on [x2].&quot;</td>
+<td><code>x1</code> = noun, <code>x2</code> = second</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-16">§C.5.16 Quit (<code>##Quit</code>)<a class="heading-anchor" href="#sec-C-5-16" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Please answer yes or no.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Yes/no prompt</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;Are you sure you want to quit? &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Confirmation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-17">§C.5.17 Remove (<code>##Remove</code>)<a class="heading-anchor" href="#sec-C-5-17" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 4</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] is unfortunately closed.&quot;</td>
+<td><code>x1</code> = container</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;But [x1] isn't there now.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;Removed.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Success</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;But [x1] isn't in or on anything.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Not inside container/supporter; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-18">§C.5.18 Restart (<code>##Restart</code>)<a class="heading-anchor" href="#sec-C-5-18" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Are you sure you want to restart? &quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Confirmation</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;Failed.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Restart failed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-19">§C.5.19 Restore (<code>##Restore</code>)<a class="heading-anchor" href="#sec-C-5-19" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Restore failed.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;Ok.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Restore succeeded</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-20">§C.5.20 Rub (<code>##Rub</code>)<a class="heading-anchor" href="#sec-C-5-20" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] achieve[s] nothing by this.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-5-21">§C.5.21 RunTimeError (<code>##RunTimeError</code>)<a class="heading-anchor" href="#sec-C-5-21" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 15</p>
+<p>These are internal runtime error diagnostics, printed with <code>** ... **</code>
+delimiters. They indicate programming errors or exceeded limits. For a complete
+discussion, see <a href="#sec-C-9" class="xref">§C.9</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Preposition not found (this should not occur)&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Internal error</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;Property value not routine or string: <s>[x2]</s> of <s>[x1]</s> ([x1])&quot;</td>
+<td><code>x1</code> = object, <code>x2</code> = property</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;Entry in property list not routine or string: <s>[x2]</s> list of <s>[x1]</s> ([x1])&quot;</td>
+<td><code>x1</code> = object, <code>x2</code> = property</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;Too many timers/daemons are active simultaneously. The limit is the library constant MAX_TIMERS (currently [MAX_TIMERS]) and should be increased&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;Object <s>[x1]</s> has no <s>[x2]</s> property&quot;</td>
+<td><code>x1</code> = object, <code>x2</code> = property</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;The object <s>[x1]</s> can only be used as a player object if it has the <s>number</s> property&quot;</td>
+<td><code>x1</code> = object</td>
+<td>-</td>
+<td>Note: number 6 is skipped</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>&quot;Attempt to take random entry from an empty table array&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>&quot;[x1] is not a valid direction property number&quot;</td>
+<td><code>x1</code> = number</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>&quot;The player-object is outside the object tree&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>&quot;The room <s>[x1]</s> has no <s>[x2]</s> property&quot;</td>
+<td><code>x1</code> = room, <code>x2</code> = property</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>&quot;Tried to set a non-existent pronoun using SetPronoun&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>&quot;A 'topic' token can only be followed by a preposition&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>&quot;Overflowed buffer limit of [x1] using '@@64output_stream 3' [x2]&quot;</td>
+<td><code>x1</code> = limit, <code>x2</code> = context string</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>&quot;LoopWithinObject broken because the object [x1] was moved while the loop passed through it.&quot;</td>
+<td><code>x1</code> = object</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td>&quot;Attempt to use illegal narrative_voice of [x1].&quot;</td>
+<td><code>x1</code> = voice value</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-C-6">§C.6 Action Messages (S-Z)<a class="heading-anchor" href="#sec-C-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-C-6-1">§C.6.1 Save (<code>##Save</code>)<a class="heading-anchor" href="#sec-C-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Save failed.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;Ok.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Save succeeded</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-2">§C.6.2 Score (<code>##Score</code>)<a class="heading-anchor" href="#sec-C-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;You have so far scored [score] out of a possible [MAX_SCORE], in [turns] turn[s].&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Adapts to <code>deadflag</code> (&quot;In that game you scored...&quot;)</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;There is no score in this story.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>When <code>NO_SCORE</code> is defined</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-3">§C.6.3 ScriptOff (<code>##ScriptOff</code>)<a class="heading-anchor" href="#sec-C-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Transcripting is already off.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;^End of transcript.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Leading <code>^</code> is a newline</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;Attempt to end transcript failed.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>[Z-machine only]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-4">§C.6.4 ScriptOn (<code>##ScriptOn</code>)<a class="heading-anchor" href="#sec-C-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Transcripting is already on.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;Start of a transcript of [version info]&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Calls <code>VersionSub()</code></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;Attempt to begin transcript failed.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-5">§C.6.5 Search (<code>##Search</code>)<a class="heading-anchor" href="#sec-C-6-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 7</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;But it's dark.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>In darkness; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;There is nothing on [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Empty supporter; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;On [x1] [list of items].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Supporter with contents</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] find[s] nothing of interest.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Not a container; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Actor] can't see inside, since [x1] is/are closed.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Closed container; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;[x1] is/are empty.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Empty container</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;In [x1] [list of items].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Container with contents</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-6">§C.6.6 Set (<code>##Set</code>)<a class="heading-anchor" href="#sec-C-6-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] can't set [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-7">§C.6.7 SetTo (<code>##SetTo</code>)<a class="heading-anchor" href="#sec-C-6-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] can't set [x1] to anything.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-8">§C.6.8 Show (<code>##Show</code>)<a class="heading-anchor" href="#sec-C-6-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] isn't holding [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] is unimpressed.&quot;</td>
+<td><code>x1</code> = second</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-9">§C.6.9 Sing (<code>##Sing</code>)<a class="heading-anchor" href="#sec-C-6-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor's] singing is abominable.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-10">§C.6.10 Sleep (<code>##Sleep</code>)<a class="heading-anchor" href="#sec-C-6-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] isn't feeling especially drowsy.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-11">§C.6.11 Smell (<code>##Smell</code>)<a class="heading-anchor" href="#sec-C-6-11" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] smell[s] nothing unexpected.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-12">§C.6.12 Sorry (<code>##Sorry</code>)<a class="heading-anchor" href="#sec-C-6-12" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Oh, don't apologise.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>US variant: &quot;apologize&quot; (<code>DIALECT_US</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-13">§C.6.13 Squeeze (<code>##Squeeze</code>)<a class="heading-anchor" href="#sec-C-6-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate (and not player)</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] achieve[s] nothing by this.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-14">§C.6.14 Strong (<code>##Strong</code>)<a class="heading-anchor" href="#sec-C-6-14" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Real adventurers do not use such language.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-15">§C.6.15 Swim (<code>##Swim</code>)<a class="heading-anchor" href="#sec-C-6-15" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;There's not enough water to swim in.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-16">§C.6.16 Swing (<code>##Swing</code>)<a class="heading-anchor" href="#sec-C-6-16" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;There's nothing sensible to swing here.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-17">§C.6.17 SwitchOff (<code>##SwitchOff</code>)<a class="heading-anchor" href="#sec-C-6-17" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] is not something [actor] can switch.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Not switchable; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] is already off.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] switch[es] [x1] off.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-18">§C.6.18 SwitchOn (<code>##SwitchOn</code>)<a class="heading-anchor" href="#sec-C-6-18" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] is not something [actor] can switch.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Not switchable; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] is already on.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] switch[es] [x1] on.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-19">§C.6.19 Take (<code>##Take</code>)<a class="heading-anchor" href="#sec-C-6-19" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 13</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Taken.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Success</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] is always self-possessed.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Taking self</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;I don't suppose [x1] would care for that.&quot;</td>
+<td><code>x1</code> = noun (animate)</td>
+<td>-</td>
+<td>Taking animate; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] will have to get off/out of [x1] first.&quot;</td>
+<td><code>x1</code> = ancestor</td>
+<td>-</td>
+<td>Noun contains actor; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Actor] already have/has [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Already held; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>&quot;[x2] seem[s] to belong to [x1].&quot;</td>
+<td><code>x1</code> = owner, <code>x2</code> = noun</td>
+<td>-</td>
+<td>Belongs to animate; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>&quot;[x2] seem[s] to be a part of [x1].&quot;</td>
+<td><code>x1</code> = parent, <code>x2</code> = noun</td>
+<td>-</td>
+<td>Part of another object; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>&quot;[x1] is not available.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>In unreachable place</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>&quot;[x1] is not open.&quot;</td>
+<td><code>x1</code> = container</td>
+<td>-</td>
+<td>Closed container</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>&quot;[x1] is hardly portable.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Scenery object</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>&quot;[x1] is fixed in place.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Static object</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>&quot;[Actor] is carrying too many things already.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Capacity exceeded</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>&quot;(putting [x1] into [x2] to make room)&quot;</td>
+<td><code>x1</code> = displaced object, <code>x2</code> = SACK_OBJECT</td>
+<td>-</td>
+<td>Auto-stash into sack</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-20">§C.6.20 Taste (<code>##Taste</code>)<a class="heading-anchor" href="#sec-C-6-20" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] taste[s] nothing unexpected.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-21">§C.6.21 Tell (<code>##Tell</code>)<a class="heading-anchor" href="#sec-C-6-21" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] talk[s] to [oneself] for a while.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Telling self; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;This provokes no reaction.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Default NPC response; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-22">§C.6.22 Think (<code>##Think</code>)<a class="heading-anchor" href="#sec-C-6-22" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;What a good idea.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-23">§C.6.23 ThrowAt (<code>##ThrowAt</code>)<a class="heading-anchor" href="#sec-C-6-23" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Futile.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>When no second or second is inanimate</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] lack[s] the nerve when it comes to the crucial moment.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Second is animate; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-24">§C.6.24 Tie (<code>##Tie</code>)<a class="heading-anchor" href="#sec-C-6-24" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] would achieve nothing by this.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-25">§C.6.25 Touch (<code>##Touch</code>)<a class="heading-anchor" href="#sec-C-6-25" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is animate</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] feel[s] nothing unexpected.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;That really wouldn't serve any purpose.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Touching self; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-26">§C.6.26 Transfer (<code>##Transfer</code>)<a class="heading-anchor" href="#sec-C-6-26" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] is still holding [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-27">§C.6.27 Unlock (<code>##Unlock</code>)<a class="heading-anchor" href="#sec-C-6-27" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 5</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[x1] doesn't seem to be something [actor] can unlock.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Not lockable; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[x1] is unlocked at the moment.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Already unlocked</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[x1] doesn't seem to fit the lock.&quot;</td>
+<td><code>x1</code> = second</td>
+<td>-</td>
+<td>Wrong key</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] unlock[s] [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;(first unlocking [x1])&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Implicit action</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-28">§C.6.28 VagueGo (<code>##VagueGo</code>)<a class="heading-anchor" href="#sec-C-6-28" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] will have to say which compass direction to go in.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-29">§C.6.29 Verify (<code>##Verify</code>)<a class="heading-anchor" href="#sec-C-6-29" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;The game file has verified as intact.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;The game file did not verify as intact, and may be corrupt.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-30">§C.6.30 Wait (<code>##Wait</code>)<a class="heading-anchor" href="#sec-C-6-30" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;Time passes.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-31">§C.6.31 Wake (<code>##Wake</code>)<a class="heading-anchor" href="#sec-C-6-31" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;The dreadful truth is, this is not a dream.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-32">§C.6.32 WakeOther (<code>##WakeOther</code>)<a class="heading-anchor" href="#sec-C-6-32" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 1</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;That seems unnecessary.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-33">§C.6.33 Wave (<code>##Wave</code>)<a class="heading-anchor" href="#sec-C-6-33" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 3</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;But [actor] isn't holding [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] look[s] ridiculous waving [x1] [at x2].&quot;</td>
+<td><code>x1</code> = noun, <code>x2</code> = second (optional)</td>
+<td>-</td>
+<td>Tense-aware; <code>x2</code> only shown if nonzero</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td><code>DecideAgainst()</code></td>
+<td>-</td>
+<td>-</td>
+<td>When noun is actor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-34">§C.6.34 WaveHands (<code>##WaveHands</code>)<a class="heading-anchor" href="#sec-C-6-34" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 2</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] wave[s], feeling foolish.&quot;</td>
+<td>-</td>
+<td>-</td>
+<td>Tense-aware; no target</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] wave[s] at [x1], feeling foolish.&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Tense-aware; waving at something</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-6-35">§C.6.35 Wear (<code>##Wear</code>)<a class="heading-anchor" href="#sec-C-6-35" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Messages:</strong> 5</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+<th>Called From</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>&quot;[Actor] can't wear [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Not clothing; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>&quot;[Actor] is not holding [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Not held; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>&quot;[Actor] is already wearing [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Already worn</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>&quot;[Actor] put[s] on [x1].&quot;</td>
+<td><code>x1</code> = noun</td>
+<td>-</td>
+<td>Success; tense-aware</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>&quot;[Actor] need[s] to take [x1] out/off of [x2] before wearing it.&quot;</td>
+<td><code>x1</code> = noun, <code>x2</code> = parent</td>
+<td>-</td>
+<td>When <code>no_implicit_actions</code> is set; tense-aware</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-C-7">§C.7 Parser and System Messages (<code>##Miscellany</code>)<a class="heading-anchor" href="#sec-C-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>##Miscellany</code> messages documented in <a href="#sec-C-5-2" class="xref">§C.5.2</a> can be organized into thematic
+groups. This section provides that thematic breakdown for easier reference when
+customizing specific categories of parser output.</p>
+<h3 id="sec-C-7-1">§C.7.1 Parser Error Messages (27-42)<a class="heading-anchor" href="#sec-C-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These messages are produced when the parser fails to understand player input.
+Each corresponds to a parser error constant defined in <code>parser.h</code>. The mapping
+is:</p>
+<table>
+<thead>
+<tr>
+<th>Parser Error Constant</th>
+<th style="text-align:right">Value</th>
+<th style="text-align:right">Miscellany #</th>
+<th>Triggered When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STUCK_PE</code></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">27</td>
+<td>Parser completely failed to parse the input</td>
+</tr>
+<tr>
+<td><code>UPTO_PE</code></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">28 (+ 56)</td>
+<td>Parser understood part of the input</td>
+</tr>
+<tr>
+<td><code>NUMBER_PE</code></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">29</td>
+<td>Expected a number but didn't get one</td>
+</tr>
+<tr>
+<td><code>CANTSEE_PE</code></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">30</td>
+<td>Referenced object not in scope</td>
+</tr>
+<tr>
+<td><code>TOOLIT_PE</code></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">31</td>
+<td>Input seems too short / incomplete</td>
+</tr>
+<tr>
+<td><code>NOTHELD_PE</code></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">32</td>
+<td>Required held object not held</td>
+</tr>
+<tr>
+<td><code>MULTI_PE</code></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">33</td>
+<td>Multiple objects not allowed</td>
+</tr>
+<tr>
+<td><code>MMULTI_PE</code></td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">34</td>
+<td>Multiple objects used twice</td>
+</tr>
+<tr>
+<td><code>VAGUE_PE</code></td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">35</td>
+<td>Pronoun has no referent</td>
+</tr>
+<tr>
+<td><code>EXCEPT_PE</code></td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">36</td>
+<td>Excluded something not included</td>
+</tr>
+<tr>
+<td><code>ANIMA_PE</code></td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">37</td>
+<td>Required animate object</td>
+</tr>
+<tr>
+<td><code>VERB_PE</code></td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">38</td>
+<td>Unrecognized verb</td>
+</tr>
+<tr>
+<td><code>SCENERY_PE</code></td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">39</td>
+<td>Scenery not meant to be interacted with</td>
+</tr>
+<tr>
+<td><code>ITGONE_PE</code></td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">35 or 40</td>
+<td>Pronoun referent out of scope (35 if no stored referent; 40 if referent exists but is out of scope)</td>
+</tr>
+<tr>
+<td><code>JUNKAFTER_PE</code></td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">41</td>
+<td>Unexpected words after valid input</td>
+</tr>
+<tr>
+<td><code>TOOFEW_PE</code></td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">42</td>
+<td>Fewer objects available than requested</td>
+</tr>
+<tr>
+<td><code>NOTHING_PE</code></td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">43, 44</td>
+<td>No objects matched &quot;all&quot; or verb</td>
+</tr>
+<tr>
+<td><code>ASKSCOPE_PE</code></td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">-</td>
+<td>Handled by scope routine, no message</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-7-2">§C.7.2 Disambiguation Messages (45-49, 57)<a class="heading-anchor" href="#sec-C-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These messages are produced when the parser needs clarification about which
+object the player means.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Context</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">45</td>
+<td>Creature disambiguation</td>
+<td>&quot;Who do you mean, &quot; - followed by a list of options</td>
+</tr>
+<tr>
+<td style="text-align:right">46</td>
+<td>Object disambiguation</td>
+<td>&quot;Which do you mean, &quot; - followed by a list of options</td>
+</tr>
+<tr>
+<td style="text-align:right">47</td>
+<td>Single-item clarification</td>
+<td>&quot;Sorry, you can only have one item here. Which exactly?&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">48</td>
+<td>Incomplete creature reference</td>
+<td>&quot;Whom do you want [actor] to [command]?&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">49</td>
+<td>Incomplete object reference</td>
+<td>&quot;What do you want [actor] to [command]?&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">57</td>
+<td>Question mark</td>
+<td>&quot;?&quot; - appended after disambiguation list</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-7-3">§C.7.3 Implicit Action Messages (26, 58)<a class="heading-anchor" href="#sec-C-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These messages announce automatic actions the library performs on the player's
+behalf before the requested action.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Used When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">26</td>
+<td>&quot;(first taking [x1])&quot;</td>
+<td>Implicit take of an unheld object</td>
+</tr>
+<tr>
+<td style="text-align:right">58</td>
+<td>&quot;(first taking [x1] off/out of [x2])&quot;</td>
+<td>Implicit take from container/supporter</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-7-4">§C.7.4 Score Notification (50)<a class="heading-anchor" href="#sec-C-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Default Text</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">50</td>
+<td>&quot;The score has just gone up/down by [x1] point[s].&quot;</td>
+<td><code>x1</code> = score change (positive = up, negative = down)</td>
+</tr>
+</tbody>
+</table>
+<p>This message is displayed automatically when <code>notify_mode</code> is on and the score
+changes during a turn.</p>
+<h3 id="sec-C-7-5">§C.7.5 System Messages (1-25, 43-44, 51-56, 59-60)<a class="heading-anchor" href="#sec-C-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The remaining Miscellany messages cover:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Numbers</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multi-object limits</td>
+<td>1, 2</td>
+<td>&quot;considering the first sixteen objects only&quot;, &quot;Nothing to do&quot;</td>
+</tr>
+<tr>
+<td>Death/victory</td>
+<td>3, 4, 5, 8</td>
+<td>End-of-game messages and menu</td>
+</tr>
+<tr>
+<td>Undo</td>
+<td>6, 7, 11, 12, 13</td>
+<td>Undo status messages</td>
+</tr>
+<tr>
+<td>OOPS</td>
+<td>14, 15, 16</td>
+<td>Correction system messages</td>
+</tr>
+<tr>
+<td>Darkness</td>
+<td>9, 17</td>
+<td>Dark room descriptions</td>
+</tr>
+<tr>
+<td>Empty input</td>
+<td>10</td>
+<td>&quot;I beg your pardon?&quot;</td>
+</tr>
+<tr>
+<td>Self-reference</td>
+<td>18, 19</td>
+<td>&quot;yourself&quot;, &quot;As good-looking as ever&quot;</td>
+</tr>
+<tr>
+<td>AGAIN</td>
+<td>20, 21</td>
+<td>Repeat command messages</td>
+</tr>
+<tr>
+<td>Command syntax</td>
+<td>22, 23, 24, 25</td>
+<td>Comma/conversation syntax errors</td>
+</tr>
+<tr>
+<td>Empty &quot;all&quot;</td>
+<td>43, 44</td>
+<td>No objects to act upon</td>
+</tr>
+<tr>
+<td>Dramatic interrupt</td>
+<td>51</td>
+<td>Command list cut short</td>
+</tr>
+<tr>
+<td>Menu system</td>
+<td>52, 53</td>
+<td>Menu navigation prompts</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>54, 55</td>
+<td>Comment recording feedback</td>
+</tr>
+<tr>
+<td>Sentence punctuation</td>
+<td>56</td>
+<td>&quot;.&quot; for parser output</td>
+</tr>
+<tr>
+<td>Ambiguity</td>
+<td>59</td>
+<td>&quot;You'll have to be more specific&quot;</td>
+</tr>
+<tr>
+<td>NPC speech</td>
+<td>60</td>
+<td>&quot;[NPC] observes that &quot; prefix</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-C-8">§C.8 Object Listing Messages (<code>##ListMiscellany</code>)<a class="heading-anchor" href="#sec-C-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>##ListMiscellany</code> messages (documented in <a href="#sec-C-4-19" class="xref">§C.4.19</a>) are used by the internal
+object listing routines (<code>WriteListFrom</code> and supporting code in <code>verblib.h</code>).
+These messages format parenthetical annotations that appear after object names
+in room descriptions and inventory listings.</p>
+<p>The messages fall into several categories:</p>
+<h3 id="sec-C-8-1">§C.8.1 State Combination Messages (1-7)<a class="heading-anchor" href="#sec-C-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Messages 1-7 handle objects that are both containers and light sources. They
+encode combinations of three binary states: providing light, closed, and empty.
+The library selects the appropriate message by computing a combined value
+(<code>combo</code>) from these states.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Combo</th>
+<th style="text-align:center">Light</th>
+<th style="text-align:center">Closed</th>
+<th style="text-align:center">Empty</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td>&quot; (providing light)&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">-</td>
+<td>&quot; (which is closed)&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">-</td>
+<td>&quot; (closed and providing light)&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">✓</td>
+<td>&quot; (which is empty)&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">✓</td>
+<td>&quot; (empty and providing light)&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:center">-</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td>&quot; (which is closed and empty)&quot;</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td>&quot; (closed, empty and providing light)&quot;</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-8-2">§C.8.2 Worn and Light Annotations (8-10)<a class="heading-anchor" href="#sec-C-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Annotation</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">8</td>
+<td>&quot; (providing light and being worn&quot;</td>
+<td><code>light</code> + <code>worn</code></td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>&quot; (providing light&quot;</td>
+<td><code>light</code> only</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>&quot; (being worn&quot;</td>
+<td><code>worn</code> only</td>
+</tr>
+</tbody>
+</table>
+<p>These messages begin a parenthetical that messages 11-17 may continue.</p>
+<h3 id="sec-C-8-3">§C.8.3 Container State Details (11-17)<a class="heading-anchor" href="#sec-C-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Text</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">11</td>
+<td>&quot; (which is/are &quot;</td>
+<td>Opens a state description</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>&quot;open&quot;</td>
+<td>Container is open with children</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>&quot;open but empty&quot;</td>
+<td>Container is open but empty</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>&quot;closed&quot;</td>
+<td>Closed, not locked</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>&quot;closed and locked&quot;</td>
+<td>Closed and locked</td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td>&quot; and empty&quot;</td>
+<td>Appended when parenth_flag set</td>
+</tr>
+<tr>
+<td style="text-align:right">17</td>
+<td>&quot; (which is/are empty)&quot;</td>
+<td>Empty without prior parenthetical</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-8-4">§C.8.4 Contents Listing Prefixes (18-22)<a class="heading-anchor" href="#sec-C-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Text</th>
+<th>Style</th>
+<th>Object Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">18</td>
+<td>&quot; containing &quot;</td>
+<td><code>ENGLISH_BIT</code></td>
+<td>General contents</td>
+</tr>
+<tr>
+<td style="text-align:right">19</td>
+<td>&quot; (on &quot;</td>
+<td><code>TERSE_BIT</code></td>
+<td>Supporter (terse)</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td>&quot;, on top of &quot;</td>
+<td>verbose</td>
+<td>Supporter (verbose)</td>
+</tr>
+<tr>
+<td style="text-align:right">21</td>
+<td>&quot; (in &quot;</td>
+<td><code>TERSE_BIT</code></td>
+<td>Container (terse)</td>
+</tr>
+<tr>
+<td style="text-align:right">22</td>
+<td>&quot;, inside &quot;</td>
+<td>verbose</td>
+<td>Container (verbose)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-C-9">§C.9 Runtime Error Messages (<code>##RunTimeError</code>)<a class="heading-anchor" href="#sec-C-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The runtime error messages (documented in <a href="#sec-C-5-21" class="xref">§C.5.21</a>) indicate programming errors
+or exceeded resource limits. They are printed with <code>** ... **</code> delimiters and
+are dispatched through <code>L__M(##RunTimeError, n, p1, p2)</code> from the <code>RunTimeError</code>
+routine in <code>verblib.h</code> - but only in a game compiled with the <code>DEBUG</code> flag. In
+the default (non-<code>DEBUG</code>) build, <code>RunTimeError</code> instead prints
+<code>** Library error N (p1, p2) **</code> directly, using the <code>LIBERROR__TX</code> constant
+(&quot;Library error &quot;), so the descriptive texts listed in <a href="#sec-C-5-21" class="xref">§C.5.21</a> appear only in
+<code>DEBUG</code> builds.</p>
+<p>These messages cannot be meaningfully customized via <code>LibraryMessages</code> since
+they indicate error conditions, but in a <code>DEBUG</code> build they pass through the
+same <code>L__M</code> dispatch mechanism for consistency.</p>
+<p>Note that message number 6 is skipped in the source code - the numbering goes
+directly from 5 to 7.</p>
+<h3 id="sec-C-9-1">§C.9.1 Property and Routine Errors (1-3, 5)<a class="heading-anchor" href="#sec-C-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Error</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Preposition not found</td>
+<td>Internal parser error; should not occur</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Property value not routine or string</td>
+<td>A property expected to hold a routine or string holds a plain value</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Entry in property list not routine or string</td>
+<td>An entry in a property's additive list is not callable/printable</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Object has no property</td>
+<td>Attempted to access a property not provided by the object</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-9-2">§C.9.2 Resource Limit Errors (4, 8, 14)<a class="heading-anchor" href="#sec-C-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Error</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">4</td>
+<td>Too many timers/daemons</td>
+<td>Exceeded <code>MAX_TIMERS</code>; increase the constant</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>Random entry from empty table</td>
+<td>Called random table selection on array with zero entries</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>Output stream 3 buffer overflow</td>
+<td>Exceeded the buffer limit for <code>@output_stream 3</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-9-3">§C.9.3 Object Tree Errors (7, 9, 10, 11, 15)<a class="heading-anchor" href="#sec-C-9-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Error</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">7</td>
+<td>Player object lacks <code>number</code> property</td>
+<td>Cannot switch player to an object without <code>number</code></td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>Invalid direction property number</td>
+<td>A direction property number is out of range</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>Player outside object tree</td>
+<td>The player object has no parent (orphaned)</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>Room has no property</td>
+<td>A room is missing a required property</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>Object moved during LoopWithinObject</td>
+<td>An object was moved while iterating over its siblings</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-C-9-4">§C.9.4 Miscellaneous Errors (12, 13, 16)<a class="heading-anchor" href="#sec-C-9-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">#</th>
+<th>Error</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">12</td>
+<td>Non-existent pronoun in SetPronoun</td>
+<td>Attempted to set a pronoun that doesn't exist</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>Topic token not followed by preposition</td>
+<td>Grammar error: a <code>topic</code> token must be followed by a preposition</td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td>Illegal narrative_voice</td>
+<td>The <code>narrative_voice</code> property has an unsupported value</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-C-10">§C.10 Parser Error Constant Cross-Reference<a class="heading-anchor" href="#sec-C-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This table provides a quick cross-reference between the parser error constants
+defined in <code>parser.h</code> and the <code>##Miscellany</code> message number that each triggers.</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th style="text-align:right">Value</th>
+<th style="text-align:right">Miscellany #</th>
+<th>Default Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STUCK_PE</code></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">27</td>
+<td>&quot;I didn't understand that sentence.&quot;</td>
+</tr>
+<tr>
+<td><code>UPTO_PE</code></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">28, 56</td>
+<td>&quot;I only understood you as far as wanting to &quot; + &quot;.&quot;</td>
+</tr>
+<tr>
+<td><code>NUMBER_PE</code></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">29</td>
+<td>&quot;I didn't understand that number.&quot;</td>
+</tr>
+<tr>
+<td><code>CANTSEE_PE</code></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">30</td>
+<td>&quot;[Actor] can't see any such thing.&quot;</td>
+</tr>
+<tr>
+<td><code>TOOLIT_PE</code></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">31</td>
+<td>&quot;[Actor] seem[s] to have said too little.&quot;</td>
+</tr>
+<tr>
+<td><code>NOTHELD_PE</code></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">32</td>
+<td>&quot;[Actor] isn't holding that.&quot;</td>
+</tr>
+<tr>
+<td><code>MULTI_PE</code></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">33</td>
+<td>&quot;You can't use multiple objects with that verb.&quot;</td>
+</tr>
+<tr>
+<td><code>MMULTI_PE</code></td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">34</td>
+<td>&quot;You can only use multiple objects once on a line.&quot;</td>
+</tr>
+<tr>
+<td><code>VAGUE_PE</code></td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">35</td>
+<td>&quot;I'm not sure what <s>[pronoun]</s> refers to.&quot;</td>
+</tr>
+<tr>
+<td><code>EXCEPT_PE</code></td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">36</td>
+<td>&quot;You excepted something not included anyway.&quot;</td>
+</tr>
+<tr>
+<td><code>ANIMA_PE</code></td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">37</td>
+<td>&quot;[Actor] can only do that to something animate.&quot;</td>
+</tr>
+<tr>
+<td><code>VERB_PE</code></td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">38</td>
+<td>&quot;That's not a verb I recognize.&quot;</td>
+</tr>
+<tr>
+<td><code>SCENERY_PE</code></td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">39</td>
+<td>&quot;That's not something you need to refer to...&quot;</td>
+</tr>
+<tr>
+<td><code>ITGONE_PE</code></td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">35 or 40</td>
+<td>Pronoun referent gone (35 if <code>pronoun_obj == NULL</code>, i.e. no stored referent; 40 if <code>pronoun_obj</code> is non-null, i.e. a referent exists but is now out of scope)</td>
+</tr>
+<tr>
+<td><code>JUNKAFTER_PE</code></td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">41</td>
+<td>&quot;I didn't understand the way that finished.&quot;</td>
+</tr>
+<tr>
+<td><code>TOOFEW_PE</code></td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">42</td>
+<td>&quot;None/Only [n] of those is/are available.&quot;</td>
+</tr>
+<tr>
+<td><code>NOTHING_PE</code></td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">43 or 44</td>
+<td>&quot;Nothing to do&quot; (43) or &quot;There is nothing to [verb]&quot; (44)</td>
+</tr>
+<tr>
+<td><code>ASKSCOPE_PE</code></td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">-</td>
+<td>No message; handled by <code>scope=</code> routine</td>
+</tr>
+</tbody>
+</table>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="appendix-b.html"><span class="pn-dir">Previous</span><span class="pn-title">Appendix B: Attribute and Property Reference</span></a><a class="pn pn-next" href="appendix-d.html"><span class="pn-dir">Next</span><span class="pn-title">Appendix D: Compiler Memory Settings Reference</span></a></nav>
+</main>
+</div>
+</body>
+</html>

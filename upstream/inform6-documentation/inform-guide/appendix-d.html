@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" data-page="appendix-d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix D: Compiler Memory Settings Reference - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html" class="active" aria-current="page">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-D">Appendix D: Compiler Memory Settings Reference</h1>
+<p>This appendix provides a complete reference for all compiler settings you can
+control through the <code>$</code> command syntax. These settings govern dictionary format,
+object layout, code generation strategy, diagnostic output, and other compiler
+behavior.</p>
+<p>For an overview of how to invoke the compiler and pass these settings, see <a href="ch11.html#sec-11" class="xref">§11</a>
+(Invoking the Compiler) and <a href="ch12.html#sec-12" class="xref">§12</a> (Compiler Switches and Settings).</p>
+<h2 id="sec-D-1">§D.1 Setting Syntax<a class="heading-anchor" href="#sec-D-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Compiler memory settings use the <code>$</code> prefix and are specified in one of three
+places, listed here in order of increasing precedence:</p>
+<ol>
+<li><strong>Compiled-in defaults</strong> - built into the compiler itself (precedence 0).</li>
+<li><strong>Header comments</strong> - an <code>!%</code> line at the very start of the source file
+(precedence 1).</li>
+<li><strong>Command line</strong> - passed directly to the compiler invocation (precedence 2).</li>
+</ol>
+<p>A setting from a higher-precedence source overrides the same setting from a
+lower-precedence source.</p>
+<h3 id="appendix-d--setting-a-value">Setting a Value<a class="heading-anchor" href="#appendix-d--setting-a-value" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>$SETTING_NAME=value
+</code></pre>
+<p>On the command line, this is passed as a single argument:</p>
+<pre><code>inform6 $MAX_ABBREVS=80 game.inf
+</code></pre>
+<p>In a source file header comment (must appear before any other source text):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $MAX_ABBREVS=80</span>
+</code></pre>
+<p>Setting names are case-insensitive (they are uppercased internally before
+lookup).</p>
+<h3 id="appendix-d--querying-a-setting">Querying a Setting<a class="heading-anchor" href="#appendix-d--querying-a-setting" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To display the current value and description of a setting, use <code>$?</code>:</p>
+<pre><code>inform6 $?MAX_ABBREVS
+</code></pre>
+<h3 id="appendix-d--listing-all-settings">Listing All Settings<a class="heading-anchor" href="#appendix-d--listing-all-settings" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To display all active settings and their current values for the selected target
+platform, use <code>$LIST</code>:</p>
+<pre><code>inform6 $LIST
+inform6 -G $LIST
+</code></pre>
+<p>The first command shows Z-machine settings; the second shows Glulx settings.</p>
+<h3 id="appendix-d--defining-symbols">Defining Symbols<a class="heading-anchor" href="#appendix-d--defining-symbols" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>$#</code> prefix defines a compile-time symbol (equivalent to a <code>Constant</code>
+directive):</p>
+<pre><code>inform6 $#DEBUG=1 game.inf
+</code></pre>
+<h3 id="appendix-d--trace-options">Trace Options<a class="heading-anchor" href="#appendix-d--trace-options" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>$!</code> prefix controls diagnostic trace output. See <a href="#sec-D-5" class="xref">§D.5</a> for the full list.</p>
+<pre><code>inform6 $!DICT game.inf
+inform6 $!ASM=2 game.inf
+</code></pre>
+<h2 id="sec-D-2">§D.2 Active Settings - Complete Table<a class="heading-anchor" href="#sec-D-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following table lists all 27 active compiler settings as of Inform 6.44. The
+<strong>Platform</strong> column indicates whether a setting applies to Z-code only
+[Z-machine], Glulx only [Glulx], or both [All]. The <strong>Limit</strong> column describes
+the value constraints the compiler enforces.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Z Default</th>
+<th>Glulx Default</th>
+<th>Platform</th>
+<th>Limit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_ABBREVS</code></td>
+<td>64</td>
+<td>-</td>
+<td>[Z-machine]</td>
+<td>0-96</td>
+<td>Maximum number of declared abbreviations</td>
+</tr>
+<tr>
+<td><code>NUM_ATTR_BYTES</code></td>
+<td>6</td>
+<td>7</td>
+<td>[Glulx]</td>
+<td>Multiple of 4, plus 3</td>
+<td>Space (in bytes) used to store attribute flags; each byte stores 8 attributes</td>
+</tr>
+<tr>
+<td><code>DICT_WORD_SIZE</code></td>
+<td>6 (fixed)</td>
+<td>9</td>
+<td>[Glulx]</td>
+<td>Any ≥ 0 (Glulx)</td>
+<td>Number of characters per dictionary word. In Z-code, the value is fixed at 6 and cannot be changed; see notes below.</td>
+</tr>
+<tr>
+<td><code>DICT_CHAR_SIZE</code></td>
+<td>1</td>
+<td>1</td>
+<td>[Glulx]</td>
+<td>1 or 4</td>
+<td>Byte size of one character in the dictionary (4 enables full Unicode input)</td>
+</tr>
+<tr>
+<td><code>GRAMMAR_VERSION</code></td>
+<td>1</td>
+<td>2</td>
+<td>[All]</td>
+<td>Validated later</td>
+<td>Grammar table format: 1 = Infocom format, 2 = Inform standard, 3 = compact (Z-code only, added in 6.43)</td>
+</tr>
+<tr>
+<td><code>GRAMMAR_META_FLAG</code></td>
+<td>0</td>
+<td>0</td>
+<td>[All]</td>
+<td>0-1</td>
+<td>If 1, meta actions are indicated by value (≤ <code>#largest_meta_action</code>) rather than dict word flags</td>
+</tr>
+<tr>
+<td><code>MAX_DYNAMIC_STRINGS</code></td>
+<td>32</td>
+<td>100</td>
+<td>[All]</td>
+<td>0-96 in Z-code; unlimited in Glulx</td>
+<td>Maximum number of string substitution variables (<code>@00</code> or <code>@(0)</code>)</td>
+</tr>
+<tr>
+<td><code>HASH_TAB_SIZE</code></td>
+<td>512</td>
+<td>512</td>
+<td>[All]</td>
+<td>Any ≥ 0</td>
+<td>Size of hash tables used for the heaviest symbol banks</td>
+</tr>
+<tr>
+<td><code>ZCODE_HEADER_EXT_WORDS</code></td>
+<td>3</td>
+<td>-</td>
+<td>[Z-machine]</td>
+<td>Any ≥ 0</td>
+<td>Specifies how many words are contained in the Z-code header extension table; the <code>-W</code> option also sets this.</td>
+</tr>
+<tr>
+<td><code>ZCODE_HEADER_FLAGS_3</code></td>
+<td>0</td>
+<td>-</td>
+<td>[Z-machine]</td>
+<td>Any ≥ 0</td>
+<td>Specifies the value to be placed in the Flags 3 word of the header extension table.</td>
+</tr>
+<tr>
+<td><code>ZCODE_FILE_END_PADDING</code></td>
+<td>1</td>
+<td>-</td>
+<td>[Z-machine]</td>
+<td>Any ≥ 0</td>
+<td>If non-zero, pads game file length to a multiple of 512 bytes</td>
+</tr>
+<tr>
+<td><code>ZCODE_LESS_DICT_DATA</code></td>
+<td>0</td>
+<td>-</td>
+<td>[Z-machine]</td>
+<td>Any ≥ 0</td>
+<td>If non-zero, provides each dict word with 2 data bytes rather than 3</td>
+</tr>
+<tr>
+<td><code>ZCODE_MAX_INLINE_STRING</code></td>
+<td>32</td>
+<td>-</td>
+<td>[Z-machine]</td>
+<td>Any ≥ 0</td>
+<td>Maximum length of string literals that can be inlined in assembly opcodes</td>
+</tr>
+<tr>
+<td><code>ZCODE_COMPACT_GLOBALS</code></td>
+<td>0</td>
+<td>-</td>
+<td>[Z-machine]</td>
+<td>Any ≥ 0</td>
+<td>If non-zero, reuses space from unused global variables in the globals segment</td>
+</tr>
+<tr>
+<td><code>INDIV_PROP_START</code></td>
+<td>64</td>
+<td>256</td>
+<td>[All]</td>
+<td>Fixed at 64 (Z-code); ≥ 256 (Glulx)</td>
+<td>Properties 1 to N-1 are common properties; N and above are individual properties</td>
+</tr>
+<tr>
+<td><code>MEMORY_MAP_EXTENSION</code></td>
+<td>-</td>
+<td>0</td>
+<td>[Glulx]</td>
+<td>Rounded up to multiple of 256</td>
+<td>Number of zero-filled bytes to map into memory after the game file</td>
+</tr>
+<tr>
+<td><code>GLULX_OBJECT_EXT_BYTES</code></td>
+<td>-</td>
+<td>0</td>
+<td>[Glulx]</td>
+<td>Any ≥ 0</td>
+<td>Additional space (in bytes) added to each object record, initialized to zero</td>
+</tr>
+<tr>
+<td><code>MAX_STACK_SIZE</code></td>
+<td>-</td>
+<td>4096</td>
+<td>[Glulx]</td>
+<td>Rounded up to multiple of 256</td>
+<td>Maximum size (in bytes) of the interpreter stack during gameplay</td>
+</tr>
+<tr>
+<td><code>TRANSCRIPT_FORMAT</code></td>
+<td>0</td>
+<td>0</td>
+<td>[All]</td>
+<td>0-1</td>
+<td>If 1, adjusts <code>gametext.txt</code> transcript: each line is prefixed by its context</td>
+</tr>
+<tr>
+<td><code>WARN_UNUSED_ROUTINES</code></td>
+<td>0</td>
+<td>0</td>
+<td>[All]</td>
+<td>0-2</td>
+<td>0 = no warnings; 1 = warn for game code only; 2 = warn for all code including library</td>
+</tr>
+<tr>
+<td><code>OMIT_UNUSED_ROUTINES</code></td>
+<td>0</td>
+<td>0</td>
+<td>[All]</td>
+<td>0-1</td>
+<td>If 1, avoids compiling unused routines into the game file</td>
+</tr>
+<tr>
+<td><code>STRIP_UNREACHABLE_LABELS</code></td>
+<td>1</td>
+<td>1</td>
+<td>[All]</td>
+<td>0-1</td>
+<td>If 1, skips labels in unreachable statements (more optimized code); if 0, compiles all labels</td>
+</tr>
+<tr>
+<td><code>OMIT_SYMBOL_TABLE</code></td>
+<td>0</td>
+<td>0</td>
+<td>[All]</td>
+<td>0-1</td>
+<td>If 1, skips compiling debug symbol names into the game file</td>
+</tr>
+<tr>
+<td><code>DICT_IMPLICIT_SINGULAR</code></td>
+<td>0</td>
+<td>0</td>
+<td>[All]</td>
+<td>0-1</td>
+<td>If 1, dict words in noun context get the <code>//s</code> flag when the <code>//p</code> flag is not set</td>
+</tr>
+<tr>
+<td><code>DICT_TRUNCATE_FLAG</code></td>
+<td>0</td>
+<td>0</td>
+<td>[All]</td>
+<td>0-1</td>
+<td>If 1, sets bit 6 of a dict word when truncated; if 0, bit 6 is set for verbs (legacy)</td>
+</tr>
+<tr>
+<td><code>LONG_DICT_FLAG_BUG</code></td>
+<td>1</td>
+<td>1</td>
+<td>[All]</td>
+<td>0-1</td>
+<td>If 0, fixes the bug that ignores <code>//p</code> on long dictionary words; if 1, retains buggy behavior</td>
+</tr>
+<tr>
+<td><code>SERIAL</code></td>
+<td>0</td>
+<td>0</td>
+<td>[All]</td>
+<td>0-999999</td>
+<td>Six-digit serial number written into the output file header (only applied when explicitly set)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-D-3">§D.3 Detailed Setting Descriptions<a class="heading-anchor" href="#sec-D-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-D-3-1">§D.3.1 Dictionary and Vocabulary Settings<a class="heading-anchor" href="#sec-D-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="appendix-d--max_abbrevs"><code>MAX_ABBREVS</code><a class="heading-anchor" href="#appendix-d--max_abbrevs" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Z-machine only <strong>Default:</strong> 64 <strong>Limit:</strong> 0-96</p>
+<p>The maximum number of declared abbreviations. Abbreviations are short strings
+that the compiler can substitute with single-byte tokens in Z-encoded text,
+saving space. The Z-machine specification limits this to 96. This setting is not
+meaningful in Glulx, where abbreviations are unlimited.</p>
+<p><code>MAX_ABBREVS</code> and <code>MAX_DYNAMIC_STRINGS</code> must sum to exactly 96 in Z-code, so
+raising one requires lowering the other.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $MAX_ABBREVS=96</span>
+<span class="tok-directive">Abbreviate</span> <span class="tok-str">"the "</span>;
+<span class="tok-directive">Abbreviate</span> <span class="tok-str">"you "</span>;
+</code></pre>
+<h4 id="appendix-d--dict_word_size"><code>DICT_WORD_SIZE</code><a class="heading-anchor" href="#appendix-d--dict_word_size" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Glulx only (ignored in Z-code) <strong>Default:</strong> 9 (Glulx)</p>
+<p>The number of source characters stored per dictionary word (in Glulx). The byte
+size of the encoded-word area equals <code>DICT_WORD_SIZE * DICT_CHAR_SIZE</code>.</p>
+<p>In Z-code, this setting is <strong>ignored</strong>: the compiler auto-sizes each entry's
+encoded text according to the Z-machine version. The Z-machine specification
+stores dictionary words as compressed Z-characters (5 bits each, three packed
+per 2-byte word). In v3, each entry uses 4 bytes encoding <strong>6 Z-characters</strong>
+(which preserve the first 6 resolved characters of the source word). In v4 and
+later, each entry uses 6 bytes encoding <strong>9 Z-characters</strong> (preserving the first
+9 resolved characters).</p>
+<blockquote>
+<p><strong>Compiler quirk.</strong> Although the setting does not affect the Z-code dictionary
+layout, the compiler currently treats any explicit <code>$DICT_WORD_SIZE=N</code> on the
+command line (or in an <code>!%</code> header) as a fatal error for Z-code targets unless
+<code>N == 6</code>. This is true <em>even when N matches the version's natural byte size</em>
+(for example, <code>$DICT_WORD_SIZE=4</code> for v3 still fails). To compile a Z-code
+project cleanly, omit the setting entirely and let the compiler select the
+correct size for the target version.</p>
+</blockquote>
+<p>In Glulx, you can set this to any value. Increasing it allows the parser to
+distinguish longer words, at the cost of a larger dictionary table.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $DICT_WORD_SIZE=12</span>
+</code></pre>
+<h4 id="appendix-d--dict_char_size"><code>DICT_CHAR_SIZE</code><a class="heading-anchor" href="#appendix-d--dict_char_size" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Glulx only (fixed at 1 in Z-code) <strong>Default:</strong> 1 <strong>Limit:</strong> 1 or 4</p>
+<p>The byte size of a single character in dictionary entries. The default of 1 uses
+one byte per character (Latin-1 range). Setting this to 4 enables full Unicode
+dictionary words, where each character occupies four bytes. The compiler
+normalizes any value other than 1 or 4 to 4 and warns: &quot;DICT_CHAR_SIZE must be
+either 1 or 4; setting to 4&quot;.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $DICT_CHAR_SIZE=4</span>
+</code></pre>
+<h4 id="appendix-d--dict_implicit_singular"><code>DICT_IMPLICIT_SINGULAR</code><a class="heading-anchor" href="#appendix-d--dict_implicit_singular" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 0 <strong>Limit:</strong> 0-1</p>
+<p>When set to 1, dictionary words used in noun context automatically receive the
+singular flag (<code>//s</code>) unless the plural flag (<code>//p</code>) is already set. This is
+useful for languages or library configurations that rely on singular/plural
+distinctions in dictionary words.</p>
+<h4 id="appendix-d--dict_truncate_flag"><code>DICT_TRUNCATE_FLAG</code><a class="heading-anchor" href="#appendix-d--dict_truncate_flag" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 0 <strong>Limit:</strong> 0-1</p>
+<p>Controls the meaning of bit 6 in dictionary word flags. When set to 1, bit 6
+indicates that the word was truncated (it extends beyond <code>DICT_WORD_SIZE</code>
+characters in the source). When set to 0 (the default, legacy behavior), bit 6
+indicates that the word is used as a verb.</p>
+<h4 id="appendix-d--long_dict_flag_bug"><code>LONG_DICT_FLAG_BUG</code><a class="heading-anchor" href="#appendix-d--long_dict_flag_bug" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 1 <strong>Limit:</strong> 0-1</p>
+<p>Historical versions of the compiler contained a bug that caused the <code>//p</code>
+(plural) flag to be ignored on dictionary words longer than <code>DICT_WORD_SIZE</code>.
+Setting this to 0 fixes the bug. The default of 1 retains the buggy behavior for
+backward compatibility with existing games that may depend on it.</p>
+<h4 id="appendix-d--zcode_less_dict_data"><code>ZCODE_LESS_DICT_DATA</code><a class="heading-anchor" href="#appendix-d--zcode_less_dict_data" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Z-machine only <strong>Default:</strong> 0</p>
+<p>When set to a non-zero value, each dictionary entry carries only 2 bytes of
+associated data instead of the standard 3. This saves memory in the dictionary
+table but removes one byte of per-word data available to the game.</p>
+<h3 id="sec-D-3-2">§D.3.2 Grammar Settings<a class="heading-anchor" href="#sec-D-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="appendix-d--grammar_version"><code>GRAMMAR_VERSION</code><a class="heading-anchor" href="#appendix-d--grammar_version" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Z-machine Default:</strong> 1 <strong>Glulx Default:</strong> 2</p>
+<p>Selects the table format used for verb grammar. Version 1 uses a format based on
+Infocom's original grammar tables. Version 2 is the Inform standard format, used
+by modern libraries. Version 3 (added in 6.43) is a compact alternative to
+version 2 that uses smaller per-token encoding. The default is 1 for Z-code (for
+Infocom compatibility) and 2 for Glulx. Z-code accepts versions 1, 2, or 3;
+Glulx accepts only version 2.</p>
+<h4 id="appendix-d--grammar_meta_flag"><code>GRAMMAR_META_FLAG</code><a class="heading-anchor" href="#appendix-d--grammar_meta_flag" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 0 <strong>Limit:</strong> 0-1</p>
+<p>When set to 1, meta actions (actions that do not consume a game turn) are
+indicated by having action values less than or equal to <code>#largest_meta_action</code>,
+rather than relying on dictionary word flags. This lets you mark individual
+actions as meta.</p>
+<h3 id="sec-D-3-3">§D.3.3 Object and Property Settings<a class="heading-anchor" href="#sec-D-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="appendix-d--num_attr_bytes"><code>NUM_ATTR_BYTES</code><a class="heading-anchor" href="#appendix-d--num_attr_bytes" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Glulx only (fixed at 6 in Z-code; only 4 bytes used in v3)
+<strong>Default:</strong> 7</p>
+<p>The number of bytes used to store attribute flags in each object record. Each
+byte provides 8 attribute slots, so the default of 7 provides 56 attributes
+(numbered 0-55). In Glulx, the value must be a multiple of 4, plus 3, so the
+allowed values are 3, 7, 11, 15, and so on. In Z-code, this is fixed at 6 (48
+attribute slots, numbered 0-47; only attributes 0-31 are usable in v3).</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $NUM_ATTR_BYTES=11</span>
+</code></pre>
+<p>This would provide 88 attribute slots. The value must satisfy the constraint:
+<code>(NUM_ATTR_BYTES - 3)</code> must be a multiple of 4.</p>
+<h4 id="appendix-d--indiv_prop_start"><code>INDIV_PROP_START</code><a class="heading-anchor" href="#appendix-d--indiv_prop_start" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Z-machine Default:</strong> 64 (fixed; cannot be changed) <strong>Glulx
+Default:</strong> 256 (must be ≥ 256)</p>
+<p>Defines the boundary between common properties and individual properties.
+Properties numbered 1 through <code>INDIV_PROP_START - 1</code> are common properties
+(shared across all objects and accessible by property number). Properties
+numbered <code>INDIV_PROP_START</code> and above are individual properties (per-object,
+accessed by identifier). The class-system individual properties (<code>create</code>,
+<code>recreate</code>, <code>destroy</code>, <code>remaining</code>, <code>copy</code>, <code>call</code>, <code>print</code>, <code>print_to_array</code>)
+start at <code>INDIV_PROP_START</code>.</p>
+<p>In Z-code, <code>INDIV_PROP_START</code> is fixed at 64 by the compiler; attempting to set
+it to any other value produces a fatal error. In Glulx, the value must be at
+least 256; lower values are raised to 256 with a warning.</p>
+<h4 id="appendix-d--glulx_object_ext_bytes"><code>GLULX_OBJECT_EXT_BYTES</code><a class="heading-anchor" href="#appendix-d--glulx_object_ext_bytes" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Glulx only <strong>Default:</strong> 0</p>
+<p>The number of additional bytes to add to each object record beyond the standard
+fields. These extra bytes are initialized to zero and are available for the game
+to use as it sees fit. This is only meaningful in Glulx; the specification fixes
+the Z-machine object format.</p>
+<h3 id="sec-D-3-4">§D.3.4 String and Dynamic Text Settings<a class="heading-anchor" href="#sec-D-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="appendix-d--max_dynamic_strings"><code>MAX_DYNAMIC_STRINGS</code><a class="heading-anchor" href="#appendix-d--max_dynamic_strings" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Z-machine Default:</strong> 32 <strong>Glulx Default:</strong> 100 <strong>Limit:</strong>
+0-96 in Z-code; unlimited in Glulx</p>
+<p>The maximum number of dynamic string substitution variables. These are
+referenced in strings with the <code>@00</code> through <code>@31</code> syntax (or <code>@(N)</code> for higher
+numbers). The <code>string</code> statement assigns text to these variables at runtime. In
+Z-code, the maximum is 96.</p>
+<p><code>MAX_DYNAMIC_STRINGS</code> and <code>MAX_ABBREVS</code> must sum to exactly 96 in Z-code, so
+raising one requires lowering the other.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $MAX_DYNAMIC_STRINGS=64</span>
+</code></pre>
+<h4 id="appendix-d--zcode_max_inline_string"><code>ZCODE_MAX_INLINE_STRING</code><a class="heading-anchor" href="#appendix-d--zcode_max_inline_string" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Z-machine only <strong>Default:</strong> 32</p>
+<p>The maximum length (in source characters) of a string literal that can be
+inlined directly into assembly opcodes. Strings longer than this are stored
+separately and referenced by address. Increasing this value may improve
+performance for short strings at the cost of larger code size.</p>
+<h3 id="sec-D-3-5">§D.3.5 Z-Code Header Settings<a class="heading-anchor" href="#sec-D-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="appendix-d--zcode_header_ext_words"><code>ZCODE_HEADER_EXT_WORDS</code><a class="heading-anchor" href="#appendix-d--zcode_header_ext_words" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Z-machine only <strong>Default:</strong> 3</p>
+<p>The number of 16-bit words in the Z-code header extension table, as defined in
+Z-Spec 1.0. The default of 3 accommodates the standard extension fields
+including the Unicode translation table pointer. Set to 0 if no Unicode
+translation table is needed. The <code>-W</code> command-line switch also sets this value.</p>
+<h4 id="appendix-d--zcode_header_flags_3"><code>ZCODE_HEADER_FLAGS_3</code><a class="heading-anchor" href="#appendix-d--zcode_header_flags_3" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Z-machine only <strong>Default:</strong> 0</p>
+<p>The value to place in the Flags 3 word of the header extension table, as defined
+in Z-Spec 1.1. This is a bitmask of optional feature flags.</p>
+<h4 id="appendix-d--zcode_file_end_padding"><code>ZCODE_FILE_END_PADDING</code><a class="heading-anchor" href="#appendix-d--zcode_file_end_padding" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Z-machine only <strong>Default:</strong> 1</p>
+<p>When set to a non-zero value, the compiler pads the output story file to a
+length that is a multiple of 512 bytes. This is traditional behavior expected by
+some interpreters. Set to 0 to produce a file with no padding.</p>
+<h4 id="appendix-d--zcode_compact_globals"><code>ZCODE_COMPACT_GLOBALS</code><a class="heading-anchor" href="#appendix-d--zcode_compact_globals" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Z-machine only <strong>Default:</strong> 0</p>
+<p>When set to a non-zero value, the compiler reuses space from any unused global
+variables in the 240-entry global variable segment. The compiler compacts out
+global variables that are never referenced, and arrays begin immediately after
+the last used global. This can save a small amount of space in the output file.</p>
+<h3 id="sec-D-3-6">§D.3.6 Glulx Runtime Settings<a class="heading-anchor" href="#sec-D-3-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="appendix-d--memory_map_extension"><code>MEMORY_MAP_EXTENSION</code><a class="heading-anchor" href="#appendix-d--memory_map_extension" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Glulx only <strong>Default:</strong> 0 <strong>Limit:</strong> Rounded up to a multiple of
+256</p>
+<p>The number of zero-filled bytes to map into memory after the end of the game
+file. The game can use this reserved region at runtime for dynamic memory
+allocation. The value is always rounded up to the nearest multiple of 256 bytes.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $MEMORY_MAP_EXTENSION=4096</span>
+</code></pre>
+<h4 id="appendix-d--max_stack_size"><code>MAX_STACK_SIZE</code><a class="heading-anchor" href="#appendix-d--max_stack_size" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> Glulx only <strong>Default:</strong> 4096 <strong>Limit:</strong> Rounded up to a multiple
+of 256</p>
+<p>The maximum interpreter stack size (in bytes) during gameplay. The default of
+4096 provides roughly enough space for 90 nested function calls with 8 local
+variables each, comparable to the Z-Spec's recommendation for Z-machine stack
+size. Games with deep recursion or complex stack data structures may need a
+higher value. Inform 7-generated code typically sets this to 65536.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $MAX_STACK_SIZE=65536</span>
+</code></pre>
+<h3 id="sec-D-3-7">§D.3.7 Compilation Behavior Settings<a class="heading-anchor" href="#sec-D-3-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="appendix-d--hash_tab_size"><code>HASH_TAB_SIZE</code><a class="heading-anchor" href="#appendix-d--hash_tab_size" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 512</p>
+<p>The size of the hash tables used for the compiler's heaviest symbol banks
+(identifiers, dictionary words, etc.). Increasing this value can improve
+compilation speed for very large source files by reducing hash collisions, at
+the cost of increased compiler memory usage.</p>
+<h4 id="appendix-d--serial"><code>SERIAL</code><a class="heading-anchor" href="#appendix-d--serial" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 0 (not applied unless explicitly set) <strong>Limit:</strong>
+0-999999</p>
+<p>When set, this six-digit number is written as the serial number in the output
+file header. If not set, the compiler uses the current date in <code>YYMMDD</code> format.
+The <code>Serial</code> directive in source code is an alternative way to set this.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $SERIAL=240101</span>
+</code></pre>
+<h3 id="sec-D-3-8">§D.3.8 Code Optimization Settings<a class="heading-anchor" href="#sec-D-3-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="appendix-d--warn_unused_routines"><code>WARN_UNUSED_ROUTINES</code><a class="heading-anchor" href="#appendix-d--warn_unused_routines" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 0 <strong>Limit:</strong> 0-2</p>
+<p>Controls warnings about unused routines:</p>
+<ul>
+<li><strong>0</strong> - No warnings (default).</li>
+<li><strong>1</strong> - Warn about unused routines in game code only (not in system/library
+files).</li>
+<li><strong>2</strong> - Warn about all unused routines, including those in the standard
+library and system files.</li>
+</ul>
+<p>This analysis includes routines called only from other unused routines
+(transitively unreachable code).</p>
+<h4 id="appendix-d--omit_unused_routines"><code>OMIT_UNUSED_ROUTINES</code><a class="heading-anchor" href="#appendix-d--omit_unused_routines" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 0 <strong>Limit:</strong> 0-1</p>
+<p>When set to 1, the compiler omits unused routines from the output file entirely.
+This can significantly reduce story file size for projects that include large
+libraries where many routines go unused. The compiler performs a reachability
+analysis to determine which routines are actually called.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $OMIT_UNUSED_ROUTINES=1</span>
+</code></pre>
+<h4 id="appendix-d--strip_unreachable_labels"><code>STRIP_UNREACHABLE_LABELS</code><a class="heading-anchor" href="#appendix-d--strip_unreachable_labels" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 1 <strong>Limit:</strong> 0-1</p>
+<p>When set to 1 (the default), labels that appear in unreachable code (code after
+an unconditional <code>return</code>, <code>jump</code>, <code>quit</code>, etc.) are stripped from the output.
+This produces more optimized code. Jumping to a stripped label is a compile-time
+error. Setting this to 0 compiles all labels regardless of reachability, which
+may be needed for unusual control flow patterns.</p>
+<h4 id="appendix-d--omit_symbol_table"><code>OMIT_SYMBOL_TABLE</code><a class="heading-anchor" href="#appendix-d--omit_symbol_table" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 0 <strong>Limit:</strong> 0-1</p>
+<p>When set to 1, the compiler does not write debug symbol names into the output
+game file. This reduces the file size but means that runtime error messages and
+debugging tools cannot display meaningful symbol names. Useful for release
+builds where file size is a priority.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% $OMIT_SYMBOL_TABLE=1</span>
+</code></pre>
+<h4 id="appendix-d--transcript_format"><code>TRANSCRIPT_FORMAT</code><a class="heading-anchor" href="#appendix-d--transcript_format" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Platform:</strong> All <strong>Default:</strong> 0 <strong>Limit:</strong> 0-1</p>
+<p>Controls the format of the <code>gametext.txt</code> compilation transcript:</p>
+<ul>
+<li><strong>0</strong> - Classic format (default).</li>
+<li><strong>1</strong> - Machine-processing format, where each line is prefixed by a context
+indicator showing what kind of text it represents.</li>
+</ul>
+<h2 id="sec-D-4">§D.4 Obsolete Settings<a class="heading-anchor" href="#sec-D-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following settings have been withdrawn and are no longer functional. The
+compiler will print a warning if they are used.</p>
+<h3 id="sec-D-4-1">§D.4.1 Withdrawn Inform 5 Settings<a class="heading-anchor" href="#sec-D-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These Inform 5 memory settings have been withdrawn entirely:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Original Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BUFFER_LENGTH</code></td>
+<td>Input buffer size</td>
+</tr>
+<tr>
+<td><code>MAX_BANK_SIZE</code></td>
+<td>Memory bank size</td>
+</tr>
+<tr>
+<td><code>BANK_CHUNK_SIZE</code></td>
+<td>Memory bank allocation chunk</td>
+</tr>
+<tr>
+<td><code>MAX_OLDEPTH</code></td>
+<td>Object loop nesting depth</td>
+</tr>
+<tr>
+<td><code>MAX_ROUTINES</code></td>
+<td>Maximum number of routines</td>
+</tr>
+<tr>
+<td><code>MAX_GCONSTANTS</code></td>
+<td>Maximum global constants</td>
+</tr>
+<tr>
+<td><code>MAX_FORWARD_REFS</code></td>
+<td>Maximum forward references</td>
+</tr>
+<tr>
+<td><code>STACK_SIZE</code></td>
+<td>Evaluation stack size</td>
+</tr>
+<tr>
+<td><code>STACK_LONG_SLOTS</code></td>
+<td>Long stack slot count</td>
+</tr>
+<tr>
+<td><code>STACK_SHORT_LENGTH</code></td>
+<td>Short stack length</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-D-4-2">§D.4.2 Withdrawn Inform 6 Settings<a class="heading-anchor" href="#sec-D-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These Inform 6 memory settings are no longer needed. The compiler now manages
+these resources dynamically:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Original Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_QTEXT_SIZE</code></td>
+<td>Quoted text buffer size</td>
+</tr>
+<tr>
+<td><code>MAX_SYMBOLS</code></td>
+<td>Maximum number of symbols</td>
+</tr>
+<tr>
+<td><code>SYMBOLS_CHUNK_SIZE</code></td>
+<td>Symbol table allocation chunk</td>
+</tr>
+<tr>
+<td><code>MAX_OBJECTS</code></td>
+<td>Maximum number of objects</td>
+</tr>
+<tr>
+<td><code>MAX_ACTIONS</code></td>
+<td>Maximum number of actions</td>
+</tr>
+<tr>
+<td><code>MAX_ADJECTIVES</code></td>
+<td>Maximum number of adjectives</td>
+</tr>
+<tr>
+<td><code>MAX_DICT_ENTRIES</code></td>
+<td>Maximum dictionary entries</td>
+</tr>
+<tr>
+<td><code>MAX_STATIC_DATA</code></td>
+<td>Maximum static data size</td>
+</tr>
+<tr>
+<td><code>MAX_PROP_TABLE_SIZE</code></td>
+<td>Property table size</td>
+</tr>
+<tr>
+<td><code>MAX_ARRAYS</code></td>
+<td>Maximum number of arrays</td>
+</tr>
+<tr>
+<td><code>MAX_EXPRESSION_NODES</code></td>
+<td>Expression tree node limit</td>
+</tr>
+<tr>
+<td><code>MAX_VERBS</code></td>
+<td>Maximum number of verbs</td>
+</tr>
+<tr>
+<td><code>MAX_VERBSPACE</code></td>
+<td>Verb grammar storage space</td>
+</tr>
+<tr>
+<td><code>MAX_LABELS</code></td>
+<td>Maximum number of labels</td>
+</tr>
+<tr>
+<td><code>MAX_LINESPACE</code></td>
+<td>Line storage space</td>
+</tr>
+<tr>
+<td><code>MAX_NUM_STATIC_STRINGS</code></td>
+<td>Maximum static string count</td>
+</tr>
+<tr>
+<td><code>MAX_STATIC_STRINGS</code></td>
+<td>Static string storage size</td>
+</tr>
+<tr>
+<td><code>MAX_ZCODE_SIZE</code></td>
+<td>Maximum Z-code output size</td>
+</tr>
+<tr>
+<td><code>MAX_LINK_DATA_SIZE</code></td>
+<td>Link data buffer size</td>
+</tr>
+<tr>
+<td><code>MAX_LOW_STRINGS</code></td>
+<td>Maximum low strings</td>
+</tr>
+<tr>
+<td><code>MAX_TRANSCRIPT_SIZE</code></td>
+<td>Transcript buffer size</td>
+</tr>
+<tr>
+<td><code>MAX_CLASSES</code></td>
+<td>Maximum number of classes</td>
+</tr>
+<tr>
+<td><code>MAX_INCLUSION_DEPTH</code></td>
+<td>Maximum include nesting depth</td>
+</tr>
+<tr>
+<td><code>MAX_SOURCE_FILES</code></td>
+<td>Maximum source files</td>
+</tr>
+<tr>
+<td><code>MAX_INDIV_PROP_TABLE_SIZE</code></td>
+<td>Individual property table size</td>
+</tr>
+<tr>
+<td><code>MAX_OBJ_PROP_TABLE_SIZE</code></td>
+<td>Object property table size</td>
+</tr>
+<tr>
+<td><code>MAX_OBJ_PROP_COUNT</code></td>
+<td>Per-object property count limit</td>
+</tr>
+<tr>
+<td><code>MAX_LOCAL_VARIABLES</code></td>
+<td>Maximum local variables per routine</td>
+</tr>
+<tr>
+<td><code>MAX_GLOBAL_VARIABLES</code></td>
+<td>Maximum global variables</td>
+</tr>
+<tr>
+<td><code>ALLOC_CHUNK_SIZE</code></td>
+<td>General allocation chunk size</td>
+</tr>
+<tr>
+<td><code>MAX_UNICODE_CHARS</code></td>
+<td>Maximum Unicode character entries</td>
+</tr>
+</tbody>
+</table>
+<p>The size commands <code>$SMALL</code>, <code>$LARGE</code>, and <code>$HUGE</code> have also been withdrawn.</p>
+<h2 id="sec-D-5">§D.5 Trace Options (<code>$!</code>)<a class="heading-anchor" href="#sec-D-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Trace options control diagnostic output during compilation. Set them with the
+<code>$!</code> prefix and an optional numeric level (defaulting to 1). Higher levels
+produce more verbose output. These options are primarily useful for compiler
+development and debugging.</p>
+<pre><code>inform6 $!OPTION game.inf
+inform6 $!OPTION=2 game.inf
+</code></pre>
+<p>Use <code>$!</code> with no argument to display the full list of available trace options.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Level 1</th>
+<th>Level 2</th>
+<th>Level 3+</th>
+<th>Equivalent Switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ACTIONS</code></td>
+<td>Show all actions</td>
+<td>Also list actions as they are defined</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>ASM</code></td>
+<td>Trace assembly</td>
+<td>Also show hex dumps</td>
+<td>Level 3: branch optimization info; Level 4: more verbose branch info</td>
+<td><code>-a</code></td>
+</tr>
+<tr>
+<td><code>BPATCH</code></td>
+<td>Show backpatch results</td>
+<td>Also show markers added</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>DICT</code></td>
+<td>Display the dictionary table</td>
+<td>Also show byte encoding of entries</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>EXPR</code></td>
+<td>Show expression trees</td>
+<td>More verbose</td>
+<td>Level 3: even more verbose</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>FILES</code></td>
+<td>Show files opened</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>FINDABBREVS</code></td>
+<td>Show abbreviation optimization decisions</td>
+<td>Also show three-letter-block decisions</td>
+<td>-</td>
+<td>Only meaningful with <code>-u</code></td>
+</tr>
+<tr>
+<td><code>FREQ</code></td>
+<td>Show abbreviation efficiency</td>
+<td>-</td>
+<td>-</td>
+<td><code>-f</code> (only meaningful with <code>-e</code>)</td>
+</tr>
+<tr>
+<td><code>MAP</code></td>
+<td>Print memory map of the virtual machine</td>
+<td>Also show percentage of VM per segment</td>
+<td>Level 3: also show byte counts per segment</td>
+<td><code>-z</code></td>
+</tr>
+<tr>
+<td><code>MEM</code></td>
+<td>Show internal memory allocations</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>OBJECTS</code></td>
+<td>Display the object table</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>PROPS</code></td>
+<td>Show attributes and properties defined</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>RUNTIME</code></td>
+<td>Show game function calls at runtime</td>
+<td>Also show library calls (Z-machine only)</td>
+<td>Level 3: also show veneer calls (Z-machine only)</td>
+<td><code>-g</code></td>
+</tr>
+<tr>
+<td><code>STATS</code></td>
+<td>Give compilation statistics</td>
+<td>-</td>
+<td>-</td>
+<td><code>-s</code></td>
+</tr>
+<tr>
+<td><code>SYMBOLS</code></td>
+<td>Display the symbol table</td>
+<td>Also show compiler-defined symbols</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>SYMDEF</code></td>
+<td>Show when symbols are noticed and defined</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>TOKENS</code></td>
+<td>Show token lexing</td>
+<td>Also show token types</td>
+<td>Level 3: also show lexical context</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>VERBS</code></td>
+<td>Display the verb grammar table</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-d--accepted-synonyms">Accepted Synonyms<a class="heading-anchor" href="#appendix-d--accepted-synonyms" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Several trace options accept alternative spellings:</p>
+<table>
+<thead>
+<tr>
+<th>Canonical Name</th>
+<th>Accepted Synonyms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ASM</code></td>
+<td><code>ASSEMBLY</code></td>
+</tr>
+<tr>
+<td><code>ACTIONS</code></td>
+<td><code>ACTION</code></td>
+</tr>
+<tr>
+<td><code>BPATCH</code></td>
+<td><code>BACKPATCH</code></td>
+</tr>
+<tr>
+<td><code>DICT</code></td>
+<td><code>DICTIONARY</code></td>
+</tr>
+<tr>
+<td><code>EXPR</code></td>
+<td><code>EXPRESSION</code>, <code>EXPRESSIONS</code></td>
+</tr>
+<tr>
+<td><code>FILES</code></td>
+<td><code>FILE</code></td>
+</tr>
+<tr>
+<td><code>FINDABBREVS</code></td>
+<td><code>FINDABBREV</code></td>
+</tr>
+<tr>
+<td><code>FREQ</code></td>
+<td><code>FREQUENCY</code>, <code>FREQUENCIES</code></td>
+</tr>
+<tr>
+<td><code>MEM</code></td>
+<td><code>MEMORY</code></td>
+</tr>
+<tr>
+<td><code>OBJECTS</code></td>
+<td><code>OBJECT</code>, <code>OBJS</code>, <code>OBJ</code></td>
+</tr>
+<tr>
+<td><code>PROPS</code></td>
+<td><code>PROP</code>, <code>PROPERTY</code>, <code>PROPERTIES</code></td>
+</tr>
+<tr>
+<td><code>STATS</code></td>
+<td><code>STATISTICS</code>, <code>STAT</code></td>
+</tr>
+<tr>
+<td><code>SYMBOLS</code></td>
+<td><code>SYMBOL</code></td>
+</tr>
+<tr>
+<td><code>SYMDEF</code></td>
+<td><code>SYMBOLDEF</code></td>
+</tr>
+<tr>
+<td><code>TOKENS</code></td>
+<td><code>TOKEN</code></td>
+</tr>
+<tr>
+<td><code>VERBS</code></td>
+<td><code>VERB</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-D-6">§D.6 Predefined Symbol Definition (<code>$#</code>)<a class="heading-anchor" href="#sec-D-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>$#</code> prefix defines a compile-time symbol, equivalent to writing a
+<code>Constant</code> directive in source code. This is useful for setting conditional
+compilation flags from the command line:</p>
+<pre><code>inform6 $#DEBUG=1 $#MY_FLAG=42 game.inf
+</code></pre>
+<p>This is equivalent to having the following at the top of <code>game.inf</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> DEBUG = <span class="tok-num">1</span>;
+<span class="tok-directive">Constant</span> MY_FLAG = <span class="tok-num">42</span>;
+</code></pre>
+<p>The symbol name must be a valid Inform identifier (alphanumeric characters and
+underscores, not starting with a digit). If no <code>=value</code> is provided, the symbol
+is defined with the value 0.</p>
+<h2 id="sec-D-7">§D.7 Value Limits and Normalization<a class="heading-anchor" href="#sec-D-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler enforces constraints on setting values. Understanding these rules
+helps avoid unexpected behavior.</p>
+<h3 id="appendix-d--numeric-parsing">Numeric Parsing<a class="heading-anchor" href="#appendix-d--numeric-parsing" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler parses all numeric setting values as decimal integers. Values with
+more than 9 digits are clamped to ±999999999 with an overflow warning.
+Whitespace before and after the number is permitted.</p>
+<h3 id="appendix-d--limit-types">Limit Types<a class="heading-anchor" href="#appendix-d--limit-types" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler uses several limit categories:</p>
+<table>
+<thead>
+<tr>
+<th>Limit Type</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any non-negative</td>
+<td>Value must be ≥ 0; no upper bound</td>
+</tr>
+<tr>
+<td>0 to N</td>
+<td>Value is clamped to the range [0, N]</td>
+</tr>
+<tr>
+<td>0 to N (Z-code only)</td>
+<td>In Z-code, clamped to [0, N]; in Glulx, unlimited</td>
+</tr>
+<tr>
+<td>Multiple of 256</td>
+<td>Value is rounded up to the next multiple of 256</td>
+</tr>
+<tr>
+<td>String</td>
+<td>Value is a string, not a number</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-d--platform-specific-defaults">Platform-Specific Defaults<a class="heading-anchor" href="#appendix-d--platform-specific-defaults" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Many settings have different defaults for Z-machine and Glulx targets. When a
+user explicitly sets a setting, the compiler stores the value for both
+platforms, except for <code>MAX_DYNAMIC_STRINGS</code>, which applies the Z-code limit only
+to the Z-code value while leaving the Glulx value unlimited.</p>
+<h3 id="appendix-d--precedence">Precedence<a class="heading-anchor" href="#appendix-d--precedence" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>If a setting is specified at multiple precedence levels, only the
+highest-precedence value takes effect:</p>
+<ol>
+<li><strong>Default</strong> (precedence 0) - The compiled-in value.</li>
+<li><strong>Header comment</strong> (precedence 1) - A <code>!% $SETTING=value</code> line in source.</li>
+<li><strong>Command line</strong> (precedence 2) - A <code>$SETTING=value</code> argument on the command
+line.</li>
+</ol>
+<p>A command-line setting always overrides a header comment setting for the same
+option.</p>
+<h2 id="sec-D-8">§D.8 Quick Reference by Category<a class="heading-anchor" href="#sec-D-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="appendix-d--dictionary-and-vocabulary">Dictionary and Vocabulary<a class="heading-anchor" href="#appendix-d--dictionary-and-vocabulary" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DICT_CHAR_SIZE</code></td>
+<td>Byte size of dictionary characters (1 or 4)</td>
+</tr>
+<tr>
+<td><code>DICT_IMPLICIT_SINGULAR</code></td>
+<td>Auto-apply singular flag to noun words</td>
+</tr>
+<tr>
+<td><code>DICT_TRUNCATE_FLAG</code></td>
+<td>Use bit 6 for truncation instead of verb marking</td>
+</tr>
+<tr>
+<td><code>DICT_WORD_SIZE</code></td>
+<td>Characters per dictionary word (Glulx; fixed at 6 in Z-code)</td>
+</tr>
+<tr>
+<td><code>LONG_DICT_FLAG_BUG</code></td>
+<td>Retain/fix plural flag bug on long words</td>
+</tr>
+<tr>
+<td><code>MAX_ABBREVS</code></td>
+<td>Maximum abbreviation count</td>
+</tr>
+<tr>
+<td><code>ZCODE_LESS_DICT_DATA</code></td>
+<td>Reduce per-word data bytes from 3 to 2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-d--grammar">Grammar<a class="heading-anchor" href="#appendix-d--grammar" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GRAMMAR_META_FLAG</code></td>
+<td>Use action values for meta indication</td>
+</tr>
+<tr>
+<td><code>GRAMMAR_VERSION</code></td>
+<td>Grammar table format (1, 2, or 3)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-d--objects-and-properties">Objects and Properties<a class="heading-anchor" href="#appendix-d--objects-and-properties" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GLULX_OBJECT_EXT_BYTES</code></td>
+<td>Extra bytes per object record</td>
+</tr>
+<tr>
+<td><code>INDIV_PROP_START</code></td>
+<td>Common/individual property boundary</td>
+</tr>
+<tr>
+<td><code>NUM_ATTR_BYTES</code></td>
+<td>Attribute flag storage size</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-d--strings-and-text">Strings and Text<a class="heading-anchor" href="#appendix-d--strings-and-text" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_DYNAMIC_STRINGS</code></td>
+<td>Maximum dynamic string variables</td>
+</tr>
+<tr>
+<td><code>ZCODE_MAX_INLINE_STRING</code></td>
+<td>Maximum inlineable string length</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-d--z-code-header">Z-Code Header<a class="heading-anchor" href="#appendix-d--z-code-header" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZCODE_COMPACT_GLOBALS</code></td>
+<td>Reuse unused global variable space</td>
+</tr>
+<tr>
+<td><code>ZCODE_FILE_END_PADDING</code></td>
+<td>Pad output to 512-byte boundary</td>
+</tr>
+<tr>
+<td><code>ZCODE_HEADER_EXT_WORDS</code></td>
+<td>Header extension table size</td>
+</tr>
+<tr>
+<td><code>ZCODE_HEADER_FLAGS_3</code></td>
+<td>Flags 3 header extension value</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-d--glulx-runtime">Glulx Runtime<a class="heading-anchor" href="#appendix-d--glulx-runtime" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_STACK_SIZE</code></td>
+<td>Interpreter stack size</td>
+</tr>
+<tr>
+<td><code>MEMORY_MAP_EXTENSION</code></td>
+<td>Post-file memory mapping</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-d--code-generation">Code Generation<a class="heading-anchor" href="#appendix-d--code-generation" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OMIT_SYMBOL_TABLE</code></td>
+<td>Strip debug symbol names</td>
+</tr>
+<tr>
+<td><code>OMIT_UNUSED_ROUTINES</code></td>
+<td>Remove unreachable routines</td>
+</tr>
+<tr>
+<td><code>STRIP_UNREACHABLE_LABELS</code></td>
+<td>Remove labels in dead code</td>
+</tr>
+<tr>
+<td><code>WARN_UNUSED_ROUTINES</code></td>
+<td>Warn about unused routines</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-d--compiler-behavior">Compiler Behavior<a class="heading-anchor" href="#appendix-d--compiler-behavior" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HASH_TAB_SIZE</code></td>
+<td>Symbol hash table size</td>
+</tr>
+<tr>
+<td><code>SERIAL</code></td>
+<td>Output file serial number</td>
+</tr>
+<tr>
+<td><code>TRANSCRIPT_FORMAT</code></td>
+<td>Compilation transcript format</td>
+</tr>
+</tbody>
+</table>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="appendix-c.html"><span class="pn-dir">Previous</span><span class="pn-title">Appendix C: Library Messages Reference</span></a><a class="pn pn-next" href="appendix-e.html"><span class="pn-dir">Next</span><span class="pn-title">Appendix E: Compiler Switches Reference</span></a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch02">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Types and Values - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html" class="active" aria-current="page">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-2">Chapter 2: Types and Values</h1>
+<p>This chapter describes the value model: how data is represented, interpreted,
+and manipulated at runtime. The language is <strong>untyped</strong>: every value is a
+machine word, and the interpretation of that word depends entirely on context.
+Understanding this model is essential for writing correct programs and avoiding
+subtle errors that arise from treating a value as the wrong type.</p>
+<h2 id="sec-2-1">2.1 The Untyped Nature of the Language<a class="heading-anchor" href="#sec-2-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The language has no static type system. Every variable, property value, array
+element, routine argument, and return value occupies exactly one <strong>machine
+word</strong>, and the compiler imposes no type discipline on how that word is used. A
+variable that holds an object number can be passed to an arithmetic operator; a
+dictionary address can be compared to an integer; a routine address can be
+stored in a property alongside a string address. The compiler will not complain
+about any of these operations.</p>
+<p>This design reflects the underlying virtual machines. Both the Z-machine and
+Glulx are stack-based architectures whose instructions operate on untyped words.
+The compiler translates source code into sequences of these instructions and
+does not insert runtime type checks unless the programmer explicitly requests
+them (for example, by calling <code>metaclass()</code>).</p>
+<p>The consequence is that <strong>the programmer bears full responsibility for correctly
+interpreting values</strong>. A value of <code>0</code> might mean the integer zero, the boolean
+<code>false</code>, the object <code>nothing</code>, or a null pointer, depending on context. The
+language provides tools for runtime type inspection (<a href="#sec-2-12" class="xref">§2.12</a>) but no compile-time
+safety net.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> x;
+
+[ Main;
+    x = <span class="tok-num">42</span>;          <span class="tok-comment">! x holds an integer</span>
+    x = <span class="tok-str">"hello"</span>;     <span class="tok-comment">! now x holds a string address</span>
+    x = Lamp;        <span class="tok-comment">! now x holds an object number</span>
+    <span class="tok-keyword">print</span> x + <span class="tok-num">1</span>;     <span class="tok-comment">! perfectly legal: adds 1 to the object number</span>
+];
+</code></pre>
+<p>The above program compiles without warnings. Whether <code>x + 1</code> produces a
+meaningful result depends entirely on what the programmer intends.</p>
+<h2 id="sec-2-2">2.2 Word Size by Target<a class="heading-anchor" href="#sec-2-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The size of a machine word - and therefore the range of representable values -
+depends on the target virtual machine.</p>
+<h3 id="sec-2-2-1">2.2.1 Z-Machine (16-Bit Words)<a class="heading-anchor" href="#sec-2-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Z-machine]</strong> On the Z-machine, each word is 16 bits (2 bytes). The compiler
+predefines the constant <code>WORDSIZE</code> as 2, and the largest positive signed value
+that fits in a word is <code>$7FFF</code>.</p>
+</blockquote>
+<ul>
+<li><strong>Signed range:</strong> -32768 to 32767 (-2<sup>15</sup> to 2<sup>15</sup>-1)</li>
+<li><strong>Unsigned range:</strong> 0 to 65535 (0 to 2<sup>16</sup>-1)</li>
+</ul>
+<p>All values - integers, object numbers, addresses, dictionary references - must
+fit within this 16-bit range.</p>
+<h3 id="sec-2-2-2">2.2.2 Glulx (32-Bit Words)<a class="heading-anchor" href="#sec-2-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Glulx]</strong> On Glulx, each word is 32 bits (4 bytes). The compiler predefines
+the constant <code>WORDSIZE</code> as 4, and the largest positive signed value that fits
+in a word is <code>$7FFFFFFF</code>.</p>
+</blockquote>
+<ul>
+<li><strong>Signed range:</strong> -2147483648 to 2147483647 (-2<sup>31</sup> to
+2<sup>31</sup>-1)</li>
+<li><strong>Unsigned range:</strong> 0 to 4294967295 (0 to 2<sup>32</sup>-1)</li>
+</ul>
+<p>The larger word size permits more objects, longer strings, bigger arrays, and a
+far greater address space.</p>
+<h3 id="sec-2-2-3">2.2.3 Conditional Compilation for Word Size<a class="heading-anchor" href="#sec-2-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Portable code that depends on a numeric range must account for the target's
+numeric range. The compiler predefines <code>TARGET_ZCODE</code> or <code>TARGET_GLULX</code> (but not
+both) and provides <code>WORDSIZE</code> as a compile-time constant:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> LIMIT = WORDSIZE * <span class="tok-num">8</span>;   <span class="tok-comment">! 16 or 32</span>
+
+[ ShowRange;
+    <span class="tok-meta">#Ifdef</span> TARGET_ZCODE;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Z-machine: 16-bit words<span class="tok-esc">^</span>"</span>;
+    <span class="tok-meta">#Ifnot</span>;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Glulx: 32-bit words<span class="tok-esc">^</span>"</span>;
+    <span class="tok-meta">#Endif</span>;
+];
+</code></pre>
+<h2 id="sec-2-3">2.3 Integers and Arithmetic<a class="heading-anchor" href="#sec-2-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-2-3-1">2.3.1 Signed Integer Representation<a class="heading-anchor" href="#sec-2-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Integers use <strong>two's complement</strong> representation, the standard encoding for
+signed integers on both virtual machines. In two's complement, the most
+significant bit serves as the sign bit: 0 for non-negative values, 1 for
+negative values.</p>
+<p>For 16-bit words (Z-machine):</p>
+<table>
+<thead>
+<tr>
+<th>Binary</th>
+<th>Signed value</th>
+<th>Unsigned value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$0000</code></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>$0001</code></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>$7FFF</code></td>
+<td>32767</td>
+<td>32767</td>
+</tr>
+<tr>
+<td><code>$8000</code></td>
+<td>-32768</td>
+<td>32768</td>
+</tr>
+<tr>
+<td><code>$FFFF</code></td>
+<td>-1</td>
+<td>65535</td>
+</tr>
+</tbody>
+</table>
+<p>For 32-bit words (Glulx), the same principle applies with a 32-bit range.</p>
+<h3 id="sec-2-3-2">2.3.2 Arithmetic Operators<a class="heading-anchor" href="#sec-2-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The standard arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>) operate on signed
+integers. The compiler emits the corresponding VM instructions, which perform
+two's complement arithmetic:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ArithmeticDemo x;
+    x = <span class="tok-num">10</span> + <span class="tok-num">3</span>;    <span class="tok-comment">! x == 13</span>
+    x = <span class="tok-num">10</span> - <span class="tok-num">15</span>;   <span class="tok-comment">! x == -5</span>
+    x = <span class="tok-num">7</span> * <span class="tok-num">6</span>;     <span class="tok-comment">! x == 42</span>
+    x = <span class="tok-num">17</span> / <span class="tok-num">5</span>;    <span class="tok-comment">! x == 3  (truncated toward zero)</span>
+    x = <span class="tok-num">17</span> % <span class="tok-num">5</span>;    <span class="tok-comment">! x == 2  (remainder)</span>
+    x = -<span class="tok-num">17</span> / <span class="tok-num">5</span>;   <span class="tok-comment">! x == -3 (truncated toward zero)</span>
+    x = -<span class="tok-num">17</span> % <span class="tok-num">5</span>;   <span class="tok-comment">! x == -2 (sign follows dividend)</span>
+];
+</code></pre>
+<h3 id="sec-2-3-3">2.3.3 Division and Remainder Semantics<a class="heading-anchor" href="#sec-2-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Integer division truncates toward zero, and the remainder operator preserves the
+sign of the dividend. These semantics are defined by the Z-machine specification
+and by the Glulx <code>div</code> and <code>mod</code> opcodes:</p>
+<ul>
+<li><code>17 / 5</code> evaluates to <code>3</code> (not <code>4</code>).</li>
+<li><code>-17 / 5</code> evaluates to <code>-3</code> (not <code>-4</code>).</li>
+<li><code>17 % 5</code> evaluates to <code>2</code>.</li>
+<li><code>-17 % 5</code> evaluates to <code>-2</code>.</li>
+</ul>
+<p>Division by zero causes a runtime error on both platforms. The Z-machine halts
+execution; Glulx behavior depends on the interpreter but typically produces an
+error.</p>
+<h3 id="sec-2-3-4">2.3.4 Overflow Behavior<a class="heading-anchor" href="#sec-2-3-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Arithmetic overflow wraps silently according to two's complement rules. No
+exception or error is raised:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Z-machine example (16-bit):</span>
+<span class="tok-comment">! 32767 + 1 wraps to -32768</span>
+[ OverflowDemo x;
+    x = <span class="tok-num">32767</span>;
+    x = x + <span class="tok-num">1</span>;
+    <span class="tok-keyword">print</span> x, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! prints -32768 on Z-machine</span>
+];
+</code></pre>
+<p>On Glulx, the same principle applies with the 32-bit range: <code>2147483647 + 1</code>
+wraps to <code>-2147483648</code>. Code that operates near the boundaries of the signed
+range must account for this.</p>
+<h3 id="sec-2-3-5">2.3.5 Bitwise Operations<a class="heading-anchor" href="#sec-2-3-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The language provides bitwise operators that treat values as unsigned bit
+patterns:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>Bitwise AND</td>
+</tr>
+<tr>
+<td>`</td>
+<td>`</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Bitwise NOT (unary)</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6">[ BitwiseDemo x;
+    x = <span class="tok-num">$FF00</span> &amp; <span class="tok-num">$0F0F</span>;   <span class="tok-comment">! x == $0F00</span>
+    x = <span class="tok-num">$FF00</span> | <span class="tok-num">$00FF</span>;   <span class="tok-comment">! x == $FFFF</span>
+    x = ~<span class="tok-num">$00FF</span>;           <span class="tok-comment">! x == $FF00 on Z-machine</span>
+];
+</code></pre>
+<p>Bitwise operations are commonly used to pack and unpack flags, manipulate
+dictionary word flags, and perform low-level address calculations.</p>
+<h2 id="sec-2-4">2.4 Boolean Values<a class="heading-anchor" href="#sec-2-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The language lacks a dedicated boolean type. Boolean logic uses integer
+conventions:</p>
+<ul>
+<li><strong><code>true</code></strong> is predefined as the constant <code>1</code>.</li>
+<li><strong><code>false</code></strong> is predefined as the constant <code>0</code>.</li>
+<li><strong><code>nothing</code></strong> is predefined as <code>0</code> (see <a href="#sec-2-5" class="xref">§2.5</a>).</li>
+</ul>
+<p>In conditional contexts (<code>if</code>, <code>while</code>, <code>do</code>-<code>until</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>~~</code>), any
+<strong>nonzero</strong> value is treated as true and <strong>zero</strong> is treated as false:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ TruthDemo x;
+    x = <span class="tok-num">42</span>;
+    <span class="tok-keyword">if</span> (x) <span class="tok-keyword">print</span> <span class="tok-str">"truthy<span class="tok-esc">^</span>"</span>;         <span class="tok-comment">! prints: 42 is nonzero</span>
+
+    x = <span class="tok-num">0</span>;
+    <span class="tok-keyword">if</span> (~~x) <span class="tok-keyword">print</span> <span class="tok-str">"falsy<span class="tok-esc">^</span>"</span>;        <span class="tok-comment">! prints: 0 is false</span>
+
+    <span class="tok-keyword">if</span> (<span class="tok-literal">nothing</span>) <span class="tok-keyword">print</span> <span class="tok-str">"never<span class="tok-esc">^</span>"</span>;    <span class="tok-comment">! nothing is 0, so this is skipped</span>
+];
+</code></pre>
+<p>Conditional operators and comparison operators produce <code>1</code> for true and <code>0</code> for
+false:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ CompareDemo x;
+    x = (<span class="tok-num">3</span> &gt; <span class="tok-num">2</span>);   <span class="tok-comment">! x == 1 (true)</span>
+    x = (<span class="tok-num">3</span> &lt; <span class="tok-num">2</span>);   <span class="tok-comment">! x == 0 (false)</span>
+];
+</code></pre>
+<p>Because any nonzero value is truthy, object references, routine addresses,
+string addresses, and dictionary words all test as true in boolean contexts.
+Only the value <code>0</code> - which serves simultaneously as <code>false</code>, <code>nothing</code>, and the
+null pointer - tests as false.</p>
+<h2 id="sec-2-5">2.5 Object References<a class="heading-anchor" href="#sec-2-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Object numbers identify objects</strong>: small positive integers assigned
+sequentially by the compiler, starting from 1. The special value <code>0</code>,
+represented by the constant <code>nothing</code>, means &quot;no object.&quot;</p>
+<h3 id="sec-2-5-1">2.5.1 Object Numbering<a class="heading-anchor" href="#sec-2-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler assigns object numbers in the order that <code>Object</code> and <code>Class</code>
+declarations appear in the source. Classes and objects share a single numbering
+space - both <code>Class</code> and <code>Object</code> definitions draw from the same running
+counter, so the numbering reflects declaration order. The first four object
+numbers are reserved by the compiler for the built-in metaclass objects <code>Class</code>,
+<code>Object</code>, <code>Routine</code>, and <code>String</code>.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> In Z-machine version 3, the maximum number of objects is 255,
+a hard limit of the Z-machine specification. In versions 4 and later, the
+object tree uses 16-bit object references, so the architectural limit
+is 65535.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> Glulx imposes no hard architectural limit on the number of
+objects. The practical limit is determined by available memory.</p>
+</blockquote>
+<h3 id="sec-2-5-2">2.5.2 The <code>nothing</code> Constant<a class="heading-anchor" href="#sec-2-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The constant <code>nothing</code> has the value <code>0</code> and type <code>OBJECT_T</code> in the compiler's
+symbol table. It is used wherever an object reference is expected, but no object
+is appropriate:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ FindContainer obj;
+    obj = parent(player);
+    <span class="tok-keyword">if</span> (obj == <span class="tok-literal">nothing</span>)
+        <span class="tok-keyword">print</span> <span class="tok-str">"The player has no parent.<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>Properties that hold object references conventionally use <code>nothing</code> (or <code>0</code>) to
+indicate &quot;no object.&quot; The tree-manipulation system's <code>parent()</code>, <code>child()</code>, and
+<code>sibling()</code> functions return <code>nothing</code> when the requested relation does not
+exist.</p>
+<h3 id="sec-2-5-3">2.5.3 Objects as Values<a class="heading-anchor" href="#sec-2-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Since object numbers are ordinary integers, they work with all the usual integer
+operations. This means you can store them in variables, place them in arrays,
+pass them to routines, return them from routines, or compare them with <code>==</code>,
+<code>~=</code>, <code>&gt;</code>, and <code>&lt;</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ HigherNumbered a b;
+    <span class="tok-keyword">if</span> (a &gt; b) <span class="tok-keyword">return</span> a;
+    <span class="tok-keyword">return</span> b;
+];
+</code></pre>
+<p>However, the numeric ordering of objects has no semantic significance and should
+not be relied upon for game logic. Use the object tree (<code>in</code>, <code>notin</code>, <code>parent</code>,
+<code>child</code>, <code>sibling</code>) and property tests (<code>provides</code>, <code>has</code>, <code>hasnt</code>) for
+meaningful queries.</p>
+<h3 id="sec-2-5-4">2.5.4 Type-Checking with <code>metaclass()</code><a class="heading-anchor" href="#sec-2-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Because an object number is just an integer, the programmer may need to verify
+at runtime that a value actually refers to an object. The <code>metaclass()</code> function
+(<a href="#sec-2-12" class="xref">§2.12</a>) returns <code>Object</code> for valid object references and <code>Class</code> for class
+objects:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ SafePrint val;
+    <span class="tok-keyword">switch</span> (metaclass(val)) {
+        <span class="tok-directive">Object</span>: <span class="tok-keyword">print</span> (name) val;
+        <span class="tok-directive">Class</span>:  <span class="tok-keyword">print</span> (name) val, <span class="tok-str">" [class]"</span>;
+        default: <span class="tok-keyword">print</span> <span class="tok-str">"(not an object)"</span>;
+    }
+];
+</code></pre>
+<h2 id="sec-2-6">2.6 Addresses and Pointers<a class="heading-anchor" href="#sec-2-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Values frequently represent memory addresses. The language provides two forms of
+array access based on the kind of address:</p>
+<h3 id="sec-2-6-1">2.6.1 Byte Addresses<a class="heading-anchor" href="#sec-2-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-&gt;</code> operator accesses individual bytes in memory. When applied to an array
+or address value, <code>a-&gt;n</code> reads the byte at address <code>a + n</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> data -&gt; <span class="tok-num">5</span>;   <span class="tok-comment">! a byte array of 5 elements</span>
+
+[ ByteDemo;
+    data-&gt;<span class="tok-num">0</span> = <span class="tok-num">65</span>;
+    data-&gt;<span class="tok-num">1</span> = <span class="tok-num">66</span>;
+    <span class="tok-keyword">print</span> (char) data-&gt;<span class="tok-num">0</span>, (char) data-&gt;<span class="tok-num">1</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! prints AB</span>
+];
+</code></pre>
+<p>Byte addresses are simple offsets into the story file's memory. They are not
+scaled by word size.</p>
+<h3 id="sec-2-6-2">2.6.2 Word Addresses<a class="heading-anchor" href="#sec-2-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>--&gt;</code> operator accesses word-sized values. <code>a--&gt;n</code> reads the word at byte
+address <code>a + n * WORDSIZE</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Array</span> table --&gt; <span class="tok-num">4</span>;   <span class="tok-comment">! a word array of 4 elements</span>
+
+[ WordDemo;
+    table--&gt;<span class="tok-num">0</span> = <span class="tok-num">100</span>;
+    table--&gt;<span class="tok-num">1</span> = <span class="tok-num">200</span>;
+    <span class="tok-keyword">print</span> table--&gt;<span class="tok-num">0</span>, <span class="tok-str">" "</span>, table--&gt;<span class="tok-num">1</span>, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! prints 100 200</span>
+];
+</code></pre>
+<p>On the Z-machine, each word is 2 bytes, so <code>a--&gt;n</code> accesses address <code>a + 2*n</code>.
+On Glulx, each word is 4 bytes, so <code>a--&gt;n</code> accesses address <code>a + 4*n</code>.</p>
+<h3 id="sec-2-6-3">2.6.3 Packed Addresses (Z-Machine)<a class="heading-anchor" href="#sec-2-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Z-machine]</strong> Certain values in the Z-machine are stored as <strong>packed
+addresses</strong> rather than byte addresses. A packed address is divided by a
+<strong>scale factor</strong> to fit into a 16-bit word:</p>
+<table>
+<thead>
+<tr>
+<th>Z-machine version</th>
+<th>Scale factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Versions 4-7</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Version 8</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>Routine addresses and string addresses in the Z-machine are always packed. The
+interpreter multiplies the packed address by the scale factor to recover the
+true byte address before accessing memory. In versions 6 and 7, the
+packed-address space is further extended by routine and string base offsets
+stored in the header, so that routines and strings can each reach an
+additional 256 KB beyond the packed-address-only range.</p>
+<p>Packed addresses allow the Z-machine to reference memory locations beyond the
+64 KB that a raw 16-bit value can address. With a scale factor of 8 (version
+8), the addressable range extends to 512 KB.</p>
+</blockquote>
+<p>The programmer does not normally need to perform packed-address arithmetic
+manually. The compiler emits the correct instructions, and the interpreter
+handles unpacking. However, awareness of packed addresses is important when
+working with low-level operations or debugging.</p>
+<h3 id="sec-2-6-4">2.6.4 Direct Addresses (Glulx)<a class="heading-anchor" href="#sec-2-6-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Glulx]</strong> Glulx uses direct 32-bit addresses throughout. There is no address
+packing; routine addresses and string addresses are stored as their actual
+byte offsets within the story file. The compiler sets the internal
+<code>scale_factor</code> to 0 (unused).</p>
+</blockquote>
+<p>This simplification means that all addresses in Glulx are uniformly comparable
+and arithmetic on them is straightforward.</p>
+<h2 id="sec-2-7">2.7 Routine References<a class="heading-anchor" href="#sec-2-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A routine (function) can be treated as a first-class value: its address can be
+stored in a variable, placed in a property, passed as an argument, and invoked
+at runtime.</p>
+<h3 id="sec-2-7-1">2.7.1 Routines as Values<a class="heading-anchor" href="#sec-2-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When a routine name appears in an expression context where it is not being
+called directly, the compiler emits its address as a constant value:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Greet;
+    <span class="tok-keyword">print</span> <span class="tok-str">"Hello!<span class="tok-esc">^</span>"</span>;
+];
+
+[ Main fn;
+    fn = Greet;           <span class="tok-comment">! fn now holds the address of Greet</span>
+    <span class="tok-keyword">print</span> fn, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;        <span class="tok-comment">! prints the numeric address</span>
+];
+</code></pre>
+<blockquote>
+<p><strong>[Z-machine]</strong> Routine addresses are stored as packed addresses. The scale
+factor depends on the Z-machine version (see <a href="#sec-2-6-3" class="xref">§2.6.3</a>).</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> Routine addresses are stored as direct byte addresses.</p>
+</blockquote>
+<h3 id="sec-2-7-2">2.7.2 Calling Routine Values with <code>indirect()</code><a class="heading-anchor" href="#sec-2-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>indirect()</code> system function calls a routine through its address. It accepts
+the routine address as its first argument, followed by the arguments to pass to
+the routine:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Add a b;
+    <span class="tok-keyword">return</span> a + b;
+];
+
+[ Main fn result;
+    fn = Add;
+    result = indirect(fn, <span class="tok-num">10</span>, <span class="tok-num">20</span>);
+    <span class="tok-keyword">print</span> result, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;                <span class="tok-comment">! prints 30</span>
+];
+</code></pre>
+<blockquote>
+<p><strong>[Z-machine]</strong> <code>indirect()</code> accepts the routine address plus up to six
+additional arguments.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> There is no fixed limit on the number of arguments passed through
+<code>indirect()</code>.</p>
+</blockquote>
+<p>The <code>indirect()</code> function is a compiler-built-in system function. It generates
+the appropriate call instruction for the target VM.</p>
+<h3 id="sec-2-7-3">2.7.3 Routines in Properties<a class="heading-anchor" href="#sec-2-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Object properties commonly hold routine values to implement behavior that varies
+per object. When the library evaluates a property and discovers that it contains
+a routine address (determined via <code>metaclass()</code>), it calls the routine rather
+than using the value directly:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span>
+    <span class="tok-keyword">with</span> description [;
+             <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> on) <span class="tok-str">"The lamp glows brightly."</span>;
+             <span class="tok-str">"The lamp is dark."</span>;
+         ],
+    <span class="tok-keyword">has</span>  switchable;
+</code></pre>
+<p>Here, <code>description</code> holds an <strong>embedded routine</strong> - an anonymous routine whose
+address the compiler generates and stores in the property. The library calls
+this routine when printing the lamp's description.</p>
+<p>Alternatively, a named routine can be stored explicitly:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ LampDesc;
+    <span class="tok-keyword">if</span> (lamp <span class="tok-keyword">has</span> on) <span class="tok-str">"The lamp glows brightly."</span>;
+    <span class="tok-str">"The lamp is dark."</span>;
+];
+
+<span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span>
+    <span class="tok-keyword">with</span> description LampDesc,
+    <span class="tok-keyword">has</span>  switchable;
+</code></pre>
+<h3 id="sec-2-7-4">2.7.4 Distinguishing Routines from Other Values<a class="heading-anchor" href="#sec-2-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A value known to be either a routine or another type can be tested with
+<code>metaclass()</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ RunOrPrint val;
+    <span class="tok-keyword">if</span> (metaclass(val) == Routine)
+        indirect(val);
+    <span class="tok-keyword">else</span>
+        <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) val;
+];
+</code></pre>
+<p>The <code>Z__Region()</code> veneer routine, which underlies <code>metaclass()</code>, distinguishes
+routine addresses from other values by checking whether the address falls within
+the code segment of the story file (see <a href="#sec-2-12" class="xref">§2.12</a>).</p>
+<h2 id="sec-2-8">2.8 String References<a class="heading-anchor" href="#sec-2-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Strings are compiled into a dedicated region of the story file, and references
+to strings are stored as addresses.</p>
+<h3 id="sec-2-8-1">2.8.1 Strings as Values<a class="heading-anchor" href="#sec-2-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A double-quoted string in an expression context evaluates to its address:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Global</span> greeting = <span class="tok-str">"Hello, world!"</span>;
+
+[ Main;
+    <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) greeting, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;   <span class="tok-comment">! prints Hello, world!</span>
+];
+</code></pre>
+<blockquote>
+<p><strong>[Z-machine]</strong> String addresses are packed addresses, subject to the same
+scale factor as routine addresses (see <a href="#sec-2-6-3" class="xref">§2.6.3</a>).</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> String addresses are direct byte addresses.</p>
+</blockquote>
+<h3 id="sec-2-8-2">2.8.2 Printing String Values<a class="heading-anchor" href="#sec-2-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A string address can be printed with the <code>(string)</code> print rule:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ PrintMessage msg;
+    <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) msg, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>Using <code>print</code> without <code>(string)</code> on a string address prints its numeric value,
+not the text it represents.</p>
+<h3 id="sec-2-8-3">2.8.3 Strings vs. Routines<a class="heading-anchor" href="#sec-2-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Both string addresses and routine addresses are stored in properties and
+variables as simple word values. The <code>metaclass()</code> function distinguishes them:
+it returns <code>String</code> for string addresses and <code>Routine</code> for routine addresses.
+The library uses this mechanism extensively to handle properties that may
+contain either strings or routines:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ PrintOrRun obj prop flag;
+    <span class="tok-keyword">if</span> (metaclass(obj.prop) == Routine)
+        <span class="tok-keyword">return</span> RunRoutines(obj, prop);
+    <span class="tok-keyword">if</span> (metaclass(obj.prop) == String) {
+        <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) obj.prop;
+        <span class="tok-keyword">if</span> (flag) <span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+        <span class="tok-keyword">rtrue</span>;
+    }
+];
+</code></pre>
+<h2 id="sec-2-9">2.9 Dictionary Word Values<a class="heading-anchor" href="#sec-2-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When the source code contains a single-quoted word literal such as <code>'take'</code> or
+<code>'lamp'</code>, the compiler looks up (or creates) an entry in the story file's
+<strong>dictionary</strong> and produces the address of that entry as a compile-time
+constant.</p>
+<h3 id="sec-2-9-1">2.9.1 Dictionary Literals<a class="heading-anchor" href="#sec-2-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A dictionary word literal is written in single quotes:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (w == <span class="tok-dict">'take'</span>) <span class="tok-keyword">print</span> <span class="tok-str">"You said take!<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>The expression <code>'take'</code> evaluates to the address of the dictionary entry for
+&quot;take&quot;. This is a numeric value - a word-sized address - that can be stored,
+compared, and passed like any other value.</p>
+<p>Single-character dictionary literals require special handling. Because <code>'x'</code> is
+interpreted by the compiler as the character code of <code>x</code> - its ZSCII value on
+the Z-machine, its Unicode code point on Glulx - rather than as a dictionary
+word, the form <code>#n$x</code> must be used to obtain the dictionary address of a
+single-character word:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> DICT_A = <span class="tok-meta">#n$a</span>;   <span class="tok-comment">! dictionary address of "a"</span>
+</code></pre>
+<p>For words of two or more characters, <code>'word'</code> is the standard form and <code>#n$word</code>
+is a deprecated equivalent.</p>
+<h3 id="sec-2-9-2">2.9.2 Dictionary Address Semantics<a class="heading-anchor" href="#sec-2-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Two dictionary word expressions are equal if and only if they refer to the same
+dictionary entry. Because the dictionary stores words in a truncated and
+normalized form (see <a href="ch09.html#sec-9-3" class="xref">§9.3</a>), words that differ only beyond the truncation limit
+compare as equal:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Z-machine: dictionary words are truncated to 6 characters (v3)</span>
+<span class="tok-comment">! or 9 characters (v4+). On Glulx, the limit is also 9 by default.</span>
+<span class="tok-keyword">if</span> (<span class="tok-dict">'examine'</span> == <span class="tok-dict">'examin'</span>) ...   <span class="tok-comment">! true if truncated to 6 characters</span>
+</code></pre>
+<p>Dictionary comparisons are simple integer equality tests on the addresses. No
+string comparison is performed at runtime.</p>
+<h3 id="sec-2-9-3">2.9.3 Testing Input Against Dictionary Words<a class="heading-anchor" href="#sec-2-9-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Dictionary word values are most commonly used in <code>parse_name</code> routines, verb
+grammar, and <code>Consult</code> handling, where the parsed input tokens are compared to
+known dictionary entries:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lever <span class="tok-str">"lever"</span>
+    <span class="tok-keyword">with</span> parse_name [ w n;
+             w = NextWord();
+             <span class="tok-keyword">while</span> (w == <span class="tok-dict">'rusty'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'old'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'lever'</span>) {
+                 n++;
+                 w = NextWord();
+             }
+             <span class="tok-keyword">return</span> n;
+         ],
+    <span class="tok-keyword">has</span>  static;
+</code></pre>
+<h2 id="sec-2-10">2.10 Action Values<a class="heading-anchor" href="#sec-2-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>An <strong>action</strong> is an integer constant that identifies a particular kind of player
+command (such as taking, dropping, or examining). The compiler assigns action
+numbers sequentially as actions are defined.</p>
+<h3 id="sec-2-10-1">2.10.1 The <code>##</code> Syntax<a class="heading-anchor" href="#sec-2-10-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>##</code> prefix followed by an action name produces the action's integer
+constant:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ before;
+    <span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#Take</span>)
+        <span class="tok-str">"You can't take that."</span>;
+];
+</code></pre>
+<p>The expression <code>##Take</code> evaluates to whatever integer the compiler assigned to
+the <code>Take</code> action. This value can be stored, compared, and used in <code>switch</code>
+statements:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ReactToAction act;
+    <span class="tok-keyword">switch</span> (act) {
+        <span class="tok-meta">#</span><span class="tok-meta">#Take</span>:    <span class="tok-keyword">print</span> <span class="tok-str">"taking<span class="tok-esc">^</span>"</span>;
+        <span class="tok-meta">#</span><span class="tok-meta">#Drop</span>:    <span class="tok-keyword">print</span> <span class="tok-str">"dropping<span class="tok-esc">^</span>"</span>;
+        <span class="tok-meta">#</span><span class="tok-meta">#Examine</span>: <span class="tok-keyword">print</span> <span class="tok-str">"examining<span class="tok-esc">^</span>"</span>;
+    }
+];
+</code></pre>
+<h3 id="sec-2-10-2">2.10.2 Action Numbers<a class="heading-anchor" href="#sec-2-10-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Action numbers are plain integers with no inherent structure. The compiler
+assigns them sequentially in the order each action name is first encountered in
+the source - usually through a <code>Verb</code> directive, but equally through a
+<code>##ActionName</code> constant or an explicit <code>&lt;Action&gt;</code> statement. The exact number an
+action receives, therefore, depends on compilation order. The programmer should
+never hard-code specific action numbers; always use the <code>##ActionName</code> syntax to
+refer to actions by name:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! WRONG: fragile, depends on compilation order</span>
+<span class="tok-keyword">if</span> (action == <span class="tok-num">37</span>) ...
+
+<span class="tok-comment">! RIGHT: portable and readable</span>
+<span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#Examine</span>) ...
+</code></pre>
+<p>The library variable <code>action</code> holds the current action number during action
+processing, and the <code>action_to_be</code> variable holds the action being considered
+before <code>GamePreRoutine</code> and <code>before</code>/<code>after</code> processing.</p>
+<h2 id="sec-2-11">2.11 Floating-Point Values (Glulx)<a class="heading-anchor" href="#sec-2-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>[Glulx]</strong> Glulx version 3.1.2 and later supports <strong>IEEE 754 single-precision
+floating-point</strong> values. These occupy a single 32-bit word - the same size as
+an integer - and are distinguished from integers only by the operations
+applied to them.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Z-machine]</strong> Floating-point values are not available on the Z-machine. The
+compiler issues an error if a floating-point literal appears in Z-code mode.</p>
+</blockquote>
+<h3 id="sec-2-11-1">2.11.1 Floating-Point Literal Syntax<a class="heading-anchor" href="#sec-2-11-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Floating-point constants are written with a <code>$+</code> or <code>$-</code> prefix, followed by a
+decimal number with an optional fractional part and an optional exponent:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> PI       = <span class="tok-num">$</span>+<span class="tok-num">3</span>.<span class="tok-num">14159</span>;
+<span class="tok-directive">Constant</span> NEGONE   = <span class="tok-num">$</span>-<span class="tok-num">1</span>.<span class="tok-num">0</span>;
+<span class="tok-directive">Constant</span> AVOGADRO = <span class="tok-num">$</span>+<span class="tok-num">6</span>.<span class="tok-num">022</span>e23;
+<span class="tok-directive">Constant</span> TINY     = <span class="tok-num">$</span>+<span class="tok-num">1</span>.<span class="tok-num">5</span>e-<span class="tok-num">10</span>;
+</code></pre>
+<p>The <code>$+</code> prefix indicates a non-negative float; <code>$-</code> indicates a negative float.
+The sign prefix is mandatory - bare <code>$3.14</code> is interpreted as a hexadecimal
+integer, not a float.</p>
+<h3 id="sec-2-11-2">2.11.2 IEEE 754 Representation<a class="heading-anchor" href="#sec-2-11-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A Glulx floating-point value occupies a 32-bit word with the standard IEEE 754
+single-precision layout:</p>
+<table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Field</th>
+<th>Width</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31</td>
+<td>Sign</td>
+<td>1 bit</td>
+</tr>
+<tr>
+<td>30-23</td>
+<td>Exponent</td>
+<td>8 bits</td>
+</tr>
+<tr>
+<td>22-0</td>
+<td>Mantissa</td>
+<td>23 bits</td>
+</tr>
+</tbody>
+</table>
+<p>Special values include positive and negative infinity and NaN (not a number).
+The compiler generates these when a literal overflows or is otherwise
+unrepresentable.</p>
+<h3 id="sec-2-11-3">2.11.3 Floating-Point Operations<a class="heading-anchor" href="#sec-2-11-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Glulx provides dedicated opcodes for floating-point arithmetic. These are
+accessed through assembly statements:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ FloatAdd a b result;
+    <span class="tok-asm">@fadd</span> a b -&gt; result;
+    <span class="tok-keyword">return</span> result;
+];
+
+[ FloatMul a b result;
+    <span class="tok-asm">@fmul</span> a b -&gt; result;
+    <span class="tok-keyword">return</span> result;
+];
+</code></pre>
+<p>The key floating-point opcodes include:</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@fadd</code></td>
+<td>Addition</td>
+</tr>
+<tr>
+<td><code>@fsub</code></td>
+<td>Subtraction</td>
+</tr>
+<tr>
+<td><code>@fmul</code></td>
+<td>Multiplication</td>
+</tr>
+<tr>
+<td><code>@fdiv</code></td>
+<td>Division</td>
+</tr>
+<tr>
+<td><code>@fmod</code></td>
+<td>Remainder</td>
+</tr>
+<tr>
+<td><code>@floor</code></td>
+<td>Floor (largest whole-number float ≤ value)</td>
+</tr>
+<tr>
+<td><code>@ceil</code></td>
+<td>Ceiling (smallest whole-number float ≥ value)</td>
+</tr>
+<tr>
+<td><code>@sqrt</code></td>
+<td>Square root</td>
+</tr>
+<tr>
+<td><code>@exp</code></td>
+<td>Exponential</td>
+</tr>
+<tr>
+<td><code>@log</code></td>
+<td>Natural logarithm</td>
+</tr>
+<tr>
+<td><code>@pow</code></td>
+<td>Power</td>
+</tr>
+<tr>
+<td><code>@sin</code></td>
+<td>Sine</td>
+</tr>
+<tr>
+<td><code>@cos</code></td>
+<td>Cosine</td>
+</tr>
+<tr>
+<td><code>@tan</code></td>
+<td>Tangent</td>
+</tr>
+<tr>
+<td><code>@asin</code></td>
+<td>Arcsine</td>
+</tr>
+<tr>
+<td><code>@acos</code></td>
+<td>Arccosine</td>
+</tr>
+<tr>
+<td><code>@atan</code></td>
+<td>Arctangent</td>
+</tr>
+<tr>
+<td><code>@atan2</code></td>
+<td>Two-argument arctangent</td>
+</tr>
+<tr>
+<td><code>@jfeq</code></td>
+<td>Branch if equal (with epsilon)</td>
+</tr>
+<tr>
+<td><code>@jfne</code></td>
+<td>Branch if not equal</td>
+</tr>
+<tr>
+<td><code>@jflt</code></td>
+<td>Branch if less than</td>
+</tr>
+<tr>
+<td><code>@jfle</code></td>
+<td>Branch if less than or equal</td>
+</tr>
+<tr>
+<td><code>@jfgt</code></td>
+<td>Branch if greater than</td>
+</tr>
+<tr>
+<td><code>@jfge</code></td>
+<td>Branch if greater than or equal</td>
+</tr>
+<tr>
+<td><code>@jisnan</code></td>
+<td>Branch if NaN</td>
+</tr>
+<tr>
+<td><code>@jisinf</code></td>
+<td>Branch if infinite</td>
+</tr>
+<tr>
+<td><code>@numtof</code></td>
+<td>Integer to float</td>
+</tr>
+<tr>
+<td><code>@ftonumz</code></td>
+<td>Float to integer (truncate toward zero)</td>
+</tr>
+<tr>
+<td><code>@ftonumn</code></td>
+<td>Float to integer (round to nearest)</td>
+</tr>
+</tbody>
+</table>
+<p>Standard arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) perform <strong>integer</strong>
+arithmetic even when applied to values that contain float bit patterns. To
+perform floating-point arithmetic, the programmer must use the assembly opcodes
+listed above.</p>
+<h3 id="sec-2-11-4">2.11.4 Double-Precision Extensions<a class="heading-anchor" href="#sec-2-11-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p><strong>[Glulx]</strong> The compiler also supports 64-bit double-precision float literals
+using <code>$&gt;</code> (high 32 bits) and <code>$&lt;</code> (low 32 bits) prefixes. These split an IEEE
+754 double into two 32-bit words:</p>
+</blockquote>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! The double 3.14159265358979 as two 32-bit words:</span>
+<span class="tok-directive">Constant</span> PI_HI = <span class="tok-num">$</span>&gt;+<span class="tok-num">3</span>.<span class="tok-num">14159265358979</span>;
+<span class="tok-directive">Constant</span> PI_LO = <span class="tok-num">$</span>&lt;+<span class="tok-num">3</span>.<span class="tok-num">14159265358979</span>;
+</code></pre>
+<p>Whether these are useful depends on whether the Glulx interpreter supports
+double-precision opcodes.</p>
+<h2 id="sec-2-12">2.12 The <code>metaclass()</code> Function<a class="heading-anchor" href="#sec-2-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>metaclass()</code> function is the primary mechanism for runtime type inspection.
+It examines a value and returns one of five results:</p>
+<table>
+<thead>
+<tr>
+<th>Return value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Object</code></td>
+<td>The value is an ordinary object (instance) number</td>
+</tr>
+<tr>
+<td><code>Class</code></td>
+<td>The value is a class object</td>
+</tr>
+<tr>
+<td><code>Routine</code></td>
+<td>The value is a routine address</td>
+</tr>
+<tr>
+<td><code>String</code></td>
+<td>The value is a string address</td>
+</tr>
+<tr>
+<td><code>nothing</code></td>
+<td>The value is <code>0</code>, out of range, or not a recognized type</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-2-12-1">2.12.1 How <code>metaclass()</code> Works<a class="heading-anchor" href="#sec-2-12-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>metaclass()</code> function is implemented as a <strong>veneer routine</strong> - a small
+piece of code that the compiler automatically inserts into every compiled
+program. It delegates to the internal <code>Z__Region()</code> veneer routine, which
+determines a value's broad category by examining its numeric range.</p>
+<blockquote>
+<p><strong>[Z-machine]</strong> <code>Z__Region()</code> classifies a value by comparing it against the
+boundaries of the object table, the code segment, and the strings segment:</p>
+<ul>
+<li>Values from <code>1</code> to the largest object number → region 1 (object)</li>
+<li>Values at or above the code offset → region 2 (routine)</li>
+<li>Values at or above the strings offset → region 3 (string)</li>
+<li><code>0</code>, <code>-1</code>, and values beyond memory → region 0 (nothing)</li>
+</ul>
+<p>Within region 1, <code>metaclass()</code> further checks whether the object is a class
+(contained in object 1, i.e., the metaclass <code>Class</code>, or is one of the four
+built-in metaclass objects) and returns <code>Class</code>; otherwise, it returns
+<code>Object</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>[Glulx]</strong> <code>Z__Region()</code> examines the byte at the given address in memory.
+Glulx marks the first byte of each data structure with a type tag:</p>
+<ul>
+<li>Bytes <code>$E0</code>-<code>$FF</code> → region 3 (string)</li>
+<li>Bytes <code>$C0</code>-<code>$DF</code> → region 2 (routine)</li>
+<li>Bytes <code>$70</code>-<code>$7F</code> at or above the RAM start → region 1 (object)</li>
+<li>All other values → region 0 (nothing)</li>
+</ul>
+<p>The Glulx version of <code>metaclass()</code> then uses the same class-membership test to
+distinguish <code>Class</code> from <code>Object</code> within region 1.</p>
+</blockquote>
+<h3 id="sec-2-12-2">2.12.2 Using <code>metaclass()</code> for Type Checking<a class="heading-anchor" href="#sec-2-12-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>metaclass()</code> function is essential for writing code that handles
+polymorphic values - properties or variables that might contain objects,
+routines, or strings:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ DescribeValue val;
+    <span class="tok-keyword">switch</span> (metaclass(val)) {
+        <span class="tok-literal">nothing</span>: <span class="tok-keyword">print</span> <span class="tok-str">"Nothing (0 or invalid)"</span>;
+        <span class="tok-directive">Object</span>:  <span class="tok-keyword">print</span> <span class="tok-str">"Object: "</span>, (name) val;
+        <span class="tok-directive">Class</span>:   <span class="tok-keyword">print</span> <span class="tok-str">"Class: "</span>, (name) val;
+        Routine: <span class="tok-keyword">print</span> <span class="tok-str">"Routine at address "</span>, val;
+        String:  <span class="tok-keyword">print</span> <span class="tok-str">"String: "</span>, (<span class="tok-keyword">string</span>) val;
+    }
+    <span class="tok-keyword">print</span> <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+];
+</code></pre>
+<p>The library extensively uses <code>metaclass()</code> in its property-handling code. For
+instance, when evaluating an object's <code>description</code> property, the library checks
+whether the value is a <code>String</code> (to be printed directly) or a <code>Routine</code> (to be
+called):</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ExamineObj obj addr;
+    addr = obj.description;
+    <span class="tok-keyword">switch</span> (metaclass(addr)) {
+        String:  <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) addr, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+        Routine: indirect(addr);
+    }
+];
+</code></pre>
+<h3 id="sec-2-12-3">2.12.3 Limitations<a class="heading-anchor" href="#sec-2-12-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>metaclass()</code> function relies on address-range heuristics rather than stored
+type tags (except in Glulx, where memory tags assist). It cannot determine
+whether an arbitrary integer is &quot;intended&quot; to be an object number, an action
+number, or a plain integer - it can only check whether the numeric value falls
+within a range that corresponds to a known object, routine, or string.</p>
+<p>A value that happens to equal a valid object number but was intended as a plain
+integer will be reported as <code>Object</code>. Conversely, a stale object reference to an
+object that has been removed will produce unpredictable results.</p>
+<h2 id="sec-2-13">2.13 Type Coercion and Interpretation<a class="heading-anchor" href="#sec-2-13" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-2-13-1">2.13.1 No Implicit Type Conversion<a class="heading-anchor" href="#sec-2-13-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The language does not perform <strong>implicit type conversion</strong>. The compiler does
+not convert between integers, objects, strings, or routines. Every value is a
+raw machine word, and every operation interprets that word according to its own
+rules:</p>
+<ul>
+<li>Arithmetic operators interpret their operands as signed integers.</li>
+<li>The <code>print</code> statement with <code>(name)</code> interprets its operand as an object
+number.</li>
+<li>The <code>print</code> statement with <code>(string)</code> interprets its operand as a string
+address.</li>
+<li>The <code>in</code> and <code>notin</code> operators interpret their operands as object numbers.</li>
+<li>The <code>has</code> and <code>hasnt</code> operators interpret the right operand as an attribute
+number.</li>
+</ul>
+<p>There is no conversion step: if a value is not what the operation expects, it
+returns an undefined or erroneous result.</p>
+<h3 id="sec-2-13-2">2.13.2 The Programmer's Responsibility<a class="heading-anchor" href="#sec-2-13-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Because the language imposes no type discipline, the programmer must maintain a
+mental model of what each variable, property, and array element holds at each
+point in the program. Defensive programming practices include:</p>
+<ol>
+<li>
+<p><strong>Use <code>metaclass()</code> before acting on unknown values.</strong> When a value might be
+an object, a routine, or a string, test it before use.</p>
+</li>
+<li>
+<p><strong>Use clear naming conventions.</strong> Names like <code>target_obj</code>, <code>action_fn</code>, and
+<code>msg_str</code> convey the intended type to the reader.</p>
+</li>
+<li>
+<p><strong>Document property types.</strong> When an object property may hold either a string
+or a routine, document this in a comment.</p>
+</li>
+<li>
+<p><strong>Avoid storing unrelated types in the same variable.</strong> While the language
+permits it, reusing a variable for values of different types obscures intent
+and invites errors.</p>
+</li>
+</ol>
+<h3 id="sec-2-13-3">2.13.3 Common Pitfalls<a class="heading-anchor" href="#sec-2-13-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Printing a string address as an integer.</strong> Using <code>print val;</code> when <code>val</code> holds
+a string address prints the numeric address, not the string text. Use
+<code>print (string) val;</code> instead.</p>
+<p><strong>Treating an object number as a pointer.</strong> Object numbers are indices into the
+object table, not memory addresses. Applying <code>-&gt;</code> or <code>--&gt;</code> to an object number
+accesses arbitrary memory relative to a small integer, which is rarely correct.</p>
+<p><strong>Comparing values of different kinds.</strong> An expression like <code>if (obj == &quot;lamp&quot;)</code>
+compares an object number to a string address. These are unrelated numeric
+values, and the comparison is almost certainly meaningless. To test an object's
+name, use <code>if (obj == lamp)</code> (comparing object numbers) or compare against a
+dictionary word: <code>if (WordInProperty('lamp', obj, name))</code>.</p>
+<p><strong>Arithmetic on non-integer values.</strong> Adding 1 to a routine address does not
+produce the address of the &quot;next&quot; routine. Adding 1 to a string address does not
+produce a meaningful string. Arithmetic on non-integer values is legal but
+rarely intentional.</p>
+<p><strong>Assuming boolean results are <code>true</code> (1) or <code>false</code> (0).</strong> While comparison
+operators produce <code>1</code> or <code>0</code>, other functions may return arbitrary nonzero
+values to indicate truth. Always test with <code>if (x)</code> rather than
+<code>if (x == true)</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! FRAGILE: fails if SomeTest returns 2, 3, etc.</span>
+<span class="tok-keyword">if</span> (SomeTest() == <span class="tok-literal">true</span>) ...
+
+<span class="tok-comment">! CORRECT: any nonzero value is truthy</span>
+<span class="tok-keyword">if</span> (SomeTest()) ...
+</code></pre>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch01.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 1: Lexical Structure</span></a><a class="pn pn-next" href="ch03.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 3: Variables and Scope</span></a></nav>
+</main>
+</div>
+</body>
+</html>

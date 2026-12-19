@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7: Objects, Classes, and Inheritance - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html" class="active" aria-current="page">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-7">Chapter 7: Objects, Classes, and Inheritance</h1>
+<p>The language is fundamentally object-oriented, and objects are the primary
+building blocks of any program, representing everything from rooms and items to
+abstract concepts and the player character. This chapter defines the object
+system, including object declarations, the object tree, properties, attributes,
+classes, and inheritance.</p>
+<h2 id="sec-7-1">7.1 Object Declarations<a class="heading-anchor" href="#sec-7-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>An object is declared with the <code>Object</code> directive. The full syntax is:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> [-&gt;...] [name] [<span class="tok-str">"short name"</span>] [parent]
+    [<span class="tok-keyword">with</span>    property_list]
+    [<span class="tok-keyword">private</span> property_list]
+    [<span class="tok-keyword">has</span>     attribute_list]
+    [<span class="tok-keyword">class</span>   class_list];
+</code></pre>
+<p>All parts except <code>Object</code> and the terminating semicolon are optional. The four
+body segments (<code>with</code>, <code>private</code>, <code>has</code>, <code>class</code>) may appear in any order and
+may be repeated. <code>with</code> is described in <a href="#sec-7-4" class="xref">§7.4</a>, <code>has</code> in <a href="#sec-7-5" class="xref">§7.5</a>, <code>class</code> in <a href="#sec-7-7" class="xref">§7.7</a>,
+and <code>private</code> in <a href="#sec-7-14" class="xref">§7.14</a>.</p>
+<h3 id="sec-7-1-1">7.1.1 Basic Object Syntax<a class="heading-anchor" href="#sec-7-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The simplest object declaration:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp;
+</code></pre>
+<p>This creates an object with the internal identifier <code>lamp</code>, no short name, no
+parent, no properties, and no attributes.</p>
+<p>A more typical declaration includes a short name, parent, properties, and
+attributes:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> lamp <span class="tok-str">"brass lamp"</span> study
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'brass'</span> <span class="tok-dict">'lamp'</span> <span class="tok-dict">'lantern'</span>,
+         description <span class="tok-str">"A well-polished brass lamp."</span>,
+         before [;
+             Burn: <span class="tok-str">"The lamp is already quite hot."</span>;
+         ],
+    <span class="tok-keyword">has</span>  light;
+</code></pre>
+<h3 id="sec-7-1-2">7.1.2 Components of an Object Declaration<a class="heading-anchor" href="#sec-7-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Arrow (<code>-&gt;</code>)</strong>: A run of arrows sets the new object's nesting depth to the
+number of arrows. The parent is then the most recently defined object whose
+own depth is one less than that. So <code>-&gt;</code> (depth 1) makes the new object a
+child of the most recent root-level object, <code>-&gt; -&gt;</code> (depth 2) makes it a child
+of the most recent depth-1 object, and so on.</li>
+<li><strong>Identifier</strong>: The internal name used in source code to refer to the object.
+This is optional; anonymous objects can be created.</li>
+<li><strong>Short name</strong>: A double-quoted string used for display to the player at
+runtime. It is stored in the object's built-in short-name slot (in the
+Z-machine object header, or as the <code>shortname</code> field of a Glulx object), which
+is what <code>print (object) obj</code> outputs. Note that this is distinct from the
+standard library's <code>short_name</code> <em>property</em>, which (when defined) the library's
+<code>(name)</code>/<code>(the)</code> printing routines consult in preference to the built-in short
+name.</li>
+<li><strong>Parent</strong>: An identifier naming the parent object in the object tree. The
+object is placed as a child of this parent.</li>
+</ul>
+<h3 id="sec-7-1-3">7.1.3 The Arrow Notation<a class="heading-anchor" href="#sec-7-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The arrow notation provides a convenient way to build object hierarchies without
+explicitly naming parents:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> kitchen <span class="tok-str">"Kitchen"</span>;
+
+<span class="tok-directive">Object</span> -&gt; table <span class="tok-str">"wooden table"</span> <span class="tok-keyword">with</span> name <span class="tok-dict">'table'</span> <span class="tok-dict">'wooden'</span>;
+
+<span class="tok-directive">Object</span> -&gt; -&gt; plate <span class="tok-str">"china plate"</span> <span class="tok-keyword">with</span> name <span class="tok-dict">'plate'</span> <span class="tok-dict">'china'</span>;
+
+<span class="tok-directive">Object</span> -&gt; chair <span class="tok-str">"chair"</span> <span class="tok-keyword">with</span> name <span class="tok-dict">'chair'</span>;
+</code></pre>
+<p>Here, <code>table</code> and <code>chair</code> are children of <code>kitchen</code>. The <code>plate</code> is a child of
+<code>table</code>. Each <code>-&gt;</code> represents one level of nesting relative to the most recent
+object at the previous level.</p>
+<h2 id="sec-7-2">7.2 The <code>Nearby</code> Directive<a class="heading-anchor" href="#sec-7-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>Nearby</code> is a convenience form for declaring an object as a child of the most
+recently defined root-level object:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> cave <span class="tok-str">"Dark Cave"</span>;
+
+<span class="tok-directive">Nearby</span> rock <span class="tok-str">"heavy rock"</span>
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'rock'</span> <span class="tok-dict">'heavy'</span> <span class="tok-dict">'boulder'</span>,
+         description <span class="tok-str">"An enormous boulder."</span>;
+</code></pre>
+<p>It is exactly equivalent to <code>Object -&gt; rock &quot;heavy rock&quot; ...</code>. In particular,
+<code>Nearby</code> always sets the new object's tree depth to <strong>1</strong> (child of the most
+recent depth-0 object); it does not vary its placement based on the previous
+object's depth, and it is not equivalent to a chain of nested arrows.</p>
+<h2 id="sec-7-3">7.3 The Object Tree<a class="heading-anchor" href="#sec-7-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>All objects in a program exist within a single tree structure. Every object
+(except root-level objects) has exactly one parent. Each object may have zero or
+more children. Siblings are children of the same parent, linked in a chain.</p>
+<h3 id="sec-7-3-1">7.3.1 Tree Navigation Functions<a class="heading-anchor" href="#sec-7-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following system functions navigate the object tree:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parent(obj)</code></td>
+<td>The parent of <code>obj</code>, or <code>nothing</code> (0) if <code>obj</code> is a root</td>
+</tr>
+<tr>
+<td><code>child(obj)</code></td>
+<td>The first child of <code>obj</code>, or <code>nothing</code> if no children</td>
+</tr>
+<tr>
+<td><code>children(obj)</code></td>
+<td>The number of direct children of <code>obj</code></td>
+</tr>
+<tr>
+<td><code>sibling(obj)</code></td>
+<td>The next sibling of <code>obj</code>, or <code>nothing</code> if last</td>
+</tr>
+<tr>
+<td><code>elder(obj)</code></td>
+<td>The previous sibling of <code>obj</code>, or <code>nothing</code> if <code>obj</code> has no parent or is the first child</td>
+</tr>
+<tr>
+<td><code>eldest(obj)</code></td>
+<td>Same as <code>child(obj)</code> - the first child</td>
+</tr>
+<tr>
+<td><code>younger(obj)</code></td>
+<td>Same as <code>sibling(obj)</code> - the next sibling</td>
+</tr>
+<tr>
+<td><code>youngest(obj)</code></td>
+<td>The last child of <code>obj</code></td>
+</tr>
+</tbody>
+</table>
+<p>All eight tree-navigation functions above are system functions recognized
+directly by the compiler. <code>parent</code>, <code>child</code>/<code>eldest</code>, and <code>sibling</code>/<code>younger</code>
+translate straight to the underlying VM tree opcodes; <code>children</code>, <code>youngest</code>,
+and <code>elder</code> are compiled inline as short loops over those same opcodes.</p>
+<h3 id="sec-7-3-2">7.3.2 Tree Manipulation Statements<a class="heading-anchor" href="#sec-7-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Two statements modify the object tree at runtime:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">move</span> obj <span class="tok-keyword">to</span> new_parent;
+</code></pre>
+<p>Removes <code>obj</code> from its current position in the tree and makes it the first child
+of <code>new_parent</code>. It is a runtime error to move an object to be a descendant of
+itself.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">remove</span> obj;
+</code></pre>
+<p>Removes <code>obj</code> from the tree entirely, setting its parent to <code>nothing</code>. The
+object still exists but is no longer part of any hierarchy.</p>
+<h3 id="sec-7-3-3">7.3.3 Iterating Over the Tree<a class="heading-anchor" href="#sec-7-3-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>objectloop</code> statement iterates over objects in the tree:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! All children of a parent</span>
+<span class="tok-keyword">objectloop</span> (x <span class="tok-keyword">in</span> kitchen)
+    <span class="tok-keyword">print</span> (name) x, <span class="tok-str">"<span class="tok-esc">^</span>"</span>;
+
+<span class="tok-comment">! All objects in the game</span>
+<span class="tok-keyword">objectloop</span> (x)
+    <span class="tok-keyword">if</span> (x <span class="tok-keyword">has</span> light) <span class="tok-keyword">print</span> (name) x, <span class="tok-str">" gives light.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>See <a href="ch05.html#sec-5" class="xref">§5</a> for the full <code>objectloop</code> syntax.</p>
+<h2 id="sec-7-4">7.4 Properties<a class="heading-anchor" href="#sec-7-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Properties are named data slots attached to objects. Each property holds one or
+more word-sized values.</p>
+<h3 id="sec-7-4-1">7.4.1 Common Properties<a class="heading-anchor" href="#sec-7-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Common properties are shared across all objects in the game. They are defined
+with the <code>Property</code> directive:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Property</span> weight;
+</code></pre>
+<p>Every object in the game can then use the <code>weight</code> property. If an object does
+not explicitly define a common property, accessing it returns the property's
+default value (0 unless set otherwise).</p>
+<p>The number of common properties is limited:</p>
+<ul>
+<li><strong>Z-machine</strong>: Common properties occupy property numbers 1-63 on Z-machine
+versions 4 and later, or 1-31 on version 3. Two of those numbered slots are
+reserved by the compiler for internal use. Property 1 is always the built-in
+<code>name</code> property. Hence, the user-declarable limit is 61 common properties in
+v4 and later (one built-in <code>name</code> plus up to 60 declared with <code>Property</code>) and
+29 in v3 (one built-in <code>name</code> plus up to 28 declared with <code>Property</code>). The
+standard library declares 47 properties with <code>Property</code>, which, together with
+<code>name</code>, gives 48 user-visible common properties.</li>
+<li><strong>Glulx</strong>: The limit depends on the <code>INDIV_PROP_START</code> setting (default 256),
+so by default common property numbers run 1-255 (<code>INDIV_PROP_START - 1</code>), of
+which <code>INDIV_PROP_START - 3</code> (default 253, including the built-in <code>name</code>) are
+user-declarable. In practice, the limit is much higher than the standard
+library requires.</li>
+</ul>
+<p>A default value can be set:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Property</span> weight <span class="tok-num">0</span>;
+</code></pre>
+<h3 id="sec-7-4-2">7.4.2 Individual Properties<a class="heading-anchor" href="#sec-7-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Properties defined within a <code>Class</code> or <code>Object</code> that are not declared as common
+properties become individual properties. Individual properties exist only on
+objects that explicitly define them:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> widget <span class="tok-str">"widget"</span>
+    <span class="tok-keyword">with</span> gizmo_factor <span class="tok-num">42</span>;
+</code></pre>
+<p>If <code>gizmo_factor</code> was never declared with <code>Property</code>, it becomes an individual
+property. Attempting to read an individual property from an object that does not
+provide it causes a runtime error, whether or not strict runtime checking is
+enabled (see <a href="#sec-7-10" class="xref">§7.10</a>). This is unlike a <em>common</em> property that an object lacks,
+whose default value is returned silently.</p>
+<h3 id="sec-7-4-3">7.4.3 Property Values<a class="heading-anchor" href="#sec-7-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A property can hold one or more word values:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> <span class="tok-keyword">box</span> <span class="tok-str">"box"</span>
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'box'</span> <span class="tok-dict">'container'</span> <span class="tok-dict">'crate'</span>,
+         description <span class="tok-str">"A sturdy wooden crate."</span>,
+         capacity <span class="tok-num">10</span>;
+</code></pre>
+<p>The <code>name</code> property holds three dictionary word values. The <code>description</code>
+property holds a string address. The <code>capacity</code> property holds the integer 10.</p>
+<p>A property value may also be an embedded routine:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> door <span class="tok-str">"oak door"</span>
+    <span class="tok-keyword">with</span> description [;
+             <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> open) <span class="tok-str">"The oak door stands open."</span>;
+             <span class="tok-str">"A heavy oak door, firmly closed."</span>;
+         ];
+</code></pre>
+<h3 id="sec-7-4-4">7.4.4 Property Access Operators<a class="heading-anchor" href="#sec-7-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Properties are accessed with the <code>.</code> operator and related operators:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>obj.prop</code></td>
+<td>Read the first word of the property value</td>
+</tr>
+<tr>
+<td><code>obj.prop = val</code></td>
+<td>Write the first word of the property value</td>
+</tr>
+<tr>
+<td><code>obj.&amp;prop</code></td>
+<td>Get the byte address of the property data</td>
+</tr>
+<tr>
+<td><code>obj.#prop</code></td>
+<td>Get the length of the property data in bytes</td>
+</tr>
+</tbody>
+</table>
+<p>For multi-valued properties, the address and length operators are essential:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Print all name words of an object</span>
+addr = obj.&amp;name;
+len = obj.<span class="tok-meta">#name</span> / WORDSIZE;  <span class="tok-comment">! WORDSIZE is 2 (Z) or 4 (Glulx)</span>
+<span class="tok-keyword">for</span> (i = <span class="tok-num">0</span> : i &lt; len : i++)
+    <span class="tok-keyword">print</span> (address) addr--&gt;i, <span class="tok-str">" "</span>;
+</code></pre>
+<h3 id="sec-7-4-5">7.4.5 Additive Properties<a class="heading-anchor" href="#sec-7-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A property declared as <code>additive</code> accumulates values through inheritance rather
+than being overridden:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Property</span> additive before;
+</code></pre>
+<p>When a class defines <code>before</code> and a subclass also defines <code>before</code>, the values
+are concatenated rather than replaced. The standard library declares <code>before</code>,
+<code>after</code>, <code>life</code>, <code>orders</code>, <code>describe</code>, <code>time_out</code>, and <code>each_turn</code> as additive.
+The compiler also treats its built-in <code>name</code> property as additive without an
+explicit declaration.</p>
+<h3 id="sec-7-4-6">7.4.6 Long Properties<a class="heading-anchor" href="#sec-7-4-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Any property can hold more than one word of data. This is a long property:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> thing
+    <span class="tok-keyword">with</span> data <span class="tok-num">10</span> <span class="tok-num">20</span> <span class="tok-num">30</span> <span class="tok-num">40</span>;
+</code></pre>
+<p>The <code>data</code> property holds four words. Access individual words through the
+address:</p>
+<pre data-lang="inform6"><code class="language-inform6">addr = thing.&amp;data;
+val = addr--&gt;<span class="tok-num">2</span>;  <span class="tok-comment">! Gets the third word (30)</span>
+</code></pre>
+<h2 id="sec-7-5">7.5 Attributes<a class="heading-anchor" href="#sec-7-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Attributes are Boolean flags that can be set or cleared on any object. They are
+declared with the <code>Attribute</code> directive:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Attribute</span> explosive;
+</code></pre>
+<h3 id="sec-7-5-1">7.5.1 Attribute Limits<a class="heading-anchor" href="#sec-7-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Z-machine</strong>: Up to 48 attributes (numbered 0-47) on Z-machine versions 4 and
+later (32 attributes on version 3). The standard library declares
+approximately 32.</li>
+<li><strong>Glulx</strong>: Configurable at compile time via the <code>$NUM_ATTR_BYTES</code> setting. The
+<strong>default</strong> is 7 bytes, giving 56 attributes; the maximum is 39 bytes, giving
+312 attributes. The value must satisfy the constraint <strong>4k + 3</strong> (i.e., one of
+3, 7, 11, 15, ..., 39); if a value that does not satisfy this constraint is
+supplied, the compiler rounds it up to the next valid value and issues a
+warning. Set it on the command line, e.g., <code>$NUM_ATTR_BYTES=15</code>, to expand the
+attribute space.</li>
+</ul>
+<h3 id="sec-7-5-2">7.5.2 Setting and Testing Attributes<a class="heading-anchor" href="#sec-7-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Attributes are set in object declarations with <code>has</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> bomb <span class="tok-str">"bomb"</span> <span class="tok-keyword">with</span> name <span class="tok-dict">'bomb'</span>, <span class="tok-keyword">has</span> explosive;
+</code></pre>
+<p>At runtime, attributes are manipulated with <code>give</code> and tested with
+<code>has</code>/<code>hasnt</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">give</span> bomb ~explosive;       <span class="tok-comment">! Clear the explosive attribute</span>
+<span class="tok-keyword">give</span> bomb light;            <span class="tok-comment">! Set the light attribute</span>
+
+<span class="tok-keyword">if</span> (bomb <span class="tok-keyword">has</span> explosive)     <span class="tok-comment">! Test if set</span>
+    <span class="tok-str">"It might explode!"</span>;
+
+<span class="tok-keyword">if</span> (lamp <span class="tok-keyword">hasnt</span> light)       <span class="tok-comment">! Test if cleared</span>
+    <span class="tok-str">"The lamp is dark."</span>;
+</code></pre>
+<h2 id="sec-7-6">7.6 The <code>Class</code> Directive<a class="heading-anchor" href="#sec-7-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A class is a template for creating objects. Classes are defined with the <code>Class</code>
+directive:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Treasure
+    <span class="tok-keyword">with</span> value <span class="tok-num">0</span>,
+         description <span class="tok-str">"A glittering treasure."</span>,
+    <span class="tok-keyword">has</span>  scored;
+</code></pre>
+<h3 id="sec-7-6-1">7.6.1 Creating Instances<a class="heading-anchor" href="#sec-7-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Objects can be created from a class by naming the class before the object
+identifier:</p>
+<pre data-lang="inform6"><code class="language-inform6">Treasure gold_coin <span class="tok-str">"gold coin"</span>
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'gold'</span> <span class="tok-dict">'coin'</span>,
+         value <span class="tok-num">50</span>;
+</code></pre>
+<p>The <code>gold_coin</code> object inherits all properties and attributes from <code>Treasure</code>,
+with <code>value</code> overridden to 50.</p>
+<h3 id="sec-7-6-2">7.6.2 Pre-Created Instances<a class="heading-anchor" href="#sec-7-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A class can specify several pre-created duplicate instances, made available as a
+pool for the <code>create</code>/<code>destroy</code>/<code>recreate</code>/<code>copy</code> class methods (see <a href="#sec-7-11" class="xref">§7.11</a>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Weapon(<span class="tok-num">10</span>)
+    <span class="tok-keyword">with</span> damage <span class="tok-num">1</span>;
+</code></pre>
+<p>The <code>(10)</code> causes the compiler to manufacture a pool of 10 anonymous duplicate
+instances of <code>Weapon</code> at compile time (internally, one additional duplicate is
+also created and kept as an untouched prototype used by <code>recreate</code> and
+<code>destroy</code>). Each duplicate is initially placed as a child of the <code>Weapon</code> class
+object; the 10 pooled duplicates are ready-to-use instances that
+<code>Weapon.create()</code> can hand out and <code>Weapon.destroy(obj)</code> can return to the pool.
+The number of duplicates must be in the range 0 to 10000; if <code>(N)</code> is omitted,
+no duplicates are pre-created, and the class has no pool.</p>
+<p>The <code>(N)</code> notation does <strong>not</strong> impose a global limit on how many instances of
+the class may exist: ordinary instance declarations (<code>Weapon sword ...;</code>) are
+unaffected by it.</p>
+<h3 id="sec-7-6-3">7.6.3 Class as Object<a class="heading-anchor" href="#sec-7-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Every <code>Class</code> is itself an object in the object tree. The class object can be
+referred to by name and used in expressions. <code>metaclass(Treasure)</code> returns
+<code>Class</code>.</p>
+<h2 id="sec-7-7">7.7 Inheritance<a class="heading-anchor" href="#sec-7-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-7-7-1">7.7.1 Single Inheritance<a class="heading-anchor" href="#sec-7-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When an object is declared as an instance of a class, it inherits all properties
+and attributes from that class. Explicitly specified properties override
+inherited ones (unless the property is additive):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Container
+    <span class="tok-keyword">with</span> capacity <span class="tok-num">10</span>,
+    <span class="tok-keyword">has</span>  container open;
+
+Container chest <span class="tok-str">"wooden chest"</span>
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'chest'</span> <span class="tok-dict">'wooden'</span>,
+         capacity <span class="tok-num">20</span>;   <span class="tok-comment">! Overrides inherited value</span>
+</code></pre>
+<h3 id="sec-7-7-2">7.7.2 Multiple Inheritance<a class="heading-anchor" href="#sec-7-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An object or class can inherit from multiple classes:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Lockable
+    <span class="tok-keyword">with</span> with_key <span class="tok-num">0</span>,
+    <span class="tok-keyword">has</span>  lockable;
+
+<span class="tok-directive">Class</span> Container
+    <span class="tok-keyword">with</span> capacity <span class="tok-num">10</span>,
+    <span class="tok-keyword">has</span>  container openable open;
+
+<span class="tok-directive">Class</span> LockableContainer
+    <span class="tok-keyword">class</span> Lockable Container;
+
+LockableContainer safe <span class="tok-str">"iron safe"</span>
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'safe'</span> <span class="tok-dict">'iron'</span>,
+         with_key brass_key;
+</code></pre>
+<p>When more than one class is listed, properties resolve in the following order:</p>
+<ol>
+<li><strong>The object's own <code>with</code> segment always wins.</strong> Properties defined directly
+on the object override any value an inherited class would have supplied (for
+non-additive properties).</li>
+<li><strong>For inherited non-additive properties</strong>, the <strong>first</strong> class in the <code>class</code>
+list that defines the property contributes its value; later classes are
+ignored for that property.</li>
+<li><strong>For additive properties</strong> - those declared with <code>Property additive ...</code>
+(for example, <code>before</code>), together with the built-in <code>name</code> property, which
+the compiler treats as additive without such a declaration (<a href="#sec-7-4-5" class="xref">§7.4.5</a>) - values
+<strong>accumulate</strong> across the chain: the object's own value comes first, followed
+by the contributions of each listed class in declaration order.</li>
+</ol>
+<h3 id="sec-7-7-3">7.7.3 Attribute Inheritance<a class="heading-anchor" href="#sec-7-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Attributes are combined with logical OR across all parent classes. If any parent
+class has an attribute, the child inherits it. An explicit <code>has ~attr</code> in the
+child can clear an inherited attribute:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Fixture <span class="tok-keyword">has</span> static scenery;
+
+Fixture pillar <span class="tok-str">"stone pillar"</span>
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'pillar'</span> <span class="tok-dict">'stone'</span>,
+    <span class="tok-keyword">has</span>  ~scenery;  <span class="tok-comment">! Overrides: still static but not scenery</span>
+</code></pre>
+<h2 id="sec-7-8">7.8 The <code>metaclass()</code> Function<a class="heading-anchor" href="#sec-7-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>metaclass()</code> system function determines the type of a value at runtime:</p>
+<table>
+<thead>
+<tr>
+<th>Value Type</th>
+<th><code>metaclass()</code> Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An ordinary object</td>
+<td><code>Object</code></td>
+</tr>
+<tr>
+<td>A class object</td>
+<td><code>Class</code></td>
+</tr>
+<tr>
+<td>A routine address</td>
+<td><code>Routine</code></td>
+</tr>
+<tr>
+<td>A string address</td>
+<td><code>String</code></td>
+</tr>
+<tr>
+<td><code>nothing</code> (0) or invalid</td>
+<td><code>nothing</code> (0)</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (metaclass(x) == <span class="tok-directive">Object</span>) <span class="tok-keyword">print</span> <span class="tok-str">"It's an object.<span class="tok-esc">^</span>"</span>;
+<span class="tok-keyword">if</span> (metaclass(x) == <span class="tok-directive">Class</span>)  <span class="tok-keyword">print</span> <span class="tok-str">"It's a class.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h2 id="sec-7-9">7.9 The <code>ofclass</code> Operator<a class="heading-anchor" href="#sec-7-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>ofclass</code> operator tests whether an object is an instance of a given class:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (obj <span class="tok-keyword">ofclass</span> Treasure) <span class="tok-keyword">print</span> <span class="tok-str">"It's a treasure!<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>An object is considered <code>ofclass</code> a class if:</p>
+<ul>
+<li>It was directly created from that class, or</li>
+<li>It inherits from that class through any chain of class inheritance.</li>
+</ul>
+<p>The negated form uses standard negation:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (obj <span class="tok-keyword">ofclass</span> Treasure) ...  <span class="tok-comment">! positive test</span>
+<span class="tok-keyword">if</span> (~~(obj <span class="tok-keyword">ofclass</span> Treasure)) ...  <span class="tok-comment">! negated test</span>
+</code></pre>
+<h2 id="sec-7-10">7.10 The <code>provides</code> Operator<a class="heading-anchor" href="#sec-7-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>provides</code> operator tests whether an object has a given property:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (obj <span class="tok-keyword">provides</span> description)
+    <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) obj.description;
+<span class="tok-keyword">else</span>
+    <span class="tok-keyword">print</span> <span class="tok-str">"You see nothing special.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>This is essential for individual properties, which may not exist on all objects.
+Reading an individual property that an object does not provide causes a runtime
+error in both strict and non-strict builds - individual-property reads are
+compiled to the <code>RV__Pr</code> veneer routine, which reports the error unconditionally
+for individual-property numbers - so <code>provides</code> should be used to check first.
+(This is unlike reading a <em>common</em> property that an object lacks, which returns
+that property's default value silently.)</p>
+<h2 id="sec-7-11">7.11 The <code>create</code>, <code>recreate</code>, <code>destroy</code>, <code>copy</code>, and <code>remaining</code> Class Methods<a class="heading-anchor" href="#sec-7-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Classes provide built-in methods for managing a pool of pre-created instances
+(see <a href="#sec-7-6-2" class="xref">§7.6.2</a>). All of them are invoked on the <em>class</em> object, not on an
+individual instance.</p>
+<p>The class-message machinery is unavailable on Z-machine v3: any use of
+<code>Class.create</code>, <code>Class.recreate</code>, <code>Class.destroy</code>, <code>Class.copy</code>, or
+<code>Class.remaining</code> produces a compile-time error (&quot;Class messages are not
+supported in v3.&quot;). Use v5+ or Glulx for class-pool features.</p>
+<h3 id="sec-7-11-1">7.11.1 <code>create</code><a class="heading-anchor" href="#sec-7-11-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">new_obj = ClassName.create();
+</code></pre>
+<p>Removes one of the class's pre-created duplicates from the pool and returns it
+as a fresh instance. Returns <code>false</code> (0) if the pool is empty. Up to three extra
+arguments may be passed; if the new object provides a <code>create</code> property, it is
+called with those arguments.</p>
+<h3 id="sec-7-11-2">7.11.2 <code>recreate</code><a class="heading-anchor" href="#sec-7-11-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">ClassName.recreate(obj);
+</code></pre>
+<p>Resets <code>obj</code> to its initial class-defined state, restoring all property values
+and attributes to those of the class prototype. <code>obj</code> must be
+<code>ofclass ClassName</code>. Up to three extra arguments may be passed, in which case
+the object's <code>create</code> property (if any) is then called with them. This is useful
+for object pooling.</p>
+<p>On Glulx, <code>recreate</code> first calls the object's <code>destroy</code> property (if provided)
+before resetting it; the Z-machine variant does not call <code>destroy</code> during
+<code>recreate</code>.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Bullet(<span class="tok-num">20</span>)
+    <span class="tok-keyword">with</span> damage <span class="tok-num">5</span>,
+         speed <span class="tok-num">100</span>;
+
+<span class="tok-comment">! Reset a used bullet to its original state</span>
+Bullet.recreate(bullet_obj);
+</code></pre>
+<h3 id="sec-7-11-3">7.11.3 <code>destroy</code><a class="heading-anchor" href="#sec-7-11-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">ClassName.destroy(obj);
+</code></pre>
+<p>Resets <code>obj</code> to its initial state and returns it to the class's pool of
+available duplicates so that a subsequent <code>ClassName.create()</code> call can re-issue
+it. <code>obj</code> must be <code>ofclass ClassName</code>. If the object provides a <code>destroy</code>
+property, it is called first.</p>
+<h3 id="sec-7-11-4">7.11.4 <code>copy</code><a class="heading-anchor" href="#sec-7-11-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">ClassName.copy(dst, src);
+</code></pre>
+<p>Copies attributes and property values from <code>src</code> to <code>dst</code>. The first argument is
+the destination and the second is the source. Both <code>src</code> and <code>dst</code> must be
+<code>ofclass ClassName</code>.</p>
+<p>All attributes (positive and negative) are copied. For properties, only those
+that are declared by <strong>both</strong> <code>src</code> and <code>dst</code> and have the <strong>same length</strong> in
+both objects are copied; properties unique to one side, or declared with
+different lengths, are left unchanged. The copy is shallow: any addresses or
+object references stored in property data are duplicated as-is rather than
+deep-copied.</p>
+<h3 id="sec-7-11-5">7.11.5 <code>remaining</code><a class="heading-anchor" href="#sec-7-11-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">n = ClassName.remaining();
+</code></pre>
+<p>Returns the number of unused duplicates still in the class's pool.</p>
+<h2 id="sec-7-12">7.12 Message Passing<a class="heading-anchor" href="#sec-7-12" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When a property holds a routine, accessing the property with <code>()</code> calls the
+routine as a message:</p>
+<pre data-lang="inform6"><code class="language-inform6">obj.description();
+</code></pre>
+<p>This calls the embedded routine stored in <code>obj.description</code>, with <code>self</code> set to
+<code>obj</code>.</p>
+<h3 id="sec-7-12-1">7.12.1 The <code>self</code> Variable<a class="heading-anchor" href="#sec-7-12-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Inside any routine called as a property value (via message passing), the special
+variable <code>self</code> refers to the object that received the message:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> mirror <span class="tok-str">"mirror"</span>
+    <span class="tok-keyword">with</span> description [;
+             <span class="tok-keyword">print</span> <span class="tok-str">"You look at "</span>, (the) <span class="tok-literal">self</span>, <span class="tok-str">" and see your reflection.<span class="tok-esc">^</span>"</span>;
+         ];
+</code></pre>
+<p><code>self</code> is automatically set before the routine is called and restored afterward.
+It should not be explicitly assigned in normal code.</p>
+<h3 id="sec-7-12-2">7.12.2 <code>PrintOrRun</code> Semantics<a class="heading-anchor" href="#sec-7-12-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the library accesses a property value, it typically uses <code>PrintOrRun</code>
+semantics: if the value is a string, it is printed; if it is a routine, it is
+called. The <code>.</code> operator returns the first word of the property data, which may
+be either a string address or a routine address.</p>
+<h2 id="sec-7-13">7.13 The Superclass Operator <code>::</code><a class="heading-anchor" href="#sec-7-13" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>::</code> operator accesses a property as defined by a specific class, bypassing
+any overrides:</p>
+<pre data-lang="inform6"><code class="language-inform6">val = obj.ClassName::property;
+</code></pre>
+<p>This retrieves the value of <code>property</code> as defined by <code>ClassName</code>, even if <code>obj</code>
+has overridden it:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Class</span> Vehicle <span class="tok-keyword">with</span> speed <span class="tok-num">60</span>;
+
+Vehicle car <span class="tok-str">"car"</span> <span class="tok-keyword">with</span> speed <span class="tok-num">120</span>;
+
+<span class="tok-comment">! car.speed is 120</span>
+<span class="tok-comment">! car.Vehicle::speed is 60</span>
+</code></pre>
+<h2 id="sec-7-14">7.14 Property Visibility<a class="heading-anchor" href="#sec-7-14" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>There is a single, narrow form of access control: an individual property may be
+declared in a <code>private</code> segment of an object or class definition instead of (or
+in addition to) the usual <code>with</code> segment.</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> safe <span class="tok-str">"iron safe"</span>
+    <span class="tok-keyword">with</span> description <span class="tok-str">"A heavy iron safe."</span>,
+    <span class="tok-keyword">private</span> combination <span class="tok-num">4271</span>;
+</code></pre>
+<p>A property declared in a <code>private</code> segment of an object can only be accessed
+while the object itself is the current message recipient (i.e. while
+<code>self == obj</code>). The runtime helpers backing <code>obj.prop</code>, <code>obj.&amp;prop</code>,
+<code>obj.#prop</code>, and <code>obj provides prop</code> all honor this test: when <code>self</code> is not the
+object, a private property is reported as not provided, exactly as if the object
+had never declared it. So from outside the object <code>obj.&amp;prop</code> and <code>obj.#prop</code>
+return 0, <code>obj provides prop</code> returns false, and reading the value with
+<code>obj.prop</code> triggers the same runtime error as reading any unprovided individual
+property (in both strict and non-strict builds; see <a href="#sec-7-10" class="xref">§7.10</a>). The gate lives in
+the <code>RA__Pr</code> veneer routine, which matches a private property's entry in the
+individual-property table - flagged there as private - only while <code>self == obj</code>.
+All of <code>obj.prop</code>, <code>obj.&amp;prop</code>, and <code>obj.#prop</code> reach <code>RA__Pr</code> for their
+private-property lookup, and <code>obj provides prop</code> compiles to the <code>OP__Pr</code> veneer
+routine, which contains no <code>self == obj</code> test of its own but also calls
+<code>RA__Pr</code>, so it too reports a private property as absent from outside the
+object.</p>
+<p>Restrictions on <code>private</code>:</p>
+<ul>
+<li><code>private</code> applies only to <strong>individual</strong> properties. A name that has already
+been declared with the <code>Property</code> directive (i.e., a common property) cannot
+appear in a <code>private</code> segment.</li>
+<li>The check is enforced only at the runtime helpers. Code that reaches into the
+property table directly through raw memory (<code>-&gt;</code>/<code>--&gt;</code> on a stored property
+address, for example) is not subject to the <code>self == obj</code> test.</li>
+<li>Apart from the <code>private</code> segment, there is no further notion of property
+privacy: any non-private property of any object is accessible from anywhere in
+the program through the property operators (<a href="#sec-7-4-4" class="xref">§7.4.4</a>) and the <code>provides</code>
+operator (<a href="#sec-7-10" class="xref">§7.10</a>), subject only to the runtime checks that confirm the object
+actually supplies that property.</li>
+</ul>
+<h2 id="sec-7-15">7.15 Object Limits<a class="heading-anchor" href="#sec-7-15" aria-hidden="true" tabindex="-1">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Z-machine</th>
+<th>Glulx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum objects</td>
+<td>255 (v3); v4+ limited only by memory</td>
+<td>Limited only by memory</td>
+</tr>
+<tr>
+<td>Maximum common properties</td>
+<td>31 (v3, of which 29 are user-declarable), 63 (v4+, of which 61 are user-declarable)</td>
+<td><code>INDIV_PROP_START - 1</code> (default 255), of which <code>INDIV_PROP_START - 3</code> (default 253) are user-declarable</td>
+</tr>
+<tr>
+<td>Maximum attributes</td>
+<td>32 (v3), 48 (v4+)</td>
+<td><code>NUM_ATTR_BYTES × 8</code> (default 56, max 312)</td>
+</tr>
+<tr>
+<td>Maximum data per common property</td>
+<td>8 bytes / 4 words (v3), 64 bytes / 32 words (v4+)</td>
+<td>32768 values per property</td>
+</tr>
+<tr>
+<td>Maximum data per individual property</td>
+<td>64 bytes / 32 words</td>
+<td>32768 values per property</td>
+</tr>
+<tr>
+<td>Maximum classes</td>
+<td>Capped at 256 by the compiler (<code>VENEER_CONSTRAINT_ON_CLASSES_Z</code>), and additionally capped by the object limit (on v3, four built-in metaclasses plus all user classes share the 255-object cap)</td>
+<td>Capped at 32768 by the compiler (<code>VENEER_CONSTRAINT_ON_CLASSES_G</code>); every class is an object and consumes an object-number slot</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-7-16">7.16 Object Numbering<a class="heading-anchor" href="#sec-7-16" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Objects are numbered sequentially in the order they are encountered in the
+source code. The first four object numbers are reserved for the built-in
+metaclasses, in this order: <code>Class</code> (1), <code>Object</code> (2), <code>Routine</code> (3), and
+<code>String</code> (4). User-defined classes and objects share a single counter and are
+numbered from 5 upward in declaration order. The constant <code>nothing</code> (0)
+represents the absence of an object.</p>
+<p>In Z-machine version 3, the object number must fit in a single byte, limiting
+the total to 255. In v4+, object numbers are 16-bit; in Glulx, they are 32-bit;
+in both cases, the practical limit is set by available memory rather than a
+fixed cap.</p>
+<p>Object numbers are stable within a single compilation but may change if the
+source is modified. Code should always refer to objects by name, never by
+number.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch06.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 6: Routines</span></a><a class="pn pn-next" href="ch08.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 8: Arrays</span></a></nav>
+</main>
+</div>
+</body>
+</html>

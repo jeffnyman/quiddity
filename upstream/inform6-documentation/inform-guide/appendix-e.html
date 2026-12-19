@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en" data-page="appendix-e">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix E: Compiler Switches Reference - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html" class="active" aria-current="page">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-E">Appendix E: Compiler Switches Reference</h1>
+<p>This appendix provides a complete reference for every command-line switch, path
+option, and configuration command the compiler accepts. For detailed discussion
+of compiler invocation, see <a href="ch11.html#sec-11" class="xref">§11</a> (Invoking the Compiler) and <a href="ch12.html#sec-12" class="xref">§12</a> (Compiler
+Switches and Settings). For the full reference on <code>$SETTING=value</code> memory
+settings, see Appendix D (Compiler Memory Settings Reference).</p>
+<h2 id="sec-E-1">§E.1 Overview<a class="heading-anchor" href="#sec-E-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The Inform compiler accepts three families of command-line options, each
+distinguished by its prefix character:</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Family</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-</code></td>
+<td>Dash switches</td>
+<td><code>-Des</code></td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Path options</td>
+<td><code>+include_path=/usr/share/inform</code></td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Dollar commands</td>
+<td><code>$MAX_ABBREVS=80</code></td>
+</tr>
+</tbody>
+</table>
+<p>Additionally, the compiler accepts GNU-style double-dash long-form options
+(e.g., <code>--help</code>, <code>--opt SETTING=value</code>) that map to the above families. ICL
+(Inform Command Language) files and parenthesized file references <code>(filename)</code>
+can also contain any of these commands.</p>
+<h3 id="appendix-e--where-switches-can-be-specified">Where Switches Can Be Specified<a class="heading-anchor" href="#appendix-e--where-switches-can-be-specified" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Switches and settings can come from four sources, listed in order of increasing
+precedence:</p>
+<ol>
+<li><strong>Compiled-in defaults</strong> - built into the compiler itself (precedence 0).</li>
+<li><strong>Header comments</strong> - <code>!%</code> lines at the very start of a source file
+(precedence 1). These are read before compilation begins.</li>
+<li><strong>Command line</strong> - passed directly to the compiler invocation or through an
+ICL file (precedence 2).</li>
+<li><strong><code>Switches</code> directive</strong> - a source-level directive (deprecated; see below).</li>
+</ol>
+<p>A setting from a higher-precedence source overrides the same setting from a
+lower-precedence source.</p>
+<h3 id="appendix-e--the-switches-directive-deprecated">The <code>Switches</code> Directive (Deprecated)<a class="heading-anchor" href="#appendix-e--the-switches-directive-deprecated" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Switches</code> directive can appear in Inform source code:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Switches</span> dexs;
+</code></pre>
+<p>However, this directive is <strong>deprecated</strong> as of Inform 6.44. The compiler issues
+an obsolete-usage warning when it is encountered. The directive must appear
+before the first <code>Constant</code> definition and before the first routine definition.
+Certain switches (<code>-k</code>, <code>-r</code>, <code>-u</code>, <code>-G</code>) cannot be set through this directive
+at all. Use command-line arguments or <code>!%</code> header comments instead.</p>
+<p>The <code>-i</code> switch causes the compiler to ignore any <code>Switches</code> directive found in
+the source file.</p>
+<h3 id="appendix-e--switch-negation">Switch Negation<a class="heading-anchor" href="#appendix-e--switch-negation" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Most boolean (on/off) dash switches can be negated by prefixing them with <code>~</code>.
+For example:</p>
+<pre><code>inform -~S game.inf
+</code></pre>
+<p>This turns off the <code>-S</code> (strict error checking) switch. Negation sets the
+associated variable to <code>FALSE</code> (0) instead of <code>TRUE</code> (1).</p>
+<h2 id="sec-E-2">§E.2 Dash Switches (Lowercase)<a class="heading-anchor" href="#sec-E-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Lowercase dash switches control compilation behavior, diagnostic output, and
+target version selection. You can group multiple switches after a single dash,
+as in <code>-dexs</code>.</p>
+<p>The following table lists all lowercase switches. The &quot;Default&quot; column shows the
+initial value.</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Values</th>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-a</code></td>
+<td>1-4</td>
+<td><code>asm_trace_setting</code></td>
+<td>0 (off)</td>
+<td>Trace assembly language output. <code>-a</code> or <code>-a1</code>: basic trace. <code>-a2</code>: include hex dumps. <code>-a3</code>: include branch optimization info. <code>-a4</code>: verbose branch info.</td>
+</tr>
+<tr>
+<td><code>-c</code></td>
+<td>on/off</td>
+<td><code>concise_switch</code></td>
+<td>off</td>
+<td>Use more concise error messages.</td>
+</tr>
+<tr>
+<td><code>-d</code></td>
+<td>1-2</td>
+<td><code>double_space_setting</code></td>
+<td>0 (off)</td>
+<td>Contract double spaces after full stops in text. <code>-d</code> or <code>-d1</code>: after periods only. <code>-d2</code>: also after <code>!</code> and <code>?</code> marks.</td>
+</tr>
+<tr>
+<td><code>-e</code></td>
+<td>on/off</td>
+<td><code>economy_switch</code></td>
+<td>off</td>
+<td>Economy mode (slower compilation): make use of declared abbreviations to compress text.</td>
+</tr>
+<tr>
+<td><code>-f</code></td>
+<td>on/off</td>
+<td><code>frequencies_setting</code></td>
+<td>0 (off)</td>
+<td>Show how useful each declared abbreviation is (frequencies mode). Only meaningful with <code>-e</code>.</td>
+</tr>
+<tr>
+<td><code>-g</code></td>
+<td>1-3</td>
+<td><code>trace_fns_setting</code></td>
+<td>0 (off)</td>
+<td>Insert runtime function-call tracing code. <code>-g</code> or <code>-g1</code>: trace calls to game functions. <code>-g2</code>: also trace library functions. <code>-g3</code>: also trace veneer functions.</td>
+</tr>
+<tr>
+<td><code>-h</code></td>
+<td>0-2</td>
+<td>-</td>
+<td>-</td>
+<td>Print help. Unlike <code>-V</code>, this does not exit - compilation still proceeds if a source file is also given. <code>-h</code> or <code>-h0</code>: general help summary. <code>-h1</code>: help on filenames and path options. <code>-h2</code>: full list of all switches.</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>on/off</td>
+<td><code>ignore_switches_switch</code></td>
+<td>off</td>
+<td>Ignore the <code>Switches</code> directive if found in the source file.</td>
+</tr>
+<tr>
+<td><code>-k</code></td>
+<td>on/off</td>
+<td><code>debugfile_switch</code></td>
+<td>off</td>
+<td>Output debugging information to the debug file (typically <code>gameinfo.dbg</code>). <strong>Cannot</strong> be set from the <code>Switches</code> directive.</td>
+</tr>
+<tr>
+<td><code>-q</code></td>
+<td>on/off</td>
+<td><code>obsolete_switch</code></td>
+<td>off</td>
+<td>Keep quiet about &quot;Obsolete usage&quot; warnings only (e.g. deprecated directives). Warnings about withdrawn memory settings are suppressed by <code>-w</code>, not <code>-q</code>.</td>
+</tr>
+<tr>
+<td><code>-r</code></td>
+<td>on/off</td>
+<td><code>transcript_switch</code></td>
+<td>off</td>
+<td>Record all game text to a transcript file (typically <code>gametext.txt</code>). <strong>Cannot</strong> be set from the <code>Switches</code> directive.</td>
+</tr>
+<tr>
+<td><code>-s</code></td>
+<td>on/off</td>
+<td><code>statistics_switch</code></td>
+<td>off</td>
+<td>Print compilation statistics at the end of a successful compile.</td>
+</tr>
+<tr>
+<td><code>-u</code></td>
+<td>on/off</td>
+<td><code>optimise_switch</code></td>
+<td>off</td>
+<td>Work out the most useful text abbreviations (very slow). Also sets <code>store_the_text</code> internally. <strong>Cannot</strong> be set from the <code>Switches</code> directive.</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>3-8</td>
+<td><code>version_number</code></td>
+<td>5</td>
+<td>Select Z-machine version for the output story file. See <a href="#sec-E-2-1" class="xref">§E.2.1</a> below. In Glulx mode (<code>-G</code>), <code>-v</code> instead sets the Glulx version number in <code>X.Y.Z</code> format.</td>
+</tr>
+<tr>
+<td><code>-w</code></td>
+<td>on/off</td>
+<td><code>nowarnings_switch</code></td>
+<td>off</td>
+<td>Disable all warning messages.</td>
+</tr>
+<tr>
+<td><code>-x</code></td>
+<td>on/off</td>
+<td><code>hash_switch</code></td>
+<td>off</td>
+<td>Print a <code>#</code> character for every 100 lines compiled (progress indicator).</td>
+</tr>
+<tr>
+<td><code>-z</code></td>
+<td>on/off</td>
+<td><code>memory_map_setting</code></td>
+<td>0 (off)</td>
+<td>Print a memory map of the virtual machine after compilation.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-E-2-1">§E.2.1 Z-Machine Version Selection (<code>-v</code>)<a class="heading-anchor" href="#sec-E-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-v</code> switch selects the Z-machine version:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Version</th>
+<th>Nickname</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-v3</code></td>
+<td>3</td>
+<td>&quot;Standard&quot; / &quot;ZIP&quot;</td>
+<td>4-byte dictionary entries (6 z-characters); no bold/italic; strict runtime checking disabled by default</td>
+</tr>
+<tr>
+<td><code>-v4</code></td>
+<td>4</td>
+<td>&quot;Plus&quot; / &quot;EZIP&quot;</td>
+<td>6-byte dictionary entries (9 z-characters); adds bold/italic and extended opcodes</td>
+</tr>
+<tr>
+<td><code>-v5</code></td>
+<td>5</td>
+<td>&quot;Advanced&quot; / &quot;XZIP&quot;</td>
+<td><strong>Default.</strong> Same dictionary format as v4; adds undo, colour, and other features</td>
+</tr>
+<tr>
+<td><code>-v6</code></td>
+<td>6</td>
+<td>Graphical / &quot;YZIP&quot;</td>
+<td>Graphical support; extended memory map</td>
+</tr>
+<tr>
+<td><code>-v7</code></td>
+<td>7</td>
+<td>Expanded &quot;Advanced&quot;</td>
+<td>Extended memory map; same 4× packed address scale factor as v5</td>
+</tr>
+<tr>
+<td><code>-v8</code></td>
+<td>8</td>
+<td>Expanded &quot;Advanced&quot;</td>
+<td>Like v5 but with 8× packed address scale factor for larger files</td>
+</tr>
+</tbody>
+</table>
+<p>When <code>-v</code> is used with a version below 5, the compiler automatically turns off
+strict runtime error checking (<code>-S</code>) unless <code>-S</code> has been explicitly set.</p>
+<p>In Glulx mode (<code>-G</code>), the <code>-v</code> switch takes a version string in <code>X.Y.Z</code> format
+(e.g., <code>-v3.1.2</code>) rather than a single digit.</p>
+<h2 id="sec-E-3">§E.3 Dash Switches (Uppercase)<a class="heading-anchor" href="#sec-E-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Uppercase dash switches control compilation target, character encoding, error
+format, and debugging features.</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Values</th>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-B</code></td>
+<td>on/off</td>
+<td><code>oddeven_packing_switch</code></td>
+<td>off</td>
+<td>Use big memory model with odd/even packing for large V6/V7 story files.</td>
+</tr>
+<tr>
+<td><code>-C</code></td>
+<td>0-9, <code>u</code></td>
+<td><code>character_set_setting</code> / <code>character_set_unicode</code></td>
+<td>1 (ISO Latin-1)</td>
+<td>Set the source text character set. See <a href="#sec-E-3-1" class="xref">§E.3.1</a> below.</td>
+</tr>
+<tr>
+<td><code>-D</code></td>
+<td>on/off</td>
+<td><code>define_DEBUG_switch</code></td>
+<td>off</td>
+<td>Automatically insert <code>Constant DEBUG;</code> at the start of compilation.</td>
+</tr>
+<tr>
+<td><code>-E</code></td>
+<td>0-2</td>
+<td><code>error_format</code></td>
+<td>platform-dependent</td>
+<td>Set the error message format. <code>-E0</code>: Archimedes style. <code>-E1</code>: Microsoft style. <code>-E2</code>: Macintosh MPW style. Without a digit, defaults to <code>-E1</code>.</td>
+</tr>
+<tr>
+<td><code>-G</code></td>
+<td>on/off</td>
+<td><code>glulx_mode</code></td>
+<td>off</td>
+<td>Compile to Glulx format instead of Z-machine. <strong>Cannot</strong> be set from the <code>Switches</code> directive. Must appear <strong>before</strong> any <code>-v</code> switch on the command line.</td>
+</tr>
+<tr>
+<td><code>-H</code></td>
+<td>on/off</td>
+<td><code>compression_switch</code></td>
+<td>on</td>
+<td>Use Huffman encoding to compress strings in Glulx output. Enabled by default; use <code>-~H</code> to disable.</td>
+</tr>
+<tr>
+<td><code>-R</code></td>
+<td>0-1</td>
+<td><code>riscos_file_type_format</code></td>
+<td>0</td>
+<td>[RISC OS only] Set the file type for output files. <code>-R0</code>: filetype 060 + version number. <code>-R1</code>: official Acorn filetype 11A. Only available when compiled with <code>ARCHIMEDES</code> defined.</td>
+</tr>
+<tr>
+<td><code>-S</code></td>
+<td>on/off</td>
+<td><code>runtime_error_checking_switch</code></td>
+<td>on</td>
+<td>Compile strict error-checking code at runtime. Enabled by default. Use <code>-~S</code> to disable.</td>
+</tr>
+<tr>
+<td><code>-T</code></td>
+<td>on/off</td>
+<td><code>throwback_switch</code></td>
+<td>off</td>
+<td>[RISC OS only] Enable throwback of errors in the Desktop Development Environment (DDE). Only available when compiled with <code>ARC_THROWBACK</code> defined.</td>
+</tr>
+<tr>
+<td><code>-V</code></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Print the compiler version and date, then exit immediately.</td>
+</tr>
+<tr>
+<td><code>-W</code></td>
+<td>0-99</td>
+<td><code>ZCODE_HEADER_EXT_WORDS</code></td>
+<td>3</td>
+<td>[Z-machine only] Set the minimum size of the header extension table in words. Accepts a one- or two-digit number (e.g., <code>-W3</code>, <code>-W16</code>); <code>-W0</code> requests an empty header extension. The Unicode translation table is emitted only when the ZSCII-to-Unicode mapping has been customized (independently of <code>-W</code>), and when present it forces the header extension to at least 3 words regardless of a smaller <code>-W</code> value. Also settable via <code>$ZCODE_HEADER_EXT_WORDS</code>.</td>
+</tr>
+<tr>
+<td><code>-X</code></td>
+<td>on/off</td>
+<td><code>define_INFIX_switch</code></td>
+<td>off</td>
+<td>Compile with INFIX debugging facilities present, enabling interactive debugging in supporting interpreters.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-E-3-1">§E.3.1 Character Set Selection (<code>-C</code>)<a class="heading-anchor" href="#sec-E-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>-C</code> switch selects the character encoding used for source file
+interpretation:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Character Set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-C0</code></td>
+<td>Plain ASCII only</td>
+</tr>
+<tr>
+<td><code>-C1</code></td>
+<td>ISO 8859-1 (Latin-1) - <strong>default</strong></td>
+</tr>
+<tr>
+<td><code>-C2</code></td>
+<td>ISO 8859-2 (Latin-2, Central European)</td>
+</tr>
+<tr>
+<td><code>-C3</code></td>
+<td>ISO 8859-3 (Latin-3, South European)</td>
+</tr>
+<tr>
+<td><code>-C4</code></td>
+<td>ISO 8859-4 (Latin-4, North European)</td>
+</tr>
+<tr>
+<td><code>-C5</code></td>
+<td>ISO 8859-5 (Cyrillic)</td>
+</tr>
+<tr>
+<td><code>-C6</code></td>
+<td>ISO 8859-6 (Arabic)</td>
+</tr>
+<tr>
+<td><code>-C7</code></td>
+<td>ISO 8859-7 (Greek)</td>
+</tr>
+<tr>
+<td><code>-C8</code></td>
+<td>ISO 8859-8 (Hebrew)</td>
+</tr>
+<tr>
+<td><code>-C9</code></td>
+<td>ISO 8859-9 (Latin-5, Turkish)</td>
+</tr>
+<tr>
+<td><code>-Cu</code></td>
+<td>UTF-8 (Unicode)</td>
+</tr>
+</tbody>
+</table>
+<p>When <code>-Cu</code> is selected, <code>character_set_unicode</code> is set to <code>TRUE</code> and
+<code>character_set_setting</code> remains at 1 (Latin-1), because the first block of
+Unicode matches ISO 8859-1.</p>
+<h2 id="sec-E-4">§E.4 Plus-Sign Path Options<a class="heading-anchor" href="#sec-E-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Plus-sign options control the directories the compiler looks in for input files
+and writes output files to. They also set the names of certain special output
+files.</p>
+<h3 id="appendix-e--syntax">Syntax<a class="heading-anchor" href="#appendix-e--syntax" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+dir</code></td>
+<td>Shorthand for <code>+include_path=dir</code> - sets the include search path</td>
+</tr>
+<tr>
+<td><code>+name=path</code></td>
+<td>Set the named path variable to the given value</td>
+</tr>
+<tr>
+<td><code>++dir</code></td>
+<td>Shorthand for <code>++include_path=dir</code> - prepends to the include search path</td>
+</tr>
+<tr>
+<td><code>++name=path</code></td>
+<td>Prepend the given directory to the existing path (adds as a new alternative tried first)</td>
+</tr>
+</tbody>
+</table>
+<p>Path variable names are case-insensitive (they are lowercased internally before
+comparison).</p>
+<h3 id="appendix-e--path-variables">Path Variables<a class="heading-anchor" href="#appendix-e--path-variables" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following eight path and filename variables are recognized:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_path</code></td>
+<td>directory path</td>
+<td>Directory to search for the main source file specified on the command line.</td>
+</tr>
+<tr>
+<td><code>include_path</code></td>
+<td>directory path</td>
+<td>Directory (or list of directories) to search for files referenced by <code>Include</code> directives. This is the default path set by the bare <code>+dir</code> syntax.</td>
+</tr>
+<tr>
+<td><code>code_path</code></td>
+<td>directory path</td>
+<td>Directory for the compiled output story file.</td>
+</tr>
+<tr>
+<td><code>icl_path</code></td>
+<td>directory path</td>
+<td>Directory to search for ICL (Inform Command Language) setup files referenced by <code>(filename)</code> syntax.</td>
+</tr>
+<tr>
+<td><code>debugging_name</code></td>
+<td>filename</td>
+<td>The name of the debug information output file (used with <code>-k</code>).</td>
+</tr>
+<tr>
+<td><code>transcript_name</code></td>
+<td>filename</td>
+<td>The name of the game text transcript file (used with <code>-r</code>).</td>
+</tr>
+<tr>
+<td><code>language_name</code></td>
+<td>filename</td>
+<td>The name of the language definition file included by the library (e.g., <code>English</code> for <code>English.h</code>).</td>
+</tr>
+<tr>
+<td><code>charset_map</code></td>
+<td>filename</td>
+<td>The name of the character set mapping file.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-e--alternative-paths">Alternative Paths<a class="heading-anchor" href="#appendix-e--alternative-paths" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The three search-path variables (<code>source_path</code>, <code>include_path</code>, <code>icl_path</code>) can
+contain multiple alternative directories separated by the platform's
+alternative-path character (typically <code>,</code> on most platforms); <code>code_path</code> is
+output-only and cannot hold a list of alternatives. When searching for a file,
+the compiler tries each alternative directory left to right until it finds the
+file.</p>
+<p>Using <code>++</code> (double plus) prepends a new directory to the existing list rather
+than replacing it. For example:</p>
+<pre><code>inform ++include_path=/my/extra/libs game.inf
+</code></pre>
+<p>This adds <code>/my/extra/libs</code> as the first alternative in the include path, before
+any previously set directories.</p>
+<h2 id="sec-E-5">§E.5 Dollar Memory Settings (Summary)<a class="heading-anchor" href="#sec-E-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>$SETTING=value</code> syntax controls compiler memory allocation and code
+generation parameters. Inform 6.44 defines 27 active settings. For full
+descriptions, value limits, and platform-specific defaults, see <strong>Appendix D
+(Compiler Memory Settings Reference)</strong>.</p>
+<p>The complete table - with per-platform defaults, value limits, and individual
+descriptions - is in <strong>Appendix D</strong>: see the settings table in <a href="appendix-d.html#sec-D-2" class="xref">§D.2</a> and the
+per-setting descriptions in <a href="appendix-d.html#sec-D-3" class="xref">§D.3</a>. To keep a single authoritative copy, the
+settings are not re-tabulated here.</p>
+<h2 id="sec-E-6">§E.6 Dollar Special Commands<a class="heading-anchor" href="#sec-E-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Beyond <code>$SETTING=value</code>, the dollar-sign prefix introduces several special
+commands. The compiler processes these internally.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$LIST</code></td>
+<td>List all current setting values for the selected target platform.</td>
+</tr>
+<tr>
+<td><code>$?SETTING</code></td>
+<td>Display a brief explanation of what <code>SETTING</code> does.</td>
+</tr>
+<tr>
+<td><code>$SETTING=value</code></td>
+<td>Set a compiler memory setting to the given numeric value. Setting names are case-insensitive.</td>
+</tr>
+<tr>
+<td><code>$!</code></td>
+<td>List all available trace options with their descriptions.</td>
+</tr>
+<tr>
+<td><code>$!TRACEOPT</code></td>
+<td>Enable trace option <code>TRACEOPT</code> at level 1.</td>
+</tr>
+<tr>
+<td><code>$!TRACEOPT=N</code></td>
+<td>Enable trace option <code>TRACEOPT</code> at level N.</td>
+</tr>
+<tr>
+<td><code>$#SYMBOL=value</code></td>
+<td>Define <code>SYMBOL</code> as a compile-time constant with the given numeric value. Equivalent to <code>Constant SYMBOL = value;</code> in source.</td>
+</tr>
+<tr>
+<td><code>$HUGE</code></td>
+<td>Withdrawn size command. Accepted but ignored (with a warning unless <code>-w</code> is set).</td>
+</tr>
+<tr>
+<td><code>$LARGE</code></td>
+<td>Withdrawn size command. Accepted but ignored (with a warning unless <code>-w</code> is set).</td>
+</tr>
+<tr>
+<td><code>$SMALL</code></td>
+<td>Withdrawn size command. Accepted but ignored (with a warning unless <code>-w</code> is set).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appendix-e--symbol-definition">Symbol Definition (<code>$#</code>)<a class="heading-anchor" href="#appendix-e--symbol-definition" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>$#SYMBOL=value</code> command defines a compile-time constant that can be tested
+in the source using <code>Ifdef</code>, <code>Ifndef</code>, <code>Iftrue</code>, and <code>Iffalse</code> directives.
+Symbol names are required to begin with a letter or underscore and can only
+include alphanumeric characters and underscores thereafter. The value is a
+decimal integer; if omitted, it defaults to 0. For example:</p>
+<pre><code>inform $#BETA_TEST=1 game.inf
+</code></pre>
+<p>This is equivalent to writing <code>Constant BETA_TEST = 1;</code> at the start of the
+source, but the constant is set before any source code is processed.</p>
+<h2 id="sec-E-7">§E.7 Trace Options (<code>$!</code>)<a class="heading-anchor" href="#sec-E-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Trace options provide detailed diagnostic output from various compiler
+subsystems. They are set using the <code>$!TRACEOPT</code> or <code>$!TRACEOPT=N</code> syntax. Higher
+numeric levels produce more verbose output.</p>
+<p>All 18 trace options - with their synonyms, level ranges, and equivalent dash
+switches (both forms set the same internal variable) - are tabulated in
+<strong>Appendix D <a href="appendix-d.html#sec-D-5" class="xref">§D.5</a></strong>; for example, <code>$!ASM=2</code> is exactly equivalent to <code>-a2</code>.</p>
+<p>For practical debugging techniques using trace options, see <a href="ch34.html#sec-34" class="xref">§34</a> (Debugging and
+Testing).</p>
+<h2 id="sec-E-8">§E.8 Double-Dash Long-Form Options<a class="heading-anchor" href="#sec-E-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler accepts GNU-style double-dash options as an alternative to the
+traditional single-character switch syntax. The compiler converts each long-form
+option to its equivalent ICL command before execution.</p>
+<p>The following table lists all 11 long-form options:</p>
+<table>
+<thead>
+<tr>
+<th>Long Option</th>
+<th>Argument</th>
+<th>Equivalent</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--help</code></td>
+<td>-</td>
+<td><code>-h</code></td>
+<td>Print the general help summary. Like <code>-h</code>, this does not exit.</td>
+</tr>
+<tr>
+<td><code>--list</code></td>
+<td>-</td>
+<td><code>$LIST</code></td>
+<td>List all current compiler setting values for the selected target platform.</td>
+</tr>
+<tr>
+<td><code>--size SIZE</code></td>
+<td><code>HUGE</code>, <code>LARGE</code>, or <code>SMALL</code></td>
+<td><code>$HUGE</code> etc.</td>
+<td>Withdrawn size setting. Accepted but prints a warning that it is no longer needed.</td>
+</tr>
+<tr>
+<td><code>--opt SETTING=N</code></td>
+<td><code>SETTING=value</code></td>
+<td><code>$SETTING=N</code></td>
+<td>Set a compiler memory setting. The argument must contain an <code>=</code> sign.</td>
+</tr>
+<tr>
+<td><code>--helpopt SETTING</code></td>
+<td>setting name</td>
+<td><code>$?SETTING</code></td>
+<td>Display a brief explanation of the named setting.</td>
+</tr>
+<tr>
+<td><code>--define SYMBOL=N</code></td>
+<td><code>SYMBOL=value</code></td>
+<td><code>$#SYMBOL=N</code></td>
+<td>Define a compile-time constant symbol.</td>
+</tr>
+<tr>
+<td><code>--path NAME=dir</code></td>
+<td><code>NAME=path</code></td>
+<td><code>+NAME=dir</code></td>
+<td>Set a path variable. The argument must contain an <code>=</code> sign.</td>
+</tr>
+<tr>
+<td><code>--addpath NAME=dir</code></td>
+<td><code>NAME=path</code></td>
+<td><code>++NAME=dir</code></td>
+<td>Prepend a directory to an existing path variable. The argument must contain an <code>=</code> sign.</td>
+</tr>
+<tr>
+<td><code>--config FILE</code></td>
+<td>filename</td>
+<td><code>(FILE)</code></td>
+<td>Read and execute an ICL setup file.</td>
+</tr>
+<tr>
+<td><code>--trace TRACEOPT</code></td>
+<td>trace option</td>
+<td><code>$!TRACEOPT</code></td>
+<td>Set a trace option. Accepts <code>TRACEOPT</code> or <code>TRACEOPT=N</code>.</td>
+</tr>
+<tr>
+<td><code>--helptrace</code></td>
+<td>-</td>
+<td><code>$!</code></td>
+<td>List all available trace options.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-E-9">§E.9 Obsolete Dollar Settings<a class="heading-anchor" href="#sec-E-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler recognizes several settings from earlier versions of Inform that
+are no longer used. The compiler accepts these settings without error, but
+prints a warning message (suppressed by <code>-w</code>). No value is actually changed.</p>
+<p>The complete lists - 10 withdrawn Inform 5 settings and 31 withdrawn Inform 6
+settings, with their original purposes - are in <strong>Appendix D <a href="appendix-d.html#sec-D-4" class="xref">§D.4</a></strong>. To keep a
+single authoritative copy, they are not re-listed here.</p>
+<h2 id="sec-E-10">§E.10 ICL File Format<a class="heading-anchor" href="#sec-E-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>An ICL (Inform Command Language) file is a text file containing compiler
+commands, one per line. ICL files let you store commonly used switch
+combinations and compile multiple source files in sequence.</p>
+<h3 id="appendix-e--referencing-icl-files">Referencing ICL Files<a class="heading-anchor" href="#appendix-e--referencing-icl-files" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>ICL files can be loaded from the command line using parentheses:</p>
+<pre><code>inform (setup.icl) game.inf
+</code></pre>
+<p>Or with the long-form option:</p>
+<pre><code>inform --config setup.icl game.inf
+</code></pre>
+<p>The compiler searches for ICL files in the directory specified by <code>icl_path</code>.</p>
+<h3 id="appendix-e--icl-file-syntax">ICL File Syntax<a class="heading-anchor" href="#appendix-e--icl-file-syntax" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each line of an ICL file must be one of the following:</p>
+<table>
+<thead>
+<tr>
+<th>Line Format</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-switches</code></td>
+<td>A dash switch list (e.g., <code>-Des</code>)</td>
+</tr>
+<tr>
+<td><code>+path_command</code></td>
+<td>A plus-sign path option (e.g., <code>+include_path=/opt/inform/lib</code>)</td>
+</tr>
+<tr>
+<td><code>$command</code></td>
+<td>A dollar command (e.g., <code>$MAX_ABBREVS=80</code>)</td>
+</tr>
+<tr>
+<td><code>(filename)</code></td>
+<td>Load another ICL file</td>
+</tr>
+<tr>
+<td><code>compile source [output]</code></td>
+<td>Compile a source file, optionally specifying an output filename</td>
+</tr>
+<tr>
+<td><code>! comment</code></td>
+<td>A comment (ignored); also accepted after a command on the same line</td>
+</tr>
+<tr>
+<td><em>(empty line)</em></td>
+<td>Ignored</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>compile</code> command is only valid inside ICL files, not on the command line or
+in header comments. It triggers a full compilation of the specified source file.</p>
+<h3 id="appendix-e--example-icl-file">Example ICL File<a class="heading-anchor" href="#appendix-e--example-icl-file" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>! setup.icl - Standard compilation settings
+-Des
++include_path=/usr/share/inform/lib
+$OMIT_UNUSED_ROUTINES=1
+$WARN_UNUSED_ROUTINES=2
+compile game.inf game.z5
+</code></pre>
+<p>An ICL command is recognized as any line starting with <code>+</code>, <code>-</code>, <code>$</code>, or <code>(</code>.
+Any other non-empty, non-comment line is expected to be a <code>compile</code> command.</p>
+<h2 id="sec-E-11">§E.11 Header Comment Switches (<code>!%</code>)<a class="heading-anchor" href="#sec-E-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Source files can embed ICL commands in special header comments at the very start
+of the file. These lines begin with <code>!%</code> and are processed before compilation
+begins.</p>
+<h3 id="appendix-e--syntax-1">Syntax<a class="heading-anchor" href="#appendix-e--syntax-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% -G</span>
+<span class="tok-comment">!% +include_path=../lib</span>
+<span class="tok-comment">!% $MAX_DYNAMIC_STRINGS=64</span>
+</code></pre>
+<p>Each <code>!%</code> line contains exactly one ICL command (using the same syntax as
+command-line arguments or ICL file lines). A regular comment may follow the
+command on the same line, preceded by <code>!</code>.</p>
+<h3 id="appendix-e--rules">Rules<a class="heading-anchor" href="#appendix-e--rules" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Header comment lines must appear at the <strong>very beginning</strong> of the source
+file, before any other content (including blank lines without <code>!%</code>).</li>
+<li>The compiler stops reading header comments as soon as it encounters a line
+that does not begin with <code>!%</code>.</li>
+<li>All ICL command types are accepted: <code>-switches</code>, <code>+path</code>, <code>$settings</code>, and
+<code>(filename)</code>.</li>
+<li>Header comment settings have precedence 1, which is higher than compiled-in
+defaults (precedence 0) but lower than command-line arguments (precedence 2).
+A command-line setting always overrides a header comment setting.</li>
+<li>Dollar-sign settings from header comments use the header-comment precedence
+level (<code>HEADCOM_OPTPREC</code>), while the same settings from the command line or
+ICL files use the command-line precedence level (<code>CMDLINE_OPTPREC</code>).</li>
+</ol>
+<h3 id="appendix-e--example">Example<a class="heading-anchor" href="#appendix-e--example" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">!% -DG</span>
+<span class="tok-comment">!% +include_path=../inform6lib</span>
+<span class="tok-comment">!% $DICT_WORD_SIZE=12</span>
+
+<span class="tok-comment">! This is a regular comment - not a header comment.</span>
+<span class="tok-comment">! The compiler has already stopped reading !% lines.</span>
+
+<span class="tok-directive">Constant</span> Story <span class="tok-str">"My Game"</span>;
+<span class="tok-directive">Constant</span> Headline <span class="tok-str">"<span class="tok-esc">^</span>An interactive fiction.<span class="tok-esc">^</span>"</span>;
+
+<span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;
+</code></pre>
+<p>In this example, the header comments enable the <code>DEBUG</code> constant (<code>-D</code>), select
+Glulx output (<code>-G</code>), set the include path, and increase the dictionary word size
+to 12 characters - all before any source code is processed.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="appendix-d.html"><span class="pn-dir">Previous</span><span class="pn-title">Appendix D: Compiler Memory Settings Reference</span></a><a class="pn pn-next" href="appendix-f.html"><span class="pn-dir">Next</span><span class="pn-title">Appendix F: Veneer Routines Reference</span></a></nav>
+</main>
+</div>
+</body>
+</html>

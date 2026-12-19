@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch27">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 27: Z-Machine Instruction Set (Assembly) - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html" class="active" aria-current="page">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-27">Chapter 27: Z-Machine Instruction Set (Assembly)</h1>
+<p><strong>[Z-machine]</strong> This chapter documents the Z-machine instruction set as
+supported by the compiler. It covers the binary encoding of instructions, the
+complete set of opcodes organized by category, and the assembly-language syntax
+that lets programmers embed Z-machine instructions directly in their source
+code.</p>
+<h2 id="sec-27-1">27.1 Encoding Format: Opcodes, Operand Types<a class="heading-anchor" href="#sec-27-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Every Z-machine instruction consists of an opcode (identifying the operation)
+followed by zero or more operands, and optionally a store destination and/or a
+branch offset. The encoding of each part depends on the instruction's <strong>operand
+count category</strong>.</p>
+<h3 id="sec-27-1-1">27.1.1 Operand Count Categories<a class="heading-anchor" href="#sec-27-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The Z-machine groups instructions into categories based on the number of
+operands they accept. The compiler defines these internally as:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Constant</th>
+<th>Operand Count</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2OP</td>
+<td><code>TWO</code></td>
+<td>Exactly 2 (sometimes 3-4)</td>
+<td>Two-operand instructions</td>
+</tr>
+<tr>
+<td>VAR</td>
+<td><code>VAR</code></td>
+<td>0 to 4</td>
+<td>Variable-operand instructions</td>
+</tr>
+<tr>
+<td>VAR_LONG</td>
+<td><code>VAR_LONG</code></td>
+<td>0 to 8</td>
+<td>Long variable-operand instructions</td>
+</tr>
+<tr>
+<td>1OP</td>
+<td><code>ONE</code></td>
+<td>Exactly 1</td>
+<td>One-operand instructions</td>
+</tr>
+<tr>
+<td>0OP</td>
+<td><code>ZERO</code></td>
+<td>Exactly 0</td>
+<td>Zero-operand instructions</td>
+</tr>
+<tr>
+<td>EXT</td>
+<td><code>EXT</code></td>
+<td>0 to 4</td>
+<td>Extended instructions</td>
+</tr>
+<tr>
+<td>EXT_LONG</td>
+<td><code>EXT_LONG</code></td>
+<td>0 to 8</td>
+<td>Long extended instructions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-27-1-2">27.1.2 Opcode Byte Encoding<a class="heading-anchor" href="#sec-27-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The first byte (or bytes) of an instruction encodes the opcode and sometimes the
+operand types. The compiler writes the opcode byte in <code>assemblez_instruction()</code>
+using the following scheme:</p>
+<p><strong>2OP short form</strong> (when both operands are small constants or variables):</p>
+<pre><code>Bit:  7  6  5  4  3  2  1  0
+     [0] [t1] [t2] [--opcode--]
+</code></pre>
+<ul>
+<li>Bit 7: always 0</li>
+<li>Bit 6 (t1): first operand type (0 = small constant, 1 = variable)</li>
+<li>Bit 5 (t2): second operand type (0 = small constant, 1 = variable)</li>
+<li>Bits 4-0: opcode number (0x00-0x1F)</li>
+</ul>
+<p>If either operand is a <strong>long constant</strong> (2 bytes), the instruction is
+automatically promoted to VAR form by adding <code>0xC0</code> to the opcode byte and
+including a types byte.</p>
+<p><strong>1OP form:</strong></p>
+<pre><code>Bit:  7  6  5  4  3  2  1  0
+     [1] [0] [type] [--opcode--]
+</code></pre>
+<ul>
+<li>Bits 7-6: <code>10</code> (identifies 1OP)</li>
+<li>Bits 5-4: operand type</li>
+<li>Bits 3-0: opcode number (0x00-0x0F)</li>
+</ul>
+<p><strong>0OP form:</strong></p>
+<pre><code>Bit:  7  6  5  4  3  2  1  0
+     [1] [0] [1] [1] [--opcode--]
+</code></pre>
+<ul>
+<li>Bits 7-4: <code>1011</code> (identifies 0OP; top bits = <code>0xB0</code>)</li>
+<li>Bits 3-0: opcode number (0x00-0x0F)</li>
+</ul>
+<p><strong>VAR form:</strong></p>
+<pre><code>Byte 1:  [1] [1] [---opcode---]     (top bits = 0xC0)
+Byte 2:  [types for up to 4 operands]
+</code></pre>
+<ul>
+<li>Bits 7-6 of byte 1: <code>11</code> (identifies VAR)</li>
+<li>Bits 5-0 of byte 1: opcode number (0x00-0x3F); native VAR opcodes have bit 5
+set (0x20-0x3F), while 2OP opcodes promoted to VAR form have bit 5 clear
+(0x00-0x1F)</li>
+<li>Byte 2: operand types, 2 bits each for up to 4 operands</li>
+</ul>
+<p><strong>VAR_LONG form:</strong> Same as VAR but with <strong>two</strong> type bytes, supporting up to 8
+operands.</p>
+<p><strong>EXT form:</strong></p>
+<pre><code>Byte 1:  0xBE (extended prefix)
+Byte 2:  [opcode number]
+Byte 3:  [types for up to 4 operands]
+</code></pre>
+<p>EXT instructions always begin with the prefix byte <code>0xBE</code>, followed by the
+opcode number and a types byte.</p>
+<p><strong>EXT_LONG form:</strong> Same as EXT but with <strong>two</strong> type bytes, supporting up to 8
+operands.</p>
+<h3 id="sec-27-1-3">27.1.3 Operand Type Encoding<a class="heading-anchor" href="#sec-27-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each operand's type is encoded as a 2-bit value:</p>
+<table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Type</th>
+<th>Size</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00</code></td>
+<td>Large constant</td>
+<td>2 bytes</td>
+<td>A 16-bit constant value</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>Small constant</td>
+<td>1 byte</td>
+<td>An 8-bit constant value (0-255)</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td>Variable</td>
+<td>1 byte</td>
+<td>A variable number (0 = stack, 1-15 = locals, 16-255 = globals)</td>
+</tr>
+<tr>
+<td><code>11</code></td>
+<td>Omitted</td>
+<td>0 bytes</td>
+<td>No operand in this position</td>
+</tr>
+</tbody>
+</table>
+<p>In types bytes, operand types are packed from the most significant bits
+downward. For a VAR instruction with a single types byte:</p>
+<pre><code>Bit:  7  6  5  4  3  2  1  0
+     [op1 ] [op2 ] [op3 ] [op4 ]
+</code></pre>
+<p>Unused operand positions are filled with <code>11</code> (omitted). For a VAR_LONG
+instruction, a second types byte provides positions for operands 5-8.</p>
+<h3 id="sec-27-1-4">27.1.4 Store Destinations<a class="heading-anchor" href="#sec-27-1-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Instructions that produce a result (flagged with <code>St</code> in the opcode table)
+include a <strong>store byte</strong> after the operands. This byte gives the variable number
+where the result is stored:</p>
+<ul>
+<li>0: push onto the stack</li>
+<li>1-15: local variable</li>
+<li>16-255: global variable</li>
+</ul>
+<h3 id="sec-27-1-5">27.1.5 Branch Offsets<a class="heading-anchor" href="#sec-27-1-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Instructions that can branch (flagged with <code>Br</code>) include a branch specification
+after the operands (and after any store byte).</p>
+<p><strong>Short branch (1 byte):</strong></p>
+<pre><code>Bit:  7     6    5  4  3  2  1  0
+     [pol] [1]  [------offset------]
+</code></pre>
+<ul>
+<li>Bit 7: branch polarity (1 = branch on true, 0 = branch on false)</li>
+<li>Bit 6: 1 indicates short form</li>
+<li>Bits 5-0: 6-bit offset, or special values:
+<ul>
+<li>0 = return false from current routine</li>
+<li>1 = return true from current routine</li>
+<li>2-63 = branch forward by (offset - 2) bytes</li>
+</ul>
+</li>
+</ul>
+<p><strong>Long branch (2 bytes):</strong></p>
+<pre><code>Byte 1:  [pol] [0] [-----high 6 bits-----]
+Byte 2:  [----------low 8 bits-----------]
+</code></pre>
+<ul>
+<li>Bit 7 of byte 1: branch polarity</li>
+<li>Bit 6 of byte 1: 0 indicates long form</li>
+<li>Remaining 14 bits: signed offset from the address after the branch bytes
+(offset - 2 gives the actual displacement)</li>
+</ul>
+<h2 id="sec-27-2">27.2 Instruction Categories and Flags<a class="heading-anchor" href="#sec-27-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-27-2-1">27.2.1 Opcode Flags<a class="heading-anchor" href="#sec-27-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each opcode in the compiler's tables carries a set of flags describing its
+behavior:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>St</code></td>
+<td>1</td>
+<td>Instruction stores a result</td>
+</tr>
+<tr>
+<td><code>Br</code></td>
+<td>2</td>
+<td>Instruction has a branch</td>
+</tr>
+<tr>
+<td><code>Rf</code></td>
+<td>4</td>
+<td>Execution never continues past this instruction (return or unconditional jump)</td>
+</tr>
+<tr>
+<td><code>St2</code></td>
+<td>8</td>
+<td>Second-to-last operand is a store destination (Glulx only)</td>
+</tr>
+</tbody>
+</table>
+<p>An instruction may combine flags. For example, <code>get_sibling</code> has flags <code>St+Br</code>
+(3), meaning it both stores a result and branches.</p>
+<h3 id="sec-27-2-2">27.2.2 Special Operand Rules<a class="heading-anchor" href="#sec-27-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Some opcodes have unusual operand assembly rules, indicated by the <code>op_rules</code>
+field:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VARIAB</code></td>
+<td>1</td>
+<td>First operand is a variable number, assembled as a small constant</td>
+</tr>
+<tr>
+<td><code>TEXT</code></td>
+<td>2</td>
+<td>One text operand, Z-encoded inline in the instruction stream</td>
+</tr>
+<tr>
+<td><code>LABEL</code></td>
+<td>3</td>
+<td>One operand is a label, assembled as a long constant offset</td>
+</tr>
+<tr>
+<td><code>CALL</code></td>
+<td>4</td>
+<td>First operand is a routine name, assembled as a packed address</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>VARIAB</code> rule:</strong> Used by opcodes like <code>inc</code>, <code>dec</code>, <code>store</code>, <code>load</code>, <code>pull</code>,
+<code>inc_chk</code>, and <code>dec_chk</code>. The first operand names a variable (given as a
+variable name in assembly). Still, it is encoded as a small constant holding the
+variable's number rather than as a variable reference.</p>
+<p><strong><code>TEXT</code> rule:</strong> Used only by <code>print</code> and <code>print_ret</code>. The operand is a
+double-quoted string that is Z-encoded directly into the instruction stream.</p>
+<p><strong><code>LABEL</code> rule:</strong> Used only by <code>jump</code>. The operand is a label name, encoded as a
+2-byte offset.</p>
+<p><strong><code>CALL</code> rule:</strong> Used by all call instructions (<code>call</code>, <code>call_vs</code>, <code>call_2s</code>,
+<code>call_1s</code>, <code>call_vn</code>, <code>call_2n</code>, <code>call_1n</code>, <code>call_vs2</code>, <code>call_vn2</code>). The first
+operand is a routine name that is assembled as a packed address.</p>
+<h3 id="sec-27-2-3">27.2.3 Flags 2 Requirements<a class="heading-anchor" href="#sec-27-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Some opcodes set a bit in the story file's Flags 2 header word when they are
+used. This informs the interpreter that the game requires certain features. The
+<code>flags2_set</code> field in the opcode table specifies which bit to set:</p>
+<table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>Feature</th>
+<th>Opcodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Pictures</td>
+<td><code>draw_picture</code>, <code>picture_data</code>, <code>erase_picture</code>, <code>picture_table</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Undo</td>
+<td><code>save_undo</code>, <code>restore_undo</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Mouse</td>
+<td><code>read_mouse</code>, <code>mouse_window</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Colours</td>
+<td><code>set_colour</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sound effects</td>
+<td><code>sound_effect</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Menus</td>
+<td><code>make_menu</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-27-3">27.3 Opcodes by Version<a class="heading-anchor" href="#sec-27-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The complete per-opcode reference - every opcode with its code, operand
+category, version availability, flags, rules, Flags 2 bit, and a short
+description - is in <a href="#sec-27-8" class="xref">§27.8</a>, organized by operand-count category. This section
+summarises what each Z-machine version contributes, and details the opcodes
+whose encoding changes between versions.</p>
+<h3 id="sec-27-3-1">27.3.1 Version Evolution<a class="heading-anchor" href="#sec-27-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Version 3</strong> provides the base instruction set: the arithmetic, comparison,
+object-tree, property, array, input/output, and control-flow opcodes that all
+later versions inherit.</li>
+<li><strong>Version 4</strong> adds result-storing and extra call forms (<code>call_2s</code>, <code>call_1s</code>,
+<code>call_vs2</code>) and the screen-model opcodes (<code>erase_window</code>, <code>set_cursor</code>,
+<code>read_char</code>, <code>scan_table</code>, and related).</li>
+<li><strong>Version 5</strong> adds the discard-result call forms (<code>call_2n</code>, <code>call_1n</code>,
+<code>call_vn</code>, <code>call_vn2</code>), text opcodes (<code>tokenise</code>, <code>encode_text</code>,
+<code>check_arg_count</code>, <code>print_table</code>, <code>copy_table</code>), and the EXT range
+(<code>log_shift</code>, <code>art_shift</code>, <code>set_font</code>, <code>save_undo</code>, <code>restore_undo</code>, and more).
+<code>not</code> also moves from 1OP <code>$0F</code> to VAR <code>$38</code>, freeing <code>$0F</code> for <code>call_1n</code>.
+Versions 7 and 8 share this same instruction set: the compiler resolves their
+opcodes with an instruction-set number of 5, so &quot;5+&quot; in the reference tables
+covers versions 5, 7, and 8 alike.</li>
+<li><strong>Version 6</strong> adds the graphics and windowing EXT opcodes (<code>draw_picture</code>,
+<code>picture_data</code>, <code>move_window</code>, <code>window_size</code>, <code>make_menu</code>, <code>read_mouse</code>, and
+related).</li>
+<li><strong>Z-Machine Standard 1.0</strong> adds <code>print_unicode</code> and <code>check_unicode</code>;
+<strong>Standard 1.1</strong> adds <code>set_true_colour</code> and <code>buffer_screen</code>.</li>
+</ul>
+<p>For the exact version availability of every opcode, see the <strong>Ver</strong> column of
+the reference tables in <a href="#sec-27-8" class="xref">§27.8</a>.</p>
+<h3 id="sec-27-3-2">27.3.2 Version-Variant Opcodes<a class="heading-anchor" href="#sec-27-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Several opcodes change their encoding or behavior between Z-machine versions.
+The compiler tracks these in the <code>extension_table_z[]</code> array. When the compiler
+encounters one of these opcodes, it selects the appropriate form based on the
+target version.</p>
+<p><strong><code>not</code> - Bitwise NOT:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Category</th>
+<th>Code</th>
+<th>Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>1OP</td>
+<td><code>0x0F</code></td>
+<td>St</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1OP</td>
+<td><code>0x0F</code></td>
+<td>St</td>
+</tr>
+<tr>
+<td>5+</td>
+<td>VAR</td>
+<td><code>0x38</code></td>
+<td>St</td>
+</tr>
+</tbody>
+</table>
+<p>In versions 3 and 4, <code>not</code> is a 1OP instruction at opcode <code>0x0F</code> that stores its
+result. From version 5 onwards, it becomes a VAR instruction at opcode <code>0x38</code>
+(still storing); the freed 1OP <code>0x0F</code> slot is then reused by <code>call_1n</code>.</p>
+<p><strong><code>save</code> - Save game state:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Category</th>
+<th>Code</th>
+<th>Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>0OP</td>
+<td><code>0x05</code></td>
+<td>Br</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0OP</td>
+<td><code>0x05</code></td>
+<td>St</td>
+</tr>
+<tr>
+<td>5+</td>
+<td>EXT</td>
+<td><code>0x00</code></td>
+<td>St</td>
+</tr>
+</tbody>
+</table>
+<p>In version 3, <code>save</code> is a 0OP instruction that branches on success/failure. In
+version 4, it becomes a 0OP that stores a result. From version 5 onwards, it is
+an EXT instruction that stores a result.</p>
+<p><strong><code>restore</code> - Restore game state:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Category</th>
+<th>Code</th>
+<th>Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>0OP</td>
+<td><code>0x06</code></td>
+<td>Br</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0OP</td>
+<td><code>0x06</code></td>
+<td>St</td>
+</tr>
+<tr>
+<td>5+</td>
+<td>EXT</td>
+<td><code>0x01</code></td>
+<td>St</td>
+</tr>
+</tbody>
+</table>
+<p>Follows the same pattern as <code>save</code>.</p>
+<p><strong><code>pull</code> - Pull from stack:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Category</th>
+<th>Code</th>
+<th>Flags</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3-5</td>
+<td>VAR</td>
+<td><code>0x29</code></td>
+<td>-</td>
+<td>VARIAB</td>
+</tr>
+<tr>
+<td>6</td>
+<td>VAR</td>
+<td><code>0x29</code></td>
+<td>St</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>In versions 3-5, <code>pull</code> takes a variable reference as its operand (the variable
+to receive the popped value). In version 6, it stores the result using the
+standard store mechanism.</p>
+<p><strong><code>read</code> - Read a line of input:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Category</th>
+<th>Code</th>
+<th>Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>VAR</td>
+<td><code>0x24</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td>4+</td>
+<td>VAR</td>
+<td><code>0x24</code></td>
+<td>St</td>
+</tr>
+</tbody>
+</table>
+<p>In version 3, <code>read</code> takes no store operand. From version 4 onwards, it stores a
+result. In assembly, this opcode is typed as <code>sread</code> (version 3) or <code>aread</code>
+(version 4+) after the <code>@</code> prefix; <code>read</code> is its name in the reference tables
+but is not itself accepted as an <code>@</code> mnemonic.</p>
+<h2 id="sec-27-4">27.4 The <code>@</code> Assembly Notation<a class="heading-anchor" href="#sec-27-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>You can embed Z-machine instructions directly in source code using the <code>@</code>
+prefix. The assembly statement begins with <code>@</code>, followed by the opcode name and
+its operands, and terminates with a semicolon.</p>
+<h3 id="sec-27-4-1">27.4.1 Basic Syntax<a class="heading-anchor" href="#sec-27-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The general form of an assembly statement is:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@opcode</span> operand1 operand2 ... ;
+</code></pre>
+<p>For example:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@add</span> <span class="tok-num">3</span> <span class="tok-num">4</span> -&gt; result;
+<span class="tok-asm">@jz</span> x ?is_zero;
+<span class="tok-asm">@print</span> <span class="tok-str">"Hello, world!"</span>;
+</code></pre>
+<p>Spaces separate the operands. There are no commas between operands.</p>
+<h3 id="sec-27-4-2">27.4.2 Store Destinations<a class="heading-anchor" href="#sec-27-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For opcodes that store a result (those with the <code>St</code> flag), the store
+destination is specified with <code>-&gt;</code> followed by a variable name or <code>sp</code> (to push
+the result onto the stack):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@add</span> x y -&gt; result;        <span class="tok-comment">! Store sum in 'result'</span>
+<span class="tok-asm">@random</span> <span class="tok-num">100</span> -&gt; sp;          <span class="tok-comment">! Push random number onto stack</span>
+<span class="tok-asm">@get_parent</span> obj -&gt; parent;  <span class="tok-comment">! Store parent object number</span>
+</code></pre>
+<p>If no explicit <code>-&gt;</code> is given, the compiler automatically uses the last operand
+as the store destination (which must be a variable). Use explicit <code>-&gt;</code> for
+clarity.</p>
+<h3 id="sec-27-4-3">27.4.3 Branch Destinations<a class="heading-anchor" href="#sec-27-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For opcodes that branch (those with the <code>Br</code> flag), the branch destination is
+specified with <code>?</code> (branch on true) or <code>?~</code> (branch on false), followed by a
+label name:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@je</span> x y ?equal;              <span class="tok-comment">! Branch to 'equal' if x == y</span>
+<span class="tok-asm">@test_attr</span> obj a ?~no_attr;  <span class="tok-comment">! Branch to 'no_attr' if object lacks attribute</span>
+<span class="tok-asm">@jz</span> count ?done;             <span class="tok-comment">! Branch to 'done' if count is zero</span>
+</code></pre>
+<p>Two special branch targets are available:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@je</span> x y ?<span class="tok-keyword">rtrue</span>;              <span class="tok-comment">! Return true if x == y</span>
+<span class="tok-asm">@jz</span> count ?<span class="tok-keyword">rfalse</span>;           <span class="tok-comment">! Return false if count is zero</span>
+</code></pre>
+<p><code>?rtrue</code> and <code>?rfalse</code> cause the routine to return true (1) or false (0)
+respectively, rather than branching to a label. These are encoded efficiently as
+special values in the branch offset.</p>
+<h3 id="sec-27-4-4">27.4.4 Labels<a class="heading-anchor" href="#sec-27-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Assembly labels are defined using the standard label syntax (a dot followed by
+the label name) and referenced in branch operands:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ MyRoutine x;
+    <span class="tok-asm">@jz</span> x ?is_zero;
+    <span class="tok-asm">@print_num</span> x;
+    <span class="tok-asm">@new_line</span>;
+    <span class="tok-asm">@rtrue</span>;
+  .is_zero;
+    <span class="tok-asm">@print</span> <span class="tok-str">"Zero!"</span>;
+    <span class="tok-asm">@new_line</span>;
+    <span class="tok-asm">@rfalse</span>;
+];
+</code></pre>
+<p>For the <code>jump</code> opcode, the operand is a label name (not prefixed with <code>?</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@jump</span> done;
+...
+.done;
+</code></pre>
+<h3 id="sec-27-4-5">27.4.5 Text Operands<a class="heading-anchor" href="#sec-27-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>print</code> and <code>print_ret</code> opcodes take a double-quoted string as their
+operand. The string is Z-encoded directly into the instruction stream:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@print</span> <span class="tok-str">"Hello, world!"</span>;
+<span class="tok-asm">@print_ret</span> <span class="tok-str">"Goodbye!"</span>;    <span class="tok-comment">! Also prints newline and returns true</span>
+</code></pre>
+<h3 id="sec-27-4-6">27.4.6 Indirect Addressing<a class="heading-anchor" href="#sec-27-4-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Opcodes with the <code>VARIAB</code> operand rule (such as <code>inc</code>, <code>dec</code>, <code>store</code>, <code>load</code>,
+<code>pull</code>, <code>inc_chk</code>, <code>dec_chk</code>) take a variable reference as their first operand.
+The variable name is assembled as a small constant holding the variable's
+number.</p>
+<p>To use <em>indirect</em> addressing - where the variable number is itself stored in
+another variable - enclose the first operand in square brackets:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@inc</span> [x];       <span class="tok-comment">! Increment the variable whose number is stored in x</span>
+<span class="tok-asm">@load</span> [x] -&gt; y; <span class="tok-comment">! Load the value of the variable numbered by x into y</span>
+</code></pre>
+<p>Without brackets, a variable name is treated as a literal reference to that
+specific variable.</p>
+<h3 id="sec-27-4-7">27.4.7 The <code>sp</code> Variable<a class="heading-anchor" href="#sec-27-4-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>In assembly statements, the name <code>sp</code> refers to the stack pointer (variable
+number 0). It can be used as an operand to push or pop values:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@push</span> value;        <span class="tok-comment">! Same as: push value onto stack</span>
+<span class="tok-asm">@pull</span> sp;           <span class="tok-comment">! Pop stack (discarding the value)</span>
+<span class="tok-asm">@add</span> x y -&gt; sp;     <span class="tok-comment">! Push the sum onto the stack</span>
+<span class="tok-asm">@storew</span> table <span class="tok-num">0</span> sp; <span class="tok-comment">! Store top-of-stack into table entry</span>
+</code></pre>
+<h2 id="sec-27-5">27.5 Custom Opcode Syntax<a class="heading-anchor" href="#sec-27-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler lets you emit arbitrary Z-machine opcodes that may not be in the
+compiler's built-in opcode table. This is done using a double-quoted opcode
+specification string after <code>@</code>.</p>
+<h3 id="sec-27-5-1">27.5.1 Syntax<a class="heading-anchor" href="#sec-27-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span><span class="tok-str">"TYPE:NUMBERflags"</span> operands... ;
+</code></pre>
+<p>Where:</p>
+<ul>
+<li><strong>TYPE</strong> is one of: <code>0OP</code>, <code>1OP</code>, <code>2OP</code>, <code>VAR</code>, <code>EXT</code>, <code>VAR_LONG</code>, <code>EXT_LONG</code></li>
+<li><strong>NUMBER</strong> is the opcode number (decimal) within the type's range</li>
+<li><strong>flags</strong> are optional single characters:
+<ul>
+<li><code>B</code> - the opcode has a branch</li>
+<li><code>S</code> - the opcode stores a result</li>
+<li><code>T</code> - the opcode takes a text operand</li>
+<li><code>I</code> - the first operand uses indirect addressing (variable number)</li>
+<li><code>F</code> <em>n</em> - set bit <em>n</em> in Flags 2</li>
+</ul>
+</li>
+</ul>
+<h3 id="sec-27-5-2">27.5.2 Opcode Number Ranges<a class="heading-anchor" href="#sec-27-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each type has a valid range of opcode numbers:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Minimum</th>
+<th>Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0OP</code></td>
+<td>0</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>1OP</code></td>
+<td>0</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>2OP</code></td>
+<td>0</td>
+<td>31</td>
+</tr>
+<tr>
+<td><code>VAR</code></td>
+<td>32</td>
+<td>63</td>
+</tr>
+<tr>
+<td><code>VAR_LONG</code></td>
+<td>32</td>
+<td>63</td>
+</tr>
+<tr>
+<td><code>EXT</code></td>
+<td>0</td>
+<td>255</td>
+</tr>
+<tr>
+<td><code>EXT_LONG</code></td>
+<td>0</td>
+<td>255</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-27-5-3">27.5.3 Examples<a class="heading-anchor" href="#sec-27-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Emit a VAR opcode number 40 that stores a result:</span>
+<span class="tok-asm">@</span><span class="tok-str">"VAR:40S"</span> arg1 arg2 -&gt; result;
+
+<span class="tok-comment">! Emit an EXT opcode number 20 that branches:</span>
+<span class="tok-asm">@</span><span class="tok-str">"EXT:20B"</span> value ?label;
+
+<span class="tok-comment">! Emit a 2OP opcode number 30 with no special flags:</span>
+<span class="tok-asm">@</span><span class="tok-str">"2OP:30"</span> x y;
+
+<span class="tok-comment">! Emit an EXT opcode that sets Flags 2 bit 9:</span>
+<span class="tok-asm">@</span><span class="tok-str">"EXT:100F9"</span> arg1 arg2;
+</code></pre>
+<p>This feature is useful for experimenting with opcodes defined in newer versions
+of the Z-Machine Specification that the compiler may not yet support, or for
+testing custom interpreter extensions.</p>
+<h2 id="sec-27-6">27.6 Inline Byte and Word Assembly<a class="heading-anchor" href="#sec-27-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Beyond structured opcode assembly, raw bytes or words can be emitted directly
+into the code stream using <code>@-&gt;</code> and <code>@--&gt;</code>.</p>
+<h3 id="sec-27-6-1">27.6.1 Byte Assembly (<code>@-&gt;</code>)<a class="heading-anchor" href="#sec-27-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span>-&gt; value1 value2 value3 ... ;
+</code></pre>
+<p>Each value is truncated to 8 bits and emitted as a raw byte into the code area.
+Values must be known constants (no backpatchable references are allowed). The
+compiler issues a warning if any value is 256 or greater.</p>
+<p>Example:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Emit three raw bytes into the code stream:</span>
+<span class="tok-asm">@</span>-&gt; <span class="tok-num">$BE</span> <span class="tok-num">$05</span> <span class="tok-num">$FF</span>;
+</code></pre>
+<h3 id="sec-27-6-2">27.6.2 Word Assembly (<code>@--&gt;</code>)<a class="heading-anchor" href="#sec-27-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@</span>--&gt; value1 value2 ... ;
+</code></pre>
+<p>Each value is emitted as a 2-byte big-endian word. Unlike byte assembly, word
+values may contain backpatchable references (such as routine addresses or string
+addresses), because the marker is recorded on the high byte.</p>
+<p>Example:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Emit two raw words into the code stream:</span>
+<span class="tok-asm">@</span>--&gt; <span class="tok-num">$1234</span> MyRoutine;
+</code></pre>
+<h3 id="sec-27-6-3">27.6.3 Use Cases<a class="heading-anchor" href="#sec-27-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Inline byte and word assembly is rarely needed in ordinary programming.
+Potential uses include:</p>
+<ul>
+<li>Emitting raw data that must appear at a specific position in the code area</li>
+<li>Constructing instruction sequences that the compiler's assembly parser does
+not directly support</li>
+<li>Embedding lookup tables in the code stream</li>
+</ul>
+<p><strong>Warning:</strong> Inline assembly is not checked for correctness. Emitting invalid
+bytes can produce a story file that crashes the interpreter. Use these features
+only when no alternative exists.</p>
+<h2 id="sec-27-7">27.7 Common Assembly Patterns<a class="heading-anchor" href="#sec-27-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section illustrates common patterns for using Z-machine assembly in source
+code. Assembly is useful for performance-critical code, direct hardware access,
+or operations that cannot be expressed in high-level source.</p>
+<h3 id="sec-27-7-1">27.7.1 Stack Manipulation<a class="heading-anchor" href="#sec-27-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@push</span> value;          <span class="tok-comment">! Push a value onto the stack</span>
+<span class="tok-asm">@pull</span> variable;       <span class="tok-comment">! Pop the stack into a variable</span>
+
+<span class="tok-comment">! Using the stack as a temporary:</span>
+<span class="tok-asm">@push</span> x;
+<span class="tok-comment">! ... do something that modifies x ...</span>
+<span class="tok-asm">@pull</span> x;              <span class="tok-comment">! Restore x from the stack</span>
+</code></pre>
+<h3 id="sec-27-7-2">27.7.2 Object Tree Traversal<a class="heading-anchor" href="#sec-27-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Get the parent, child, and sibling of an object:</span>
+<span class="tok-asm">@get_parent</span> obj -&gt; p;
+<span class="tok-asm">@get_child</span> obj -&gt; c ?has_children;
+<span class="tok-asm">@get_sibling</span> obj -&gt; s ?has_sibling;
+
+<span class="tok-comment">! Traverse all children of an object:</span>
+[ PrintChildren obj child;
+    <span class="tok-asm">@get_child</span> obj -&gt; child ?~done;
+  .loop;
+    <span class="tok-asm">@print_obj</span> child;
+    <span class="tok-asm">@new_line</span>;
+    <span class="tok-asm">@get_sibling</span> child -&gt; child ?loop;
+  .done;
+];
+</code></pre>
+<h3 id="sec-27-7-3">27.7.3 Direct Property Access<a class="heading-anchor" href="#sec-27-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Get a property value:</span>
+<span class="tok-asm">@get_prop</span> obj prop_num -&gt; value;
+
+<span class="tok-comment">! Set a property value:</span>
+<span class="tok-asm">@put_prop</span> obj prop_num new_value;
+
+<span class="tok-comment">! Get the address and length of property data:</span>
+<span class="tok-asm">@get_prop_addr</span> obj prop_num -&gt; addr;
+<span class="tok-asm">@get_prop_len</span> addr -&gt; len;
+</code></pre>
+<h3 id="sec-27-7-4">27.7.4 Memory Access<a class="heading-anchor" href="#sec-27-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Read from and write to memory:</span>
+<span class="tok-asm">@loadw</span> base index -&gt; value;     <span class="tok-comment">! value = base--&gt;index</span>
+<span class="tok-asm">@loadb</span> base index -&gt; value;     <span class="tok-comment">! value = base-&gt;index</span>
+<span class="tok-asm">@storew</span> base index new_value;   <span class="tok-comment">! base--&gt;index = new_value</span>
+<span class="tok-asm">@storeb</span> base index new_value;   <span class="tok-comment">! base-&gt;index = new_value</span>
+</code></pre>
+<h3 id="sec-27-7-5">27.7.5 Conditional Branching<a class="heading-anchor" href="#sec-27-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Compare two values:</span>
+<span class="tok-asm">@je</span> x y ?are_equal;
+<span class="tok-asm">@jl</span> x y ?x_is_less;
+<span class="tok-asm">@jg</span> x y ?x_is_greater;
+
+<span class="tok-comment">! Test a value against zero:</span>
+<span class="tok-asm">@jz</span> x ?is_zero;
+
+<span class="tok-comment">! Test attributes:</span>
+<span class="tok-asm">@test_attr</span> obj light ?has_light;
+
+<span class="tok-comment">! Test if object is a child of another:</span>
+<span class="tok-asm">@jin</span> child parent ?is_child;
+
+<span class="tok-comment">! Test a bitmask:</span>
+<span class="tok-asm">@test</span> flags mask ?all_bits_set;
+</code></pre>
+<h3 id="sec-27-7-6">27.7.6 Arithmetic<a class="heading-anchor" href="#sec-27-7-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-asm">@add</span> x y -&gt; sum;
+<span class="tok-asm">@sub</span> x y -&gt; diff;
+<span class="tok-asm">@mul</span> x y -&gt; product;
+<span class="tok-asm">@div</span> x y -&gt; quotient;
+<span class="tok-asm">@mod</span> x y -&gt; remainder;
+
+<span class="tok-comment">! Increment and decrement with branch:</span>
+<span class="tok-asm">@inc_chk</span> score <span class="tok-num">100</span> ?reached_max;
+<span class="tok-asm">@dec_chk</span> lives <span class="tok-num">0</span> ?game_over;
+
+<span class="tok-comment">! Bitwise operations:</span>
+<span class="tok-asm">@or</span> x y -&gt; result;
+<span class="tok-asm">@and</span> x y -&gt; result;
+<span class="tok-asm">@not</span> x -&gt; result;         <span class="tok-comment">! In v5+, this is: @"VAR:56S" x -&gt; result;</span>
+
+<span class="tok-comment">! Shifting (v5+):</span>
+<span class="tok-asm">@log_shift</span> x <span class="tok-num">2</span> -&gt; result;    <span class="tok-comment">! Logical shift left by 2</span>
+<span class="tok-asm">@log_shift</span> x -<span class="tok-num">3</span> -&gt; result;   <span class="tok-comment">! Logical shift right by 3</span>
+<span class="tok-asm">@art_shift</span> x -<span class="tok-num">1</span> -&gt; result;   <span class="tok-comment">! Arithmetic shift right by 1</span>
+</code></pre>
+<h3 id="sec-27-7-7">27.7.7 I/O Operations<a class="heading-anchor" href="#sec-27-7-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Output:</span>
+<span class="tok-asm">@print</span> <span class="tok-str">"Hello!"</span>;
+<span class="tok-asm">@print_char</span> <span class="tok-num">65</span>;           <span class="tok-comment">! Print 'A'</span>
+<span class="tok-asm">@print_num</span> <span class="tok-num">42</span>;            <span class="tok-comment">! Print "42"</span>
+<span class="tok-asm">@print_obj</span> obj;           <span class="tok-comment">! Print object's short name</span>
+<span class="tok-asm">@new_line</span>;
+
+<span class="tok-comment">! Input (v4+):</span>
+<span class="tok-asm">@aread</span> text_buffer parse_buffer -&gt; result;  <span class="tok-comment">! Read a line of input</span>
+<span class="tok-asm">@read_char</span> <span class="tok-num">1</span> -&gt; ch;       <span class="tok-comment">! Read a single keypress</span>
+
+<span class="tok-comment">! Unicode (ZSpec 1.0+):</span>
+<span class="tok-asm">@print_unicode</span> <span class="tok-num">$00e9</span>;     <span class="tok-comment">! Print 'é' by Unicode value</span>
+</code></pre>
+<h3 id="sec-27-7-8">27.7.8 Calling Routines<a class="heading-anchor" href="#sec-27-7-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The Z-machine provides several calling conventions that differ in whether they
+store the return value or discard it, and in how many arguments they accept:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Calls that store the result:</span>
+<span class="tok-asm">@call_vs</span> routine arg1 arg2 arg3 -&gt; result;  <span class="tok-comment">! 0-3 args (VAR)</span>
+<span class="tok-asm">@call_vs2</span> routine a1 a2 a3 a4 -&gt; result;   <span class="tok-comment">! 0-7 args (VAR_LONG)</span>
+<span class="tok-asm">@call_2s</span> routine arg1 -&gt; result;            <span class="tok-comment">! exactly 1 arg (2OP)</span>
+<span class="tok-asm">@call_1s</span> routine -&gt; result;                 <span class="tok-comment">! 0 args (1OP)</span>
+
+<span class="tok-comment">! Calls that discard the result:</span>
+<span class="tok-asm">@call_vn</span> routine arg1 arg2;                 <span class="tok-comment">! 0-3 args (VAR)</span>
+<span class="tok-asm">@call_vn2</span> routine a1 a2 a3 a4 a5;          <span class="tok-comment">! 0-7 args (VAR_LONG)</span>
+<span class="tok-asm">@call_2n</span> routine arg1;                      <span class="tok-comment">! exactly 1 arg (2OP)</span>
+<span class="tok-asm">@call_1n</span> routine;                           <span class="tok-comment">! 0 args (1OP)</span>
+</code></pre>
+<p>Use the &quot;s&quot; variants (store) when you need the return value. The &quot;n&quot; variants
+(no-store) are used when you can discard the return value, saving one byte in
+the instruction encoding.</p>
+<h3 id="sec-27-7-9">27.7.9 Save and Restore<a class="heading-anchor" href="#sec-27-7-9" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Save/restore undo (v5+):</span>
+<span class="tok-asm">@save_undo</span> -&gt; result;
+<span class="tok-asm">@jz</span> result ?undo_not_available;
+<span class="tok-comment">! result: 0 = failed, 1 = saved, 2 = restored from undo</span>
+
+<span class="tok-asm">@restore_undo</span> -&gt; result;
+<span class="tok-comment">! If successful, execution continues from the matching save_undo</span>
+<span class="tok-comment">! with result = 2</span>
+
+<span class="tok-comment">! Save/restore to file (v5+, EXT form):</span>
+<span class="tok-asm">@save</span> table bytes name prompt -&gt; result;
+<span class="tok-asm">@restore</span> table bytes name prompt -&gt; result;
+</code></pre>
+<h3 id="sec-27-7-10">27.7.10 Catch and Throw (v5+)<a class="heading-anchor" href="#sec-27-7-10" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Catch the current stack frame:</span>
+<span class="tok-asm">@catch</span> -&gt; frame;
+
+<span class="tok-comment">! ... later, unwind the stack back to that frame:</span>
+<span class="tok-asm">@throw</span> return_value frame;
+</code></pre>
+<p><code>catch</code> stores a stack frame identifier. <code>throw</code> unwinds the stack to the
+identified frame and causes the routine that executed <code>catch</code> to return with the
+given value. This provides a non-local return mechanism.</p>
+<h2 id="sec-27-8">27.8 Opcode Reference Tables<a class="heading-anchor" href="#sec-27-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following tables present the complete opcode set in a format suitable for
+quick reference. Each table is organized by operand count category.</p>
+<h3 id="sec-27-8-1">27.8.1 2OP Opcodes<a class="heading-anchor" href="#sec-27-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Code</th>
+<th>Ver</th>
+<th>Flags</th>
+<th>Rules</th>
+<th>F2</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>je</code></td>
+<td><code>$01</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>-</td>
+<td>-</td>
+<td>Jump if equal (up to 4 operands in VAR form)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>jl</code></td>
+<td><code>$02</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>-</td>
+<td>-</td>
+<td>Jump if less than (signed)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>jg</code></td>
+<td><code>$03</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>-</td>
+<td>-</td>
+<td>Jump if greater than (signed)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>dec_chk</code></td>
+<td><code>$04</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>VARIAB</td>
+<td>-</td>
+<td>Decrement variable and branch if less than value</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>inc_chk</code></td>
+<td><code>$05</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>VARIAB</td>
+<td>-</td>
+<td>Increment variable and branch if greater than value</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>jin</code></td>
+<td><code>$06</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>-</td>
+<td>-</td>
+<td>Jump if object <em>a</em> is a direct child of object <em>b</em></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>test</code></td>
+<td><code>$07</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>-</td>
+<td>-</td>
+<td>Branch if all bits in <em>bitmap</em> are set in <em>flags</em></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>or</code></td>
+<td><code>$08</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Bitwise OR</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>and</code></td>
+<td><code>$09</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Bitwise AND</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>test_attr</code></td>
+<td><code>$0A</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>-</td>
+<td>-</td>
+<td>Branch if object has attribute</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>set_attr</code></td>
+<td><code>$0B</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Set attribute on object</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>clear_attr</code></td>
+<td><code>$0C</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Clear attribute on object</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>store</code></td>
+<td><code>$0D</code></td>
+<td>3+</td>
+<td>-</td>
+<td>VARIAB</td>
+<td>-</td>
+<td>Store value into variable</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>insert_obj</code></td>
+<td><code>$0E</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Move object to become first child of destination</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>loadw</code></td>
+<td><code>$0F</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Load word from array: <code>array--&gt;index</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>loadb</code></td>
+<td><code>$10</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Load byte from array: <code>array-&gt;index</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>get_prop</code></td>
+<td><code>$11</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Get property value of object</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>get_prop_addr</code></td>
+<td><code>$12</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Get byte address of property data</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>get_next_prop</code></td>
+<td><code>$13</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Get number of next property after given one</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>add</code></td>
+<td><code>$14</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Signed addition</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>sub</code></td>
+<td><code>$15</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Signed subtraction</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>mul</code></td>
+<td><code>$16</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Signed multiplication</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>div</code></td>
+<td><code>$17</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Signed integer division</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>mod</code></td>
+<td><code>$18</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Signed remainder</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>call_2s</code></td>
+<td><code>$19</code></td>
+<td>4+</td>
+<td>St</td>
+<td>CALL</td>
+<td>-</td>
+<td>Call routine with 1 argument, store result</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>call_2n</code></td>
+<td><code>$1A</code></td>
+<td>5+</td>
+<td>-</td>
+<td>CALL</td>
+<td>-</td>
+<td>Call routine with 1 argument, discard result</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>set_colour</code></td>
+<td><code>$1B</code></td>
+<td>5+</td>
+<td>-</td>
+<td>-</td>
+<td>6</td>
+<td>Set foreground and background colors (sets Flags 2, bit 6)</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>throw</code></td>
+<td><code>$1C</code></td>
+<td>5+</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Throw a value to a catch frame</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-27-8-2">27.8.2 1OP Opcodes<a class="heading-anchor" href="#sec-27-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Code</th>
+<th>Ver</th>
+<th>Flags</th>
+<th>Rules</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>jz</code></td>
+<td><code>$00</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>-</td>
+<td>Branch if value is zero</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>get_sibling</code></td>
+<td><code>$01</code></td>
+<td>3+</td>
+<td>St+Br</td>
+<td>-</td>
+<td>Get sibling of object; branch if it exists</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>get_child</code></td>
+<td><code>$02</code></td>
+<td>3+</td>
+<td>St+Br</td>
+<td>-</td>
+<td>Get first child of object; branch if it exists</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>get_parent</code></td>
+<td><code>$03</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>Get parent of object</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>get_prop_len</code></td>
+<td><code>$04</code></td>
+<td>3+</td>
+<td>St</td>
+<td>-</td>
+<td>Get length of property data in bytes</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>inc</code></td>
+<td><code>$05</code></td>
+<td>3+</td>
+<td>-</td>
+<td>VARIAB</td>
+<td>Increment variable</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>dec</code></td>
+<td><code>$06</code></td>
+<td>3+</td>
+<td>-</td>
+<td>VARIAB</td>
+<td>Decrement variable</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>print_addr</code></td>
+<td><code>$07</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>Print string at byte address</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>call_1s</code></td>
+<td><code>$08</code></td>
+<td>4+</td>
+<td>St</td>
+<td>CALL</td>
+<td>Call routine with 0 arguments, store result</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>remove_obj</code></td>
+<td><code>$09</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>Remove object from object tree</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>print_obj</code></td>
+<td><code>$0A</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>Print short name of object</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>ret</code></td>
+<td><code>$0B</code></td>
+<td>3+</td>
+<td>Rf</td>
+<td>-</td>
+<td>Return value from current routine</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>jump</code></td>
+<td><code>$0C</code></td>
+<td>3+</td>
+<td>Rf</td>
+<td>LABEL</td>
+<td>Unconditional jump to label</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>print_paddr</code></td>
+<td><code>$0D</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>Print string at packed address</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>load</code></td>
+<td><code>$0E</code></td>
+<td>3+</td>
+<td>St</td>
+<td>VARIAB</td>
+<td>Load value of variable</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>not</code> / <code>call_1n</code></td>
+<td><code>$0F</code></td>
+<td>3-4 / 5+</td>
+<td>St / -</td>
+<td>- / CALL</td>
+<td>Bitwise NOT (v3-4); call routine, discarding the result (v5+)</td>
+</tr>
+</tbody>
+</table>
+<p>Note: opcode <code>$0F</code> in the 1OP range is <code>not</code> (with store) in versions 3 and 4,
+and <code>call_1n</code> from version 5 onwards. From version 5, <code>not</code> itself becomes a VAR
+instruction at <code>$38</code>.</p>
+<h3 id="sec-27-8-3">27.8.3 0OP Opcodes<a class="heading-anchor" href="#sec-27-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Code</th>
+<th>Ver</th>
+<th>Flags</th>
+<th>Rules</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>rtrue</code></td>
+<td><code>$00</code></td>
+<td>3+</td>
+<td>Rf</td>
+<td>-</td>
+<td>Return true (1) from current routine</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rfalse</code></td>
+<td><code>$01</code></td>
+<td>3+</td>
+<td>Rf</td>
+<td>-</td>
+<td>Return false (0) from current routine</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>print</code></td>
+<td><code>$02</code></td>
+<td>3+</td>
+<td>-</td>
+<td>TEXT</td>
+<td>Print inline Z-encoded string</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>print_ret</code></td>
+<td><code>$03</code></td>
+<td>3+</td>
+<td>Rf</td>
+<td>TEXT</td>
+<td>Print inline string, print newline, return true</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>nop</code></td>
+<td><code>$04</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>No operation</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>save</code></td>
+<td><code>$05</code></td>
+<td>3</td>
+<td>Br</td>
+<td>-</td>
+<td>Save game state (v3 only; changes in v4+)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>restore</code></td>
+<td><code>$06</code></td>
+<td>3</td>
+<td>Br</td>
+<td>-</td>
+<td>Restore game state (v3 only; changes in v4+)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>restart</code></td>
+<td><code>$07</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>Restart the game</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>ret_popped</code></td>
+<td><code>$08</code></td>
+<td>3+</td>
+<td>Rf</td>
+<td>-</td>
+<td>Return top-of-stack value</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>pop</code> / <code>catch</code></td>
+<td><code>$09</code></td>
+<td>3-4 / 5+</td>
+<td>- / St</td>
+<td>-</td>
+<td>Discard top-of-stack value (v3-4); catch a stack frame (v5+)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>quit</code></td>
+<td><code>$0A</code></td>
+<td>3+</td>
+<td>Rf</td>
+<td>-</td>
+<td>Terminate the program</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>new_line</code></td>
+<td><code>$0B</code></td>
+<td>3+</td>
+<td>-</td>
+<td>-</td>
+<td>Print a newline character</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>show_status</code></td>
+<td><code>$0C</code></td>
+<td>3</td>
+<td>-</td>
+<td>-</td>
+<td>Update the status line (v3 only)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>verify</code></td>
+<td><code>$0D</code></td>
+<td>3+</td>
+<td>Br</td>
+<td>-</td>
+<td>Verify the story file checksum</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>piracy</code></td>
+<td><code>$0F</code></td>
+<td>5+</td>
+<td>Br</td>
+<td>-</td>
+<td>Branch if story file is genuine (always branches in practice)</td>
+</tr>
+</tbody>
+</table>
+<p>Note: opcode <code>$09</code> is <code>pop</code> in versions 3-4 and <code>catch</code> (with store) from
+version 5 onwards. <code>save</code> and <code>restore</code> at <code>$05</code>/<code>$06</code> are 0OP instructions in
+versions 3 and 4 (branch form in V3, store form in V4); they move to EXT form in
+version 5 and later (see <a href="#sec-27-3-2" class="xref">§27.3.2</a>).</p>
+<h3 id="sec-27-8-4">27.8.4 VAR Opcodes<a class="heading-anchor" href="#sec-27-8-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Code</th>
+<th>Ver</th>
+<th>Form</th>
+<th>Flags</th>
+<th>Rules</th>
+<th>F2</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>call</code> / <code>call_vs</code></td>
+<td><code>$20</code></td>
+<td>3+ / 4+</td>
+<td>VAR</td>
+<td>St</td>
+<td>CALL</td>
+<td>-</td>
+<td>Call routine with 0-3 arguments, storing the result</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>storew</code></td>
+<td><code>$21</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Store word into array: <code>array--&gt;index = value</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>storeb</code></td>
+<td><code>$22</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Store byte into array: <code>array-&gt;index = value</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>put_prop</code></td>
+<td><code>$23</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Set property value of object</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>read</code></td>
+<td><code>$24</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>- (v3) / St (v4+)</td>
+<td>-</td>
+<td>-</td>
+<td>Read a line of input (v3 &quot;sread&quot; form: no store)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>print_char</code></td>
+<td><code>$25</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Print ZSCII character</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>print_num</code></td>
+<td><code>$26</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Print signed number in decimal</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>random</code></td>
+<td><code>$27</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Generate random number, or seed the generator</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>push</code></td>
+<td><code>$28</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Push value onto the stack</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>pull</code></td>
+<td><code>$29</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>- (v3-5) / St (v6)</td>
+<td>VARIAB (v3-5)</td>
+<td>-</td>
+<td>Pull value from stack into variable (v3-5; changes in v6)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>split_window</code></td>
+<td><code>$2A</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Split screen into upper and lower windows</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>set_window</code></td>
+<td><code>$2B</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Select output window</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>call_vs2</code></td>
+<td><code>$2C</code></td>
+<td>4+</td>
+<td>VAR_LONG</td>
+<td>St</td>
+<td>CALL</td>
+<td>-</td>
+<td>Call routine with 0-7 arguments, store result (VAR_LONG)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>erase_window</code></td>
+<td><code>$2D</code></td>
+<td>4+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Erase a window</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>erase_line</code></td>
+<td><code>$2E</code></td>
+<td>4+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Erase to end of line</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>set_cursor</code></td>
+<td><code>$2F</code></td>
+<td>4+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Set cursor position</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>get_cursor</code></td>
+<td><code>$30</code></td>
+<td>4+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Get cursor position into a table</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>set_text_style</code></td>
+<td><code>$31</code></td>
+<td>4+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Set text style (bold, italic, fixed-width, etc.)</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>buffer_mode</code></td>
+<td><code>$32</code></td>
+<td>4+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Enable or disable output buffering</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>output_stream</code></td>
+<td><code>$33</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Enable or disable an output stream</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>input_stream</code></td>
+<td><code>$34</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Select an input stream</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>sound_effect</code></td>
+<td><code>$35</code></td>
+<td>3+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>7</td>
+<td>Play or stop a sound effect (sets Flags 2, bit 7)</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>read_char</code></td>
+<td><code>$36</code></td>
+<td>4+</td>
+<td>VAR</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Read a single keypress</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>scan_table</code></td>
+<td><code>$37</code></td>
+<td>4+</td>
+<td>VAR</td>
+<td>St+Br</td>
+<td>-</td>
+<td>-</td>
+<td>Search a table for a value</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>not</code></td>
+<td><code>$38</code></td>
+<td>5+</td>
+<td>VAR</td>
+<td>St</td>
+<td>-</td>
+<td>-</td>
+<td>Bitwise NOT (v5+ VAR form)</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>call_vn</code></td>
+<td><code>$39</code></td>
+<td>5+</td>
+<td>VAR</td>
+<td>-</td>
+<td>CALL</td>
+<td>-</td>
+<td>Call routine with 0-3 arguments, discard result</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>call_vn2</code></td>
+<td><code>$3A</code></td>
+<td>5+</td>
+<td>VAR_LONG</td>
+<td>-</td>
+<td>CALL</td>
+<td>-</td>
+<td>Call routine with 0-7 arguments, discard result (VAR_LONG)</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>tokenise</code></td>
+<td><code>$3B</code></td>
+<td>5+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Tokenise text buffer into parse buffer</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>encode_text</code></td>
+<td><code>$3C</code></td>
+<td>5+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Encode text to dictionary form</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>copy_table</code></td>
+<td><code>$3D</code></td>
+<td>5+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Copy or zero a table</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>print_table</code></td>
+<td><code>$3E</code></td>
+<td>5+</td>
+<td>VAR</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Print a rectangular area of text</td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>check_arg_count</code></td>
+<td><code>$3F</code></td>
+<td>5+</td>
+<td>VAR</td>
+<td>Br</td>
+<td>-</td>
+<td>-</td>
+<td>Branch if argument <em>n</em> was provided to current routine</td>
+</tr>
+</tbody>
+</table>
+<p>Note: the input opcode listed here as <code>read</code> (VAR <code>$24</code>) is the compiler's
+internal table name. The mnemonic actually typed after <code>@</code> is <code>sread</code> in version
+3 (no store) and <code>aread</code> in version 4 and later (storing); <code>read</code> itself is not
+accepted as an <code>@</code> opcode name.</p>
+<h3 id="sec-27-8-5">27.8.5 EXT Opcodes<a class="heading-anchor" href="#sec-27-8-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Code</th>
+<th>Ver</th>
+<th>Flags</th>
+<th>F2</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>save</code></td>
+<td><code>$00</code></td>
+<td>5+</td>
+<td>St</td>
+<td>-</td>
+<td>Save game state (v5+ EXT form)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>restore</code></td>
+<td><code>$01</code></td>
+<td>5+</td>
+<td>St</td>
+<td>-</td>
+<td>Restore game state (v5+ EXT form)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>log_shift</code></td>
+<td><code>$02</code></td>
+<td>5+</td>
+<td>St</td>
+<td>-</td>
+<td>Logical shift (positive = left, negative = right)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>art_shift</code></td>
+<td><code>$03</code></td>
+<td>5+</td>
+<td>St</td>
+<td>-</td>
+<td>Arithmetic shift (sign-extending right shift)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>set_font</code></td>
+<td><code>$04</code></td>
+<td>5+</td>
+<td>St</td>
+<td>-</td>
+<td>Set font and return previous font number</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>draw_picture</code></td>
+<td><code>$05</code></td>
+<td>6</td>
+<td>-</td>
+<td>3</td>
+<td>Draw a picture resource</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>picture_data</code></td>
+<td><code>$06</code></td>
+<td>6</td>
+<td>Br</td>
+<td>3</td>
+<td>Get picture dimensions; branch if picture exists</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>erase_picture</code></td>
+<td><code>$07</code></td>
+<td>6</td>
+<td>-</td>
+<td>3</td>
+<td>Erase a picture area</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>set_margins</code></td>
+<td><code>$08</code></td>
+<td>6</td>
+<td>-</td>
+<td>-</td>
+<td>Set left and right margins</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>save_undo</code></td>
+<td><code>$09</code></td>
+<td>5+</td>
+<td>St</td>
+<td>4</td>
+<td>Save undo state (sets Flags 2, bit 4)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>restore_undo</code></td>
+<td><code>$0A</code></td>
+<td>5+</td>
+<td>St</td>
+<td>4</td>
+<td>Restore undo state (sets Flags 2, bit 4)</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>print_unicode</code></td>
+<td><code>$0B</code></td>
+<td>5+ (ZSpec 1.0)</td>
+<td>-</td>
+<td>-</td>
+<td>Print a Unicode character</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>check_unicode</code></td>
+<td><code>$0C</code></td>
+<td>5+ (ZSpec 1.0)</td>
+<td>St</td>
+<td>-</td>
+<td>Check if a Unicode character can be printed and read</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>set_true_colour</code></td>
+<td><code>$0D</code></td>
+<td>5+ (ZSpec 1.1)</td>
+<td>-</td>
+<td>-</td>
+<td>Set foreground and background using true-colour values (v5+)</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>move_window</code></td>
+<td><code>$10</code></td>
+<td>6</td>
+<td>-</td>
+<td>-</td>
+<td>Move a window</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>window_size</code></td>
+<td><code>$11</code></td>
+<td>6</td>
+<td>-</td>
+<td>-</td>
+<td>Resize a window</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>window_style</code></td>
+<td><code>$12</code></td>
+<td>6</td>
+<td>-</td>
+<td>-</td>
+<td>Set window style flags</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>get_wind_prop</code></td>
+<td><code>$13</code></td>
+<td>6</td>
+<td>St</td>
+<td>-</td>
+<td>Get a window property</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>scroll_window</code></td>
+<td><code>$14</code></td>
+<td>6</td>
+<td>-</td>
+<td>-</td>
+<td>Scroll a window</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>pop_stack</code></td>
+<td><code>$15</code></td>
+<td>6</td>
+<td>-</td>
+<td>-</td>
+<td>Pop values from a stack</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>read_mouse</code></td>
+<td><code>$16</code></td>
+<td>6</td>
+<td>-</td>
+<td>5</td>
+<td>Read mouse position and buttons</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>mouse_window</code></td>
+<td><code>$17</code></td>
+<td>6</td>
+<td>-</td>
+<td>5</td>
+<td>Set window for mouse input</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>push_stack</code></td>
+<td><code>$18</code></td>
+<td>6</td>
+<td>Br</td>
+<td>-</td>
+<td>Push a value onto a stack; branch on success</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>put_wind_prop</code></td>
+<td><code>$19</code></td>
+<td>6</td>
+<td>-</td>
+<td>-</td>
+<td>Set a window property</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>print_form</code></td>
+<td><code>$1A</code></td>
+<td>6</td>
+<td>-</td>
+<td>-</td>
+<td>Print a formatted table</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>make_menu</code></td>
+<td><code>$1B</code></td>
+<td>6</td>
+<td>Br</td>
+<td>8</td>
+<td>Create a menu; branch on success</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>picture_table</code></td>
+<td><code>$1C</code></td>
+<td>6</td>
+<td>-</td>
+<td>3</td>
+<td>Preload picture resources</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>buffer_screen</code></td>
+<td><code>$1D</code></td>
+<td>6 (ZSpec 1.1)</td>
+<td>St</td>
+<td>-</td>
+<td>Control screen buffering</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-27-8-6">27.8.6 Table Legend<a class="heading-anchor" href="#sec-27-8-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The columns in the reference tables above are:</p>
+<ul>
+<li><strong>#</strong>: Local row counter within each table (for cross-referencing within the
+table); it is not the internal <code>*_zc</code> opcode index from the compiler's
+<code>header.h</code></li>
+<li><strong>Name</strong>: The assembly language name used with the <code>@</code> prefix</li>
+<li><strong>Code</strong>: The opcode number (hexadecimal) within its category</li>
+<li><strong>Ver</strong>: The Z-machine version(s) where this opcode is available</li>
+<li><strong>Form</strong>: The operand count category (if different from the table's default)</li>
+<li><strong>Flags</strong>: <code>St</code> = stores result, <code>Br</code> = branches, <code>Rf</code> = never continues
+(return/jump), <code>St+Br</code> = stores and branches</li>
+<li><strong>Rules</strong>: <code>VARIAB</code> = first operand is a variable number, <code>CALL</code> = first
+operand is a routine packed address, <code>TEXT</code> = inline Z-encoded string, <code>LABEL</code>
+= label offset</li>
+<li><strong>F2</strong>: If non-zero, the Flags 2 header bit is set when this opcode is
+assembled</li>
+</ul>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch26.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 26: The Z-Machine Architecture</span></a><a class="pn pn-next" href="ch28.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 28: The Glulx Architecture</span></a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en" data-page="appendix-b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix B: Attribute and Property Reference - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html" class="active" aria-current="page">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-B">Appendix B: Attribute and Property Reference</h1>
+<p>This appendix provides complete tables of every standard attribute and property
+defined by the standard library and the compiler. For detailed explanations,
+usage examples, and semantic discussions, see each table row's Reference column,
+which points to the Part 3 section where that attribute or property is discussed
+alongside the system it serves; <a href="ch17.html#sec-17-2" class="xref">§17.2</a> introduces how the library declares
+attributes and common properties.</p>
+<h2 id="sec-B-1">§B.1 Attributes<a class="heading-anchor" href="#sec-B-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Attributes are single-bit boolean flags stored on every object. The library
+declares them in <code>linklpa.h</code> using the <code>Attribute</code> directive. The library
+automatically assigns each attribute a number, starting from 0, in declaration
+order.</p>
+<h3 id="sec-B-1-1">§B.1.1 Standard Attributes<a class="heading-anchor" href="#sec-B-1-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The standard library declares the following 31 attributes in <code>linklpa.h</code>. The
+Number column shows the attribute number the compiler assigns in declaration
+order.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Number</th>
+<th>Name</th>
+<th>Alias</th>
+<th>Category</th>
+<th>Set By</th>
+<th>Description</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td><code>animate</code></td>
+<td></td>
+<td>Object type</td>
+<td>Game author</td>
+<td>Object is a living creature; enables <code>life</code> processing</td>
+<td><a href="ch17.html#sec-17-12-1" class="xref">§17.12.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td><code>absent</code></td>
+<td><code>non_floating</code></td>
+<td>State</td>
+<td>Game author / lib</td>
+<td>Suppresses <code>found_in</code> floating; temporarily removes from play</td>
+<td><a href="ch17.html#sec-17-13-3" class="xref">§17.13.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>clothing</code></td>
+<td></td>
+<td>Object type</td>
+<td>Game author</td>
+<td>Object can be worn by the player</td>
+<td><a href="ch17.html#sec-17-9" class="xref">§17.9</a></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td><code>concealed</code></td>
+<td></td>
+<td>Visibility</td>
+<td>Game author</td>
+<td>Hidden from room descriptions but reachable by name</td>
+<td><a href="ch17.html#sec-17-11-3" class="xref">§17.11.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td><code>container</code></td>
+<td></td>
+<td>Object type</td>
+<td>Game author</td>
+<td>Object can hold other objects inside it</td>
+<td><a href="ch17.html#sec-17-7" class="xref">§17.7</a></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td><code>door</code></td>
+<td></td>
+<td>Object type</td>
+<td>Game author</td>
+<td>Object is a door connecting two rooms</td>
+<td><a href="ch17.html#sec-17-8" class="xref">§17.8</a></td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td><code>edible</code></td>
+<td></td>
+<td>Physical</td>
+<td>Game author</td>
+<td>Object can be eaten (removed from play on <code>Eat</code>)</td>
+<td><a href="ch17.html#sec-17-10-1" class="xref">§17.10.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td><code>enterable</code></td>
+<td></td>
+<td>Physical</td>
+<td>Game author</td>
+<td>Player can enter or sit on this object</td>
+<td><a href="ch17.html#sec-17-7-1" class="xref">§17.7.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td><code>general</code></td>
+<td></td>
+<td>State</td>
+<td>Game author</td>
+<td>General-purpose flag with no built-in semantics</td>
+<td><a href="ch17.html#sec-17-14-1" class="xref">§17.14.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td><code>light</code></td>
+<td></td>
+<td>Physical</td>
+<td>Game author / lib</td>
+<td>Object provides illumination</td>
+<td><a href="ch17.html#sec-17-6-1" class="xref">§17.6.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td><code>lockable</code></td>
+<td></td>
+<td>Physical</td>
+<td>Game author</td>
+<td>Container or door can be locked/unlocked</td>
+<td><a href="ch17.html#sec-17-7-1" class="xref">§17.7.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td><code>locked</code></td>
+<td></td>
+<td>State</td>
+<td>Game author / lib</td>
+<td>Container or door is currently locked</td>
+<td><a href="ch17.html#sec-17-7-1" class="xref">§17.7.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td><code>moved</code></td>
+<td></td>
+<td>State</td>
+<td>Library</td>
+<td>Set when player first picks up the object</td>
+<td><a href="ch17.html#sec-17-14-2" class="xref">§17.14.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td><code>on</code></td>
+<td></td>
+<td>State</td>
+<td>Library</td>
+<td>Switchable object is currently switched on</td>
+<td><a href="ch17.html#sec-17-10-2" class="xref">§17.10.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td><code>open</code></td>
+<td></td>
+<td>State</td>
+<td>Game author / lib</td>
+<td>Container or door is currently open</td>
+<td><a href="ch17.html#sec-17-7-1" class="xref">§17.7.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td><code>openable</code></td>
+<td></td>
+<td>Physical</td>
+<td>Game author</td>
+<td>Container or door can be opened and closed</td>
+<td><a href="ch17.html#sec-17-7-1" class="xref">§17.7.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td><code>proper</code></td>
+<td></td>
+<td>Gender/name</td>
+<td>Game author</td>
+<td>Proper noun - printed without an article</td>
+<td><a href="ch21.html#sec-21-2" class="xref">§21.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">17</td>
+<td><code>scenery</code></td>
+<td></td>
+<td>Visibility</td>
+<td>Game author</td>
+<td>Part of room description; not listed separately; not takeable</td>
+<td><a href="ch17.html#sec-17-11-1" class="xref">§17.11.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">18</td>
+<td><code>scored</code></td>
+<td></td>
+<td>State</td>
+<td>Game author</td>
+<td>Contributes to automatic scoring when visited/taken</td>
+<td><a href="ch17.html#sec-17-14-4" class="xref">§17.14.4</a></td>
+</tr>
+<tr>
+<td style="text-align:right">19</td>
+<td><code>static</code></td>
+<td></td>
+<td>Visibility</td>
+<td>Game author</td>
+<td>Cannot be taken; listed normally in room descriptions</td>
+<td><a href="ch17.html#sec-17-11-2" class="xref">§17.11.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td><code>supporter</code></td>
+<td></td>
+<td>Object type</td>
+<td>Game author</td>
+<td>Objects can be placed on top of this object</td>
+<td><a href="ch17.html#sec-17-7" class="xref">§17.7</a></td>
+</tr>
+<tr>
+<td style="text-align:right">21</td>
+<td><code>switchable</code></td>
+<td></td>
+<td>Physical</td>
+<td>Game author</td>
+<td>Object has an on/off state controlled by <code>SwitchOn</code>/<code>SwitchOff</code></td>
+<td><a href="ch17.html#sec-17-10-2" class="xref">§17.10.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">22</td>
+<td><code>talkable</code></td>
+<td></td>
+<td>Object type</td>
+<td>Game author</td>
+<td>Non-animate object can receive conversation commands</td>
+<td><a href="ch17.html#sec-17-12-5" class="xref">§17.12.5</a></td>
+</tr>
+<tr>
+<td style="text-align:right">23</td>
+<td><code>transparent</code></td>
+<td></td>
+<td>Visibility</td>
+<td>Game author</td>
+<td>Contents visible even when closed</td>
+<td><a href="ch17.html#sec-17-7-1" class="xref">§17.7.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">24</td>
+<td><code>visited</code></td>
+<td></td>
+<td>State</td>
+<td>Library</td>
+<td>Room has been entered by the player at least once</td>
+<td><a href="ch17.html#sec-17-14-3" class="xref">§17.14.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">25</td>
+<td><code>workflag</code></td>
+<td></td>
+<td>Internal</td>
+<td>Library</td>
+<td>Temporary flag used internally by library list routines</td>
+<td><a href="ch21.html#sec-21-5" class="xref">§21.5</a></td>
+</tr>
+<tr>
+<td style="text-align:right">26</td>
+<td><code>worn</code></td>
+<td></td>
+<td>State</td>
+<td>Library</td>
+<td>Clothing is currently being worn by the player</td>
+<td><a href="ch17.html#sec-17-9" class="xref">§17.9</a></td>
+</tr>
+<tr>
+<td style="text-align:right">27</td>
+<td><code>male</code></td>
+<td></td>
+<td>Gender/name</td>
+<td>Game author</td>
+<td>Object uses masculine pronouns (he/him)</td>
+<td><a href="ch17.html#sec-17-12-2" class="xref">§17.12.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">28</td>
+<td><code>female</code></td>
+<td></td>
+<td>Gender/name</td>
+<td>Game author</td>
+<td>Object uses feminine pronouns (she/her)</td>
+<td><a href="ch17.html#sec-17-12-2" class="xref">§17.12.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">29</td>
+<td><code>neuter</code></td>
+<td></td>
+<td>Gender/name</td>
+<td>Game author</td>
+<td>Object uses neuter pronouns (it/its)</td>
+<td><a href="ch17.html#sec-17-12-2" class="xref">§17.12.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td><code>pluralname</code></td>
+<td></td>
+<td>Gender/name</td>
+<td>Game author</td>
+<td>Object uses plural pronouns (they/them)</td>
+<td><a href="ch17.html#sec-17-12-2" class="xref">§17.12.2</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Alias:</strong> <code>non_floating</code> is declared as an alias for <code>absent</code> on the same
+source line. Both names refer to attribute number 1.</p>
+<h3 id="sec-B-1-2">§B.1.2 Conditional Attributes<a class="heading-anchor" href="#sec-B-1-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following attribute is only defined when the game is compiled with Infix
+debugging support:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Number</th>
+<th>Name</th>
+<th>Condition</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td><code>infix__watching</code></td>
+<td><code>#Ifdef INFIX</code></td>
+<td>Marks an object as being watched by the Infix debugger</td>
+</tr>
+</tbody>
+</table>
+<p>When <code>INFIX</code> is not defined, the library attributes occupy numbers 0-30 and
+attribute 31 is the first one available for user-defined attributes. When
+<code>INFIX</code> is defined, the compiler pre-creates the <code>infix__watching</code> symbol as
+attribute 0 before processing any source files; the library's standard
+attributes are then assigned numbers 1-31, and user-defined attributes begin
+at 32.</p>
+<blockquote>
+<p><strong>Note:</strong> The compiler pre-creates <code>infix__watching</code> at number 0, and
+<code>no_attributes</code> is initialized to 1 when <code>INFIX</code> is set, so the library's
+<code>Attribute</code> declarations begin numbering from 1 (<code>animate</code> at 1, <code>pluralname</code>
+at 31). The library's conditional <code>Attribute infix__watching</code> block in
+<code>linklpa.h</code> is guarded by <code>#Ifndef infix__watching</code> to avoid re-declaring a
+symbol the compiler already created.</p>
+</blockquote>
+<h3 id="sec-B-1-3">§B.1.3 VM Attribute Capacity<a class="heading-anchor" href="#sec-B-1-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The number of attributes an object can hold is determined by the target virtual
+machine:</p>
+<p><strong>[Z-machine v3]</strong> Each object has 4 attribute bytes, supporting 32 attributes
+(numbered 0-31). The library's 31 attributes (<code>animate</code> ... <code>pluralname</code>)
+already occupy 0-30, leaving only attribute 31 available for game-specific use;
+with Infix enabled, there is no headroom at all.</p>
+<p><strong>[Z-machine v4+]</strong> Each object has 6 attribute bytes, supporting 48 attributes
+(numbered 0-47). The library uses attributes 0-30 (or 1-31 with Infix, with
+<code>infix__watching</code> at 0), leaving 16-17 attributes available for game-specific
+use. The 6-byte size is fixed and cannot be changed.</p>
+<p><strong>[Glulx]</strong> Each object has <code>NUM_ATTR_BYTES</code> attribute bytes, defaulting to 7
+(56 attributes, numbered 0-55). You can increase this via the compiler setting
+<code>$NUM_ATTR_BYTES</code>. The value must be a multiple of four, plus three (i.e., 7,
+11, 15, 19, ...). The maximum is <code>MAX_NUM_ATTR_BYTES</code> = 39, giving up to 312
+attributes.</p>
+<p>To define game-specific attributes, use the <code>Attribute</code> directive in your source
+code after the library includes:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Attribute</span> is_magic;       <span class="tok-comment">! Next available number after library attributes</span>
+<span class="tok-directive">Attribute</span> is_fragile;
+</code></pre>
+<h2 id="sec-B-2">§B.2 Common Properties (Library-Defined)<a class="heading-anchor" href="#sec-B-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Common properties are declared by the library in <code>linklpa.h</code> using the
+<code>Property</code> directive. Every object in the game has a slot for each common
+property, initialized to the declared default value. The compiler also creates
+three built-in common properties before processing any library code.</p>
+<h3 id="sec-B-2-1">§B.2.1 Complete Property Table<a class="heading-anchor" href="#sec-B-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Properties are numbered starting from 1. The compiler reserves properties 1-3
+internally; the library declares properties starting from number 4. The table
+below lists all common properties in numeric order.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Number</th>
+<th>Name</th>
+<th>Default</th>
+<th style="text-align:center">Additive</th>
+<th>Value Type(s)</th>
+<th>Description</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td><code>name</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">Yes</td>
+<td>Dictionary words</td>
+<td>Words the parser uses to recognize this object</td>
+<td><a href="ch19.html#sec-19-5" class="xref">§19.5</a></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><em>(class inheritance)</em></td>
+<td><code>0</code></td>
+<td style="text-align:center">Yes</td>
+<td><em>(compiler internal)</em></td>
+<td>Stores class membership chain; not directly accessible</td>
+<td>-</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td><em>(instance variables table)</em></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td><em>(compiler internal, Z-code only)</em></td>
+<td>Address of individual property table; reserved in Glulx</td>
+<td>-</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td><code>before</code></td>
+<td><code>NULL</code></td>
+<td style="text-align:center">Yes</td>
+<td>Routine</td>
+<td>Intercepts actions before processing; return <code>true</code> to block</td>
+<td><a href="ch18.html#sec-18-3" class="xref">§18.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td><code>after</code></td>
+<td><code>NULL</code></td>
+<td style="text-align:center">Yes</td>
+<td>Routine</td>
+<td>Called after successful action; return <code>true</code> to suppress message</td>
+<td><a href="ch18.html#sec-18-3" class="xref">§18.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td><code>life</code></td>
+<td><code>NULL</code></td>
+<td style="text-align:center">Yes</td>
+<td>Routine</td>
+<td>Handles actions directed at animate objects</td>
+<td><a href="ch18.html#sec-18-4" class="xref">§18.4</a></td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td><code>n_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>North exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td><code>s_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>South exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td><code>e_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>East exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td><code>w_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>West exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td><code>ne_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>Northeast exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td><code>nw_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>Northwest exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td><code>se_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>Southeast exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td><code>sw_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>Southwest exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td><code>u_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>Up exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td><code>d_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>Down exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">17</td>
+<td><code>in_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>In exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">18</td>
+<td><code>out_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room, door, routine, or string</td>
+<td>Out exit destination</td>
+<td><a href="ch17.html#sec-17-4-1" class="xref">§17.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">19</td>
+<td><code>door_to</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room or routine</td>
+<td>Destination when going through a door</td>
+<td><a href="ch17.html#sec-17-8-1" class="xref">§17.8.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td><code>with_key</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Object</td>
+<td>Key object required to lock/unlock</td>
+<td><a href="ch17.html#sec-17-8-1" class="xref">§17.8.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">21</td>
+<td><code>door_dir</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Direction property or routine</td>
+<td>Direction property the door occupies</td>
+<td><a href="ch17.html#sec-17-8-1" class="xref">§17.8.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">22</td>
+<td><code>invent</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Routine</td>
+<td>Custom inventory listing routine</td>
+<td><a href="ch21.html#sec-21-4" class="xref">§21.4</a></td>
+</tr>
+<tr>
+<td style="text-align:right">23</td>
+<td><code>plural</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String</td>
+<td>Plural form of the object name</td>
+<td><a href="ch21.html#sec-21-4" class="xref">§21.4</a></td>
+</tr>
+<tr>
+<td style="text-align:right">24</td>
+<td><code>add_to_scope</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Object, list, or routine</td>
+<td>Adds objects to scope dynamically</td>
+<td><a href="ch23.html#sec-23-5-3" class="xref">§23.5.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">25</td>
+<td><code>list_together</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String, number, or routine</td>
+<td>Groups objects together in listings</td>
+<td><a href="ch21.html#sec-21-4" class="xref">§21.4</a></td>
+</tr>
+<tr>
+<td style="text-align:right">26</td>
+<td><code>react_before</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Routine</td>
+<td>Reacts to any action while this object is in scope (before)</td>
+<td><a href="ch18.html#sec-18-3" class="xref">§18.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">27</td>
+<td><code>react_after</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Routine</td>
+<td>Reacts to any action while this object is in scope (after)</td>
+<td><a href="ch18.html#sec-18-3" class="xref">§18.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">28</td>
+<td><code>grammar</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Routine</td>
+<td>Custom grammar for NPC command parsing</td>
+<td><a href="ch19.html#sec-19-5" class="xref">§19.5</a></td>
+</tr>
+<tr>
+<td style="text-align:right">29</td>
+<td><code>orders</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">Yes</td>
+<td>Routine</td>
+<td>Handles commands given to this NPC</td>
+<td><a href="ch18.html#sec-18-4" class="xref">§18.4</a></td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td><code>initial</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Description of object in initial (unmoved) state</td>
+<td><a href="ch17.html#sec-17-3-2" class="xref">§17.3.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">31</td>
+<td><code>when_open</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Description when container/door is open</td>
+<td><a href="ch17.html#sec-17-3-3" class="xref">§17.3.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td><code>when_closed</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Description when container/door is closed</td>
+<td><a href="ch17.html#sec-17-3-3" class="xref">§17.3.3</a></td>
+</tr>
+<tr>
+<td style="text-align:right">33</td>
+<td><code>when_on</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Description when switchable object is on</td>
+<td><a href="ch17.html#sec-17-3-4" class="xref">§17.3.4</a></td>
+</tr>
+<tr>
+<td style="text-align:right">34</td>
+<td><code>when_off</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Description when switchable object is off</td>
+<td><a href="ch17.html#sec-17-3-4" class="xref">§17.3.4</a></td>
+</tr>
+<tr>
+<td style="text-align:right">35</td>
+<td><code>description</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Printed when player examines the object</td>
+<td><a href="ch17.html#sec-17-3-1" class="xref">§17.3.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">36</td>
+<td><code>describe</code></td>
+<td><code>NULL</code></td>
+<td style="text-align:center">Yes</td>
+<td>Routine</td>
+<td>Custom room-listing routine; return <code>true</code> to override default</td>
+<td><a href="ch17.html#sec-17-3-5" class="xref">§17.3.5</a></td>
+</tr>
+<tr>
+<td style="text-align:right">37</td>
+<td><code>article</code></td>
+<td><code>&quot;a&quot;</code></td>
+<td style="text-align:center">No</td>
+<td>String</td>
+<td>Indefinite article for the object</td>
+<td><a href="ch21.html#sec-21-2" class="xref">§21.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">38</td>
+<td><code>cant_go</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Message printed when movement is blocked</td>
+<td><a href="ch17.html#sec-17-4-2" class="xref">§17.4.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">39</td>
+<td><code>found_in</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Room list, class list, or routine</td>
+<td>Rooms/conditions where a floating object appears</td>
+<td><a href="ch17.html#sec-17-13" class="xref">§17.13</a></td>
+</tr>
+<tr>
+<td style="text-align:right">40</td>
+<td><code>time_left</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Number</td>
+<td>Turns remaining on a running timer</td>
+<td><a href="ch22.html#sec-22-4-1" class="xref">§22.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">41</td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Number</td>
+<td>General-purpose numeric value for author use</td>
+<td><a href="ch17.html#sec-17-14-5" class="xref">§17.14.5</a></td>
+</tr>
+<tr>
+<td style="text-align:right">42</td>
+<td><code>time_out</code></td>
+<td><code>NULL</code></td>
+<td style="text-align:center">Yes</td>
+<td>Routine</td>
+<td>Called when timer expires (<code>time_left</code> reaches 0)</td>
+<td><a href="ch22.html#sec-22-4-1" class="xref">§22.4.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">43</td>
+<td><code>daemon</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Routine</td>
+<td>Per-turn daemon routine; use <code>StartDaemon</code>/<code>StopDaemon</code></td>
+<td><a href="ch22.html#sec-22-3-1" class="xref">§22.3.1</a></td>
+</tr>
+<tr>
+<td style="text-align:right">44</td>
+<td><code>each_turn</code></td>
+<td><code>NULL</code></td>
+<td style="text-align:center">Yes</td>
+<td>Routine</td>
+<td>Called each turn while object is in scope</td>
+<td><a href="ch22.html#sec-22-5" class="xref">§22.5</a></td>
+</tr>
+<tr>
+<td style="text-align:right">45</td>
+<td><code>capacity</code></td>
+<td><code>100</code></td>
+<td style="text-align:center">No</td>
+<td>Number</td>
+<td>Maximum number of objects this container/supporter can hold</td>
+<td><a href="ch17.html#sec-17-7-2" class="xref">§17.7.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">46</td>
+<td><code>short_name</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Printed name of the object in listings</td>
+<td><a href="ch21.html#sec-21-2" class="xref">§21.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">47</td>
+<td><code>short_name_indef</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Object name in indefinite contexts</td>
+<td><a href="ch21.html#sec-21-2" class="xref">§21.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">48</td>
+<td><code>parse_name</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Routine</td>
+<td>Custom parsing routine for complex name matching</td>
+<td><a href="ch19.html#sec-19-5" class="xref">§19.5</a></td>
+</tr>
+<tr>
+<td style="text-align:right">49</td>
+<td><code>articles</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>Array</td>
+<td>Language-specific article forms</td>
+<td><a href="ch21.html#sec-21-2" class="xref">§21.2</a></td>
+</tr>
+<tr>
+<td style="text-align:right">50</td>
+<td><code>inside_description</code></td>
+<td><code>0</code></td>
+<td style="text-align:center">No</td>
+<td>String or routine</td>
+<td>Printed when the player is inside this object</td>
+<td><a href="ch17.html#sec-17-3-6" class="xref">§17.3.6</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-B-2-2">§B.2.2 Notes on Specific Properties<a class="heading-anchor" href="#sec-B-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>The <code>name</code> property (number 1):</strong> This property is created by the compiler
+itself, not by the library. It is long and additive. A special compiler rule
+applies: when a double-quoted string appears as a value of the <code>name</code> property,
+the compiler treats it as a dictionary entry rather than a static string. The
+compiler issues a warning if non-dictionary values are used in <code>name</code>.</p>
+<p><strong>Additive properties:</strong> Seven library properties are declared additive:
+<code>before</code>, <code>after</code>, <code>life</code>, <code>orders</code>, <code>describe</code>, <code>time_out</code>, and <code>each_turn</code>.
+When a class defines an additive property and a subclass or instance also
+defines it, the values <strong>accumulate</strong> (are concatenated) rather than being
+overridden. This is essential for action-handling chains where both a class and
+an instance need to process actions. The <code>name</code> property (compiler built-in) is
+also additive.</p>
+<p><strong>Properties 2 and 3 (compiler internal):</strong> Property 2 stores the class
+inheritance chain, and property 3 stores the instance variables table address.
+The compiler creates both. Property 3 is only meaningful in Z-code; in Glulx its
+slot is reserved but unused. Neither property is accessible by name in source
+code.</p>
+<p><strong>The <code>article</code> property:</strong> Defaults to the string <code>&quot;a&quot;</code> rather than <code>0</code>, so
+most objects automatically receive the indefinite article &quot;a&quot;. Objects with the
+<code>proper</code> attribute skip article printing entirely.</p>
+<p><strong>The <code>capacity</code> property:</strong> Defaults to <code>100</code>, setting the baseline for how
+many objects a container, supporter, or the player can hold.</p>
+<h2 id="sec-B-3">§B.3 Compiler Built-in Individual Properties (Class System)<a class="heading-anchor" href="#sec-B-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler defines eight individual properties used by the class system. These
+are created during symbol initialization and are available on every class
+object.</p>
+<h3 id="sec-B-3-1">§B.3.1 Individual Property Table<a class="heading-anchor" href="#sec-B-3-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Z-code Number</th>
+<th style="text-align:right">Glulx Number</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">64</td>
+<td style="text-align:right"><code>INDIV_PROP_START+0</code></td>
+<td><code>create</code></td>
+<td>Called when a new instance is created from a class</td>
+</tr>
+<tr>
+<td style="text-align:right">65</td>
+<td style="text-align:right"><code>INDIV_PROP_START+1</code></td>
+<td><code>recreate</code></td>
+<td>Re-initializes an existing instance to class defaults</td>
+</tr>
+<tr>
+<td style="text-align:right">66</td>
+<td style="text-align:right"><code>INDIV_PROP_START+2</code></td>
+<td><code>destroy</code></td>
+<td>Called when an instance is being destroyed/recycled</td>
+</tr>
+<tr>
+<td style="text-align:right">67</td>
+<td style="text-align:right"><code>INDIV_PROP_START+3</code></td>
+<td><code>remaining</code></td>
+<td>Returns the number of unallocated instances of a class</td>
+</tr>
+<tr>
+<td style="text-align:right">68</td>
+<td style="text-align:right"><code>INDIV_PROP_START+4</code></td>
+<td><code>copy</code></td>
+<td>Copies all property values from one instance to another</td>
+</tr>
+<tr>
+<td style="text-align:right">69</td>
+<td style="text-align:right"><code>INDIV_PROP_START+5</code></td>
+<td><code>call</code></td>
+<td>Calls a routine stored in an individual property by number</td>
+</tr>
+<tr>
+<td style="text-align:right">70</td>
+<td style="text-align:right"><code>INDIV_PROP_START+6</code></td>
+<td><code>print</code></td>
+<td>Prints the short name of an object</td>
+</tr>
+<tr>
+<td style="text-align:right">71</td>
+<td style="text-align:right"><code>INDIV_PROP_START+7</code></td>
+<td><code>print_to_array</code></td>
+<td>Prints the short name of an object into a byte array</td>
+</tr>
+</tbody>
+</table>
+<p>These properties are individual (not common) properties. They cannot be accessed
+with the ordinary <code>.</code> operator on non-class objects. They are called as methods
+on class objects:</p>
+<pre data-lang="inform6"><code class="language-inform6">Treasure remaining_count = Treasure.remaining();
+obj = Treasure.create();
+Treasure.destroy(obj);
+</code></pre>
+<h3 id="sec-B-3-2">§B.3.2 INDIV_PROP_START<a class="heading-anchor" href="#sec-B-3-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>INDIV_PROP_START</code> constant marks the boundary between common properties and
+individual properties in the property numbering space.</p>
+<p><strong>[Z-machine]</strong> <code>INDIV_PROP_START</code> is fixed at 64 and cannot be changed. The
+compiler enforces this. Common properties are numbered 1-63; individual
+properties start at 64.</p>
+<p><strong>[Glulx]</strong> <code>INDIV_PROP_START</code> defaults to 256 and can be set to any value ≥ 256
+via the compiler setting <code>$INDIV_PROP_START=N</code>. Common properties are numbered
+1-255; individual properties start at 256 (or higher if configured).</p>
+<p>User-defined individual properties - those defined using <code>with</code> on an object or
+class but not declared globally with <code>Property</code> - are numbered from
+<code>INDIV_PROP_START+8</code> upward (Z-code: 72+, Glulx: 264+). The compiler tracks this
+via <code>no_individual_properties</code>, initialized to <code>INDIV_PROP_START+8</code>.</p>
+<h2 id="sec-B-4">§B.4 Property Numbering Summary<a class="heading-anchor" href="#sec-B-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following diagram shows the complete property number space for both target
+platforms:</p>
+<h3 id="sec-B-4-1">§B.4.1 Z-machine Property Number Space<a class="heading-anchor" href="#sec-B-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>Number    Usage
+------    -----
+     0    (unused)
+     1    name                          (compiler built-in, common)
+     2    (class inheritance)           (compiler internal, common)
+     3    (instance variables table)    (compiler internal, common)
+  4-50    Library common properties     (from linklpa.h)
+ 51-63    Available for user-defined common properties
+    64    create                        (class-system individual property)
+    65    recreate                      (class-system individual property)
+    66    destroy                       (class-system individual property)
+    67    remaining                     (class-system individual property)
+    68    copy                          (class-system individual property)
+    69    call                          (class-system individual property)
+    70    print                         (class-system individual property)
+    71    print_to_array                (class-system individual property)
+  72+     User-defined individual properties
+</code></pre>
+<p>Z-code allows up to 63 common properties (numbered 1-63). With the library
+occupying properties 1-50, 13 slots remain for user-defined common properties
+(51-63).</p>
+<h3 id="sec-B-4-2">§B.4.2 Glulx Property Number Space<a class="heading-anchor" href="#sec-B-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>Number      Usage
+------      -----
+       0    (unused)
+       1    name                        (compiler built-in, common)
+       2    (class inheritance)         (compiler internal, common)
+       3    (instance variables table)  (compiler internal, reserved)
+    4-50    Library common properties   (from linklpa.h)
+  51-255    Available for user-defined common properties
+     256    create                      (class-system individual property)
+     257    recreate                    (class-system individual property)
+     258    destroy                     (class-system individual property)
+     259    remaining                   (class-system individual property)
+     260    copy                        (class-system individual property)
+     261    call                        (class-system individual property)
+     262    print                       (class-system individual property)
+     263    print_to_array              (class-system individual property)
+   264+     User-defined individual properties
+</code></pre>
+<p>Glulx allows up to <code>INDIV_PROP_START-1</code> common properties (default: 255). With
+the library occupying properties 1-50, 205 slots remain for user-defined common
+properties (51-255).</p>
+<h2 id="sec-B-5">§B.5 Accessing Properties at Runtime<a class="heading-anchor" href="#sec-B-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following operators let you read and manipulate property values at runtime.
+For full details, see <a href="ch04.html#sec-4-9" class="xref">§4.9</a> (Property Access Expressions) and <a href="ch07.html#sec-7-3" class="xref">§7.3</a> (Properties).</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Syntax</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td><code>obj.prop</code></td>
+<td>Reads or writes the first word of a property value</td>
+</tr>
+<tr>
+<td><code>.&amp;</code></td>
+<td><code>obj.&amp;prop</code></td>
+<td>Returns the byte address of the property data</td>
+</tr>
+<tr>
+<td><code>.#</code></td>
+<td><code>obj.#prop</code></td>
+<td>Returns the length of the property data in bytes</td>
+</tr>
+<tr>
+<td><code>::</code></td>
+<td><code>Class::prop</code></td>
+<td>Accesses the original value of a property as defined by a class</td>
+</tr>
+<tr>
+<td><code>provides</code></td>
+<td><code>obj provides prop</code></td>
+<td>Tests whether the object provides the named property</td>
+</tr>
+<tr>
+<td><code>has</code></td>
+<td><code>obj has attr</code></td>
+<td>Tests whether the object has the named attribute</td>
+</tr>
+<tr>
+<td><code>hasnt</code></td>
+<td><code>obj hasnt attr</code></td>
+<td>Tests whether the object lacks the named attribute</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading a property value:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6">x = lamp.description;            <span class="tok-comment">! Read the description property</span>
+addr = lamp.&amp;name;                <span class="tok-comment">! Get address of name data</span>
+len = lamp.<span class="tok-meta">#name</span>;                 <span class="tok-comment">! Get byte length of name data</span>
+count = lamp.<span class="tok-meta">#name</span> / WORDSIZE;    <span class="tok-comment">! Number of words in name</span>
+</code></pre>
+<p><strong>Testing and modifying attributes:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (obj <span class="tok-keyword">has</span> light) ...            <span class="tok-comment">! Test for attribute</span>
+<span class="tok-keyword">if</span> (obj <span class="tok-keyword">hasnt</span> visited) ...        <span class="tok-comment">! Test for absence</span>
+<span class="tok-keyword">give</span> obj light;                   <span class="tok-comment">! Set attribute</span>
+<span class="tok-keyword">give</span> obj ~light;                  <span class="tok-comment">! Clear attribute</span>
+</code></pre>
+<p><strong>Testing property existence:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (obj <span class="tok-keyword">provides</span> description)     <span class="tok-comment">! True if obj defines 'description'</span>
+    <span class="tok-keyword">print</span> (<span class="tok-keyword">string</span>) obj.description;
+</code></pre>
+<p><strong>Class property access:</strong></p>
+<pre data-lang="inform6"><code class="language-inform6">x = MyClass::capacity;           <span class="tok-comment">! Original class-defined value</span>
+</code></pre>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="appendix-a.html"><span class="pn-dir">Previous</span><span class="pn-title">Appendix A: Complete Grammar Reference</span></a><a class="pn pn-next" href="appendix-c.html"><span class="pn-dir">Next</span><span class="pn-title">Appendix C: Library Messages Reference</span></a></nav>
+</main>
+</div>
+</body>
+</html>

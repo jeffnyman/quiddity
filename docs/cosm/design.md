@@ -72,9 +72,10 @@ Cosm opens an Inform 6 program in place of an Inform project: **Open...** offers
 - **Hover, go to definition and completion** work from the names the program defines, as Inform 6 found them in the last check. Hover also shows the errors and warnings on the line under the pointer, and the line that defines a name.
 - **Build** saves and compiles the program to a story file, written beside it where `inform6` writes it (`story.z5`, `story.ulx`), but only when there are no errors. The Results show a page of Cosm's own: the story file, or that there was none; the errors and warnings, each linked to its line; and all that Inform 6 printed.
 - **Play** builds and plays the story in the Story tab, as for a project, but with no Skein to record into.
+- **Documentation** lists the Inform 6 references Cosm comes with (installed beside it as `Inform6Documentation`, from `upstream/inform6-documentation`): the Inform 6 Programmer's Guide and a remix of the Inform Designer's Manual. It's a page of Cosm's own (`Inform6Docs/index.html`), and the books are served like the manuals, so their links, pictures and reading settings work. **All Documentation** beside the tabs goes back to the list. PunyInform's documentation is mostly PDF, which not every platform's web view shows, so the page links to it on GitHub instead, which opens in the web browser.
 - **What isn't there:** the Index, Skein, Transcript, Tests and Extensions tabs, Release, Project Settings and the extensions list, all of which belong to an Inform project, are put away while a program is open.
 
-Inform 6's switches and paths come from the program's own `!%` lines and from **IDE Settings** (below), which are given before the program, as on `inform6`'s command line. Cosm doesn't ship an Inform 6 library, so a program that includes one needs its folder named there or in the program.
+Inform 6's switches and paths come from the program's own `!%` lines and from **IDE Settings** (below), which are given before the program, as on `inform6`'s command line. A program that includes a library other than the two Quiddity has needs its folder named there or in the program.
 
 Checked by hand on Windows: a program with an error and warnings in it, marked as it opened and listed in the Results after a build; a program that includes another file, compiled to `.z5` and played.
 

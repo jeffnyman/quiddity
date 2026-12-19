@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch13">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13: Compilation Model - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html" class="active" aria-current="page">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-13">Chapter 13: Compilation Model</h1>
+<p>This chapter describes how the compiler transforms source code into a finished
+story file. It covers the single-pass architecture, the backpatching mechanism
+that resolves forward references, the veneer routines injected as runtime
+support, and the construction of the major data structures - dictionary, object
+tree, grammar tables, and memory layout - that make up the final output.</p>
+<h2 id="sec-13-1">13.1 Overview of the Compilation Process<a class="heading-anchor" href="#sec-13-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler is <strong>single-pass with backpatching</strong>. It reads source files
+sequentially, parsing directives and routine bodies, generating code and
+building tables as it goes. Because only one pass over the source is made,
+forward references - a routine calling another routine defined later in the
+file, or an object property referring to a not-yet-defined object - cannot be
+resolved immediately. Instead, the compiler records placeholder values alongside
+<strong>backpatch markers</strong> that indicate what kind of reference needs to be filled
+in. After the main pass completes, a backpatching phase walks all generated code
+and data, replacing placeholders with final addresses.</p>
+<p>This design keeps the compiler fast (each source line is read exactly once)
+while still allowing the flexible order of definitions that programmers expect.
+The cost is a modest amount of bookkeeping in the form of backpatch tables,
+which are discarded once the story file is assembled.</p>
+<p>At a high level, compilation proceeds through three broad stages:</p>
+<ol>
+<li><strong>Initialization</strong> - parse command-line options, allocate memory, set up
+subsystem state.</li>
+<li><strong>Main pass</strong> - read and parse source code, generate bytecode, build symbol
+tables, object definitions, dictionary entries, and grammar tables.</li>
+<li><strong>Finalization</strong> - compile veneer routines, sort the dictionary, eliminate
+dead code, backpatch forward references, and assemble the story file.</li>
+</ol>
+<h2 id="sec-13-2">13.2 Compilation Phases<a class="heading-anchor" href="#sec-13-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler's top-level entry point is the <code>compile()</code> function. It
+orchestrates the entire process:</p>
+<pre><code>compile()
+  ├── execute_icl_header()        ICL command processing
+  ├── set_compile_variables()     Configure target platform
+  ├── init_vars()                 Reset all subsystem state
+  ├── allocate_arrays()           Allocate working memory
+  ├── run_pass()                  Main compilation
+  ├── output_file()               Write story file to disk
+  └── free memory / close files
+</code></pre>
+<h3 id="sec-13-2-1">13.2.1 Initialization<a class="heading-anchor" href="#sec-13-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Before any source code is read, the compiler:</p>
+<ul>
+<li>Processes ICL (Inform Command Language) headers embedded in the source file or
+in separate <code>.icl</code> files.</li>
+<li>Selects the target platform (Z-machine version 3-8 or Glulx) and configures
+platform-dependent constants such as word size, maximum object count, and
+address scale factors.</li>
+<li>Calls <code>init_vars()</code> to reset every subsystem (lexer, assembler, symbol table,
+object manager, etc.) to its initial state.</li>
+<li>Allocates dynamic arrays for code storage, symbol tables, dictionary entries,
+and other working data.</li>
+</ul>
+<h3 id="sec-13-2-2">13.2.2 The Main Pass<a class="heading-anchor" href="#sec-13-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The heart of compilation is <code>run_pass()</code>, which executes the following sequence:</p>
+<pre><code>run_pass()
+  1.  lexer_begin_prepass()           Initialize lexer
+  2.  files_begin_prepass()           Initialize file tracking
+  3.  load_sourcefile()               Open the main source file
+  4.  begin_pass()                    Initialize all subsystems
+        ├── compile_initial_routine() Create Main__ entry point
+        └── make_class() × 4          Create Class, Object,
+                                      Routine, String metaclasses
+  5.  parse_program()                 Parse source code
+  6.  ensure_builtin_globals()        Guarantee required globals exist
+  7.  find_the_actions()              Identify action routines
+  8.  issue_unused_warnings()         Warn about unused symbols
+  9.  compile_veneer()                Generate veneer routines
+  10. lexer_endpass()                 Finalize lexer state
+  11. issue_debug_symbol_warnings()   Warn about debug-symbol issues
+  12. close_all_source()              Close all source files
+  13. sort_dictionary()               Sort dictionary into order
+  14. sort_actions()                  Sort actions (if needed)
+  15. locate_dead_functions()         Dead code elimination
+  16. locate_dead_grammar_lines()     Remove unused grammar
+  17. construct_storyfile()           Assemble the output file
+</code></pre>
+<p>Step 4 deserves special attention: before any user code is parsed, the compiler
+creates the <code>Main__</code> wrapper routine (which calls the user's <code>Main</code> and then
+quits) and the four built-in metaclass objects - <code>Class</code>, <code>Object</code>, <code>Routine</code>,
+and <code>String</code> - that underpin the object system. These are always objects 1-4 in
+every story file.</p>
+<p>Step 5 (<code>parse_program</code>) is where the compiler spends most of its time. It reads
+directives (<code>Object</code>, <code>Class</code>, <code>Verb</code>, <code>Array</code>, <code>Global</code>, <code>Constant</code>, etc.),
+compiles routine bodies into bytecode, and records dictionary words, grammar
+rules, and symbol definitions as it goes.</p>
+<h3 id="sec-13-2-3">13.2.3 Finalization<a class="heading-anchor" href="#sec-13-2-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>After all sources have been parsed, the compiler performs several
+post-processing steps before the story file can be written:</p>
+<ul>
+<li><strong>Veneer compilation</strong> (<a href="#sec-13-5" class="xref">§13.5</a>) generates any runtime support routines that
+were referenced but not user-defined.</li>
+<li><strong>Dictionary sorting</strong> (<a href="#sec-13-6" class="xref">§13.6</a>) flattens the red-black insertion tree into the
+sorted order required by the story file format.</li>
+<li><strong>Dead code elimination</strong> (<a href="#sec-13-10" class="xref">§13.10</a>) optionally removes unreachable routines.</li>
+<li><strong>Story file construction</strong> (<a href="#sec-13-9" class="xref">§13.9</a>) lays out all data areas, applies
+backpatches, and writes the final binary.</li>
+</ul>
+<h2 id="sec-13-3">13.3 Symbol Resolution and Forward References<a class="heading-anchor" href="#sec-13-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler maintains a <strong>symbol table</strong> that maps identifiers to their types
+and values. When a symbol is first encountered - whether in a definition or a
+reference - it is entered into the table. Symbols carry a type (constant, global
+variable, routine, object, class, attribute, property, action, etc.) and a value
+that depends on the type.</p>
+<h3 id="ch13--permitted-forward-references">Permitted Forward References<a class="heading-anchor" href="#ch13--permitted-forward-references" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Because the compiler is single-pass, a symbol may be <em>referenced</em> before it is
+<em>defined</em>. The compiler handles this by inserting a backpatch marker at the
+point of use:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Forward reference: TreasureRoom is not yet defined</span>
+<span class="tok-directive">Object</span> -&gt; Corridor <span class="tok-str">"Corridor"</span>
+  <span class="tok-keyword">with</span> description <span class="tok-str">"A long hallway leading to the treasure room."</span>,
+       door_to TreasureRoom;       <span class="tok-comment">! SYMBOL_MV marker recorded</span>
+
+<span class="tok-comment">! ... later in the source ...</span>
+
+<span class="tok-directive">Object</span> TreasureRoom <span class="tok-str">"Treasure Room"</span>
+  <span class="tok-keyword">with</span> description <span class="tok-str">"Glittering gold lines every surface."</span>;
+</code></pre>
+<p>Most forward references are legal:</p>
+<ul>
+<li>Routine calls to not-yet-defined routines</li>
+<li>Object references in property values</li>
+<li>Constants used in expressions</li>
+<li>Dictionary words (always resolved at sort time)</li>
+</ul>
+<h3 id="ch13--restrictions">Restrictions<a class="heading-anchor" href="#ch13--restrictions" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Some constructs require their targets to be defined first:</p>
+<ul>
+<li>A class used as a superclass in a <code>Class</code> or <code>Object</code> definition must already
+be defined, because the compiler needs to copy inherited properties
+immediately.</li>
+<li>An <code>Attribute</code> directive must precede any use of the attribute in an object
+definition: an undeclared name in a <code>has</code> segment is an error. (A property
+name, by contrast, needs no prior <code>Property</code> directive - an
+otherwise-undeclared name in a <code>with</code> or <code>private</code> segment is created
+automatically as an <em>individual</em> property. A <code>Property</code> directive is required
+only to declare a property as <em>common</em>.)</li>
+<li><code>Ifdef</code> / <code>Ifndef</code> tests are evaluated immediately, so the tested symbol's
+definition status matters at that point in the source.</li>
+</ul>
+<h2 id="sec-13-4">13.4 Backpatching<a class="heading-anchor" href="#sec-13-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Backpatching is the mechanism by which the compiler resolves addresses and
+values that were unknown during the main pass.</p>
+<h3 id="sec-13-4-1">13.4.1 Backpatch Markers<a class="heading-anchor" href="#sec-13-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the compiler generates code or data containing a forward reference, it
+stores a <strong>marker type</strong> alongside the placeholder value. Each marker type tells
+the backpatcher what kind of final value to substitute:</p>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NULL_MV</code></td>
+<td>0</td>
+<td>No backpatch needed</td>
+</tr>
+<tr>
+<td><code>DWORD_MV</code></td>
+<td>1</td>
+<td>Dictionary word address</td>
+</tr>
+<tr>
+<td><code>STRING_MV</code></td>
+<td>2</td>
+<td>Static string address</td>
+</tr>
+<tr>
+<td><code>INCON_MV</code></td>
+<td>3</td>
+<td>System constant (table address)</td>
+</tr>
+<tr>
+<td><code>IROUTINE_MV</code></td>
+<td>4</td>
+<td>Internal routine address</td>
+</tr>
+<tr>
+<td><code>VROUTINE_MV</code></td>
+<td>5</td>
+<td>Veneer routine address</td>
+</tr>
+<tr>
+<td><code>ARRAY_MV</code></td>
+<td>6</td>
+<td>Dynamic array address</td>
+</tr>
+<tr>
+<td><code>NO_OBJS_MV</code></td>
+<td>7</td>
+<td>Total number of objects</td>
+</tr>
+<tr>
+<td><code>INHERIT_MV</code></td>
+<td>8</td>
+<td>Inherited common property value</td>
+</tr>
+<tr>
+<td><code>INHERIT_INDIV_MV</code></td>
+<td>9</td>
+<td>Inherited individual property value</td>
+</tr>
+<tr>
+<td><code>MAIN_MV</code></td>
+<td>10</td>
+<td>Address of <code>Main</code> routine</td>
+</tr>
+<tr>
+<td><code>SYMBOL_MV</code></td>
+<td>11</td>
+<td>Forward reference to any symbol</td>
+</tr>
+<tr>
+<td><code>VARIABLE_MV</code></td>
+<td>12</td>
+<td>Global variable reference [Glulx]</td>
+</tr>
+<tr>
+<td><code>IDENT_MV</code></td>
+<td>13</td>
+<td>Property identifier number</td>
+</tr>
+<tr>
+<td><code>INDIVPT_MV</code></td>
+<td>14</td>
+<td>Individual property table address</td>
+</tr>
+<tr>
+<td><code>ACTION_MV</code></td>
+<td>15</td>
+<td>Action number</td>
+</tr>
+<tr>
+<td><code>OBJECT_MV</code></td>
+<td>16</td>
+<td>Object number [Glulx]</td>
+</tr>
+<tr>
+<td><code>STATIC_ARRAY_MV</code></td>
+<td>17</td>
+<td>Static array address</td>
+</tr>
+<tr>
+<td><code>ERROR_MV</code></td>
+<td>18</td>
+<td>Error placeholder</td>
+</tr>
+</tbody>
+</table>
+<p>Additional internal markers (<code>LABEL_MV</code>, <code>DELETED_MV</code>, <code>BRANCH_MV</code>) are used
+during code assembly for jump targets and branch optimization but are never
+written to the story file.</p>
+<h3 id="sec-13-4-2">13.4.2 Backpatch Tables<a class="heading-anchor" href="#sec-13-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler maintains three backpatch tables that record where markers appear:</p>
+<ul>
+<li><strong><code>zcode_backpatch_table</code></strong> - markers in the routine code area</li>
+<li><strong><code>zmachine_backpatch_table</code></strong> - markers in other story file areas (property
+tables, dynamic arrays, etc.)</li>
+<li><strong><code>staticarray_backpatch_table</code></strong> - markers in static array data</li>
+</ul>
+<p>Each table entry records the marker type and the byte offset within its area
+where the placeholder value was written.</p>
+<h3 id="sec-13-4-3">13.4.3 Resolution<a class="heading-anchor" href="#sec-13-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>During story file construction, the backpatcher walks each table and calls
+<code>backpatch_value_z()</code> (Z-machine) or <code>backpatch_value_g()</code> (Glulx) to compute
+the final value for each marker. The resolution logic differs by marker type:</p>
+<ul>
+<li><strong><code>STRING_MV</code></strong>: the placeholder (a string number) is converted to the
+string's address in the strings area, scaled by the platform's packing factor.</li>
+<li><strong><code>IROUTINE_MV</code></strong>: the placeholder (a routine index) is converted to the
+routine's address in the code area, again with packing.</li>
+<li><strong><code>VROUTINE_MV</code></strong>: looked up in <code>veneer_routine_address[]</code>, then offset into
+the code area.</li>
+<li><strong><code>DWORD_MV</code></strong>: the placeholder (a dictionary accession number) is converted
+to the word's byte offset in the dictionary table.</li>
+<li><strong><code>SYMBOL_MV</code></strong>: the symbol table is consulted to find the symbol's final
+value, which may itself require further interpretation based on the symbol's
+type.</li>
+<li><strong><code>NO_OBJS_MV</code></strong>: replaced with the actual count of objects.</li>
+</ul>
+<p><strong>[Z-machine]</strong> Addresses in the code and string areas are <strong>packed</strong> by
+dividing by a scale factor (2 for version 3, 4 for versions 4-7, 8 for version
+8). The backpatcher applies this scaling automatically.</p>
+<p><strong>[Glulx]</strong> All addresses are full 32-bit byte offsets; no packing is needed.</p>
+<h2 id="sec-13-5">13.5 Veneer Routines<a class="heading-anchor" href="#sec-13-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler injects a set of <strong>veneer routines</strong> - small, compiler-generated
+functions that provide runtime support for language features that are too
+complex to expand inline. These routines are defined in the compiler's veneer
+source module as source text, compiled by the compiler itself during the
+finalization phase.</p>
+<h3 id="sec-13-5-1">13.5.1 Why Veneer Routines Exist<a class="heading-anchor" href="#sec-13-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Many language features translate to routine calls rather than inline instruction
+sequences. For example, the expression <code>obj.prop</code> (reading an object property)
+may require searching common property tables, checking individual properties,
+consulting class inheritance, and raising a runtime error if the property is not
+found. Generating this logic inline at every use site would bloat the output
+enormously. Instead, the compiler emits a call to the veneer routine <code>RV__Pr</code>,
+which handles all the complexity in one place.</p>
+<h3 id="sec-13-5-2">13.5.2 Demand-Driven Compilation<a class="heading-anchor" href="#sec-13-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Veneer routines are compiled <strong>on demand</strong>. Each of the 48 possible veneer
+routines has a state:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Constant</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unused</td>
+<td><code>VR_UNUSED</code></td>
+<td>Not referenced; will not be compiled</td>
+</tr>
+<tr>
+<td>Called</td>
+<td><code>VR_CALLED</code></td>
+<td>Referenced by user code or another veneer; needs compilation</td>
+</tr>
+<tr>
+<td>Compiled</td>
+<td><code>VR_COMPILED</code></td>
+<td>Already compiled into the code area</td>
+</tr>
+</tbody>
+</table>
+<p>When the compiler encounters a reference to a veneer routine (for example, while
+generating code for a property access), it marks the routine as <code>VR_CALLED</code>.
+After the main pass, <code>compile_veneer()</code> loops through all 48 routines, compiling
+any that are <code>VR_CALLED</code>. Because compiling one veneer routine may reference
+others, the loop repeats until no new routines are marked:</p>
+<pre><code>compile_veneer():
+    repeat
+        changed = false
+        for each veneer routine V:
+            if V.state == VR_CALLED:
+                parse and compile V's source text
+                V.state = VR_COMPILED
+                changed = true
+    until not changed
+</code></pre>
+<p>This ensures that the transitive closure of all required veneer routines is
+compiled, but routines that are never needed are omitted entirely. A typical
+game using the standard library might include 20-30 of the 48 veneer routines; a
+minimal program may need only a handful.</p>
+<h3 id="sec-13-5-3">13.5.3 Catalog of Veneer Routines<a class="heading-anchor" href="#sec-13-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following table lists the major categories of veneer routines. The full set
+of 48 is defined in the <code>VRs_z[]</code> and <code>VRs_g[]</code> arrays in the compiler's veneer
+module.</p>
+<p><strong>Statement support:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Box__Routine</code></td>
+<td>Implement the <code>box</code> statement (compiled for both Z-machine and Glulx)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Default library stubs:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R_Process</code></td>
+<td>Default action handler (prints action tuple)</td>
+</tr>
+<tr>
+<td><code>DefArt</code></td>
+<td>Print definite article (&quot;the&quot;)</td>
+</tr>
+<tr>
+<td><code>InDefArt</code></td>
+<td>Print indefinite article (&quot;a&quot;)</td>
+</tr>
+<tr>
+<td><code>CDefArt</code></td>
+<td>Print capitalized definite article (&quot;The&quot;)</td>
+</tr>
+<tr>
+<td><code>CInDefArt</code></td>
+<td>Print capitalized indefinite article (&quot;A&quot;)</td>
+</tr>
+<tr>
+<td><code>PrintShortName</code></td>
+<td>Print an object's short name</td>
+</tr>
+<tr>
+<td><code>EnglishNumber</code></td>
+<td>Print a number in English words</td>
+</tr>
+<tr>
+<td><code>Print__PName</code></td>
+<td>Print a property name (for debugging)</td>
+</tr>
+</tbody>
+</table>
+<p>These stubs provide minimal default behavior when the standard library is not
+included. The library replaces them with fuller implementations.</p>
+<p><strong>Property access and message passing:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RV__Pr</code></td>
+<td>Read the value of an object's property</td>
+</tr>
+<tr>
+<td><code>WV__Pr</code></td>
+<td>Write a value to an object's property</td>
+</tr>
+<tr>
+<td><code>CA__Pr</code></td>
+<td>Call a property as a routine (message sending)</td>
+</tr>
+<tr>
+<td><code>RA__Pr</code></td>
+<td>Read the address of a property value</td>
+</tr>
+<tr>
+<td><code>RL__Pr</code></td>
+<td>Read the length (in bytes) of a property value</td>
+</tr>
+<tr>
+<td><code>OP__Pr</code></td>
+<td>Test whether an object provides a property</td>
+</tr>
+<tr>
+<td><code>CP__Tab</code></td>
+<td>Search common property tables</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Object and class operations:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OC__Cl</code></td>
+<td>Test <code>ofclass</code> - is an object a member of a class?</td>
+</tr>
+<tr>
+<td><code>Copy__Primitive</code></td>
+<td>Deep-copy an object's properties</td>
+</tr>
+<tr>
+<td><code>Cl__Ms</code></td>
+<td>Handle class messages (<code>create</code>, <code>destroy</code>, <code>copy</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>Z__Region</code></td>
+<td>Determine value type (object / routine / string / nothing)</td>
+</tr>
+<tr>
+<td><code>Meta__class</code></td>
+<td>Return the metaclass of a value</td>
+</tr>
+<tr>
+<td><code>Unsigned__Compare</code></td>
+<td>Unsigned integer comparison</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Property increment/decrement:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IB__Pr</code></td>
+<td>Pre-increment a property (<code>++obj.prop</code>)</td>
+</tr>
+<tr>
+<td><code>IA__Pr</code></td>
+<td>Post-increment a property (<code>obj.prop++</code>)</td>
+</tr>
+<tr>
+<td><code>DB__Pr</code></td>
+<td>Pre-decrement a property (<code>--obj.prop</code>)</td>
+</tr>
+<tr>
+<td><code>DA__Pr</code></td>
+<td>Post-decrement a property (<code>obj.prop--</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Superclass access:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RA__Sc</code></td>
+<td>Implement the superclass (<code>::</code>) operator</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Runtime error checking:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RT__Err</code></td>
+<td>Report runtime errors (with error code lookup)</td>
+</tr>
+</tbody>
+</table>
+<p>When strict error checking is enabled (<code>-S</code> switch), additional veneer routines
+(<code>RT__ChT</code>, <code>RT__ChR</code>, <code>RT__ChG</code>, <code>RT__ChLDB</code>, <code>RT__ChLDW</code>, <code>RT__ChSTB</code>,
+<code>RT__ChSTW</code>, <code>RT__ChPrintC</code>, <code>RT__ChPrintA</code>, <code>RT__ChPrintS</code>, <code>RT__ChPrintO</code>,
+etc.) are compiled to guard property reads, array accesses, and print operations
+with bounds and type checks.</p>
+<h3 id="sec-13-5-4">13.5.4 Replacing Veneer Routines<a class="heading-anchor" href="#sec-13-5-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A veneer routine can be replaced by a user-defined version using the <code>Replace</code>
+directive:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Replace</span> RT__Err;
+
+[ RT__Err crime obj id size;
+    <span class="tok-comment">! Custom error handler: log to a buffer instead of printing</span>
+    ...
+];
+</code></pre>
+<p>When a veneer routine is replaced, the compiler uses the user's definition and
+does not compile the built-in version. This can be useful for custom runtime
+error handling or internationalization of article printing.</p>
+<h2 id="sec-13-6">13.6 Vocabulary (Dictionary) Construction<a class="heading-anchor" href="#sec-13-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The story file dictionary is one of the most important data structures for
+interactive fiction, as the parser uses it to recognize words in player input.
+The compiler builds it incrementally during the main pass and sorts it during
+finalization.</p>
+<h3 id="sec-13-6-1">13.6.1 Insertion: Red-Black Tree<a class="heading-anchor" href="#sec-13-6-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Every time the compiler encounters a dictionary word - in a <code>Verb</code> directive, a
+<code>name</code> property, a <code>'word'</code> literal, or a <code>Dictionary</code> directive - it inserts
+the word into a <strong>red-black tree</strong> (a self-balancing binary search tree). This
+data structure ensures that insertion and lookup are O(log n) operations even as
+the dictionary grows to thousands of entries.</p>
+<p>Each tree node stores left/right child indices and a color bit. The actual word
+data (encoded sort keys and dictionary flags) is stored in parallel arrays
+indexed by accession number.</p>
+<p>If the same word is inserted more than once, the dictionary flags are <strong>merged</strong>
+by bitwise OR. This is how a word can simultaneously be marked as a verb, a
+noun, and a preposition if it appears in multiple contexts.</p>
+<h3 id="sec-13-6-2">13.6.2 Sorting<a class="heading-anchor" href="#sec-13-6-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>After the main pass, <code>sort_dictionary()</code> performs an in-order traversal of the
+red-black tree, assigning each node a position in the final sorted order. The
+result is stored in <code>final_dict_order[]</code>, an array that maps each word's
+accession number to its position in the output dictionary.</p>
+<p>The story file format requires the dictionary to be sorted because the
+interpreter performs a binary search on it when parsing player input.</p>
+<h3 id="sec-13-6-3">13.6.3 Dictionary Format<a class="heading-anchor" href="#sec-13-6-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Z-machine]</strong> The dictionary table begins with a header:</p>
+<pre><code>Byte  0:       Number of word-separator characters (typically 3)
+Bytes 1-N:     The separator characters (usually '.', ',', '"')
+Byte  N+1:     Length of each entry in bytes
+Bytes N+2-N+3: Number of entries (big-endian 16-bit)
+Bytes N+4+:    Dictionary entries in sorted order
+</code></pre>
+<p>Each entry contains the word's encoded text (4 bytes in version 3, 6 bytes in
+versions 4+) followed by flag bytes indicating the word's grammatical roles.</p>
+<p><strong>[Glulx]</strong> The dictionary uses a 4-byte header (number of entries as a 32-bit
+value), followed by entries whose word fields use either 1-byte or 4-byte
+characters depending on the <code>DICT_CHAR_SIZE</code> setting.</p>
+<h2 id="sec-13-7">13.7 Object Tree Construction<a class="heading-anchor" href="#sec-13-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Objects are the central data structure of most programs. The compiler builds the
+object tree - the hierarchy of parent, child, and sibling pointers - as objects
+are defined during the main pass.</p>
+<h3 id="sec-13-7-1">13.7.1 Object Numbering<a class="heading-anchor" href="#sec-13-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Objects are assigned sequential numbers starting from 1 as they are defined. The
+first four objects (1-4) are always the built-in metaclass objects created
+during initialization:</p>
+<table>
+<thead>
+<tr>
+<th>Object #</th>
+<th>Name</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>Class</code></td>
+<td>The metaclass of all classes</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>Object</code></td>
+<td>The default metaclass of all objects</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Routine</code></td>
+<td>The metaclass of routine values</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>String</code></td>
+<td>The metaclass of string values</td>
+</tr>
+</tbody>
+</table>
+<p>User-defined objects start from number 5.</p>
+<h3 id="sec-13-7-2">13.7.2 Tree Structure<a class="heading-anchor" href="#sec-13-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each object record stores three pointers to trees: <strong>parent</strong>, <strong>child</strong> (first
+child), and <strong>sibling</strong> (next sibling). Together, these encode an ordered tree:</p>
+<pre><code>           ┌─────────┐
+           │ nothing │  (object 0 = no object)
+           └────┬────┘
+                │ child
+           ┌────┴────┐
+           │ Kitchen │
+           └────┬────┘
+     ┌──────────┴──────────┐
+     │ child               │ sibling
+┌────┴────┐          ┌─────┴─────┐
+│  Table  │          │   Chair   │
+└────┬────┘          └────┬──────┘
+     │ child              │ child
+┌────┴────┐          ┌────┴────┐
+│  Lamp   │          │ Cushion │
+└─────────┘          └─────────┘
+</code></pre>
+<p>Arrow notation in source code controls placement:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> Kitchen <span class="tok-str">"Kitchen"</span>;
+
+<span class="tok-directive">Object</span> -&gt; Table <span class="tok-str">"table"</span>;        <span class="tok-comment">! child of Kitchen</span>
+
+<span class="tok-directive">Object</span> -&gt; -&gt; Lamp <span class="tok-str">"lamp"</span>;       <span class="tok-comment">! child of Table (2 arrows = 2 deep)</span>
+
+<span class="tok-directive">Object</span> -&gt; Chair <span class="tok-str">"chair"</span>;        <span class="tok-comment">! sibling of Table (1 arrow = child of Kitchen)</span>
+
+<span class="tok-directive">Object</span> -&gt; -&gt; Cushion <span class="tok-str">"cushion"</span>; <span class="tok-comment">! child of Chair</span>
+</code></pre>
+<p>The arrow depth is relative to the most recently defined object at the enclosing
+depth level.</p>
+<h3 id="sec-13-7-3">13.7.3 Class Instances<a class="heading-anchor" href="#sec-13-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When an object is defined as an instance of a class (or multiple classes), the
+compiler copies inherited property values and attribute settings from the class
+definition. It also records the class membership in a table used at runtime by
+the <code>ofclass</code> operator and the <code>metaclass()</code> function.</p>
+<h3 id="sec-13-7-4">13.7.4 Platform Differences<a class="heading-anchor" href="#sec-13-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Z-machine]</strong> Each object table entry has a fixed size: 9 bytes in version 3
+(32 attributes, 1-byte tree pointers) or 14 bytes in versions 4+ (48 attributes,
+2-byte tree pointers). A separate property table stores each object's property
+values, accessed via an offset in the object entry.</p>
+<p><strong>[Glulx]</strong> Object entries are a fixed size (chosen at compile time), with
+configurable attribute count (<code>NUM_ATTR_BYTES</code>), 4-byte tree pointers, and
+additional extension bytes (<code>GLULX_OBJECT_EXT_BYTES</code>). The property table format
+is more flexible, supporting larger property numbers and values.</p>
+<h2 id="sec-13-8">13.8 Grammar Table Generation<a class="heading-anchor" href="#sec-13-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The grammar table encodes the verb definitions that drive the parser. It is
+built during the main pass as <code>Verb</code> and <code>Extend</code> directives are processed and
+finalized during story file construction.</p>
+<h3 id="sec-13-8-1">13.8.1 Structure<a class="heading-anchor" href="#sec-13-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The grammar system has three levels:</p>
+<pre><code>Grammar Table
+  └── Verb entries (one per verb word group)
+        └── Grammar lines (one per syntax pattern)
+              └── Tokens (individual parsing elements)
+</code></pre>
+<p>A <code>Verb</code> directive defines one or more verb synonyms and a set of grammar lines.
+Each grammar line is a sequence of tokens describing a valid command syntax,
+ending with an action to invoke:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'take'</span> <span class="tok-dict">'grab'</span> <span class="tok-dict">'pick'</span>
+    * noun                          -&gt; Take
+    * <span class="tok-dict">'up'</span> noun                     -&gt; Take
+    * noun <span class="tok-dict">'from'</span> noun              -&gt; Remove
+    * multiheld <span class="tok-dict">'from'</span> noun         -&gt; Remove;
+</code></pre>
+<h3 id="sec-13-8-2">13.8.2 Token Types<a class="heading-anchor" href="#sec-13-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Grammar tokens specify what kind of input the parser should expect at each
+position. Common token types include:</p>
+<ul>
+<li><strong>Noun tokens</strong> (<code>noun</code>, <code>held</code>, <code>multi</code>, <code>multiheld</code>, etc.) - match an object
+the player can refer to, with various scope filters.</li>
+<li><strong>Literal tokens</strong> (<code>'word'</code>) - match a specific dictionary word.</li>
+<li><strong>Routine tokens</strong> (<code>scope=Routine</code>) - call a user-defined routine to
+determine scope or parse custom input.</li>
+<li><strong>Attribute tokens</strong> (<code>animate</code>) - match objects with a specific attribute.</li>
+</ul>
+<h3 id="sec-13-8-3">13.8.3 Grammar Versions<a class="heading-anchor" href="#sec-13-8-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler supports three grammar table formats, selected by the
+<code>$GRAMMAR_VERSION</code> setting:</p>
+<ul>
+<li><strong>Version 1</strong>: the original format. Stores grammar lines with fixed-size token
+entries. This is the compiler default for Z-code.</li>
+<li><strong>Version 2</strong>: stores grammar lines as flat arrays of variable-length tokens.
+More compact and flexible than version 1. This is the compiler default for
+Glulx, and the standard library typically sets <code>Constant Grammar__Version 2;</code>
+to select it for both VMs.</li>
+<li><strong>Version 3</strong>: an extended Z-code-only format. There is no GV3 for Glulx.</li>
+</ul>
+<p><code>$GRAMMAR_META_FLAG</code> is an independent setting (it can be combined with any
+grammar version) that lets each action be marked as meta and reorders the action
+table so that meta actions come first; see <a href="ch20.html#sec-20" class="xref">§20</a> for details.</p>
+<p>The grammar table is written into the static memory area of the story file, and
+its starting address is recorded in the file header.</p>
+<h2 id="sec-13-9">13.9 Code Area, String Area, and Static Data Layout<a class="heading-anchor" href="#sec-13-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The final story file is a single binary blob with a carefully specified layout.
+The compiler's <code>construct_storyfile()</code> function assembles all the pieces.</p>
+<h3 id="sec-13-9-1">13.9.1 Z-Machine Story File Layout<a class="heading-anchor" href="#sec-13-9-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Z-machine]</strong> The story file is divided into three regions:</p>
+<pre><code>┌──────────────────────────────────────┐  Byte 0
+│              Header (64 bytes)       │
+├──────────────────────────────────────┤
+│  Abbreviation strings table          │
+│  Header extension table              │
+│  Property defaults (62/126 bytes)    │
+│  Object table                        │
+│  Object property values              │
+│  Class number table                  │
+│  Individual property table           │
+│  Global variables (240 × 2 bytes)    │
+│  Dynamic arrays                      │  ← Dynamic memory
+├──────────────────────────────────────┤  static_memory_offset
+│  Grammar table                       │
+│  Action routines table               │
+│  Preaction routines table            │
+│  Adjectives table                    │
+│  Dictionary                          │
+│  Static arrays                       │  ← Static memory
+├──────────────────────────────────────┤  code_offset
+│  Compiled routine bytecode           │  ← High memory (code area)
+├──────────────────────────────────────┤  strings_offset
+│  Static string data (Z-encoded)      │  ← High memory (strings area)
+└──────────────────────────────────────┘
+</code></pre>
+<p>Dynamic memory (below <code>static_memory_offset</code>) can be read and written by the
+game at runtime. Static memory and high memory are read-only. The interpreter
+may swap high memory out to disk and page it in on demand.</p>
+<p>Routine addresses in the code area and string addresses in the strings area are
+stored as <strong>packed addresses</strong>: the actual byte offset divided by a scale factor
+that depends on the Z-machine version (2 for v3, 4 for v4-7, 8 for v8). This
+packing allows 16-bit pointers to address more than 64 KB of code and strings.</p>
+<h3 id="sec-13-9-2">13.9.2 Glulx Story File Layout<a class="heading-anchor" href="#sec-13-9-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Glulx]</strong> The story file has a different organization:</p>
+<pre><code>┌──────────────────────────────────────┐  Byte 0
+│          Header (36 bytes)           │
+├──────────────────────────────────────┤
+│  Memory layout identifier            │
+│  Compiled routine bytecode           │
+│  String decoding table               │
+│  Compressed string data              │
+│  Static arrays                       │  ← ROM (read-only)
+├──────────────────────────────────────┤  RAMSTART
+│  Global variables (N × 4 bytes)      │
+│  Dynamic arrays                      │
+│  Dynamic strings (printing variables)│
+│  Object table                        │
+│  Property values                     │
+│  Property defaults                   │
+│  Class number table                  │
+│  Identifier names (optional)         │
+│  Grammar table                       │
+│  Action routines table               │
+│  Dictionary                          │  ← RAM (read-write)
+├──────────────────────────────────────┤  EXTSTART
+│  (extensible memory)                 │  ← Available for runtime use
+└──────────────────────────────────────┘
+</code></pre>
+<p>In Glulx, all addresses are full 32-bit byte offsets - there is no packing. The
+ROM/RAM boundary is recorded in the header, allowing the interpreter to enforce
+read-only protection on code, strings, and static arrays. The <code>EXTSTART</code> value
+marks the end of the initial data; memory beyond this point can be allocated at
+runtime.</p>
+<h3 id="sec-13-9-3">13.9.3 String Compression<a class="heading-anchor" href="#sec-13-9-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Z-machine]</strong> Strings are encoded using the Z-character encoding scheme:
+characters are packed three at a time into 2-byte words using a 5-bit alphabet.
+Common substrings can be replaced with abbreviation codes for further
+compression (enabled with the <code>-e</code> switch).</p>
+<p><strong>[Glulx]</strong> Strings can be stored uncompressed (as Latin-1 or Unicode sequences)
+or compressed using Huffman encoding. The compiler builds a Huffman tree during
+finalization and stores it in the ROM area. The <code>compress_game_text()</code> function
+in <code>text.c</code> handles this process.</p>
+<h3 id="sec-13-9-4">13.9.4 Header Fields<a class="heading-anchor" href="#sec-13-9-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Both platforms store critical metadata in the story file header.</p>
+<p><strong>[Z-machine]</strong> The 64-byte header includes (among others):</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>Z-machine version number (3-8)</td>
+</tr>
+<tr>
+<td>4-5</td>
+<td>2</td>
+<td>Base of high memory (code area)</td>
+</tr>
+<tr>
+<td>6-7</td>
+<td>2</td>
+<td>Initial program counter</td>
+</tr>
+<tr>
+<td>8-9</td>
+<td>2</td>
+<td>Dictionary table address</td>
+</tr>
+<tr>
+<td>10-11</td>
+<td>2</td>
+<td>Object table address</td>
+</tr>
+<tr>
+<td>12-13</td>
+<td>2</td>
+<td>Global variables table address</td>
+</tr>
+<tr>
+<td>14-15</td>
+<td>2</td>
+<td>Base of static memory</td>
+</tr>
+<tr>
+<td>18-23</td>
+<td>6</td>
+<td>Serial number (compilation date as YYMMDD)</td>
+</tr>
+<tr>
+<td>24-25</td>
+<td>2</td>
+<td>Abbreviations table address</td>
+</tr>
+<tr>
+<td>26-27</td>
+<td>2</td>
+<td>File length (divided by scale factor)</td>
+</tr>
+<tr>
+<td>28-29</td>
+<td>2</td>
+<td>Checksum</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[Glulx]</strong> The 36-byte header includes version numbers, the RAMSTART offset,
+the EXTSTART offset, the stack size, the entry point address, and the
+string-decoding table address.</p>
+<h2 id="sec-13-10">13.10 Dead Code Elimination<a class="heading-anchor" href="#sec-13-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The compiler supports optional <strong>dead code elimination</strong>: the removal of
+routines that are never called. This feature is controlled by the
+<code>$OMIT_UNUSED_ROUTINES</code> setting.</p>
+<h3 id="sec-13-10-1">13.10.1 How It Works<a class="heading-anchor" href="#sec-13-10-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When <code>$OMIT_UNUSED_ROUTINES</code> is enabled (set to 1 to activate), the compiler
+performs the following steps after the main pass:</p>
+<ol>
+<li>
+<p><strong>Record routine boundaries.</strong> During code generation, the assembler calls
+<code>df_note_function_start()</code> and <code>df_note_function_end()</code> to record the start
+and end addresses of every compiled routine.</p>
+</li>
+<li>
+<p><strong>Build a call graph.</strong> The compiler tracks which routines call or reference
+which other routines, building a directed graph of dependencies.</p>
+</li>
+<li>
+<p><strong>Trace from entry points.</strong> Starting from known entry points - the <code>Main</code>
+routine, action routines, veneer routines, property values that hold routine
+addresses, and other roots - the compiler performs a reachability analysis.</p>
+</li>
+<li>
+<p><strong>Mark unreachable routines.</strong> Any routine not reachable from an entry point
+is marked as dead. The function <code>locate_dead_functions()</code> orchestrates this
+process.</p>
+</li>
+<li>
+<p><strong>Strip dead code.</strong> During story file construction, dead routines are
+omitted from the code area. The backpatcher uses
+<code>df_stripped_address_for_address()</code> to adjust all remaining routine addresses
+to account for the removed code.</p>
+</li>
+</ol>
+<h3 id="sec-13-10-2">13.10.2 Interaction with Backpatching<a class="heading-anchor" href="#sec-13-10-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Dead code elimination interacts carefully with the backpatching system. When
+<code>OMIT_UNUSED_ROUTINES</code> is active, the backpatch functions (<code>backpatch_value_z</code>
+and <code>backpatch_value_g</code>) call <code>df_stripped_address_for_address()</code> to translate
+pre-stripping routine addresses to their post-stripping equivalents. This
+ensures that all routine references in the final story file point to the correct
+(compacted) addresses.</p>
+<h3 id="sec-13-10-3">13.10.3 Limitations<a class="heading-anchor" href="#sec-13-10-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>Dead code elimination is conservative: if the compiler cannot prove a routine
+is unreachable, it is kept. Routines stored in variables, passed as arguments,
+or referenced through computed expressions may not be eliminable.</li>
+<li>The feature adds compilation time due to the call graph analysis.</li>
+<li>Independently of dead code elimination, <code>locate_dead_grammar_lines()</code> (which
+runs unconditionally) marks each verb declaration as used only when an English
+verb word still refers to it; a declaration left with no associated verb
+word - for example, one detached by <code>Extend only</code> - has its grammar lines
+omitted from the grammar table, keeping it compact.</li>
+</ul>
+<h2 id="sec-13-11">13.11 Putting It All Together<a class="heading-anchor" href="#sec-13-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>To summarise the complete lifecycle of a compilation:</p>
+<pre><code>   Source Code (.inf)
+           │
+           ▼
+┌─────────────────────┐
+│  1. Initialization  │  Parse options, allocate memory
+└──────────┬──────────┘
+           ▼
+┌─────────────────────┐
+│  2. Main Pass       │  Parse source, generate bytecode,
+│                     │  build symbols, objects, dictionary,
+│                     │  grammar; record backpatch markers
+└──────────┬──────────┘
+           ▼
+┌─────────────────────┐
+│  3. Veneer          │  Compile referenced veneer routines
+└──────────┬──────────┘
+           ▼
+┌─────────────────────┐
+│  4. Post-processing │  Sort dictionary, sort actions,
+│                     │  eliminate dead code/grammar
+└──────────┬──────────┘
+           ▼
+┌─────────────────────┐
+│  5. Storyfile       │  Lay out memory regions, apply
+│     Construction    │  backpatches, write header,
+│                     │  compute checksum
+└──────────┬──────────┘
+           ▼
+ Story File (.z5 / .ulx)
+</code></pre>
+<p>The single-pass design with backpatching gives the compiler its characteristic
+speed - even large games compile in under a second on modern hardware - while
+the veneer system and flexible table construction allow the compiler to support
+a rich object-oriented language without requiring a complex multi-pass
+architecture.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch12.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 12: Compiler Switches and Settings</span></a><a class="pn pn-next" href="ch14.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 14: Error Messages and Diagnostics</span></a></nav>
+</main>
+</div>
+</body>
+</html>

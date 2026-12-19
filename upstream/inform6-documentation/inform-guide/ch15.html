@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch15">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 15: Compiler Limits and Memory Settings - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html" class="active" aria-current="page">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-15">Chapter 15: Compiler Limits and Memory Settings</h1>
+<p>This chapter describes the limits that constrain a program: both the hard
+constraints imposed by the target virtual machine and the configurable settings
+that control the compiler's own behavior. It collects the practical information
+a programmer needs when a project grows beyond default limits, when choosing
+between Z-machine and Glulx, or when fine-tuning the compiler for a production
+release.</p>
+<h2 id="sec-15-1">15.1 Overview<a class="heading-anchor" href="#sec-15-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Limits on a program come from two distinct sources:</p>
+<ol>
+<li>
+<p><strong>Virtual machine constraints.</strong> The Z-machine and Glulx each define a fixed
+architecture - address widths, object table formats, and instruction
+encodings - that imposes absolute upper bounds. Compiler settings cannot
+change these limits; they are inherent in the target platform.</p>
+</li>
+<li>
+<p><strong>Compiler configuration.</strong> The compiler itself maintains internal tables and
+parameters that govern dictionary layout, attribute storage, stack size, and
+similar concerns. These are controlled with <code>$SETTING=value</code> options (see
+<a href="ch12.html#sec-12-4" class="xref">§12.4</a> for the syntax).</p>
+</li>
+</ol>
+<p>Since compiler version 6.36, the second category has been dramatically
+simplified. Most internal tables that formerly required fixed-size allocations
+now grow dynamically as needed. The settings that remain are those with semantic
+significance - they affect the format of the compiled output, not just how much
+workspace the compiler reserves during compilation.</p>
+<p>The practical consequence is that modern projects rarely need to adjust compiler
+settings at all. When limits are encountered, they are almost always VM-imposed
+constraints that require either choosing a different Z-machine version or
+switching to Glulx.</p>
+<h2 id="sec-15-2">15.2 Z-Machine Story File Size Limits<a class="heading-anchor" href="#sec-15-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The Z-machine exists in several versions, each with its own size constraints.
+These are architectural limits defined by the Z-Machine Standards Document and
+cannot be overridden by compiler settings.</p>
+<h3 id="sec-15-2-1">15.2.1 Size and Object Limits by Version<a class="heading-anchor" href="#sec-15-2-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Max file size</th>
+<th>Max objects</th>
+<th>Max attributes</th>
+<th>Max properties</th>
+<th>Max globals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V3</strong></td>
+<td>128 KB</td>
+<td>255</td>
+<td>32</td>
+<td>31</td>
+<td>240</td>
+</tr>
+<tr>
+<td><strong>V4</strong></td>
+<td>256 KB</td>
+<td>65,535</td>
+<td>48</td>
+<td>63</td>
+<td>240</td>
+</tr>
+<tr>
+<td><strong>V5</strong></td>
+<td>256 KB</td>
+<td>65,535</td>
+<td>48</td>
+<td>63</td>
+<td>240</td>
+</tr>
+<tr>
+<td><strong>V6</strong></td>
+<td>512 KB</td>
+<td>65,535</td>
+<td>48</td>
+<td>63</td>
+<td>240</td>
+</tr>
+<tr>
+<td><strong>V7</strong></td>
+<td>512 KB</td>
+<td>65,535</td>
+<td>48</td>
+<td>63</td>
+<td>240</td>
+</tr>
+<tr>
+<td><strong>V8</strong></td>
+<td>512 KB</td>
+<td>65,535</td>
+<td>48</td>
+<td>63</td>
+<td>240</td>
+</tr>
+</tbody>
+</table>
+<p>The &quot;max properties&quot; column reflects the Z-Machine architectural limit (property
+numbers 1-31 in V3, 1-63 in V4+). The compiler reserves a small number of
+property slots for internal use (<code>name</code>, class inheritance, individual property
+table), so the practical limit on user-declarable common properties is <strong>29</strong> in
+V3 and <strong>61</strong> in V4+. Exceeding this limit produces the error &quot;All 29 properties
+already declared&quot; (or &quot;All 61 properties already declared&quot;). Similarly, the &quot;max
+globals&quot; column shows the architectural total of 240; the compiler reserves 7 of
+those slots, so the user limit is <strong>233</strong> (see <a href="#sec-15-2-2" class="xref">§15.2.2</a>).</p>
+<p><strong>V3</strong> is the original Infocom format. Its 128 KB file size limit, 255-object
+maximum, and 32 attributes make it unsuitable for large modern games. <strong>V5</strong> is
+the default target and the best choice for most Z-machine projects. <strong>V8</strong>
+doubles the packed address scale factor, allowing larger routine and string
+segments within a 512 KB file; it is the recommended choice for large Z-code
+games that exceed V5's 256 KB limit.</p>
+<h3 id="sec-15-2-2">15.2.2 Other Z-Machine Limits<a class="heading-anchor" href="#sec-15-2-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Several additional limits apply across all Z-machine versions:</p>
+<ul>
+<li>
+<p><strong>Local variables:</strong> A maximum of 15 local variables per routine. This is a
+hard limit of the Z-machine instruction encoding.</p>
+</li>
+<li>
+<p><strong>Dictionary word resolution:</strong> In V3, dictionary words are resolved to 6
+characters (stored in 4 bytes using Z-character encoding). In V4 and later
+versions, words are resolved to 9 characters (stored in 6 bytes). Words longer
+than the resolution limit are silently truncated by the parser.</p>
+</li>
+<li>
+<p><strong>Packed address scale factors:</strong> Routine and string addresses are stored as
+packed values. The scale factor determines the granularity of addressing and
+therefore the maximum addressable space:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Packed address scale</th>
+<th>Effective routine/string limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V3</td>
+<td>×2</td>
+<td>128 KB</td>
+</tr>
+<tr>
+<td>V4-V5</td>
+<td>×4</td>
+<td>256 KB</td>
+</tr>
+<tr>
+<td>V6-V7</td>
+<td>×4 (with offsets)</td>
+<td>512 KB</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>×8</td>
+<td>512 KB</td>
+</tr>
+</tbody>
+</table>
+<p>V6 and V7 use separate routine and string offset values in the header to
+extend addressing beyond the basic scale factor.</p>
+</li>
+<li>
+<p><strong>Global variables:</strong> The Z-machine architecture provides 240 global variable
+slots. The compiler reserves 7 of them for internal use (four temporaries,
+<code>self</code>, <code>sender</code>, and <code>sw__var</code>), leaving at most <strong>233</strong> user-declarable
+globals. See <a href="ch03.html#sec-3-1" class="xref">§3.1</a> for details.</p>
+</li>
+<li>
+<p><strong>Abbreviations and dynamic strings:</strong> The Z-machine allocates a shared pool
+of exactly 96 slots for these two features combined. The defaults are
+<code>$MAX_ABBREVS=64</code> and <code>$MAX_DYNAMIC_STRINGS=32</code> (summing to 96). If you change
+only one of the two, the compiler automatically sets the other to <code>96 -</code> that
+value. If you change both and they do not sum to 96, the compiler issues the
+warning &quot;MAX_ABBREVS plus MAX_DYNAMIC_STRINGS must be 96 in Z-code; resetting
+both&quot; and resets both to the 64/32 defaults.</p>
+</li>
+<li>
+<p><strong>Property values per property:</strong> On the Z-machine, a single property may hold
+at most <strong>32 values</strong> (64 bytes). For V3 common properties, the limit is
+tighter: <strong>4 values</strong> (8 bytes). These are hard limits enforced by the
+compiler, resulting in an error such as &quot;Limit (of 32 values) exceeded for
+property&quot;. In practice, they are rarely reached.</p>
+</li>
+</ul>
+<h2 id="sec-15-3">15.3 Glulx Limits<a class="heading-anchor" href="#sec-15-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>[Glulx]</strong> Glulx is a 32-bit virtual machine designed to overcome the
+Z-machine's size constraints. Its limits are far more generous:</p>
+<ul>
+<li>
+<p><strong>Address space:</strong> 32-bit addressing provides a theoretical maximum of 4 GB
+for the story file. In practice, file sizes are limited by interpreter memory
+and the Glulx specification's use of signed offsets, but multi-megabyte games
+are routine.</p>
+</li>
+<li>
+<p><strong>Objects:</strong> There is no hard limit on the number of objects. The compiler
+allocates object records dynamically.</p>
+</li>
+<li>
+<p><strong>Attributes:</strong> Configurable via <code>$NUM_ATTR_BYTES</code>. The default of 7 bytes
+provides 56 attributes. The value must follow the formula 4_n_ + 3 (so 7, 11,
+15, 19, ...) up to a maximum of 39 bytes (312 attributes).</p>
+</li>
+<li>
+<p><strong>Properties:</strong> There is no architectural limit on properties. The setting
+<code>$INDIV_PROP_START</code> (default 256) determines the boundary between common and
+individual properties; properties numbered below it are common; those at or
+above it are individual. A single property may hold at most <strong>32,768 values</strong>;
+this is a compiler-imposed limit that is effectively never reached in
+practice.</p>
+</li>
+<li>
+<p><strong>Dictionary word resolution:</strong> Controlled by <code>$DICT_WORD_SIZE</code> (default 9).
+Unlike the Z-machine, this is freely adjustable. <code>$DICT_CHAR_SIZE</code> can be set
+to 4 for full Unicode dictionary entries.</p>
+</li>
+<li>
+<p><strong>Local variables:</strong> <code>MAX_LOCAL_VARIABLES</code> is set to 119 (including the
+internal <code>sp</code> slot), giving a maximum of <strong>118</strong> usable local variables per
+routine (compared to 15 in the Z-machine).</p>
+</li>
+<li>
+<p><strong>Stack size:</strong> Controlled by <code>$MAX_STACK_SIZE</code> (default 4096 bytes). This can
+be increased for deeply recursive programs.</p>
+</li>
+<li>
+<p><strong>Global variables:</strong> No fixed limit (dynamically allocated by the compiler).</p>
+</li>
+<li>
+<p><strong>Memory extension:</strong> <code>$MEMORY_MAP_EXTENSION</code> appends extra zero bytes to the
+story file for runtime use. <code>$GLULX_OBJECT_EXT_BYTES</code> adds extra bytes to each
+object record for custom data.</p>
+</li>
+</ul>
+<p>The combination of these generous limits makes Glulx the natural choice for
+large projects, games requiring extensive world models, or applications needing
+full Unicode support.</p>
+<h2 id="sec-15-4">15.4 Configurable Compiler Settings<a class="heading-anchor" href="#sec-15-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following table lists all <code>$SETTING=value</code> options recognized by the current
+compiler (version 6.44). The Z-machine specification determines the settings
+marked &quot;fixed&quot; in the Z-code column, which cannot be changed when compiling for
+Z-code. Settings marked &quot;N/A&quot; do not apply to that target.</p>
+<p>For the syntax used to set these values, see <a href="ch12.html#sec-12-4-1" class="xref">§12.4.1</a>. To display all current
+values, run <code>inform $LIST</code>.</p>
+<h3 id="sec-15-4-1">15.4.1 Dictionary and Text Settings<a class="heading-anchor" href="#sec-15-4-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Z-code default</th>
+<th>Glulx default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$DICT_WORD_SIZE</code></td>
+<td>always 6 (fatal error if set otherwise)</td>
+<td>9</td>
+<td>Number of significant characters resolved per dictionary word. In Z-code, this setting is fixed at 6 - explicitly setting it to any other value is a fatal error - and the compiler auto-sizes each entry's encoded text to 4 bytes (6 Z-characters) in v3 and 6 bytes (9 Z-characters) in v4+, so omit it entirely for Z-code projects; see <a href="#sec-15-7-1" class="xref">§15.7.1</a>. In Glulx, it is freely adjustable; the encoded word then occupies <code>DICT_WORD_SIZE × DICT_CHAR_SIZE</code> bytes.</td>
+</tr>
+<tr>
+<td><code>$DICT_CHAR_SIZE</code></td>
+<td>1 (fixed)</td>
+<td>1</td>
+<td>Bytes per character in dictionary words. Set to 4 in Glulx for Unicode dictionary entries.</td>
+</tr>
+<tr>
+<td><code>$MAX_ABBREVS</code></td>
+<td>64</td>
+<td>N/A</td>
+<td>Maximum number of declared abbreviations (a single <code>Abbreviate</code> directive may declare several). Z-code hard limit is 96. Not meaningful in Glulx (no abbreviation limit).</td>
+</tr>
+<tr>
+<td><code>$MAX_DYNAMIC_STRINGS</code></td>
+<td>32</td>
+<td>100</td>
+<td>Maximum number of string substitution variables (<code>@00</code>, <code>@(0)</code>, etc.). Z-code hard limit is 96.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-15-4-2">15.4.2 Grammar and Object Settings<a class="heading-anchor" href="#sec-15-4-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Z-code default</th>
+<th>Glulx default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$GRAMMAR_VERSION</code></td>
+<td>1</td>
+<td>2</td>
+<td>Grammar table format. Version 2 is the standard format used by modern libraries; version 1 is the older Infocom-style format. Version 3 is a compact format (Z-code only, new in 6.43).</td>
+</tr>
+<tr>
+<td><code>$INDIV_PROP_START</code></td>
+<td>64 (fixed)</td>
+<td>256</td>
+<td>First individual property number. Properties below this are common; those at or above are individual.</td>
+</tr>
+<tr>
+<td><code>$NUM_ATTR_BYTES</code></td>
+<td>6 (fixed)</td>
+<td>7</td>
+<td>Bytes used for attribute flags. Each byte provides 8 attributes (Z-code: 48; Glulx default: 56).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-15-4-3">15.4.3 Glulx-Specific Settings<a class="heading-anchor" href="#sec-15-4-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Glulx]</strong> These settings apply only when compiling for Glulx:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$MAX_STACK_SIZE</code></td>
+<td>4096</td>
+<td>Interpreter stack size in bytes. Increase for deeply recursive programs.</td>
+</tr>
+<tr>
+<td><code>$MEMORY_MAP_EXTENSION</code></td>
+<td>0</td>
+<td>Extra zero bytes appended to the story file, available as writable memory at runtime.</td>
+</tr>
+<tr>
+<td><code>$GLULX_OBJECT_EXT_BYTES</code></td>
+<td>0</td>
+<td>Additional bytes per object record (any non-negative value). Available for custom use by the game or library.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-15-4-4">15.4.4 Z-Code-Specific Settings<a class="heading-anchor" href="#sec-15-4-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Z-machine]</strong> These settings apply only when compiling for the Z-machine:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$ZCODE_HEADER_EXT_WORDS</code></td>
+<td>3</td>
+<td>Words in the Z-code header extension table.</td>
+</tr>
+<tr>
+<td><code>$ZCODE_HEADER_FLAGS_3</code></td>
+<td>0</td>
+<td>Value of Flags 3 in the header extension (Z-Machine Standard 1.1).</td>
+</tr>
+<tr>
+<td><code>$ZCODE_FILE_END_PADDING</code></td>
+<td>1</td>
+<td>If 1, pad the story file to a multiple of 512 bytes. Set to 0 to omit padding.</td>
+</tr>
+<tr>
+<td><code>$ZCODE_MAX_INLINE_STRING</code></td>
+<td>32</td>
+<td>Maximum length of a string literal assembled inline rather than placed in the string pool.</td>
+</tr>
+<tr>
+<td><code>$ZCODE_COMPACT_GLOBALS</code></td>
+<td>0</td>
+<td>If 1, reuse global variable slots that are declared but never written.</td>
+</tr>
+<tr>
+<td><code>$ZCODE_LESS_DICT_DATA</code></td>
+<td>0</td>
+<td>If 1, use 2 data bytes per dictionary entry instead of 3, saving space in large dictionaries.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-15-4-5">15.4.5 Compiler Behavior Settings<a class="heading-anchor" href="#sec-15-4-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These settings control compiler internals and output features:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$HASH_TAB_SIZE</code></td>
+<td>512</td>
+<td>Size of the symbol hash table. Larger values may speed compilation of very large programs.</td>
+</tr>
+<tr>
+<td><code>$TRANSCRIPT_FORMAT</code></td>
+<td>0</td>
+<td>Format of the <code>gametext.txt</code> file: 0 for human-readable, 1 for machine-parseable.</td>
+</tr>
+<tr>
+<td><code>$SERIAL</code></td>
+<td>auto</td>
+<td>Six-digit serial number for the story file header. Default uses the compilation date (YYMMDD).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-15-4-6">15.4.6 Optimization and Output Flags<a class="heading-anchor" href="#sec-15-4-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These Boolean settings (0 or 1) control compiler optimization passes and output
+format. See <a href="ch12.html#sec-12-5" class="xref">§12.5</a> for detailed descriptions of each.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$OMIT_UNUSED_ROUTINES</code></td>
+<td>0</td>
+<td>If 1, strip routines that are never called (dead-code elimination).</td>
+</tr>
+<tr>
+<td><code>$WARN_UNUSED_ROUTINES</code></td>
+<td>0</td>
+<td>If 1, warn about unused routines in game source; if 2, also in library files.</td>
+</tr>
+<tr>
+<td><code>$STRIP_UNREACHABLE_LABELS</code></td>
+<td>1</td>
+<td>If 1, remove labels in generated code that can never be reached.</td>
+</tr>
+<tr>
+<td><code>$OMIT_SYMBOL_TABLE</code></td>
+<td>0</td>
+<td>If 1, omit property, array, and symbol names from the output file.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-15-4-7">15.4.7 Dictionary and Grammar Flags<a class="heading-anchor" href="#sec-15-4-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These Boolean settings (0 or 1) control dictionary-entry flags and grammar-table
+features. See <a href="ch12.html#sec-12-5" class="xref">§12.5</a> for detailed descriptions.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$DICT_IMPLICIT_SINGULAR</code></td>
+<td>0</td>
+<td>If 1, dictionary words in noun context automatically get the singular flag.</td>
+</tr>
+<tr>
+<td><code>$DICT_TRUNCATE_FLAG</code></td>
+<td>0</td>
+<td>If 1, flag bit 6 marks words truncated beyond <code>$DICT_WORD_SIZE</code>.</td>
+</tr>
+<tr>
+<td><code>$LONG_DICT_FLAG_BUG</code></td>
+<td>1</td>
+<td>If 1, retain legacy buggy handling of <code>//p</code> on long dictionary words. Set to 0 for correct behavior.</td>
+</tr>
+<tr>
+<td><code>$GRAMMAR_META_FLAG</code></td>
+<td>0</td>
+<td>If 1, enable per-action meta flags in the grammar table.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-15-5">15.5 Memory Allocation Model<a class="heading-anchor" href="#sec-15-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Understanding how the compiler manages its own memory helps explain why most
+historical memory settings are no longer needed.</p>
+<h3 id="sec-15-5-1">15.5.1 Dynamic Memory Lists<a class="heading-anchor" href="#sec-15-5-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler uses <strong>dynamic memory lists</strong> for nearly all internal tables. A
+memory list is an array that starts empty (or with a small initial allocation)
+and grows on demand. When a table needs more space, the compiler calls
+<code>ensure_memory_list_available()</code>, which allocates room according to a simple
+growth formula:</p>
+<pre><code>new_count = 2 × requested_count + 8
+</code></pre>
+<p>This exponential-with-headroom strategy means that a table that grows
+incrementally (one item at a time) will double in capacity each time it
+overflows, amortizing the cost of reallocation. The <code>+ 8</code> term ensures that very
+small tables get a reasonable minimum allocation without requiring a separate
+code path.</p>
+<p>Memory lists never shrink during compilation. They are freed in bulk when the
+compiler finishes.</p>
+<h3 id="sec-15-5-2">15.5.2 Tracking Memory Usage<a class="heading-anchor" href="#sec-15-5-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler tracks total allocated memory in the internal variable
+<code>malloced_bytes</code>. You can inspect memory usage with the trace option:</p>
+<pre><code>inform $!MEM adventure.inf
+</code></pre>
+<p>This prints a line for each internal allocation and deallocation, showing the
+purpose and size. For a summary of all compiler statistics, including memory,
+use the <code>-s</code> switch:</p>
+<pre><code>inform -s adventure.inf
+</code></pre>
+<p>The statistics output includes the total memory allocated during compilation,
+which is useful for verifying that a build stays within the resources available
+on constrained systems.</p>
+<h3 id="sec-15-5-3">15.5.3 What Remains Fixed<a class="heading-anchor" href="#sec-15-5-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Not everything is dynamically allocated. The settings listed in <a href="#sec-15-4" class="xref">§15.4</a> that
+affect the <strong>output format</strong> - dictionary word size, attribute byte count, stack
+size, and similar parameters - must be known before compilation begins because
+they determine the layout of the story file. These are genuine configuration
+values, not arbitrary workspace limits.</p>
+<h2 id="sec-15-6">15.6 Removed and Obsolete Settings<a class="heading-anchor" href="#sec-15-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Over Inform's history, memory settings have been removed. Attempting to use a
+removed setting produces a warning rather than an error, so that old build
+scripts continue to work.</p>
+<p><strong>Module and linking settings</strong></p>
+<p>The module compilation system (<code>-M</code> switch) and linking (<code>Link</code> directive) were
+removed entirely. Any settings related to module linking are also obsolete.</p>
+<p>If you are porting a project from an older compiler version, you can safely
+delete all of these settings.</p>
+<h2 id="sec-15-7">15.7 When and How to Adjust Settings<a class="heading-anchor" href="#sec-15-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Most projects will never need to change any compiler setting. When you do, it is
+usually in response to a specific compiler message or a conscious design
+decision about the output format. Here are the most common scenarios.</p>
+<h3 id="sec-15-7-1">15.7.1 Enlarging Dictionary Word Resolution<a class="heading-anchor" href="#sec-15-7-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Glulx]</strong> The default dictionary resolution of 9 characters is sufficient for
+most English-language games. For games in languages with long compound words
+(such as German or Finnish), or for games that need to distinguish very similar
+long words, increase <code>$DICT_WORD_SIZE</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! In an ICL file or on the command line:</span>
+<span class="tok-comment">! $DICT_WORD_SIZE=12</span>
+
+<span class="tok-comment">! The parser will now distinguish the first 12 characters</span>
+<span class="tok-comment">! of each word, rather than 9.</span>
+</code></pre>
+<p>For full Unicode dictionary support (necessary if your game accepts input in
+non-Latin scripts), also set <code>$DICT_CHAR_SIZE=4</code>:</p>
+<pre><code>inform -G $DICT_WORD_SIZE=12 $DICT_CHAR_SIZE=4 adventure.inf
+</code></pre>
+<p><strong>[Z-machine]</strong> Dictionary word size cannot be changed in Z-code: the compiler
+auto-sizes each entry's encoded text to <strong>4 bytes</strong> (holding 6 Z-characters) in
+v3 and <strong>6 bytes</strong> (holding 9 Z-characters) in v4+, and <code>$DICT_WORD_SIZE</code> must
+be left at its Z-code default of 6 - any other value is a fatal error, not
+silently ignored (see the note below).</p>
+<blockquote>
+<p><strong>Note:</strong> Due to a current compiler quirk, explicitly setting
+<code>$DICT_WORD_SIZE</code> to any value other than 6 on the command line (or in an <code>!%</code>
+header comment) for a Z-code target is a fatal error, <em>even if the value
+matches the version's natural byte size</em> (e.g., <code>$DICT_WORD_SIZE=4</code> for v3
+still fails). Omit the setting entirely for Z-code projects.</p>
+</blockquote>
+<h3 id="sec-15-7-2">15.7.2 Enabling Dead-Code Stripping<a class="heading-anchor" href="#sec-15-7-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For production releases, enabling dead-code elimination can substantially reduce
+the story file size, especially when using the standard library:</p>
+<pre><code>inform -G $OMIT_UNUSED_ROUTINES=1 adventure.inf
+</code></pre>
+<p>To preview which routines would be removed without actually removing them, use
+the warning mode first:</p>
+<pre><code>inform -G $WARN_UNUSED_ROUTINES=2 adventure.inf
+</code></pre>
+<p>Level 2 reports unused routines in both the game source and library files. Level
+1 reports only game-source routines.</p>
+<h3 id="sec-15-7-3">15.7.3 Increasing the Glulx Stack Size<a class="heading-anchor" href="#sec-15-7-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Glulx]</strong> If your game uses deep recursion or complex nested function calls,
+you may encounter a stack overflow at runtime. The solution is to increase the
+stack allocation:</p>
+<pre><code>inform -G $MAX_STACK_SIZE=8192 adventure.inf
+</code></pre>
+<p>The value is in bytes. The default of 4096 is sufficient for most games; values
+of 8192 or 16384 handle all but the most extreme cases.</p>
+<h3 id="sec-15-7-4">15.7.4 Adding Extra Attributes<a class="heading-anchor" href="#sec-15-7-4" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Glulx]</strong> If 56 attributes (the default) are not enough, increase
+<code>$NUM_ATTR_BYTES</code>. The value must follow the pattern 4_n_ + 3:</p>
+<pre><code>inform -G $NUM_ATTR_BYTES=11 adventure.inf
+</code></pre>
+<p>This provides 88 attributes (11 × 8). The maximum is 39 bytes (312 attributes).</p>
+<p><strong>[Z-machine]</strong> The number of attribute bytes is fixed at 6 (48 attributes) by
+the Z-machine specification and cannot be changed.</p>
+<h3 id="sec-15-7-5">15.7.5 Reserving Runtime Memory<a class="heading-anchor" href="#sec-15-7-5" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Glulx]</strong> The <code>$MEMORY_MAP_EXTENSION</code> setting appends extra writable bytes at
+the end of the story file. This memory is available at runtime for custom data
+storage by the game or library:</p>
+<pre><code>inform -G $MEMORY_MAP_EXTENSION=4096 adventure.inf
+</code></pre>
+<p>Similarly, <code>$GLULX_OBJECT_EXT_BYTES</code> reserves extra bytes in each object record:</p>
+<pre><code>inform -G $GLULX_OBJECT_EXT_BYTES=8 adventure.inf
+</code></pre>
+<p>These extra bytes are initialized to zero and can be read and written using
+assembly-level memory access.</p>
+<h3 id="sec-15-7-6">15.7.6 Reducing Z-Code File Size<a class="heading-anchor" href="#sec-15-7-6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>[Z-machine]</strong> When a Z-code game is pressing against size limits, several
+settings can reclaim small amounts of space:</p>
+<ul>
+<li><code>$ZCODE_LESS_DICT_DATA=1</code> saves one byte per dictionary entry by reducing the
+per-word data from 3 bytes to 2.</li>
+<li><code>$ZCODE_COMPACT_GLOBALS=1</code> reuses global variable slots that are declared but
+never written.</li>
+<li><code>$OMIT_UNUSED_ROUTINES=1</code> strips routines that are never called.</li>
+<li><code>$OMIT_SYMBOL_TABLE=1</code> omits symbol names from the output.</li>
+<li><code>$ZCODE_FILE_END_PADDING=0</code> omits the trailing padding that rounds the file to
+a 512-byte boundary.</li>
+</ul>
+<p>These techniques are useful when a game is a few kilobytes over the V5 or V8
+limit and switching to Glulx is not an option.</p>
+<h2 id="sec-15-8">15.8 Practical Guidance<a class="heading-anchor" href="#sec-15-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="sec-15-8-1">15.8.1 Choosing a Target Platform<a class="heading-anchor" href="#sec-15-8-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The choice between Z-machine versions and Glulx is the single most important
+decision affecting limits. Here is a summary of the trade-offs:</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Z-machine V5</th>
+<th>Z-machine V8</th>
+<th>Glulx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max file size</td>
+<td>256 KB</td>
+<td>512 KB</td>
+<td>Effectively unlimited</td>
+</tr>
+<tr>
+<td>Max objects</td>
+<td>65,535</td>
+<td>65,535</td>
+<td>No hard limit</td>
+</tr>
+<tr>
+<td>Max attributes</td>
+<td>48</td>
+<td>48</td>
+<td>56+ (configurable)</td>
+</tr>
+<tr>
+<td>Max properties</td>
+<td>63</td>
+<td>63</td>
+<td>No hard limit</td>
+</tr>
+<tr>
+<td>Integer size</td>
+<td>16-bit</td>
+<td>16-bit</td>
+<td>32-bit</td>
+</tr>
+<tr>
+<td>Local variables</td>
+<td>15</td>
+<td>15</td>
+<td>118</td>
+</tr>
+<tr>
+<td>Dictionary resolution</td>
+<td>9 chars</td>
+<td>9 chars</td>
+<td>Configurable</td>
+</tr>
+<tr>
+<td>Interpreter support</td>
+<td>Excellent</td>
+<td>Good</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Multimedia</td>
+<td>Limited</td>
+<td>Limited</td>
+<td>Full (via Glk)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>V5</strong> is the right default for small to medium games. It offers the widest
+interpreter compatibility and is the compiler's default target.</p>
+<p><strong>V8</strong> extends the file size limit to 512 KB without changing the instruction
+set. Choose V8 when your game exceeds 256 KB, but you want to remain in the
+Z-machine ecosystem.</p>
+<p><strong>Glulx</strong> removes nearly all size constraints. Choose it for large games, games
+requiring many attributes or properties, games needing 32-bit arithmetic, games
+with multimedia, or games targeting non-Latin scripts with Unicode support.</p>
+<h3 id="sec-15-8-2">15.8.2 General Recommendations<a class="heading-anchor" href="#sec-15-8-2" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>
+<p><strong>Start with defaults.</strong> The compiler's default settings are appropriate for
+the vast majority of projects. Do not adjust settings preemptively.</p>
+</li>
+<li>
+<p><strong>Let the compiler tell you.</strong> When a limit is reached, the compiler produces
+a clear error or warning message identifying the constraint. Adjust the
+specific setting mentioned.</p>
+</li>
+<li>
+<p><strong>Prefer Glulx for large projects.</strong> If you find yourself adjusting multiple
+Z-machine limits, consider switching to Glulx with <code>-G</code> instead. One target
+change often eliminates several workarounds.</p>
+</li>
+<li>
+<p><strong>Clean up old settings.</strong> If you inherit a project with many <code>$MAX_*</code>,
+remove them. The current compiler ignores them and produces warning messages.</p>
+</li>
+<li>
+<p><strong>Use <code>-s</code> to monitor.</strong> The statistics switch shows how much of each VM
+resource your game consumes. Run it periodically during development to catch
+approaching limits early:</p>
+<pre><code>inform -s adventure.inf
+</code></pre>
+</li>
+<li>
+<p><strong>Use <code>$LIST</code> to review.</strong> To see every configurable setting and its current
+value:</p>
+<pre><code>inform $LIST
+</code></pre>
+</li>
+</ol>
+<p>This is especially useful when diagnosing unexpected behavior caused by a
+setting inherited from an ICL file or header comment.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch14.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 14: Error Messages and Diagnostics</span></a><a class="pn pn-next" href="ch16.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 16: Library Architecture and Initialization</span></a></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch21">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 21: Printing and Output - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html" class="active" aria-current="page">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-21">Chapter 21: Printing and Output</h1>
+<p>This chapter is the definitive reference for producing textual output. It covers
+the <code>print</code> statement and its format specifiers, the library's print-rule system
+for articles and pronouns, object-listing routines, text styling, narrative
+voice and tense, and the library message customization mechanism. Where <a href="ch05.html#sec-5" class="xref">§5</a>
+introduces <code>print</code> and <code>print_ret</code> as language statements, this chapter examines
+the full breadth of the output system - from low-level VM opcodes to high-level
+library routines that automatically conjugate verbs across person and tense.</p>
+<h2 id="sec-21-1">21.1 The <code>print</code> Statement and Format Specifiers<a class="heading-anchor" href="#sec-21-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>print</code> statement outputs one or more items, separated by commas:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> <span class="tok-str">"The treasure is worth "</span>, score, <span class="tok-str">" points.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>Each item is one of three kinds:</p>
+<ol>
+<li>A <strong>string literal</strong> in double quotes - printed directly to the output
+stream.</li>
+<li>An <strong>expression</strong> - evaluated, then printed as a signed decimal integer.</li>
+<li>A <strong>format specifier</strong> of the form <code>(rule) value</code> - calls a routine or
+compiles a specialized VM opcode to format the value.</li>
+</ol>
+<p>The <code>print_ret</code> statement prints its items, outputs a newline, and returns
+<code>true</code>. It is exactly equivalent to:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> items...; <span class="tok-keyword">new_line</span>; <span class="tok-keyword">rtrue</span>;
+</code></pre>
+<p>The standalone <code>new_line;</code> statement prints a newline character. See <a href="ch05.html#sec-5" class="xref">§5</a> for the
+full statement-level syntax of <code>print</code> and <code>print_ret</code>.</p>
+<h3 id="ch21--built-in-format-specifiers">Built-in Format Specifiers<a class="heading-anchor" href="#ch21--built-in-format-specifiers" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following specifiers are compiled directly to VM opcodes rather than
+function calls. They are part of the language, not the library:</p>
+<table>
+<thead>
+<tr>
+<th>Specifier</th>
+<th>Opcode</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(string) addr</code></td>
+<td><code>print_paddr</code></td>
+<td>Prints the string at packed address <code>addr</code></td>
+</tr>
+<tr>
+<td><code>(char) expr</code></td>
+<td><code>print_char</code></td>
+<td>Prints the character with ZSCII/Unicode value <code>expr</code></td>
+</tr>
+<tr>
+<td><code>(address) expr</code></td>
+<td><code>print_addr</code></td>
+<td>Prints the Z-encoded string at byte address <code>expr</code> (dictionary words, Lowstring constants, etc.)</td>
+</tr>
+<tr>
+<td><code>(object) expr</code></td>
+<td><code>print_obj</code></td>
+<td>Prints an object's <code>short_name</code> via the raw VM opcode</td>
+</tr>
+</tbody>
+</table>
+<p>A bare expression (without a format specifier) is printed as a signed decimal
+integer via the <code>print_num</code> opcode.</p>
+<p>The <code>(object)</code> specifier invokes the VM opcode directly; it prints the short
+name without any article logic. Game code rarely needs it - use <code>(name)</code>,
+<code>(the)</code>, or <code>(a)</code> instead (see <a href="#sec-21-2" class="xref">§21.2</a>).</p>
+<p>The <code>(property) prop</code> specifier calls the <code>Print__PName</code> veneer routine to print
+the compiler's internal name for a property. It is primarily a debugging aid: in
+builds with the symbol table omitted, it prints a numeric placeholder (e.g.
+<code>&lt;number 7&gt;</code>) instead of the property name.</p>
+<h3 id="ch21--string-escape-sequences">String Escape Sequences<a class="heading-anchor" href="#ch21--string-escape-sequences" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Inside double-quoted strings, the following escape sequences are recognized:</p>
+<table>
+<thead>
+<tr>
+<th>Sequence</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^</code></td>
+<td>Newline</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Double-quote character (<code>&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>@@</code> <em>nnn</em></td>
+<td>Character by decimal ZSCII value (e.g. <code>@@64</code> for <code>@</code>)</td>
+</tr>
+<tr>
+<td><code>@{</code> <em>hex</em> <code>}</code></td>
+<td>Character by Unicode hex code point (e.g. <code>@{E9}</code> for é)</td>
+</tr>
+<tr>
+<td><code>@(</code> <em>N</em> <code>)</code></td>
+<td>Dynamic string interpolation (see <a href="#sec-21-11" class="xref">§21.11</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-21-2">21.2 Print Rules<a class="heading-anchor" href="#sec-21-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A <strong>print rule</strong> is a routine invoked through the <code>print</code> statement using the
+syntax <code>(routine_name) value</code>. The compiler translates this into an ordinary
+function call:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> (the) lamp;    <span class="tok-comment">! compiles to: DefArt(lamp);</span>
+<span class="tok-keyword">print</span> (MyRule) x;    <span class="tok-comment">! compiles to: MyRule(x);</span>
+</code></pre>
+<p>The routine receives one argument and is expected to print output. Its return
+value is discarded. This mechanism allows the library to provide a rich set of
+formatting routines that integrate seamlessly with <code>print</code> syntax.</p>
+<h3 id="ch21--veneer-provided-print-rules">Veneer-Provided Print Rules<a class="heading-anchor" href="#ch21--veneer-provided-print-rules" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The following print rules are generated by the compiler's <strong>veneer</strong> - small
+support routines emitted automatically. They are always available, even without
+the library:</p>
+<p><strong><code>(name) obj</code></strong> - Calls the <code>PrintShortName</code> veneer routine. Prints the
+object's <code>short_name</code> property if it is a string, or calls it if it is a
+routine, or falls back to the internal compiler name. No article is printed.</p>
+<p><strong><code>(the) obj</code></strong> - Calls the <code>DefArt</code> veneer routine. Prints the definite article
+&quot;the&quot; followed by the short name. If the object has the <code>proper</code> attribute (see
+&quot;The Article System&quot; below), no article is printed - the short name alone
+appears.</p>
+<p><strong><code>(The) obj</code></strong> - Calls the <code>CDefArt</code> veneer routine. Like <code>(the)</code> but
+capitalizes the article: &quot;The lamp&quot; vs &quot;the lamp&quot;. For a proper noun, no article
+is printed, but <code>(The)</code> still capitalizes the first letter of the short name,
+whereas <code>(the)</code> leaves it as written.</p>
+<p><strong><code>(a) obj</code></strong> / <strong><code>(an) obj</code></strong> - Calls the <code>InDefArt</code> veneer routine. Prints the
+indefinite article &quot;a&quot; or &quot;an&quot; followed by the short name. If the object has an
+<code>article</code> property (see below), that string is used instead. If the object has
+the <code>proper</code> attribute, no article appears.</p>
+<p><strong><code>(A) obj</code></strong> - Calls the <code>CInDefArt</code> veneer routine (available since compiler
+6.30). Capitalized indefinite article: &quot;A lamp&quot; or &quot;An elephant&quot;.</p>
+<p><strong><code>(number) n</code></strong> - Calls the <code>EnglishNumber</code> veneer routine. The veneer's
+default implementation prints the number as decimal digits (equivalent to
+<code>print_num</code>). When the standard library is included, it provides its own
+<code>EnglishNumber</code> that overrides the veneer's default stub by delegating to
+<code>LanguageNumber()</code> from <code>english.h</code>, which prints the number as English words:
+<code>print (number) 42;</code> produces &quot;forty-two&quot;.</p>
+<h3 id="ch21--the-article-system">The Article System<a class="heading-anchor" href="#ch21--the-article-system" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The definite and indefinite article rules respect several properties and
+attributes on the printed object:</p>
+<ul>
+<li><strong><code>proper</code> attribute</strong> - suppresses all articles. Give this to named
+characters, place names, and other proper nouns: without <code>proper</code>, the library
+prints &quot;a lamp&quot; or &quot;the lamp&quot;; with it, just &quot;Captain Marsh&quot; or &quot;Excalibur&quot;.</li>
+<li><strong><code>article</code> property</strong> - overrides the default &quot;a&quot;/&quot;an&quot; (the property's
+default value is <code>&quot;a&quot;</code>). Set it to <code>&quot;some&quot;</code> for mass nouns (<code>&quot;some water&quot;</code>),
+<code>&quot;an&quot;</code> to force &quot;an&quot; where the default heuristic fails, etc.</li>
+<li><strong><code>articles</code> property</strong> - an array of three strings providing gendered
+definite/indefinite articles for languages with grammatical gender. The format
+is language-dependent; see the language definition file for details. Not used
+in the standard English library.</li>
+<li><strong><code>short_name</code> property</strong> - if a string, it is the printed name. If a routine,
+it is called and must print the name itself (return <code>true</code> to signal
+completion; return <code>false</code> to fall back to the name given in the object
+header). Default: <code>0</code>, meaning the object-header name is used.</li>
+<li><strong><code>short_name_indef</code> property</strong> - if provided, this alternative short name is
+used when an indefinite article is printed. When <code>0</code> (the default),
+<code>short_name</code> serves both contexts.</li>
+</ul>
+<h2 id="sec-21-3">21.3 Custom Print Rules<a class="heading-anchor" href="#sec-21-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Any routine that accepts a single argument can serve as a print rule. The
+compiler generates a function call:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Bold obj;
+    <span class="tok-keyword">style</span> bold;
+    <span class="tok-keyword">print</span> (name) obj;
+    <span class="tok-keyword">style</span> roman;
+];
+
+<span class="tok-comment">! Usage:</span>
+<span class="tok-keyword">print</span> <span class="tok-str">"You can see "</span>, (Bold) shiny_thing, <span class="tok-str">" here.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<p>The routine should print its output and need not return any particular value.</p>
+<h3 id="ch21--library-defined-print-rules">Library-Defined Print Rules<a class="heading-anchor" href="#ch21--library-defined-print-rules" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The standard library (via <code>english.h</code>) defines print rules for pronouns,
+copulas, and other grammatical constructs. All of these automatically handle
+narrative voice (first/second/third person), tense (present/past), and the
+<code>animate</code>, <code>female</code>, <code>male</code>, <code>neuter</code>, and <code>pluralname</code> attributes (<a href="ch17.html#sec-17-12" class="xref">§17.12</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Purpose</th>
+<th>Example (2nd person)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(ItOrThem) obj</code></td>
+<td>Objective pronoun</td>
+<td>&quot;it&quot;, &quot;him&quot;, &quot;her&quot;, &quot;them&quot;</td>
+</tr>
+<tr>
+<td><code>(ThatOrThose) obj</code></td>
+<td>Demonstrative pronoun</td>
+<td>&quot;that&quot;, &quot;him&quot;, &quot;her&quot;, &quot;those&quot;</td>
+</tr>
+<tr>
+<td><code>(CThatOrThose) obj</code></td>
+<td>Capitalized demonstrative</td>
+<td>&quot;That&quot;, &quot;He&quot;, &quot;She&quot;, &quot;Those&quot;</td>
+</tr>
+<tr>
+<td><code>(CTheyreOrThats) obj</code></td>
+<td>Subject + copula contraction</td>
+<td>&quot;That's&quot;, &quot;He's&quot;, &quot;They're&quot;</td>
+</tr>
+<tr>
+<td><code>(IsOrAre) obj</code></td>
+<td>Copula verb</td>
+<td>&quot;is&quot;, &quot;are&quot; (or &quot;was&quot;, &quot;were&quot;)</td>
+</tr>
+<tr>
+<td><code>(OnesSelf) obj</code></td>
+<td>Reflexive pronoun</td>
+<td>&quot;itself&quot;, &quot;himself&quot;, &quot;herself&quot;</td>
+</tr>
+<tr>
+<td><code>(Possessive) obj</code></td>
+<td>Possessive adjective</td>
+<td>&quot;its&quot;, &quot;his&quot;, &quot;her&quot;, &quot;their&quot;</td>
+</tr>
+<tr>
+<td><code>(PossessiveCaps) obj</code></td>
+<td>Capitalized possessive</td>
+<td>&quot;Its&quot;, &quot;His&quot;, &quot;Her&quot;, &quot;Their&quot;</td>
+</tr>
+<tr>
+<td><code>(theActor) obj</code></td>
+<td>Actor pronoun (lowercase)</td>
+<td>&quot;I&quot;, &quot;you&quot;, &quot;he&quot;, &quot;she&quot;</td>
+</tr>
+<tr>
+<td><code>(nop) x</code></td>
+<td>No-op; absorbs return value</td>
+<td><em>(nothing printed)</em></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>(nop)</code> rule is occasionally useful for discarding a function's return value
+inside a <code>print</code> statement without generating output.</p>
+<h2 id="sec-21-4">21.4 <code>WriteListFrom()</code> and Object Listing<a class="heading-anchor" href="#sec-21-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>WriteListFrom()</code> routine is the library's general-purpose object lister. It
+produces formatted lists of objects for inventories, room descriptions, and
+container contents.</p>
+<h3 id="ch21--signature">Signature<a class="heading-anchor" href="#ch21--signature" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">WriteListFrom(obj, <span class="tok-keyword">style</span>, depth)
+</code></pre>
+<ul>
+<li><strong><code>obj</code></strong> - the first object to list, typically <code>child(container)</code>. The
+routine traverses the sibling chain from this object onward.</li>
+<li><strong><code>style</code></strong> - a bitmask of list style flags (see <a href="#sec-21-5" class="xref">§21.5</a>).</li>
+<li><strong><code>depth</code></strong> - the initial indentation level; typically 0 for top-level lists
+or 1 when called recursively.</li>
+</ul>
+<p>Returns 0 if no objects were listed, or <code>true</code> (1) if at least one object was
+printed.</p>
+<p>Before producing output, <code>WriteListFrom</code> calls <code>SortOutList()</code> to reorder
+objects according to their <code>list_together</code> property so that grouped items appear
+adjacently.</p>
+<h3 id="ch21--internal-helper-routines">Internal Helper Routines<a class="heading-anchor" href="#ch21--internal-helper-routines" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong><code>NextEntry(o, depth)</code></strong> - advances to the next listable sibling, skipping
+objects that are <code>concealed</code>, <code>scenery</code>, or otherwise filtered out by the
+current style flags.</li>
+<li><strong><code>WillRecurs(o)</code></strong> - returns <code>true</code> if the object's contents should be
+recursively listed (the object is transparent, is an open container, or is a
+supporter).</li>
+<li><strong><code>ListEqual(o1, o2)</code></strong> - returns <code>true</code> if two objects should be grouped into
+a single count (&quot;three gold coins&quot;) based on matching <code>name</code> and <code>parse_name</code>
+(compared via <code>Identical</code>), and, in inventory styles, matching <code>worn</code>,
+<code>light</code>, and container/open state.</li>
+</ul>
+<p>When identical objects are counted together, the <code>plural</code> property - a
+dictionary word or routine giving the plural form of the object's name</p>
+<ul>
+<li>supplies the printed plural, so several <code>Coin</code> objects with <code>plural 'coins'</code>
+can be listed as &quot;three coins&quot; instead of separately.</li>
+</ul>
+<h3 id="ch21--the-list_together-property">The <code>list_together</code> Property<a class="heading-anchor" href="#ch21--the-list_together-property" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When multiple objects share the same <code>list_together</code> value, they are grouped in
+listings. The value can be a string, a routine, or a number; objects with the
+same value form one group.</p>
+<p>If <code>list_together</code> is a <strong>string</strong>, it serves as the group name header. Objects
+with <code>list_together &quot;gold coins&quot;</code> produce output like &quot;three gold coins&quot;.</p>
+<p>If <code>list_together</code> is a <strong>routine</strong>, it is called at two stages during listing.
+The global <code>inventory_stage</code> indicates which stage:</p>
+<ul>
+<li><strong><code>inventory_stage == 1</code></strong> - print the group header. Return <code>false</code> to fall
+through to the default header.</li>
+<li><strong><code>inventory_stage == 2</code></strong> - print the group body/details. Return <code>false</code> for
+default treatment.</li>
+</ul>
+<p>The global <code>listing_together</code> is set to the first object in the current group,
+and <code>listing_size</code> holds the number of objects in the group.</p>
+<h3 id="ch21--the-invent-property">The <code>invent</code> property<a class="heading-anchor" href="#ch21--the-invent-property" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>invent</code> property is called during inventory listing for each object, again
+using <code>inventory_stage</code>:</p>
+<ul>
+<li><strong><code>inventory_stage == 1</code></strong> - called before the object's name is printed.
+Return <code>true</code> to print entirely custom text (suppressing the default name).</li>
+<li><strong><code>inventory_stage == 2</code></strong> - called after the name is printed. Return <code>true</code>
+to suppress default annotations such as &quot;(worn)&quot; or &quot;(providing light)&quot;.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> -&gt; magic_ring <span class="tok-str">"magic ring"</span>
+    <span class="tok-keyword">with</span> name <span class="tok-dict">'magic'</span> <span class="tok-dict">'ring'</span>,
+         invent [;
+             <span class="tok-keyword">if</span> (inventory_stage == <span class="tok-num">2</span>) {
+                 <span class="tok-keyword">if</span> (<span class="tok-literal">self</span> <span class="tok-keyword">has</span> worn) <span class="tok-keyword">print</span> <span class="tok-str">" (glowing softly)"</span>;
+                 <span class="tok-keyword">rtrue</span>;
+             }
+         ],
+    <span class="tok-keyword">has</span>  clothing;
+</code></pre>
+<h2 id="sec-21-5">21.5 List Style Flags<a class="heading-anchor" href="#sec-21-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>style</code> argument to <code>WriteListFrom()</code> is a bitmask of the following
+constants. Combine them with <code>+</code> or bitwise <code>|</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NEWLINE_BIT</code></td>
+<td><code>$0001</code></td>
+<td>Print a newline after each entry</td>
+</tr>
+<tr>
+<td><code>INDENT_BIT</code></td>
+<td><code>$0002</code></td>
+<td>Indent each entry by depth level</td>
+</tr>
+<tr>
+<td><code>FULLINV_BIT</code></td>
+<td><code>$0004</code></td>
+<td>Full inventory annotation after each entry</td>
+</tr>
+<tr>
+<td><code>ENGLISH_BIT</code></td>
+<td><code>$0008</code></td>
+<td>English sentence style: commas and &quot;and&quot;</td>
+</tr>
+<tr>
+<td><code>RECURSE_BIT</code></td>
+<td><code>$0010</code></td>
+<td>Recurse into contents using visibility rules</td>
+</tr>
+<tr>
+<td><code>ALWAYS_BIT</code></td>
+<td><code>$0020</code></td>
+<td>Always recurse regardless of visibility</td>
+</tr>
+<tr>
+<td><code>TERSE_BIT</code></td>
+<td><code>$0040</code></td>
+<td>Terse style: parenthetical contents</td>
+</tr>
+<tr>
+<td><code>PARTINV_BIT</code></td>
+<td><code>$0080</code></td>
+<td>Brief annotations: &quot;(providing light)&quot;, &quot;(which is closed)&quot;</td>
+</tr>
+<tr>
+<td><code>DEFART_BIT</code></td>
+<td><code>$0100</code></td>
+<td>Use &quot;the&quot; instead of &quot;a&quot;/&quot;an&quot;</td>
+</tr>
+<tr>
+<td><code>WORKFLAG_BIT</code></td>
+<td><code>$0200</code></td>
+<td>At top level, list only objects with <code>workflag</code> set</td>
+</tr>
+<tr>
+<td><code>ISARE_BIT</code></td>
+<td><code>$0400</code></td>
+<td>Print &quot;is&quot; or &quot;are&quot; before the list</td>
+</tr>
+<tr>
+<td><code>CONCEAL_BIT</code></td>
+<td><code>$0800</code></td>
+<td>Omit <code>concealed</code> and <code>scenery</code> objects</td>
+</tr>
+<tr>
+<td><code>NOARTICLE_BIT</code></td>
+<td><code>$1000</code></td>
+<td>Print no articles at all</td>
+</tr>
+<tr>
+<td><code>ID_BIT</code></td>
+<td><code>$2000</code></td>
+<td>Print object ID numbers (debugging)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ch21--common-combinations">Common Combinations<a class="heading-anchor" href="#ch21--common-combinations" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Standard room description listing:</span>
+WriteListFrom(child(location),
+    ENGLISH_BIT + RECURSE_BIT + PARTINV_BIT + TERSE_BIT
+    + CONCEAL_BIT + WORKFLAG_BIT);
+
+<span class="tok-comment">! Verbose inventory:</span>
+WriteListFrom(child(player),
+    ENGLISH_BIT + RECURSE_BIT + FULLINV_BIT + CONCEAL_BIT);
+
+<span class="tok-comment">! Indented tree-style listing:</span>
+WriteListFrom(child(container),
+    NEWLINE_BIT + INDENT_BIT + RECURSE_BIT + CONCEAL_BIT);
+
+<span class="tok-comment">! Simple "is/are" list for container contents:</span>
+WriteListFrom(child(<span class="tok-keyword">box</span>),
+    ENGLISH_BIT + RECURSE_BIT + PARTINV_BIT + TERSE_BIT
+    + CONCEAL_BIT + ISARE_BIT);
+</code></pre>
+<p>The first combination is close to what <code>Look</code> uses for listing miscellaneous
+objects in a room. The <code>WORKFLAG_BIT</code> restricts the top-level list to objects
+explicitly marked for listing by the <code>Look</code> routine; recursed contents are not
+filtered by <code>workflag</code>.</p>
+<h2 id="sec-21-6">21.6 Box Quotations<a class="heading-anchor" href="#sec-21-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>[Z-machine]</strong> The <code>box</code> statement displays centered text in a bordered
+quotation box, typically used for epigraphs or dramatic quotations:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">box</span> <span class="tok-str">"In the beginning"</span>
+    <span class="tok-str">"was the Word."</span>;
+</code></pre>
+<p>Each string argument becomes one line of the box. The compiler counts the
+arguments, measures the width of the widest line, and emits a call to the
+<code>Box__Routine</code> veneer routine. That routine uses the <strong>upper window</strong> and
+fixed-pitch font to render a centered box above the main text area.</p>
+<p>A longer example with attribution:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ChapterQuote;
+    <span class="tok-keyword">box</span> <span class="tok-str">"Time present and time past"</span>
+        <span class="tok-str">"Are both perhaps present"</span>
+        <span class="tok-str">"in time future."</span>
+        <span class="tok-str">""</span>
+        <span class="tok-str">"  -- T.S. Eliot"</span>;
+];
+</code></pre>
+<p>Requirements and limitations:</p>
+<ul>
+<li>Available on Z-machine versions 4 and above only. On version 3, the compiler
+issues a warning and silently discards the text.</li>
+<li>The box is displayed after the next <code>[MORE]</code> prompt or when the player presses
+a key, depending on the interpreter.</li>
+<li>Lines should be kept short - the box cannot exceed the screen width.</li>
+<li>An empty string <code>&quot;&quot;</code> produces a blank line within the box.</li>
+</ul>
+<p><strong>[Glulx]</strong> The <code>box</code> statement compiles successfully under Glulx. The
+compiler-supplied <code>Box__Routine</code> veneer switches to the Glk block-quote style,
+prints the lines in order, and switches back; it does not render a centered,
+bordered upper window as on the Z-machine. Visual presentation depends entirely
+on how the interpreter's style configuration treats preformatted text, so the
+appearance is much less predictable than under the Z-machine model.</p>
+<h2 id="sec-21-7">21.7 Text Styles<a class="heading-anchor" href="#sec-21-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>style</code> statement changes the visual appearance of subsequently printed
+text:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">style</span> bold;        <span class="tok-comment">! Bold text</span>
+<span class="tok-keyword">style</span> underline;   <span class="tok-comment">! Underlined text</span>
+<span class="tok-keyword">style</span> reverse;     <span class="tok-comment">! Reverse video (swapped foreground/background)</span>
+<span class="tok-keyword">style</span> roman;       <span class="tok-comment">! Reset to default (roman) appearance</span>
+<span class="tok-keyword">style</span> fixed;       <span class="tok-comment">! Fixed-pitch (monospace) font</span>
+</code></pre>
+<p><strong>[Z-machine]</strong> Compiles to the <code>set_text_style</code> opcode. Available on version 4
+and above; version 3 produces a compiler error. The Z-machine accumulates
+styles - issuing <code>style bold;</code> then <code>style underline;</code> produces bold underlined
+text. Only <code>style roman;</code> clears all active styles.</p>
+<p><strong>[Glulx]</strong> Style changes map to Glk style hints. The exact rendering depends on
+the interpreter's style configuration. The standard Glk styles (Normal,
+Emphasized, Preformatted, Header, Subheader, Alert, Note, BlockQuote, Input) do
+not map one-to-one to bold, underline, and reverse; the interpreter may
+approximate or ignore requests.</p>
+<p>The <code>font</code> statement provides a simpler toggle for fixed-pitch text:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">font</span> off;   <span class="tok-comment">! Switch to fixed-pitch font</span>
+<span class="tok-keyword">font</span> on;    <span class="tok-comment">! Switch back to variable-pitch font</span>
+</code></pre>
+<p>This is functionally equivalent to <code>style fixed</code> and <code>style roman</code> respectively,
+but affects only the font face without clearing other active styles.</p>
+<h2 id="sec-21-8">21.8 Narrative Voice and Tense<a class="heading-anchor" href="#sec-21-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The standard library (version 6.12.8) supports configurable narrative voice and
+tense. All library messages adapt automatically when you change these settings.</p>
+<h3 id="ch21--setting-narrative-voice">Setting Narrative Voice<a class="heading-anchor" href="#ch21--setting-narrative-voice" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Set <code>player.narrative_voice</code> in <code>Initialise()</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Voice</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>First person</td>
+<td>&quot;I pick up the lamp.&quot;</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Second person (default)</td>
+<td>&quot;You pick up the lamp.&quot;</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Third person</td>
+<td>&quot;George picks up the lamp.&quot;</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6">[ Initialise;
+    location = StartRoom;
+    player.narrative_voice = <span class="tok-num">3</span>;
+    player.short_name = <span class="tok-str">"George"</span>;
+    (player.&amp;name)--&gt;<span class="tok-num">0</span> = <span class="tok-dict">'george'</span>;
+];
+</code></pre>
+<p>For third-person narration with a non-proper-noun subject, clear the <code>proper</code>
+attribute so that articles are printed:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ Initialise;
+    location = StartRoom;
+    player.narrative_voice = <span class="tok-num">3</span>;
+    player.short_name = <span class="tok-str">"detective"</span>;
+    (player.&amp;name)--&gt;<span class="tok-num">0</span> = <span class="tok-dict">'detective'</span>;
+    <span class="tok-keyword">give</span> player ~proper;
+];
+<span class="tok-comment">! output: "The detective picks up the lamp."</span>
+</code></pre>
+<h3 id="ch21--setting-narrative-tense">Setting Narrative Tense<a class="heading-anchor" href="#ch21--setting-narrative-tense" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Set <code>player.narrative_tense</code> to one of the following constants:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRESENT_TENSE</code></td>
+<td><code>0</code></td>
+<td>&quot;You pick up the lamp.&quot;</td>
+</tr>
+<tr>
+<td><code>PAST_TENSE</code></td>
+<td><code>1</code></td>
+<td>&quot;You picked up the lamp.&quot;</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6">player.narrative_tense = PAST_TENSE;
+</code></pre>
+<h3 id="ch21--the-nameless-property">The <code>nameless</code> Property<a class="heading-anchor" href="#ch21--the-nameless-property" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>nameless</code> property on the player object controls how the library refers to
+a former player body after the player switches into a new body. It has effect
+only in first- and second-person narrative voices; in third person it is
+ignored. The default value (set by the library on <code>selfobj</code>) is <code>true</code>: when the
+player moves into a new object, the former body's short name is replaced by
+phrasing such as &quot;your former self&quot; (or &quot;my former self&quot; in first person). Set
+<code>player.nameless = false</code> and assign your own <code>name</code> and <code>short_name</code> properties
+to keep a custom identity for the abandoned body.</p>
+<h3 id="ch21--how-library-messages-adapt">How Library Messages Adapt<a class="heading-anchor" href="#ch21--how-library-messages-adapt" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All standard library messages use the <code>CSubject</code> helper routines (<a href="#sec-21-9" class="xref">§21.9</a>) to
+conjugate verbs and select pronouns. Changing <code>narrative_voice</code> or
+<code>narrative_tense</code> affects every message produced by the library - no additional
+game code is required.</p>
+<h2 id="sec-21-9">21.9 CSubject Helper Routines<a class="heading-anchor" href="#sec-21-9" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>CSubject</code> family of routines handles subject-verb agreement across all
+narrative voices and tenses. They are used extensively in library messages and
+are available for game code.</p>
+<h3 id="ch21--csubjectverb"><code>CSubjectVerb</code><a class="heading-anchor" href="#ch21--csubjectverb" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">CSubjectVerb(obj, reportage, nocaps, v1, v2, v3, past)
+</code></pre>
+<p>The primary conjugation routine. Prints the subject followed by the correctly
+conjugated verb form.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>obj</code></td>
+<td>The actor/subject (often <code>actor</code>)</td>
+</tr>
+<tr>
+<td><code>reportage</code></td>
+<td>If true and <code>obj</code> is not the player, prints a reporting preamble</td>
+</tr>
+<tr>
+<td><code>nocaps</code></td>
+<td>If true, prints lowercase &quot;you&quot; (for mid-sentence use)</td>
+</tr>
+<tr>
+<td><code>v1</code></td>
+<td>First-person present form (&quot;close&quot;)</td>
+</tr>
+<tr>
+<td><code>v2</code></td>
+<td>Second-person present form (0 = same as <code>v1</code>)</td>
+</tr>
+<tr>
+<td><code>v3</code></td>
+<td>Third-person present form (0 = same as <code>v1</code>; often &quot;closes&quot;)</td>
+</tr>
+<tr>
+<td><code>past</code></td>
+<td>Past-tense form (&quot;closed&quot;)</td>
+</tr>
+</tbody>
+</table>
+<pre data-lang="inform6"><code class="language-inform6">CSubjectVerb(actor, <span class="tok-literal">false</span>, <span class="tok-literal">false</span>, <span class="tok-str">"close"</span>, <span class="tok-num">0</span>, <span class="tok-str">"closes"</span>, <span class="tok-str">"closed"</span>);
+<span class="tok-keyword">print</span> <span class="tok-str">" "</span>, (the) noun, <span class="tok-str">"."</span>;
+<span class="tok-comment">! 2nd person present: "You close the door."</span>
+<span class="tok-comment">! 3rd person present: "George closes the door."</span>
+<span class="tok-comment">! 2nd person past:    "You closed the door."</span>
+</code></pre>
+<h3 id="ch21--csubjectvoice"><code>CSubjectVoice</code><a class="heading-anchor" href="#ch21--csubjectvoice" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">CSubjectVoice(obj, v1, v2, v3, past)
+</code></pre>
+<p>Like <code>CSubjectVerb</code> but prints <strong>only the verb</strong>, not the subject name. Useful
+when the subject has already been printed separately:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">print</span> (The) actor, <span class="tok-str">" "</span>;
+CSubjectVoice(actor, <span class="tok-str">"pick"</span>, <span class="tok-num">0</span>, <span class="tok-str">"picks"</span>, <span class="tok-str">"picked"</span>);
+<span class="tok-keyword">print</span> <span class="tok-str">" up "</span>, (the) noun, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h3 id="ch21--shorthand-csubject-routines">Shorthand CSubject Routines<a class="heading-anchor" href="#ch21--shorthand-csubject-routines" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each takes <code>(obj, reportage, nocaps)</code> and prints both the subject and a common
+auxiliary verb:</p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>2nd Person Present</th>
+<th>Past Tense</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CSubjectIs</code></td>
+<td>&quot;You're&quot;</td>
+<td>&quot;You were&quot;</td>
+</tr>
+<tr>
+<td><code>CSubjectIsnt</code></td>
+<td>&quot;You aren't&quot;</td>
+<td>&quot;You weren't&quot;</td>
+</tr>
+<tr>
+<td><code>CSubjectHas</code></td>
+<td>&quot;You've&quot;</td>
+<td>&quot;You'd&quot;</td>
+</tr>
+<tr>
+<td><code>CSubjectWill</code></td>
+<td>&quot;You'll&quot;</td>
+<td>&quot;You'd&quot;</td>
+</tr>
+<tr>
+<td><code>CSubjectCan</code></td>
+<td>&quot;You can&quot;</td>
+<td>&quot;You could&quot;</td>
+</tr>
+<tr>
+<td><code>CSubjectCant</code></td>
+<td>&quot;You can't&quot;</td>
+<td>&quot;You couldn't&quot;</td>
+</tr>
+<tr>
+<td><code>CSubjectDont</code></td>
+<td>&quot;You don't&quot;</td>
+<td>&quot;You didn't&quot;</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ch21--additional-helper-routines">Additional Helper Routines<a class="heading-anchor" href="#ch21--additional-helper-routines" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>Tense(present, past)</code></strong> - prints the <code>present</code> string if the current tense is
+present, or the <code>past</code> string if past. If <code>past</code> is <code>false</code>, nothing is printed
+in past tense.</p>
+<p><strong><code>SubjectNotPlayer(obj, reportage, nocaps, v2, v3, past)</code></strong> - handles
+subject-verb agreement for NPC subjects specifically.</p>
+<p><strong><code>theActor(obj)</code></strong> - a print rule that outputs the lowercase subject pronoun
+for <code>obj</code>: &quot;I&quot;, &quot;you&quot;, &quot;he&quot;, &quot;she&quot;, &quot;it&quot;, &quot;they&quot;, or &quot;that&quot; depending on
+narrative voice and the object's <code>animate</code>/<code>female</code>/<code>male</code>/<code>neuter</code>/<code>pluralname</code>
+attributes (<a href="ch17.html#sec-17-12" class="xref">§17.12</a>).</p>
+<p><strong><code>SupportObj(obj, s1, s2)</code></strong> - prints <code>s1</code> if <code>obj</code> is a <code>supporter</code>, or <code>s2</code>
+otherwise. Typically used to choose between &quot;on&quot; and &quot;in&quot;.</p>
+<p><strong><code>PluralObj(obj, s1, s2, past)</code></strong> - prints <code>s1</code> for plural objects (those with
+the <code>pluralname</code> attribute, <a href="ch17.html#sec-17-12-2" class="xref">§17.12.2</a>), or <code>s2</code> for singular. If <code>past</code> is
+provided, it is used in past tense.</p>
+<p><strong><code>DecideAgainst()</code></strong> - prints the standard refusal message: &quot;You decide that's
+not such a good idea.&quot; Adapts to voice and tense.</p>
+<h2 id="sec-21-10">21.10 Library Messages and Customization<a class="heading-anchor" href="#sec-21-10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The library produces all textual output through a centralized message system
+that can be intercepted and customized per message.</p>
+<h3 id="ch21--how-messages-are-dispatched">How Messages Are Dispatched<a class="heading-anchor" href="#ch21--how-messages-are-dispatched" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li>Library code calls <code>L__M(##Action, n, x1, x2)</code> where <code>##Action</code> is the action
+constant (e.g. <code>##Take</code>), <code>n</code> is the message number, and <code>x1</code>/<code>x2</code> are
+optional parameters (usually objects).</li>
+<li><code>L__M</code> sets the global variables <code>lm_n</code> (message number), <code>lm_o</code> (<code>x1</code>), and
+<code>lm_s</code> (<code>x2</code>).</li>
+<li>If a <code>LibraryMessages</code> object exists, its <code>before</code> property is called. If it
+returns <code>true</code>, it suppresses the default message.</li>
+<li>Otherwise, <code>L__M</code> calls <code>LanguageLM(n, x1, x2)</code> in <code>english.h</code>, which
+contains the default text for every message.</li>
+</ol>
+<h3 id="ch21--the-librarymessages-object">The <code>LibraryMessages</code> Object<a class="heading-anchor" href="#ch21--the-librarymessages-object" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>To intercept messages, define an object named exactly <code>LibraryMessages</code> with a
+<code>before</code> property <strong>before</strong> including <code>VerbLib.h</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> LibraryMessages
+    <span class="tok-keyword">with</span> before [;
+        Take:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">1</span>) <span class="tok-str">"Grabbed."</span>;
+        Drop:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">1</span>) <span class="tok-str">"Released."</span>;
+    ];
+
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+</code></pre>
+<p>Inside the <code>before</code> routine:</p>
+<ul>
+<li>The action is available in <code>sw__var</code> (used by the action-switch syntax
+<code>Take:</code>, <code>Drop:</code>, etc.).</li>
+<li>Test <code>lm_n</code> for the specific message number within that action.</li>
+<li><code>lm_o</code> and <code>lm_s</code> contain the <code>x1</code> and <code>x2</code> parameters passed to <code>L__M</code>.</li>
+<li>Returning <code>true</code> - or printing a string with <code>&quot;...&quot;</code> (which implicitly returns
+<code>true</code>) - suppresses the default message.</li>
+<li>Returning <code>false</code> lets the default message through unchanged.</li>
+</ul>
+<p>Multiple messages for the same action can be handled in a single block:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Object</span> LibraryMessages
+    <span class="tok-keyword">with</span> before [;
+        Take:
+            <span class="tok-keyword">switch</span> (lm_n) {
+                <span class="tok-num">1</span>: <span class="tok-str">"Grabbed."</span>;
+                <span class="tok-num">13</span>: <span class="tok-keyword">print</span> <span class="tok-str">"You pick up "</span>, (the) noun,
+                        <span class="tok-str">" with great care.<span class="tok-esc">^</span>"</span>; <span class="tok-keyword">rtrue</span>;
+            }
+        Eat:
+            <span class="tok-keyword">if</span> (lm_n == <span class="tok-num">1</span>) {
+                CSubjectVerb(actor, <span class="tok-literal">false</span>, <span class="tok-literal">false</span>,
+                    <span class="tok-str">"devour"</span>, <span class="tok-num">0</span>, <span class="tok-str">"devours"</span>, <span class="tok-str">"devoured"</span>);
+                <span class="tok-keyword">print</span> <span class="tok-str">" "</span>, (the) noun, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+                <span class="tok-keyword">rtrue</span>;
+            }
+    ];
+</code></pre>
+<h3 id="ch21--message-numbering">Message Numbering<a class="heading-anchor" href="#ch21--message-numbering" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each action has numbered messages for specific situations. For example, <code>##Take</code>
+defines:</p>
+<table>
+<thead>
+<tr>
+<th><code>lm_n</code></th>
+<th>Default Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>&quot;Taken.&quot;</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>&quot;You're always self-possessed.&quot;</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>&quot;I don't suppose (the noun) would care for that.&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>The pseudo-action <code>##Miscellany</code> covers general parser and system messages not
+tied to a specific action (e.g. &quot;I beg your pardon?&quot;, &quot;You can't see any such
+thing.&quot;, score notifications).</p>
+<h3 id="ch21--finding-message-numbers">Finding Message Numbers<a class="heading-anchor" href="#ch21--finding-message-numbers" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The definitive catalog of messages is the <code>LanguageLM()</code> routine in <code>english.h</code>.
+Each action has a switch block on <code>lm_n</code>; reading the source is the most
+reliable way to identify the number for a specific message.</p>
+<h2 id="sec-21-11">21.11 Dynamic Strings and String Interpolation<a class="heading-anchor" href="#sec-21-11" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Dynamic strings allow portions of printed text to be changed at runtime without
+rewriting entire string constants. Reference them inside double-quoted strings;
+the interpreter resolves them when it prints the string.</p>
+<h3 id="ch21--the-string-statement">The <code>string</code> Statement<a class="heading-anchor" href="#ch21--the-string-statement" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>string</code> statement (introduced in <a href="ch05.html#sec-5-23" class="xref">§5.23</a>) assigns a value to a numbered
+dynamic string slot:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> WEATHER_TEXT = <span class="tok-num">1</span>;
+<span class="tok-keyword">string</span> WEATHER_TEXT <span class="tok-str">"sunny"</span>;
+</code></pre>
+<p>The slot can be reassigned at any point during execution:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">string</span> WEATHER_TEXT <span class="tok-str">"rainy"</span>;
+</code></pre>
+<h3 id="ch21--string-interpolation-syntax">String Interpolation Syntax<a class="heading-anchor" href="#ch21--string-interpolation-syntax" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Dynamic strings are interpolated inside double-quoted strings using one of two
+formats:</p>
+<ul>
+<li><strong>Legacy format:</strong> <code>@01</code>, <code>@02</code>, ..., <code>@99</code> - exactly two decimal digits,
+supporting slots 0-99.</li>
+<li><strong>Extended format (compiler 6.40+):</strong> <code>@(N)</code> where <code>N</code> is any non-negative
+integer or a named <code>Constant</code>.</li>
+</ul>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> WEATHER = <span class="tok-num">3</span>;
+<span class="tok-keyword">string</span> WEATHER <span class="tok-str">"sunny"</span>;
+
+[ ReportWeather;
+    <span class="tok-keyword">print</span> <span class="tok-str">"The weather is <span class="tok-esc">@(W</span>EATHER) today.<span class="tok-esc">^</span>"</span>;
+];
+<span class="tok-comment">! output: "The weather is sunny today."</span>
+
+<span class="tok-keyword">string</span> WEATHER <span class="tok-str">"rainy"</span>;
+ReportWeather();
+<span class="tok-comment">! output: "The weather is rainy today."</span>
+</code></pre>
+<h3 id="ch21--compiler-settings">Compiler Settings<a class="heading-anchor" href="#ch21--compiler-settings" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The setting <code>$MAX_DYNAMIC_STRINGS</code> controls the number of available dynamic
+string slots. The default varies by target:</p>
+<p><strong>[Z-machine]</strong> Dynamic strings share the string abbreviation table. The 96
+available entries are divided between <code>$MAX_DYNAMIC_STRINGS</code> and <code>$MAX_ABBREVS</code>;
+increasing one decreases the other.</p>
+<p><strong>[Glulx]</strong> Dynamic strings are stored independently of abbreviations. You can
+increase the default 100 slots without limit.</p>
+<h3 id="ch21--use-cases">Use Cases<a class="heading-anchor" href="#ch21--use-cases" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Dynamic strings are well suited to descriptions that vary with game state:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Constant</span> DOOR_STATE = <span class="tok-num">0</span>;
+<span class="tok-keyword">string</span> DOOR_STATE <span class="tok-str">"closed"</span>;
+
+<span class="tok-directive">Object</span> front_door <span class="tok-str">"front door"</span>
+    <span class="tok-keyword">with</span> description <span class="tok-str">"The heavy oak door is <span class="tok-esc">@(D</span>OOR_STATE)."</span>,
+         name <span class="tok-dict">'front'</span> <span class="tok-dict">'door'</span> <span class="tok-dict">'oak'</span>,
+         before [;
+             Open:
+                 <span class="tok-keyword">string</span> DOOR_STATE <span class="tok-str">"open"</span>;
+             Close:
+                 <span class="tok-keyword">string</span> DOOR_STATE <span class="tok-str">"closed"</span>;
+         ],
+    <span class="tok-keyword">has</span>  static door openable;
+</code></pre>
+<p>Other applications include varying NPC dialogue based on plot progression,
+reflecting environmental changes in room descriptions, and adapting text to
+player choices - anywhere a string constant needs to change without
+restructuring the surrounding code.</p>
+<blockquote>
+<p><strong>Caution:</strong> Dynamic strings are resolved at print time. If a string constant
+containing <code>@(N)</code> is stored and printed later, it will reflect whatever value
+slot <code>N</code> holds at the moment of printing, not at the moment the string was
+assigned. This is usually the desired behavior, but can produce surprises if
+the slot is shared across unrelated subsystems.</p>
+</blockquote>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch20.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 20: Grammar Definition</span></a><a class="pn pn-next" href="ch22.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 22: Timers, Daemons, and Scheduling</span></a></nav>
+</main>
+</div>
+</body>
+</html>

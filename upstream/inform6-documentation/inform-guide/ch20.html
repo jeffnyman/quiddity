@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ch20">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 20: Grammar Definition - The Inform 6 Programmer's Guide</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/reader.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show or hide navigation">
+<header class="topbar">
+<label class="icon-btn menu-btn" for="nav-toggle" title="Toggle navigation">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<span class="sr-only">Menu</span>
+</label>
+<a class="topbar-title" href="index.html">The Inform 6 Programmer's Guide</a>
+</header>
+<label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Guide contents"><a class="brand" href="index.html">The Inform 6<br>Programmer’s Guide</a><div class="nav-scroll"><div class="nav-group"><p class="nav-group-title">Front Matter</p><ul><li><a href="preface.html">Preface</a></li><li><a href="conventions.html">Conventions Used in This Guide</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 1: The Inform 6 Language</p><ul><li><a href="ch01.html">Chapter 1: Lexical Structure</a></li><li><a href="ch02.html">Chapter 2: Types and Values</a></li><li><a href="ch03.html">Chapter 3: Variables and Scope</a></li><li><a href="ch04.html">Chapter 4: Expressions and Operators</a></li><li><a href="ch05.html">Chapter 5: Statements and Control Flow</a></li><li><a href="ch06.html">Chapter 6: Routines</a></li><li><a href="ch07.html">Chapter 7: Objects, Classes, and Inheritance</a></li><li><a href="ch08.html">Chapter 8: Arrays</a></li><li><a href="ch09.html">Chapter 9: The Dictionary</a></li><li><a href="ch10.html">Chapter 10: Compiler Directives</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 2: The Inform 6 Compiler</p><ul><li><a href="ch11.html">Chapter 11: Invoking the Compiler</a></li><li><a href="ch12.html">Chapter 12: Compiler Switches and Settings</a></li><li><a href="ch13.html">Chapter 13: Compilation Model</a></li><li><a href="ch14.html">Chapter 14: Error Messages and Diagnostics</a></li><li><a href="ch15.html">Chapter 15: Compiler Limits and Memory Settings</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 3: The Inform Standard Library</p><ul><li><a href="ch16.html">Chapter 16: Library Architecture and Initialization</a></li><li><a href="ch17.html">Chapter 17: The World Model</a></li><li><a href="ch18.html">Chapter 18: Actions and the Action Processing Pipeline</a></li><li><a href="ch19.html">Chapter 19: The Parser and Grammar</a></li><li><a href="ch20.html" class="active" aria-current="page">Chapter 20: Grammar Definition</a></li><li><a href="ch21.html">Chapter 21: Printing and Output</a></li><li><a href="ch22.html">Chapter 22: Timers, Daemons, and Scheduling</a></li><li><a href="ch23.html">Chapter 23: Scope, Light, and Visibility</a></li><li><a href="ch24.html">Chapter 24: Library Entry Points and Hooks</a></li><li><a href="ch25.html">Chapter 25: Library Routines and Utility Functions</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 4: Target Virtual Machines</p><ul><li><a href="ch26.html">Chapter 26: The Z-Machine Architecture</a></li><li><a href="ch27.html">Chapter 27: Z-Machine Instruction Set (Assembly)</a></li><li><a href="ch28.html">Chapter 28: The Glulx Architecture</a></li><li><a href="ch29.html">Chapter 29: Glulx Instruction Set (Assembly)</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Part 5: Advanced Topics</p><ul><li><a href="ch30.html">Chapter 30: Replacing and Extending the Library</a></li><li><a href="ch31.html">Chapter 31: Internationalization and Localization</a></li><li><a href="ch32.html">Chapter 32: Menus, Multimedia, and Extended Features</a></li><li><a href="ch33.html">Chapter 33: Optimization and Performance</a></li><li><a href="ch34.html">Chapter 34: Debugging and Testing</a></li></ul></div><div class="nav-group"><p class="nav-group-title">Appendices</p><ul><li><a href="appendix-a.html">Appendix A: Complete Grammar Reference</a></li><li><a href="appendix-b.html">Appendix B: Attribute and Property Reference</a></li><li><a href="appendix-c.html">Appendix C: Library Messages Reference</a></li><li><a href="appendix-d.html">Appendix D: Compiler Memory Settings Reference</a></li><li><a href="appendix-e.html">Appendix E: Compiler Switches Reference</a></li><li><a href="appendix-f.html">Appendix F: Veneer Routines Reference</a></li><li><a href="appendix-g.html">Appendix G: System Constants Reference</a></li><li><a href="appendix-h.html">Appendix H: Standard Actions Reference</a></li><li><a href="appendix-i.html">Appendix I: ASCII, ZSCII, and Unicode Tables</a></li><li><a href="appendix-j.html">Appendix J: Inform 6 BNF Grammar</a></li></ul></div></div></nav>
+<main class="content" id="content">
+<article class="doc"><h1 id="sec-20">Chapter 20: Grammar Definition</h1>
+<p>This chapter provides a detailed reference for defining and extending grammar.
+While <a href="ch19.html#sec-19" class="xref">§19</a> introduced the parser, verb directives, and token types at a practical
+level, this chapter examines the underlying mechanisms: formal syntax, grammar
+table encoding, token-type internals, custom parsing routines, action linkage,
+and a complete catalog of the standard library's grammar entries.</p>
+<h2 id="sec-20-1">20.1 The Verb Directive in Detail<a class="heading-anchor" href="#sec-20-1" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>As introduced in <a href="ch19.html#sec-19-2" class="xref">§19.2</a>, the <code>Verb</code> directive declares one or more synonym words
+and associates them with grammar lines. This section presents the full formal
+syntax and the finer points of its semantics.</p>
+<h3 id="ch20--formal-syntax">Formal Syntax<a class="heading-anchor" href="#ch20--formal-syntax" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>verb-definition →
+    'Verb' 'meta'? word-list grammar-line+ ';'
+
+word-list → verb-word+
+verb-word → SINGLE-QUOTED-WORD
+
+grammar-line →
+    '*' token* '-&gt;' action-name 'reverse'? 'meta'?
+
+token →
+    SINGLE-QUOTED-WORD              ! literal preposition
+  | SINGLE-QUOTED-WORD '/' ...     ! alternative prepositions
+  | elementary-token                ! noun, held, multi, etc.
+  | noun '=' routine               ! filter token
+  | 'scope' '=' routine            ! scope token
+  | attribute-name                  ! attribute filter
+  | routine                        ! general parsing routine
+
+action-name → IDENTIFIER           ! must have a corresponding Sub routine
+</code></pre>
+<h3 id="ch20--synonym-sharing">Synonym Sharing<a class="heading-anchor" href="#ch20--synonym-sharing" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All words listed in the <em>word-list</em> share the same grammar table entry. The
+compiler creates a single grammar table and points every synonym's dictionary
+entry at it. This means <code>Verb 'take' 'grab' 'seize'</code> does not create three
+separate grammars - it creates one grammar with three dictionary words leading
+to it. Changing the grammar of any one synonym affects all of them; to split one
+synonym away, use <code>Extend only</code> (<a href="#sec-20-2" class="xref">§20.2</a>).</p>
+<h3 id="ch20--the-meta-modifier">The <code>meta</code> Modifier<a class="heading-anchor" href="#ch20--the-meta-modifier" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the word <code>meta</code> appears immediately after <code>Verb</code>, every grammar line in
+that directive produces a meta action - one that operates on the game system
+rather than the game world (see <a href="ch18.html#sec-18-5" class="xref">§18.5</a>). Meta actions are not intercepted by
+<code>before</code>/<code>after</code> handlers and are not affected by <code>Darkness</code> or other
+world-state checks. In the standard library, all system commands (<code>save</code>,
+<code>restore</code>, <code>quit</code>, <code>score</code>, etc.) are declared with <code>Verb meta</code>.</p>
+<h3 id="ch20--per-line-meta-643">Per-Line Meta (6.43+)<a class="heading-anchor" href="#ch20--per-line-meta-643" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Compiler version 6.43 introduces the <code>$GRAMMAR_META_FLAG</code> setting. When enabled
+(e.g. by passing <code>$GRAMMAR_META_FLAG=1</code> on the command line, or by writing
+<code>$GRAMMAR_META_FLAG=1;</code> in source before the first grammar declaration),
+individual grammar lines can be marked <code>meta</code> independently, allowing a single
+verb to mix meta and non-meta actions:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! Compile with $GRAMMAR_META_FLAG=1</span>
+<span class="tok-directive">Verb</span> <span class="tok-dict">'load'</span>
+    * noun                          -&gt; Push
+    * <span class="tok-dict">'game'</span>                        -&gt; Restore meta;
+</code></pre>
+<p>In this mode, the compiler sorts action numbers so all meta actions get lower
+values than non-meta actions. The system constant <code>#highest_meta_action_number</code>
+returns the highest action number that is flagged as meta, or -1 if no meta
+actions exist. Game code can test this at runtime:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-keyword">if</span> (action &lt;= <span class="tok-meta">#highest_meta_action_number</span>) {
+    <span class="tok-keyword">print</span> <span class="tok-str">"This is a meta action.<span class="tok-esc">^</span>"</span>;
+}
+</code></pre>
+<p>To test whether the feature is available at compile time, use
+<code>#ifdef GRAMMAR_META_FLAG</code> (the <code>$</code> is part of the <em>setting</em> name on the command
+line, not part of the constant the compiler defines).</p>
+<h2 id="sec-20-2">20.2 The Extend Directive<a class="heading-anchor" href="#sec-20-2" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>As introduced in <a href="ch19.html#sec-19-4" class="xref">§19.4</a>, the <code>Extend</code> directive adds grammar lines to an existing
+verb or modifies its grammar. This section details the full syntax and the
+precise effect of each placement modifier.</p>
+<h3 id="ch20--formal-syntax-1">Formal Syntax<a class="heading-anchor" href="#ch20--formal-syntax-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code>extend-definition →
+    'Extend' 'only'? word-list modifier? grammar-line+ ';'
+
+modifier → 'first' | 'last' | 'replace'
+</code></pre>
+<p>When no modifier is given, <code>last</code> is the default - new lines are appended after
+existing ones.</p>
+<h3 id="ch20--placement-modifiers">Placement Modifiers<a class="heading-anchor" href="#ch20--placement-modifiers" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>last</code></strong> (default): Appends the new grammar lines after all existing lines for
+the verb. The parser tries original lines first, then the new ones.</p>
+<p><strong><code>first</code></strong>: Inserts the new grammar lines before all existing lines. The parser
+tries the new lines first, which is useful when overriding default behavior
+without removing it:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'look'</span> first
+    * <span class="tok-dict">'through'</span> noun              -&gt; PeekThrough;
+</code></pre>
+<p><strong><code>replace</code></strong>: Removes all existing grammar lines for the verb and substitutes
+the new ones. The original grammar is discarded entirely:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'score'</span> replace
+    *                               -&gt; Score
+    * <span class="tok-dict">'full'</span>                        -&gt; FullScore;
+</code></pre>
+<p><strong><code>only</code></strong>: Splits one or more synonym words away from their shared grammar
+table, giving them a new independent grammar. This is the mechanism for making a
+single synonym behave differently from its siblings:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! 'x' normally shares grammar with 'examine', 'check', etc.</span>
+<span class="tok-comment">! Split it away and give it additional grammar:</span>
+<span class="tok-directive">Extend</span> only <span class="tok-dict">'x'</span> first
+    * noun <span class="tok-dict">'with'</span> held              -&gt; ExamineWith;
+</code></pre>
+<p>After this directive, <code>x</code> has its own grammar table - initially a copy of the
+original - with the new line prepended. The other synonyms (<code>examine</code>, <code>check</code>,
+etc.) are unaffected.</p>
+<h3 id="ch20--extend-with-meta-643">Extend with <code>meta</code> (6.43+)<a class="heading-anchor" href="#ch20--extend-with-meta-643" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When <code>$GRAMMAR_META_FLAG=1</code> is active, <code>Extend</code> supports the same per-line
+<code>meta</code> keyword as <code>Verb</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'load'</span>
+    * <span class="tok-dict">'game'</span>                        -&gt; Restore meta;
+</code></pre>
+<h3 id="ch20--common-extension-idioms">Common Extension Idioms<a class="heading-anchor" href="#ch20--common-extension-idioms" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Adding a preposition variant to an existing verb:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'cut'</span>
+    * noun <span class="tok-dict">'with'</span> held              -&gt; Cut;
+</code></pre>
+<p>Overriding a verb completely with <code>replace</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'jump'</span> replace
+    *                               -&gt; Jump
+    * <span class="tok-dict">'over'</span> noun                   -&gt; JumpOver
+    * <span class="tok-dict">'across'</span> noun                 -&gt; JumpOver;
+</code></pre>
+<h2 id="sec-20-3">20.3 Grammar Lines and Token Types (Internal Details)<a class="heading-anchor" href="#sec-20-3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><a href="ch19.html#sec-19-3" class="xref">§19.3</a> describes grammar tokens from the game author's perspective. This section
+documents the internal constants and data structures that the compiler and
+parser use to represent them.</p>
+<h3 id="ch20--token-type-constants">Token Type Constants<a class="heading-anchor" href="#ch20--token-type-constants" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The parser defines seven token type constants in <code>parser.h</code>; six appear in
+author-written grammar, while <code>ILLEGAL_TT = 0</code> is used internally. Every token
+in a grammar line is classified into one of these:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ILLEGAL_TT</code></td>
+<td>0</td>
+<td>Internal sentinel; not used in author grammar</td>
+</tr>
+<tr>
+<td><code>ELEMENTARY_TT</code></td>
+<td>1</td>
+<td>A built-in noun-phrase token (see below)</td>
+</tr>
+<tr>
+<td><code>PREPOSITION_TT</code></td>
+<td>2</td>
+<td>A literal dictionary word, e.g. <code>'into'</code></td>
+</tr>
+<tr>
+<td><code>ROUTINE_FILTER_TT</code></td>
+<td>3</td>
+<td>A filter routine, e.g. <code>noun=CagedCreature</code></td>
+</tr>
+<tr>
+<td><code>ATTR_FILTER_TT</code></td>
+<td>4</td>
+<td>An attribute filter, e.g. <code>edible</code></td>
+</tr>
+<tr>
+<td><code>SCOPE_TT</code></td>
+<td>5</td>
+<td>A scope routine, e.g. <code>scope=Spells</code></td>
+</tr>
+<tr>
+<td><code>GPR_TT</code></td>
+<td>6</td>
+<td>A general parsing routine (GPR)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ch20--elementary-token-constants">Elementary Token Constants<a class="heading-anchor" href="#ch20--elementary-token-constants" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Within the <code>ELEMENTARY_TT</code> category, individual tokens are identified by these
+constants:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Grammar keyword</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOUN_TOKEN</code></td>
+<td>0</td>
+<td><code>noun</code></td>
+<td>Any single object in scope</td>
+</tr>
+<tr>
+<td><code>HELD_TOKEN</code></td>
+<td>1</td>
+<td><code>held</code></td>
+<td>Object held by the player</td>
+</tr>
+<tr>
+<td><code>MULTI_TOKEN</code></td>
+<td>2</td>
+<td><code>multi</code></td>
+<td>One or more objects in scope</td>
+</tr>
+<tr>
+<td><code>MULTIHELD_TOKEN</code></td>
+<td>3</td>
+<td><code>multiheld</code></td>
+<td>One or more held objects</td>
+</tr>
+<tr>
+<td><code>MULTIEXCEPT_TOKEN</code></td>
+<td>4</td>
+<td><code>multiexcept</code></td>
+<td>Multiple objects except the other</td>
+</tr>
+<tr>
+<td><code>MULTIINSIDE_TOKEN</code></td>
+<td>5</td>
+<td><code>multiinside</code></td>
+<td>Multiple objects inside the other</td>
+</tr>
+<tr>
+<td><code>CREATURE_TOKEN</code></td>
+<td>6</td>
+<td><code>creature</code></td>
+<td>An animate object</td>
+</tr>
+<tr>
+<td><code>SPECIAL_TOKEN</code></td>
+<td>7</td>
+<td><code>special</code></td>
+<td>Reads any single word from input</td>
+</tr>
+<tr>
+<td><code>NUMBER_TOKEN</code></td>
+<td>8</td>
+<td><code>number</code></td>
+<td>A decimal number</td>
+</tr>
+<tr>
+<td><code>TOPIC_TOKEN</code></td>
+<td>9</td>
+<td><code>topic</code></td>
+<td>Remaining words as a topic</td>
+</tr>
+<tr>
+<td><code>ENDIT_TOKEN</code></td>
+<td>15</td>
+<td><em>(internal)</em></td>
+<td>Marks end of token list (GV2)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ch20--grammar-table-encoding">Grammar Table Encoding<a class="heading-anchor" href="#ch20--grammar-table-encoding" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The compiler writes grammar into a binary table whose format depends on the
+grammar version. The compiler sets the version with the <code>$GRAMMAR_VERSION</code>
+option or by defining the constant <code>Grammar__Version</code> early in the source. The
+standard library sets <code>Grammar__Version</code> to 2.</p>
+<p>The grammar table is a word array starting at address <code>#grammar_table</code>. It
+contains addresses of individual verb grammar tables. Each verb table begins
+with a byte giving the number of grammar lines, followed by the lines
+themselves.</p>
+<p><strong>[Z-machine]</strong> GV1 (grammar version 1) is the historical format. Each grammar
+line is exactly 8 bytes: one byte for the parameter count, six bytes for tokens
+(padded with zeros if fewer than six), and one byte for the action number. GV1
+limits verbs to six tokens per line and 256 actions.</p>
+<p><strong>[Z-machine]</strong> GV2 (grammar version 2) is the standard format used by the
+library. Each grammar line begins with a two-byte word encoding the action
+number in the bottom 10 bits and the <code>reverse</code> flag in bit 10. Tokens follow as
+three-byte entries (one byte for token type, two bytes for token data),
+terminated by an <code>ENDIT_TOKEN</code> (15) byte. Lines may have a variable number of
+tokens.</p>
+<p><strong>[Z-machine]</strong> GV3 (grammar version 3, new in 6.43) is a compact variation of
+GV2 designed to save bytes. The header word encodes the action number in the
+bottom 10 bits, the <code>reverse</code> flag in bit 10, and the token count in the top 5
+bits. Since the count is in the header, no <code>ENDIT_TOKEN</code> terminator is needed.
+Token data values are single bytes rather than words; auxiliary tables store
+dictionary and routine addresses. GV3 limits verbs to 31 tokens per line.
+PunyInform uses GV3.</p>
+<p><strong>[Glulx]</strong> Only GV2 is supported. Each grammar line has a two-byte action
+number, a one-byte flags field (bit 0 is the <code>reverse</code> flag), then five-byte
+token entries (one byte for token type, four bytes for token data), terminated
+by <code>ENDIT_TOKEN</code>.</p>
+<h3 id="ch20--unpacking-grammar-lines-at-runtime">Unpacking Grammar Lines at Runtime<a class="heading-anchor" href="#ch20--unpacking-grammar-lines-at-runtime" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The parser unpacks each grammar line into three parallel arrays before
+attempting to match it:</p>
+<table>
+<thead>
+<tr>
+<th>Array</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line_token</code></td>
+<td>Raw token values (addresses or byte values)</td>
+</tr>
+<tr>
+<td><code>line_ttype</code></td>
+<td>Token type for each position (<code>ELEMENTARY_TT</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>line_tdata</code></td>
+<td>Token data (dict address, routine address, etc.)</td>
+</tr>
+</tbody>
+</table>
+<p>These are filled by <code>UnpackGrammarLine(address)</code>, which reads the binary grammar
+data according to the active grammar version. It also sets <code>action_to_be</code>,
+<code>action_reversed</code>, and <code>params_wanted</code>. The parser then walks
+<code>line_ttype</code>/<code>line_tdata</code> to dispatch each token to the appropriate matching
+logic.</p>
+<h2 id="sec-20-4">20.4 Custom Token Routines (General Parsing Routines)<a class="heading-anchor" href="#sec-20-4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The grammar system lets game authors write custom parsing logic by placing
+routines directly in grammar lines. Four mechanisms support this: general
+parsing routines (GPRs), scope routines, attribute filters, and routine filters.</p>
+<h3 id="ch20--general-parsing-routines-gpr_tt">General Parsing Routines (GPR_TT)<a class="heading-anchor" href="#ch20--general-parsing-routines-gpr_tt" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A GPR is a routine whose name appears directly as a token in a grammar line
+(token type <code>GPR_TT</code>, value 6). When the parser reaches this token, it calls the
+routine. The GPR reads words from the player's input using <code>NextWord()</code> or
+<code>NextWordStopped()</code> and returns one of these values:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GPR_FAIL</code></td>
+<td>-1</td>
+<td>Token did not match; try next line</td>
+</tr>
+<tr>
+<td><code>GPR_PREPOSITION</code></td>
+<td>0</td>
+<td>Matched, no object result (like a preposition)</td>
+</tr>
+<tr>
+<td><code>GPR_NUMBER</code></td>
+<td>1</td>
+<td>Matched; result is in <code>parsed_number</code></td>
+</tr>
+<tr>
+<td><code>GPR_MULTIPLE</code></td>
+<td>2</td>
+<td>Matched multiple objects</td>
+</tr>
+<tr>
+<td><code>GPR_REPARSE</code></td>
+<td><code>REPARSE_CODE</code></td>
+<td>Restart parsing from scratch</td>
+</tr>
+<tr>
+<td><em>(object number)</em></td>
+<td><em>(positive)</em></td>
+<td>Matched that specific object</td>
+</tr>
+</tbody>
+</table>
+<p>The value of <code>REPARSE_CODE</code> is 10000 on <strong>[Z-machine]</strong> and <code>$40000000</code> on
+<strong>[Glulx]</strong>.</p>
+<p>A GPR should advance <code>wn</code> past the words it consumes. If it returns <code>GPR_FAIL</code>,
+the parser restores <code>wn</code> and tries the next grammar line.</p>
+<h3 id="ch20--example-parsing-a-time-expression">Example: Parsing a Time Expression<a class="heading-anchor" href="#ch20--example-parsing-a-time-expression" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre data-lang="inform6"><code class="language-inform6">[ TimeParsing x hr mn;
+    x = NextWord();
+    <span class="tok-keyword">if</span> (x == <span class="tok-dict">'midnight'</span>) { parsed_number = <span class="tok-num">0</span>; <span class="tok-keyword">return</span> GPR_NUMBER; }
+    <span class="tok-keyword">if</span> (x == <span class="tok-dict">'noon'</span> <span class="tok-keyword">or</span> <span class="tok-dict">'midday'</span>) { parsed_number = <span class="tok-num">720</span>; <span class="tok-keyword">return</span> GPR_NUMBER; }
+    <span class="tok-comment">! Try to parse "H:MM" or "H"</span>
+    x = TryNumber(wn - <span class="tok-num">1</span>);
+    <span class="tok-keyword">if</span> (x == -<span class="tok-num">1000</span>) <span class="tok-keyword">return</span> GPR_FAIL;
+    hr = x;
+    <span class="tok-keyword">if</span> (NextWord() == <span class="tok-dict">':'</span>) {
+        mn = TryNumber(wn);
+        <span class="tok-keyword">if</span> (mn == -<span class="tok-num">1000</span>) <span class="tok-keyword">return</span> GPR_FAIL;
+        wn++;
+    } <span class="tok-keyword">else</span> { wn--; mn = <span class="tok-num">0</span>; }
+    <span class="tok-keyword">if</span> (hr &lt; <span class="tok-num">0</span> || hr &gt; <span class="tok-num">23</span> || mn &lt; <span class="tok-num">0</span> || mn &gt; <span class="tok-num">59</span>) <span class="tok-keyword">return</span> GPR_FAIL;
+    parsed_number = hr * <span class="tok-num">60</span> + mn;
+    <span class="tok-keyword">return</span> GPR_NUMBER;
+];
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'set'</span>
+    * noun <span class="tok-dict">'to'</span> TimeParsing         -&gt; SetClock;
+</code></pre>
+<h3 id="ch20--scope-routines-scope_tt">Scope Routines (SCOPE_TT)<a class="heading-anchor" href="#ch20--scope-routines-scope_tt" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A scope token (<code>scope=Routine</code>) invokes a custom routine to define which objects
+the parser considers as possible matches. As introduced in <a href="ch19.html#sec-19-3" class="xref">§19.3</a>, the routine is
+called at up to three stages via <code>scope_stage</code>:</p>
+<p><strong>Stage 1</strong> - Called before searching, to set the token's multiplicity. Return
+<code>1</code> to make the token match multiple objects (like <code>multi</code>); return <code>0</code>
+(<code>false</code>) for a single-object token (like <code>noun</code>). The parser maps a return of
+<code>1</code> to <code>MULTI_TOKEN</code> and anything else to <code>NOUN_TOKEN</code>.</p>
+<p><strong>Stage 2</strong> - Add objects to scope by calling <code>PlaceInScope(obj)</code> for individual
+objects or <code>ScopeWithin(domain)</code> for all children of a container. Return <code>true</code>
+when finished.</p>
+<p><strong>Stage 3</strong> - Called when no match was found. Print an error and return <code>true</code>,
+or return <code>-1</code> for the parser's default error.</p>
+<pre data-lang="inform6"><code class="language-inform6">[ MagicScope;
+    <span class="tok-keyword">switch</span> (scope_stage) {
+        <span class="tok-num">1</span>: <span class="tok-keyword">rfalse</span>;  <span class="tok-comment">! single-object token</span>
+        <span class="tok-num">2</span>: PlaceInScope(crystal_ball);
+           PlaceInScope(magic_mirror);
+           ScopeWithin(enchanted_cabinet);
+           <span class="tok-keyword">rtrue</span>;
+        <span class="tok-num">3</span>: <span class="tok-str">"You sense no magical object like that."</span>;
+    }
+];
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'scry'</span>
+    * scope=MagicScope              -&gt; Scry;
+</code></pre>
+<p><strong><code>PlaceInScope(thing)</code></strong> adds a single object to the parser's candidate list
+regardless of its actual location.</p>
+<p><strong><code>ScopeWithin(domain)</code></strong> adds every child of <code>domain</code> to the candidate list.</p>
+<h3 id="ch20--attribute-filter-tokens-attr_filter_tt">Attribute Filter Tokens (ATTR_FILTER_TT)<a class="heading-anchor" href="#ch20--attribute-filter-tokens-attr_filter_tt" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An attribute name used directly as a grammar token restricts matching to objects
+that have the given attribute:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'eat'</span>
+    * edible                        -&gt; Eat;
+</code></pre>
+<p>This is equivalent to <code>noun</code> with a filter checking <code>(noun has edible)</code>, but
+more concise. The compiler encodes it as <code>ATTR_FILTER_TT</code> (value 4) with the
+attribute number as data.</p>
+<h3 id="ch20--routine-filter-tokens-routine_filter_tt">Routine Filter Tokens (ROUTINE_FILTER_TT)<a class="heading-anchor" href="#ch20--routine-filter-tokens-routine_filter_tt" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>noun=Routine</code> syntax (token type <code>ROUTINE_FILTER_TT</code>, value 3) restricts
+matching to objects for which the named routine returns true. The standard
+library uses this for directional filtering:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ADirection; <span class="tok-keyword">if</span> (noun <span class="tok-keyword">in</span> Compass) <span class="tok-keyword">rtrue</span>; <span class="tok-keyword">rfalse</span>; ];
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'go'</span>
+    * noun=ADirection               -&gt; Go;
+</code></pre>
+<h2 id="sec-20-5">20.5 Action Routines<a class="heading-anchor" href="#sec-20-5" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Every grammar line's <code>-&gt; ActionName</code> clause links to an action routine by naming
+convention: action <code>Foo</code> requires a routine named <code>FooSub</code>. The compiler appends
+<code>Sub</code> to the action name; if <code>PhotographSub</code> does not exist for <code>-&gt; Photograph</code>,
+compilation fails.</p>
+<h3 id="ch20--the-actionname-constant">The <code>##ActionName</code> Constant<a class="heading-anchor" href="#ch20--the-actionname-constant" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For every action declared (via grammar or <code>Fake_Action</code>), the compiler creates a
+constant <code>##ActionName</code> whose value is the action number. These constants are
+used in <code>before</code>/<code>after</code> handlers and in direct comparisons:</p>
+<pre data-lang="inform6"><code class="language-inform6">before [;
+    <span class="tok-meta">#</span><span class="tok-meta">#Take</span>: <span class="tok-str">"You can't take that!"</span>;
+];
+
+<span class="tok-keyword">if</span> (action == <span class="tok-meta">#</span><span class="tok-meta">#Examine</span>) <span class="tok-keyword">print</span> <span class="tok-str">"You look closely.<span class="tok-esc">^</span>"</span>;
+</code></pre>
+<h3 id="ch20--fake-actions">Fake Actions<a class="heading-anchor" href="#ch20--fake-actions" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The <code>Fake_Action</code> directive creates an action number constant without requiring
+either a <code>Sub</code> routine or grammar. This is used for internal signaling between
+<code>before</code>/<code>after</code> handlers - the action number exists solely for use with <code>&lt;&lt; &gt;&gt;</code>
+or <code>action == ##Name</code> tests:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Fake_Action</span> LetGo;
+<span class="tok-directive">Fake_Action</span> Receive;
+<span class="tok-directive">Fake_Action</span> ThrownAt;
+</code></pre>
+<p>See <a href="ch18.html#sec-18-6" class="xref">§18.6</a> for a full treatment of fake actions.</p>
+<h3 id="ch20--the-dispatch-path">The Dispatch Path<a class="heading-anchor" href="#ch20--the-dispatch-path" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>When the parser successfully matches a grammar line:</p>
+<ol>
+<li>It sets <code>action</code>, <code>noun</code>, and <code>second</code> from the matched tokens.</li>
+<li>If <code>action_reversed</code> is true with two parameters, <code>noun</code> and <code>second</code> are
+swapped (<a href="#sec-20-6" class="xref">§20.6</a>).</li>
+<li>The library runs the <code>before</code> chain via <code>BeforeRoutines()</code>.</li>
+<li>If no <code>before</code> handler intercepts, it calls <code>ActionPrimitive()</code>, which
+invokes the action's <code>Sub</code> routine.</li>
+<li>The <code>after</code> chain runs.</li>
+</ol>
+<p>See <a href="ch18.html#sec-18-1" class="xref">§18.1</a> for action variables and <a href="ch18.html#sec-18-7" class="xref">§18.7</a> for <code>&lt;&lt; &gt;&gt;</code> syntax.</p>
+<h3 id="ch20--writing-a-custom-action">Writing a Custom Action<a class="heading-anchor" href="#ch20--writing-a-custom-action" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Define the <code>Sub</code> routine, then the <code>Verb</code> directive (placed after
+<code>Include &quot;Grammar&quot;</code>):</p>
+<pre data-lang="inform6"><code class="language-inform6">[ WaveAtSub;
+    <span class="tok-keyword">print</span> <span class="tok-str">"You wave at "</span>, (the) noun, <span class="tok-str">".<span class="tok-esc">^</span>"</span>;
+];
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'wave'</span> * <span class="tok-dict">'at'</span> creature -&gt; WaveAt;
+</code></pre>
+<p>Custom grammar should be placed after <code>Include &quot;Grammar&quot;;</code>.</p>
+<h2 id="sec-20-6">20.6 Reverse Mode<a class="heading-anchor" href="#sec-20-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <code>reverse</code> keyword may appear after the action name in a grammar line,
+instructing the parser to swap <code>noun</code> and <code>second</code> after parsing but before the
+action fires.</p>
+<p>When two parameters were parsed and <code>reverse</code> is active, the parser swaps them:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-comment">! In parser.h, after matching:</span>
+<span class="tok-keyword">if</span> (action_reversed &amp;&amp; parameters == <span class="tok-num">2</span>) {
+    i = results--&gt;<span class="tok-num">2</span>;
+    results--&gt;<span class="tok-num">2</span> = results--&gt;<span class="tok-num">3</span>;
+    results--&gt;<span class="tok-num">3</span> = i;
+}
+</code></pre>
+<p>The global <code>action_reversed</code> is set to <code>true</code> when a reversed line matches. The
+standard library uses this for <code>Give</code> and <code>Show</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'give'</span> <span class="tok-dict">'feed'</span> <span class="tok-dict">'offer'</span> <span class="tok-dict">'pay'</span>
+    * creature held                 -&gt; Give reverse
+    * held <span class="tok-dict">'to'</span> creature            -&gt; Give
+    * <span class="tok-dict">'over'</span> held <span class="tok-dict">'to'</span> creature     -&gt; Give;
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'show'</span> <span class="tok-dict">'display'</span> <span class="tok-dict">'present'</span>
+    * creature held                 -&gt; Show reverse
+    * held <span class="tok-dict">'to'</span> creature            -&gt; Show;
+</code></pre>
+<p>Consider <code>GIVE TROLL SWORD</code>: <code>* creature held</code> matches <code>creature</code>=troll,
+<code>held</code>=sword. But <code>GiveSub</code> expects <code>noun</code>=object, <code>second</code>=recipient. The
+<code>reverse</code> keyword swaps them. Without it, you would need separate actions for
+different word orders.</p>
+<h3 id="ch20--encoding">Encoding<a class="heading-anchor" href="#ch20--encoding" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>In GV2 (Z-machine), the <code>reverse</code> flag is stored in bit 10 of the action word in
+the grammar table. In Glulx, it is bit 0 of the flags byte at offset +2 of the
+grammar line.</p>
+<h2 id="sec-20-7">20.7 Standard Grammar Entries<a class="heading-anchor" href="#sec-20-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The standard library defines its verbs in <code>grammar.h</code> (version 6.12.8). The
+complete, source-generated grammar - every verb word, its action(s), and its
+token patterns - is reproduced in <strong>Appendix A</strong>: <a href="appendix-a.html#sec-A-3" class="xref">§A.3</a> (the meta-verb grammar,
+grouped by function), <a href="appendix-a.html#sec-A-4" class="xref">§A.4</a> (the game-verb grammar, listed alphabetically by
+primary verb word), and <a href="appendix-a.html#sec-A-5" class="xref">§A.5</a> (the complete action index). To keep a single
+authoritative copy, these verb tables are not repeated here; the verb-definition
+syntax and the meta/debug distinctions are covered in <a href="#sec-20-1" class="xref">§20.1</a>-<a href="#sec-20-6" class="xref">§20.6</a> and <a href="ch18.html#sec-18-5" class="xref">§18.5</a>.</p>
+<h3 id="ch20--helper-routines">Helper Routines<a class="heading-anchor" href="#ch20--helper-routines" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Three small filter routines are provided for use in grammar tokens:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ADirection; <span class="tok-keyword">if</span> (noun <span class="tok-keyword">in</span> Compass) <span class="tok-keyword">rtrue</span>; <span class="tok-keyword">rfalse</span>; ];
+[ NotPlayer; <span class="tok-keyword">if</span> (noun ~= player) <span class="tok-keyword">rtrue</span>; <span class="tok-keyword">rfalse</span>; ];
+[ IsPlayer; <span class="tok-keyword">if</span> (noun == player) <span class="tok-keyword">rtrue</span>; <span class="tok-keyword">rfalse</span>; ];
+</code></pre>
+<p><strong><code>ADirection</code></strong> - Returns true if <code>noun</code> is a compass direction object. Used in
+<code>go</code>, <code>leave</code>, and <code>look</code> to match directional input.</p>
+<p><strong><code>NotPlayer</code></strong> - Returns true if <code>noun</code> is not the player. Used in <code>transfer</code>
+to route <code>TRANSFER X TO NPC</code> to the <code>Transfer</code> action.</p>
+<p><strong><code>IsPlayer</code></strong> - Returns true if <code>noun</code> is the player. Used in <code>transfer</code> to
+route <code>TRANSFER X TO ME</code> to the <code>Take</code> action.</p>
+<h2 id="sec-20-8">20.8 Creating New Verbs and Grammar Lines<a class="heading-anchor" href="#sec-20-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>This section guides you through creating custom verbs and extending existing
+grammar.</p>
+<h3 id="ch20--step-by-step-process">Step-by-Step Process<a class="heading-anchor" href="#ch20--step-by-step-process" aria-hidden="true" tabindex="-1">#</a></h3>
+<ol>
+<li><strong>Define the action routine</strong> - write the <code>Sub</code> routine:</li>
+</ol>
+<pre data-lang="inform6"><code class="language-inform6">[ PhotographSub;
+    <span class="tok-keyword">if</span> (noun <span class="tok-keyword">has</span> animate)
+        <span class="tok-str">"The flash goes off. "</span>, (The) noun, <span class="tok-str">" blinks."</span>;
+    <span class="tok-str">"You snap a photo of "</span>, (the) noun, <span class="tok-str">"."</span>;
+];
+</code></pre>
+<ol start="2">
+<li><strong>Define the Verb directive</strong> - list synonyms, then grammar lines:</li>
+</ol>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Verb</span> <span class="tok-dict">'photograph'</span> <span class="tok-dict">'photo'</span> <span class="tok-dict">'snap'</span>
+    * noun                          -&gt; Photograph
+    * noun <span class="tok-dict">'with'</span> held              -&gt; Photograph;
+</code></pre>
+<ol start="3">
+<li><strong>Placement</strong> - custom grammar goes after all three library includes:</li>
+</ol>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Include</span> <span class="tok-str">"Parser"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"VerbLib"</span>;
+<span class="tok-directive">Include</span> <span class="tok-str">"Grammar"</span>;
+
+<span class="tok-comment">! Custom grammar goes here</span>
+[ PhotographSub; ... ];
+<span class="tok-directive">Verb</span> <span class="tok-dict">'photograph'</span> ...;
+</code></pre>
+<ol start="4">
+<li><strong>Extending existing verbs</strong> - use <code>Extend</code> after <code>Include &quot;Grammar&quot;</code>:</li>
+</ol>
+<pre data-lang="inform6"><code class="language-inform6"><span class="tok-directive">Extend</span> <span class="tok-dict">'cut'</span>
+    * noun <span class="tok-dict">'with'</span> held              -&gt; Cut;
+</code></pre>
+<h3 id="ch20--complete-worked-example">Complete Worked Example<a class="heading-anchor" href="#ch20--complete-worked-example" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A custom <code>PLAY</code> verb with an extension to <code>LISTEN</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ PlaySub;
+    <span class="tok-keyword">print_ret</span> <span class="tok-str">"You play "</span>, (the) noun, <span class="tok-str">" beautifully."</span>;
+];
+
+<span class="tok-directive">Verb</span> <span class="tok-dict">'play'</span> <span class="tok-dict">'perform'</span>
+    * held                          -&gt; Play;
+
+<span class="tok-directive">Extend</span> <span class="tok-dict">'listen'</span>
+    * <span class="tok-dict">'to'</span> <span class="tok-dict">'performance'</span>            -&gt; ListenToPerformance;
+</code></pre>
+<h3 id="ch20--the-contopic-helper-routine">The ConTopic Helper Routine<a class="heading-anchor" href="#ch20--the-contopic-helper-routine" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The library provides <code>ConTopic</code> in <code>grammar.h</code> as a helper parsing routine for
+topic-based input. Although the library no longer uses it, it remains available
+for games. It consumes words from the input until end-of-line or the word <code>'to'</code>
+(for <code>Answer</code>), setting <code>consult_from</code> and <code>consult_words</code>:</p>
+<pre data-lang="inform6"><code class="language-inform6">[ ConTopic w;
+    consult_from = wn;
+    <span class="tok-keyword">do</span> w = NextWordStopped();
+    <span class="tok-keyword">until</span> (w == -<span class="tok-num">1</span> || (w == <span class="tok-dict">'to'</span> &amp;&amp; action_to_be == <span class="tok-meta">#</span><span class="tok-meta">#Answer</span>));
+    wn--;
+    consult_words = wn - consult_from;
+    <span class="tok-keyword">if</span> (consult_words == <span class="tok-num">0</span>) <span class="tok-keyword">return</span> -<span class="tok-num">1</span>;
+    <span class="tok-keyword">if</span> (action_to_be == <span class="tok-meta">#</span><span class="tok-meta">#Answer</span> <span class="tok-keyword">or</span> <span class="tok-meta">#</span><span class="tok-meta">#Ask</span> <span class="tok-keyword">or</span> <span class="tok-meta">#</span><span class="tok-meta">#Tell</span>) {
+        w = wn; wn = consult_from; parsed_number = NextWord();
+        <span class="tok-keyword">if</span> (parsed_number == <span class="tok-dict">'the'</span> &amp;&amp; consult_words &gt; <span class="tok-num">1</span>)
+            parsed_number = NextWord();
+        wn = w;
+        <span class="tok-keyword">return</span> <span class="tok-num">1</span>;
+    }
+    <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+];
+</code></pre>
+<p>This routine returns -1 if no words were consumed, 1 for <code>Answer</code>/<code>Ask</code>/<code>Tell</code>
+(setting <code>parsed_number</code> to the first significant word), and 0 otherwise.</p>
+<h3 id="ch20--stub-declarations">Stub Declarations<a class="heading-anchor" href="#ch20--stub-declarations" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>After all grammar, <code>grammar.h</code> provides <code>Stub</code> declarations for entry point
+routines the library calls but the game need not define, including <code>AfterLife</code>,
+<code>BeforeParsing</code>, <code>ChooseObjects</code>, <code>GamePreRoutine</code>, <code>GamePostRoutine</code>,
+<code>InScope</code>, <code>ParseNumber</code>, <code>ParserError</code>, <code>PrintVerb</code>, and <code>UnknownVerb</code>. If the
+game omits one, the stub provides a no-op.</p>
+</article><nav class="prevnext" aria-label="Chapter navigation"><a class="pn pn-prev" href="ch19.html"><span class="pn-dir">Previous</span><span class="pn-title">Chapter 19: The Parser and Grammar</span></a><a class="pn pn-next" href="ch21.html"><span class="pn-dir">Next</span><span class="pn-title">Chapter 21: Printing and Output</span></a></nav>
+</main>
+</div>
+</body>
+</html>
