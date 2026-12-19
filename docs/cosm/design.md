@@ -100,7 +100,7 @@ The original plan was to draw natively, through Ephemeris's `IGlkHost`. But the 
 
 Cancel stops a story that runs on without asking for input. A story's saved games, transcripts and other files are kept beside the story file, in the project's Build folder, under a name the player is asked for. The pane's text is sized with the pages (see Settings) when a story starts.
 
-Checked by hand on Windows (WebView2): a story with pictures and sounds played, commands typed, a game saved and restored, and a story that runs forever stopped. On Linux through WSLg (WebKitGTK): the same story started, with its picture and the input line. Not yet checked: macOS, where WKWebView may hold sound back until the player first types or clicks in the story (which the pane allows for).
+Checked by hand on Windows (WebView2): a story with pictures and sounds played, commands typed, a game saved and restored, and a story that runs forever stopped. On Linux through WSLg (WebKitGTK): the same story started, with its picture and the input line. On a Mac with Apple silicon (WKWebView): a story built and played, including a PunyInform story for version 3 with its status line. Not yet checked there: sound, which WKWebView may hold back until the player first types or clicks in the story (which the pane allows for).
 
 ## The Skein
 
@@ -186,7 +186,7 @@ None of them is signed. Windows warns before the installer runs, and macOS refus
 
 `cosm [PROJECT.inform | PROGRAM.inf] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]` opens a project and lists its files (with IE-0003 files under their headings). From there it edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, shows the Results (with a build's problems linked to their file and line), the Index and the manuals, plays the story, keeps its Skein, shows its Transcript, runs its tests, and manages its extensions. Ctrl+S saves, F5 or Ctrl+B builds, Ctrl+R plays, F12 goes to a definition, Ctrl+Space completes, and IDE Settings chooses the editor's font and size, the size of the pages, and where the panels go.
 
-Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program that behaves the same. Not yet checked: macOS (WKWebView).
+Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program that behaves the same. On a Mac with Apple silicon (WKWebView): a new project built, its Index, the manuals and their links, the editor's fonts and sizes, the window's place kept, the Skein and the Transcript.
 
 ## Open Questions
 

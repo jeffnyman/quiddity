@@ -24,7 +24,7 @@ If you install the tools with Homebrew instead, none of this applies: Homebrew b
 Each [release](https://github.com/jeffnyman/quiddity/releases) has Cosm for each system, with Inform's resources and manuals included:
 
 - **Windows:** `cosm-<version>-setup.exe` installs it just for you, with no administrator rights needed, and puts it in the Start menu. To uninstall it, use Settings > Apps.
-- **macOS** (Apple silicon): `cosm-<version>-osx-arm64.dmg` holds `Cosm.app`. Drag it to Applications.
+- **macOS** (Apple silicon): `cosm-<version>-osx-arm64.dmg` holds `Cosm.app`. Drag it to Applications, in the Finder: some other file managers, such as Path Finder, don't follow the disk image's link to Applications.
 - **Linux:** on Debian, Ubuntu, and the distributions built on them, `sudo apt install ./cosm_<version>_<arch>.deb` installs it along with what it needs (WebKitGTK, GTK and GStreamer) and adds it to your desktop's menus. For other distributions, `cosm-<version>-linux-<arch>.tar.gz` has the same program, with a README that lists what to install.
 
 You can also run it from a clone of this repository:

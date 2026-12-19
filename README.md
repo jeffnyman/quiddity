@@ -41,6 +41,8 @@ Each [release](https://github.com/jeffnyman/quiddity/releases) has:
 - **Cosm** for Windows (an installer), macOS on Apple silicon (a disk image), and Linux (a `.deb` and a tarball).
 - **The tools** (`quiddity-inbuild` and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS on Apple silicon. Each is a native program that doesn't need .NET installed, and comes with Inform's resources and compiled kits beside it, along with the Inform 6 libraries.
 
+Which do you need? If you want an app to write, build and play stories in, Cosm is all you need: it has everything inside it, so you don't need the tools as well. The tools are for working from the command line or in another editor, such as VS Code with the extension (which uses `quiddity-lsp`), or Neovim.
+
 On a Mac or on Linux, you can install the tools with [Homebrew](https://brew.sh) instead:
 
 ```sh
@@ -57,7 +59,7 @@ Releases are marked as pre-releases while the version of Inform that Quiddity fo
 
 Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7. It's an Avalonia application, and it runs everything in its own process. You can start a new project (or begin one from an example in the manuals), edit a project's source (including headings kept in files of their own, with hover, go to definition and completion), build and release it, read the Results, the Index and the manuals, play the story, keep its Skein and Transcript, run its tests, and manage extensions. It works with Inform 6 programs too: it starts them, with either of the libraries Quiddity includes, marks their errors as you type, and builds and plays them. I didn't try to copy the layout of the Inform apps: the panels can be closed, resized and rearranged as you like.
 
-It's still a prototype. It's been checked on Windows and Linux, but not yet on a Mac. [docs/cosm/design.md](docs/cosm/design.md) describes how it's put together.
+It's still a prototype. It's been checked on Windows, Linux, and a Mac with Apple silicon. [docs/cosm/design.md](docs/cosm/design.md) describes how it's put together.
 
 <table>
   <tr>
