@@ -31,7 +31,7 @@ The Source panel's two lists, the project's source files and its extensions, eac
 
 The dividers between panels, which are dragged to resize them, are drawn in a gray for each theme (`CosmDividerBrush` in `App.axaml`), darker as the pointer passes over them. The editor draws its own text cursor (`WideCaret`), 2 pixels wide in the text's color, since AvaloniaEdit's own is half a pixel wide, too faint on a high-resolution screen, and can't be widened. Opening a project or program puts the cursor in its first file, ready to type. Dialogs open centered over the window.
 
-Not done: indenting the lines a long line wraps onto, as the VS Code extension does. AvaloniaEdit has the settings for it (`InheritWordWrapIndentation`, `WordWrapIndentation`), but gives the indent to Avalonia's text formatter as a paragraph's `Indent`, which Avalonia 12.2 applies only to a paragraph's first line, so wrapped lines are never indented.
+Not done: indenting the lines a long line wraps onto, as the VS Code extension does. AvaloniaEdit has the settings for it (`InheritWordWrapIndentation`, `WordWrapIndentation`), but gives the indent to Avalonia's text formatter as a paragraph's `Indent`, which Avalonia 12.2 applies only to a paragraph's first line, so wrapped lines are never indented (reported as [AvaloniaEdit#646](https://github.com/AvaloniaUI/AvaloniaEdit/issues/646)).
 
 A build's problems are shown in the Results, as the compiler writes them, each linked to its line. There's no separate list of them. A build that fails with no problem in the source (say, because a tool couldn't run) shows the last lines it wrote in the Results instead.
 
