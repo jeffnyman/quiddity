@@ -45,6 +45,13 @@ public sealed partial class Inform6Compiler
     /// </summary>
     public Func<string, string?>? SourceText { get; set; }
 
+    /// <summary>
+    /// Quiddity's own: the version of the Z-machine compiled for, 3 to 8, as the switches,
+    /// the program's <c>!%</c> lines and its <c>Version</c> directive chose it; null when
+    /// compiling for Glulx. Read it once <see cref="Run"/> has returned.
+    /// </summary>
+    public int? ZMachineVersion => GlulxMode != 0 ? null : VersionNumber;
+
     /// <summary>Opens a source file to read, as <see cref="SourceText"/> gives it or else from the disk.</summary>
     private CFile? OpenSource(CStr name)
     {

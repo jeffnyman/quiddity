@@ -91,6 +91,11 @@ public sealed partial class CompilationContext
             };
             string[] args = [.. LibraryArguments(source, arguments, sourceText), .. arguments ?? [], source, Path.Combine(scratch.FullName, "story")];
             var code = IntestPrograms.OnThread(IntestPrograms.InProcessToolsStack, () => compiler.Run(args));
+            // The Inform 6 Library can't be compiled for versions 3 and 4, but what Inform 6
+            // says of it is a long list of errors in the library's files; so say why first
+            if (problems.Any(p => p.Severity == ProblemSeverity.Problem) && compiler.ZMachineVersion is 3 or 4 &&
+                LibraryUsed(source, sourceText) == Inform6Library.Standard)
+                problems.Insert(0, new Problem(ProblemSeverity.Problem, null, StandardLibraryVersionProblem(compiler.ZMachineVersion.Value), []));
             var succeeded = code == 0 && !problems.Any(p => p.Severity == ProblemSeverity.Problem);
             if (keep is null)
             {
@@ -170,6 +175,24 @@ public sealed partial class CompilationContext
             !Inform6Libraries.SetsIcl(text, "language_name"))
             yield return "+language_name=english";
     }
+
+    /// <summary>The library Quiddity includes that a program uses, if any (see <see cref="Inform6Libraries.Used"/>).</summary>
+    private static Inform6Library? LibraryUsed(string source, Func<string, string?>? sourceText)
+    {
+        try
+        {
+            return Inform6Libraries.Used(sourceText?.Invoke(source) ?? File.ReadAllText(source));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>Why a program using the Inform 6 Library can't be compiled for an early Z-machine.</summary>
+    internal static string StandardLibraryVersionProblem(int version) =>
+        $"The Inform 6 Library needs version 5 or later of the Z-machine (or Glulx), but this program is compiled for version {version}. " +
+        "Compile it for version 5 (-v5) or later, or for version 3, use PunyInform, which Quiddity also includes.";
 
     private static Problem ProblemOf(Inform6Message message)
     {
