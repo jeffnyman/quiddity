@@ -24,7 +24,7 @@ If you install the tools with Homebrew instead, none of this applies: Homebrew b
 Each [release](https://github.com/jeffnyman/quiddity/releases) has Cosm for each system, with Inform's resources and manuals included:
 
 - **Windows:** `cosm-<version>-setup.exe` installs it just for you, with no administrator rights needed, and puts it in the Start menu. To uninstall it, use Settings > Apps.
-- **macOS** (Apple silicon): `cosm-<version>-osx-arm64.dmg` holds `Cosm.app`. Drag it to Applications, in the Finder: some other file managers, such as Path Finder, don't follow the disk image's link to Applications.
+- **macOS** (Apple silicon only, since Intel Macs aren't supported): `cosm-<version>-osx-arm64.dmg` holds `Cosm.app`. Drag it to Applications, in the Finder: some other file managers, such as Path Finder, don't follow the disk image's link to Applications.
 - **Linux:** on Debian, Ubuntu, and the distributions built on them, `sudo apt install ./cosm_<version>_<arch>.deb` installs it along with what it needs (WebKitGTK, GTK and GStreamer) and adds it to your desktop's menus. For other distributions, `cosm-<version>-linux-<arch>.tar.gz` has the same program, with a README that lists what to install.
 
 You can also run it from a clone of this repository:
@@ -47,7 +47,7 @@ While an Inform 6 program is open, Cosm's **Documentation** tab lists the Inform
 
 Each of upstream's tools has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take the same command-line options as upstream's. The one you'll usually want is `quiddity-inbuild`, which runs the whole chain, from source text to story file or release, calling the other tools within its own process.
 
-The releases have `quiddity-inbuild` (and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS (Apple silicon). Each is a native program with Inform's resources and compiled kits beside it, so you just unpack it and run it. `tools/package.sh` makes the same thing for whatever platform you run it on. On a Mac or on Linux, Homebrew can install them instead, and keep them up to date with `brew upgrade`:
+The releases have `quiddity-inbuild` (and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS (Apple silicon only). Each is a native program with Inform's resources and compiled kits beside it, so you just unpack it and run it. `tools/package.sh` makes the same thing for whatever platform you run it on. On a Mac with Apple silicon or on Linux, Homebrew can install them instead, and keep them up to date with `brew upgrade`:
 
 ```sh
 brew install jeffnyman/tap/quiddity
