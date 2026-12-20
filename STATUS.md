@@ -40,9 +40,10 @@ When Inform moves on, Quiddity follows by moving to a new reference commit and r
 - **The Inform 6 libraries.** The Inform 6 Library and PunyInform come with Quiddity, unmodified, and Inform 6 programs that include either are given them, in Cosm, the language server and the library alike. A weekly job brings in new releases of both.
 - **The Index** can be copied for any web browser, and it's also available as data, which is what go to definition, hover and completion are built on, in the language server and in Cosm alike. The browser copy has an Explore page made from that data, with a search over everything and the map. Directory extensions can add sections of their own to the data and the Explore page.
 
+All of it runs on Windows, Linux (x64 and ARM64), and Macs with Apple silicon, where Cosm, the Homebrew formula and the extension with the Homebrew tools have been tried. Intel Macs aren't supported: Cosm won't open on one, and Homebrew won't install the tools.
+
 ## What's Not Done Yet
 
-- **Cosm on an Intel Mac.** Cosm, the Homebrew formula and the extension with the Homebrew tools have been tried on a Mac with Apple silicon, where they work. There's no build for Intel Macs, and the formula hasn't been tried on one.
 - **Signing.** Nothing is signed, so systems hold back the downloads the first time (see [USING.md](USING.md#unsigned-downloads)).
 - **References.** Go to definition and hover find where things are defined, not what a particular word refers to. Knowing that a given "it" means the beaker would need the compiler to record its parse of every sentence.
 - **The Index as data** is still marked experimental, and may change.

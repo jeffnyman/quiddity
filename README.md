@@ -41,9 +41,11 @@ Each [release](https://github.com/jeffnyman/quiddity/releases) has:
 - **Cosm** for Windows (an installer), macOS on Apple silicon (a disk image), and Linux (a `.deb` and a tarball).
 - **The tools** (`quiddity-inbuild` and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS on Apple silicon. Each is a native program that doesn't need .NET installed, and comes with Inform's resources and compiled kits beside it, along with the Inform 6 libraries.
 
+On a Mac, Quiddity needs Apple silicon. Intel Macs aren't supported: Cosm won't open on one, and Homebrew won't install the tools.
+
 Which do you need? If you want an app to write, build and play stories in, Cosm is all you need: it has everything inside it, so you don't need the tools as well. The tools are for working from the command line or in another editor, such as VS Code with the extension (which uses `quiddity-lsp`), or Neovim.
 
-On a Mac or on Linux, you can install the tools with [Homebrew](https://brew.sh) instead:
+On a Mac with Apple silicon or on Linux, you can install the tools with [Homebrew](https://brew.sh) instead:
 
 ```sh
 brew install jeffnyman/tap/quiddity
