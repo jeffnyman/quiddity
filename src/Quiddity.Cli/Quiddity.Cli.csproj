@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <AssemblyName>quiddity</AssemblyName>
-    <!-- Not "quiddity", its assembly's name: that is the NuGet package of Quiddity.Embedding -->
-    <PackageId>Quiddity.Cli</PackageId>
+    <!--
+      The compiler's entry point, InformTool. The quiddity command (src/Quiddity.Command) runs
+      it when given upstream's flags, and the library and quiddity-inbuild run it in-process.
+    -->
+    <AssemblyName>Quiddity.Cli</AssemblyName>
     <IsPackable>false</IsPackable>
     <RootNamespace>Quiddity.Cli</RootNamespace>
     <Description>Port of the inform7 compiler: from Inform source text to Inter, Inform 6 and C.</Description>

@@ -92,6 +92,7 @@ foreach (var piece in TranscriptMatcher.Differences("a ball", "a red ball"))
 
 - `Match` takes a transcript turn by turn, where a turn begins with each command a test script echoes (`>[2] i`), and reports each turn that differs, with what changed marked. Two Inform banners always match, so a story built on another day still matches.
 - `Differences` compares two texts a word at a time, as intest shows them, so your program can mark what changed. It gives nothing if the two match.
+- `ProjectTests` runs a project's tests as Cosm and the `quiddity` command do: `ProjectTests.Of(project)` finds the tests its `Test ... with` sentences make, `RunAsync` plays one from the story's start (built with predictable random numbers, and played with `ProjectTests.PlayOptions(storyFile)`, which fixes the clock and random numbers), and `Judge` compares what it printed with what's expected, kept in the project's `.materials/Tests/NAME.txt`, recording it the first time.
 
 ## The Skein
 

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>quiddity</AssemblyName>
+    <!-- Not "quiddity", its assembly's name: that is the NuGet package of Quiddity.Embedding -->
+    <PackageId>Quiddity.Command</PackageId>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Quiddity.Command</RootNamespace>
+    <QuiddityInstallsResources>true</QuiddityInstallsResources>
+    <Description>The quiddity command: making, building, releasing, playing, testing and checking Inform stories, a verb for each; and, given upstream's flags, the compiler, as inform7.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quiddity.Compiler.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quiddity.Embedding\Quiddity.Embedding.csproj" />
+    <ProjectReference Include="..\Quiddity.Cli\Quiddity.Cli.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -3,7 +3,7 @@
 There are a few ways in, depending on what you want to do:
 
 - [Cosm](#cosm), if you want an IDE for writing stories.
-- [The command line](#the-command-line), if you want to build stories from a terminal or a script.
+- [The command line](#the-command-line), if you want to make, build, play and test stories from a terminal or a script.
 - [The library](#within-a-program), if you want to compile or play stories from your own .NET code.
 - [The language server](#in-an-editor), if you want Inform 7 in an editor.
 
@@ -45,9 +45,20 @@ While an Inform 6 program is open, Cosm's **Documentation** tab lists the Inform
 
 ## The Command Line
 
-Each of upstream's tools has a Quiddity counterpart under its own name: `quiddity` (for `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. They take the same command-line options as upstream's. The one you'll usually want is `quiddity-inbuild`, which runs the whole chain, from source text to story file or release, calling the other tools within its own process.
+`quiddity` is the command for working with stories from a terminal. It has a verb for each thing you'd do with one:
 
-The releases have `quiddity-inbuild` (and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS (Apple silicon only). Each is a native program with Inform's resources and compiled kits beside it, so you just unpack it and run it. `tools/package.sh` makes the same thing for whatever platform you run it on. On a Mac with Apple silicon or on Linux, Homebrew can install them instead, and keep them up to date with `brew upgrade`:
+| Verb | What it does |
+|---|---|
+| `quiddity new` | Makes an Inform 7 project, or an Inform 6 program, plain or using the Inform 6 Library or PunyInform |
+| `quiddity build` | Builds a project or program to its story file |
+| `quiddity release` | Builds a project for release, as the Inform app's Release button does |
+| `quiddity play` | Plays a project, a program or any story file, right in the terminal |
+| `quiddity test` | Runs a project's tests, the ones its `Test me with ...` sentences make |
+| `quiddity check` | Reports problems without making a story file |
+
+`quiddity help` lists them, and `quiddity help build` (or any other verb) says what a verb's options are.
+
+The releases have `quiddity` (along with `quiddity-inbuild` and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS (Apple silicon only). Each is a native program with Inform's resources and compiled kits beside it, so you just unpack it and run it. `tools/package.sh` makes the same thing for whatever platform you run it on. On a Mac with Apple silicon or on Linux, Homebrew can install them instead, and keep them up to date with `brew upgrade`:
 
 ```sh
 brew install jeffnyman/tap/quiddity
@@ -61,24 +72,22 @@ If you'd rather build the tools yourself, you'll need the .NET 10 SDK. From the 
 dotnet build -c Release
 ```
 
-That puts `quiddity-inbuild` in `src/Quiddity.InbuildTool/bin/Release/net10.0`, with a copy of Inform's built-in resources (the Standard Rules, the kits, the templates and so on) beside it, so you can run it from any directory. It helps to give it a short name. In Bash:
+That puts `quiddity` in `src/Quiddity.Command/bin/Release/net10.0`, with a copy of Inform's built-in resources (the Standard Rules, the kits, the templates and so on) beside it, so you can run it from any directory. It helps to give it a short name. In Bash:
 
 ```sh
-QI=$PWD/src/Quiddity.InbuildTool/bin/Release/net10.0/quiddity-inbuild
+alias quiddity=$PWD/src/Quiddity.Command/bin/Release/net10.0/quiddity
 ```
 
 Or in PowerShell:
 
 ```powershell
-$QI = "$PWD\src\Quiddity.InbuildTool\bin\Release\net10.0\quiddity-inbuild.exe"
+Set-Alias quiddity "$PWD\src\Quiddity.Command\bin\Release\net10.0\quiddity.exe"
 ```
 
-The commands below are written for Bash; in PowerShell, write `& $QI` where they have `$QI`.
-
-In a directory of your choice, create a project:
+In a directory of your choice, make a project:
 
 ```sh
-$QI -create Hello.inform
+quiddity new Hello
 ```
 
 That makes the project folder `Hello.inform`, just as the Inform app would, with its source text in `Hello.inform/Source/story.ni` and its IFID (the story's unique identifier) in `Hello.inform/uuid.txt`. You can edit the source text in any text editor. For example:
@@ -90,24 +99,72 @@ The Garden is a room. "A small walled garden, overgrown with roses."
 
 A sundial is in the Garden. The description of the sundial is "It reads: 'I count only the sunny hours.'"
 
+Test me with "x sundial".
+
 Release along with an interpreter.
 ```
 
 Then build it:
 
 ```sh
-$QI -build -project Hello.inform
+quiddity build
 ```
 
-This compiles the source text to Inform 6 (`Hello.inform/Build/auto.inf`), and that to a Glulx story file, `Hello.inform/Build/output.ulx`, which any Glulx interpreter (such as Lectrote, Gargoyle or glulxe) can play. Add `-format=Inform6/16` if you want a Z-machine story file (`output.z8`) instead. If the source text has problems, they're reported in the output and in `Hello.inform/Build/Problems.html`. The first build also compiles the kits, but only that once.
+With no project named, `quiddity` uses the project you're in, or the only one in the current folder. This compiles the source text to Inform 6 (`Hello.inform/Build/auto.inf`), and that to a Glulx story file, `Hello.inform/Build/output.ulx`, which any Glulx interpreter (such as Lectrote, Gargoyle or glulxe) can play. Add `--format zmachine` if you want a Z-machine story file (`output.z8`) instead. To make that the project's own setting, choose it in Cosm's Project Settings, which keeps it in the project's `Settings.plist`, where `quiddity` reads it. If the source text has problems, they're listed one to a line, with the file and line of each, and they're in `Hello.inform/Build/Problems.html` too. The first build also compiles the kits, but only that once.
+
+To play it, there and then:
+
+```sh
+quiddity play
+```
+
+That builds the project and plays it in the terminal, with Quiddity's own interpreter. The status line is shown whenever it changes. Saving and restoring ask for a file name. Pictures and sounds can't be shown in a terminal, so if a story has them, a line says so once, and play carries on. You can pipe commands in, too, which is a quick way to try out a walkthrough:
+
+```sh
+quiddity play --transcript session.txt < walkthrough.txt
+```
+
+`quiddity play` also plays any Glulx or Z-machine story file (versions 3, 5 and 8), or a Blorb of either: `quiddity play Hello.inform/Build/output.ulx`, say.
+
+To run the tests:
+
+```sh
+quiddity test
+```
+
+That builds the project with predictable random numbers and runs each test from the story's start, as the Inform apps' `test` command does. The first time a test runs, what it printed is recorded as what's expected of it, in `Hello.materials/Tests/me.txt`. After that, each run is compared with it, turn by turn, as Inform's own test tool compares them, and `quiddity` reports each turn that differs. Cosm and VS Code keep tests' expected output in the same place, so all three agree. If a change is one you meant, `quiddity test --accept` makes the latest output what's expected.
 
 To release it, as the Inform app's Release button does:
 
 ```sh
+quiddity release
+```
+
+That packages a Blorb file and releases whatever the source asks for into `Hello.materials/Release`. Here that's `Hello.gblorb` and, because of "Release along with an interpreter," a web page, `play.html`, that plays the story in a browser.
+
+Inform 6 programs work much the same way:
+
+```sh
+quiddity new Cave.inf --library punyinform
+quiddity play Cave.inf -- -v3
+```
+
+Anything after `--` goes to Inform 6 as its own switches, here to make a version 3 story.
+
+`quiddity` exits with 0 when all went well, 1 when the story has problems or a test differs, 2 when the command itself was wrong, and 3 when something else failed, such as a file that couldn't be read. Its results go to standard output, and its messages and progress to standard error, so scripts can tell them apart.
+
+### Upstream's Tools
+
+Each of upstream's tools has a Quiddity counterpart under its own name, taking the same command-line options as upstream's: `quiddity-inbuild` (for `inbuild`), `quiddity-inter`, `quiddity-inform6` and `quiddity-inblorb`. Given upstream's flags instead of a verb, `quiddity` is the compiler, upstream's `inform7`: `quiddity -internal ... -source story.ni -o auto.inf`, say. `quiddity-inbuild`, which runs the whole chain within its own process, comes in each release beside `quiddity`, so anything written for upstream's `inbuild` works with it. Built from source, it's in `src/Quiddity.InbuildTool/bin/Release/net10.0`. In Bash:
+
+```sh
+QI=$PWD/src/Quiddity.InbuildTool/bin/Release/net10.0/quiddity-inbuild
+$QI -create Hello.inform
+$QI -build -project Hello.inform
 $QI -release -build -project Hello.inform
 ```
 
-That also packages a Blorb file and releases whatever the source asks for into `Hello.materials/Release`. Here that's `Hello.gblorb` and, because of "Release along with an interpreter," a web page, `play.html`, that plays the story in a browser.
+In PowerShell, set `$QI = "$PWD\src\Quiddity.InbuildTool\bin\Release\net10.0\quiddity-inbuild.exe"` and write `& $QI` where these have `$QI`. Add `-format=Inform6/16` for the Z-machine.
 
 ### The Index in a Browser
 
@@ -220,7 +277,7 @@ Some details:
 
 ## In an Editor
 
-`quiddity-lsp` is Quiddity's language server. It comes with `quiddity-inbuild` in each release (and with Homebrew). An editor that speaks the Language Server Protocol runs it and talks to it over its standard input and output. The VS Code extension, [Quiddity for Visual Studio Code](editors/vscode), is the easiest way to use it, but nothing about it is tied to VS Code. It works in Neovim, for example.
+`quiddity-lsp` is Quiddity's language server. It comes with `quiddity` in each release (and with Homebrew). An editor that speaks the Language Server Protocol runs it and talks to it over its standard input and output. The VS Code extension, [Quiddity for Visual Studio Code](editors/vscode), is the easiest way to use it, but nothing about it is tied to VS Code. It works in Neovim, for example.
 
 Here's what it gives any editor:
 

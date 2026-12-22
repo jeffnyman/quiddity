@@ -24,7 +24,8 @@ The name has a second life in Clive Barker's fiction, which is where Quiddity's 
 
 ## What's Here
 
-- **The toolchain.** Each of Inform's command-line tools has a Quiddity counterpart: `quiddity` (the compiler, `inform7`), `quiddity-inter`, `quiddity-inbuild`, `quiddity-inform6` and `quiddity-inblorb`. `quiddity-inbuild` runs the whole chain, from source text to a released story, in one process.
+- **The `quiddity` command.** One command for stories in a terminal: `quiddity new`, `build`, `release`, `play`, `test` and `check`, for Inform 7 projects and Inform 6 programs. `quiddity play` plays a story right in the terminal.
+- **The toolchain.** Each of Inform's command-line tools has a Quiddity counterpart that takes the same options: `quiddity-inbuild`, `quiddity-inter`, `quiddity-inform6` and `quiddity-inblorb`, and `quiddity` itself is the compiler, `inform7`, when it's given upstream's flags. `quiddity-inbuild` runs the whole chain, from source text to a released story, in one process.
 - **Cosm, the IDE.** A desktop IDE for Inform 7 that runs the whole toolchain in its own process. It starts new projects, and it opens, checks, builds and plays Inform 6 programs too. More on it below.
 - **The VS Code extension.** [Quiddity for Visual Studio Code](editors/vscode) gives you Inform 7 and Inform 6 in VS Code: problems as you write, building and releasing, the manuals and the Index, playing and testing, and the Skein.
 - **The language server.** `quiddity-lsp` gives any editor that speaks the Language Server Protocol the compiler's problems, an outline, go to definition, hover, and completion, and Inform 6's errors, definitions, hover and completion for Inform 6 programs. The VS Code extension uses it, and it works in editors like Neovim too.
@@ -39,11 +40,11 @@ The name has a second life in Clive Barker's fiction, which is where Quiddity's 
 Each [release](https://github.com/jeffnyman/quiddity/releases) has:
 
 - **Cosm** for Windows (an installer), macOS on Apple silicon (a disk image), and Linux (a `.deb` and a tarball).
-- **The tools** (`quiddity-inbuild` and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS on Apple silicon. Each is a native program that doesn't need .NET installed, and comes with Inform's resources and compiled kits beside it, along with the Inform 6 libraries.
+- **The tools** (`quiddity`, `quiddity-inbuild` and `quiddity-lsp`) for Windows, Linux (x64 and ARM64) and macOS on Apple silicon. Each is a native program that doesn't need .NET installed, and comes with Inform's resources and compiled kits beside it, along with the Inform 6 libraries.
 
 On a Mac, Quiddity needs Apple silicon. Intel Macs aren't supported: Cosm won't open on one, and Homebrew won't install the tools.
 
-Which do you need? If you want an app to write, build and play stories in, Cosm is all you need: it has everything inside it, so you don't need the tools as well. The tools are for working from the command line or in another editor, such as VS Code with the extension (which uses `quiddity-lsp`), or Neovim.
+Which do you need? If you want an app to write, build and play stories in, Cosm is all you need: it has everything inside it, so you don't need the tools as well. The tools are for working from the command line (`quiddity build`, `quiddity play` and the rest) or in another editor, such as VS Code with the extension (which uses `quiddity-lsp`), or Neovim.
 
 On a Mac with Apple silicon or on Linux, you can install the tools with [Homebrew](https://brew.sh) instead:
 
