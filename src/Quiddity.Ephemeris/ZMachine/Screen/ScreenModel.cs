@@ -461,10 +461,16 @@ public sealed class ScreenModel : IOutput
     /// split be met with an implicit split to contain it, since Inform's
     /// menu libraries and Infocom's Sherlock both do this, with a
     /// diagnostic the player can turn off. That is what happens here,
-    /// and the return value carries the diagnostic. A column off the
-    /// edge goes to column 1, as Frotz has it.
+    /// without the diagnostic: Inform 7's own library sets the cursor
+    /// in the status window before it sets the window's height
+    /// (BasicInformKit's <c>DrawStatusLine</c>), so every Inform 7 story
+    /// would raise it at its first status line. The return value carries
+    /// a diagnostic only when the split can't contain the row, because
+    /// the screen has too few lines, or the position is outside any
+    /// window: a row before the first, or a column off the edge, which
+    /// goes to column 1, as Frotz has it.
     /// </remarks>
-    /// <returns>False if the position was outside the window.</returns>
+    /// <returns>False if the position was outside any window the split could make.</returns>
     public bool SetCursor(int row, int column)
     {
         FitUpper();
@@ -491,8 +497,12 @@ public sealed class ScreenModel : IOutput
 
         if (row > UpperWindow.Lines)
         {
-            legal = false;
-            row = Math.Min(row, MaxUpperLines);
+            if (row > MaxUpperLines)
+            {
+                row = MaxUpperLines;
+                legal = false;
+            }
+
             if (row > UpperWindow.Lines)
             {
                 SplitWindow(row);

@@ -297,8 +297,9 @@ public class ScreenModelTests
         Assert.Equal((2, 5), model.GetCursor());
 
         // The remarks on section 8: a row below the split gets an
-        // implicit split, with a diagnostic.
-        Assert.False(model.SetCursor(4, 1));
+        // implicit split, which Inform 7's own status line relies on, so
+        // without a diagnostic.
+        Assert.True(model.SetCursor(4, 1));
         Assert.Equal(4, model.UpperWindow.Lines);
         Assert.Equal((4, 1), model.GetCursor());
 
