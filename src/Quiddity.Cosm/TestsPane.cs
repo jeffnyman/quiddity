@@ -1,7 +1,6 @@
 // Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
 
 using System.Text;
-using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -25,7 +24,7 @@ namespace Quiddity.Cosm;
 /// when the change is intended. A test can also be played, recording it in the Skein.
 /// </para>
 /// </summary>
-public sealed partial class TestsPane : DockPanel
+public sealed class TestsPane : DockPanel
 {
     private readonly Func<(string Project, string Source)?> source;
     private readonly Func<Task<string?>> buildForTesting;
@@ -115,7 +114,7 @@ public sealed partial class TestsPane : DockPanel
         }
         var chosen = choose ?? ((list.SelectedItem as ListBoxItem)?.Tag is ProjectTest c ? c.Name : null);
         list.Items.Clear();
-        foreach (var test in FindTests(now.Source))
+        foreach (var test in ProjectTests.Find(now.Source))
         {
             var item = new ListBoxItem { Tag = test, Content = Row(test) };
             list.Items.Add(item);
@@ -125,7 +124,7 @@ public sealed partial class TestsPane : DockPanel
         ShowDetails();
     }
 
-    private List<ProjectTest> Tests() => source() is { } now ? FindTests(now.Source) : [];
+    private IReadOnlyList<ProjectTest> Tests() => source() is { } now ? ProjectTests.Find(now.Source) : [];
 
     private Control Row(ProjectTest test)
     {
@@ -151,9 +150,9 @@ public sealed partial class TestsPane : DockPanel
             async () => await play(["test " + test.Name]), !IsRunning));
         if (run is { State: TestState.Failed })
             buttons.Children.Add(Action("Accept", "Expect what the test printed last", () => Accept(test.Name), true));
-        if (project is not null && File.Exists(ExpectedFile(project, test.Name)))
+        if (project is not null && File.Exists(ProjectTests.ExpectedFile(project, test.Name)))
             buttons.Children.Add(Action("Expected", $"Open what \u201ctest {test.Name}\u201d is expected to print",
-                () => openFile(ExpectedFile(project, test.Name)), true));
+                () => openFile(ProjectTests.ExpectedFile(project, test.Name)), true));
         var row = new DockPanel { LastChildFill = false };
         SetDock(name, Dock.Left);
         SetDock(buttons, Dock.Right);
@@ -239,14 +238,13 @@ public sealed partial class TestsPane : DockPanel
                 return;
             }
             var story = await File.ReadAllBytesAsync(storyFile, cancellation.Token);
-            var options = Player.FixedOptions(storyFile);
+            var options = ProjectTests.PlayOptions(storyFile);
             for (var i = 0; i < names.Count; i++)
             {
                 var name = names[i];
                 say(names.Count == 1 ? $"Running test {name}" : $"Running test {name} ({i + 1} of {names.Count})");
-                var turns = await Task.Run(() => PlaySession.ReplayAsync(story, ["test " + name], options, cancellation.Token),
+                var output = await Task.Run(() => ProjectTests.RunAsync(story, name, options, cancellation.Token),
                     cancellation.Token);
-                var output = SkeinText.Normalize(turns.Count > 1 ? turns[1].Pause.MainWindowText() : "");
                 runs[name] = await Task.Run(() => Judge(folder, name, output), cancellation.Token);
                 Refresh();
             }
@@ -279,29 +277,23 @@ public sealed partial class TestsPane : DockPanel
     /// <summary>Compares a test's output with what is expected of it, recording it if nothing is yet.</summary>
     internal static TestRun Judge(string project, string name, string output)
     {
-        var file = ExpectedFile(project, name);
-        if (!File.Exists(file))
+        var judged = ProjectTests.Judge(project, name, output);
+        var state = judged.Outcome switch
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-            File.WriteAllText(file, output);
-            return new TestRun(TestState.Recorded, output, "", file);
-        }
-        var expected = SkeinText.Normalize(File.ReadAllText(file));
-        if (expected == output) return new TestRun(TestState.Passed, output, "", file);
-        // Turn by turn, as intest judges it, which forgives a banner of another day
-        var match = TranscriptMatcher.Match(output, expected);
-        return new TestRun(match.Matches ? TestState.Passed : TestState.Failed, output, match.Report.TrimEnd(), file);
+            TestOutcome.Passed => TestState.Passed,
+            TestOutcome.Recorded => TestState.Recorded,
+            _ => TestState.Failed,
+        };
+        return new TestRun(state, judged.Output, judged.Report, judged.ExpectedFile);
     }
 
     /// <summary>Makes a test's latest output its expected output.</summary>
     private void Accept(string name)
     {
         if (project is null || !runs.TryGetValue(name, out var run)) return;
-        var file = ExpectedFile(project, name);
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-            File.WriteAllText(file, run.Output);
+            ProjectTests.Accept(project, name, run.Output);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
@@ -312,38 +304,7 @@ public sealed partial class TestsPane : DockPanel
         say($"The latest output of \u201ctest {name}\u201d is now what is expected.");
         Refresh();
     }
-
-    /// <summary>The file of a test's expected output: the project's <c>.materials/Tests/NAME.txt</c>, as the extension keeps it.</summary>
-    internal static string ExpectedFile(string project, string test)
-    {
-        var materials = Path.ChangeExtension(Path.TrimEndingDirectorySeparator(project), ".materials");
-        return Path.Combine(materials, "Tests", UnsafeInName().Replace(test, "_") + ".txt");
-    }
-
-    /// <summary>The tests a source text defines, in order: their names, and the line of each, from 0.</summary>
-    internal static List<ProjectTest> FindTests(string text)
-    {
-        var tests = new List<ProjectTest>();
-        foreach (Match m in TestSentence().Matches(text))
-        {
-            var line = 0;
-            for (var i = 0; i < m.Index; i++)
-                if (text[i] == '\n') line++;
-            tests.Add(new ProjectTest(m.Groups[1].Value.Trim(), line));
-        }
-        return tests;
-    }
-
-    /// <summary>A "Test me with ..." sentence, at the start of a line, as the extension finds one.</summary>
-    [GeneratedRegex("^[ \\t]*Test[ \\t]+(.+?)[ \\t]+with[ \\t]+\"", RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.ECMAScript)]
-    private static partial Regex TestSentence();
-
-    [GeneratedRegex(@"[^\w -]", RegexOptions.ECMAScript)]
-    private static partial Regex UnsafeInName();
 }
-
-/// <summary>A test in a project's source: its name, and its sentence's line, from 0.</summary>
-internal sealed record ProjectTest(string Name, int Line);
 
 /// <summary>How a test last ran.</summary>
 internal enum TestState
