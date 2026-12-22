@@ -21,6 +21,7 @@
     <ProjectReference Include="..\..\src\Quiddity.Embedding\Quiddity.Embedding.csproj" />
     <ProjectReference Include="..\..\src\Quiddity.Intest\Quiddity.Intest.csproj" />
     <ProjectReference Include="..\..\src\Quiddity.LanguageServer\Quiddity.LanguageServer.csproj" />
+    <ProjectReference Include="..\..\src\Quiddity.Command\Quiddity.Command.csproj" />
   </ItemGroup>
 
   <ItemGroup>
