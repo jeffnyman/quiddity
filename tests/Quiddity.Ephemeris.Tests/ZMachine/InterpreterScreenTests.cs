@@ -41,6 +41,51 @@ public partial class InterpreterTests
     }
 
     [Fact]
+    public void ACursorBelowTheSplitSplitsTheWindowWithoutADiagnostic()
+    {
+        // [zm 8.7.2.3.1] Inform 7's DrawStatusLine sets the cursor in the
+        // status window before it sets the window's height, so the first
+        // status line of every Inform 7 story does this: the window is
+        // split to contain the row, and nothing is reported.
+        var run = Execute(
+            new Assembler()
+                .Variable(Op.SetWindow, true, Small(1))
+                .Variable(Op.SetCursor, true, Small(1), Small(1))
+                .Short0(Op.Print).Text("room")
+                .Variable(Op.SetWindow, true, Small(0))
+                .Quit(),
+            screen: new RecordingScreen(20, 10));
+
+        var model = run.Interpreter.Screen!;
+        Assert.Equal(1, model.UpperWindow.Lines);
+        Assert.Equal("room", model.UpperWindow.RowText(1)[..4]);
+        Assert.Empty(run.Interpreter.RuntimeErrors);
+    }
+
+    [Fact]
+    public void ACursorOutsideAnyWindowIsReported()
+    {
+        // A row before the first, a column off the edge, and a row the
+        // screen hasn't the lines for are the story's errors: reported,
+        // and the cursor kept within the window.
+        var run = Execute(
+            new Assembler()
+                .Variable(Op.SplitWindow, true, Small(2))
+                .Variable(Op.SetWindow, true, Small(1))
+                .Variable(Op.SetCursor, true, Small(0), Small(2))
+                .Variable(Op.SetCursor, true, Small(1), Small(99))
+                .Variable(Op.SetCursor, true, Small(50), Small(1))
+                .Variable(Op.SetWindow, true, Small(0))
+                .Quit(),
+            screen: new RecordingScreen(20, 10));
+
+        var errors = run.Interpreter.RuntimeErrors;
+        Assert.Equal(3, errors.Count);
+        Assert.All(errors, e => Assert.Contains("is outside the upper window", e, StringComparison.Ordinal));
+        Assert.True(run.Interpreter.Screen!.UpperWindow.Lines <= 10);
+    }
+
+    [Fact]
     public void GetCursorWritesTheUpperWindowsPositionEvenFromTheLowerWindow()
     {
         var run = Execute(
