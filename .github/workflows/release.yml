@@ -1,7 +1,8 @@
 name: Release
 
-# Builds Quiddity for each platform with tools/package.sh: quiddity-inbuild compiled
-# ahead of time to a native executable, with Inform's resources and compiled kits; Cosm,
+# Builds Quiddity for each platform with tools/package.sh: the quiddity command and
+# quiddity-inbuild compiled ahead of time to native executables, with Inform's resources
+# and compiled kits; Cosm,
 # the IDE, with tools/cosm/package.sh, as each system installs an application (an
 # installer for Windows, a disk image with the app for macOS, a .deb and an archive for
 # Linux), each tested once installed; the
@@ -84,6 +85,13 @@ jobs:
           "$package/quiddity-inbuild" -create Hello.inform
           "$package/quiddity-inbuild" -release -build -project Hello.inform | tee build.log
           if grep -q -- -build-kit build.log; then echo "a kit was compiled again"; exit 1; fi
+          # The quiddity command builds and plays the project, and is the compiler given upstream's flags
+          "$package/quiddity" --version
+          "$package/quiddity" build Hello.inform | tee quiddity.log
+          grep -q "Built Hello.inform/Build/output.ulx" quiddity.log
+          printf 'look\n' | "$package/quiddity" play Hello.inform --seed 1 | tee play.log
+          grep -q "Example Location" play.log
+          "$package/quiddity" -version | grep -q "inform7 version"
           # The language server answers as an editor expects, and exits when told to
           msg() { printf 'Content-Length: %d\r\n\r\n%s' "${#1}" "$1"; }
           { msg '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{}}}'
