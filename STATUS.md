@@ -33,6 +33,7 @@ When Inform moves on, Quiddity follows by moving to a new reference commit and r
 ## Built on Top
 
 - **The library** (`src/Quiddity.Embedding`, the [Quiddity](https://www.nuget.org/packages/Quiddity) NuGet package) runs the compiler, the chain, and the interpreter in-process. Upstream's global state became per-run state, so several compilations can run at once.
+- **The `quiddity` command** (`src/Quiddity.Command`) makes, builds, releases, plays, tests and checks projects and Inform 6 programs from a terminal, with a verb for each, and plays any story in the terminal. Given upstream's flags, it's the compiler.
 - **Ephemeris** (`src/Quiddity.Ephemeris`) plays stories a turn at a time, with Glk's windows, pictures, sounds, timers and hyperlinks, and can snapshot and restore a session.
 - **The language server** (`quiddity-lsp`) gives editors the compiler's problems, an outline, go to definition, hover, and completion (and for Inform 6 programs, Inform 6's errors, definitions, hover and completion), along with building, playing, testing and the rest.
 - **The VS Code extension** ([editors/vscode](editors/vscode)) is a full Inform environment in VS Code: building and releasing, the manuals and the Index, extensions, playing with pictures and sounds, tests, and the Skein.
