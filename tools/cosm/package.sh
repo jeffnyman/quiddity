@@ -4,7 +4,9 @@
 #   win-*    cosm-<version>-setup.exe, an installer made with Inno Setup 6 (tools/cosm/cosm.iss),
 #            which installs Cosm for the user, with no administrator's rights
 #   osx-*    cosm-<version>-<runtime-id>.dmg, a disk image holding Cosm.app and a link to
-#            Applications; the app is signed for no one ("ad hoc"), see the README
+#            Applications; the app and the image are signed with a Developer ID when
+#            QUIDDITY_SIGN_IDENTITY names one, and the app otherwise for no one ("ad
+#            hoc"): see tools/macos-sign.sh
 #   linux-*  cosm_<version>_<arch>.deb, for Debian, Ubuntu and the distributions made from
 #            them, which apt installs with what Cosm needs (WebKitGTK, GTK and GStreamer);
 #            and cosm-<version>-<runtime-id>.tar.gz, the same program for any other, with a
@@ -97,9 +99,9 @@ case "$rid" in
     iconutil -c icns "$icons" -o "$bundle/Contents/Resources/cosm.icns"
     # What is in the app is signed before the app itself, whose signature covers it
     for code in "$bundle"/Contents/MacOS/*; do
-      if [ "$(basename "$code")" != cosm ]; then codesign --force --sign - "$code"; fi
+      if [ "$(basename "$code")" != cosm ]; then "$root/tools/macos-sign.sh" "$code"; fi
     done
-    codesign --force --sign - "$bundle"
+    "$root/tools/macos-sign.sh" "$bundle"
     codesign --verify --strict --verbose=2 "$bundle"
     "$bundle/Contents/MacOS/cosm" --version
     staging=$work/dmg
@@ -109,6 +111,7 @@ case "$rid" in
     image=$out/cosm-$version-$rid.dmg
     rm -f "$image"
     hdiutil create -quiet -volname Cosm -srcfolder "$staging" -format UDZO "$image"
+    if [ -n "${QUIDDITY_SIGN_IDENTITY:-}" ]; then "$root/tools/macos-sign.sh" "$image"; fi
     ls -l "$image"
     ;;
 

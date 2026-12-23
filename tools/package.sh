@@ -59,17 +59,25 @@ Licensed under the Artistic License 2.0 (LICENSE); see NOTICE for attribution, a
 CHANGES-FROM-UPSTREAM.md for how Quiddity differs from Inform.
 TEXT
 
-# The executables are not signed, so the system may hold back a downloaded copy
+# On macOS, the executables are signed with a Developer ID when QUIDDITY_SIGN_IDENTITY
+# names one (see tools/macos-sign.sh), for the release to send to Apple's notary
+# service. Otherwise they're not signed, so the system may hold back a downloaded copy
 case "$rid" in
-  osx-*) cat >> "$stage/README.txt" <<'TEXT'
+  osx-*) if [ -n "${QUIDDITY_SIGN_IDENTITY:-}" ]; then
+      for code in "$stage"/*; do
+        if [ -f "$code" ] && file -b "$code" | grep -q Mach-O; then "$root/tools/macos-sign.sh" "$code"; fi
+      done
+    else cat >> "$stage/README.txt" <<'TEXT'
 
 quiddity, quiddity-inbuild and quiddity-lsp are not signed, so macOS refuses to run a downloaded copy until it is
 released from quarantine. In Terminal, in the folder this file is in:
 
   xattr -dr com.apple.quarantine .
 TEXT
+    fi
   ;;
-  win-*) cat >> "$stage/README.txt" <<'TEXT'
+  # (The release signs them afterwards, with QUIDDITY_WINDOWS_SIGNED set to say so.)
+  win-*) if [ "${QUIDDITY_WINDOWS_SIGNED:-}" != true ]; then cat >> "$stage/README.txt" <<'TEXT'
 
 quiddity.exe, quiddity-inbuild.exe and quiddity-lsp.exe are not signed, so Windows may warn about a downloaded copy
 (SmartScreen's "Windows protected your PC"). To clear the mark of the download, in
@@ -77,6 +85,7 @@ PowerShell, in the folder this file is in:
 
   Get-ChildItem -Recurse | Unblock-File
 TEXT
+    fi
   ;;
 esac
 
