@@ -54,7 +54,7 @@ brew install jeffnyman/tap/quiddity
 
 The VS Code extension is on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=jeffnyman.quiddity) and [Open VSX](https://open-vsx.org/extension/jeffnyman/quiddity), and the library is on [NuGet](https://www.nuget.org/packages/Quiddity) (`dotnet add package Quiddity`).
 
-Nothing is signed yet, so your system may hold back what you download the first time. [USING.md](USING.md#unsigned-downloads) says how to get past that.
+The downloads are signed, and notarized for macOS (see [USING.md](USING.md#signed-downloads)).
 
 Releases are marked as pre-releases while the version of Inform that Quiddity follows (10.2.0, build 6Y13) is itself in beta.
 

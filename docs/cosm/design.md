@@ -181,12 +181,12 @@ The window carries Quiddity's icon, for now (`assets/quiddity-icon.png`), and on
 Each release has a NativeAOT build of Cosm for each platform, beside the command-line tools, made by `tools/cosm/package.sh` in the form each system installs an application in (as Hexicon's releases do):
 
 - **Windows:** an installer made with Inno Setup (`tools/cosm/cosm.iss`), which installs for the user alone, with no administrator rights needed.
-- **macOS** (Apple silicon): a disk image holding `Cosm.app`, with an ad hoc signature. The program and its libraries are in `Contents/MacOS`, which can hold only code if the app is to be signed, and Inform's resources, the manuals' sources, the pages and the grammars are in `Contents/Resources`, where Cosm looks for them when they're not beside it (`Installed.cs`).
+- **macOS** (Apple silicon): a disk image holding `Cosm.app`, signed with a Developer ID and notarized (ad hoc signed when the release has no certificate). The program and its libraries are in `Contents/MacOS`, which can hold only code if the app is to be signed, and Inform's resources, the manuals' sources, the pages and the grammars are in `Contents/Resources`, where Cosm looks for them when they're not beside it (`Installed.cs`).
 - **Linux:** a `.deb`, which names what Cosm loads as it runs (WebKitGTK 4.1 or 4.0, GTK 3, X11, and GStreamer's plugins for sound), and an archive of the same program for other distributions.
 
 Each carries Inform's resources with the kits already compiled, taken from the command-line package for the same platform, so Cosm never writes to where it's installed; the manuals are made into your local application data instead. The release workflow installs each one as a user would and checks that the program starts (`cosm --version`).
 
-None of them is signed. Windows warns before the installer runs, and macOS refuses the app until it's allowed ([USING.md](../../USING.md#unsigned-downloads) says how to get past both). Signing and notarizing for macOS needs an Apple Developer account. A Homebrew cask could install the macOS app later.
+The release signs the Windows installer with Azure Artifact Signing and the macOS app and disk image with a Developer ID, and has Apple notarize them (see the top of `.github/workflows/release.yml` and [USING.md](../../USING.md#signed-downloads)). A Homebrew cask could install the macOS app later.
 
 ## The Prototype
 
