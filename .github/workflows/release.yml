@@ -77,8 +77,10 @@ jobs:
       matrix:
         include: >-
           ${{ fromJSON(github.event_name == 'pull_request' &&
-          '[{"rid":"win-x64","os":"windows-latest"},{"rid":"linux-x64","os":"ubuntu-latest"},{"rid":"linux-arm64","os":"ubuntu-24.04-arm"}]' ||
-          '[{"rid":"win-x64","os":"windows-latest"},{"rid":"linux-x64","os":"ubuntu-latest"},{"rid":"linux-arm64","os":"ubuntu-24.04-arm"},{"rid":"osx-arm64","os":"macos-latest"}]') }}
+          '[{"rid":"win-x64","os":"windows-latest"},{"rid":"linux-x64","os":"ubuntu-24.04"},{"rid":"linux-arm64","os":"ubuntu-24.04-arm"}]' ||
+          '[{"rid":"win-x64","os":"windows-latest"},{"rid":"linux-x64","os":"ubuntu-24.04"},{"rid":"linux-arm64","os":"ubuntu-24.04-arm"},{"rid":"osx-arm64","os":"macos-latest"}]') }}
+    # Linux is built on Ubuntu 24.04, not the newest: a program needs at least the C
+    # library (glibc) of the system it was built on, so this runs on 24.04 and later.
     # MACOS_RUNNER, if set, names the runner for macOS (see the top of this file)
     runs-on: ${{ matrix.rid == 'osx-arm64' && vars.MACOS_RUNNER || matrix.os }}
     # Notarization usually takes minutes, but can take much longer
