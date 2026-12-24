@@ -57,12 +57,16 @@ public sealed class TargetVM
 public sealed class TargetVMs
 {
     private readonly ArchModule arch;
-    private readonly List<TargetVM> all = [];
+    // Copied on each addition, so that a thread can read the VMs while another adds one
+    // (intest runs its cases in threads sharing one module, and finding a format with
+    // options makes a VM)
+    private readonly Lock adding = new();
+    private TargetVM[] all = [];
 
     internal TargetVMs(ArchModule arch) => this.arch = arch;
 
     /// <summary>Every target VM, in creation order (upstream's <c>LOOP_OVER</c>).</summary>
-    public IReadOnlyList<TargetVM> All => all;
+    public IReadOnlyList<TargetVM> All => Volatile.Read(ref all);
 
     /// <summary>Makes the basic set of target VMs, when the module starts up.</summary>
     internal void Create()
@@ -104,6 +108,13 @@ public sealed class TargetVMs
         List<TextStream>? opts)
     {
         if (architecture is null) throw new InternalErrorException("no such architecture");
+        lock (adding) return Add(architecture, format, v, trans, unblorbed, blorbed, interpreter, opts);
+    }
+
+    private TargetVM Add(InterArchitecture architecture, TextStream format, SemanticVersionNumber v,
+        TextStream? trans, TextStream? unblorbed, TextStream? blorbed, TextStream? interpreter,
+        List<TextStream>? opts)
+    {
         var f = arch.Foundation;
         var sixteen = Architectures.Is16Bit(architecture);
         TextStream iFiction;
@@ -118,7 +129,7 @@ public sealed class TargetVMs
         }
         var vm = new TargetVM
         {
-            AllocationId = all.Count,
+            AllocationId = all.Length,
             Version = v,
             TranspiledExtension = Str.Duplicate(trans),
             VMUnblorbedExtension = Str.Duplicate(unblorbed),
@@ -132,7 +143,6 @@ public sealed class TargetVMs
             TranspilerFamily = Str.Duplicate(format),
             FullFormat = Str.New(),
         };
-        all.Add(vm);
         f.WriteTo(vm.FullFormat, "%S/%S/v%v", vm.TranspilerFamily, Architectures.ToCodename(vm.Architecture), v);
         if (opts is not null)
             foreach (var opt in opts)
@@ -140,6 +150,8 @@ public sealed class TargetVMs
                 f.WriteTo(vm.FullFormat, "/%S", opt);
                 vm.FormatOptions.Add(opt);
             }
+        // Seen by readers only once it's complete
+        Volatile.Write(ref all, [.. all, vm]);
         return vm;
     }
 
@@ -193,7 +205,7 @@ public sealed class TargetVMs
 
         // Try to find a VM which is a perfect match
         TargetVM? result = null;
-        foreach (var vm in all)
+        foreach (var vm in All)
             if (Str.EqInsensitive(vm.TranspilerFamily, wantedLanguage) &&
                 (wantedArch is null || vm.Architecture == wantedArch) &&
                 (debug is null || DebugEnabled(vm) == debug) &&
@@ -203,7 +215,7 @@ public sealed class TargetVMs
         if (result is not null) return result;
 
         // Try to find a VM which would be a match except for the options
-        foreach (var vm in all)
+        foreach (var vm in All)
             if (Str.EqInsensitive(vm.TranspilerFamily, wantedLanguage) &&
                 (wantedArch is null || vm.Architecture == wantedArch) &&
                 (debug is null || DebugEnabled(vm) == debug) &&
@@ -217,7 +229,7 @@ public sealed class TargetVMs
         if (Str.GetFirstChar(fileExtension) == '.') Str.DeleteFirstCharacter(fileExtension);
         for (var i = 0; i < Str.Len(fileExtension); i++)
             Str.PutAt(fileExtension, i, Characters.ToLower(Str.GetAt(fileExtension, i)));
-        foreach (var vm in all)
+        foreach (var vm in All)
             // Upstream compares a TRUE/FALSE flag with the hint, so no hint matches nothing.
             if (Str.EqInsensitive(vm.VMUnblorbedExtension, fileExtension) &&
                 debug is not null && DebugEnabled(vm) == debug)
