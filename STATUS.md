@@ -45,6 +45,5 @@ All of it runs on Windows, Linux (x64 and ARM64), and Macs with Apple silicon, w
 
 ## What's Not Done Yet
 
-- **Signing.** Nothing is signed, so systems hold back the downloads the first time (see [USING.md](USING.md#unsigned-downloads)).
 - **References.** Go to definition and hover find where things are defined, not what a particular word refers to. Knowing that a given "it" means the beaker would need the compiler to record its parse of every sentence.
 - **The Index as data** is still marked experimental, and may change.

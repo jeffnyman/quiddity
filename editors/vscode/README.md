@@ -32,7 +32,7 @@ There are more pictures, of Cosm too, in [SCREENSHOTS.md](https://github.com/jef
 Highlighting, outlines, folding and snippets work as soon as you install the extension. Everything else (the compiler's problems, building, the manuals and the Index, extensions, playing, testing and the Skein) comes from Quiddity's language server, `quiddity-lsp`, which you download separately:
 
 1. From the [latest Quiddity release](https://github.com/jeffnyman/quiddity/releases/latest), download the archive for your system: `quiddity-<version>-win-x64.zip`, `-linux-x64.tar.gz`, `-linux-arm64.tar.gz` or `-osx-arm64.tar.gz`.
-2. Unpack it anywhere. The programs aren't signed yet, so on macOS, run `xattr -dr com.apple.quarantine .` in the unpacked folder. On Windows, if SmartScreen objects, run `Get-ChildItem -Recurse | Unblock-File` in PowerShell there.
+2. Unpack it anywhere. The programs are signed (and notarized for macOS); for one released before 0.11.0, see [Signed Downloads](https://github.com/jeffnyman/quiddity/blob/HEAD/USING.md#signed-downloads).
 3. Set `quiddity.path` to that folder (or put the folder on your PATH), and run **Quiddity: Restart the Language Server**.
 4. Open a folder holding an Inform project (an `.inform` folder), or create one with **Quiddity: New Project...**.
 

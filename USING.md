@@ -9,15 +9,17 @@ There are a few ways in, depending on what you want to do:
 
 They all run the same port of the compiler, so they all make the same stories. First, though, a word about what you download.
 
-## Unsigned Downloads
+## Signed Downloads
 
-None of Quiddity's programs are signed yet, so the first time you run one, your system may hold it back.
+From 0.11.0 on, Quiddity's programs are signed, so your system knows where they came from.
 
-- **Windows** may stop Cosm's installer with "Windows protected your PC." Choose **More info**, then **Run anyway**. Your browser might also hold the download, as one that isn't often downloaded; keep it from the browser's list of downloads. For the tools, run `Get-ChildItem -Recurse | Unblock-File` in PowerShell in the unpacked folder.
-- **macOS** won't open Cosm at first, saying that Apple couldn't check it. Try opening it once, then go to System Settings > Privacy & Security, where Cosm is listed with **Open Anyway**. Choose that and confirm. (On macOS 14 and earlier, Control-click the app and choose Open instead.) For the tools, run `xattr -dr com.apple.quarantine .` in the unpacked folder, which you can also do for the app: `xattr -dr com.apple.quarantine /Applications/Cosm.app`.
+- **macOS:** Cosm and the tools are signed with a Developer ID and notarized by Apple, so they open like any other downloaded app.
+- **Windows:** Cosm's installer and the tools are signed. Windows can still say "Windows protected your PC" for a while, until enough people have run the signed programs for SmartScreen to know them. If it does, choose **More info**, and you'll see Jeff Nyman as the publisher; then choose **Run anyway**.
 - **Linux** doesn't hold anything back.
 
-If you install the tools with Homebrew instead, none of this applies: Homebrew builds them on your machine.
+Releases before 0.11.0 aren't signed. On macOS, run `xattr -dr com.apple.quarantine .` in the unpacked folder of one of those, or `xattr -dr com.apple.quarantine /Applications/Cosm.app` for the app; on Windows, run `Get-ChildItem -Recurse | Unblock-File` in PowerShell there.
+
+If you install the tools with Homebrew, none of this applies: Homebrew builds them on your machine.
 
 ## Cosm
 
