@@ -35,6 +35,8 @@ public sealed partial class MainWindow : Window
     private readonly ListBox files = new() { MaxHeight = 280 };
     private readonly TreeView extensionTree = new();
     private readonly TabControl editors = new();
+    /// <summary>Whether the window may close with files not saved, once asked about them.</summary>
+    private bool closeUnsaved;
     /// <summary>The tabs of the pages; each page's view is in <see cref="pageViews"/>.</summary>
     private readonly TabStrip pages = new();
     /// <summary>
@@ -273,8 +275,17 @@ public sealed partial class MainWindow : Window
             }
         };
         SizeChanged += (_, _) => KeepPlace();
-        Closing += (_, _) =>
+        Closing += async (_, e) =>
         {
+            if (!closeUnsaved && open.Any(o => o.Dirty))
+            {
+                // Asked first, and the window closed again once answered
+                e.Cancel = true;
+                if (await KeepUnsavedAsync()) return;
+                closeUnsaved = true;
+                Close();
+                return;
+            }
             settings.Window = new WindowPlace
             {
                 X = normalPosition.X,
@@ -739,6 +750,29 @@ public sealed partial class MainWindow : Window
     /// <summary>Puts the keyboard's focus in a file's editor, once it has been laid out, ready to type in.</summary>
     private static void FocusSoon(OpenFile o) =>
         Dispatcher.UIThread.Post(() => o.Editor.TextArea.Focus(), DispatcherPriority.Loaded);
+
+    /// <summary>
+    /// Asks what to do with files changed but not saved, as the window closes: true to keep the
+    /// window open; false to close it, the files saved or not as asked.
+    /// </summary>
+    private async Task<bool> KeepUnsavedAsync()
+    {
+        var unsaved = open.Where(o => o.Dirty).Select(o => o.File.Name).ToList();
+        var question = unsaved.Count == 1
+            ? $"Save the changes to {unsaved[0]} before closing?"
+            : $"Save the changes to {unsaved.Count} files before closing?";
+        var detail = (unsaved.Count == 1 ? "" : string.Join(", ", unsaved) + ". ") + "Changes not saved are lost.";
+        switch (await AskWindow.ChooseAsync(this, "Unsaved Changes", question, "Save", "Don't Save", detail))
+        {
+            case true:
+                SaveAll();
+                return false;
+            case false:
+                return false;
+            default:
+                return true;
+        }
+    }
 
     private void SaveAll()
     {
