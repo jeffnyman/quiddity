@@ -1,3 +1,4 @@
+import * as fs from "fs";
 import * as vscode from "vscode";
 import {
   LanguageClient,
@@ -5,6 +6,12 @@ import {
   ServerOptions,
 } from "vscode-languageclient/node";
 import { RELEASES, findProgram } from "../common/program";
+import {
+  BEGIN_HEADING_FILE,
+  beginHeadingFile,
+  headingBeginning,
+  headingLinkTarget,
+} from "./headingfiles";
 
 /**
  * The language server, quiddity-lsp: the compiler's problems as diagnostics,
@@ -103,6 +110,36 @@ async function launch(): Promise<void> {
     middleware: {
       provideDocumentSymbols: (document, token, next) =>
         document.languageId === "inform6" ? undefined : next(document, token),
+      // A heading's file which doesn't exist yet is begun with the heading
+      provideDocumentLinks: async (document, token, next) => {
+        const links = await next(document, token);
+        for (const link of links ?? []) {
+          if (link.target) {
+            link.target = headingLinkTarget(
+              link.target,
+              headingBeginning(document.lineAt(link.range.start.line).text),
+            );
+          }
+        }
+        return links;
+      },
+      provideDefinition: async (document, position, token, next) => {
+        const found = await next(document, position, token);
+        if (
+          Array.isArray(found) &&
+          found.length === 1 &&
+          "uri" in found[0] &&
+          /\.materials[\\/]Source[\\/]/i.test(found[0].uri.fsPath) &&
+          !fs.existsSync(found[0].uri.fsPath)
+        ) {
+          await beginHeadingFile(
+            found[0].uri.toString(),
+            headingBeginning(document.lineAt(position.line).text),
+          );
+          return undefined;
+        }
+        return found;
+      },
     },
     initializationOptions: {
       format: config().get<string>("format", "glulx"),
@@ -183,6 +220,7 @@ export function registerLanguageServer(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     vscode.commands.registerCommand("quiddity.restartLanguageServer", restart),
     vscode.commands.registerCommand("quiddity.showLanguageServer", showProgram),
+    vscode.commands.registerCommand(BEGIN_HEADING_FILE, beginHeadingFile),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration("quiddity")) {
         void restart();

@@ -138,10 +138,13 @@ internal sealed partial class Server
                     connection.Respond(id, DocumentSymbols(parameters));
                     return;
                 case "textDocument/definition":
-                    connection.Respond(id, Definition(parameters));
+                    connection.Respond(id, HeadingFileDefinition(parameters) ?? Definition(parameters));
                     return;
                 case "textDocument/hover":
                     connection.Respond(id, Hover(parameters));
+                    return;
+                case "textDocument/documentLink":
+                    connection.Respond(id, DocumentLinks(parameters));
                     return;
                 case "textDocument/completion":
                     connection.Respond(id, Completions(parameters));
@@ -236,6 +239,7 @@ internal sealed partial class Server
             ["definitionProvider"] = true,
             ["hoverProvider"] = true,
             ["completionProvider"] = new JsonObject(),
+            ["documentLinkProvider"] = new JsonObject { ["resolveProvider"] = false },
         },
         ["serverInfo"] = new JsonObject { ["name"] = "quiddity-lsp", ["version"] = Version },
     };

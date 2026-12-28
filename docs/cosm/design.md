@@ -53,6 +53,7 @@ Cosm treats a project as a set of files from the start:
 
 - The Source panel lists `story.ni`, then each file a heading names, in order, with its heading (even if the file doesn't exist yet), then any other `.i7` file in the materials' Source folder.
 - Opening a named file that doesn't exist yet begins it with the heading it has to open with.
+- Ctrl-click (Cmd-click on a Mac) or F12 on the file's name in a heading, `"woods.i7"`, opens that file, or begins it if it doesn't exist yet. The library's `HeadingFiles` finds these headings, for Cosm and for the language server, which gives editors the same as a link and as a definition.
 - The `source:` links of the Results (a problem's line) and of the Index take you to the right file and line.
 - **New...** begins an Inform 7 project or an Inform 6 program in a folder you choose, with a title and an author (the last folder and author are offered again), and opens it. A project is made by the library's `Story.CreateProject`: a title line and a room, so it builds at once, and a new IFID. The manuals' "create a new project" links for examples use the same dialog, with the example's title and source and no author to ask for. Opening or beginning something else saves the editors first. Checked by hand on Windows: a project, both kinds of Inform 6 program (built with the Inform 6 library 6/11), an example's link, and the refusal to make one over another.
 - **Open in Browser**, beside the tabs while the Index is shown, opens a copy of the Index in your web browser (`CompilationContext.WriteBrowserIndex`, the same copy `quiddity-inbuild -browser-index` writes into the project's `.materials/Browser Index`). If the project has no Index yet, it's built first. Checked by hand on Windows: the button shows only on the Index tab, and the copy is written and opened.
@@ -83,7 +84,7 @@ Inform 6's switches and paths come from the program's own `!%` lines and from **
 
 Checked by hand on Windows: a program with an error and warnings in it, marked as it opened and listed in the Results after a build; a program that includes another file, compiled to `.z5` and played.
 
-Still to design: following a `(see "...")` heading from the editor; a project outline spanning every file (the headings tree as the compiler assembles it); renaming a chapter, or splitting one out into a file; checking the IE-0003 rules as you type; and searching across all of a project's files.
+Still to design: a project outline spanning every file (the headings tree as the compiler assembles it); renaming a chapter, or splitting one out into a file; checking the IE-0003 rules as you type; and searching across all of a project's files.
 
 ## Pages
 

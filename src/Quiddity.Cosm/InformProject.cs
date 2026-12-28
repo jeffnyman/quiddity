@@ -1,7 +1,5 @@
 // Quiddity's own: not ported from upstream. See CHANGES-FROM-UPSTREAM.md.
 
-using System.Text.RegularExpressions;
-
 namespace Quiddity.Cosm;
 
 /// <summary>A source file of a project: its main source text, or a file a heading of it names.</summary>
@@ -20,7 +18,7 @@ public sealed record SourceFile(string Path, string Name, string? Heading, bool 
 /// Since upstream's IE-0003, a heading of the source text may say that its text is in a file
 /// of its own, in the materials' Source folder: <c>Chapter 7 - Into the Woods (see "woods.i7")</c>.
 /// </summary>
-public sealed partial class InformProject
+public sealed class InformProject
 {
     public InformProject(string path)
     {
@@ -47,12 +45,10 @@ public sealed partial class InformProject
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { Story };
         if (File.Exists(Story))
         {
-            foreach (var line in File.ReadLines(Story))
+            foreach (var heading in HeadingFiles.In(File.ReadAllText(Story)))
             {
-                var m = SeeHeading().Match(line);
-                if (!m.Success) continue;
-                var file = System.IO.Path.GetFullPath(System.IO.Path.Combine(ExternalSource, m.Groups["file"].Value));
-                if (seen.Add(file)) files.Add(new SourceFile(file, m.Groups["file"].Value, m.Groups["heading"].Value.Trim()));
+                var file = FileOf(heading);
+                if (seen.Add(file.Path)) files.Add(file);
             }
         }
         if (Directory.Exists(ExternalSource))
@@ -75,8 +71,6 @@ public sealed partial class InformProject
         return System.IO.Path.GetFullPath(System.IO.Path.Combine(Path, file));
     }
 
-    /// <summary>A heading line naming the file its text is in, among its bracketed annotations.</summary>
-    [GeneratedRegex("""^\s*(?<heading>(?:volume|book|part|chapter|section)\b[^(\r\n]*)(?:\([^)]*\)\s*)*\(see\s+"(?<file>[^"]+)"\)""",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex SeeHeading();
+    /// <summary>The source file a heading of the main source text names.</summary>
+    public SourceFile FileOf(HeadingFile heading) => new(HeadingFiles.PathOf(Materials, heading.File), heading.File, heading.Heading);
 }
