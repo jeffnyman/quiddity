@@ -77,6 +77,9 @@ public static class Program
                 "check" => Verbs.Check(rest, console, cancellationToken),
                 "test" => Verbs.Test(rest, console, cancellationToken),
                 "play" => Verbs.Play(rest, console, cancellationToken),
+                "extension" => Verbs.Extension(rest, console, cancellationToken),
+                "index" => Verbs.Index(rest, console),
+                "docs" => Verbs.Docs(rest, console),
                 _ => console.Misuse($"There's no verb \"{verb}\". Try \"quiddity help\"."),
             };
         }
@@ -121,6 +124,9 @@ public static class Program
           play      Play a project, program or story file in the terminal
           test      Run a project's tests
           check     Report problems without making a story file
+          extension Install, uninstall, modernize or test an extension
+          index     Write a project's Index for a web browser
+          docs      Open the manuals in a web browser
 
         TARGET is an Inform 7 project (Story.inform, its .materials folder, or a folder
         inside it) or an Inform 6 program (Story.inf). Without one, it's the project the
@@ -198,6 +204,52 @@ public static class Program
               --list     List the tests without running them
 
             """,
+        ["extension"] = """
+            Usage: quiddity extension install EXTENSION [TARGET] [--yes]
+                   quiddity extension uninstall EXTENSION [TARGET] [--yes]
+                   quiddity extension modernize EXTENSION [TARGET] [--yes]
+                   quiddity extension test EXTENSION [CASE] [--bless | --rebless | --curse]
+
+            Changes the extensions installed in a project's .materials folder, as the Inform
+            apps do: says what would be done, asks whether to go ahead, and does it.
+
+              install     Install an extension (an .i7x file, an .i7xd folder, or a zip of one)
+              uninstall   Remove an extension from the project
+              modernize   Convert an .i7x extension to the folder format, .i7xd
+              test        Test an .i7xd extension's examples and test cases, as intest does:
+                          all of them, or one CASE (or "examples" or "cases")
+
+            An installed EXTENSION can be given by its path or by its name, as "Title by
+            Author". Where a case's transcript differs from what's expected of it, the words
+            expected are marked [-like this-], and the words it printed instead {+like this+}.
+
+              --yes       Go ahead without asking
+              --bless     Record each case's transcript as what's expected of it
+              --rebless   Record it again, for cases that already have one
+              --curse     Forget what's expected of each case
+
+            """,
+        ["index"] = """
+            Usage: quiddity index --browser [TARGET] [--no-open]
+
+            Writes a copy of a built project's Index that any web browser can show, into
+            Browser Index in its .materials folder, and opens it. Its pictures, its links to
+            the source and to the manuals, and its paste buttons all work, and its Explore
+            page searches everything the story made and draws its map.
+
+              --browser   Write the Index for a web browser
+              --no-open   Don't open it
+
+            """,
+        ["docs"] = """
+            Usage: quiddity docs [--no-open]
+
+            Opens the manuals, Writing with Inform and The Recipe Book, in a web browser.
+            They're made the first time, which takes a few seconds, and kept.
+
+              --no-open   Don't open them: just say where they are
+
+            """,
         ["check"] = """
             Usage: quiddity check [TARGET] [-- INFORM6 SWITCHES]
 
@@ -234,6 +286,27 @@ internal sealed class CommandConsole(TextWriter output, TextWriter errors, strin
 
     /// <summary>Whether the input is typed at the terminal, rather than piped: keys are then read one at a time.</summary>
     public bool Typing { get; init; }
+
+    /// <summary>Where the sources of the manuals and Inform's images are: Resources beside the program.</summary>
+    public string ResourcesDirectory { get; init; } = Path.Combine(AppContext.BaseDirectory, "Resources");
+
+    /// <summary>Where the manuals for browsers are kept, shared with Cosm and the language server.</summary>
+    public string ManualsFolder { get; init; } = CompilationContext.BrowserManualsFolder;
+
+    /// <summary>Opens a page in the web browser.</summary>
+    public Action<string> Open { get; init; } = OpenInBrowser;
+
+    private static void OpenInBrowser(string page)
+    {
+        try
+        {
+            using var _ = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(page) { UseShellExecute = true });
+        }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            Console.Error.WriteLine($"quiddity: couldn't open a web browser ({e.Message}).");
+        }
+    }
 
     /// <summary>Whether the output goes to a terminal, which can show reverse video.</summary>
     public bool Terminal { get; init; }

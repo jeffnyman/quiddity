@@ -24,7 +24,7 @@ The name has a second life in Clive Barker's fiction, which is where Quiddity's 
 
 ## What's Here
 
-- **The `quiddity` command.** One command for stories in a terminal: `quiddity new`, `build`, `release`, `play`, `test` and `check`, for Inform 7 projects and Inform 6 programs. `quiddity play` plays a story right in the terminal.
+- **The `quiddity` command.** One command for stories in a terminal: `quiddity new`, `build`, `release`, `play`, `test` and `check`, for Inform 7 projects and Inform 6 programs, plus `extension`, `index --browser` and `docs`. `quiddity play` plays a story right in the terminal.
 - **The toolchain.** Each of Inform's command-line tools has a Quiddity counterpart that takes the same options: `quiddity-inbuild`, `quiddity-inter`, `quiddity-inform6` and `quiddity-inblorb`, and `quiddity` itself is the compiler, `inform7`, when it's given upstream's flags. `quiddity-inbuild` runs the whole chain, from source text to a released story, in one process.
 - **Cosm, the IDE.** A desktop IDE for Inform 7 that runs the whole toolchain in its own process. It starts new projects, and it opens, checks, builds and plays Inform 6 programs too. More on it below.
 - **The VS Code extension.** [Quiddity for Visual Studio Code](editors/vscode) gives you Inform 7 and Inform 6 in VS Code: problems as you write, building and releasing, the manuals and the Index, playing and testing, and the Skein.
