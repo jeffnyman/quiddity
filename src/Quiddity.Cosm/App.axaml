@@ -23,6 +23,13 @@
     <Style Selector="GridSplitter">
       <Setter Property="Background" Value="{DynamicResource CosmDividerBrush}" />
     </Style>
+    <!-- At fractional scaling (175%, say), rounding can make a menu's items a few
+         thousandths of a pixel taller than the room for them, and the menu then adds its
+         scroll-down arrow, an empty band below the last item. Cosm's menus are short,
+         so they never need to scroll. -->
+    <Style Selector="MenuFlyoutPresenter, ContextMenu, MenuItem">
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
     <Style Selector="GridSplitter:pointerover">
       <Setter Property="Background" Value="{DynamicResource CosmDividerHoverBrush}" />
     </Style>
