@@ -57,6 +57,9 @@ While an Inform 6 program is open, Cosm's **Documentation** tab lists the Inform
 | `quiddity play` | Plays a project, a program or any story file, right in the terminal |
 | `quiddity test` | Runs a project's tests, the ones its `Test me with ...` sentences make |
 | `quiddity check` | Reports problems without making a story file |
+| `quiddity extension` | Installs, uninstalls, modernizes or tests an extension, as Cosm's Extensions tab does |
+| `quiddity index --browser` | Writes a project's Index for a web browser, and opens it |
+| `quiddity docs` | Opens the manuals in a web browser |
 
 `quiddity help` lists them, and `quiddity help build` (or any other verb) says what a verb's options are.
 
@@ -153,6 +156,18 @@ quiddity play Cave.inf -- -v3
 
 Anything after `--` goes to Inform 6 as its own switches, here to make a version 3 story.
 
+Extensions are installed into a project the way the Inform apps install them. `quiddity` shows what the installer would do, and asks before doing it (`--yes` skips the question):
+
+```sh
+quiddity extension install Locksmith.i7x
+quiddity extension modernize "Locksmith by Emily Short"
+quiddity extension test "Locksmith by Emily Short"
+```
+
+`modernize` converts an `.i7x` extension to the folder format, `.i7xd`, and `test` runs an `.i7xd` extension's examples and test cases as Inform's own test tool does (`--bless` records what they print as what's expected of them). `quiddity extension uninstall` removes one again.
+
+`quiddity index --browser` writes a copy of the project's Index that works in any web browser (see below) and opens it, and `quiddity docs` opens the manuals, Writing with Inform and The Recipe Book, in your browser.
+
 `quiddity` exits with 0 when all went well, 1 when the story has problems or a test differs, 2 when the command itself was wrong, and 3 when something else failed, such as a file that couldn't be read. Its results go to standard output, and its messages and progress to standard error, so scripts can tell them apart.
 
 ### Upstream's Tools
@@ -173,10 +188,10 @@ In PowerShell, set `$QI = "$PWD\src\Quiddity.InbuildTool\bin\Release\net10.0\qui
 The compiler writes a project's Index for the Inform apps, so if you open it in an ordinary web browser, its pictures are missing and its links to the source and the manuals go nowhere. Quiddity can make a copy that works anywhere:
 
 ```sh
-$QI -build -project Hello.inform -browser-index
+quiddity index --browser
 ```
 
-This writes the copy into `Hello.materials/Browser Index`; open its `index.html`. In the copy, a link to the source shows that line of it, a link to the manuals opens them, and a paste button copies its text so you can paste it into your source. The manuals for browsers are made the first time they're needed, and then kept for every project. If you leave out `-build`, `-browser-index` copies the Index from the last build. The copy also has a page of its own, **Explore**, made from the Index as data: one search box over everything the story made (or everything Inform's own extensions make too), each entry linked to its line of the source, and the map, level by level, where choosing a room shows its exits.
+or, with upstream's tools, `$QI -build -project Hello.inform -browser-index`. This writes the copy into `Hello.materials/Browser Index`. `quiddity` opens it for you; with `$QI`, open its `index.html`. In the copy, a link to the source shows that line of it, a link to the manuals opens them, and a paste button copies its text so you can paste it into your source. The manuals for browsers are made the first time they're needed, and then kept for every project. `quiddity index` copies the Index from the last build, as does `-browser-index` without `-build`. The copy also has a page of its own, **Explore**, made from the Index as data: one search box over everything the story made (or everything Inform's own extensions make too), each entry linked to its line of the source, and the map, level by level, where choosing a room shows its exits.
 
 As with upstream's tools, `-internal` names other resources to use, and a directory holding `inform7/Internal` is used if you run from it.
 

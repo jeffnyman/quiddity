@@ -92,14 +92,40 @@ quiddity check [target] [-- <Inform 6 switches>]
 
 Reports problems without making a story file: for a project, a compile without the Inform 6 stage; for an Inform 6 program, `CheckInform6`. This is what an editor gets from the language server, for the command line and for scripts. Exits 1 if there are problems.
 
-## Later, not in the first version
+### `extension`
 
-These would be natural to add, but aren't needed to make `quiddity` useful:
+```
+quiddity extension install EXTENSION [target] [--yes]
+quiddity extension uninstall EXTENSION [target] [--yes]
+quiddity extension modernize EXTENSION [target] [--yes]
+quiddity extension test EXTENSION [CASE] [--bless | --rebless | --curse]
+```
 
-- `quiddity extension install|uninstall|modernise|test`, for what Cosm's Extensions tab does.
-- `quiddity index --browser`, writing the Index for a web browser (now `quiddity-inbuild -browser-index`).
-- `quiddity docs`, opening the manuals in a web browser.
-- `quiddity lsp`, if editors were one day to run the language server through `quiddity`.
+What Cosm's Extensions tab does. `install`, `uninstall` and `modernize` work as the apps do, in two steps (`InstallExtension`, `UninstallExtension`, `ModerniseExtension`): first unconfirmed, printing the installer's report as text, then, if the author answers `y` to the question its button would have asked (`Install Locksmith to 'Vault'? [y/N]`), confirmed, printing what was done. `--yes` goes ahead without asking, printing only what was done; with input piped and no `--yes`, nothing is changed. An installed extension is given by its path or its name, `"Locksmith by Emily Short"` or `"Emily Short/Locksmith"`, found in the project's materials folder (whatever version its file name carries).
+
+`test` runs intest on an `.i7xd` extension's examples and test cases (`TestExtension`), all of them or one, or blesses, reblesses or curses them, and prints intest's report as text: one line per case, and for a transcript that differs, the turn, with the words expected marked `[-like this-]` and those printed instead `{+like this+}`, as wdiff marks them. It exits 1 if any case failed, though intest itself counts a run of failing cases as a success.
+
+The reports are the HTML pages the apps show, turned into text: links to files show their paths, and paste buttons, which only an app can answer, are left out.
+
+### `index`
+
+```
+quiddity index --browser [target] [--no-open]
+```
+
+Writes the copy of a built project's Index for a web browser into `Browser Index` in its materials folder (`WriteBrowserIndex`), as `quiddity-inbuild -browser-index` does, and opens it in the browser. `--browser` is required, leaving room for other forms of the Index.
+
+### `docs`
+
+```
+quiddity docs [--no-open]
+```
+
+Opens the manuals in a web browser: the manuals for browsers, the copy the browser Index links to (`MakeBrowserManuals`), made the first time and kept in the user's local application data. The manuals' sources come from `Resources` beside `quiddity`, as the language server's do.
+
+## Later
+
+- `quiddity lsp`, if editors were one day to run the language server through `quiddity`. For now `quiddity-lsp` ships beside it, and editors find it there.
 
 ## What changes
 
