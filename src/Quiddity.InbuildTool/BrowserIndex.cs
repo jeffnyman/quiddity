@@ -89,7 +89,14 @@ public static partial class BrowserIndex
     /// Writes the copy as <see cref="Write(string, string, Action{string}?)"/> does, with the
     /// sources of the manuals and Inform's images in <paramref name="resources"/>.
     /// </summary>
-    public static string Write(string project, string materials, string resources, Action<string>? makeManuals)
+    public static string Write(string project, string materials, string resources, Action<string>? makeManuals) =>
+        Write(project, materials, resources, makeManuals, ManualsFolder);
+
+    /// <summary>
+    /// Writes the copy as <see cref="Write(string, string, string, Action{string}?)"/> does, with
+    /// the manuals for browsers kept in <paramref name="manualsFolder"/>.
+    /// </summary>
+    public static string Write(string project, string materials, string resources, Action<string>? makeManuals, string manualsFolder)
     {
         var index = Path.Combine(project, "Index");
         if (!File.Exists(Path.Combine(index, "Welcome.html")))
@@ -99,7 +106,7 @@ public static partial class BrowserIndex
         if (Directory.Exists(fresh)) Directory.Delete(fresh, true);
         Directory.CreateDirectory(fresh);
 
-        var manuals = makeManuals is null ? null : Manuals(resources, makeManuals);
+        var manuals = makeManuals is null ? null : Manuals(resources, makeManuals, manualsFolder);
         var writer = new Writer(fresh, resources, Path.Combine(project, "Source"), manuals,
             Path.Combine(materials, "Extensions", "Reserved", "Documentation"));
         // The Index as data, explored on a page of its own, if the compiler wrote it
@@ -117,20 +124,24 @@ public static partial class BrowserIndex
     }
 
     /// <summary>
-    /// The manuals for browsers, made now if they have not been for this version and these
-    /// sources; null if their sources are not beside the program.
+    /// The folder of the manuals for browsers, <paramref name="folder"/>, made now if they have
+    /// not been for this version and these sources; null if their sources are not in
+    /// <paramref name="resources"/>. Their front page is <c>index.html</c>.
     /// </summary>
-    private static string? Manuals(string resources, Action<string> makeManuals)
+    /// <param name="resources">The folder holding the manuals' sources (<c>Documentation</c>) and Inform's images.</param>
+    /// <param name="makeManuals">Makes the manuals' pages, as the apps have them, into a folder which exists.</param>
+    /// <param name="folder">Where the manuals for browsers are kept.</param>
+    public static string? Manuals(string resources, Action<string> makeManuals, string folder)
     {
         var set = Path.Combine(resources, "Documentation");
         var manual = Path.Combine(set, "Writing with Inform.md");
         if (!File.Exists(manual)) return null;
         var stamp = (typeof(BrowserIndex).Assembly.GetName().Version?.ToString() ?? "") + " " +
                     File.GetLastWriteTimeUtc(manual).Ticks.ToString(CultureInfo.InvariantCulture);
-        var stampFile = Path.Combine(ManualsFolder, "quiddity-browser-manuals.txt");
-        if (File.Exists(stampFile) && File.ReadAllText(stampFile) == stamp) return ManualsFolder;
+        var stampFile = Path.Combine(folder, "quiddity-browser-manuals.txt");
+        if (File.Exists(stampFile) && File.ReadAllText(stampFile) == stamp) return folder;
 
-        var fresh = ManualsFolder + ".new";
+        var fresh = folder + ".new";
         if (Directory.Exists(fresh)) Directory.Delete(fresh, true);
         Directory.CreateDirectory(fresh);
         makeManuals(fresh);
@@ -141,9 +152,9 @@ public static partial class BrowserIndex
             writer.ManualPage(page);
         writer.Finish();
         File.WriteAllText(Path.Combine(fresh, Path.GetFileName(stampFile)), stamp);
-        if (Directory.Exists(ManualsFolder)) Directory.Delete(ManualsFolder, true);
-        Directory.Move(fresh, ManualsFolder);
-        return ManualsFolder;
+        if (Directory.Exists(folder)) Directory.Delete(folder, true);
+        Directory.Move(fresh, folder);
+        return folder;
     }
 
     private static string Redirect(string to) =>

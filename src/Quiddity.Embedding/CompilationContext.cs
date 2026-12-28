@@ -349,10 +349,23 @@ public sealed partial class CompilationContext
     /// snapshot's <c>upstream/resources</c>.
     /// </param>
     /// <exception cref="InvalidOperationException">The project has no Index yet, or the manuals could not be made.</exception>
-    public string WriteBrowserIndex(string project, string resources)
+    public string WriteBrowserIndex(string project, string resources) =>
+        WriteBrowserIndex(project, resources, InbuildTool.BrowserIndex.ManualsFolder);
+
+    /// <summary>
+    /// Writes a copy of a built project's Index for a web browser, as
+    /// <see cref="WriteBrowserIndex(string, string)"/> does, with the manuals for browsers kept
+    /// in <paramref name="manualsFolder"/> rather than the user's local application data.
+    /// </summary>
+    /// <param name="project">The project: its <c>.inform</c> folder, which a build has given an Index.</param>
+    /// <param name="resources">The folder holding the sources of the manuals and Inform's images.</param>
+    /// <param name="manualsFolder">Where the manuals for browsers are kept.</param>
+    /// <exception cref="InvalidOperationException">The project has no Index yet, or the manuals could not be made.</exception>
+    public string WriteBrowserIndex(string project, string resources, string manualsFolder)
     {
         ArgumentException.ThrowIfNullOrEmpty(project);
         ArgumentException.ThrowIfNullOrEmpty(resources);
+        ArgumentException.ThrowIfNullOrEmpty(manualsFolder);
         var bundle = Path.GetFullPath(project).TrimEnd('/', '\\');
         // The materials folder is beside the project, named as it is but ending .materials
         var leaf = Path.GetFileName(bundle);
@@ -363,7 +376,39 @@ public sealed partial class CompilationContext
         {
             var made = MakeDocumentation(set, destination);
             if (!made.Succeeded) throw new InvalidOperationException("the manuals could not be made: " + made.Output);
-        });
+        }, manualsFolder);
+    }
+
+    /// <summary>
+    /// Where the manuals for browsers are kept unless another folder is given: in the user's
+    /// local application data, <c>Quiddity/Browser Manuals</c>.
+    /// </summary>
+    public static string BrowserManualsFolder => InbuildTool.BrowserIndex.ManualsFolder;
+
+    /// <summary>
+    /// Makes the manuals, Writing with Inform and The Recipe Book, as pages any web browser
+    /// can show, with their images, as the browser Index links to them; and returns the path
+    /// of their front page, <c>index.html</c>. They are made the first time they are needed
+    /// and kept, in the user's local application data (<c>Quiddity/Browser Manuals</c>)
+    /// unless another folder is given, and made again only for a new version of Quiddity.
+    /// </summary>
+    /// <param name="resources">
+    /// The folder holding the sources of the manuals (<c>Documentation</c>) and Inform's
+    /// images (<c>Imagery</c>), such as the snapshot's <c>upstream/resources</c>.
+    /// </param>
+    /// <param name="manualsFolder">Where they are kept, if not in the user's local application data.</param>
+    /// <exception cref="InvalidOperationException">The manuals' sources are not in <paramref name="resources"/>, or they could not be made.</exception>
+    public string MakeBrowserManuals(string resources, string? manualsFolder = null)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(resources);
+        var set = Path.Combine(resources, "Documentation");
+        var folder = InbuildTool.BrowserIndex.Manuals(Path.GetFullPath(resources), destination =>
+        {
+            var made = MakeDocumentation(set, destination);
+            if (!made.Succeeded) throw new InvalidOperationException("the manuals could not be made: " + made.Output);
+        }, manualsFolder ?? InbuildTool.BrowserIndex.ManualsFolder)
+            ?? throw new InvalidOperationException($"the manuals' sources are not in {resources}");
+        return Path.Combine(folder, "index.html");
     }
 
     /// <summary>The arguments every run is given: where the resources are.</summary>
