@@ -10,6 +10,11 @@ import {
   newStorySource,
   projectFolderName,
 } from "../compile/project";
+import {
+  materialsDir,
+  workspaceFile,
+  workspaceText,
+} from "../compile/openproject";
 import { preparePage } from "../common/pages";
 import { documentationPage, sections } from "../docs/viewer";
 import {
@@ -22,6 +27,46 @@ import { expectedFile, judge } from "../testing/controller";
 import { findTests } from "../testing/tests";
 
 describe("Projects", () => {
+  it("opens a project with its materials folder beside it", () => {
+    const dir = path.join(os.tmpdir(), "Graven Light.inform");
+    assert.strictEqual(
+      materialsDir(dir),
+      path.join(os.tmpdir(), "Graven Light.materials"),
+    );
+    const fresh = JSON.parse(workspaceText(dir));
+    assert.deepStrictEqual(fresh.folders, [
+      { path: dir },
+      { path: materialsDir(dir) },
+    ]);
+    const kept = JSON.parse(
+      workspaceText(
+        dir,
+        JSON.stringify({ folders: [], settings: { "editor.tabSize": 4 } }),
+      ),
+    );
+    assert.deepStrictEqual(kept.settings, { "editor.tabSize": 4 });
+    assert.strictEqual(kept.folders.length, 2);
+    assert.strictEqual(
+      JSON.parse(workspaceText(dir, "{ not json")).folders.length,
+      2,
+    );
+  });
+
+  it("keeps a project's workspace file apart from others of the same name", () => {
+    const storage = path.join(os.tmpdir(), "storage");
+    const one = workspaceFile(
+      storage,
+      path.join(os.tmpdir(), "a", "Lab.inform"),
+    );
+    const two = workspaceFile(
+      storage,
+      path.join(os.tmpdir(), "b", "Lab.inform"),
+    );
+    assert.strictEqual(path.basename(one), "Lab.code-workspace");
+    assert.notStrictEqual(one, two);
+    assert.ok(one.startsWith(path.join(storage, "workspaces")));
+  });
+
   it("names a project's folder from its title", () => {
     assert.strictEqual(
       projectFolderName("The Lab: A Story?"),

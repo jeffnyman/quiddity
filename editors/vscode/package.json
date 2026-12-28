@@ -36,7 +36,8 @@
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
-    "workspaceContains:**/*.inform/Source/story.ni"
+    "workspaceContains:**/*.inform/Source/story.ni",
+    "workspaceContains:Source/story.ni"
   ],
   "contributes": {
     "configurationDefaults": {
@@ -248,6 +249,11 @@
         "category": "Quiddity"
       },
       {
+        "command": "quiddity.openProject",
+        "title": "Open Project...",
+        "category": "Quiddity"
+      },
+      {
         "command": "quiddity.build",
         "title": "Build Project",
         "category": "Quiddity",
@@ -433,6 +439,11 @@
           "scope": "machine-overridable",
           "markdownDescription": "The Quiddity language server, `quiddity-lsp`, or the folder it is in (an unpacked Quiddity release). When empty, it is looked for in a build of the Quiddity repository that the workspace is in, and then on the PATH."
         },
+        "quiddity.offerMaterialsFolder": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Whether to offer, when a window holds only a project's `.inform` folder, to reopen it with its `.materials` folder beside it, as **Quiddity: Open Project...** opens it."
+        },
         "quiddity.languageServer.enabled": {
           "type": "boolean",
           "default": true,
@@ -563,6 +574,11 @@
         }
       ],
       "explorer/context": [
+        {
+          "command": "quiddity.openProject",
+          "when": "explorerResourceIsFolder && resourceExtname == .inform && workbenchState != workspace",
+          "group": "1_inform@0"
+        },
         {
           "command": "quiddity.build",
           "when": "resourceLangId == inform7 || resourceExtname == .inform",
