@@ -77,6 +77,7 @@ public static class Program
                 "check" => Verbs.Check(rest, console, cancellationToken),
                 "test" => Verbs.Test(rest, console, cancellationToken),
                 "play" => Verbs.Play(rest, console, cancellationToken),
+                "extension" => Verbs.Extension(rest, console, cancellationToken),
                 _ => console.Misuse($"There's no verb \"{verb}\". Try \"quiddity help\"."),
             };
         }
@@ -121,6 +122,7 @@ public static class Program
           play      Play a project, program or story file in the terminal
           test      Run a project's tests
           check     Report problems without making a story file
+          extension Install, uninstall, modernize or test an extension
 
         TARGET is an Inform 7 project (Story.inform, its .materials folder, or a folder
         inside it) or an Inform 6 program (Story.inf). Without one, it's the project the
@@ -196,6 +198,31 @@ public static class Program
               NAME ...   Run only these tests
               --accept   Make each test's latest output what's expected of it
               --list     List the tests without running them
+
+            """,
+        ["extension"] = """
+            Usage: quiddity extension install EXTENSION [TARGET] [--yes]
+                   quiddity extension uninstall EXTENSION [TARGET] [--yes]
+                   quiddity extension modernize EXTENSION [TARGET] [--yes]
+                   quiddity extension test EXTENSION [CASE] [--bless | --rebless | --curse]
+
+            Changes the extensions installed in a project's .materials folder, as the Inform
+            apps do: says what would be done, asks whether to go ahead, and does it.
+
+              install     Install an extension (an .i7x file, an .i7xd folder, or a zip of one)
+              uninstall   Remove an extension from the project
+              modernize   Convert an .i7x extension to the folder format, .i7xd
+              test        Test an .i7xd extension's examples and test cases, as intest does:
+                          all of them, or one CASE (or "examples" or "cases")
+
+            An installed EXTENSION can be given by its path or by its name, as "Title by
+            Author". Where a case's transcript differs from what's expected of it, the words
+            expected are marked [-like this-], and the words it printed instead {+like this+}.
+
+              --yes       Go ahead without asking
+              --bless     Record each case's transcript as what's expected of it
+              --rebless   Record it again, for cases that already have one
+              --curse     Forget what's expected of each case
 
             """,
         ["check"] = """

@@ -21,7 +21,10 @@ public sealed class CommandTests
     /// <summary>What a run of the command printed, and its exit code.</summary>
     private sealed record Ran(int Code, string Output, string Errors);
 
-    private static Ran Run(string folder, string input, params string[] args)
+    private static Ran Run(string folder, string input, params string[] args) => Run(folder, input, null, args);
+
+    /// <summary>Runs the command, keeping the manuals for browsers in the folder, and noting the pages it opens.</summary>
+    private static Ran Run(string folder, string input, List<string>? opened, params string[] args)
     {
         var (output, errors) = (new StringWriter(), new StringWriter());
         var console = new CommandConsole(output, errors, folder, new CompilationOptions
@@ -109,6 +112,60 @@ public sealed class CommandTests
             Assert.Equal((0, "Built Bell Tower.inform/Build/output.z8\n"), (z.Code, z.Output));
             var playedZ = Run(folder, "up\n", "play", "Bell Tower.inform/Build/output.z8", "--seed", "1");
             Assert.Contains("A great bronze bell hangs here.", playedZ.Output);
+        });
+    }
+
+    [Fact]
+    public void InstallsModernizesTestsAndUninstallsAnExtension()
+    {
+        InFolder(folder =>
+        {
+            Run(folder, "", "new", "Vault");
+            var locksmith = Path.Combine(folder, "Locksmith.i7x");
+            File.Copy(Path.Combine(Staging.RepositoryRoot, "tests", "GoldenMaster", "inform7", "Extensions", "Emily Short", "Locksmith.i7x"), locksmith);
+            var installed = Path.Combine(folder, "Vault.materials", "Extensions", "Emily Short");
+
+            // Asked, and told no, or not answered, nothing is changed
+            var declined = Run(folder, "n\n", "extension", "install", "Locksmith.i7x");
+            Assert.Equal(0, declined.Code);
+            Assert.Contains("This looks like a valid extension", declined.Output, StringComparison.Ordinal);
+            Assert.Contains("Install Locksmith to 'Vault'? [y/N] Nothing was changed.", declined.Output, StringComparison.Ordinal);
+            Assert.DoesNotContain("click the button", declined.Output, StringComparison.Ordinal);
+            Assert.Contains("Nothing was changed: give --yes", Run(folder, "", "extension", "install", "Locksmith.i7x").Output, StringComparison.Ordinal);
+            Assert.False(Directory.Exists(installed));
+
+            var done = Run(folder, "", "extension", "install", "Locksmith.i7x", "Vault.inform", "--yes");
+            Assert.Equal(0, done.Code);
+            Assert.Contains("the file Vault.materials/Extensions/Emily Short/Locksmith-v14.i7x", done.Output, StringComparison.Ordinal);
+            Assert.DoesNotContain("'Include'", done.Output, StringComparison.Ordinal);
+            Assert.True(File.Exists(Path.Combine(installed, "Locksmith-v14.i7x")));
+
+            // Named rather than given by path, and confirmed when asked
+            var modernized = Run(folder, "y\n", "extension", "modernize", "Locksmith by Emily Short");
+            Assert.Equal(0, modernized.Code);
+            Assert.Contains("migrated to directory 'Locksmith-v14.i7xd'", modernized.Output, StringComparison.Ordinal);
+            Assert.True(Directory.Exists(Path.Combine(installed, "Locksmith-v14.i7xd")));
+
+            var untested = Run(folder, "", "extension", "test", "Emily Short/Locksmith", "Latches");
+            Assert.Equal(1, untested.Code);
+            Assert.Contains("❌  Latches  translated successfully but no blessed output exists", untested.Output, StringComparison.Ordinal);
+            Assert.Equal(0, Run(folder, "", "extension", "test", "Locksmith by Emily Short", "Latches", "--bless").Code);
+            var passed = Run(folder, "", "extension", "test", "Locksmith by Emily Short", "Latches");
+            Assert.Equal(0, passed.Code);
+            Assert.Contains("✅  Latches  passed", passed.Output, StringComparison.Ordinal);
+            var blessed = Path.Combine(installed, "Locksmith-v14.i7xd", "Documentation", "Examples", "Latches--I.txt");
+            var transcript = File.ReadAllText(blessed);
+            File.WriteAllText(blessed, transcript.Replace("bathroom door", "bathroom gate", StringComparison.Ordinal));
+            var differs = Run(folder, "", "extension", "test", "Locksmith by Emily Short", "Latches");
+            Assert.Equal(1, differs.Code);
+            Assert.Contains("bathroom [-gate-]{+door+}", differs.Output, StringComparison.Ordinal);
+
+            Assert.Equal(0, Run(folder, "", "extension", "uninstall", "Locksmith by Emily Short", "--yes").Code);
+            Assert.False(Directory.Exists(Path.Combine(installed, "Locksmith-v14.i7xd")));
+
+            Assert.Equal(2, Run(folder, "", "extension", "polish", "Locksmith.i7x").Code);
+            Assert.Equal(2, Run(folder, "", "extension", "uninstall", "Nonesuch by Nobody").Code);
+            Assert.Equal(2, Run(folder, "", "extension", "test", "Locksmith by Emily Short", "--bless", "--curse").Code);
         });
     }
 
