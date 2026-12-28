@@ -8,6 +8,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform;
@@ -275,6 +276,7 @@ public sealed partial class MainWindow : Window
             }
         };
         SizeChanged += (_, _) => KeepPlace();
+        AddHandler(KeyDownEvent, SwitchFiles, RoutingStrategies.Tunnel);
         Closing += async (_, e) =>
         {
             if (!closeUnsaved && open.Any(o => o.Dirty))
@@ -1343,6 +1345,36 @@ public sealed partial class MainWindow : Window
         if (Directory.Exists(destination)) Directory.Delete(destination, true);
         Directory.Move(fresh, destination);
         return destination;
+    }
+
+    /// <summary>
+    /// Moves between the open files as other editors and browsers do: Ctrl (Cmd on a Mac) with
+    /// 1 to 8 for that file, 9 for the last; Ctrl+Tab and Ctrl+Shift+Tab, or Ctrl (Cmd) with
+    /// Page Down and Page Up, for the next and the one before. Seen before the editor sees
+    /// them, as it would take Tab for itself.
+    /// </summary>
+    private void SwitchFiles(object? sender, KeyEventArgs e)
+    {
+        var count = editors.Items.Count;
+        if (count == 0) return;
+        var command = e.KeyModifiers.HasFlag(OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control);
+        var others = e.KeyModifiers & ~(KeyModifiers.Control | KeyModifiers.Meta | KeyModifiers.Shift);
+        if (!command && !e.KeyModifiers.HasFlag(KeyModifiers.Control)) return;
+        if (others != KeyModifiers.None) return;
+        var shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
+        int? to = null;
+        if (command && !shift && e.Key is >= Key.D1 and <= Key.D9)
+            to = e.Key == Key.D9 ? count - 1 : Math.Min(e.Key - Key.D1, count - 1);
+        else if (command && !shift && e.Key is >= Key.NumPad1 and <= Key.NumPad9)
+            to = e.Key == Key.NumPad9 ? count - 1 : Math.Min(e.Key - Key.NumPad1, count - 1);
+        else if (e.KeyModifiers.HasFlag(KeyModifiers.Control) && e.Key == Key.Tab)
+            to = editors.SelectedIndex + (shift ? -1 : 1);
+        else if (command && !shift && e.Key is Key.PageDown or Key.PageUp)
+            to = editors.SelectedIndex + (e.Key == Key.PageUp ? -1 : 1);
+        if (to is not { } index) return;
+        editors.SelectedIndex = (index % count + count) % count;
+        if (editors.SelectedItem is TabItem { Content: TextEditor editor }) editor.TextArea.Focus();
+        e.Handled = true;
     }
 
     protected override async void OnKeyDown(KeyEventArgs e)
