@@ -63,7 +63,8 @@ public sealed partial class MainWindow
         {
             if (!IsCommand(e.KeyModifiers) || !e.GetCurrentPoint(editor).Properties.IsLeftButtonPressed) return;
             if (editor.GetPositionFromPoint(e.GetPosition(editor)) is not { } position) return;
-            if (GoToDefinition(editor, position.Line, position.Column - 1)) e.Handled = true;
+            if (FollowHeading(editor, position.Line, position.Column - 1) || GoToDefinition(editor, position.Line, position.Column - 1))
+                e.Handled = true;
         }, RoutingStrategies.Tunnel);
         editor.TextArea.AddHandler(KeyDownEvent, (_, e) =>
         {
@@ -71,7 +72,8 @@ public sealed partial class MainWindow
             {
                 e.Handled = true;
                 var caret = editor.TextArea.Caret;
-                if (!GoToDefinition(editor, caret.Line, caret.Column - 1) && (definitions is not null || inform6Definitions is not null))
+                if (!FollowHeading(editor, caret.Line, caret.Column - 1) && !GoToDefinition(editor, caret.Line, caret.Column - 1)
+                    && (definitions is not null || inform6Definitions is not null))
                     stage.Text = "Nothing defined is named there.";
             }
             else if (e.Key == Key.Space && e.KeyModifiers == KeyModifiers.Control)
@@ -123,6 +125,23 @@ public sealed partial class MainWindow
         }
         ToolTip.SetTip(editor, tip);
         ToolTip.SetIsOpen(editor, true);
+        return true;
+    }
+
+    /// <summary>
+    /// Opens the file a heading of the story's source names, if a character of a line is in its
+    /// name (<c>(see "woods.i7")</c>): begun with the heading if it does not yet exist. False if
+    /// no such name is there.
+    /// </summary>
+    private bool FollowHeading(TextEditor editor, int line, int character)
+    {
+        if (project is null || program is not null || editor != open.Find(o => string.Equals(o.File.Path, project.Story, StringComparison.OrdinalIgnoreCase))?.Editor) return false;
+        var heading = HeadingFiles.In(editor.Text).FirstOrDefault(h => h.Line == line - 1 && character >= h.Start && character <= h.Start + h.Length);
+        if (heading is null) return false;
+        ToolTip.SetIsOpen(editor, false);
+        var file = project.FileOf(heading);
+        FocusSoon(Open(file));
+        if (!file.Exists) stage.Text = $"{heading.File} doesn't exist yet: it begins with its heading, and is made when you save.";
         return true;
     }
 
