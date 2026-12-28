@@ -72,6 +72,8 @@ Once a story has compiled, the language server knows from its Index what's defin
 - **Hover** over a name to see what it is and where it was made: "red beaker: a beaker, in Lab. Made in story.ni, line 5."
 - **Completion** (Ctrl+Space) offers the names that begin with what you've typed, completing all the words: `the red b` offers `red beaker`. Phrases, Inform's own and yours, come as snippets with their values ready to fill in.
 
+A heading can keep its text in a file of its own, `Chapter 7 - Into the Woods (see "woods.i7")`, in the `Source` folder of the project's `.materials`. The file's name in the heading is a link: Ctrl/Cmd-click it (or press F12 on it) to open the file. If it doesn't exist yet, it's begun with the heading it has to open with, and made when you save it. Problems in it are shown in it, and saving it compiles the project.
+
 These come from the last compilation that succeeded, so they keep working while you're in the middle of an edit that doesn't compile yet. One honest limit: they find definitions, not references. The words are matched with the names, so nothing knows that a particular "it" means the beaker. And things made by Inform's own extensions get a description on hover, but have nowhere to go.
 
 Inform 6 programs get the same three, from what Inform 6 itself found when it last compiled the program: routines, globals, arrays, constants, attributes, properties, objects, classes and actions, in the program or in the files it includes (your library too, if `quiddity.inform6.arguments` says where it is).
