@@ -586,6 +586,42 @@ public sealed class LanguageServerTests : IDisposable
     }
 
     [Fact]
+    public void LinksHeadingsToTheFilesTheyName()
+    {
+        var project = MakeProject("\"Lab\" by \"Tester\"\n\nChapter 1 - Rooms (see \"rooms.i7\")\n\n" +
+            "Chapter 2 - Woods (not for release) (see \"woods/deep.i7\")\n");
+        var materials = Path.Combine(directory, "Lab.materials", "Source");
+        Directory.CreateDirectory(materials);
+        File.WriteAllText(Path.Combine(materials, "rooms.i7"), "Chapter 1 - Rooms\n\nThe Lab is a room.\n");
+        var story = Path.Combine(project, "Source", "story.ni");
+        var uri = new Uri(story).AbsoluteUri;
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+            client.Open(uri, File.ReadAllText(story));
+            var links = client.Request("textDocument/documentLink", Document(uri))!.AsArray();
+            Assert.Equal(2, links.Count);
+            Assert.Equal(Range(2, 24, 2, 32), links[0]!["range"]!.ToJsonString());
+            Assert.Equal(new Uri(Path.Combine(materials, "rooms.i7")).AbsoluteUri, (string?)links[0]!["target"]);
+            Assert.True((bool)links[0]!["data"]!["exists"]!);
+            Assert.Equal(Range(4, 42, 4, 55), links[1]!["range"]!.ToJsonString());
+            Assert.Equal(new Uri(Path.Combine(materials, "woods", "deep.i7")).AbsoluteUri, (string?)links[1]!["target"]);
+            Assert.False((bool)links[1]!["data"]!["exists"]!);
+            Assert.Equal("Chapter 2 - Woods\n\n", (string?)links[1]!["data"]!["beginning"]);
+
+            // The same, as a definition
+            JsonObject At(int line, int character) => new()
+            {
+                ["textDocument"] = new JsonObject { ["uri"] = uri },
+                ["position"] = new JsonObject { ["line"] = line, ["character"] = character },
+            };
+            var location = Assert.Single(client.Request("textDocument/definition", At(2, 27))!.AsArray())!;
+            Assert.Equal(new Uri(Path.Combine(materials, "rooms.i7")).AbsoluteUri, (string?)location["uri"]);
+            client.ShutDown();
+        });
+    }
+
+    [Fact]
     public void OutlinesTheHeadings()
     {
         const string source = "\"Lab\" by \"Tester\"\n\nVolume 1 - The World\n\nBook 1 - Places\n\n" +
