@@ -34,7 +34,7 @@ Highlighting, outlines, folding and snippets work as soon as you install the ext
 1. From the [latest Quiddity release](https://github.com/jeffnyman/quiddity/releases/latest), download the archive for your system: `quiddity-<version>-win-x64.zip`, `-linux-x64.tar.gz`, `-linux-arm64.tar.gz` or `-osx-arm64.tar.gz`.
 2. Unpack it anywhere. The programs are signed (and notarized for macOS); for one released before 0.11.0, see [Signed Downloads](https://github.com/jeffnyman/quiddity/blob/HEAD/USING.md#signed-downloads).
 3. Set `quiddity.path` to that folder (or put the folder on your PATH), and run **Quiddity: Restart the Language Server**.
-4. Open a folder holding an Inform project (an `.inform` folder), or create one with **Quiddity: New Project...**.
+4. Open an Inform project with **Quiddity: Open Project...**, or a folder holding one, or create one with **Quiddity: New Project...**.
 
 On a Mac or on Linux, you can skip steps 1 to 3 with [Homebrew](https://brew.sh): `brew install jeffnyman/tap/quiddity` builds the language server on your machine and puts it on your PATH, where the extension will find it.
 
@@ -85,6 +85,8 @@ While a program has an error, these use the names Inform 6 had read by then, whi
 ## Projects, Building and Releasing
 
 **Quiddity: New Project...** asks for a title, an author and a folder, and creates `Title.inform` there, with a `Source/story.ni` that compiles right away.
+
+**Quiddity: Open Project...** opens a project's `.inform` folder with its `.materials` folder beside it in the Explorer, the way the Inform apps treat the two (making the materials folder if there isn't one yet). It's a workspace of two folders, kept in the extension's own storage, so nothing is written beside your project, and it's in **File > Open Recent** afterwards. If you open just the `.inform` folder, the extension offers to reopen it this way; the `quiddity.offerMaterialsFolder` setting turns that off.
 
 The run button in the title bar of an Inform 7 file builds its project, as the Inform apps' Go button does, into the project's `Build` folder (`output.ulx`, or `output.z8` for the Z-machine), writing its Index too. Next to it, **Release Project** releases the story: bound into a Blorb and copied into the project's `.materials/Release` folder, as the apps' Release does. Both are also in the Explorer's menu for an `.inform` folder. Problems go to the Problems panel, and what the tools printed goes to the "Quiddity Build" output. You can cancel a build while it runs.
 

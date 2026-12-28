@@ -5,6 +5,7 @@ import { reloadExtensions } from "../extensions/viewer";
 import { reloadIndex } from "../index/viewer";
 import { readyServer } from "../server/client";
 import { newProject } from "./newproject";
+import { offerMaterials, openProject } from "./openproject";
 import { Project, findProjectDir, listProjects, loadProject } from "./project";
 
 /** What the language server's quiddity/build answers. */
@@ -187,6 +188,9 @@ export function registerCompileCommands(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand("quiddity.newProject", (given?: unknown) =>
       newProject(context, given),
     ),
+    vscode.commands.registerCommand("quiddity.openProject", (given?: unknown) =>
+      openProject(context, given),
+    ),
     vscode.commands.registerCommand("quiddity.build", (given?: vscode.Uri) =>
       build(false, given),
     ),
@@ -194,4 +198,5 @@ export function registerCompileCommands(context: vscode.ExtensionContext) {
       build(true, given),
     ),
   );
+  void offerMaterials(context);
 }
