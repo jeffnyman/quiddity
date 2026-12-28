@@ -8,6 +8,7 @@
     <IsPackable>false</IsPackable>
     <RootNamespace>Quiddity.Command</RootNamespace>
     <QuiddityInstallsResources>true</QuiddityInstallsResources>
+    <QuiddityInstallsDocumentation>true</QuiddityInstallsDocumentation>
     <Description>The quiddity command: making, building, releasing, playing, testing and checking Inform stories, a verb for each; and, given upstream's flags, the compiler, as inform7.</Description>
   </PropertyGroup>
 

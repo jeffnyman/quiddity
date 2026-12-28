@@ -34,6 +34,9 @@ public sealed class CommandTests
         })
         {
             Input = new StringReader(input),
+            ResourcesDirectory = Path.Combine(Staging.RepositoryRoot, "upstream", "resources"),
+            ManualsFolder = Path.Combine(folder, "Browser Manuals"),
+            Open = page => opened?.Add(page),
         };
         Staging.TestKitsLock.EnterReadLock();
         try
@@ -166,6 +169,38 @@ public sealed class CommandTests
             Assert.Equal(2, Run(folder, "", "extension", "polish", "Locksmith.i7x").Code);
             Assert.Equal(2, Run(folder, "", "extension", "uninstall", "Nonesuch by Nobody").Code);
             Assert.Equal(2, Run(folder, "", "extension", "test", "Locksmith by Emily Short", "--bless", "--curse").Code);
+        });
+    }
+
+    [Fact]
+    public void WritesTheIndexForABrowserAndOpensTheManuals()
+    {
+        InFolder(folder =>
+        {
+            Run(folder, "", "new", "Lantern");
+            var opened = new List<string>();
+            var unbuilt = Run(folder, "", opened, "index", "--browser");
+            Assert.Equal(3, unbuilt.Code);
+            Assert.Contains("build it first", unbuilt.Errors, StringComparison.Ordinal);
+            Assert.Equal(2, Run(folder, "", "index").Code);
+
+            Assert.Equal(0, Run(folder, "", "build").Code);
+            var index = Run(folder, "", opened, "index", "--browser");
+            Assert.Equal(0, index.Code);
+            Assert.Equal("Wrote Lantern.materials/Browser Index/index.html\n", index.Output);
+            var page = Path.Combine(folder, "Lantern.materials", "Browser Index", "index.html");
+            Assert.Equal([page], opened);
+            var kinds = File.ReadAllText(Path.Combine(folder, "Lantern.materials", "Browser Index", "Kinds.html"));
+            Assert.Contains(new Uri(Path.Combine(folder, "Browser Manuals")).AbsoluteUri + "/", kinds, StringComparison.Ordinal);
+            Assert.Equal(0, Run(folder, "", opened, "index", "--browser", "--no-open").Code);
+            Assert.Single(opened);
+
+            var docs = Run(folder, "", opened, "docs");
+            Assert.Equal(0, docs.Code);
+            var manuals = Path.Combine(folder, "Browser Manuals", "index.html");
+            Assert.True(File.Exists(manuals));
+            Assert.Equal(manuals, opened[^1]);
+            Assert.Equal(2, Run(folder, "", "docs", "Lantern.inform").Code);
         });
     }
 

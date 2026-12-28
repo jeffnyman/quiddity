@@ -163,6 +163,57 @@ internal static partial class Verbs
     [GeneratedRegex(@"<p>[^<]*click the button below.*?</p>", RegexOptions.Singleline | RegexOptions.IgnoreCase)]
     private static partial Regex ClickBelow();
 
+    // index
+
+    public static int Index(IReadOnlyList<string> args, CommandConsole console)
+    {
+        var a = Arguments.Parse(args, ["browser", "no-open"], []);
+        NoPassedOn(a);
+        if (!a.Has("browser")) throw new UsageException("Say which Index to make: --browser makes one for a web browser.");
+        var target = Target.Resolve(a.OneTarget(), console.WorkingDirectory, TargetKind.Project);
+        if (!File.Exists(Path.Combine(target.Path, "Index", "Welcome.html")))
+            return console.Fail("The project has no Index yet: build it first, with \"quiddity build\".");
+        console.Progress("Writing the Index for a browser");
+        string page;
+        try
+        {
+            page = new CompilationContext(console.BaseOptions).WriteBrowserIndex(target.Path, console.ResourcesDirectory, console.ManualsFolder);
+        }
+        catch (InvalidOperationException e)
+        {
+            console.EndProgress();
+            return console.Fail(e.Message);
+        }
+        console.EndProgress();
+        console.Output.WriteLine($"Wrote {Shown(console, page)}");
+        if (!a.Has("no-open")) console.Open(page);
+        return Program.Succeeded;
+    }
+
+    // docs
+
+    public static int Docs(IReadOnlyList<string> args, CommandConsole console)
+    {
+        var a = Arguments.Parse(args, ["no-open"], []);
+        NoPassedOn(a);
+        if (a.Positional.Count > 0) throw new UsageException("The docs verb takes no target.");
+        console.Progress("Making the manuals for a browser (only the first time)");
+        string page;
+        try
+        {
+            page = new CompilationContext(console.BaseOptions).MakeBrowserManuals(console.ResourcesDirectory, console.ManualsFolder);
+        }
+        catch (InvalidOperationException e)
+        {
+            console.EndProgress();
+            return console.Fail(e.Message);
+        }
+        console.EndProgress();
+        console.Output.WriteLine($"The manuals are at {Shown(console, page)}");
+        if (!a.Has("no-open")) console.Open(page);
+        return Program.Succeeded;
+    }
+
     // reports
 
     /// <summary>A report, an HTML page, as text; or what the tools printed, if there's no report.</summary>
