@@ -556,6 +556,36 @@ public sealed class LanguageServerTests : IDisposable
     }
 
     [Fact]
+    public void ReportsProblemsInAFileAHeadingNames()
+    {
+        var project = MakeProject("\"Lab\" by \"Tester\"\n\nChapter 1 - Rooms\n\nThe Lab is a room.\n\nChapter 2 - Woods (see \"woods.i7\")\n");
+        var materials = Path.Combine(directory, "Lab.materials", "Source");
+        Directory.CreateDirectory(materials);
+        var path = Path.Combine(materials, "woods.i7");
+        const string broken = "Chapter 2 - Woods\n\nThe Glade is a room.\nThe Glade is a door.\n";
+        const string fixedText = "Chapter 2 - Woods\n\nThe Glade is a room.\nThe Glade is east of the Lab.\n";
+        File.WriteAllText(path, broken);
+        var uri = new Uri(path).AbsoluteUri;
+        Shared(() =>
+        {
+            using var client = Client.Initialized();
+
+            // Opening the file compiles the project it belongs to, and its problem is reported in it
+            client.Open(uri, broken);
+            var diagnostic = Assert.Single(client.DiagnosticsFor(uri))!;
+            Assert.Equal(Range(3, 0, 3, 20), diagnostic["range"]!.ToJsonString());
+
+            // Saving the file compiles the project again
+            client.Change(uri, fixedText, 2);
+            File.WriteAllText(path, fixedText);
+            client.Notify("textDocument/didSave", Document(uri));
+            Assert.Empty(client.DiagnosticsFor(uri));
+            Assert.Contains("glade", File.ReadAllText(Path.Combine(project, "Build", "auto.inf")), StringComparison.OrdinalIgnoreCase);
+            client.ShutDown();
+        });
+    }
+
+    [Fact]
     public void OutlinesTheHeadings()
     {
         const string source = "\"Lab\" by \"Tester\"\n\nVolume 1 - The World\n\nBook 1 - Places\n\n" +
