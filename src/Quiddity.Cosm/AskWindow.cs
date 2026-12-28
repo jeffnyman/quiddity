@@ -9,11 +9,13 @@ namespace Quiddity.Cosm;
 
 /// <summary>
 /// A small dialog: asks for a line of text, such as a command or a label, closing with the
-/// text or null; or asks whether to go ahead with something, closing with true or false.
+/// text or null; asks whether to go ahead with something, closing with true or false; or asks
+/// which of two things to do, or neither.
 /// </summary>
 public sealed class AskWindow : Window
 {
-    private AskWindow(string title, string prompt, string? detail, Control? field, string yes, Func<object?> answer, object? no)
+    private AskWindow(string title, string prompt, string? detail, Control? field, string yes, Func<object?> answer, object? no,
+        (string Label, object Value)? other = null)
     {
         Title = title;
         SizeToContent = SizeToContent.WidthAndHeight;
@@ -27,18 +29,26 @@ public sealed class AskWindow : Window
             if (answer() is { } given) Close(given);
         };
         cancel.Click += (_, _) => Close(no);
+        var buttons = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 8,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Children = { ok },
+        };
+        if (other is var (label, value))
+        {
+            var second = new Button { Content = label };
+            second.Click += (_, _) => Close(value);
+            buttons.Children.Add(second);
+        }
+        buttons.Children.Add(cancel);
         var panel = new StackPanel { Margin = new Thickness(16), Spacing = 10 };
         panel.Children.Add(new TextBlock { Text = prompt, TextWrapping = TextWrapping.Wrap, MaxWidth = 480 });
         if (detail is not null)
             panel.Children.Add(new TextBlock { Text = detail, TextWrapping = TextWrapping.Wrap, MaxWidth = 480, Opacity = 0.75 });
         if (field is not null) panel.Children.Add(field);
-        panel.Children.Add(new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 8,
-            HorizontalAlignment = HorizontalAlignment.Right,
-            Children = { ok, cancel },
-        });
+        panel.Children.Add(buttons);
         Content = panel;
         Opened += (_, _) =>
         {
@@ -84,5 +94,21 @@ public sealed class AskWindow : Window
     {
         var dialog = new AskWindow(title, question, detail, null, yes, () => true, false);
         return await dialog.ShowDialog<bool>(owner);
+    }
+
+    /// <summary>
+    /// Asks which of two things to do: true for the first, false for the second, null if the
+    /// dialog is cancelled, as for "Save" and "Don't Save" when closing.
+    /// </summary>
+    /// <param name="owner">The window it belongs to.</param>
+    /// <param name="title">Its title.</param>
+    /// <param name="question">What is asked.</param>
+    /// <param name="first">The text of the first button, the default.</param>
+    /// <param name="second">The text of the second.</param>
+    /// <param name="detail">More about it, if there is more to say.</param>
+    public static async Task<bool?> ChooseAsync(Window owner, string title, string question, string first, string second, string? detail = null)
+    {
+        var dialog = new AskWindow(title, question, detail, null, first, () => true, null, (second, false));
+        return await dialog.ShowDialog<bool?>(owner);
     }
 }

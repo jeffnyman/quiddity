@@ -8,6 +8,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform;
@@ -35,6 +36,8 @@ public sealed partial class MainWindow : Window
     private readonly ListBox files = new() { MaxHeight = 280 };
     private readonly TreeView extensionTree = new();
     private readonly TabControl editors = new();
+    /// <summary>Whether the window may close with files not saved, once asked about them.</summary>
+    private bool closeUnsaved;
     /// <summary>The tabs of the pages; each page's view is in <see cref="pageViews"/>.</summary>
     private readonly TabStrip pages = new();
     /// <summary>
@@ -273,8 +276,18 @@ public sealed partial class MainWindow : Window
             }
         };
         SizeChanged += (_, _) => KeepPlace();
-        Closing += (_, _) =>
+        AddHandler(KeyDownEvent, SwitchFiles, RoutingStrategies.Tunnel);
+        Closing += async (_, e) =>
         {
+            if (!closeUnsaved && open.Any(o => o.Dirty))
+            {
+                // Asked first, and the window closed again once answered
+                e.Cancel = true;
+                if (await KeepUnsavedAsync()) return;
+                closeUnsaved = true;
+                Close();
+                return;
+            }
             settings.Window = new WindowPlace
             {
                 X = normalPosition.X,
@@ -739,6 +752,29 @@ public sealed partial class MainWindow : Window
     /// <summary>Puts the keyboard's focus in a file's editor, once it has been laid out, ready to type in.</summary>
     private static void FocusSoon(OpenFile o) =>
         Dispatcher.UIThread.Post(() => o.Editor.TextArea.Focus(), DispatcherPriority.Loaded);
+
+    /// <summary>
+    /// Asks what to do with files changed but not saved, as the window closes: true to keep the
+    /// window open; false to close it, the files saved or not as asked.
+    /// </summary>
+    private async Task<bool> KeepUnsavedAsync()
+    {
+        var unsaved = open.Where(o => o.Dirty).Select(o => o.File.Name).ToList();
+        var question = unsaved.Count == 1
+            ? $"Save the changes to {unsaved[0]} before closing?"
+            : $"Save the changes to {unsaved.Count} files before closing?";
+        var detail = (unsaved.Count == 1 ? "" : string.Join(", ", unsaved) + ". ") + "Changes not saved are lost.";
+        switch (await AskWindow.ChooseAsync(this, "Unsaved Changes", question, "Save", "Don't Save", detail))
+        {
+            case true:
+                SaveAll();
+                return false;
+            case false:
+                return false;
+            default:
+                return true;
+        }
+    }
 
     private void SaveAll()
     {
@@ -1309,6 +1345,36 @@ public sealed partial class MainWindow : Window
         if (Directory.Exists(destination)) Directory.Delete(destination, true);
         Directory.Move(fresh, destination);
         return destination;
+    }
+
+    /// <summary>
+    /// Moves between the open files as other editors and browsers do: Ctrl (Cmd on a Mac) with
+    /// 1 to 8 for that file, 9 for the last; Ctrl+Tab and Ctrl+Shift+Tab, or Ctrl (Cmd) with
+    /// Page Down and Page Up, for the next and the one before. Seen before the editor sees
+    /// them, as it would take Tab for itself.
+    /// </summary>
+    private void SwitchFiles(object? sender, KeyEventArgs e)
+    {
+        var count = editors.Items.Count;
+        if (count == 0) return;
+        var command = e.KeyModifiers.HasFlag(OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control);
+        var others = e.KeyModifiers & ~(KeyModifiers.Control | KeyModifiers.Meta | KeyModifiers.Shift);
+        if (!command && !e.KeyModifiers.HasFlag(KeyModifiers.Control)) return;
+        if (others != KeyModifiers.None) return;
+        var shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
+        int? to = null;
+        if (command && !shift && e.Key is >= Key.D1 and <= Key.D9)
+            to = e.Key == Key.D9 ? count - 1 : Math.Min(e.Key - Key.D1, count - 1);
+        else if (command && !shift && e.Key is >= Key.NumPad1 and <= Key.NumPad9)
+            to = e.Key == Key.NumPad9 ? count - 1 : Math.Min(e.Key - Key.NumPad1, count - 1);
+        else if (e.KeyModifiers.HasFlag(KeyModifiers.Control) && e.Key == Key.Tab)
+            to = editors.SelectedIndex + (shift ? -1 : 1);
+        else if (command && !shift && e.Key is Key.PageDown or Key.PageUp)
+            to = editors.SelectedIndex + (e.Key == Key.PageUp ? -1 : 1);
+        if (to is not { } index) return;
+        editors.SelectedIndex = (index % count + count) % count;
+        if (editors.SelectedItem is TabItem { Content: TextEditor editor }) editor.TextArea.Focus();
+        e.Handled = true;
     }
 
     protected override async void OnKeyDown(KeyEventArgs e)
