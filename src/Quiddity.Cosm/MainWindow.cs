@@ -1377,7 +1377,12 @@ public sealed partial class MainWindow : Window
             coloring?.Dispose();
             coloring = Editor.InstallTextMate(grammars);
             coloring.SetTheme(grammars.LoadTheme(grammars.Theme));
-            if (InformGrammars.ScopeFor(File.Path) is { } scope) coloring.SetGrammar(scope);
+            if (InformGrammars.ScopeFor(File.Path) is { } scope)
+            {
+                coloring.SetGrammar(scope);
+                if (scope.StartsWith("source.inform7", StringComparison.Ordinal))
+                    Editor.TextArea.IndentationStrategy = new Inform7Indentation(() => Editor.Options.IndentationString);
+            }
         }
     }
 }
