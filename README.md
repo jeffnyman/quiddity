@@ -60,9 +60,11 @@ Releases are marked as pre-releases while the version of Inform that Quiddity fo
 
 ## Cosm, the IDE
 
-Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7. It's an Avalonia application, and it runs everything in its own process. You can start a new project (or begin one from an example in the manuals), edit a project's source (including headings kept in files of their own, with hover, go to definition and completion), build and release it, read the Results, the Index and the manuals, play the story, keep its Skein and Transcript, run its tests, and manage extensions. It works with Inform 6 programs too: it starts them, with either of the libraries Quiddity includes, marks their errors as you type, and builds and plays them. I didn't try to copy the layout of the Inform apps: the panels can be closed, resized and rearranged as you like.
+Cosm (`src/Quiddity.Cosm`) is Quiddity's own IDE for Inform 7. It's an Avalonia application, and it runs everything in its own process. You can start a new project (or begin one from an example in the manuals), edit a project's source (including headings kept in files of their own, with hover, go to definition and completion), build and release it, read the Results, the Index and the manuals, play the story, keep its Skein and Transcript, run its tests, and manage extensions.
 
-It's still a prototype. It's been checked on Windows, Linux, and a Mac with Apple silicon. [docs/cosm/design.md](docs/cosm/design.md) describes how it's put together.
+Cosm works with Inform 6 programs too: it starts them, with either of the libraries Quiddity includes, marks their errors as you type, and builds and plays them. I didn't try to copy the layout of the Inform apps: the panels can be closed, resized and rearranged as you like.
+
+All this being said, Cosm is still a prototype. It's been checked on Windows, Linux, and a Mac with Apple silicon. [docs/cosm/design.md](docs/cosm/design.md) describes how it's put together.
 
 <table>
   <tr>

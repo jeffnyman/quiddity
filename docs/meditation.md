@@ -41,7 +41,7 @@ The same compiler, received by C and by C#, will be *one compiler* manifesting i
 
 ## Inform Already Knows This
 
-The axiom isn't something we're forcing onto Inform. Its own architecture was built around it.
+The axiom isn't something I'm forcing onto Inform. Its own architecture was built around it.
 
 ### Inter: one form, many receivers
 

@@ -193,7 +193,3 @@ The release signs the Windows installer with Azure Artifact Signing and the macO
 `cosm [PROJECT.inform | PROGRAM.inf] [--build | --play] [--page results|index|documentation|skein|transcript|tests|extensions]` opens a project and lists its files (with IE-0003 files under their headings). From there it edits them with TextMate coloring from the extension's grammars (AvaloniaEdit), builds with progress and cancellation, shows the Results (with a build's problems linked to their file and line), the Index and the manuals, plays the story, keeps its Skein, shows its Transcript, runs its tests, and manages its extensions. Ctrl+S saves, F5 or Ctrl+B builds, Ctrl+R plays, F12 goes to a definition, Ctrl+Space completes, and IDE Settings chooses the editor's font and size, the size of the pages, and where the panels go.
 
 Checked by hand on Windows (WebView2) and on Linux through WSLg (WebKitGTK): the editor, the files of a three-file project, a problem reported in an external file, and the Results, Index and manuals pages with their images and scripts. On Windows it also compiles with NativeAOT, without warnings, to a 45 MB program that behaves the same. On a Mac with Apple silicon (WKWebView): a new project built, its Index, the manuals and their links, the editor's fonts and sizes, the window's place kept, the Skein and the Transcript.
-
-## Open Questions
-
-- **macOS signing.** It needs an Apple Developer account.
