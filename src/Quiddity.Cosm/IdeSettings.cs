@@ -53,6 +53,9 @@ public sealed class IdeSettings
     /// <summary>Whether Inform 7 text folds, by heading and by indented block.</summary>
     public bool Folding { get; set; } = true;
 
+    /// <summary>Whether the columns of Inform 7 tables are shown lined up, each as wide as its widest cell.</summary>
+    public bool AlignTables { get; set; } = true;
+
     /// <summary>The size the Results, the Index and the manuals are shown at, in percent.</summary>
     public int PagesZoom { get; set; } = DefaultPagesZoom;
 

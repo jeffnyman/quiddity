@@ -127,5 +127,6 @@ Quiddity is distributed under the [Artistic License 2.0](LICENSE). It's a deriva
 - **Inform 6**, by Graham Nelson, maintained by David Kinder and Andrew Plotkin. Inform 6 offers a choice of two licenses, and Quiddity takes it under the Artistic License 2.0.
 - **Glulxe and CheapGlk**, by Andrew Plotkin, under the MIT License. Ephemeris's Glulx side is ported from them.
 - **Rezrov**, my own interpreter. Ephemeris's Z-machine side is derived from it. Rezrov itself is published under the GPL, but I've made the code used here available under the Artistic License 2.0.
+- **AvaloniaEdit**, by Eli Arbel and the AvaloniaUI contributors, carrying on AvalonEdit by the SharpDevelop Team, under the MIT License. It's Cosm's editor. Quiddity keeps a copy in `vendor/AvaloniaEdit` with changes proposed upstream but not yet released, and that copy stays under the MIT License.
 
 [NOTICE](NOTICE) has the full attribution and the exact upstream versions Quiddity follows. [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md) documents how Quiddity differs from them, as the Artistic License asks.
