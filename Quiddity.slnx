@@ -28,6 +28,10 @@
     <Project Path="src/Quiddity.LanguageServer/Quiddity.LanguageServer.csproj" />
     <Project Path="src/Quiddity.Cosm/Quiddity.Cosm.csproj" />
   </Folder>
+  <Folder Name="/vendor/">
+    <Project Path="vendor/AvaloniaEdit/src/AvaloniaEdit/AvaloniaEdit.csproj" />
+    <Project Path="vendor/AvaloniaEdit/src/AvaloniaEdit.TextMate/AvaloniaEdit.TextMate.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Quiddity.Foundation.Tests/Quiddity.Foundation.Tests.csproj" />
     <Project Path="tests/Quiddity.Arch.Tests/Quiddity.Arch.Tests.csproj" />

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Upstream's AvaloniaEdit.TextMate.csproj, built for net10.0 only, unsigned, and without packaging. -->
+  <PropertyGroup>
+    <AssemblyName>AvaloniaEdit.TextMate</AssemblyName>
+    <RootNamespace>AvaloniaEdit.TextMate</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AvaloniaEdit\AvaloniaEdit.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="TextMateSharp" Version="2.0.4" />
+    <PackageReference Include="TextMateSharp.Grammars" Version="2.0.4" />
+  </ItemGroup>
+
+</Project>
