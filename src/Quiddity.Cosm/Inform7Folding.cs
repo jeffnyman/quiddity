@@ -12,6 +12,57 @@ namespace Quiddity.Cosm;
 internal readonly record struct FoldRange(int Start, int End, bool Heading);
 
 /// <summary>
+/// Lets an editor fold an Inform 7 text while <see cref="On"/>, keeping its folds up to date
+/// as it's edited (worked out again once typing pauses).
+/// </summary>
+internal sealed class Inform7Folds
+{
+    private readonly TextEditor editor;
+    private readonly DispatcherTimer later = new() { Interval = TimeSpan.FromMilliseconds(500) };
+    private FoldingManager? manager;
+
+    public Inform7Folds(TextEditor editor)
+    {
+        this.editor = editor;
+        later.Tick += (_, _) => Update();
+        editor.TextChanged += (_, _) =>
+        {
+            later.Stop();
+            if (manager is not null) later.Start();
+        };
+        editor.DetachedFromVisualTree += (_, _) => later.Stop();
+    }
+
+    /// <summary>Whether the editor folds; turned off, everything folded is shown again and the markers go.</summary>
+    public bool On
+    {
+        get => manager is not null;
+        set
+        {
+            if (value == On) return;
+            if (value)
+            {
+                manager = FoldingManager.Install(editor.TextArea);
+                Update();
+            }
+            else
+            {
+                later.Stop();
+                FoldingManager.Uninstall(manager!);
+                manager = null;
+            }
+        }
+    }
+
+    private void Update()
+    {
+        later.Stop();
+        if (manager is not null && editor.Document is { } document)
+            manager.UpdateFoldings(Inform7Folding.Foldings(document, editor.Options.IndentationSize), -1);
+    }
+}
+
+/// <summary>
 /// Folding for Inform 7 source and extensions, as the VS Code extension gives it
 /// (<c>editors/vscode/src/inform7/folding.ts</c>). Two things fold: headings (Volume, Book,
 /// Part, Chapter, Section, each enclosing everything up to the next heading of the same or a
@@ -29,26 +80,6 @@ internal static partial class Inform7Folding
     /// <summary>A heading's level (0 for Volume to 4 for Section), or else an indentation depth plus <see cref="IndentBase"/>; <see cref="Blank"/> for a blank line.</summary>
     private const int IndentBase = 100;
     private const int Blank = -1;
-
-    /// <summary>Lets an editor fold an Inform 7 text, keeping its folds up to date as it's edited.</summary>
-    public static void Attach(TextEditor editor)
-    {
-        var manager = FoldingManager.Install(editor.TextArea);
-        var later = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
-        void Update()
-        {
-            later.Stop();
-            if (editor.Document is { } document) manager.UpdateFoldings(Foldings(document, editor.Options.IndentationSize), -1);
-        }
-        later.Tick += (_, _) => Update();
-        editor.TextChanged += (_, _) =>
-        {
-            later.Stop();
-            later.Start();
-        };
-        editor.DetachedFromVisualTree += (_, _) => later.Stop();
-        Update();
-    }
 
     /// <summary>The folds of a document, in the order AvaloniaEdit wants them: by where they start.</summary>
     public static IEnumerable<NewFolding> Foldings(TextDocument document, int tabSize)
