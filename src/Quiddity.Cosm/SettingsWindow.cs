@@ -65,6 +65,7 @@ public sealed class SettingsWindow : Window
     private readonly CheckBox wrapLines = new() { Content = "Wrap long lines to the editor's width" };
     private readonly CheckBox indentWrapped = new() { Content = "Indent wrapped lines one tab more than the line" };
     private readonly CheckBox folding = new() { Content = "Fold Inform 7 by heading and by indented block" };
+    private readonly CheckBox alignTables = new() { Content = "Line up the columns of Inform 7 tables" };
     private readonly CheckBox reopen = new() { Content = "Reopen the last project or program when Cosm starts" };
     private readonly TextBox inform6Arguments = new()
     {
@@ -107,6 +108,7 @@ public sealed class SettingsWindow : Window
         indentWrapped.IsChecked = settings.IndentWrappedLines;
         indentWrapped.IsEnabled = settings.WrapLines;
         folding.IsChecked = settings.Folding;
+        alignTables.IsChecked = settings.AlignTables;
         inform6Arguments.Text = settings.Inform6Arguments;
 
         fonts.SelectionChanged += (_, _) =>
@@ -179,6 +181,11 @@ public sealed class SettingsWindow : Window
             settings.Folding = folding.IsChecked == true;
             Changed();
         };
+        alignTables.IsCheckedChanged += (_, _) =>
+        {
+            settings.AlignTables = alignTables.IsChecked == true;
+            Changed();
+        };
 
         reopen.IsCheckedChanged += (_, _) =>
         {
@@ -196,39 +203,39 @@ public sealed class SettingsWindow : Window
         done.Click += (_, _) => Close();
         // The font's settings above its sample, the rest below; their labels line up
         var form = Form(3);
-        var more = Form(19);
+        var more = Form(20);
         Put(form, new TextBlock { Text = "Source text font", VerticalAlignment = VerticalAlignment.Center }, 0, 0);
         Put(form, fonts, 0, 1);
         Put(form, new TextBlock { Text = "Size", VerticalAlignment = VerticalAlignment.Center }, 1, 0);
         Put(form, size, 1, 1);
         Put(form, new TextBlock { Text = "Letter spacing", VerticalAlignment = VerticalAlignment.Center }, 2, 0);
         Put(form, letterSpacing, 2, 1);
-        Put(more, new TextBlock { Text = "Page size", VerticalAlignment = VerticalAlignment.Center }, 7, 0);
-        Put(more, pagesZoom, 7, 1);
+        Put(more, new TextBlock { Text = "Page size", VerticalAlignment = VerticalAlignment.Center }, 8, 0);
+        Put(more, pagesZoom, 8, 1);
         var editorHeading = new TextBlock { Text = "Editor", FontWeight = FontWeight.SemiBold };
         Grid.SetColumnSpan(editorHeading, 2);
         Put(more, editorHeading, 0, 0);
         Put(more, new TextBlock { Text = "Text cursor", VerticalAlignment = VerticalAlignment.Center }, 1, 0);
         Put(more, caret, 1, 1);
-        foreach (var (box, row) in new[] { (lineNumbers, 2), (wrapLines, 3), (indentWrapped, 4), (folding, 5) })
+        foreach (var (box, row) in new[] { (lineNumbers, 2), (wrapLines, 3), (indentWrapped, 4), (folding, 5), (alignTables, 6) })
         {
             Grid.SetColumnSpan(box, 2);
             Put(more, box, row, 0);
         }
         var layout = new TextBlock { Text = "Layout", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
         Grid.SetColumnSpan(layout, 2);
-        Put(more, layout, 6, 0);
-        Put(more, new TextBlock { Text = "Source files", VerticalAlignment = VerticalAlignment.Center }, 8, 0);
-        Put(more, sourceSide, 8, 1);
-        Put(more, new TextBlock { Text = "Editor and pages", VerticalAlignment = VerticalAlignment.Center }, 9, 0);
-        Put(more, arrangement, 9, 1);
-        Put(more, new TextBlock { Text = "Pages", VerticalAlignment = VerticalAlignment.Center }, 10, 0);
-        Put(more, pagesPlace, 10, 1);
+        Put(more, layout, 7, 0);
+        Put(more, new TextBlock { Text = "Source files", VerticalAlignment = VerticalAlignment.Center }, 9, 0);
+        Put(more, sourceSide, 9, 1);
+        Put(more, new TextBlock { Text = "Editor and pages", VerticalAlignment = VerticalAlignment.Center }, 10, 0);
+        Put(more, arrangement, 10, 1);
+        Put(more, new TextBlock { Text = "Pages", VerticalAlignment = VerticalAlignment.Center }, 11, 0);
+        Put(more, pagesPlace, 11, 1);
         var extensionsHeading = new TextBlock { Text = "Extensions", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
         Grid.SetColumnSpan(extensionsHeading, 2);
-        Put(more, extensionsHeading, 11, 0);
+        Put(more, extensionsHeading, 12, 0);
         Grid.SetColumnSpan(legacy, 2);
-        Put(more, legacy, 12, 0);
+        Put(more, legacy, 13, 0);
         var legacyNote = new TextBlock
         {
             Text = "The shared folder Inform apps before 10.1 installed extensions into. Builds warn when they use one from there; " +
@@ -238,12 +245,12 @@ public sealed class SettingsWindow : Window
             TextWrapping = TextWrapping.Wrap,
         };
         Grid.SetColumnSpan(legacyNote, 2);
-        Put(more, legacyNote, 13, 0);
+        Put(more, legacyNote, 14, 0);
         var inform6Heading = new TextBlock { Text = "Inform 6 programs", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
         Grid.SetColumnSpan(inform6Heading, 2);
-        Put(more, inform6Heading, 14, 0);
-        Put(more, new TextBlock { Text = "Switches and paths", VerticalAlignment = VerticalAlignment.Center }, 15, 0);
-        Put(more, inform6Arguments, 15, 1);
+        Put(more, inform6Heading, 15, 0);
+        Put(more, new TextBlock { Text = "Switches and paths", VerticalAlignment = VerticalAlignment.Center }, 16, 0);
+        Put(more, inform6Arguments, 16, 1);
         var inform6Note = new TextBlock
         {
             Text = "Given to Inform 6 before the program, as on its command line, such as -v8. " +
@@ -254,12 +261,12 @@ public sealed class SettingsWindow : Window
             TextWrapping = TextWrapping.Wrap,
         };
         Grid.SetColumnSpan(inform6Note, 2);
-        Put(more, inform6Note, 16, 0);
+        Put(more, inform6Note, 17, 0);
         var startingHeading = new TextBlock { Text = "Starting", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
         Grid.SetColumnSpan(startingHeading, 2);
-        Put(more, startingHeading, 17, 0);
+        Put(more, startingHeading, 18, 0);
         Grid.SetColumnSpan(reopen, 2);
-        Put(more, reopen, 18, 0);
+        Put(more, reopen, 19, 0);
         var all = new StackPanel
         {
             [Grid.IsSharedSizeScopeProperty] = true,

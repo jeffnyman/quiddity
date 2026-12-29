@@ -20,6 +20,7 @@
   <ItemGroup>
     <Compile Include="..\..\src\Quiddity.Cosm\Inform7Indentation.cs" Link="Cosm\Inform7Indentation.cs" />
     <Compile Include="..\..\src\Quiddity.Cosm\Inform7Folding.cs" Link="Cosm\Inform7Folding.cs" />
+    <Compile Include="..\..\src\Quiddity.Cosm\TableColumns.cs" Link="Cosm\TableColumns.cs" />
   </ItemGroup>
 
   <ItemGroup>

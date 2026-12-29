@@ -919,6 +919,7 @@ public sealed partial class MainWindow : Window
         editor.Options.InheritWordWrapIndentation = settings.IndentWrappedLines;
         if (!settings.IndentWrappedLines) editor.Options.WordWrapIndentation = 0;
         if (o.Folds is { } folds) folds.On = settings.Folding;
+        if (o.Tables is { } tables) tables.On = settings.AlignTables;
     }
 
     /// <summary>Resizes the page a view shows now; the pages it shows next are served at the new size.</summary>
@@ -1465,6 +1466,9 @@ public sealed partial class MainWindow : Window
         /// <summary>The file's folding, for Inform 7 text; null for any other.</summary>
         public Inform7Folds? Folds { get; private set; }
 
+        /// <summary>The file's tables lined up, for Inform 7 text; null for any other.</summary>
+        public TableColumnsShown? Tables { get; private set; }
+
         public SourceFile File { get; } = file;
         public TextEditor Editor { get; } = editor;
         public TabItem Tab { get; } = tab;
@@ -1488,6 +1492,7 @@ public sealed partial class MainWindow : Window
                 {
                     Editor.TextArea.IndentationStrategy = new Inform7Indentation(() => Editor.Options.IndentationString);
                     Folds ??= new Inform7Folds(Editor);
+                    Tables ??= TableColumns.For(Editor);
                 }
             }
         }
