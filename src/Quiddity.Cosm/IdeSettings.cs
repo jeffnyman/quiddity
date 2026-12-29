@@ -35,6 +35,24 @@ public sealed class IdeSettings
     /// <summary>Space added between the letters of the source text, in the window's units: 0 for the font's own spacing.</summary>
     public double EditorLetterSpacing { get; set; }
 
+    /// <summary>The widths the text cursor can be, in the window's units: thin, normal and wide.</summary>
+    public static readonly double[] CaretWidths = [1, 2, 3];
+
+    /// <summary>The text cursor's width, one of <see cref="CaretWidths"/>.</summary>
+    public double CaretWidth { get; set; } = 2;
+
+    /// <summary>Whether the editor shows line numbers.</summary>
+    public bool LineNumbers { get; set; } = true;
+
+    /// <summary>Whether long lines wrap to the editor's width, rather than scrolling sideways.</summary>
+    public bool WrapLines { get; set; } = true;
+
+    /// <summary>Whether the lines a long line wraps onto are indented one tab more than the line itself.</summary>
+    public bool IndentWrappedLines { get; set; } = true;
+
+    /// <summary>Whether Inform 7 text folds, by heading and by indented block.</summary>
+    public bool Folding { get; set; } = true;
+
     /// <summary>The size the Results, the Index and the manuals are shown at, in percent.</summary>
     public int PagesZoom { get; set; } = DefaultPagesZoom;
 
@@ -154,6 +172,7 @@ public sealed class IdeSettings
         EditorLetterSpacing = double.IsFinite(EditorLetterSpacing)
             ? Math.Clamp(EditorLetterSpacing, SmallestLetterSpacing, LargestLetterSpacing)
             : 0;
+        if (!CaretWidths.Contains(CaretWidth)) CaretWidth = 2;
         PagesZoom = Math.Clamp(PagesZoom, SmallestPagesZoom, LargestPagesZoom);
     }
 }

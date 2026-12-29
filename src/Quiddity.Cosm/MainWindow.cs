@@ -722,24 +722,18 @@ public sealed partial class MainWindow : Window
         var editor = new TextEditor
         {
             Document = new TextDocument(text),
-            ShowLineNumbers = true,
-            WordWrap = true,
-            FontSize = settings.EditorFontSize,
-            FontFamily = new FontFamily(settings.EditorFont),
-            LetterSpacing = settings.EditorLetterSpacing,
             Padding = new Thickness(4),
             IsReadOnly = file.ReadOnly,
         };
         editor.Options.IndentationSize = 4;
         editor.Options.ConvertTabsToSpaces = false;
-        // AvaloniaEdit's own cursor is half a pixel wide, faint on a high-resolution screen
-        editor.TextArea.Caret.CaretWidth = 2;
         IndentWrappedLines(editor);
         AttachDefinitions(editor);
         var path = Path.GetFullPath(file.Path);
         editor.TextArea.TextView.BackgroundRenderers.Add(new ProblemMarkers(() => MarksIn(path)));
         var o = new OpenFile(file, editor, new TabItem());
         o.Install(grammars);
+        ApplySettings(o);
         o.Tab.Content = editor;
         o.Saved(file.Exists);
         editor.TextChanged += (_, _) =>
@@ -759,11 +753,11 @@ public sealed partial class MainWindow : Window
     /// one tab is as wide as that many spaces, which depends on the font, its size and its
     /// spacing; it's measured again whenever the editor lays out its lines.
     /// </summary>
-    private static void IndentWrappedLines(TextEditor editor)
+    private void IndentWrappedLines(TextEditor editor)
     {
-        editor.Options.InheritWordWrapIndentation = true;
         editor.TextArea.TextView.VisualLinesChanged += (_, _) =>
         {
+            if (!settings.IndentWrappedLines) return;
             var typeface = new Typeface(editor.FontFamily, editor.FontStyle, editor.FontWeight, editor.FontStretch);
             using var spaces = new TextLayout(new string(' ', editor.Options.IndentationSize), typeface, editor.FontSize, null,
                 letterSpacing: editor.LetterSpacing);
@@ -890,12 +884,7 @@ public sealed partial class MainWindow : Window
             arranged = settings.Layout;
             Arrange();
         }
-        foreach (var o in open)
-        {
-            o.Editor.FontFamily = new FontFamily(settings.EditorFont);
-            o.Editor.FontSize = settings.EditorFontSize;
-            o.Editor.LetterSpacing = settings.EditorLetterSpacing;
-        }
+        foreach (var o in open) ApplySettings(o);
         if (settings.Inform6Arguments != checkedWith)
         {
             checkedWith = settings.Inform6Arguments;
@@ -908,6 +897,28 @@ public sealed partial class MainWindow : Window
             if (pages.SelectedItem == skeinTab) OpenSkein();
         }
         settings.Save();
+    }
+
+    /// <summary>Gives a file's editor the IDE's settings for editors.</summary>
+    private void ApplySettings(OpenFile o)
+    {
+        var editor = o.Editor;
+        editor.FontFamily = new FontFamily(settings.EditorFont);
+        editor.FontSize = settings.EditorFontSize;
+        editor.LetterSpacing = settings.EditorLetterSpacing;
+        editor.ShowLineNumbers = settings.LineNumbers;
+        editor.WordWrap = settings.WrapLines;
+        // AvaloniaEdit's own cursor is half a pixel wide, faint on a high-resolution screen
+        // (an editor without the focus draws it at its new width when it next has it)
+        if (editor.TextArea.Caret.CaretWidth != settings.CaretWidth)
+        {
+            editor.TextArea.Caret.CaretWidth = settings.CaretWidth;
+            if (editor.TextArea.IsFocused) editor.TextArea.Caret.Show();
+        }
+        // Turned on, the indent is measured as the lines are next laid out
+        editor.Options.InheritWordWrapIndentation = settings.IndentWrappedLines;
+        if (!settings.IndentWrappedLines) editor.Options.WordWrapIndentation = 0;
+        if (o.Folds is { } folds) folds.On = settings.Folding;
     }
 
     /// <summary>Resizes the page a view shows now; the pages it shows next are served at the new size.</summary>
@@ -1450,7 +1461,9 @@ public sealed partial class MainWindow : Window
     private sealed class OpenFile(SourceFile file, TextEditor editor, TabItem tab)
     {
         private TextMate.Installation? coloring;
-        private bool folds;
+
+        /// <summary>The file's folding, for Inform 7 text; null for any other.</summary>
+        public Inform7Folds? Folds { get; private set; }
 
         public SourceFile File { get; } = file;
         public TextEditor Editor { get; } = editor;
@@ -1474,8 +1487,7 @@ public sealed partial class MainWindow : Window
                 if (scope.StartsWith("source.inform7", StringComparison.Ordinal))
                 {
                     Editor.TextArea.IndentationStrategy = new Inform7Indentation(() => Editor.Options.IndentationString);
-                    if (!folds) Inform7Folding.Attach(Editor);
-                    folds = true;
+                    Folds ??= new Inform7Folds(Editor);
                 }
             }
         }
