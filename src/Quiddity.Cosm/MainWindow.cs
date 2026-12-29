@@ -1450,6 +1450,7 @@ public sealed partial class MainWindow : Window
     private sealed class OpenFile(SourceFile file, TextEditor editor, TabItem tab)
     {
         private TextMate.Installation? coloring;
+        private bool folds;
 
         public SourceFile File { get; } = file;
         public TextEditor Editor { get; } = editor;
@@ -1471,7 +1472,11 @@ public sealed partial class MainWindow : Window
             {
                 coloring.SetGrammar(scope);
                 if (scope.StartsWith("source.inform7", StringComparison.Ordinal))
+                {
                     Editor.TextArea.IndentationStrategy = new Inform7Indentation(() => Editor.Options.IndentationString);
+                    if (!folds) Inform7Folding.Attach(Editor);
+                    folds = true;
+                }
             }
         }
     }
