@@ -11,6 +11,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Media.TextFormatting;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
 using Avalonia.Styling;
@@ -725,12 +726,15 @@ public sealed partial class MainWindow : Window
             WordWrap = true,
             FontSize = settings.EditorFontSize,
             FontFamily = new FontFamily(settings.EditorFont),
+            LetterSpacing = settings.EditorLetterSpacing,
             Padding = new Thickness(4),
             IsReadOnly = file.ReadOnly,
         };
         editor.Options.IndentationSize = 4;
         editor.Options.ConvertTabsToSpaces = false;
-        WideCaret.Attach(editor);
+        // AvaloniaEdit's own cursor is half a pixel wide, faint on a high-resolution screen
+        editor.TextArea.Caret.CaretWidth = 2;
+        IndentWrappedLines(editor);
         AttachDefinitions(editor);
         var path = Path.GetFullPath(file.Path);
         editor.TextArea.TextView.BackgroundRenderers.Add(new ProblemMarkers(() => MarksIn(path)));
@@ -747,6 +751,25 @@ public sealed partial class MainWindow : Window
         editors.Items.Add(o.Tab);
         editors.SelectedItem = o.Tab;
         return o;
+    }
+
+    /// <summary>
+    /// Indents the lines a long line wraps onto by one tab more than the line itself, as the
+    /// VS Code extension does. AvaloniaEdit draws a tab at the start of a line as spaces, so
+    /// one tab is as wide as that many spaces, which depends on the font, its size and its
+    /// spacing; it's measured again whenever the editor lays out its lines.
+    /// </summary>
+    private static void IndentWrappedLines(TextEditor editor)
+    {
+        editor.Options.InheritWordWrapIndentation = true;
+        editor.TextArea.TextView.VisualLinesChanged += (_, _) =>
+        {
+            var typeface = new Typeface(editor.FontFamily, editor.FontStyle, editor.FontWeight, editor.FontStretch);
+            using var spaces = new TextLayout(new string(' ', editor.Options.IndentationSize), typeface, editor.FontSize, null,
+                letterSpacing: editor.LetterSpacing);
+            var tab = spaces.WidthIncludingTrailingWhitespace;
+            if (Math.Abs(editor.Options.WordWrapIndentation - tab) > 0.01) editor.Options.WordWrapIndentation = tab;
+        };
     }
 
     /// <summary>Puts the keyboard's focus in a file's editor, once it has been laid out, ready to type in.</summary>
@@ -871,6 +894,7 @@ public sealed partial class MainWindow : Window
         {
             o.Editor.FontFamily = new FontFamily(settings.EditorFont);
             o.Editor.FontSize = settings.EditorFontSize;
+            o.Editor.LetterSpacing = settings.EditorLetterSpacing;
         }
         if (settings.Inform6Arguments != checkedWith)
         {

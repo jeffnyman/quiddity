@@ -8,7 +8,8 @@ using Avalonia.Media;
 namespace Quiddity.Cosm;
 
 /// <summary>
-/// Chooses the font the source text is shown in, from those installed, and its size; the
+/// Chooses the font the source text is shown in, from those installed, its size and its
+/// letter spacing; the
 /// size of the pages (the Results, the Index and the manuals); where the window's panels
 /// go; whether builds use the legacy extensions area; what Inform 6 programs are compiled with; and whether Cosm reopens what was open last. Each change is shown at once, in the window as well as in the sample here.
 /// </summary>
@@ -26,6 +27,15 @@ public sealed class SettingsWindow : Window
         Maximum = (decimal)IdeSettings.LargestFontSize,
         Increment = 1,
         FormatString = "0",
+        Width = 140,
+        HorizontalAlignment = HorizontalAlignment.Left,
+    };
+    private readonly NumericUpDown letterSpacing = new()
+    {
+        Minimum = (decimal)IdeSettings.SmallestLetterSpacing,
+        Maximum = (decimal)IdeSettings.LargestLetterSpacing,
+        Increment = 0.25m,
+        FormatString = "0.##",
         Width = 140,
         HorizontalAlignment = HorizontalAlignment.Left,
     };
@@ -78,6 +88,7 @@ public sealed class SettingsWindow : Window
         fonts.SelectedItem = fonts.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag! == settings.EditorFont)
                              ?? fonts.Items[0];
         size.Value = (decimal)settings.EditorFontSize;
+        letterSpacing.Value = (decimal)settings.EditorLetterSpacing;
         pagesZoom.Value = settings.PagesZoom;
         sourceSide.SelectedIndex = settings.SourceOnRight ? 1 : 0;
         arrangement.SelectedIndex = settings.Stacked ? 1 : 0;
@@ -94,6 +105,11 @@ public sealed class SettingsWindow : Window
         size.ValueChanged += (_, _) =>
         {
             if (size.Value is { } value) settings.EditorFontSize = (double)value;
+            Changed();
+        };
+        letterSpacing.ValueChanged += (_, _) =>
+        {
+            settings.EditorLetterSpacing = letterSpacing.Value is { } value ? (double)value : 0;
             Changed();
         };
 
@@ -139,12 +155,14 @@ public sealed class SettingsWindow : Window
         var done = new Button { Content = "Done", HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true, IsCancel = true };
         done.Click += (_, _) => Close();
         // The font's settings above its sample, the rest below; their labels line up
-        var form = Form(2);
+        var form = Form(3);
         var more = Form(13);
         Put(form, new TextBlock { Text = "Source text font", VerticalAlignment = VerticalAlignment.Center }, 0, 0);
         Put(form, fonts, 0, 1);
         Put(form, new TextBlock { Text = "Size", VerticalAlignment = VerticalAlignment.Center }, 1, 0);
         Put(form, size, 1, 1);
+        Put(form, new TextBlock { Text = "Letter spacing", VerticalAlignment = VerticalAlignment.Center }, 2, 0);
+        Put(form, letterSpacing, 2, 1);
         Put(more, new TextBlock { Text = "Page size", VerticalAlignment = VerticalAlignment.Center }, 0, 0);
         Put(more, pagesZoom, 0, 1);
         var layout = new TextBlock { Text = "Layout", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 8, 0, 0) };
@@ -256,5 +274,6 @@ public sealed class SettingsWindow : Window
     {
         sample.FontFamily = new FontFamily(settings.EditorFont);
         sample.FontSize = settings.EditorFontSize;
+        sample.LetterSpacing = settings.EditorLetterSpacing;
     }
 }

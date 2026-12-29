@@ -21,6 +21,8 @@ public sealed class IdeSettings
     public const double DefaultFontSize = 14;
     public const double SmallestFontSize = 8;
     public const double LargestFontSize = 48;
+    public const double SmallestLetterSpacing = -1;
+    public const double LargestLetterSpacing = 5;
     public const int DefaultPagesZoom = 100;
     public const int SmallestPagesZoom = 50;
     public const int LargestPagesZoom = 300;
@@ -29,6 +31,9 @@ public sealed class IdeSettings
     public string EditorFont { get; set; } = SerifFonts;
 
     public double EditorFontSize { get; set; } = DefaultFontSize;
+
+    /// <summary>Space added between the letters of the source text, in the window's units: 0 for the font's own spacing.</summary>
+    public double EditorLetterSpacing { get; set; }
 
     /// <summary>The size the Results, the Index and the manuals are shown at, in percent.</summary>
     public int PagesZoom { get; set; } = DefaultPagesZoom;
@@ -146,6 +151,9 @@ public sealed class IdeSettings
         EditorFontSize = double.IsFinite(EditorFontSize)
             ? Math.Clamp(EditorFontSize, SmallestFontSize, LargestFontSize)
             : DefaultFontSize;
+        EditorLetterSpacing = double.IsFinite(EditorLetterSpacing)
+            ? Math.Clamp(EditorLetterSpacing, SmallestLetterSpacing, LargestLetterSpacing)
+            : 0;
         PagesZoom = Math.Clamp(PagesZoom, SmallestPagesZoom, LargestPagesZoom);
     }
 }
