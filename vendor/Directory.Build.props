@@ -1,0 +1,17 @@
+<Project>
+
+  <!--
+    Code kept here as it is published elsewhere, built by its own rules rather than
+    Quiddity's: this file and the Directory.Build.targets beside it stand in for the
+    repository's, which are not imported.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <IsPackable>false</IsPackable>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+</Project>

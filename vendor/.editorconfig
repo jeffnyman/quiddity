@@ -1,0 +1,4 @@
+# Code kept as it is published elsewhere: not formatted or analyzed by Quiddity's rules
+[*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none

@@ -16,6 +16,10 @@ upstream/inform6-documentation/** -text diff linguist-vendored
 upstream/inform6-documentation/**/*.woff2 binary
 upstream/PROVENANCE -text
 
+# AvaloniaEdit, kept with changes not yet released upstream: kept out of
+# repository language statistics.
+vendor/AvaloniaEdit/** linguist-vendored
+
 # Modular C split from the snapshot by oracle/split.cs: stored byte for byte,
 # and collapsed by default in pull request diffs.
 oracle/*/*.c -text diff linguist-generated

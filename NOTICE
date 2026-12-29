@@ -92,6 +92,16 @@ reference commit). Both are published under the MIT License:
   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
   DEALINGS IN THE SOFTWARE.
 
+AvaloniaEdit
+------------
+Cosm's editor is AvaloniaEdit, copyright (c) 2017 Eli Arbel and the
+AvaloniaUI contributors, the Avalonia port of AvalonEdit, copyright (c)
+2010-2014 AlphaSierraPapa for the SharpDevelop Team. A copy with changes
+proposed upstream is kept in vendor/AvaloniaEdit (see its README.md). Both
+are published under the MIT License, as Glulxe and CheapGlk are above; the
+license's text is kept with the copy.
+  https://github.com/AvaloniaUI/AvaloniaEdit
+
 Rezrov
 ------
 The Z-machine part of Ephemeris is derived from Rezrov, an interpreter for

@@ -20,12 +20,13 @@
     <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
     <PackageReference Include="Avalonia.Controls.WebView" Version="12.1.2" />
-    <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
-    <PackageReference Include="AvaloniaEdit.TextMate" Version="12.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Quiddity.Embedding\Quiddity.Embedding.csproj" />
+    <!-- AvaloniaEdit, with changes not yet released upstream: see vendor/AvaloniaEdit/README.md -->
+    <ProjectReference Include="..\..\vendor\AvaloniaEdit\src\AvaloniaEdit\AvaloniaEdit.csproj" />
+    <ProjectReference Include="..\..\vendor\AvaloniaEdit\src\AvaloniaEdit.TextMate\AvaloniaEdit.TextMate.csproj" />
   </ItemGroup>
 
   <!-- The window's icon -->
