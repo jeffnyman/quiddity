@@ -19,6 +19,7 @@
        whole application (which would bring its resources and manuals along) -->
   <ItemGroup>
     <Compile Include="..\..\src\Quiddity.Cosm\Inform7Indentation.cs" Link="Cosm\Inform7Indentation.cs" />
+    <Compile Include="..\..\src\Quiddity.Cosm\Inform7Folding.cs" Link="Cosm\Inform7Folding.cs" />
   </ItemGroup>
 
   <ItemGroup>

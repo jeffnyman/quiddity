@@ -1,5 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:folding="using:AvaloniaEdit.Folding"
              x:Class="Quiddity.Cosm.App"
              Name="Cosm"
              RequestedThemeVariant="Default">
@@ -10,10 +11,16 @@
         <ResourceDictionary x:Key="Light">
           <SolidColorBrush x:Key="CosmDividerBrush" Color="#D4D4D4" />
           <SolidColorBrush x:Key="CosmDividerHoverBrush" Color="#9A9A9A" />
+          <SolidColorBrush x:Key="CosmFoldBrush" Color="#C0C0C0" />
+          <SolidColorBrush x:Key="CosmFoldSignBrush" Color="#808080" />
+          <SolidColorBrush x:Key="CosmFoldPointedBrush" Color="#404040" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="CosmDividerBrush" Color="#3C3C3C" />
           <SolidColorBrush x:Key="CosmDividerHoverBrush" Color="#6E6E6E" />
+          <SolidColorBrush x:Key="CosmFoldBrush" Color="#4A4A4A" />
+          <SolidColorBrush x:Key="CosmFoldSignBrush" Color="#8A8A8A" />
+          <SolidColorBrush x:Key="CosmFoldPointedBrush" Color="#D0D0D0" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
@@ -21,6 +28,15 @@
   <Application.Styles>
     <FluentTheme />
     <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+    <!-- The folding markers beside the source text, quiet until pointed at, in each theme;
+         AvaloniaEdit's own are white boxes, which glare in the dark theme -->
+    <Style Selector="folding|FoldingMargin">
+      <Setter Property="FoldingMarkerBrush" Value="{DynamicResource CosmFoldBrush}" />
+      <Setter Property="FoldingMarkerSignBrush" Value="{DynamicResource CosmFoldSignBrush}" />
+      <Setter Property="FoldingMarkerBackgroundBrush" Value="{DynamicResource SystemRegionBrush}" />
+      <Setter Property="SelectedFoldingMarkerBrush" Value="{DynamicResource CosmFoldPointedBrush}" />
+      <Setter Property="SelectedFoldingMarkerBackgroundBrush" Value="{DynamicResource SystemRegionBrush}" />
+    </Style>
     <Style Selector="GridSplitter">
       <Setter Property="Background" Value="{DynamicResource CosmDividerBrush}" />
     </Style>
